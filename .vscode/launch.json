@@ -7,6 +7,7 @@
     {
       "name": "Launch development",
       "request": "launch",
+      "cwd": "packages/app",
       "type": "dart",
       "program": "lib/main_development.dart",
       "args": [
@@ -16,6 +17,8 @@
         "baseUrl=https://powerbillnotifier-107188077452.europe-central2.run.app",
         "--dart-define",
         "databaseName=powerbill.db",
+        "--dart-define",
+        "onesignalApiKey=8db8f333-48b7-4346-a7b6-f3af1ec88239",
         "--target",
         "lib/main_development.dart"
       ]

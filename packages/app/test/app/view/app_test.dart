@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:power_bill/app/app.dart';
-import 'package:power_bill/counter/counter.dart';
+import 'package:power_bill/presentation/app/app.dart';
+import 'package:power_bill/presentation/counter/counter.dart';
 
 void main() {
   group('App', () {

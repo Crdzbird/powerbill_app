@@ -17,4 +17,7 @@ final class DartEnvs {
     'databaseName',
     defaultValue: 'powerbill.db',
   );
+
+  /// The API key for onesignal.
+  String get onesignalApiKey => const String.fromEnvironment('onesignalApiKey');
 }

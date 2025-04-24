@@ -1,0 +1,17 @@
+name: powerbill_repository
+description: A Very Good Project created by Very Good CLI.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.7.0
+
+dependencies:
+  dart_envs: ^0.1.0
+  local_powerbill: ^0.1.0
+  remote_powerbill: ^0.1.0
+resolution: workspace
+
+dev_dependencies:
+  mocktail: ^1.0.4
+  very_good_analysis: ^7.0.0

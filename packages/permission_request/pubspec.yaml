@@ -1,0 +1,15 @@
+name: permission_request
+description: Permission package
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  permission_handler: ^11.4.0
+resolution: workspace
+
+dev_dependencies:
+  mocktail: ^1.0.4
+  very_good_analysis: ^7.0.0

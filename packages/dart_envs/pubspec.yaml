@@ -1,0 +1,13 @@
+name: dart_envs
+description: "A new Flutter package project."
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.7.0
+resolution: workspace
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^7.0.0

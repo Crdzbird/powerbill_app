@@ -1,0 +1,33 @@
+name: power_bill
+description: A Very Good Project created by Very Good CLI.
+version: 1.0.0+1
+publish_to: none
+
+environment:
+  sdk: ^3.7.0
+  flutter: ">=1.17.0"
+
+dependencies:
+  bloc: ^9.0.0
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.0
+  flutter_localizations:
+    sdk: flutter
+  go_router: ^15.1.1
+  intl: ^0.19.0
+  onesignal_notify: ^0.1.0
+  permission_request: ^0.1.0
+  powerbill_repository: ^0.1.0
+  shimmer: ^3.0.0
+resolution: workspace
+
+dev_dependencies:
+  bloc_test: ^10.0.0
+  flutter_test:
+    sdk: flutter
+  mocktail: ^1.0.4
+  very_good_analysis: ^7.0.0
+
+flutter:
+  uses-material-design: true

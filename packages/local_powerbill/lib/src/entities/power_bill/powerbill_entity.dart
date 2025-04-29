@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:equatable/equatable.dart';
-import 'package:extensive_extensions/extensive_extensions.dart';
 import 'package:floor/floor.dart';
 
 /// {@template PowerbillEntity}
@@ -34,11 +33,8 @@ class PowerbillEntity extends Equatable {
       id: json['id'] as int? ?? 0,
       date: DateTime.tryParse(json['date'] as String? ?? '') ?? DateTime.now(),
       start:
-          DateTime.tryParse(json['start'] as String? ?? '')?.toUtcTime() ??
-          DateTime.now().toUtcTime(),
-      end:
-          DateTime.tryParse(json['end'] as String? ?? '')?.toUtcTime() ??
-          DateTime.now().toUtcTime(),
+          DateTime.tryParse(json['start'] as String? ?? '') ?? DateTime.now(),
+      end: DateTime.tryParse(json['end'] as String? ?? '') ?? DateTime.now(),
       amount: json['amount'] as double? ?? 0.0,
       ivaAmount: (json['ivaAmount'] as double? ?? 0.0) * 1.21,
       currency: json['currency'] as String? ?? '€/kWh',
@@ -120,8 +116,8 @@ class PowerbillEntity extends Equatable {
     return PowerbillEntity(
       id: id ?? this.id,
       date: date ?? this.date,
-      start: start?.toUtcTime() ?? this.start,
-      end: end?.toUtcTime() ?? this.end,
+      start: start ?? this.start,
+      end: end ?? this.end,
       amount: amount ?? this.amount,
       ivaAmount: ivaAmount ?? this.ivaAmount,
       currency: currency ?? this.currency,

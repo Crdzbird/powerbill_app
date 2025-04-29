@@ -1,6 +1,7 @@
 enum LocalEnums {
   powerBill('powerBill');
 
-  final String name;
   const LocalEnums(this.name);
+
+  final String name;
 }

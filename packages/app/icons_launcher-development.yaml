@@ -23,8 +23,8 @@ icons_launcher:
       enable: true
       image_path: "assets/icons/powerbill.png"
     windows:
-      enable: false
+      enable: true
       image_path: "assets/icons/powerbill.png"
     linux:
-      enable: false
+      enable: true
       image_path: "assets/icons/powerbill.png"

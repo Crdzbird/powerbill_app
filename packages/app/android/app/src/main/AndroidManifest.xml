@@ -2,7 +2,8 @@
     <application
         android:label="PowerBill"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+		android:roundIcon="@mipmap/ic_launcher_round">
         <meta-data android:name="com.onesignal.NotificationServiceExtension"
         android:value="com.example.verygoodcore.power_bill.PowerbillNotificationService" />
         <activity

@@ -1,5 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:extensive_extensions/extensive_extensions.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 
 part 'powerbill_state.dart';
@@ -10,7 +11,7 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
       super(PowerbillLoading());
 
   final PowerbillRepository _powerbillRepository;
-  int _indexHour = 0;
+  int _indexHour = -1;
 
   List<PowerbillEntity> get _powerbills {
     if (state is PowerbillLoaded) {
@@ -28,14 +29,21 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
 
   Future<void> checkCurrentTariff(DateTime current) async {
     if (current.hour == _indexHour) return;
-    _indexHour = _powerbills.indexWhere(
+    final temporal = current;
+    print('temporal: ${temporal.toUtcNoTimeHour()}');
+    final currPb = _powerbills.singleWhere(
       (powerbill) =>
-          powerbill.start.isBefore(current) && powerbill.end.isAfter(current),
+          (powerbill.start.isAtSameMomentAs(current.toUtcNoTimeHour()) ||
+              powerbill.start.isBefore(current.toUtcNoTimeHour())) &&
+          powerbill.end.isAfter(current),
+      orElse: PowerbillEntity.new,
     );
+    print('currPb: $currPb');
+    _indexHour = currPb.start.hour;
     emit(
       PowerbillLoaded(
         powerbills: _powerbills,
-        currentPowerbill: _powerbills[_indexHour],
+        currentPowerbill: currPb,
         cheapestPowerbill: _cheapestPowerbill,
       ),
     );
@@ -77,8 +85,8 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
     ]);
     emit(
       PowerbillLoaded(
-        powerbills: result[0] as List<PowerbillEntity>,
-        cheapestPowerbill: result[1] as PowerbillEntity,
+        powerbills: result[0] as List<PowerbillEntity>? ?? [],
+        cheapestPowerbill: result[1] as PowerbillEntity? ?? PowerbillEntity(),
       ),
     );
   }

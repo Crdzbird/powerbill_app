@@ -81,5 +81,6 @@
                 "description": "Currency symbol"
             }
         }
-    }
+    },
+    "settings": "Settings"
 }

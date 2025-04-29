@@ -67,4 +67,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String zero(String currency) {
     return '0.0000 $currency';
   }
+
+  @override
+  String get settings => 'Settings';
 }

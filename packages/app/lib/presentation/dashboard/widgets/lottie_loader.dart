@@ -3,8 +3,8 @@ import 'package:lottie/lottie.dart';
 import 'package:power_bill/enums/lottie_enum.dart';
 import 'package:power_bill/presentation/extensions/build_context_extension.dart';
 
-class LoattieLoaderWidget extends StatelessWidget {
-  const LoattieLoaderWidget(
+class LoattieLoader extends StatelessWidget {
+  const LoattieLoader(
     LottieEnum lottieEnum, {
     super.key,
     double? height,

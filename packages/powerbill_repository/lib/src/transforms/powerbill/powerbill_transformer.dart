@@ -12,6 +12,7 @@ final class PowerbillTransformer
     with TransformMapper<PowerbillEntity, Powerbill> {
   @override
   Powerbill toDomain(PowerbillEntity entity) => Powerbill(
+    id: entity.id,
     start: entity.start,
     end: entity.end,
     amount: entity.amount,
@@ -23,6 +24,7 @@ final class PowerbillTransformer
 
   @override
   PowerbillEntity toEntity(Powerbill domain) => PowerbillEntity(
+    id: domain.id,
     start: domain.start,
     end: domain.end,
     amount: domain.amount,

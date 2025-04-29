@@ -1,0 +1,43 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:local_powerbill/local_powerbill.dart';
+import 'package:onesignal_notify/onesignal_notify.dart';
+import 'package:permission_request/permission_request.dart';
+import 'package:power_bill/presentation/app/view/app_view.dart';
+import 'package:powerbill_repository/powerbill_repository.dart';
+import 'package:remote_powerbill/remote_powerbill.dart';
+
+class AppScreen extends StatelessWidget {
+  const AppScreen({
+    required PowerbillApiClientDatasource powerbillApiClientDatasource,
+    required PowerbillDao powerbillDao,
+    required OneSignalNotifyDatasource oneSignalNotifyDatasource,
+    required PowerbillRepository powerbillRepository,
+    required DevicePermissionDatasource devicePermissionDatasource,
+    super.key,
+  }) : _powerbillApiClientDatasource = powerbillApiClientDatasource,
+       _powerbillDao = powerbillDao,
+       _oneSignalNotifyDatasource = oneSignalNotifyDatasource,
+       _powerbillRepository = powerbillRepository,
+       _devicePermissionDatasource = devicePermissionDatasource;
+
+  final PowerbillApiClientDatasource _powerbillApiClientDatasource;
+  final PowerbillDao _powerbillDao;
+  final OneSignalNotifyDatasource _oneSignalNotifyDatasource;
+  final PowerbillRepository _powerbillRepository;
+  final DevicePermissionDatasource _devicePermissionDatasource;
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider.value(value: _powerbillApiClientDatasource),
+        RepositoryProvider.value(value: _powerbillDao),
+        RepositoryProvider.value(value: _oneSignalNotifyDatasource),
+        RepositoryProvider.value(value: _powerbillRepository),
+        RepositoryProvider.value(value: _devicePermissionDatasource),
+      ],
+      child: const AppView(),
+    );
+  }
+}

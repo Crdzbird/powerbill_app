@@ -7,6 +7,7 @@ environment:
 workspace:
   - packages/app
   - packages/dart_envs
+  - packages/extensive_extensions
   - packages/permission_request
   - packages/onesignal_notify
   - packages/local_powerbill

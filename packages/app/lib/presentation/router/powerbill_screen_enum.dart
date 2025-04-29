@@ -1,0 +1,17 @@
+enum PowerbillScreenEnum {
+  splash('/'),
+  dashboard('/dashboard');
+
+  const PowerbillScreenEnum(this.path);
+  final String path;
+
+  String get initSlash => '/$path';
+
+  String getSegments(int number) {
+    final parts = path.split('/');
+    if (number <= parts.length) {
+      return parts.getRange(parts.length - number, parts.length).join('/');
+    }
+    return '';
+  }
+}

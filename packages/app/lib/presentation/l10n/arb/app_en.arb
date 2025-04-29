@@ -1,7 +1,72 @@
 {
     "@@locale": "en",
-    "counterAppBarTitle": "Counter",
-    "@counterAppBarTitle": {
-        "description": "Text shown in the AppBar of the Counter Page"
+    "today": "{today}",
+    "@today": {
+        "description": "Current day",
+        "placeholders": {
+            "today": {
+                "type": "DateTime",
+                "format": "d/MM/yyyy",
+                "example": "11/10/2021",
+                "description": "Based on the current date and time",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "costWithTax": "{cost} {currency} (incl. tax)",
+    "@costWithTax": {
+        "description": "Cost of the item including tax",
+        "placeholders": {
+            "cost": {
+                "type": "double",
+                "format": "decimalPattern",
+                "description": "The cost of the item in USD"
+            },
+            "currency": {
+                "type": "String",
+                "description": "Currency symbol"
+            }
+        }
+    },
+    "costWithTaxExempt": "{cost} {currency} (excl. tax)",
+    "@costWithTaxExempt": {
+        "description": "Cost of the item excluding tax",
+        "placeholders": {
+            "cost": {
+                "type": "double",
+                "format": "decimalPattern",
+                "description": "The cost of the item in USD"
+            },
+            "currency": {
+                "type": "String",
+                "description": "Currency symbol"
+            }
+        }
+    },
+    "from": "from {from} to {to}",
+    "@from": {
+        "description": "Time range",
+        "placeholders": {
+            "from": {
+                "type": "DateTime",
+                "format": "h:mm a",
+                "isCustomDateFormat": "true"
+            },
+            "to": {
+                "type": "DateTime",
+                "format": "h:mm a",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "zero": "0.0000 {currency}",
+    "@zero": {
+        "description": "Zero value with currency",
+        "placeholders": {
+            "currency": {
+                "type": "String",
+                "description": "Currency symbol"
+            }
+        }
     }
 }

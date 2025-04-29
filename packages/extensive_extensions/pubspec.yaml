@@ -1,0 +1,20 @@
+name: extensive_extensions
+description: A Very Good Project created by Very Good CLI.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.7.0
+resolution: workspace
+
+
+dependencies:
+  flutter:
+    sdk: flutter
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  mocktail: ^1.0.4
+  very_good_analysis: ^7.0.0

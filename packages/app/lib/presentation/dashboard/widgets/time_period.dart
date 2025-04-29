@@ -1,0 +1,36 @@
+import 'package:flutter/material.dart';
+import 'package:power_bill/presentation/extensions/build_context_extension.dart';
+import 'package:power_bill/presentation/l10n/l10n.dart';
+
+class TimePeriod extends StatelessWidget {
+  TimePeriod({super.key, DateTime? from, DateTime? to, bool shimmer = false})
+    : _from = from ?? DateTime.now(),
+      _to = to ?? DateTime.now(),
+      _shimmer = shimmer;
+
+  factory TimePeriod.shimmer() => TimePeriod(shimmer: true);
+  factory TimePeriod.period({required DateTime from, required DateTime to}) =>
+      TimePeriod(from: from, to: to);
+  final DateTime _from;
+  final DateTime _to;
+  final bool _shimmer;
+
+  @override
+  Widget build(BuildContext context) {
+    if (_shimmer) {
+      return Text(
+        context.l10n.from(_from, _to),
+        style: context.textTheme.titleMedium?.copyWith(
+          fontWeight: FontWeight.w700,
+        ),
+      );
+    }
+    return Text(
+      context.l10n.from(_from, _to),
+      style: context.textTheme.titleMedium?.copyWith(
+        fontWeight: FontWeight.w700,
+      ),
+      textAlign: TextAlign.center,
+    );
+  }
+}

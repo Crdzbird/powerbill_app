@@ -8,6 +8,7 @@ import 'package:equatable/equatable.dart';
 final class Powerbill extends Equatable {
   /// {@macro Powerbill}
   Powerbill({
+    this.id = 0,
     DateTime? date,
     DateTime? start,
     DateTime? end,
@@ -27,12 +28,15 @@ final class Powerbill extends Equatable {
   factory Powerbill.fromMap(Map<String, dynamic>? json) {
     if (json == null) return Powerbill();
     return Powerbill(
+      id: json['id'] as int? ?? 0,
       date: DateTime.tryParse(json['date'] as String? ?? '') ?? DateTime.now(),
       start:
           DateTime.tryParse(json['start'] as String? ?? '') ?? DateTime.now(),
       end: DateTime.tryParse(json['end'] as String? ?? '') ?? DateTime.now(),
       amount: json['amount'] as double? ?? 0.0,
-      ivaAmount: (json['ivaAmount'] as double? ?? 0.0) * 1.21,
+      ivaAmount:
+          (json['ivaAmount'] as double? ?? json['amount'] as double? ?? 0.0) *
+          1.21,
       currency: json['currency'] as String? ?? '€/kWh',
       cheapest: json['cheapest'] as bool? ?? false,
     );
@@ -71,6 +75,9 @@ final class Powerbill extends Equatable {
     );
   }
 
+  /// The id of the power bill.
+  final int id;
+
   /// The date of the power bill.
   final DateTime date;
 
@@ -97,6 +104,7 @@ final class Powerbill extends Equatable {
 
   /// Replicate this [Powerbill] with some changes.
   Powerbill copyWith({
+    int? id,
     DateTime? date,
     DateTime? start,
     DateTime? end,
@@ -106,6 +114,7 @@ final class Powerbill extends Equatable {
     bool? cheapest,
   }) {
     return Powerbill(
+      id: id ?? this.id,
       date: date ?? this.date,
       start: start ?? this.start,
       end: end ?? this.end,
@@ -118,6 +127,7 @@ final class Powerbill extends Equatable {
 
   /// Converts this [Powerbill] to a [Map<String, dynamic>].
   Map<String, dynamic> get toMap => {
+    'id': id,
     'date': date.toIso8601String(),
     'start': start.toIso8601String(),
     'end': end.toIso8601String(),
@@ -132,6 +142,7 @@ final class Powerbill extends Equatable {
 
   @override
   List<Object?> get props => [
+    id,
     date,
     start,
     end,

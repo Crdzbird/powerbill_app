@@ -279,6 +279,22 @@ class _$PowerbillDao extends PowerbillDao {
   }
 
   @override
+  Future<PowerbillEntity?> recordsExist(DateTime date) async {
+    return _queryAdapter.query(
+        'SELECT * FROM PowerbillEntity WHERE date = ?1 limit 1',
+        mapper: (Map<String, Object?> row) => PowerbillEntity(
+            id: row['id'] as int,
+            date: _dateTimeNullConverter.decode(row['date'] as int),
+            start: _dateTimeNullConverter.decode(row['start'] as int),
+            end: _dateTimeNullConverter.decode(row['end'] as int),
+            amount: row['amount'] as double?,
+            ivaAmount: row['ivaAmount'] as double?,
+            currency: row['currency'] as String?,
+            cheapest: (row['cheapest'] as int) != 0),
+        arguments: [_dateTimeConverter.encode(date)]);
+  }
+
+  @override
   Future<void> insertPowerbill(PowerbillEntity powerbill) async {
     await _powerbillEntityInsertionAdapter.insert(
         powerbill, OnConflictStrategy.replace);

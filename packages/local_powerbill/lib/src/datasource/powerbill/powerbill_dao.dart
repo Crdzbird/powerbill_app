@@ -34,4 +34,6 @@ abstract class PowerbillDao {
   Future<void> deleteAllPowerbills();
   @Query('DELETE FROM PowerbillEntity WHERE date = :date')
   Future<void> deletePowerbillByDate(DateTime date);
+  @Query('SELECT * FROM PowerbillEntity WHERE date = :date limit 1')
+  Future<PowerbillEntity?> recordsExist(DateTime date);
 }

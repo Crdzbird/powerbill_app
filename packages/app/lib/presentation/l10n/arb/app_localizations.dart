@@ -98,11 +98,35 @@ abstract class AppLocalizations {
     Locale('es'),
   ];
 
-  /// Text shown in the AppBar of the Counter Page
+  /// Current day
   ///
   /// In en, this message translates to:
-  /// **'Counter'**
-  String get counterAppBarTitle;
+  /// **'{today}'**
+  String today(DateTime today);
+
+  /// Cost of the item including tax
+  ///
+  /// In en, this message translates to:
+  /// **'{cost} {currency} (incl. tax)'**
+  String costWithTax(double cost, String currency);
+
+  /// Cost of the item excluding tax
+  ///
+  /// In en, this message translates to:
+  /// **'{cost} {currency} (excl. tax)'**
+  String costWithTaxExempt(double cost, String currency);
+
+  /// Time range
+  ///
+  /// In en, this message translates to:
+  /// **'from {from} to {to}'**
+  String from(DateTime from, DateTime to);
+
+  /// Zero value with currency
+  ///
+  /// In en, this message translates to:
+  /// **'0.0000 {currency}'**
+  String zero(String currency);
 }
 
 class _AppLocalizationsDelegate

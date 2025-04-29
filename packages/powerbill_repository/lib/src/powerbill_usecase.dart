@@ -32,7 +32,27 @@ class PowerbillUsecase extends PowerbillRepository {
 
   @override
   Future<(String?, List<PowerbillEntity>?)> fetchByDate(DateTime date) async {
-    final result = await _powerbillDao.getPowerbillByDate(date);
-    return (null, result);
+    final result = await _powerbillApiClient.fetchPowerbillsByDate(date);
+    if (result.$1 != null) {
+      final powerbills = await _powerbillDao.getPowerbillByDate(DateTime.now());
+      return (null, powerbills);
+    }
+    final powerbills = PowerbillTransformer().toEntityList(result.$2!);
+    await _powerbillDao.insertPowerbills(powerbills);
+    return (null, powerbills);
   }
+
+  @override
+  Future<List<PowerbillEntity>> getPowerbillByDate(DateTime date) =>
+      _powerbillDao.getPowerbillByDate(date);
+
+  @override
+  Future<bool> recordsExist(DateTime date) async {
+    final result = await _powerbillDao.recordsExist(date);
+    return result != null;
+  }
+
+  @override
+  Future<PowerbillEntity?> getCheapestPowerbillToday() =>
+      _powerbillDao.getCheapestPowerbillToday();
 }

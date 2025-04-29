@@ -10,10 +10,36 @@ final class OnesignalNotify extends OneSignalNotifyDatasource {
   void init(String appId) => OneSignal.initialize(appId);
 
   @override
-  void enableRequestPermission() =>
+  Future<bool> enableRequestPermission() =>
       OneSignal.Notifications.requestPermission(true);
 
   @override
-  void disableRequestPermission() =>
+  Future<bool> disableRequestPermission() =>
       OneSignal.Notifications.requestPermission(false);
+
+  @override
+  void setNotificationClickHandler({
+    ValueSetter<OSNotificationClickEvent>? onClickEvent,
+  }) {
+    OneSignal.Notifications.addClickListener(
+      (event) => onClickEvent?.call(event),
+    );
+  }
+
+  @override
+  void setNotificationWillDisplayHandler({
+    ValueSetter<OSNotificationWillDisplayEvent>? onWillDisplayEvent,
+  }) {
+    OneSignal.Notifications.addForegroundWillDisplayListener(
+      (event) => onWillDisplayEvent?.call(event),
+    );
+  }
+
+  @override
+  Future<void> registerLowestTag() =>
+      OneSignal.User.addTags({OneSignalTags.lowest.tag: true});
+
+  @override
+  Future<void> removeLowestTag() =>
+      OneSignal.User.removeTag(OneSignalTags.lowest.tag);
 }

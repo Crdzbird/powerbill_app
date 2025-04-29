@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
+import 'package:onesignal_notify/src/enum/onesignal_tags.dart';
 
 part 'onesignal_notify.dart';
 
@@ -18,8 +20,22 @@ sealed class OneSignalNotifyDatasource {
   void init(String appId) => OneSignal.initialize(appId);
 
   /// Enable request permission to send notifications.
-  void enableRequestPermission();
+  Future<bool> enableRequestPermission();
 
   /// Disable request permission to send notifications.
-  void disableRequestPermission();
+  Future<bool> disableRequestPermission();
+
+  /// Set the notification will display handler.
+  void setNotificationWillDisplayHandler({
+    ValueSetter<OSNotificationWillDisplayEvent>? onWillDisplayEvent,
+  });
+
+  /// Set the notification click handler.
+  void setNotificationClickHandler({
+    ValueSetter<OSNotificationClickEvent>? onClickEvent,
+  });
+
+  Future<void> registerLowestTag();
+
+  Future<void> removeLowestTag();
 }

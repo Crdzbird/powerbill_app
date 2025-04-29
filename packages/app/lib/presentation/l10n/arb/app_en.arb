@@ -1,5 +1,6 @@
 {
     "@@locale": "en",
+    "powerbill": "PowerBill",
     "today": "{today}",
     "@today": {
         "description": "Current day",

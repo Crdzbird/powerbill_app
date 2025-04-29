@@ -9,6 +9,9 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get powerbill => 'PowerBill';
+
+  @override
   String today(DateTime today) {
     final intl.DateFormat todayDateFormat = intl.DateFormat(
       'd/MM/yyyy',

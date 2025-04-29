@@ -12,4 +12,30 @@ extension WidgetExtension on Widget {
       child: this,
     );
   }
+
+  ShaderMask gradient({
+    required Gradient gradient,
+    AlignmentGeometry begin = Alignment.topLeft,
+    AlignmentGeometry end = Alignment.bottomRight,
+  }) => ShaderMask(
+    blendMode: BlendMode.srcATop,
+    shaderCallback: (rect) {
+      final beginOffset =
+          (begin is Alignment)
+              ? begin.alongSize(rect.size)
+              : (begin as AlignmentDirectional)
+                  .resolve(TextDirection.ltr)
+                  .alongSize(rect.size);
+
+      final endOffset =
+          (end is Alignment)
+              ? end.alongSize(rect.size)
+              : (end as AlignmentDirectional)
+                  .resolve(TextDirection.ltr)
+                  .alongSize(rect.size);
+
+      return gradient.createShader(Rect.fromPoints(beginOffset, endOffset));
+    },
+    child: this,
+  );
 }

@@ -98,6 +98,12 @@ abstract class AppLocalizations {
     Locale('es'),
   ];
 
+  /// No description provided for @powerbill.
+  ///
+  /// In en, this message translates to:
+  /// **'PowerBill'**
+  String get powerbill;
+
   /// Current day
   ///
   /// In en, this message translates to:

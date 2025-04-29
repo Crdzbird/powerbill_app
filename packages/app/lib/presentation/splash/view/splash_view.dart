@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:power_bill/presentation/extensions/build_context_extension.dart';
+import 'package:power_bill/enums/image_enum.dart';
+import 'package:power_bill/presentation/l10n/l10n.dart';
 import 'package:power_bill/presentation/router/powerbill_screen_enum.dart';
 import 'package:power_bill/presentation/splash/cubit/onesignal/onesignal_cubit.dart';
+import 'package:power_bill/presentation/splash/widgets/asset_image_widget.dart';
 
 class SplashView extends StatelessWidget {
   const SplashView({super.key});
@@ -21,9 +23,10 @@ class SplashView extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const CircularProgressIndicator(),
-              const SizedBox(height: 20),
-              Text('Loading...', style: context.textTheme.bodyLarge),
+              AssetImageWidget(
+                ImageEnum.powerbillSplash,
+                semanticsLabel: context.l10n.powerbill,
+              ),
             ],
           ),
         ),

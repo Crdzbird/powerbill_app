@@ -13,8 +13,8 @@ class TextAmountTaxBuilder extends StatelessWidget {
         return switch (state) {
           PowerbillLoading() || PowerbillError() => TextAmountTax.shimmer(),
           PowerbillLoaded() => TextAmountTax.amount(
-            amount: state.powerbills[0].ivaAmount,
-            currency: state.powerbills[0].currency,
+            amount: state.currentPowerbill.ivaAmount,
+            currency: state.currentPowerbill.currency,
           ),
         };
       },

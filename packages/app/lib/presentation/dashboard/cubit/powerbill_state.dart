@@ -12,14 +12,17 @@ final class PowerbillLoading extends PowerbillState {}
 final class PowerbillLoaded extends PowerbillState {
   PowerbillLoaded({
     this.powerbills = const [],
+    PowerbillEntity? currentPowerbill,
     PowerbillEntity? cheapestPowerbill,
-  }) : cheapestPowerbill = cheapestPowerbill ?? PowerbillEntity();
+  }) : currentPowerbill = currentPowerbill ?? PowerbillEntity(),
+       cheapestPowerbill = cheapestPowerbill ?? PowerbillEntity();
 
   final List<PowerbillEntity> powerbills;
+  final PowerbillEntity currentPowerbill;
   final PowerbillEntity cheapestPowerbill;
 
   @override
-  List<Object> get props => [powerbills, cheapestPowerbill];
+  List<Object> get props => [powerbills, currentPowerbill, cheapestPowerbill];
 }
 
 final class PowerbillError extends PowerbillState {

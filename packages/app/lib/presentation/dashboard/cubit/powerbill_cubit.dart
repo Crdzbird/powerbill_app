@@ -10,6 +10,36 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
       super(PowerbillLoading());
 
   final PowerbillRepository _powerbillRepository;
+  int _indexHour = 0;
+
+  List<PowerbillEntity> get _powerbills {
+    if (state is PowerbillLoaded) {
+      return (state as PowerbillLoaded).powerbills;
+    }
+    return [];
+  }
+
+  PowerbillEntity get _cheapestPowerbill {
+    if (state is PowerbillLoaded) {
+      return (state as PowerbillLoaded).cheapestPowerbill;
+    }
+    return PowerbillEntity();
+  }
+
+  Future<void> checkCurrentTariff(DateTime current) async {
+    if (current.hour == _indexHour) return;
+    _indexHour = _powerbills.indexWhere(
+      (powerbill) =>
+          powerbill.start.isBefore(current) && powerbill.end.isAfter(current),
+    );
+    emit(
+      PowerbillLoaded(
+        powerbills: _powerbills,
+        currentPowerbill: _powerbills[_indexHour],
+        cheapestPowerbill: _cheapestPowerbill,
+      ),
+    );
+  }
 
   Future<void> fetchPowerbills(DateTime date) async {
     emit(PowerbillLoading());

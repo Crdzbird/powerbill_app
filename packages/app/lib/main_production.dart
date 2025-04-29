@@ -5,6 +5,7 @@ import 'package:onesignal_notify/onesignal_notify.dart';
 import 'package:permission_request/permission_request.dart';
 import 'package:power_bill/bootstrap.dart';
 import 'package:power_bill/presentation/app/screen/app_screen.dart';
+import 'package:power_bill/presentation/dashboard/timer/local_timer.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
 
@@ -19,6 +20,7 @@ Future<void> main() async {
     powerbillApiClient: powerbillApiClient,
     powerbillDao: db.powerbillDao,
   );
+  final localTimer = LocalTimer();
   await bootstrap(
     () => AppScreen(
       oneSignalNotifyDatasource: onesignalNotify,
@@ -26,6 +28,7 @@ Future<void> main() async {
       powerbillDao: db.powerbillDao,
       powerbillRepository: powerbillUsecase,
       devicePermissionDatasource: devicePermissionDatasource,
+      localTimerDatasource: localTimer,
     ),
   );
 }

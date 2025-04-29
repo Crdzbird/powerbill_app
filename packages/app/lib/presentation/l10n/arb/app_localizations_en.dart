@@ -20,6 +20,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String dayWithTime(DateTime today) {
+    final intl.DateFormat todayDateFormat = intl.DateFormat(
+      'h:mm:ss a',
+      localeName,
+    );
+    final String todayString = todayDateFormat.format(today);
+
+    return '$todayString';
+  }
+
+  @override
   String costWithTax(double cost, String currency) {
     final intl.NumberFormat costNumberFormat = intl.NumberFormat.decimalPattern(
       localeName,

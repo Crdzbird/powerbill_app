@@ -10,6 +10,7 @@ resolution: workspace
 dependencies:
   dart_envs: ^0.1.0
   equatable: ^2.0.7
+  extensive_extensions: ^0.1.0
   floor: ^1.5.0
   shared_preferences: ^2.5.3
   shimmer: ^3.0.0

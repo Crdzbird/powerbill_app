@@ -104,6 +104,12 @@ abstract class AppLocalizations {
   /// **'{today}'**
   String today(DateTime today);
 
+  /// Current day
+  ///
+  /// In en, this message translates to:
+  /// **'{today}'**
+  String dayWithTime(DateTime today);
+
   /// Cost of the item including tax
   ///
   /// In en, this message translates to:

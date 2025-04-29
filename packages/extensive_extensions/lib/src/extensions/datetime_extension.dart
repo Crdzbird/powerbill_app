@@ -1,7 +1,7 @@
 import 'package:intl/intl.dart';
 
 extension DatetimeExtension on DateTime {
-  DateTime toUtc() {
+  DateTime toUtcTime() {
     return DateTime.utc(year, month, day, hour, minute, second);
   }
 

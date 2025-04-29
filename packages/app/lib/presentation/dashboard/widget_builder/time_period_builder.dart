@@ -14,8 +14,8 @@ class TimePeriodBuilder extends StatelessWidget {
         return switch (state) {
           PowerbillLoading() || PowerbillError() => CurrentTime.shimmer(),
           PowerbillLoaded() => TimePeriod.period(
-            from: state.cheapestPowerbill.start,
-            to: state.cheapestPowerbill.end,
+            from: state.currentPowerbill.start,
+            to: state.currentPowerbill.end,
           ),
         };
       },

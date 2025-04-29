@@ -32,10 +32,12 @@ dev_dependencies:
   bloc_test: ^10.0.0
   flutter_test:
     sdk: flutter
+  icons_launcher: ^3.0.1
   mocktail: ^1.0.4
   very_good_analysis: ^7.0.0
 
 flutter:
   assets:
     - assets/lottie/
+    - assets/icons/
   uses-material-design: true

@@ -13,7 +13,7 @@ class DateBuilder extends StatelessWidget {
         return switch (state) {
           PowerbillLoading() || PowerbillError() => CurrentTime.shimmer(),
           PowerbillLoaded() => CurrentTime.time(
-            time: state.cheapestPowerbill.date,
+            time: state.currentPowerbill.date,
           ),
         };
       },

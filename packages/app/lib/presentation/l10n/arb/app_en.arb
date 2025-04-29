@@ -13,6 +13,19 @@
             }
         }
     },
+    "dayWithTime": "{today}",
+    "@dayWithTime": {
+        "description": "Current day",
+        "placeholders": {
+            "today": {
+                "type": "DateTime",
+                "format": "h:mm:ss a",
+                "example": "11/10/2021",
+                "description": "Based on the current date and time",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
     "costWithTax": "{cost} {currency} (incl. tax)",
     "@costWithTax": {
         "description": "Cost of the item including tax",

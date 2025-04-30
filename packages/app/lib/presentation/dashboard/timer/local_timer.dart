@@ -5,7 +5,7 @@ final class LocalTimer extends LocalTimerDatasource {
   Stream<DateTime> watchTimer(int ticks, {bool noUtc = false}) {
     return Stream.periodic(
       Duration(seconds: ticks),
-      (x) => noUtc ? DateTime.now().toLocal() : DateTime.now(),
+      (x) => noUtc ? DateTime.now() : DateTime.now(),
     );
   }
 }

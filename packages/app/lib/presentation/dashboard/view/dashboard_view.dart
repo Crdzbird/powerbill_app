@@ -20,6 +20,7 @@ class DashboardView extends StatelessWidget {
       appBar: AppBar(
         centerTitle: true,
         forceMaterialTransparency: true,
+
         title: Column(
           children: [
             const DateBuilder(),

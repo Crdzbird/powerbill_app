@@ -14,6 +14,8 @@ workspace:
   - packages/remote_powerbill
   - packages/powerbill_repository
   - packages/local_package_info
+  - packages/local_language
+  - packages/local_preferences
 
 dependencies:
   equatable: ^2.0.7

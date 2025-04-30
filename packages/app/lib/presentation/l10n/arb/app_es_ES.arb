@@ -1,0 +1,163 @@
+{
+    "@@locale": "es_ES",
+    "powerbill": "PowerBill",
+    "today": "{today}",
+    "@today": {
+        "description": "Current day",
+        "placeholders": {
+            "today": {
+                "type": "DateTime",
+                "format": "d/MM/yyyy",
+                "example": "11/10/2021",
+                "description": "Based on the current date and time",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "dayWithTime": "{today}",
+    "@dayWithTime": {
+        "description": "Current day",
+        "placeholders": {
+            "today": {
+                "type": "DateTime",
+                "format": "h:mm:ss a",
+                "example": "11/10/2021",
+                "description": "Based on the current date and time",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "costWithTax": "{cost} {currency} (incl. impuesto)",
+    "@costWithTax": {
+        "description": "Cost of the item including tax",
+        "placeholders": {
+            "cost": {
+                "type": "double",
+                "format": "decimalPattern",
+                "description": "The cost of the item in USD"
+            },
+            "currency": {
+                "type": "String",
+                "description": "Currency symbol"
+            }
+        }
+    },
+    "costWithTaxExempt": "{cost} {currency} (excl. impuesto)",
+    "@costWithTaxExempt": {
+        "description": "Cost of the item excluding tax",
+        "placeholders": {
+            "cost": {
+                "type": "double",
+                "format": "decimalPattern",
+                "description": "The cost of the item in USD"
+            },
+            "currency": {
+                "type": "String",
+                "description": "Currency symbol"
+            }
+        }
+    },
+    "from": "de {from} a {to}",
+    "@from": {
+        "description": "Time range",
+        "placeholders": {
+            "from": {
+                "type": "DateTime",
+                "format": "h:mm a",
+                "isCustomDateFormat": "true"
+            },
+            "to": {
+                "type": "DateTime",
+                "format": "h:mm a",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "zero": "0.0000 {currency}",
+    "@zero": {
+        "description": "Zero value with currency",
+        "placeholders": {
+            "currency": {
+                "type": "String",
+                "description": "Currency symbol"
+            }
+        }
+    },
+    "settings": "Configuración",
+    "openSourceLicenses": "Licencias de código abierto",
+    "appNameAndVersion": "PowerBill v{version}",
+    "@appNameAndVersion": {
+        "description": "App name and version",
+        "placeholders": {
+            "version": {
+                "type": "String",
+                "description": "App version"
+            }
+        }
+    },
+    "authors": "\u00A9 2025 PowerBill. Todos los derechos reservados.",
+    "detailBrief": "PowerBill es una aplicación de gestión de facturas de energía que permite a los usuarios rastrear y administrar sus facturas de energía de manera eficiente.\nCon una interfaz fácil de usar",
+
+    "language":"Idioma",
+    "@language": {
+        "description": "The language message"
+    },
+    "usa": "USA",
+    "italy": "Italy",
+    "spain": "Spain",
+    "germany": "Germany",
+    "france": "France",
+    "portugal": "Portugal",
+    "russia": "Russia",
+    "japan": "Japan",
+    "china": "China",
+    "korea": "Korea",
+    "india": "India",
+    "brazil": "Brazil",
+    "mexico": "Mexico",
+    "argentina": "Argentina",
+    "chile": "Chile",
+    "colombia": "Colombia",
+    "peru": "Peru",
+    "venezuela": "Venezuela",
+    "ecuador": "Ecuador",
+    "bolivia": "Bolivia",
+    "paraguay": "Paraguay",
+    "uruguay": "Uruguay",
+    "costaRica": "Costa Rica",
+    "panama": "Panama",
+    "nicaragua": "Nicaragua",
+    "honduras": "Honduras",
+    "elSalvador": "El Salvador",
+    "guatemala": "Guatemala",
+    "belize": "Belize",
+    "cuba": "Cuba",
+    "dominicanRepublic": "Dom. Rep.",
+    "puertoRico": "P. Rico",
+    "haiti": "Haiti",
+    "jamaica": "Jamaica",
+    "bahamas": "Bahamas",
+    "barbados": "Barbados",
+    "trinidadAndTobago": "Tr & Tob",
+    "guyana": "Guyana",
+    "suriname": "Suriname",
+    "sweden": "Sweden",
+    "norway": "Norway",
+    "denmark": "Denmark",
+    "finland": "Finland",
+    "iceland": "Iceland",
+    "turkey": "Turkey",
+    "netehrlands": "Netherlands",
+    "belgium": "Belgium",
+    "switzerland": "Switzerland",
+    "poland": "Poland",
+    "canada": "Canada",
+    "thailand": "Thailand",
+    "vietnam": "Vietnam",
+    "southKorea": "South Korea",
+    "taiwan": "Taiwan",
+    "indonesia": "Indonesia",
+    "netherlands": "Netherlands",
+    "changeLanguage": "Cambiar idioma",
+    "selectLanguage": "Seleccionar idioma"
+}

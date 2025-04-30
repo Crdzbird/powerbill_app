@@ -36,7 +36,7 @@ final class OnesignalCubit extends Cubit<OnesignalState> {
         return emit(const OnesignalGranted());
       }
       emit(const OnesignalDenied());
-    } catch (e) {
+    } on Exception catch (e) {
       emit(OnesignalError(e.toString()));
     }
   }

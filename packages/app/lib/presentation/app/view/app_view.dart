@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:power_bill/models/extensions/build_context_extension.dart';
 import 'package:power_bill/presentation/app/utils/locale_resolution.dart';
 import 'package:power_bill/presentation/app/utils/platform_scroll_behavior.dart';
 import 'package:power_bill/presentation/l10n/arb/app_localizations.dart';
 import 'package:power_bill/presentation/router/powerbill_router.dart';
+import 'package:power_bill/presentation/settings/cubit/language/bloc/language_cubit.dart';
 
 class AppView extends StatelessWidget {
-  const AppView({super.key});
+  AppView({super.key, GoRouter? router})
+    : pbRouter = router ?? PowerbillRouter().router;
+  final GoRouter pbRouter;
 
   @override
   Widget build(BuildContext context) {
@@ -16,8 +21,9 @@ class AppView extends StatelessWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       localeListResolutionCallback: localeResolution,
+      locale: context.select((LanguageCubit cubit) => cubit.state),
       scrollBehavior: PlatformScrollBehavior(),
-      routerConfig: PowerbillRouter().router,
+      routerConfig: pbRouter,
     );
   }
 }

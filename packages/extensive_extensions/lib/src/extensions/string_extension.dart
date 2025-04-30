@@ -23,6 +23,17 @@ extension StringExtension on String {
     return Color.fromRGBO(red, green, blue, opacity);
   }
 
+  bool get isNumeric => double.tryParse(this) != null;
+
+  bool get isUpperCaseOrNumeric => this == toUpperCase() || isNumeric;
+
+  Locale get toLocale {
+    if (isEmpty) return const Locale('en');
+    final parts = split('_');
+    if (parts.length == 1) return Locale(parts[0]);
+    return Locale(parts[0], parts[1]);
+  }
+
   String buildUrl({
     Map<String, String> pathParams = const {},
     Map<String, String> queryParams = const {},

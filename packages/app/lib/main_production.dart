@@ -1,12 +1,17 @@
+import 'dart:io';
+
 import 'package:dart_envs/dart_envs.dart';
 import 'package:flutter/widgets.dart';
+import 'package:local_language/local_language.dart';
 import 'package:local_package_info/local_package_info.dart';
 import 'package:local_powerbill/local_powerbill.dart';
+import 'package:local_preferences/local_preferences.dart';
 import 'package:onesignal_notify/onesignal_notify.dart';
 import 'package:permission_request/permission_request.dart';
 import 'package:power_bill/bootstrap.dart';
 import 'package:power_bill/presentation/app/screen/app_screen.dart';
 import 'package:power_bill/presentation/dashboard/timer/local_timer.dart';
+import 'package:power_bill/presentation/settings/cubit/language/bloc/language_cubit.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
 
@@ -15,6 +20,9 @@ Future<void> main() async {
   final result = await Future.wait([
     $FloorDatabaseApp.databaseBuilder(DartEnvs().databaseName).build(),
     PackageInfo.fromPlatform(),
+    SharedPreferencesWithCache.create(
+      cacheOptions: const SharedPreferencesWithCacheOptions(),
+    ),
   ]);
   final devicePermissionDatasource = DevicePermission();
   final onesignalNotify = OnesignalNotify();
@@ -24,6 +32,15 @@ Future<void> main() async {
     powerbillApiClient: powerbillApiClient,
     powerbillDao: (result[0] as DatabaseApp).powerbillDao,
   );
+  final preferencesDatasource = Preferences(
+    result[2] as SharedPreferencesWithCache,
+    SharedPreferencesAsync(),
+  );
+  final languageLocalizationDatasource = LanguageLocalization(
+    preferencesDatasource,
+  );
+  final languageCubit = LanguageCubit(languageLocalizationDatasource)
+    ..initLanguage(Platform.localeName.split('_')[0]);
   final localTimer = LocalTimer();
   await bootstrap(
     () => AppScreen(
@@ -34,6 +51,9 @@ Future<void> main() async {
       devicePermissionDatasource: devicePermissionDatasource,
       localTimerDatasource: localTimer,
       localPackageInfoDatasource: localPackageInfo,
+      preferencesDatasource: preferencesDatasource,
+      languageLocalizationDatasource: languageLocalizationDatasource,
+      languageCubit: languageCubit,
     ),
   );
 }

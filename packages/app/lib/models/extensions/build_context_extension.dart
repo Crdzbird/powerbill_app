@@ -1,18 +1,29 @@
+import 'dart:async';
+import 'dart:ui';
+
+import 'package:extensive_extensions/extensive_extensions.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 extension BuildContextExtension on BuildContext {
+  Map<String, Completer<Object?>> get _keys => <String, Completer<Object?>>{};
+
   ThemeData get theme => Theme.of(this);
 
   TextTheme get textTheme => Theme.of(this).textTheme;
 
   ColorScheme get colorScheme => Theme.of(this).colorScheme;
 
+  Locale get locale => Localizations.localeOf(this);
+
   double get width => MediaQuery.sizeOf(this).width;
 
   double get height => MediaQuery.sizeOf(this).height;
 
   Orientation get orientation => MediaQuery.orientationOf(this);
+
+  MaterialLocalizations get materialLocalizations =>
+      MaterialLocalizations.of(this);
 
   bool get isPortrait => orientation == Orientation.portrait;
   bool get isLandscape => orientation == Orientation.landscape;
@@ -36,4 +47,47 @@ extension BuildContextExtension on BuildContext {
       ),
     ),
   );
+
+  Future<Object?> showSheet(
+    Key key, {
+    required Widget child,
+    bool canPop = true,
+    bool useNestedNavigation = false,
+    bool isScrollControlled = true,
+    bool useRootNavigator = true,
+    bool showDragHandle = false,
+    bool enableDrag = true,
+    bool useSafeArea = true,
+    double elevation = 0,
+    BoxConstraints? constraints,
+  }) {
+    if (_keys.containsKey('${key.hashCode}')) {
+      return _keys[key.toStringHashCode]!.future;
+    }
+    _keys[key.toStringHashCode] = Completer<Object?>();
+    return showModalBottomSheet<Object?>(
+      context: this,
+      useRootNavigator: useRootNavigator,
+      isScrollControlled: isScrollControlled,
+      isDismissible: canPop,
+      elevation: elevation,
+      showDragHandle: showDragHandle,
+      enableDrag: enableDrag,
+      useSafeArea: useSafeArea,
+      constraints: constraints,
+      backgroundColor: theme.colorScheme.surface,
+      barrierLabel: materialLocalizations.modalBarrierDismissLabel,
+      builder: (bContext) {
+        return PopScope(
+          onPopInvokedWithResult:
+              (didPop, result) => _keys.remove(key.toStringHashCode),
+          canPop: canPop,
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
+            child: SafeArea(top: false, child: child),
+          ),
+        );
+      },
+    );
+  }
 }

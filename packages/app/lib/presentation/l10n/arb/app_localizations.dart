@@ -95,68 +95,436 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
+    Locale('en', 'EN'),
     Locale('es'),
+    Locale('es', 'ES'),
   ];
 
   /// No description provided for @powerbill.
   ///
-  /// In en, this message translates to:
+  /// In en_EN, this message translates to:
   /// **'PowerBill'**
   String get powerbill;
 
   /// Current day
   ///
-  /// In en, this message translates to:
+  /// In en_EN, this message translates to:
   /// **'{today}'**
   String today(DateTime today);
 
   /// Current day
   ///
-  /// In en, this message translates to:
+  /// In en_EN, this message translates to:
   /// **'{today}'**
   String dayWithTime(DateTime today);
 
   /// Cost of the item including tax
   ///
-  /// In en, this message translates to:
+  /// In en_EN, this message translates to:
   /// **'{cost} {currency} (incl. tax)'**
   String costWithTax(double cost, String currency);
 
   /// Cost of the item excluding tax
   ///
-  /// In en, this message translates to:
+  /// In en_EN, this message translates to:
   /// **'{cost} {currency} (excl. tax)'**
   String costWithTaxExempt(double cost, String currency);
 
   /// Time range
   ///
-  /// In en, this message translates to:
+  /// In en_EN, this message translates to:
   /// **'from {from} to {to}'**
   String from(DateTime from, DateTime to);
 
   /// Zero value with currency
   ///
-  /// In en, this message translates to:
+  /// In en_EN, this message translates to:
   /// **'0.0000 {currency}'**
   String zero(String currency);
 
   /// No description provided for @settings.
   ///
-  /// In en, this message translates to:
+  /// In en_EN, this message translates to:
   /// **'Settings'**
   String get settings;
 
   /// No description provided for @openSourceLicenses.
   ///
-  /// In en, this message translates to:
+  /// In en_EN, this message translates to:
   /// **'Open Source Licenses'**
   String get openSourceLicenses;
 
   /// App name and version
   ///
-  /// In en, this message translates to:
+  /// In en_EN, this message translates to:
   /// **'PowerBill v{version}'**
   String appNameAndVersion(String version);
+
+  /// No description provided for @authors.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'© 2025 PowerBill. All rights reserved.'**
+  String get authors;
+
+  /// No description provided for @detailBrief.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'PowerBill is a powerful tool for managing and analyzing your energy consumption. It provides detailed insights into your energy usage patterns, helping you make informed decisions about your energy consumption.'**
+  String get detailBrief;
+
+  /// The language message
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @usa.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'USA'**
+  String get usa;
+
+  /// No description provided for @italy.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Italy'**
+  String get italy;
+
+  /// No description provided for @spain.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Spain'**
+  String get spain;
+
+  /// No description provided for @germany.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Germany'**
+  String get germany;
+
+  /// No description provided for @france.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'France'**
+  String get france;
+
+  /// No description provided for @portugal.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Portugal'**
+  String get portugal;
+
+  /// No description provided for @russia.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Russia'**
+  String get russia;
+
+  /// No description provided for @japan.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Japan'**
+  String get japan;
+
+  /// No description provided for @china.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'China'**
+  String get china;
+
+  /// No description provided for @korea.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Korea'**
+  String get korea;
+
+  /// No description provided for @india.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'India'**
+  String get india;
+
+  /// No description provided for @brazil.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Brazil'**
+  String get brazil;
+
+  /// No description provided for @mexico.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Mexico'**
+  String get mexico;
+
+  /// No description provided for @argentina.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Argentina'**
+  String get argentina;
+
+  /// No description provided for @chile.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Chile'**
+  String get chile;
+
+  /// No description provided for @colombia.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Colombia'**
+  String get colombia;
+
+  /// No description provided for @peru.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Peru'**
+  String get peru;
+
+  /// No description provided for @venezuela.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Venezuela'**
+  String get venezuela;
+
+  /// No description provided for @ecuador.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Ecuador'**
+  String get ecuador;
+
+  /// No description provided for @bolivia.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Bolivia'**
+  String get bolivia;
+
+  /// No description provided for @paraguay.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Paraguay'**
+  String get paraguay;
+
+  /// No description provided for @uruguay.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Uruguay'**
+  String get uruguay;
+
+  /// No description provided for @costaRica.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Costa Rica'**
+  String get costaRica;
+
+  /// No description provided for @panama.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Panama'**
+  String get panama;
+
+  /// No description provided for @nicaragua.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Nicaragua'**
+  String get nicaragua;
+
+  /// No description provided for @honduras.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Honduras'**
+  String get honduras;
+
+  /// No description provided for @elSalvador.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'El Salvador'**
+  String get elSalvador;
+
+  /// No description provided for @guatemala.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Guatemala'**
+  String get guatemala;
+
+  /// No description provided for @belize.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Belize'**
+  String get belize;
+
+  /// No description provided for @cuba.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Cuba'**
+  String get cuba;
+
+  /// No description provided for @dominicanRepublic.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Dom. Rep.'**
+  String get dominicanRepublic;
+
+  /// No description provided for @puertoRico.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'P. Rico'**
+  String get puertoRico;
+
+  /// No description provided for @haiti.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Haiti'**
+  String get haiti;
+
+  /// No description provided for @jamaica.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Jamaica'**
+  String get jamaica;
+
+  /// No description provided for @bahamas.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Bahamas'**
+  String get bahamas;
+
+  /// No description provided for @barbados.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Barbados'**
+  String get barbados;
+
+  /// No description provided for @trinidadAndTobago.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Tr & Tob'**
+  String get trinidadAndTobago;
+
+  /// No description provided for @guyana.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Guyana'**
+  String get guyana;
+
+  /// No description provided for @suriname.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Suriname'**
+  String get suriname;
+
+  /// No description provided for @sweden.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Sweden'**
+  String get sweden;
+
+  /// No description provided for @norway.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Norway'**
+  String get norway;
+
+  /// No description provided for @denmark.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Denmark'**
+  String get denmark;
+
+  /// No description provided for @finland.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Finland'**
+  String get finland;
+
+  /// No description provided for @iceland.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Iceland'**
+  String get iceland;
+
+  /// No description provided for @turkey.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Turkey'**
+  String get turkey;
+
+  /// No description provided for @netehrlands.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Netherlands'**
+  String get netehrlands;
+
+  /// No description provided for @belgium.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Belgium'**
+  String get belgium;
+
+  /// No description provided for @switzerland.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Switzerland'**
+  String get switzerland;
+
+  /// No description provided for @poland.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Poland'**
+  String get poland;
+
+  /// No description provided for @canada.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Canada'**
+  String get canada;
+
+  /// No description provided for @thailand.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Thailand'**
+  String get thailand;
+
+  /// No description provided for @vietnam.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Vietnam'**
+  String get vietnam;
+
+  /// No description provided for @southKorea.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'South Korea'**
+  String get southKorea;
+
+  /// No description provided for @taiwan.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Taiwan'**
+  String get taiwan;
+
+  /// No description provided for @indonesia.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Indonesia'**
+  String get indonesia;
+
+  /// No description provided for @netherlands.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Netherlands'**
+  String get netherlands;
+
+  /// No description provided for @changeLanguage.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Change language'**
+  String get changeLanguage;
+
+  /// No description provided for @selectLanguage.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Select language'**
+  String get selectLanguage;
 }
 
 class _AppLocalizationsDelegate
@@ -177,6 +545,26 @@ class _AppLocalizationsDelegate
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when language+country codes are specified.
+  switch (locale.languageCode) {
+    case 'en':
+      {
+        switch (locale.countryCode) {
+          case 'EN':
+            return AppLocalizationsEnEn();
+        }
+        break;
+      }
+    case 'es':
+      {
+        switch (locale.countryCode) {
+          case 'ES':
+            return AppLocalizationsEsEs();
+        }
+        break;
+      }
+  }
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
     case 'en':

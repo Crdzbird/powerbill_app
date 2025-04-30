@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 enum KeyEnum {
+  daltonismKey(Key('daltonism')),
   languageKey(Key('language')),
   themeKey(Key('theme')),
   fontKey(Key('font')),

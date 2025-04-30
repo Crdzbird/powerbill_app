@@ -5,6 +5,8 @@ import 'package:extensive_extensions/extensive_extensions.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:power_bill/models/extensions/color_scheme_extension.dart';
+import 'package:power_bill/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
 import 'package:power_bill/presentation/settings/cubit/font/font_cubit.dart';
 
 extension BuildContextExtension on BuildContext {
@@ -42,7 +44,12 @@ extension BuildContextExtension on BuildContext {
     ThemeData(
       useMaterial3: true,
       fontFamily: select((FontCubit cubit) => cubit.state).font,
-      colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: Colors.blue,
+      ).colorBlindnessColorScheme(
+        select((DaltonismCubit cubit) => cubit.state),
+        seed: Colors.blue,
+      ),
     ),
     ThemeData(
       useMaterial3: true,
@@ -50,6 +57,9 @@ extension BuildContextExtension on BuildContext {
       colorScheme: ColorScheme.fromSeed(
         brightness: Brightness.dark,
         seedColor: Colors.blue,
+      ).colorBlindnessColorScheme(
+        select((DaltonismCubit cubit) => cubit.state),
+        seed: Colors.blue,
       ),
     ),
   );

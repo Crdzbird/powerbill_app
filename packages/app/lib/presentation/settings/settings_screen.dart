@@ -3,6 +3,8 @@ import 'package:power_bill/models/enums/image_enum.dart';
 import 'package:power_bill/models/enums/key_enum.dart';
 import 'package:power_bill/models/extensions/build_context_extension.dart';
 import 'package:power_bill/presentation/l10n/l10n.dart';
+import 'package:power_bill/presentation/settings/cubit/daltonism/widget/daltonism_bottomsheet.dart';
+import 'package:power_bill/presentation/settings/cubit/daltonism/widget/daltonism_chip.dart';
 import 'package:power_bill/presentation/settings/cubit/font/widget/font_bottomsheet.dart';
 import 'package:power_bill/presentation/settings/cubit/font/widget/font_chip.dart';
 import 'package:power_bill/presentation/settings/widgets/language/language_bottomsheet.dart';
@@ -74,6 +76,19 @@ class SettingsScreen extends StatelessWidget {
                     isScrollControlled: false,
                     KeyEnum.themeKey.key,
                     child: const ThemeBottomSheet(),
+                  ),
+            ),
+            PlatformTile(
+              title: Text(
+                context.l10n.colorBlindness,
+                style: context.textTheme.bodyMedium,
+              ),
+              trailing: const DaltonismChip(),
+              onTap:
+                  () => context.showSheet(
+                    isScrollControlled: false,
+                    KeyEnum.daltonismKey.key,
+                    child: const DaltonismBottomSheet(),
                   ),
             ),
             PlatformTile(

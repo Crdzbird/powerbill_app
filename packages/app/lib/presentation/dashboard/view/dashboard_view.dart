@@ -1,14 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:power_bill/enums/lottie_enum.dart';
 import 'package:power_bill/presentation/dashboard/cubit/powerbill_cubit.dart';
+import 'package:power_bill/presentation/dashboard/view/responsive/responsive_dashboard.dart';
 import 'package:power_bill/presentation/dashboard/widget_builder/date_builder.dart';
-import 'package:power_bill/presentation/dashboard/widget_builder/text_amount_no_tax_builder.dart';
-import 'package:power_bill/presentation/dashboard/widget_builder/text_amount_tax_builder.dart';
-import 'package:power_bill/presentation/dashboard/widget_builder/time_period_builder.dart';
 import 'package:power_bill/presentation/dashboard/widgets/date_timer.dart';
 import 'package:power_bill/presentation/dashboard/widgets/icon_button.dart';
-import 'package:power_bill/presentation/dashboard/widgets/lottie_loader.dart';
 import 'package:power_bill/presentation/l10n/l10n.dart';
 
 class DashboardView extends StatelessWidget {
@@ -40,15 +36,7 @@ class DashboardView extends StatelessWidget {
           ),
         ],
       ),
-      body: const Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          TextAmountNoTaxBuilder(),
-          TextAmountTaxBuilder(),
-          LoattieLoader(LottieEnum.lightbulb, loop: true),
-          TimePeriodBuilder(),
-        ],
-      ),
+      body: const ResponsiveDashboard(),
     );
   }
 }

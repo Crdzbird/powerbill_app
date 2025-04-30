@@ -13,6 +13,7 @@ workspace:
   - packages/local_powerbill
   - packages/remote_powerbill
   - packages/powerbill_repository
+  - packages/local_package_info
 
 dependencies:
   equatable: ^2.0.7

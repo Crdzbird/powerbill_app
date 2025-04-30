@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:power_bill/presentation/dashboard/screen/dashboard_screen.dart';
 import 'package:power_bill/presentation/router/constants_router.dart';
 import 'package:power_bill/presentation/router/powerbill_screen_enum.dart';
+import 'package:power_bill/presentation/settings/settings_screen.dart';
 import 'package:power_bill/presentation/splash/screen/splash_screen.dart';
 
 class PowerbillRouter {
@@ -19,6 +20,14 @@ class PowerbillRouter {
         path: PowerbillScreenEnum.dashboard.path,
         name: PowerbillScreenEnum.dashboard.name,
         builder: (_, __) => const DashboardScreen(),
+        routes: [
+          GoRoute(
+            parentNavigatorKey: ConstantsRouter.rootNavigatorKey,
+            path: PowerbillScreenEnum.settings.getSegments(1),
+            name: PowerbillScreenEnum.settings.getSegments(1),
+            builder: (_, __) => const SettingsScreen(),
+          ),
+        ],
       ),
     ],
   );

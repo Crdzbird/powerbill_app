@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:power_bill/presentation/extensions/build_context_extension.dart';
+import 'package:power_bill/models/extensions/build_context_extension.dart';
 
 class IconButtonWidget extends StatelessWidget {
   const IconButtonWidget({

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:power_bill/enums/image_enum.dart';
-import 'package:power_bill/presentation/extensions/build_context_extension.dart';
-import 'package:power_bill/presentation/extensions/widget_extension.dart';
+import 'package:power_bill/models/enums/image_enum.dart';
+import 'package:power_bill/models/extensions/build_context_extension.dart';
+import 'package:power_bill/models/extensions/widget_extension.dart';
 
 class AssetImageWidget extends StatelessWidget {
   const AssetImageWidget(

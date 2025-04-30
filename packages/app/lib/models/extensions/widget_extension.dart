@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:power_bill/presentation/extensions/build_context_extension.dart';
+import 'package:power_bill/models/extensions/build_context_extension.dart';
 import 'package:shimmer/shimmer.dart';
 
 extension WidgetExtension on Widget {

@@ -145,6 +145,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get settings;
+
+  /// No description provided for @openSourceLicenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Source Licenses'**
+  String get openSourceLicenses;
+
+  /// App name and version
+  ///
+  /// In en, this message translates to:
+  /// **'PowerBill v{version}'**
+  String appNameAndVersion(String version);
 }
 
 class _AppLocalizationsDelegate

@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:local_package_info/local_package_info.dart';
 import 'package:local_powerbill/local_powerbill.dart';
 import 'package:onesignal_notify/onesignal_notify.dart';
 import 'package:permission_request/permission_request.dart';
@@ -16,13 +17,15 @@ class AppScreen extends StatelessWidget {
     required PowerbillRepository powerbillRepository,
     required DevicePermissionDatasource devicePermissionDatasource,
     required LocalTimerDatasource localTimerDatasource,
+    required LocalPackageInfoDatasource localPackageInfoDatasource,
     super.key,
   }) : _powerbillApiClientDatasource = powerbillApiClientDatasource,
        _powerbillDao = powerbillDao,
        _oneSignalNotifyDatasource = oneSignalNotifyDatasource,
        _powerbillRepository = powerbillRepository,
        _devicePermissionDatasource = devicePermissionDatasource,
-       _localTimerDatasource = localTimerDatasource;
+       _localTimerDatasource = localTimerDatasource,
+       _localPackageInfoDatasource = localPackageInfoDatasource;
 
   final PowerbillApiClientDatasource _powerbillApiClientDatasource;
   final PowerbillDao _powerbillDao;
@@ -30,6 +33,7 @@ class AppScreen extends StatelessWidget {
   final PowerbillRepository _powerbillRepository;
   final DevicePermissionDatasource _devicePermissionDatasource;
   final LocalTimerDatasource _localTimerDatasource;
+  final LocalPackageInfoDatasource _localPackageInfoDatasource;
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +45,7 @@ class AppScreen extends StatelessWidget {
         RepositoryProvider.value(value: _powerbillRepository),
         RepositoryProvider.value(value: _devicePermissionDatasource),
         RepositoryProvider.value(value: _localTimerDatasource),
+        RepositoryProvider.value(value: _localPackageInfoDatasource),
       ],
       child: const AppView(),
     );

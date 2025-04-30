@@ -83,5 +83,17 @@
             }
         }
     },
-    "settings": "Settings"
+    "settings": "Settings",
+    "openSourceLicenses": "Open Source Licenses",
+    "appNameAndVersion": "PowerBill v{version}",
+    "@appNameAndVersion": {
+        "description": "App name and version",
+        "placeholders": {
+            "version": {
+                "type": "String",
+                "description": "App version"
+            }
+        }
+    }
+
 }

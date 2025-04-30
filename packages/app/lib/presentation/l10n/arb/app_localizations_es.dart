@@ -73,4 +73,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settings => 'Configuración';
+
+  @override
+  String get openSourceLicenses => 'Licencias de código abierto';
+
+  @override
+  String appNameAndVersion(String version) {
+    return 'PowerBill v$version';
+  }
 }

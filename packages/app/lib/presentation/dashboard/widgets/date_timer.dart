@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:power_bill/models/extensions/build_context_extension.dart';
+import 'package:power_bill/models/extensions/widget_extension.dart';
 import 'package:power_bill/presentation/dashboard/timer/local_timer.dart';
-import 'package:power_bill/presentation/extensions/build_context_extension.dart';
-import 'package:power_bill/presentation/extensions/widget_extension.dart';
 import 'package:power_bill/presentation/l10n/l10n.dart';
 
 class DateTimer extends StatelessWidget {

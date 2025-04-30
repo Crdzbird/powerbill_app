@@ -1,6 +1,7 @@
 enum PowerbillScreenEnum {
   splash('/'),
-  dashboard('/dashboard');
+  dashboard('/dashboard'),
+  settings('/dashboard/settings');
 
   const PowerbillScreenEnum(this.path);
   final String path;

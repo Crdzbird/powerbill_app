@@ -4,11 +4,13 @@ import 'package:local_language/local_language.dart';
 import 'package:local_package_info/local_package_info.dart';
 import 'package:local_powerbill/local_powerbill.dart';
 import 'package:local_preferences/local_preferences.dart';
+import 'package:local_theme/local_theme.dart';
 import 'package:onesignal_notify/onesignal_notify.dart';
 import 'package:permission_request/permission_request.dart';
 import 'package:power_bill/presentation/app/view/app_view.dart';
 import 'package:power_bill/presentation/dashboard/timer/local_timer.dart';
-import 'package:power_bill/presentation/settings/cubit/language/bloc/language_cubit.dart';
+import 'package:power_bill/presentation/settings/cubit/language/language_cubit.dart';
+import 'package:power_bill/presentation/settings/cubit/theme/theme_cubit.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
 
@@ -23,7 +25,9 @@ class AppScreen extends StatelessWidget {
     required LocalPackageInfoDatasource localPackageInfoDatasource,
     required PreferencesDataSource preferencesDatasource,
     required LanguageLocalizationDatasource languageLocalizationDatasource,
+    required LocalThemeDatasource localThemeDatasource,
     required LanguageCubit languageCubit,
+    required ThemeCubit themeCubit,
     super.key,
   }) : _powerbillApiClientDatasource = powerbillApiClientDatasource,
        _powerbillDao = powerbillDao,
@@ -34,7 +38,9 @@ class AppScreen extends StatelessWidget {
        _localPackageInfoDatasource = localPackageInfoDatasource,
        _preferencesDatasource = preferencesDatasource,
        _languageLocalizationDatasource = languageLocalizationDatasource,
-       _languageCubit = languageCubit;
+       _localThemeDatasource = localThemeDatasource,
+       _languageCubit = languageCubit,
+       _themeCubit = themeCubit;
 
   final PowerbillApiClientDatasource _powerbillApiClientDatasource;
   final PowerbillDao _powerbillDao;
@@ -45,7 +51,9 @@ class AppScreen extends StatelessWidget {
   final LocalPackageInfoDatasource _localPackageInfoDatasource;
   final PreferencesDataSource _preferencesDatasource;
   final LanguageLocalizationDatasource _languageLocalizationDatasource;
+  final LocalThemeDatasource _localThemeDatasource;
   final LanguageCubit _languageCubit;
+  final ThemeCubit _themeCubit;
 
   @override
   Widget build(BuildContext context) {
@@ -60,8 +68,15 @@ class AppScreen extends StatelessWidget {
         RepositoryProvider.value(value: _localPackageInfoDatasource),
         RepositoryProvider.value(value: _preferencesDatasource),
         RepositoryProvider.value(value: _languageLocalizationDatasource),
+        RepositoryProvider.value(value: _localThemeDatasource),
       ],
-      child: BlocProvider.value(value: _languageCubit, child: AppView()),
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: _languageCubit),
+          BlocProvider.value(value: _themeCubit),
+        ],
+        child: AppView(),
+      ),
     );
   }
 }

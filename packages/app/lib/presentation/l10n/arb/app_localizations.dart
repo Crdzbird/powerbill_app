@@ -525,6 +525,156 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Select language'**
   String get selectLanguage;
+
+  /// No description provided for @theme.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Theme'**
+  String get theme;
+
+  /// No description provided for @changeTheme.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Change theme'**
+  String get changeTheme;
+
+  /// No description provided for @selectTheme.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Select theme'**
+  String get selectTheme;
+
+  /// No description provided for @font.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Font'**
+  String get font;
+
+  /// No description provided for @changeFont.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Change font'**
+  String get changeFont;
+
+  /// No description provided for @selectFont.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Select font'**
+  String get selectFont;
+
+  /// No description provided for @colorBlindness.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Color blindness mode'**
+  String get colorBlindness;
+
+  /// No description provided for @selectColorBlindness.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Select color blindness mode'**
+  String get selectColorBlindness;
+
+  /// No description provided for @changeColorBlindness.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Change color blindness mode'**
+  String get changeColorBlindness;
+
+  /// No description provided for @color.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Color'**
+  String get color;
+
+  /// No description provided for @changeColor.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Change color'**
+  String get changeColor;
+
+  /// No description provided for @selectColor.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Select color'**
+  String get selectColor;
+
+  /// No description provided for @none.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'None'**
+  String get none;
+
+  /// No description provided for @protanopia.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Protanopia'**
+  String get protanopia;
+
+  /// No description provided for @deuteranopia.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Deuteranopia'**
+  String get deuteranopia;
+
+  /// No description provided for @tritanopia.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Tritanopia'**
+  String get tritanopia;
+
+  /// No description provided for @achromatopsia.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Achromatopsia'**
+  String get achromatopsia;
+
+  /// No description provided for @achromatomaly.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Achromatomaly'**
+  String get achromatomaly;
+
+  /// No description provided for @tritanomaly.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Tritanomaly'**
+  String get tritanomaly;
+
+  /// No description provided for @deuteranomaly.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Deuteranomaly'**
+  String get deuteranomaly;
+
+  /// No description provided for @protanomaly.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Protanomaly'**
+  String get protanomaly;
+
+  /// No description provided for @kansas.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Kansas'**
+  String get kansas;
+
+  /// No description provided for @polar.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Polar'**
+  String get polar;
+
+  /// No description provided for @segoeUI.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Segoe UI'**
+  String get segoeUI;
+
+  /// No description provided for @roboto.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Roboto'**
+  String get roboto;
 }
 
 class _AppLocalizationsDelegate

@@ -6,7 +6,8 @@ import 'package:power_bill/presentation/app/utils/locale_resolution.dart';
 import 'package:power_bill/presentation/app/utils/platform_scroll_behavior.dart';
 import 'package:power_bill/presentation/l10n/arb/app_localizations.dart';
 import 'package:power_bill/presentation/router/powerbill_router.dart';
-import 'package:power_bill/presentation/settings/cubit/language/bloc/language_cubit.dart';
+import 'package:power_bill/presentation/settings/cubit/language/language_cubit.dart';
+import 'package:power_bill/presentation/settings/cubit/theme/theme_cubit.dart';
 
 class AppView extends StatelessWidget {
   AppView({super.key, GoRouter? router})
@@ -18,6 +19,7 @@ class AppView extends StatelessWidget {
     return MaterialApp.router(
       theme: context.themeModes.$1,
       darkTheme: context.themeModes.$2,
+      themeMode: context.select((ThemeCubit cubit) => cubit.state),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       localeListResolutionCallback: localeResolution,

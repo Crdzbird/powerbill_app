@@ -2,3 +2,4 @@
 library;
 
 export 'src/extensions/extensions.dart';
+export 'src/transformer/duplicate_transformer.dart';

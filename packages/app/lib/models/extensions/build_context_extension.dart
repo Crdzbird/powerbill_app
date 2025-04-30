@@ -22,6 +22,8 @@ extension BuildContextExtension on BuildContext {
 
   Orientation get orientation => MediaQuery.orientationOf(this);
 
+  Brightness get brightness => Theme.of(this).brightness;
+
   MaterialLocalizations get materialLocalizations =>
       MaterialLocalizations.of(this);
 

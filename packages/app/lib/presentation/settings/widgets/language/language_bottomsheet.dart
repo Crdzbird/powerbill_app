@@ -5,8 +5,9 @@ import 'package:power_bill/models/extensions/build_context_extension.dart';
 import 'package:power_bill/models/extensions/locale_list_extension.dart';
 import 'package:power_bill/presentation/l10n/arb/app_localizations.dart';
 import 'package:power_bill/presentation/l10n/l10n.dart';
-import 'package:power_bill/presentation/settings/cubit/language/bloc/language_cubit.dart';
-import 'package:power_bill/presentation/settings/cubit/language/language.listview.widget.dart';
+import 'package:power_bill/presentation/settings/cubit/language/language_cubit.dart';
+import 'package:power_bill/presentation/settings/widgets/language/language_listview.dart';
+import 'package:power_bill/presentation/widgets/platform_sliver_appbar.dart';
 
 class LanguageBottomSheet extends StatefulWidget {
   const LanguageBottomSheet({super.key});
@@ -24,14 +25,13 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
         Flexible(
           child: CustomScrollView(
             slivers: [
-              SliverAppBar(
-                title: Text(context.l10n.selectLanguage),
-                centerTitle: true,
-                floating: true,
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+              PlatformSliverAppbar(
+                title: Text(
+                  context.l10n.selectLanguage,
+                  style: context.textTheme.headlineMedium,
                 ),
-                snap: true,
+                centerTitle: true,
+                stretch: true,
               ),
               LanguageListViewWidget(
                 languages: AppLocalizations.supportedLocales.toLocaleEnumList,
@@ -45,11 +45,14 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
           ),
         ),
         TextButton(
-          onPressed: () {
-            context.read<LanguageCubit>().changeLanguage(
-              curentSelection!.locale.$1,
-            );
-          },
+          onPressed:
+              curentSelection != null
+                  ? () {
+                    context.read<LanguageCubit>().changeLanguage(
+                      curentSelection!.locale.$1,
+                    );
+                  }
+                  : null,
           child: Text(context.l10n.changeLanguage),
         ),
       ],

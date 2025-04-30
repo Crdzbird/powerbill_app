@@ -265,6 +265,81 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get selectLanguage => 'Seleccionar idioma';
+
+  @override
+  String get theme => 'Tema';
+
+  @override
+  String get changeTheme => 'Cambiar tema';
+
+  @override
+  String get selectTheme => 'Seleccionar tema';
+
+  @override
+  String get font => 'Fuente';
+
+  @override
+  String get changeFont => 'Cambiar fuente';
+
+  @override
+  String get selectFont => 'Seleccionar fuente';
+
+  @override
+  String get colorBlindness => 'Modo de daltonismo';
+
+  @override
+  String get selectColorBlindness => 'Seleccionar modo de daltonismo';
+
+  @override
+  String get changeColorBlindness => 'Cambiar modo de daltonismo';
+
+  @override
+  String get color => 'Color';
+
+  @override
+  String get changeColor => 'Cambiar color';
+
+  @override
+  String get selectColor => 'Seleccionar color';
+
+  @override
+  String get none => 'Ninguno';
+
+  @override
+  String get protanopia => 'Protanopia';
+
+  @override
+  String get deuteranopia => 'Deuteranopia';
+
+  @override
+  String get tritanopia => 'Tritanopia';
+
+  @override
+  String get achromatopsia => 'Achromatopsia';
+
+  @override
+  String get achromatomaly => 'Achromatomaly';
+
+  @override
+  String get tritanomaly => 'Tritanomaly';
+
+  @override
+  String get deuteranomaly => 'Deuteranomaly';
+
+  @override
+  String get protanomaly => 'Protanomaly';
+
+  @override
+  String get kansas => 'Kansas';
+
+  @override
+  String get polar => 'Polar';
+
+  @override
+  String get segoeUI => 'Segoe UI';
+
+  @override
+  String get roboto => 'Roboto';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -528,4 +603,79 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get selectLanguage => 'Seleccionar idioma';
+
+  @override
+  String get theme => 'Tema';
+
+  @override
+  String get changeTheme => 'Cambiar tema';
+
+  @override
+  String get selectTheme => 'Seleccionar tema';
+
+  @override
+  String get font => 'Fuente';
+
+  @override
+  String get changeFont => 'Cambiar fuente';
+
+  @override
+  String get selectFont => 'Seleccionar fuente';
+
+  @override
+  String get colorBlindness => 'Modo de daltonismo';
+
+  @override
+  String get selectColorBlindness => 'Seleccionar modo de daltonismo';
+
+  @override
+  String get changeColorBlindness => 'Cambiar modo de daltonismo';
+
+  @override
+  String get color => 'Color';
+
+  @override
+  String get changeColor => 'Cambiar color';
+
+  @override
+  String get selectColor => 'Seleccionar color';
+
+  @override
+  String get none => 'Ninguno';
+
+  @override
+  String get protanopia => 'Protanopia';
+
+  @override
+  String get deuteranopia => 'Deuteranopia';
+
+  @override
+  String get tritanopia => 'Tritanopia';
+
+  @override
+  String get achromatopsia => 'Achromatopsia';
+
+  @override
+  String get achromatomaly => 'Achromatomaly';
+
+  @override
+  String get tritanomaly => 'Tritanomaly';
+
+  @override
+  String get deuteranomaly => 'Deuteranomaly';
+
+  @override
+  String get protanomaly => 'Protanomaly';
+
+  @override
+  String get kansas => 'Kansas';
+
+  @override
+  String get polar => 'Polar';
+
+  @override
+  String get segoeUI => 'Segoe UI';
+
+  @override
+  String get roboto => 'Roboto';
 }

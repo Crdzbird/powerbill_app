@@ -1,0 +1,56 @@
+import 'package:flutter/material.dart';
+import 'package:local_theme/local_theme.dart';
+import 'package:power_bill/models/extensions/build_context_extension.dart';
+import 'package:power_bill/presentation/widgets/platform_tile.dart';
+
+class ThemeListView extends StatefulWidget {
+  const ThemeListView({
+    super.key,
+    List<ThemeEnum> themes = const [],
+    ThemeEnum? selectedTheme,
+    ValueSetter<ThemeEnum>? onThemeSelected,
+  }) : _themes = themes,
+       _selectedTheme = selectedTheme,
+       _onThemeSelected = onThemeSelected;
+  final List<ThemeEnum> _themes;
+  final ThemeEnum? _selectedTheme;
+  final ValueSetter<ThemeEnum>? _onThemeSelected;
+
+  @override
+  State<ThemeListView> createState() => _ThemeListViewState();
+}
+
+class _ThemeListViewState extends State<ThemeListView> {
+  int selectedIndex = -1;
+  @override
+  void initState() {
+    super.initState();
+    if (widget._selectedTheme != null) {
+      selectedIndex = widget._themes.indexOf(widget._selectedTheme!);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SliverList.separated(
+      itemCount: widget._themes.length,
+      separatorBuilder: (context, index) => const SizedBox(height: 10),
+      itemBuilder: (sContext, index) {
+        return PlatformTile(
+          title: Text(
+            widget._themes[index].theme,
+            style: context.textTheme.titleMedium,
+          ),
+          trailing:
+              selectedIndex == index
+                  ? const Icon(Icons.check)
+                  : const SizedBox.shrink(),
+          onTap: () {
+            setState(() => selectedIndex = index);
+            widget._onThemeSelected?.call(widget._themes[index]);
+          },
+        );
+      },
+    );
+  }
+}

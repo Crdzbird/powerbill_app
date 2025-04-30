@@ -265,6 +265,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectLanguage => 'Select language';
+
+  @override
+  String get theme => 'Theme';
+
+  @override
+  String get changeTheme => 'Change theme';
+
+  @override
+  String get selectTheme => 'Select theme';
+
+  @override
+  String get font => 'Font';
+
+  @override
+  String get changeFont => 'Change font';
+
+  @override
+  String get selectFont => 'Select font';
+
+  @override
+  String get colorBlindness => 'Color blindness mode';
+
+  @override
+  String get selectColorBlindness => 'Select color blindness mode';
+
+  @override
+  String get changeColorBlindness => 'Change color blindness mode';
+
+  @override
+  String get color => 'Color';
+
+  @override
+  String get changeColor => 'Change color';
+
+  @override
+  String get selectColor => 'Select color';
+
+  @override
+  String get none => 'None';
+
+  @override
+  String get protanopia => 'Protanopia';
+
+  @override
+  String get deuteranopia => 'Deuteranopia';
+
+  @override
+  String get tritanopia => 'Tritanopia';
+
+  @override
+  String get achromatopsia => 'Achromatopsia';
+
+  @override
+  String get achromatomaly => 'Achromatomaly';
+
+  @override
+  String get tritanomaly => 'Tritanomaly';
+
+  @override
+  String get deuteranomaly => 'Deuteranomaly';
+
+  @override
+  String get protanomaly => 'Protanomaly';
+
+  @override
+  String get kansas => 'Kansas';
+
+  @override
+  String get polar => 'Polar';
+
+  @override
+  String get segoeUI => 'Segoe UI';
+
+  @override
+  String get roboto => 'Roboto';
 }
 
 /// The translations for English (`en_EN`).
@@ -528,4 +603,79 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get selectLanguage => 'Select language';
+
+  @override
+  String get theme => 'Theme';
+
+  @override
+  String get changeTheme => 'Change theme';
+
+  @override
+  String get selectTheme => 'Select theme';
+
+  @override
+  String get font => 'Font';
+
+  @override
+  String get changeFont => 'Change font';
+
+  @override
+  String get selectFont => 'Select font';
+
+  @override
+  String get colorBlindness => 'Color blindness mode';
+
+  @override
+  String get selectColorBlindness => 'Select color blindness mode';
+
+  @override
+  String get changeColorBlindness => 'Change color blindness mode';
+
+  @override
+  String get color => 'Color';
+
+  @override
+  String get changeColor => 'Change color';
+
+  @override
+  String get selectColor => 'Select color';
+
+  @override
+  String get none => 'None';
+
+  @override
+  String get protanopia => 'Protanopia';
+
+  @override
+  String get deuteranopia => 'Deuteranopia';
+
+  @override
+  String get tritanopia => 'Tritanopia';
+
+  @override
+  String get achromatopsia => 'Achromatopsia';
+
+  @override
+  String get achromatomaly => 'Achromatomaly';
+
+  @override
+  String get tritanomaly => 'Tritanomaly';
+
+  @override
+  String get deuteranomaly => 'Deuteranomaly';
+
+  @override
+  String get protanomaly => 'Protanomaly';
+
+  @override
+  String get kansas => 'Kansas';
+
+  @override
+  String get polar => 'Polar';
+
+  @override
+  String get segoeUI => 'Segoe UI';
+
+  @override
+  String get roboto => 'Roboto';
 }

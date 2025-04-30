@@ -3,8 +3,10 @@ import 'package:power_bill/models/enums/image_enum.dart';
 import 'package:power_bill/models/enums/key_enum.dart';
 import 'package:power_bill/models/extensions/build_context_extension.dart';
 import 'package:power_bill/presentation/l10n/l10n.dart';
-import 'package:power_bill/presentation/settings/cubit/language/language.chip.widget.dart';
-import 'package:power_bill/presentation/settings/cubit/language/widget/language.bottomsheet.widget.dart';
+import 'package:power_bill/presentation/settings/widgets/language/language_bottomsheet.dart';
+import 'package:power_bill/presentation/settings/widgets/language/language_chip.dart';
+import 'package:power_bill/presentation/settings/widgets/theme/theme_bottomsheet.dart';
+import 'package:power_bill/presentation/settings/widgets/theme/theme_chip.dart';
 import 'package:power_bill/presentation/settings/widgets/version_tile/builder/version_tile_builder.dart';
 import 'package:power_bill/presentation/splash/widgets/asset_image_widget.dart';
 import 'package:power_bill/presentation/widgets/platform_tile.dart';
@@ -26,8 +28,8 @@ class SettingsScreen extends StatelessWidget {
       ),
       body: SafeArea(
         child: Column(
+          spacing: 6,
           children: [
-            const SizedBox(height: 20),
             PlatformTile(
               onTap:
                   () => showLicensePage(
@@ -57,6 +59,19 @@ class SettingsScreen extends StatelessWidget {
                     isScrollControlled: false,
                     KeyEnum.languageKey.key,
                     child: const LanguageBottomSheet(),
+                  ),
+            ),
+            PlatformTile(
+              title: Text(
+                context.l10n.theme,
+                style: context.textTheme.bodyMedium,
+              ),
+              trailing: const ThemeChip(),
+              onTap:
+                  () => context.showSheet(
+                    isScrollControlled: false,
+                    KeyEnum.themeKey.key,
+                    child: const ThemeBottomSheet(),
                   ),
             ),
             const Spacer(),

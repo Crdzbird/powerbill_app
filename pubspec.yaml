@@ -17,6 +17,7 @@ workspace:
   - packages/local_language
   - packages/local_preferences
   - packages/local_theme
+  - packages/local_font
 
 dependencies:
   equatable: ^2.0.7

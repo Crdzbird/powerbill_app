@@ -20,6 +20,7 @@ dependencies:
     sdk: flutter
   go_router: ^15.1.1
   intl: ^0.19.0
+  local_font: ^0.1.0
   local_language: ^0.1.0
   local_package_info: ^0.1.0
   local_powerbill: ^0.1.0
@@ -45,4 +46,66 @@ flutter:
   assets:
     - assets/lottie/
     - assets/icons/
+    - assets/fonts/
+  fonts:
+    - family: Polar
+      fonts:
+        - asset: assets/fonts/polar/ftp_polar_black.ttf
+          weight: 900
+        - asset: assets/fonts/polar/ftp_polar_black.ttf
+          weight: 800
+        - asset: assets/fonts/polar/ftp_polar_bold.ttf
+          weight: 700
+        - asset: assets/fonts/polar/ftp_polar_semibold.ttf
+          weight: 600
+        - asset: assets/fonts/polar/ftp_polar_medium.ttf
+          weight: 500
+        - asset: assets/fonts/polar/ftp_polar_regular.ttf
+          weight: 400
+        - asset: assets/fonts/polar/ftp_polar_thin.ttf
+          weight: 300
+        - asset: assets/fonts/polar/ftp_polar_light.ttf
+          weight: 200
+        - asset: assets/fonts/polar/ftp_polar_thin.ttf
+          weight: 100
+    - family: Kansas
+      fonts:
+        - asset: assets/fonts/kansas/kansasnew_black.ttf
+          weight: 900
+        - asset: assets/fonts/kansas/kansasnew_black.ttf
+          weight: 800
+        - asset: assets/fonts/kansas/kansasnew_bold.ttf
+          weight: 700
+        - asset: assets/fonts/kansas/kansasnew_semibold.ttf
+          weight: 600
+        - asset: assets/fonts/kansas/kansasnew_medium.ttf
+          weight: 500
+        - asset: assets/fonts/kansas/kansasnew_regular.ttf
+          weight: 400
+        - asset: assets/fonts/kansas/kansasnew_thin.ttf
+          weight: 300
+        - asset: assets/fonts/kansas/kansasnew_light.ttf
+          weight: 200
+        - asset: assets/fonts/kansas/kansasnew_thin.ttf
+          weight: 100
+    - family: SegoeUI
+      fonts:
+        - asset: assets/fonts/segoe/segoe_ui_bold.ttf
+          weight: 900
+        - asset: assets/fonts/segoe/segoe_ui_bold.ttf
+          weight: 800
+        - asset: assets/fonts/segoe/segoe_ui_bold.ttf
+          weight: 700
+        - asset: assets/fonts/segoe/segoe_ui_bold.ttf
+          weight: 600
+        - asset: assets/fonts/segoe/segoe_ui_normal.ttf
+          weight: 500
+        - asset: assets/fonts/segoe/segoe_ui_normal.ttf
+          weight: 400
+        - asset: assets/fonts/segoe/segoe_ui_normal.ttf
+          weight: 300
+        - asset: assets/fonts/segoe/segoe_ui_normal.ttf
+          weight: 200
+        - asset: assets/fonts/segoe/segoe_ui_normal.ttf
+          weight: 100
   uses-material-design: true

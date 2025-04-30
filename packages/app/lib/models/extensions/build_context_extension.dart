@@ -4,6 +4,8 @@ import 'dart:ui';
 import 'package:extensive_extensions/extensive_extensions.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:power_bill/presentation/settings/cubit/font/font_cubit.dart';
 
 extension BuildContextExtension on BuildContext {
   Map<String, Completer<Object?>> get _keys => <String, Completer<Object?>>{};
@@ -39,10 +41,12 @@ extension BuildContextExtension on BuildContext {
   (ThemeData dayMode, ThemeData darkMode) get themeModes => (
     ThemeData(
       useMaterial3: true,
+      fontFamily: select((FontCubit cubit) => cubit.state).font,
       colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
     ),
     ThemeData(
       useMaterial3: true,
+      fontFamily: select((FontCubit cubit) => cubit.state).font,
       colorScheme: ColorScheme.fromSeed(
         brightness: Brightness.dark,
         seedColor: Colors.blue,

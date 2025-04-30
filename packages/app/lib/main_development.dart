@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:dart_envs/dart_envs.dart';
 import 'package:flutter/widgets.dart';
+import 'package:local_font/local_font.dart';
 import 'package:local_language/local_language.dart';
 import 'package:local_package_info/local_package_info.dart';
 import 'package:local_powerbill/local_powerbill.dart';
@@ -12,6 +13,7 @@ import 'package:permission_request/permission_request.dart';
 import 'package:power_bill/bootstrap.dart';
 import 'package:power_bill/presentation/app/screen/app_screen.dart';
 import 'package:power_bill/presentation/dashboard/timer/local_timer.dart';
+import 'package:power_bill/presentation/settings/cubit/font/font_cubit.dart';
 import 'package:power_bill/presentation/settings/cubit/language/language_cubit.dart';
 import 'package:power_bill/presentation/settings/cubit/theme/theme_cubit.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
@@ -44,7 +46,9 @@ Future<void> main() async {
   final languageCubit = LanguageCubit(languageLocalizationDatasource)
     ..initLanguage(Platform.localeName.split('_')[0]);
   final localThemeDatasource = LocalTheme(preferencesDatasource);
+  final localFontDatasource = LocalFont(preferencesDatasource);
   final themeCubit = ThemeCubit(localThemeDatasource)..init();
+  final fontCubit = FontCubit(localFontDatasource)..init();
   final localTimer = LocalTimer();
   await bootstrap(
     () => AppScreen(
@@ -58,8 +62,10 @@ Future<void> main() async {
       preferencesDatasource: preferencesDatasource,
       localThemeDatasource: localThemeDatasource,
       languageLocalizationDatasource: languageLocalizationDatasource,
+      localFontDatasource: localFontDatasource,
       languageCubit: languageCubit,
       themeCubit: themeCubit,
+      fontCubit: fontCubit,
     ),
   );
 }

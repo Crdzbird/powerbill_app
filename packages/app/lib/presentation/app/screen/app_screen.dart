@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:local_font/local_font.dart';
 import 'package:local_language/local_language.dart';
 import 'package:local_package_info/local_package_info.dart';
 import 'package:local_powerbill/local_powerbill.dart';
@@ -9,6 +10,7 @@ import 'package:onesignal_notify/onesignal_notify.dart';
 import 'package:permission_request/permission_request.dart';
 import 'package:power_bill/presentation/app/view/app_view.dart';
 import 'package:power_bill/presentation/dashboard/timer/local_timer.dart';
+import 'package:power_bill/presentation/settings/cubit/font/font_cubit.dart';
 import 'package:power_bill/presentation/settings/cubit/language/language_cubit.dart';
 import 'package:power_bill/presentation/settings/cubit/theme/theme_cubit.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
@@ -26,8 +28,10 @@ class AppScreen extends StatelessWidget {
     required PreferencesDataSource preferencesDatasource,
     required LanguageLocalizationDatasource languageLocalizationDatasource,
     required LocalThemeDatasource localThemeDatasource,
+    required LocalFontDatasource localFontDatasource,
     required LanguageCubit languageCubit,
     required ThemeCubit themeCubit,
+    required FontCubit fontCubit,
     super.key,
   }) : _powerbillApiClientDatasource = powerbillApiClientDatasource,
        _powerbillDao = powerbillDao,
@@ -39,8 +43,10 @@ class AppScreen extends StatelessWidget {
        _preferencesDatasource = preferencesDatasource,
        _languageLocalizationDatasource = languageLocalizationDatasource,
        _localThemeDatasource = localThemeDatasource,
+       _localFontDatasource = localFontDatasource,
        _languageCubit = languageCubit,
-       _themeCubit = themeCubit;
+       _themeCubit = themeCubit,
+       _fontCubit = fontCubit;
 
   final PowerbillApiClientDatasource _powerbillApiClientDatasource;
   final PowerbillDao _powerbillDao;
@@ -52,8 +58,10 @@ class AppScreen extends StatelessWidget {
   final PreferencesDataSource _preferencesDatasource;
   final LanguageLocalizationDatasource _languageLocalizationDatasource;
   final LocalThemeDatasource _localThemeDatasource;
+  final LocalFontDatasource _localFontDatasource;
   final LanguageCubit _languageCubit;
   final ThemeCubit _themeCubit;
+  final FontCubit _fontCubit;
 
   @override
   Widget build(BuildContext context) {
@@ -69,11 +77,13 @@ class AppScreen extends StatelessWidget {
         RepositoryProvider.value(value: _preferencesDatasource),
         RepositoryProvider.value(value: _languageLocalizationDatasource),
         RepositoryProvider.value(value: _localThemeDatasource),
+        RepositoryProvider.value(value: _localFontDatasource),
       ],
       child: MultiBlocProvider(
         providers: [
           BlocProvider.value(value: _languageCubit),
           BlocProvider.value(value: _themeCubit),
+          BlocProvider.value(value: _fontCubit),
         ],
         child: AppView(),
       ),

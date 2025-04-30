@@ -3,6 +3,8 @@ import 'package:power_bill/models/enums/image_enum.dart';
 import 'package:power_bill/models/enums/key_enum.dart';
 import 'package:power_bill/models/extensions/build_context_extension.dart';
 import 'package:power_bill/presentation/l10n/l10n.dart';
+import 'package:power_bill/presentation/settings/cubit/font/widget/font_bottomsheet.dart';
+import 'package:power_bill/presentation/settings/cubit/font/widget/font_chip.dart';
 import 'package:power_bill/presentation/settings/widgets/language/language_bottomsheet.dart';
 import 'package:power_bill/presentation/settings/widgets/language/language_chip.dart';
 import 'package:power_bill/presentation/settings/widgets/theme/theme_bottomsheet.dart';
@@ -72,6 +74,19 @@ class SettingsScreen extends StatelessWidget {
                     isScrollControlled: false,
                     KeyEnum.themeKey.key,
                     child: const ThemeBottomSheet(),
+                  ),
+            ),
+            PlatformTile(
+              title: Text(
+                context.l10n.font,
+                style: context.textTheme.bodyMedium,
+              ),
+              trailing: const FontChip(),
+              onTap:
+                  () => context.showSheet(
+                    isScrollControlled: false,
+                    KeyEnum.themeKey.key,
+                    child: const FontBottomSheet(),
                   ),
             ),
             const Spacer(),

@@ -23,7 +23,7 @@ class PowerbillUsecase extends PowerbillRepository {
     final result = await _powerbillApiClient.fetchPowerbills();
     if (result.$1 != null) {
       final powerbills = await _powerbillDao.getPowerbillByDate(
-        DateTime.now().toUtcTime(),
+        DateTime.now().toUtcNoTime(),
       );
       return (null, powerbills);
     }

@@ -31,4 +31,11 @@ final class DartEnvs {
 
   /// The API key for onesignal.
   String get onesignalApiKey => const String.fromEnvironment('onesignalApiKey');
+
+  /// Debug mode flag for the application.
+  String get _debug =>
+      const String.fromEnvironment('debug', defaultValue: 'false');
+
+  /// Whether the application is in debug mode.
+  bool get debug => _debug == 'true';
 }

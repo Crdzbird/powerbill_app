@@ -36,6 +36,7 @@ BUILD_ARGS := \
 	--dart-define notificationId=b364d8ab8a7610f4bda6fa8be8390cfb6c91be1c8ce7317f98e8cfed3fd02e5c \
 	--dart-define notificationChannel=PowerBillNotifier \
 	--dart-define notificationChannelDescription=Power Bill Channel Reminder \
+	--dart-define debug=false \
     --target $(TARGET)
 
 .PHONY: apk aab ios clean

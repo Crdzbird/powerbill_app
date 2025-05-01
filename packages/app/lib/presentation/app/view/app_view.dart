@@ -1,3 +1,4 @@
+import 'package:dart_envs/dart_envs.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -19,6 +20,7 @@ class AppView extends StatelessWidget {
     return MaterialApp.router(
       theme: context.themeModes.$1,
       darkTheme: context.themeModes.$2,
+      debugShowCheckedModeBanner: DartEnvs().debug,
       themeMode: context.select((ThemeCubit cubit) => cubit.state),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,

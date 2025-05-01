@@ -33,9 +33,11 @@ final class Powerbill extends Equatable {
       start:
           DateTime.tryParse(json['start'] as String? ?? '') ?? DateTime.now(),
       end: DateTime.tryParse(json['end'] as String? ?? '') ?? DateTime.now(),
-      amount: json['amount'] as double? ?? 0.0,
+      amount: double.tryParse(json['amount'] as String? ?? '') ?? 0.0,
       ivaAmount:
-          (json['ivaAmount'] as double? ?? json['amount'] as double? ?? 0.0) *
+          (json['ivaAmount'] as double? ??
+              double.tryParse(json['amount'] as String? ?? '') ??
+              0.0) *
           1.21,
       currency: json['currency'] as String? ?? '€/kWh',
       cheapest: json['cheapest'] as bool? ?? false,

@@ -11,17 +11,20 @@ class PlatformSliverAppbar extends StatelessWidget {
     Widget? title,
     Widget? leading,
     bool stretch = false,
+    bool floating = false,
   }) : _actions = actions,
        _centerTitle = centerTitle,
        _title = title,
        _leading = leading,
-       _stretch = stretch;
+       _stretch = stretch,
+       _floating = floating;
 
   final List<Widget>? _actions;
   final Widget? _title;
   final bool? _centerTitle;
   final bool _stretch;
   final Widget? _leading;
+  final bool _floating;
 
   @override
   Widget build(BuildContext context) {
@@ -44,6 +47,7 @@ class PlatformSliverAppbar extends StatelessWidget {
       actions: _actions,
       centerTitle: _centerTitle,
       title: _title,
+      floating: _floating,
       backgroundColor:
           context.theme.appBarTheme.backgroundColor ??
           context.theme.colorScheme.surfaceBright,

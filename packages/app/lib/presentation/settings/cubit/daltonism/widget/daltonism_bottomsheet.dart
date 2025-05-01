@@ -1,9 +1,11 @@
 import 'package:daltonism/daltonism.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:power_bill/models/extensions/build_context_extension.dart';
 import 'package:power_bill/presentation/l10n/l10n.dart';
 import 'package:power_bill/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
 import 'package:power_bill/presentation/settings/cubit/daltonism/widget/daltonism_listview.dart';
+import 'package:power_bill/presentation/widgets/platform_sliver_appbar.dart';
 
 class DaltonismBottomSheet extends StatefulWidget {
   const DaltonismBottomSheet({super.key});
@@ -21,14 +23,13 @@ class _DaltonismBottomSheetState extends State<DaltonismBottomSheet> {
         Flexible(
           child: CustomScrollView(
             slivers: [
-              SliverAppBar(
-                title: Text(context.l10n.selectColorBlindness),
-                centerTitle: true,
-                floating: true,
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+              PlatformSliverAppbar(
+                title: Text(
+                  context.l10n.selectColorBlindness,
+                  style: context.textTheme.headlineMedium,
                 ),
-                snap: true,
+                centerTitle: true,
+                stretch: true,
               ),
               DaltonismListView(
                 daltonismEnum: DaltonismEnum.values,

@@ -5,10 +5,13 @@ publish_to: none
 
 environment:
   sdk: ^3.7.0
+  flutter: ">=1.17.0"
 resolution: workspace
 
 dependencies:
   extensive_extensions: ^0.1.0
+  flutter:
+    sdk: flutter
   local_preferences: ^0.1.0
 
 dev_dependencies:

@@ -3,6 +3,7 @@ enum PreferencesEnum {
   theme('theme'),
   font('font'),
   color('color'),
+  dynamicNotification('dynamicNotification'),
   colorBlindness('colorBlindness');
 
   const PreferencesEnum(this.cachedName);

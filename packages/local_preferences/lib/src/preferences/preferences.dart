@@ -11,10 +11,10 @@ final class Preferences implements PreferencesDataSource {
 
   @override
   Future<void> write<T>(String key, {required T value}) => switch (T) {
-    String => _sharedPreferences.setString(key, value as String),
-    int => _sharedPreferences.setInt(key, value as int),
-    double => _sharedPreferences.setDouble(key, value as double),
-    bool => _sharedPreferences.setBool(key, value as bool),
+    const (String) => _sharedPreferences.setString(key, value as String),
+    const (int) => _sharedPreferences.setInt(key, value as int),
+    const (double) => _sharedPreferences.setDouble(key, value as double),
+    const (bool) => _sharedPreferences.setBool(key, value as bool),
     const (List<String>) => _sharedPreferences.setStringList(
       key,
       value as List<String>,
@@ -48,10 +48,10 @@ final class Preferences implements PreferencesDataSource {
   @override
   Future<void> writeAsync<T>(String key, {required T value}) async {
     return switch (T) {
-      String => _sharedPreferencesAsync.setString(key, value as String),
-      int => _sharedPreferencesAsync.setInt(key, value as int),
-      double => _sharedPreferencesAsync.setDouble(key, value as double),
-      bool => _sharedPreferencesAsync.setBool(key, value as bool),
+      const (String) => _sharedPreferencesAsync.setString(key, value as String),
+      const (int) => _sharedPreferencesAsync.setInt(key, value as int),
+      const (double) => _sharedPreferencesAsync.setDouble(key, value as double),
+      const (bool) => _sharedPreferencesAsync.setBool(key, value as bool),
       const (List<String>) => _sharedPreferencesAsync.setStringList(
         key,
         value as List<String>,

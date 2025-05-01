@@ -10,8 +10,8 @@ part 'onesignal_notify.dart';
 /// A repository that fetches [OnesignalNotify] from a remote server.
 /// - [logLevel] sets the log level for OneSignal.
 /// - [init] initializes OneSignal with the given app ID.
-/// - [enableRequestPermission] enables request permission to send notifications.
-/// - [disableRequestPermission] disables request permission to send notifications.
+/// - [enableRequestPermission] enables request permission to send notification.
+/// - [disableRequestPermission] disables  permission to send notifications.
 sealed class OneSignalNotifyDatasource {
   /// Set the log level for OneSignal.
   void logLevel(OSLogLevel level);

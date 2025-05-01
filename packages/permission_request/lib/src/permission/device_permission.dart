@@ -1,10 +1,6 @@
 part of 'device_permission_datasource.dart';
 
 /// A class that implements the [DevicePermissionDatasource] interface
-/// and provides methods to check and request permissions using the [permission_handler] package.
-/// This class is a concrete implementation of the [DevicePermissionDatasource] interface.
-/// It provides methods to check and request permissions using the [permission_handler] package.
-/// It is used to interact with the device's permission system.
 final class DevicePermission extends DevicePermissionDatasource {
   @override
   Future<bool> checkPermission(Permission permission) async {

@@ -183,5 +183,7 @@
     "kansas": "Kansas",
     "polar": "Polar",
     "segoeUI": "Segoe UI",
-    "roboto": "Roboto"
+    "roboto": "Roboto",
+    "dynamicNotification": "Dynamic notifications",
+    "descriptionDynamicNotification": "Enable dynamic notifications to receive real-time updates about what time the cost it's higger/lower. Stay informed and make smarter decisions about your energy usage."
 }

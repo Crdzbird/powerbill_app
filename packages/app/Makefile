@@ -33,6 +33,9 @@ BUILD_ARGS := \
     --dart-define baseUrl=https://powerbillnotifier-107188077452.europe-southwest1.run.app \
     --dart-define databaseName=powerbill.db \
     --dart-define onesignalApiKey=8db8f333-48b7-4346-a7b6-f3af1ec88239 \
+	--dart-define notificationId=b364d8ab8a7610f4bda6fa8be8390cfb6c91be1c8ce7317f98e8cfed3fd02e5c \
+	--dart-define notificationChannel=PowerBillNotifier \
+	--dart-define notificationChannelDescription=Power Bill Channel Reminder \
     --target $(TARGET)
 
 .PHONY: apk aab ios clean

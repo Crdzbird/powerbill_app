@@ -675,6 +675,18 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Roboto'**
   String get roboto;
+
+  /// No description provided for @dynamicNotification.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Dynamic notifications'**
+  String get dynamicNotification;
+
+  /// No description provided for @descriptionDynamicNotification.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Enable dynamic notifications to receive real-time updates about what time the cost it\'s higger/lower. Stay informed and make smarter decisions about your energy usage.'**
+  String get descriptionDynamicNotification;
 }
 
 class _AppLocalizationsDelegate

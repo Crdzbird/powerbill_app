@@ -18,6 +18,17 @@ final class DartEnvs {
     defaultValue: 'powerbill.db',
   );
 
+  /// Notification ID for the application.
+  String get notificationId => const String.fromEnvironment('notificationId');
+
+  /// The notification channel for the application.
+  String get notificationChannel =>
+      const String.fromEnvironment('notificationChannel');
+
+  /// The notification channel name for the application.
+  String get notificationChannelDescription =>
+      const String.fromEnvironment('notificationChannelDescription');
+
   /// The API key for onesignal.
   String get onesignalApiKey => const String.fromEnvironment('onesignalApiKey');
 }

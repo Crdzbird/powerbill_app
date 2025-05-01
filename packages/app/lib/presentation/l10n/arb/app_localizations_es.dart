@@ -340,6 +340,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get roboto => 'Roboto';
+
+  @override
+  String get dynamicNotification => 'Notificaciones dinámicas';
+
+  @override
+  String get descriptionDynamicNotification =>
+      'Las notificaciones dinámicas son una forma de recibir actualizaciones en tiempo real sobre eventos importantes relacionados con su factura de energía. Estas notificaciones pueden incluir alertas sobre cambios en las tarifas y otra información relevante que le ayude a administrar su consumo de energía de manera más efectiva.';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -678,4 +685,11 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get roboto => 'Roboto';
+
+  @override
+  String get dynamicNotification => 'Notificaciones dinámicas';
+
+  @override
+  String get descriptionDynamicNotification =>
+      'Las notificaciones dinámicas son una forma de recibir actualizaciones en tiempo real sobre eventos importantes relacionados con su factura de energía. Estas notificaciones pueden incluir alertas sobre cambios en las tarifas y otra información relevante que le ayude a administrar su consumo de energía de manera más efectiva.';
 }

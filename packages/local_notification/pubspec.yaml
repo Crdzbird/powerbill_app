@@ -1,0 +1,19 @@
+name: local_notification
+description: A Very Good Project created by Very Good CLI.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.7.0
+resolution: workspace
+
+dependencies:
+  extensive_extensions: ^0.1.0
+  flutter_local_notifications: ^19.1.0
+  local_preferences: ^0.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  mocktail: ^1.0.4
+  very_good_analysis: ^7.0.0

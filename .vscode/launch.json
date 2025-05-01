@@ -19,6 +19,12 @@
         "databaseName=powerbill.db",
         "--dart-define",
         "onesignalApiKey=8db8f333-48b7-4346-a7b6-f3af1ec88239",
+        "--dart-define",
+        "notificationId=b364d8ab8a7610f4bda6fa8be8390cfb6c91be1c8ce7317f98e8cfed3fd02e5c",
+        "--dart-define",
+        "notificationChannel=PowerBillNotifier",
+        "--dart-define",
+        "notificationChannelDescription=Power Bill Channel Reminder",
         "--target",
         "lib/main_development.dart"
       ]
@@ -34,7 +40,13 @@
         "--dart-define",
         "databaseName=powerbill.db",
         "--dart-define",
-        "onesignalApiKey=8db8f333-48b7-4346-a7b6-f3af1ec88239", "--target", "lib/main_staging.dart"]
+        "onesignalApiKey=8db8f333-48b7-4346-a7b6-f3af1ec88239",
+        "--dart-define",
+        "notificationId=b364d8ab8a7610f4bda6fa8be8390cfb6c91be1c8ce7317f98e8cfed3fd02e5c",
+        "--dart-define",
+        "notificationChannel=PowerBillNotifier",
+        "--dart-define",
+        "notificationChannelDescription=Power Bill Channel Reminder", "--target", "lib/main_staging.dart"]
     },
     {
       "name": "Launch production",
@@ -47,7 +59,13 @@
         "--dart-define",
         "databaseName=powerbill.db",
         "--dart-define",
-        "onesignalApiKey=8db8f333-48b7-4346-a7b6-f3af1ec88239", "--target", "lib/main_production.dart"]
+        "onesignalApiKey=8db8f333-48b7-4346-a7b6-f3af1ec88239",
+        "--dart-define",
+        "notificationId=b364d8ab8a7610f4bda6fa8be8390cfb6c91be1c8ce7317f98e8cfed3fd02e5c",
+        "--dart-define",
+        "notificationChannel=PowerBillNotifier",
+        "--dart-define",
+        "notificationChannelDescription=Power Bill Channel Reminder", "--target", "lib/main_production.dart"]
     }
   ]
 }

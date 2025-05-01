@@ -340,6 +340,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roboto => 'Roboto';
+
+  @override
+  String get dynamicNotification => 'Dynamic notifications';
+
+  @override
+  String get descriptionDynamicNotification =>
+      'Enable dynamic notifications to receive real-time updates about what time the cost it\'s higger/lower. Stay informed and make smarter decisions about your energy usage.';
 }
 
 /// The translations for English (`en_EN`).
@@ -678,4 +685,11 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get roboto => 'Roboto';
+
+  @override
+  String get dynamicNotification => 'Dynamic notifications';
+
+  @override
+  String get descriptionDynamicNotification =>
+      'Enable dynamic notifications to receive real-time updates about what time the cost it\'s higger/lower. Stay informed and make smarter decisions about your energy usage.';
 }

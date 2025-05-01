@@ -8,8 +8,8 @@ environment:
 resolution: workspace
 
 dependencies:
-  shared_preferences: ^2.5.3
   extensive_extensions: ^0.1.0
+  shared_preferences: ^2.5.3
 
 dev_dependencies:
   flutter_test:

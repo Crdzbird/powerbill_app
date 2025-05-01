@@ -6,7 +6,7 @@ import 'package:local_theme/local_theme.dart';
 class ThemeCubit extends Cubit<ThemeMode> {
   ThemeCubit(LocalThemeDatasource themeDatasource)
     : _themeDatasource = themeDatasource,
-      super(ThemeMode.system);
+      super(themeDatasource.mode);
   final LocalThemeDatasource _themeDatasource;
 
   void toggleLightTheme() => emit(ThemeMode.light);

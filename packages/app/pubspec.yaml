@@ -16,13 +16,13 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.0
-  flutter_local_notifications: ^19.1.0
   flutter_localizations:
     sdk: flutter
   go_router: ^15.1.1
   intl: ^0.19.0
   local_font: ^0.1.0
   local_language: ^0.1.0
+  local_notification: ^0.1.0
   local_package_info: ^0.1.0
   local_powerbill: ^0.1.0
   local_preferences: ^0.1.0

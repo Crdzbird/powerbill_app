@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_font/local_font.dart';
 import 'package:local_language/local_language.dart';
+import 'package:local_notification/local_notification.dart';
 import 'package:local_package_info/local_package_info.dart';
 import 'package:local_powerbill/local_powerbill.dart';
 import 'package:local_preferences/local_preferences.dart';
@@ -14,6 +15,7 @@ import 'package:power_bill/presentation/dashboard/timer/local_timer.dart';
 import 'package:power_bill/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
 import 'package:power_bill/presentation/settings/cubit/font/font_cubit.dart';
 import 'package:power_bill/presentation/settings/cubit/language/language_cubit.dart';
+import 'package:power_bill/presentation/settings/cubit/local_notification/local_notification_cubit.dart';
 import 'package:power_bill/presentation/settings/cubit/theme/theme_cubit.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
@@ -32,10 +34,12 @@ class AppScreen extends StatelessWidget {
     required LocalThemeDatasource localThemeDatasource,
     required LocalFontDatasource localFontDatasource,
     required DaltonismDatasource daltonismDatasource,
+    required LocalNotificationCubit localNotificationCubit,
     required LanguageCubit languageCubit,
     required ThemeCubit themeCubit,
     required FontCubit fontCubit,
     required DaltonismCubit daltonismCubit,
+    required LocalNotificationDatasource localNotificationDatasource,
     super.key,
   }) : _powerbillApiClientDatasource = powerbillApiClientDatasource,
        _powerbillDao = powerbillDao,
@@ -49,10 +53,12 @@ class AppScreen extends StatelessWidget {
        _localThemeDatasource = localThemeDatasource,
        _localFontDatasource = localFontDatasource,
        _daltonismDatasource = daltonismDatasource,
+       _localNotificationDatasource = localNotificationDatasource,
        _languageCubit = languageCubit,
        _themeCubit = themeCubit,
        _fontCubit = fontCubit,
-       _daltonismCubit = daltonismCubit;
+       _daltonismCubit = daltonismCubit,
+       _localNotificationCubit = localNotificationCubit;
 
   final PowerbillApiClientDatasource _powerbillApiClientDatasource;
   final PowerbillDao _powerbillDao;
@@ -66,10 +72,12 @@ class AppScreen extends StatelessWidget {
   final LocalThemeDatasource _localThemeDatasource;
   final LocalFontDatasource _localFontDatasource;
   final DaltonismDatasource _daltonismDatasource;
+  final LocalNotificationDatasource _localNotificationDatasource;
   final LanguageCubit _languageCubit;
   final ThemeCubit _themeCubit;
   final FontCubit _fontCubit;
   final DaltonismCubit _daltonismCubit;
+  final LocalNotificationCubit _localNotificationCubit;
 
   @override
   Widget build(BuildContext context) {
@@ -87,6 +95,7 @@ class AppScreen extends StatelessWidget {
         RepositoryProvider.value(value: _localThemeDatasource),
         RepositoryProvider.value(value: _localFontDatasource),
         RepositoryProvider.value(value: _daltonismDatasource),
+        RepositoryProvider.value(value: _localNotificationDatasource),
       ],
       child: MultiBlocProvider(
         providers: [
@@ -94,6 +103,7 @@ class AppScreen extends StatelessWidget {
           BlocProvider.value(value: _themeCubit),
           BlocProvider.value(value: _fontCubit),
           BlocProvider.value(value: _daltonismCubit),
+          BlocProvider.value(value: _localNotificationCubit),
         ],
         child: AppView(),
       ),

@@ -1,3 +1,4 @@
+import 'package:extensive_extensions/extensive_extensions.dart';
 import 'package:local_powerbill/local_powerbill.dart';
 import 'package:powerbill_repository/src/transforms/powerbill/powerbill_transformer.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';

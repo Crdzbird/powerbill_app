@@ -6,7 +6,7 @@ extension DatetimeExtension on DateTime {
   }
 
   DateTime toUtcNoTime() {
-    return DateTime(year, month, day);
+    return DateTime.utc(year, month, day);
   }
 
   DateTime toLocal() {

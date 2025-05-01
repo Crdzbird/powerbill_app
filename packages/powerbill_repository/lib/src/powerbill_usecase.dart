@@ -22,7 +22,9 @@ class PowerbillUsecase extends PowerbillRepository {
   Future<(String?, List<PowerbillEntity>?)> fetch() async {
     final result = await _powerbillApiClient.fetchPowerbills();
     if (result.$1 != null) {
-      final powerbills = await _powerbillDao.getPowerbillByDate(DateTime.now());
+      final powerbills = await _powerbillDao.getPowerbillByDate(
+        DateTime.now().toUtcTime(),
+      );
       return (null, powerbills);
     }
     final powerbills = PowerbillTransformer().toEntityList(result.$2!);
@@ -34,7 +36,9 @@ class PowerbillUsecase extends PowerbillRepository {
   Future<(String?, List<PowerbillEntity>?)> fetchByDate(DateTime date) async {
     final result = await _powerbillApiClient.fetchPowerbillsByDate(date);
     if (result.$1 != null) {
-      final powerbills = await _powerbillDao.getPowerbillByDate(DateTime.now());
+      final powerbills = await _powerbillDao.getPowerbillByDate(
+        DateTime.now().toUtcNoTime(),
+      );
       return (null, powerbills);
     }
     final powerbills = PowerbillTransformer().toEntityList(result.$2!);

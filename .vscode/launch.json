@@ -25,6 +25,8 @@
         "notificationChannel=PowerBillNotifier",
         "--dart-define",
         "notificationChannelDescription=Power Bill Channel Reminder",
+        "--dart-define",
+        "debug=true",
         "--target",
         "lib/main_development.dart"
       ]
@@ -47,6 +49,8 @@
         "--dart-define",
         "notificationChannel=PowerBillNotifier",
         "--dart-define",
+        "debug=true",
+        "--dart-define",
         "notificationChannelDescription=Power Bill Channel Reminder", "--target", "lib/main_staging.dart"]
     },
     {
@@ -67,7 +71,10 @@
         "--dart-define",
         "notificationChannel=PowerBillNotifier",
         "--dart-define",
-        "notificationChannelDescription=Power Bill Channel Reminder", "--target", "lib/main_production.dart"]
+        "notificationChannelDescription=Power Bill Channel Reminder",
+        "--dart-define",
+        "debug=false",
+        "--target", "lib/main_production.dart"]
     }
   ]
 }

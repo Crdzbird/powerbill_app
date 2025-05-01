@@ -8,6 +8,7 @@ environment:
 
 dependencies:
   dart_envs: ^0.1.0
+  extensive_extensions: ^0.1.0
   local_powerbill: ^0.1.0
   remote_powerbill: ^0.1.0
 resolution: workspace

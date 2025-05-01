@@ -33,6 +33,11 @@ dependencies:
   powerbill_repository: ^0.1.0
   remote_powerbill: ^0.1.0
   shimmer: ^3.0.0
+  workmanager:
+    git:
+      url: https://github.com/fluttercommunity/flutter_workmanager.git
+      path: workmanager
+      ref: main
 resolution: workspace
 
 dev_dependencies:

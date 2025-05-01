@@ -448,12 +448,6 @@ abstract class AppLocalizations {
   /// **'Turkey'**
   String get turkey;
 
-  /// No description provided for @netehrlands.
-  ///
-  /// In en_EN, this message translates to:
-  /// **'Netherlands'**
-  String get netehrlands;
-
   /// No description provided for @belgium.
   ///
   /// In en_EN, this message translates to:
@@ -687,6 +681,18 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Enable dynamic notifications to receive real-time updates about what time the cost it\'s higger/lower. Stay informed and make smarter decisions about your energy usage.'**
   String get descriptionDynamicNotification;
+
+  /// No description provided for @peakTime.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Peak time'**
+  String get peakTime;
+
+  /// No description provided for @detailPeakTime.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Cost is higher than the average cost.'**
+  String get detailPeakTime;
 }
 
 class _AppLocalizationsDelegate

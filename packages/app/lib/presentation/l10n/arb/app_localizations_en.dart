@@ -228,9 +228,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get turkey => 'Turkey';
 
   @override
-  String get netehrlands => 'Netherlands';
-
-  @override
   String get belgium => 'Belgium';
 
   @override
@@ -347,6 +344,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get descriptionDynamicNotification =>
       'Enable dynamic notifications to receive real-time updates about what time the cost it\'s higger/lower. Stay informed and make smarter decisions about your energy usage.';
+
+  @override
+  String get peakTime => 'Peak time';
+
+  @override
+  String get detailPeakTime => 'Cost is higher than the average cost.';
 }
 
 /// The translations for English (`en_EN`).
@@ -573,9 +576,6 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
   String get turkey => 'Turkey';
 
   @override
-  String get netehrlands => 'Netherlands';
-
-  @override
   String get belgium => 'Belgium';
 
   @override
@@ -692,4 +692,10 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
   @override
   String get descriptionDynamicNotification =>
       'Enable dynamic notifications to receive real-time updates about what time the cost it\'s higger/lower. Stay informed and make smarter decisions about your energy usage.';
+
+  @override
+  String get peakTime => 'Peak time';
+
+  @override
+  String get detailPeakTime => 'Cost is higher than the average cost.';
 }

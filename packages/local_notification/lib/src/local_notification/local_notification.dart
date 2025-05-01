@@ -74,7 +74,7 @@ final class LocalNotification extends LocalNotificationDatasource {
       repeatInterval,
       notificationDetails ?? const NotificationDetails(),
       payload: payload,
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      androidScheduleMode: AndroidScheduleMode.exact,
     );
   }
 
@@ -109,7 +109,7 @@ final class LocalNotification extends LocalNotificationDatasource {
 
   @override
   Stream<bool> get streamNotificationEnabled => _preferencesDatasource
-      .listen<bool>(PreferencesEnum.language.cachedName)
+      .listen<bool>(PreferencesEnum.dynamicNotification.cachedName)
       .mapToFunction((value) => value ?? false);
 
   @override

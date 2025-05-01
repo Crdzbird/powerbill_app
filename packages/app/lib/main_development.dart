@@ -20,6 +20,7 @@ import 'package:power_bill/presentation/settings/cubit/font/font_cubit.dart';
 import 'package:power_bill/presentation/settings/cubit/language/language_cubit.dart';
 import 'package:power_bill/presentation/settings/cubit/local_notification/local_notification_cubit.dart';
 import 'package:power_bill/presentation/settings/cubit/theme/theme_cubit.dart';
+import 'package:power_bill/presentation/workmanager/workmanager_datasource.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
 
@@ -50,10 +51,11 @@ Future<void> main() async {
   final localThemeDatasource = LocalTheme(preferencesDatasource);
   final localFontDatasource = LocalFont(preferencesDatasource);
   final daltonismDatasource = Daltonism(preferencesDatasource);
+  final workmanagerDatasource = WorkManagerService();
   final localNotificationDatasource = LocalNotification(
     preferencesDatasource,
     FlutterLocalNotificationsPlugin(),
-    android: const AndroidInitializationSettings('@mipmap-mdpi/ic_launcher'),
+    android: const AndroidInitializationSettings('@mipmap/ic_launcher'),
     iOS: const DarwinInitializationSettings(),
   );
   final themeCubit = ThemeCubit(localThemeDatasource)..init();
@@ -61,6 +63,8 @@ Future<void> main() async {
   final daltonismCubit = DaltonismCubit(daltonismDatasource);
   final localNotificationCubit = LocalNotificationCubit(
     localNotificationDatasource,
+    devicePermissionDatasource,
+    workmanagerDatasource,
   );
   final languageCubit = LanguageCubit(languageLocalizationDatasource)
     ..initLanguage(Platform.localeName.split('_')[0]);

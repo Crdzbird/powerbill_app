@@ -146,7 +146,6 @@
     "finland": "Finland",
     "iceland": "Iceland",
     "turkey": "Turkey",
-    "netehrlands": "Netherlands",
     "belgium": "Belgium",
     "switzerland": "Switzerland",
     "poland": "Poland",
@@ -185,5 +184,7 @@
     "segoeUI": "Segoe UI",
     "roboto": "Roboto",
     "dynamicNotification": "Dynamic notifications",
-    "descriptionDynamicNotification": "Enable dynamic notifications to receive real-time updates about what time the cost it's higger/lower. Stay informed and make smarter decisions about your energy usage."
+    "descriptionDynamicNotification": "Enable dynamic notifications to receive real-time updates about what time the cost it's higger/lower. Stay informed and make smarter decisions about your energy usage.",
+    "peakTime": "Peak time",
+    "detailPeakTime": "Cost is higher than the average cost."
 }

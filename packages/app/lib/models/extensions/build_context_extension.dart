@@ -42,6 +42,12 @@ extension BuildContextExtension on BuildContext {
 
   (ThemeData dayMode, ThemeData darkMode) get themeModes => (
     ThemeData(
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: <TargetPlatform, PageTransitionsBuilder>{
+          TargetPlatform.android: PredictiveBackPageTransitionsBuilder(),
+          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+        },
+      ),
       useMaterial3: true,
       fontFamily: select((FontCubit cubit) => cubit.state).font,
       colorScheme: ColorScheme.fromSeed(
@@ -52,6 +58,12 @@ extension BuildContextExtension on BuildContext {
       ),
     ),
     ThemeData(
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: <TargetPlatform, PageTransitionsBuilder>{
+          TargetPlatform.android: PredictiveBackPageTransitionsBuilder(),
+          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+        },
+      ),
       useMaterial3: true,
       fontFamily: select((FontCubit cubit) => cubit.state).font,
       colorScheme: ColorScheme.fromSeed(

@@ -96,25 +96,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get usa => 'USA';
 
   @override
-  String get italy => 'Italy';
+  String get italy => 'Italia';
 
   @override
-  String get spain => 'Spain';
+  String get spain => 'España';
 
   @override
-  String get germany => 'Germany';
+  String get germany => 'Alemania';
 
   @override
-  String get france => 'France';
+  String get france => 'Francia';
 
   @override
   String get portugal => 'Portugal';
 
   @override
-  String get russia => 'Russia';
+  String get russia => 'Rusia';
 
   @override
-  String get japan => 'Japan';
+  String get japan => 'Japón';
 
   @override
   String get china => 'China';
@@ -207,58 +207,55 @@ class AppLocalizationsEs extends AppLocalizations {
   String get guyana => 'Guyana';
 
   @override
-  String get suriname => 'Suriname';
+  String get suriname => 'Surinam';
 
   @override
-  String get sweden => 'Sweden';
+  String get sweden => 'Suecia';
 
   @override
-  String get norway => 'Norway';
+  String get norway => 'Noruega';
 
   @override
-  String get denmark => 'Denmark';
+  String get denmark => 'Dinamarca';
 
   @override
-  String get finland => 'Finland';
+  String get finland => 'Finlandia';
 
   @override
-  String get iceland => 'Iceland';
+  String get iceland => 'Islandia';
 
   @override
-  String get turkey => 'Turkey';
+  String get turkey => 'Turquía';
 
   @override
-  String get netehrlands => 'Netherlands';
+  String get belgium => 'Bélgica';
 
   @override
-  String get belgium => 'Belgium';
+  String get switzerland => 'Suiza';
 
   @override
-  String get switzerland => 'Switzerland';
+  String get poland => 'Polonia';
 
   @override
-  String get poland => 'Poland';
+  String get canada => 'Canadá';
 
   @override
-  String get canada => 'Canada';
-
-  @override
-  String get thailand => 'Thailand';
+  String get thailand => 'Tailandia';
 
   @override
   String get vietnam => 'Vietnam';
 
   @override
-  String get southKorea => 'South Korea';
+  String get southKorea => 'Corea del Sur';
 
   @override
-  String get taiwan => 'Taiwan';
+  String get taiwan => 'Taiwán';
 
   @override
   String get indonesia => 'Indonesia';
 
   @override
-  String get netherlands => 'Netherlands';
+  String get netherlands => 'Países Bajos';
 
   @override
   String get changeLanguage => 'Cambiar idioma';
@@ -347,6 +344,12 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get descriptionDynamicNotification =>
       'Las notificaciones dinámicas son una forma de recibir actualizaciones en tiempo real sobre eventos importantes relacionados con su factura de energía. Estas notificaciones pueden incluir alertas sobre cambios en las tarifas y otra información relevante que le ayude a administrar su consumo de energía de manera más efectiva.';
+
+  @override
+  String get peakTime => 'Hora pico';
+
+  @override
+  String get detailPeakTime => 'Costo es mayor que el promedio';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -441,25 +444,25 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String get usa => 'USA';
 
   @override
-  String get italy => 'Italy';
+  String get italy => 'Italia';
 
   @override
-  String get spain => 'Spain';
+  String get spain => 'España';
 
   @override
-  String get germany => 'Germany';
+  String get germany => 'Alemania';
 
   @override
-  String get france => 'France';
+  String get france => 'Francia';
 
   @override
   String get portugal => 'Portugal';
 
   @override
-  String get russia => 'Russia';
+  String get russia => 'Rusia';
 
   @override
-  String get japan => 'Japan';
+  String get japan => 'Japón';
 
   @override
   String get china => 'China';
@@ -552,58 +555,55 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String get guyana => 'Guyana';
 
   @override
-  String get suriname => 'Suriname';
+  String get suriname => 'Surinam';
 
   @override
-  String get sweden => 'Sweden';
+  String get sweden => 'Suecia';
 
   @override
-  String get norway => 'Norway';
+  String get norway => 'Noruega';
 
   @override
-  String get denmark => 'Denmark';
+  String get denmark => 'Dinamarca';
 
   @override
-  String get finland => 'Finland';
+  String get finland => 'Finlandia';
 
   @override
-  String get iceland => 'Iceland';
+  String get iceland => 'Islandia';
 
   @override
-  String get turkey => 'Turkey';
+  String get turkey => 'Turquía';
 
   @override
-  String get netehrlands => 'Netherlands';
+  String get belgium => 'Bélgica';
 
   @override
-  String get belgium => 'Belgium';
+  String get switzerland => 'Suiza';
 
   @override
-  String get switzerland => 'Switzerland';
+  String get poland => 'Polonia';
 
   @override
-  String get poland => 'Poland';
+  String get canada => 'Canadá';
 
   @override
-  String get canada => 'Canada';
-
-  @override
-  String get thailand => 'Thailand';
+  String get thailand => 'Tailandia';
 
   @override
   String get vietnam => 'Vietnam';
 
   @override
-  String get southKorea => 'South Korea';
+  String get southKorea => 'Corea del Sur';
 
   @override
-  String get taiwan => 'Taiwan';
+  String get taiwan => 'Taiwán';
 
   @override
   String get indonesia => 'Indonesia';
 
   @override
-  String get netherlands => 'Netherlands';
+  String get netherlands => 'Países Bajos';
 
   @override
   String get changeLanguage => 'Cambiar idioma';
@@ -692,4 +692,10 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   @override
   String get descriptionDynamicNotification =>
       'Las notificaciones dinámicas son una forma de recibir actualizaciones en tiempo real sobre eventos importantes relacionados con su factura de energía. Estas notificaciones pueden incluir alertas sobre cambios en las tarifas y otra información relevante que le ayude a administrar su consumo de energía de manera más efectiva.';
+
+  @override
+  String get peakTime => 'Hora pico';
+
+  @override
+  String get detailPeakTime => 'Costo es mayor que el promedio';
 }

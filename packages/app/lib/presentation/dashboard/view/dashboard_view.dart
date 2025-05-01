@@ -42,6 +42,3 @@ class DashboardView extends StatelessWidget {
     );
   }
 }
-
-//https://github.com/Purehi/Musicum/blob/main/pubspec.yaml
-//https://github.com/hacksider/Deep-Live-Cam

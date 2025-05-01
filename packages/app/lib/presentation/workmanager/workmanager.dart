@@ -61,49 +61,6 @@ void callbackDispatcher() {
   });
 }
 
-// final class WorkManagerService extends WorkmanagerDatasource {
-//   factory WorkManagerService() => _instance;
-
-//   WorkManagerService._internal();
-//   static final WorkManagerService _instance = WorkManagerService._internal();
-
-//   @override
-//   Future<void> init() async {
-//     await Workmanager().initialize(
-//       callbackDispatcher,
-//       isInDebugMode: DartEnvs().debug,
-//     );
-//     if (defaultTargetPlatform == TargetPlatform.android) {
-//       await Workmanager().registerPeriodicTask(
-//         'ni.devotion.powerbillManager.periodic1HourTask',
-//         'periodicTask',
-//         initialDelay: const Duration(seconds: 10),
-//         frequency: const Duration(minutes: 20),
-//       );
-//     }
-//     if (defaultTargetPlatform == TargetPlatform.iOS) {
-//       await Workmanager().registerPeriodicTask(
-//         'ni.devotion.powerbillManager.periodic1HourTask',
-//         'ni.devotion.powerbillManager.periodic1HourTask',
-//         initialDelay: const Duration(seconds: 10),
-//         inputData: <String, dynamic>{}, //ignored on iOS
-//       );
-//     }
-//   }
-
-//   @override
-//   Future<void> cancelAll() {
-//     // TODO: implement cancelAll
-//     throw UnimplementedError();
-//   }
-
-//   @override
-//   Future<void> startTask(BuildContext context) {
-//     // TODO: implement startTask
-//     throw UnimplementedError();
-//   }
-// }
-
 final class WorkManagerService extends WorkmanagerDatasource {
   WorkManagerService();
 

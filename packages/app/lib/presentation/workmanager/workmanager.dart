@@ -40,15 +40,8 @@ void callbackDispatcher() {
       DateTime.now().toUtcNoTime(),
     );
     final powerbillsAvg = powerbills.filterAboveAverage();
-    print('POWERBILLS LISTSIZE: ${powerbillsAvg.length}');
-    print('CURRENT DATE: ${DateTime.now().toUtcNoTime()}');
-    print('TESTTTTT: ${powerbillsAvg.isStart(DateTime.now().toUtcTime())}');
-
-    for (final powerbill in powerbillsAvg) {
-      print('POWERBILL: ${powerbill.start}');
-    }
     if (powerbillsAvg.isEmpty) return Future.value(false);
-    if (!powerbillsAvg.filterAboveAverage().isStart(
+    if (powerbillsAvg.filterAboveAverage().isStart(
       DateTime.now().toUtcTime(),
     )) {
       await localNotifications.show(

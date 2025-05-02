@@ -1,11 +1,16 @@
 import 'package:local_powerbill/local_powerbill.dart';
 
 extension PowerbillListEntityExtension on List<PowerbillEntity> {
-  List<PowerbillEntity> filterAboveMean() {
+  double calculateAverageAmount() {
+    if (isEmpty) return 0;
+    final totalAmount = fold<double>(0, (sum, bill) => sum + bill.amount);
+    return totalAmount / length;
+  }
+
+  List<PowerbillEntity> filterAboveAverage() {
     if (isEmpty) return [];
-    final totalAmount = fold<double>(0, (sum, pb) => sum + pb.amount);
-    final meanAmount = totalAmount / length;
-    return where((bill) => bill.amount > meanAmount).toList();
+    final average = calculateAverageAmount();
+    return where((bill) => bill.amount > average).toList();
   }
 
   bool isStart(DateTime date) {

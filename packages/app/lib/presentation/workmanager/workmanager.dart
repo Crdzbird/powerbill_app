@@ -37,13 +37,22 @@ void callbackDispatcher() {
     );
 
     final powerbills = await db.powerbillDao.getPowerbillByDate(
-        DateTime.now().toUtcNoTime(),
-      )
-      ..filterAboveMean();
-    if (powerbills.isEmpty) return Future.value(false);
-    if (powerbills.isStart(DateTime.now().toUtcTime())) {
+      DateTime.now().toUtcNoTime(),
+    );
+    final powerbillsAvg = powerbills.filterAboveAverage();
+    print('POWERBILLS LISTSIZE: ${powerbillsAvg.length}');
+    print('CURRENT DATE: ${DateTime.now().toUtcNoTime()}');
+    print('TESTTTTT: ${powerbillsAvg.isStart(DateTime.now().toUtcTime())}');
+
+    for (final powerbill in powerbillsAvg) {
+      print('POWERBILL: ${powerbill.start}');
+    }
+    if (powerbillsAvg.isEmpty) return Future.value(false);
+    if (!powerbillsAvg.filterAboveAverage().isStart(
+      DateTime.now().toUtcTime(),
+    )) {
       await localNotifications.show(
-        id: DateTime.now().millisecondsSinceEpoch,
+        id: 4745,
         title: inputData?['title'] as String? ?? 'Powerbill',
         body: inputData?['body'] as String? ?? 'Powerbill',
         payload: inputData?['payload'] as String?,

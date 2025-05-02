@@ -24,23 +24,21 @@ class TextAmountNoTax extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Flexible(
-      child:
-          _shimmer
-              ? Text(
-                context.l10n.zero(_currency),
-                style: context.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-                textAlign: TextAlign.center,
-              ).shimmer(context)
-              : Text(
-                context.l10n.costWithTaxExempt(_amount, _currency),
-                style: context.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-                textAlign: TextAlign.center,
-              ),
+    if (_shimmer) {
+      return Text(
+        context.l10n.zero(_currency),
+        style: context.textTheme.titleMedium?.copyWith(
+          fontWeight: FontWeight.w700,
+        ),
+        textAlign: TextAlign.center,
+      ).shimmer(context);
+    }
+    return Text(
+      context.l10n.costWithTaxExempt(_amount, _currency),
+      style: context.textTheme.titleMedium?.copyWith(
+        fontWeight: FontWeight.w700,
+      ),
+      textAlign: TextAlign.center,
     );
   }
 }

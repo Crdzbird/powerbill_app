@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:daltonism/daltonism.dart';
 import 'package:dart_envs/dart_envs.dart';
 import 'package:flutter/widgets.dart';
+import 'package:google_ads/google_ads.dart';
 import 'package:local_font/local_font.dart';
 import 'package:local_language/local_language.dart';
 import 'package:local_notification/local_notification.dart';
@@ -48,6 +49,7 @@ Future<void> main() async {
   final languageLocalizationDatasource = LanguageLocalization(
     preferencesDatasource,
   );
+  final googleAdsDatasource = GoogleAds(mobileAds: MobileAds.instance);
   final localThemeDatasource = LocalTheme(preferencesDatasource);
   final localFontDatasource = LocalFont(preferencesDatasource);
   final daltonismDatasource = Daltonism(preferencesDatasource);
@@ -71,6 +73,7 @@ Future<void> main() async {
   final localTimer = LocalTimer();
   await bootstrap(
     () => AppScreen(
+      googleAdsDatasource: googleAdsDatasource,
       oneSignalNotifyDatasource: onesignalNotify,
       powerbillApiClientDatasource: powerbillApiClient,
       powerbillDao: (result[0] as DatabaseApp).powerbillDao,

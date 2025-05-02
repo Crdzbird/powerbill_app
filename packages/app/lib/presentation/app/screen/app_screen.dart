@@ -1,6 +1,7 @@
 import 'package:daltonism/daltonism.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_ads/google_ads.dart';
 import 'package:local_font/local_font.dart';
 import 'package:local_language/local_language.dart';
 import 'package:local_notification/local_notification.dart';
@@ -22,6 +23,7 @@ import 'package:remote_powerbill/remote_powerbill.dart';
 
 class AppScreen extends StatelessWidget {
   const AppScreen({
+    required GoogleAdsDatasource googleAdsDatasource,
     required PowerbillApiClientDatasource powerbillApiClientDatasource,
     required PowerbillDao powerbillDao,
     required OneSignalNotifyDatasource oneSignalNotifyDatasource,
@@ -41,7 +43,8 @@ class AppScreen extends StatelessWidget {
     required DaltonismCubit daltonismCubit,
     required LocalNotificationDatasource localNotificationDatasource,
     super.key,
-  }) : _powerbillApiClientDatasource = powerbillApiClientDatasource,
+  }) : _googleAdsDatasource = googleAdsDatasource,
+       _powerbillApiClientDatasource = powerbillApiClientDatasource,
        _powerbillDao = powerbillDao,
        _oneSignalNotifyDatasource = oneSignalNotifyDatasource,
        _powerbillRepository = powerbillRepository,
@@ -60,6 +63,7 @@ class AppScreen extends StatelessWidget {
        _daltonismCubit = daltonismCubit,
        _localNotificationCubit = localNotificationCubit;
 
+  final GoogleAdsDatasource _googleAdsDatasource;
   final PowerbillApiClientDatasource _powerbillApiClientDatasource;
   final PowerbillDao _powerbillDao;
   final OneSignalNotifyDatasource _oneSignalNotifyDatasource;
@@ -83,6 +87,7 @@ class AppScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiRepositoryProvider(
       providers: [
+        RepositoryProvider.value(value: _googleAdsDatasource),
         RepositoryProvider.value(value: _powerbillApiClientDatasource),
         RepositoryProvider.value(value: _powerbillDao),
         RepositoryProvider.value(value: _oneSignalNotifyDatasource),

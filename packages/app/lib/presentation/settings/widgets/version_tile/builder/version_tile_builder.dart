@@ -5,14 +5,18 @@ import 'package:power_bill/presentation/settings/cubit/local_package/local_packa
 import 'package:power_bill/presentation/settings/widgets/version_tile/version_tile.dart';
 
 class VersionTileBuilder extends StatelessWidget {
-  const VersionTileBuilder({super.key});
+  const VersionTileBuilder({super.key, LocalPackageCubit? localPackageCubit})
+    : _localPackageCubit = localPackageCubit,
+      super();
+
+  final LocalPackageCubit? _localPackageCubit;
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create:
-          (bpContext) =>
-              LocalPackageCubit(bpContext.read<LocalPackageInfoDatasource>()),
+    return BlocProvider.value(
+      value:
+          _localPackageCubit ??
+          LocalPackageCubit(context.read<LocalPackageInfoDatasource>()),
       child: const VersionTile(),
     );
   }

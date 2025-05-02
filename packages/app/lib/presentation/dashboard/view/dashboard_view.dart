@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:power_bill/presentation/dashboard/cubit/powerbill_cubit.dart';
+import 'package:power_bill/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:power_bill/presentation/dashboard/view/responsive/responsive_dashboard.dart';
 import 'package:power_bill/presentation/dashboard/widget_builder/date_builder.dart';
 import 'package:power_bill/presentation/dashboard/widgets/date_timer.dart';

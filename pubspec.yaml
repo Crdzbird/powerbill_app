@@ -20,6 +20,7 @@ workspace:
   - packages/local_font
   - packages/daltonism
   - packages/local_notification
+  - packages/google_ads
 
 dependencies:
   equatable: ^2.0.7

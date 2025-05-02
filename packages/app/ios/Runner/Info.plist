@@ -40,6 +40,8 @@
 		<string>fetch</string>
 		<string>processing</string>
 	</array>
+	<key>GADApplicationIdentifier</key>
+	<string>ca-app-pub-3437307038833129~1596401086</string>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>

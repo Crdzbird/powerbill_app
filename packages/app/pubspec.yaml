@@ -15,7 +15,7 @@ dependencies:
   extensive_extensions: ^0.1.0
   flutter:
     sdk: flutter
-  flutter_bloc: ^9.1.0
+  flutter_bloc: ^9.1.1
   flutter_localizations:
     sdk: flutter
   go_router: ^15.1.1

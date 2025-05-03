@@ -14,7 +14,7 @@ part 'onesignal_notify.dart';
 /// - [disableRequestPermission] disables  permission to send notifications.
 sealed class OneSignalNotifyDatasource {
   /// Set the log level for OneSignal.
-  void logLevel(OSLogLevel level);
+  void logLevel(OSLogLevel level, {bool isDebug = false});
 
   /// Initialize OneSignal with the given app ID.
   void init(String appId) => OneSignal.initialize(appId);

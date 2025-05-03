@@ -3,7 +3,9 @@ part of 'onesignal_notify_datasource.dart';
 /// Class that implements the [OneSignalNotifyDatasource] interface.
 final class OnesignalNotify extends OneSignalNotifyDatasource {
   @override
-  void logLevel(OSLogLevel level) => OneSignal.Debug.setLogLevel(level);
+  void logLevel(OSLogLevel level, {bool isDebug = false}) {
+    if (isDebug) OneSignal.Debug.setLogLevel(level);
+  }
 
   /// Initialize OneSignal with the given app ID.
   @override
@@ -36,16 +38,22 @@ final class OnesignalNotify extends OneSignalNotifyDatasource {
   }
 
   @override
-  Future<void> registerLowestTag() =>
-      OneSignal.User.addTags({OneSignalTags.lowest.tag: true});
+  Future<void> registerLowestTag() async {
+    final result = await OneSignal.User.getTags();
+    if (result.containsKey(OneSignalTags.lowest.tag)) return;
+    await OneSignal.User.addTags({OneSignalTags.lowest.tag: true});
+  }
 
   @override
   Future<void> removeLowestTag() =>
       OneSignal.User.removeTag(OneSignalTags.lowest.tag);
 
   @override
-  Future<void> registerHighTariff() =>
-      OneSignal.User.addTags({OneSignalTags.highest.tag: true});
+  Future<void> registerHighTariff() async {
+    final result = await OneSignal.User.getTags();
+    if (result.containsKey(OneSignalTags.highest.tag)) return;
+    await OneSignal.User.addTags({OneSignalTags.highest.tag: true});
+  }
 
   @override
   Future<void> removeHighTariff() =>

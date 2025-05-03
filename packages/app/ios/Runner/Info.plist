@@ -38,7 +38,7 @@
 		<string>remote-notification</string>
 		<string>audio</string>
 		<string>fetch</string>
-		<string>processing</string>
+		<!-- <string>processing</string> -->
 	</array>
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-3437307038833129~1596401086</string>

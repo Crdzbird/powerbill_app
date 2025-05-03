@@ -35,7 +35,15 @@ sealed class OneSignalNotifyDatasource {
     ValueSetter<OSNotificationClickEvent>? onClickEvent,
   });
 
+  /// Register the lowest tag.
   Future<void> registerLowestTag();
 
+  /// Remove the lowest tag.
+  Future<void> registerHighTariff();
+
+  /// Remove the highest tag.
+  Future<void> removeHighTariff();
+
+  /// Register the highest tag.
   Future<void> removeLowestTag();
 }

@@ -1,6 +1,6 @@
 import UIKit
 import Flutter
-import workmanager
+// import workmanager
 
 @main
 @objc class AppDelegate: FlutterAppDelegate {
@@ -10,7 +10,7 @@ import workmanager
   ) -> Bool {
     GeneratedPluginRegistrant.register(with: self)
     // Register a periodic task with 20 minutes frequency. The frequency is in seconds.
-WorkmanagerPlugin.registerPeriodicTask(withIdentifier: "ni.devotion.powerbillManager.periodic1HourTask", frequency: NSNumber(value: 20 * 60))
+// WorkmanagerPlugin.registerPeriodicTask(withIdentifier: "ni.devotion.powerbillManager.periodic1HourTask", frequency: NSNumber(value: 20 * 60))
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 }

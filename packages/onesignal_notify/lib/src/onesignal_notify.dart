@@ -42,4 +42,12 @@ final class OnesignalNotify extends OneSignalNotifyDatasource {
   @override
   Future<void> removeLowestTag() =>
       OneSignal.User.removeTag(OneSignalTags.lowest.tag);
+
+  @override
+  Future<void> registerHighTariff() =>
+      OneSignal.User.addTags({OneSignalTags.highest.tag: true});
+
+  @override
+  Future<void> removeHighTariff() =>
+      OneSignal.User.removeTag(OneSignalTags.highest.tag);
 }

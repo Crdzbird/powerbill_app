@@ -42,10 +42,10 @@ BUILD_ARGS := \
 .PHONY: apk aab ios clean
 
 apk:
-	$(FLUTTER) build apk --obfuscate --split-debug-info --target-platform android-arm,android-arm64  --split-per-abi $(BUILD_ARGS) --build-name=$(VERSION) --build-number=$(BUILD_NUMBER)
+	$(FLUTTER) build apk --obfuscate --split-debug-info --release --target-platform android-arm,android-arm64  --split-per-abi $(BUILD_ARGS) --build-name=$(VERSION) --build-number=$(BUILD_NUMBER)
 
 aab:
-	$(FLUTTER) build appbundle --obfuscate --split-debug-info --target-platform android-arm,android-arm64 $(BUILD_ARGS) --build-name=$(VERSION) --build-number=$(BUILD_NUMBER)
+	$(FLUTTER) build appbundle --obfuscate --release --split-debug-info --target-platform android-arm,android-arm64 $(BUILD_ARGS) --build-name=$(VERSION) --build-number=$(BUILD_NUMBER)
 
 ios:
 	$(FLUTTER) build ipa --release --obfuscate --split-debug-info=build/ios/symbols --export-options-plist="./ios/Runner/Info.plist" $(BUILD_ARGS) --build-name=$(VERSION) --build-number=$(BUILD_NUMBER)

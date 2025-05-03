@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_notification/local_notification.dart';
+import 'package:onesignal_notify/onesignal_notify.dart';
 import 'package:permission_request/permission_request.dart';
 import 'package:power_bill/presentation/workmanager/workmanager_datasource.dart';
 
@@ -10,15 +11,18 @@ class LocalNotificationCubit extends Cubit<bool> {
     LocalNotificationDatasource localNotificationDatasource,
     DevicePermissionDatasource devicePermissionDatasource,
     WorkmanagerDatasource workmanagerDatasource,
+    OneSignalNotifyDatasource oneSignalNotifyDatasource,
   ) : _localNotificationDatasource = localNotificationDatasource,
       _devicePermissionDatasource = devicePermissionDatasource,
       _workmanagerDatasource = workmanagerDatasource,
+      _oneSignalNotifyDatasource = oneSignalNotifyDatasource,
       super(localNotificationDatasource.isNotificationEnabled) {
     listen();
   }
   final LocalNotificationDatasource _localNotificationDatasource;
   final DevicePermissionDatasource _devicePermissionDatasource;
   final WorkmanagerDatasource _workmanagerDatasource;
+  final OneSignalNotifyDatasource _oneSignalNotifyDatasource;
 
   void getStatus() => emit(_localNotificationDatasource.isNotificationEnabled);
 
@@ -55,17 +59,19 @@ class LocalNotificationCubit extends Cubit<bool> {
       return;
     }
     await Future.wait([
-      _workmanagerDatasource.init(),
+      // _workmanagerDatasource.init(),
       _localNotificationDatasource.enableNotification(),
+      _oneSignalNotifyDatasource.registerHighTariff(),
     ]);
-    await _workmanagerDatasource.startTask(isIos, inputData);
+    // await _workmanagerDatasource.startTask(isIos, inputData);
     emit(true);
   }
 
   Future<void> disableNotification() async {
     await Future.wait([
       _localNotificationDatasource.disableNotification(),
-      _workmanagerDatasource.cancelAll(),
+      _oneSignalNotifyDatasource.removeHighTariff(),
+      // _workmanagerDatasource.cancelAll(),
     ]);
     emit(false);
   }

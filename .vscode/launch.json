@@ -37,7 +37,9 @@
       "cwd": "packages/app",
       "type": "dart",
       "program": "lib/main_staging.dart",
-      "args": ["--flavor", "staging",
+      "args": [
+        "--flavor",
+        "staging",
         "--dart-define",
         "baseUrl=https://powerbillnotifier-107188077452.europe-southwest1.run.app",
         "--dart-define",
@@ -51,7 +53,10 @@
         "--dart-define",
         "debug=true",
         "--dart-define",
-        "notificationChannelDescription=Power Bill Channel Reminder", "--target", "lib/main_staging.dart"]
+        "notificationChannelDescription=Power Bill Channel Reminder",
+        "--target",
+        "lib/main_staging.dart"
+      ]
     },
     {
       "name": "Launch production",
@@ -59,7 +64,9 @@
       "type": "dart",
       "cwd": "packages/app",
       "program": "lib/main_production.dart",
-      "args": ["--flavor", "production",
+      "args": [
+        "--flavor",
+        "production",
         "--dart-define",
         "baseUrl=https://powerbillnotifier-107188077452.europe-southwest1.run.app",
         "--dart-define",
@@ -74,7 +81,9 @@
         "notificationChannelDescription=Power Bill Channel Reminder",
         "--dart-define",
         "debug=false",
-        "--target", "lib/main_production.dart"]
+        "--target",
+        "lib/main_production.dart"
+      ]
     }
   ]
 }

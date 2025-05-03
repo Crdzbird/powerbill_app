@@ -116,11 +116,11 @@ class SettingsScreen extends StatelessWidget {
                                   ? context
                                       .read<LocalNotificationCubit>()
                                       .enableNotification(
-                                        isIos: context.isApple,
-                                        inputData: {
-                                          'title': context.l10n.peakTime,
-                                          'body': context.l10n.detailPeakTime,
-                                        },
+                                        // isIos: context.isApple,
+                                        // inputData: {
+                                        //   'title': context.l10n.peakTime,
+                                        //   'body': context.l10n.detailPeakTime,
+                                        // },
                                       )
                                   : context
                                       .read<LocalNotificationCubit>()

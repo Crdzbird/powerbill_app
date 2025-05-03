@@ -67,6 +67,7 @@ Future<void> main() async {
     localNotificationDatasource,
     devicePermissionDatasource,
     workmanagerDatasource,
+    onesignalNotify,
   );
   final languageCubit = LanguageCubit(languageLocalizationDatasource)
     ..initLanguage(Platform.localeName.split('_')[0]);

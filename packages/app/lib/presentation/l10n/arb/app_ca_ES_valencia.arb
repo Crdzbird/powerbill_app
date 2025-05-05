@@ -1,0 +1,191 @@
+{
+    "@@locale": "ca_ES_valencia",
+    "powerbill": "PowerBill",
+    "today": "{today}",
+    "@today": {
+      "description": "Current day",
+      "placeholders": {
+        "today": {
+          "type": "DateTime",
+          "format": "d/MM/yyyy",
+          "example": "11/10/2021",
+          "description": "Basat en la data i hora actuals",
+          "isCustomDateFormat": "true"
+        }
+      }
+    },
+    "dayWithTime": "{today}",
+    "@dayWithTime": {
+      "description": "Dia actual",
+      "placeholders": {
+        "today": {
+          "type": "DateTime",
+          "format": "h:mm:ss a",
+          "example": "11/10/2021",
+          "description": "Basat en la data i hora actuals",
+          "isCustomDateFormat": "true"
+        }
+      }
+    },
+    "costWithTax": "{cost} {currency} (incl. impostos)",
+    "@costWithTax": {
+      "description": "Cost de l'article amb impostos inclosos",
+      "placeholders": {
+        "cost": {
+          "type": "double",
+          "format": "decimalPattern",
+          "description": "Cost de l'article en USD"
+        },
+        "currency": {
+          "type": "String",
+          "description": "Símbol de moneda"
+        }
+      }
+    },
+    "costWithTaxExempt": "{cost} {currency} (excl. impostos)",
+    "@costWithTaxExempt": {
+      "description": "Cost de l'article sense impostos",
+      "placeholders": {
+        "cost": {
+          "type": "double",
+          "format": "decimalPattern",
+          "description": "Cost de l'article en USD"
+        },
+        "currency": {
+          "type": "String",
+          "description": "Símbol de moneda"
+        }
+      }
+    },
+    "from": "de {from} a {to}",
+    "@from": {
+      "description": "Interval de temps",
+      "placeholders": {
+        "from": {
+          "type": "DateTime",
+          "format": "h:mm a",
+          "isCustomDateFormat": "true"
+        },
+        "to": {
+          "type": "DateTime",
+          "format": "h:mm a",
+          "isCustomDateFormat": "true"
+        }
+      }
+    },
+    "zero": "0.0000 {currency}",
+    "@zero": {
+      "description": "Valor zero amb moneda",
+      "placeholders": {
+        "currency": {
+          "type": "String",
+          "description": "Símbol de moneda"
+        }
+      }
+    },
+    "settings": "Configuració",
+    "openSourceLicenses": "Llicències de codi obert",
+    "appNameAndVersion": "PowerBill v{version}",
+    "@appNameAndVersion": {
+      "description": "Nom i versió de l'aplicació",
+      "placeholders": {
+        "version": {
+          "type": "String",
+          "description": "Versió de l'aplicació"
+        }
+      }
+    },
+    "authors": "\u00A9 2025 PowerBill. Tots els drets reservats.",
+    "detailBrief": "PowerBill és una eina potent per a gestionar i analitzar el teu consum d'energia. Proporciona informació detallada sobre els teus patrons d'ús, ajudant-te a prendre decisions informades.",
+    "language": "Idioma",
+    "@language": {
+      "description": "Missatge de l'idioma"
+    },
+    "usa": "EUA",
+    "italy": "Itàlia",
+    "spain": "Espanya",
+    "germany": "Alemanya",
+    "france": "França",
+    "portugal": "Portugal",
+    "russia": "Rússia",
+    "japan": "Japó",
+    "china": "Xina",
+    "korea": "Corea",
+    "india": "Índia",
+    "brazil": "Brasil",
+    "mexico": "Mèxic",
+    "argentina": "Argentina",
+    "chile": "Xile",
+    "colombia": "Colòmbia",
+    "peru": "Perú",
+    "venezuela": "Veneçuela",
+    "ecuador": "Equador",
+    "bolivia": "Bolívia",
+    "paraguay": "Paraguai",
+    "uruguay": "Uruguai",
+    "costaRica": "Costa Rica",
+    "panama": "Panamà",
+    "nicaragua": "Nicaragua",
+    "honduras": "Hondures",
+    "elSalvador": "El Salvador",
+    "guatemala": "Guatemala",
+    "belize": "Belize",
+    "cuba": "Cuba",
+    "dominicanRepublic": "Rep. Dom.",
+    "puertoRico": "P. Rico",
+    "haiti": "Haití",
+    "jamaica": "Jamaica",
+    "bahamas": "Bahames",
+    "barbados": "Barbados",
+    "trinidadAndTobago": "Trinitat i Tobago",
+    "guyana": "Guaiana",
+    "suriname": "Surinam",
+    "sweden": "Suècia",
+    "norway": "Noruega",
+    "denmark": "Dinamarca",
+    "finland": "Finlàndia",
+    "iceland": "Islàndia",
+    "turkey": "Turquia",
+    "belgium": "Bèlgica",
+    "switzerland": "Suïssa",
+    "poland": "Polònia",
+    "canada": "Canadà",
+    "thailand": "Tailàndia",
+    "vietnam": "Vietnam",
+    "southKorea": "Corea del Sud",
+    "taiwan": "Taiwan",
+    "indonesia": "Indonèsia",
+    "netherlands": "Països Baixos",
+    "changeLanguage": "Canviar idioma",
+    "selectLanguage": "Seleccionar idioma",
+    "theme": "Tema",
+    "changeTheme": "Canviar tema",
+    "selectTheme": "Seleccionar tema",
+    "font": "Tipografia",
+    "changeFont": "Canviar tipografia",
+    "selectFont": "Seleccionar tipografia",
+    "colorBlindness": "Mode per a daltonisme",
+    "selectColorBlindness": "Seleccionar mode per a daltonisme",
+    "changeColorBlindness": "Canviar mode per a daltonisme",
+    "color": "Color",
+    "changeColor": "Canviar color",
+    "selectColor": "Seleccionar color",
+    "none": "Cap",
+    "protanopia": "Protanopia",
+    "deuteranopia": "Deuteranopia",
+    "tritanopia": "Tritanopia",
+    "achromatopsia": "Acromatòpsia",
+    "achromatomaly": "Acromatomalia",
+    "tritanomaly": "Tritanomalía",
+    "deuteranomaly": "Deuteranomalía",
+    "protanomaly": "Protanomalía",
+    "kansas": "Kansas",
+    "polar": "Polar",
+    "segoeUI": "Segoe UI",
+    "roboto": "Roboto",
+    "dynamicNotification": "Notificacions dinàmiques",
+    "descriptionDynamicNotification": "Activa les notificacions dinàmiques per a rebre actualitzacions en temps real sobre quan el cost és més alt o més baix. Mantén-te informat i pren decisions intel·ligents sobre el teu consum d'energia.",
+    "peakTime": "Hora punta",
+    "detailPeakTime": "El cost és superior al cost mitjà."
+  }
+  

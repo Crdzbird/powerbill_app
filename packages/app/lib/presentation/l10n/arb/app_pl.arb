@@ -1,0 +1,190 @@
+{
+    "@@locale": "pl",
+    "powerbill": "PowerBill",
+    "today": "{today}",
+    "@today": {
+        "description": "Current day",
+        "placeholders": {
+            "today": {
+                "type": "DateTime",
+                "format": "d.MM.yyyy",
+                "example": "11.10.2021",
+                "description": "Based on the current date and time",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "dayWithTime": "{today}",
+    "@dayWithTime": {
+        "description": "Current day",
+        "placeholders": {
+            "today": {
+                "type": "DateTime",
+                "format": "H:mm:ss",
+                "example": "11.10.2021",
+                "description": "Based on the current date and time",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "costWithTax": "{cost} {currency} (z VAT)",
+    "@costWithTax": {
+        "description": "Cost of the item including tax",
+        "placeholders": {
+            "cost": {
+                "type": "double",
+                "format": "decimalPattern",
+                "description": "The cost of the item in PLN"
+            },
+            "currency": {
+                "type": "String",
+                "description": "Currency symbol"
+            }
+        }
+    },
+    "costWithTaxExempt": "{cost} {currency} (bez VAT)",
+    "@costWithTaxExempt": {
+        "description": "Cost of the item excluding tax",
+        "placeholders": {
+            "cost": {
+                "type": "double",
+                "format": "decimalPattern",
+                "description": "The cost of the item in PLN"
+            },
+            "currency": {
+                "type": "String",
+                "description": "Currency symbol"
+            }
+        }
+    },
+    "from": "od {from} do {to}",
+    "@from": {
+        "description": "Time range",
+        "placeholders": {
+            "from": {
+                "type": "DateTime",
+                "format": "H:mm",
+                "isCustomDateFormat": "true"
+            },
+            "to": {
+                "type": "DateTime",
+                "format": "H:mm",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "zero": "0,0000 {currency}",
+    "@zero": {
+        "description": "Zero value with currency",
+        "placeholders": {
+            "currency": {
+                "type": "String",
+                "description": "Currency symbol"
+            }
+        }
+    },
+    "settings": "Ustawienia",
+    "openSourceLicenses": "Licencje Open Source",
+    "appNameAndVersion": "PowerBill v{version}",
+    "@appNameAndVersion": {
+        "description": "App name and version",
+        "placeholders": {
+            "version": {
+                "type": "String",
+                "description": "App version"
+            }
+        }
+    },
+    "authors": "\u00A9 2025 PowerBill. Wszelkie prawa zastrzeżone.",
+    "detailBrief": "PowerBill to potężne narzędzie do zarządzania i analizy zużycia energii. Dostarcza szczegółowych informacji o wzorcach zużycia energii, pomagając podejmować świadome decyzje dotyczące zużycia energii.",
+    "language": "Język",
+    "@language": {
+        "description": "The language message"
+    },
+    "usa": "USA",
+    "italy": "Włochy",
+    "spain": "Hiszpania",
+    "germany": "Niemcy",
+    "france": "Francja",
+    "portugal": "Portugalia",
+    "russia": "Rosja",
+    "japan": "Japonia",
+    "china": "Chiny",
+    "korea": "Korea",
+    "india": "Indie",
+    "brazil": "Brazylia",
+    "mexico": "Meksyk",
+    "argentina": "Argentyna",
+    "chile": "Chile",
+    "colombia": "Kolumbia",
+    "peru": "Peru",
+    "venezuela": "Wenezuela",
+    "ecuador": "Ekwador",
+    "bolivia": "Boliwia",
+    "paraguay": "Paragwaj",
+    "uruguay": "Urugwaj",
+    "costaRica": "Kostaryka",
+    "panama": "Panama",
+    "nicaragua": "Nikaragua",
+    "honduras": "Honduras",
+    "elSalvador": "Salwador",
+    "guatemala": "Gwatemala",
+    "belize": "Belize",
+    "cuba": "Kuba",
+    "dominicanRepublic": "Rep. Dom.",
+    "puertoRico": "Portoryko",
+    "haiti": "Haiti",
+    "jamaica": "Jamajka",
+    "bahamas": "Bahamy",
+    "barbados": "Barbados",
+    "trinidadAndTobago": "Tr. i Tob.",
+    "guyana": "Gujana",
+    "suriname": "Surinam",
+    "sweden": "Szwecja",
+    "norway": "Norwegia",
+    "denmark": "Dania",
+    "finland": "Finlandia",
+    "iceland": "Islandia",
+    "turkey": "Turcja",
+    "belgium": "Belgia",
+    "switzerland": "Szwajcaria",
+    "poland": "Polska",
+    "canada": "Kanada",
+    "thailand": "Tajlandia",
+    "vietnam": "Wietnam",
+    "southKorea": "Korea Południowa",
+    "taiwan": "Tajwan",
+    "indonesia": "Indonezja",
+    "netherlands": "Holandia",
+    "changeLanguage": "Zmień język",
+    "selectLanguage": "Wybierz język",
+    "theme": "Motyw",
+    "changeTheme": "Zmień motyw",
+    "selectTheme": "Wybierz motyw",
+    "font": "Czcionka",
+    "changeFont": "Zmień czcionkę",
+    "selectFont": "Wybierz czcionkę",
+    "colorBlindness": "Tryb daltonizmu",
+    "selectColorBlindness": "Wybierz tryb daltonizmu",
+    "changeColorBlindness": "Zmień tryb daltonizmu",
+    "color": "Kolor",
+    "changeColor": "Zmień kolor",
+    "selectColor": "Wybierz kolor",
+    "none": "Brak",
+    "protanopia": "Protanopia",
+    "deuteranopia": "Deuteranopia",
+    "tritanopia": "Tritanopia",
+    "achromatopsia": "Achromatopsja",
+    "achromatomaly": "Achromatomalia",
+    "tritanomaly": "Tritanomalia",
+    "deuteranomaly": "Deuteranomalia",
+    "protanomaly": "Protanomalia",
+    "kansas": "Kansas",
+    "polar": "Polarny",
+    "segoeUI": "Segoe UI",
+    "roboto": "Roboto",
+    "dynamicNotification": "Dynamiczne powiadomienia",
+    "descriptionDynamicNotification": "Włącz dynamiczne powiadomienia, aby otrzymywać aktualizacje w czasie rzeczywistym o tym, kiedy koszt jest wyższy/niższy. Bądź na bieżąco i podejmuj mądrzejsze decyzje dotyczące zużycia energii.",
+    "peakTime": "Czas szczytu",
+    "detailPeakTime": "Koszt jest wyższy niż średni koszt."
+}

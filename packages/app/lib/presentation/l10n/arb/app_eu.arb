@@ -1,0 +1,198 @@
+{
+    "@@locale": "eu",
+    "powerbill": "PowerBill",
+    "today": "{today}",
+    "@today": {
+        "description": "Current day",
+        "placeholders": {
+            "today": {
+                "type": "DateTime",
+                "format": "yyyy/MM/d",
+                "example": "2021/10/11",
+                "description": "Based on the current date and time",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "dayWithTime": "{today}",
+    "@dayWithTime": {
+        "description": "Current day",
+        "placeholders": {
+            "today": {
+                "type": "DateTime",
+                "format": "H:mm:ss",
+                "example": "2021/10/11",
+                "description": "Based on the current date and time",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "costWithTax": "{cost} {currency} (BEZa barne)",
+    "@costWithTax": {
+        "description": "Cost of the item including tax",
+        "placeholders": {
+            "cost": {
+                "type": "double",
+                "format": "decimalPattern",
+                "description": "The cost of the item in EUR"
+            },
+            "currency": {
+                "type": "String",
+                "description": "Currency symbol"
+            }
+        }
+    },
+    "costWithTaxExempt": "{cost} {currency} (BEZa gabe)",
+    "@costWithTaxExempt": {
+        "description": "Cost of the item excluding tax",
+        "placeholders": {
+            "cost": {
+                "type": "double",
+                "format": "decimalPattern",
+                "description": "The cost of the item in EUR"
+            },
+            "currency": {
+                "type": "String",
+                "description": "Currency symbol"
+            }
+        }
+    },
+    "from": "{from}(e)tik {to}(e)ra",
+    "@from": {
+        "description": "Time range",
+        "placeholders": {
+            "from": {
+                "type": "DateTime",
+                "format": "H:mm",
+                "isCustomDateFormat": "true"
+            },
+            "to": {
+                "type": "DateTime",
+                "format": "H:mm",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "zero": "0,0000 {currency}",
+    "@zero": {
+        "description": "Zero value with currency",
+        "placeholders": {
+            "currency": {
+                "type": "String",
+                "description": "Currency symbol"
+            }
+        }
+    },
+    "settings": "Ezarpenak",
+    "openSourceLicenses": "Kode irekiko lizentziak",
+    "appNameAndVersion": "PowerBill v{version}",
+    "@appNameAndVersion": {
+        "description": "App name and version",
+        "placeholders": {
+            "version": {
+                "type": "String",
+                "description": "App version"
+            }
+        }
+    },
+    "authors": "\u00A9 2025 PowerBill. Eskubide guztiak erreserbatuta.",
+    "detailBrief": "PowerBill energia-kontsumoa kudeatzeko eta aztertzeko tresna boteretsua da. Zure energia-kontsumo patroiei buruzko informazio zehatza eskaintzen du, zure energia-kontsumoari buruzko erabaki informatuak hartzen lagunduz.",
+    "language": "Hizkuntza",
+    "@language": {
+        "description": "The language message"
+    },
+    "ukrainian": "Ukrainiera",
+    "polish": "Poloniera",
+    "unitedKingdom": "Erresuma Batua",
+    "valencian": "Valentziako",
+    "catalan": "Katalana",
+    "asturian": "Asturiera",
+    "basque": "Euskara",
+    "galician": "Galiziera",
+    "usa": "AEB",
+    "italy": "Italia",
+    "spain": "Espainia",
+    "germany": "Alemania",
+    "france": "Frantzia",
+    "portugal": "Portugal",
+    "russia": "Errusia",
+    "japan": "Japonia",
+    "china": "Txina",
+    "korea": "Korea",
+    "india": "India",
+    "brazil": "Brasil",
+    "mexico": "Mexiko",
+    "argentina": "Argentina",
+    "chile": "Txile",
+    "colombia": "Kolonbia",
+    "peru": "Peru",
+    "venezuela": "Venezuela",
+    "ecuador": "Ekuador",
+    "bolivia": "Bolivia",
+    "paraguay": "Paraguai",
+    "uruguay": "Uruguai",
+    "costaRica": "Costa Rica",
+    "panama": "Panama",
+    "nicaragua": "Nikaragua",
+    "honduras": "Honduras",
+    "elSalvador": "El Salvador",
+    "guatemala": "Guatemala",
+    "belize": "Belize",
+    "cuba": "Kuba",
+    "dominicanRepublic": "Dom. Errep.",
+    "puertoRico": "P. Riko",
+    "haiti": "Haiti",
+    "jamaica": "Jamaika",
+    "bahamas": "Bahamak",
+    "barbados": "Barbados",
+    "trinidadAndTobago": "Tr. eta Tob.",
+    "guyana": "Guyana",
+    "suriname": "Surinam",
+    "sweden": "Suedia",
+    "norway": "Norvegia",
+    "denmark": "Danimarka",
+    "finland": "Finlandia",
+    "iceland": "Islandia",
+    "turkey": "Turkia",
+    "belgium": "Belgika",
+    "switzerland": "Suitza",
+    "poland": "Polonia",
+    "canada": "Kanada",
+    "thailand": "Thailandia",
+    "vietnam": "Vietnam",
+    "southKorea": "Hego Korea",
+    "taiwan": "Taiwan",
+    "indonesia": "Indonesia",
+    "netherlands": "Herbehereak",
+    "changeLanguage": "Aldatu hizkuntza",
+    "selectLanguage": "Hautatu hizkuntza",
+    "theme": "Gaia",
+    "changeTheme": "Aldatu gaia",
+    "selectTheme": "Hautatu gaia",
+    "font": "Letra-tipoa",
+    "changeFont": "Aldatu letra-tipoa",
+    "selectFont": "Hautatu letra-tipoa",
+    "colorBlindness": "Daltonismo modua",
+    "selectColorBlindness": "Hautatu daltonismo modua",
+    "changeColorBlindness": "Aldatu daltonismo modua",
+    "color": "Kolorea",
+    "changeColor": "Aldatu kolorea",
+    "selectColor": "Hautatu kolorea",
+    "none": "Bat ere ez",
+    "protanopia": "Protanopia",
+    "deuteranopia": "Deuteranopia",
+    "tritanopia": "Tritanopia",
+    "achromatopsia": "Akromatopsia",
+    "achromatomaly": "Akromatopsia partziala",
+    "tritanomaly": "Tritanomalia",
+    "deuteranomaly": "Deuteranomalia",
+    "protanomaly": "Protanomalia",
+    "kansas": "Kansas",
+    "polar": "Polarra",
+    "segoeUI": "Segoe UI",
+    "roboto": "Roboto",
+    "dynamicNotification": "Jakinarazpen dinamikoak",
+    "descriptionDynamicNotification": "Aktibatu jakinarazpen dinamikoak denbora errealean kostua noiz den altuagoa/baxuagoa jakiteko. Egon informatuta eta hartu erabaki adimentsuagoak zure energia erabilerari buruz.",
+    "peakTime": "Ordu gailurra",
+    "detailPeakTime": "Kostua batez besteko kostua baino altuagoa da."
+}

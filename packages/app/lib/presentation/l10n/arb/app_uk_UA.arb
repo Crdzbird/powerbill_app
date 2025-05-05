@@ -1,0 +1,190 @@
+{
+    "@@locale": "uk_UA",
+    "powerbill": "PowerBill",
+    "today": "{today}",
+    "@today": {
+        "description": "Current day",
+        "placeholders": {
+            "today": {
+                "type": "DateTime",
+                "format": "d.MM.yyyy",
+                "example": "11.10.2021",
+                "description": "Based on the current date and time",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "dayWithTime": "{today}",
+    "@dayWithTime": {
+        "description": "Current day",
+        "placeholders": {
+            "today": {
+                "type": "DateTime",
+                "format": "H:mm:ss",
+                "example": "11.10.2021",
+                "description": "Based on the current date and time",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "costWithTax": "{cost} {currency} (з ПДВ)",
+    "@costWithTax": {
+        "description": "Cost of the item including tax",
+        "placeholders": {
+            "cost": {
+                "type": "double",
+                "format": "decimalPattern",
+                "description": "The cost of the item in UAH"
+            },
+            "currency": {
+                "type": "String",
+                "description": "Currency symbol"
+            }
+        }
+    },
+    "costWithTaxExempt": "{cost} {currency} (без ПДВ)",
+    "@costWithTaxExempt": {
+        "description": "Cost of the item excluding tax",
+        "placeholders": {
+            "cost": {
+                "type": "double",
+                "format": "decimalPattern",
+                "description": "The cost of the item in UAH"
+            },
+            "currency": {
+                "type": "String",
+                "description": "Currency symbol"
+            }
+        }
+    },
+    "from": "з {from} до {to}",
+    "@from": {
+        "description": "Time range",
+        "placeholders": {
+            "from": {
+                "type": "DateTime",
+                "format": "H:mm",
+                "isCustomDateFormat": "true"
+            },
+            "to": {
+                "type": "DateTime",
+                "format": "H:mm",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "zero": "0,0000 {currency}",
+    "@zero": {
+        "description": "Zero value with currency",
+        "placeholders": {
+            "currency": {
+                "type": "String",
+                "description": "Currency symbol"
+            }
+        }
+    },
+    "settings": "Налаштування",
+    "openSourceLicenses": "Ліцензії відкритого коду",
+    "appNameAndVersion": "PowerBill v{version}",
+    "@appNameAndVersion": {
+        "description": "App name and version",
+        "placeholders": {
+            "version": {
+                "type": "String",
+                "description": "App version"
+            }
+        }
+    },
+    "authors": "\u00A9 2025 PowerBill. Усі права захищено.",
+    "detailBrief": "PowerBill - це потужний інструмент для управління та аналізу споживання енергії. Він надає детальну інформацію про ваші моделі споживання енергії, допомагаючи приймати обґрунтовані рішення щодо вашого енергоспоживання.",
+    "language": "Мова",
+    "@language": {
+        "description": "The language message"
+    },
+    "usa": "США",
+    "italy": "Італія",
+    "spain": "Іспанія",
+    "germany": "Німеччина",
+    "france": "Франція",
+    "portugal": "Португалія",
+    "russia": "Росія",
+    "japan": "Японія",
+    "china": "Китай",
+    "korea": "Корея",
+    "india": "Індія",
+    "brazil": "Бразилія",
+    "mexico": "Мексика",
+    "argentina": "Аргентина",
+    "chile": "Чилі",
+    "colombia": "Колумбія",
+    "peru": "Перу",
+    "venezuela": "Венесуела",
+    "ecuador": "Еквадор",
+    "bolivia": "Болівія",
+    "paraguay": "Парагвай",
+    "uruguay": "Уругвай",
+    "costaRica": "Коста-Ріка",
+    "panama": "Панама",
+    "nicaragua": "Нікарагуа",
+    "honduras": "Гондурас",
+    "elSalvador": "Ель Сальвадор",
+    "guatemala": "Гватемала",
+    "belize": "Беліз",
+    "cuba": "Куба",
+    "dominicanRepublic": "Дом. Респ.",
+    "puertoRico": "Пуерто-Ріко",
+    "haiti": "Гаїті",
+    "jamaica": "Ямайка",
+    "bahamas": "Багами",
+    "barbados": "Барбадос",
+    "trinidadAndTobago": "Тр. і Тоб.",
+    "guyana": "Гаяна",
+    "suriname": "Суринам",
+    "sweden": "Швеція",
+    "norway": "Норвегія",
+    "denmark": "Данія",
+    "finland": "Фінляндія",
+    "iceland": "Ісландія",
+    "turkey": "Туреччина",
+    "belgium": "Бельгія",
+    "switzerland": "Швейцарія",
+    "poland": "Польща",
+    "canada": "Канада",
+    "thailand": "Таїланд",
+    "vietnam": "В'єтнам",
+    "southKorea": "Південна Корея",
+    "taiwan": "Тайвань",
+    "indonesia": "Індонезія",
+    "netherlands": "Нідерланди",
+    "changeLanguage": "Змінити мову",
+    "selectLanguage": "Вибрати мову",
+    "theme": "Тема",
+    "changeTheme": "Змінити тему",
+    "selectTheme": "Вибрати тему",
+    "font": "Шрифт",
+    "changeFont": "Змінити шрифт",
+    "selectFont": "Вибрати шрифт",
+    "colorBlindness": "Режим дальтонізму",
+    "selectColorBlindness": "Вибрати режим дальтонізму",
+    "changeColorBlindness": "Змінити режим дальтонізму",
+    "color": "Колір",
+    "changeColor": "Змінити колір",
+    "selectColor": "Вибрати колір",
+    "none": "Немає",
+    "protanopia": "Протанопія",
+    "deuteranopia": "Дейтеранопія",
+    "tritanopia": "Тританопія",
+    "achromatopsia": "Ахроматопсія",
+    "achromatomaly": "Ахроматомалія",
+    "tritanomaly": "Тританомалія",
+    "deuteranomaly": "Дейтераномалія",
+    "protanomaly": "Протаномалія",
+    "kansas": "Канзас",
+    "polar": "Полярний",
+    "segoeUI": "Segoe UI",
+    "roboto": "Roboto",
+    "dynamicNotification": "Динамічні сповіщення",
+    "descriptionDynamicNotification": "Увімкніть динамічні сповіщення, щоб отримувати оновлення в реальному часі про те, коли вартість вища/нижча. Будьте в курсі та приймайте розумніші рішення щодо використання енергії.",
+    "peakTime": "Пікова година",
+    "detailPeakTime": "Вартість вища за середню вартість."
+}

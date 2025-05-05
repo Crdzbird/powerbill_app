@@ -5,8 +5,14 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_ca.dart';
+import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
+import 'app_localizations_eu.dart';
+import 'app_localizations_pl.dart';
+import 'app_localizations_ru.dart';
+import 'app_localizations_uk.dart';
 
 // ignore_for_file: type=lint
 
@@ -95,9 +101,27 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
+    Locale('ca'),
+    Locale('ca', 'ES'),
+    Locale.fromSubtags(
+      languageCode: 'ca',
+      countryCode: 'ES',
+      scriptCode: 'valencia',
+    ),
+    Locale('de'),
+    Locale('de', 'DE'),
     Locale('en', 'EN'),
+    Locale('en', 'GB'),
     Locale('es'),
     Locale('es', 'ES'),
+    Locale('eu'),
+    Locale('eu', 'ES'),
+    Locale('pl'),
+    Locale('pl', 'PL'),
+    Locale('ru'),
+    Locale('ru', 'RU'),
+    Locale('uk'),
+    Locale('uk', 'UA'),
   ];
 
   /// No description provided for @powerbill.
@@ -177,6 +201,54 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Language'**
   String get language;
+
+  /// No description provided for @ukrainian.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Ukraine'**
+  String get ukrainian;
+
+  /// No description provided for @polish.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Poland'**
+  String get polish;
+
+  /// No description provided for @unitedKingdom.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'United Kingdom'**
+  String get unitedKingdom;
+
+  /// No description provided for @valencian.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Valencian'**
+  String get valencian;
+
+  /// No description provided for @catalan.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Catalan'**
+  String get catalan;
+
+  /// No description provided for @asturian.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Asturian'**
+  String get asturian;
+
+  /// No description provided for @basque.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Basque'**
+  String get basque;
+
+  /// No description provided for @galician.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Galician'**
+  String get galician;
 
   /// No description provided for @usa.
   ///
@@ -705,21 +777,53 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'es'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'ca',
+    'de',
+    'en',
+    'es',
+    'eu',
+    'pl',
+    'ru',
+    'uk',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when language+script+country codes are specified.
+  switch (locale.toString()) {
+    case 'ca_ES_valencia':
+      return AppLocalizationsCaEsValencia();
+  }
+
   // Lookup logic when language+country codes are specified.
   switch (locale.languageCode) {
+    case 'ca':
+      {
+        switch (locale.countryCode) {
+          case 'ES':
+            return AppLocalizationsCaEs();
+        }
+        break;
+      }
+    case 'de':
+      {
+        switch (locale.countryCode) {
+          case 'DE':
+            return AppLocalizationsDeDe();
+        }
+        break;
+      }
     case 'en':
       {
         switch (locale.countryCode) {
           case 'EN':
             return AppLocalizationsEnEn();
+          case 'GB':
+            return AppLocalizationsEnGb();
         }
         break;
       }
@@ -731,14 +835,58 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
         }
         break;
       }
+    case 'eu':
+      {
+        switch (locale.countryCode) {
+          case 'ES':
+            return AppLocalizationsEuEs();
+        }
+        break;
+      }
+    case 'pl':
+      {
+        switch (locale.countryCode) {
+          case 'PL':
+            return AppLocalizationsPlPl();
+        }
+        break;
+      }
+    case 'ru':
+      {
+        switch (locale.countryCode) {
+          case 'RU':
+            return AppLocalizationsRuRu();
+        }
+        break;
+      }
+    case 'uk':
+      {
+        switch (locale.countryCode) {
+          case 'UA':
+            return AppLocalizationsUkUa();
+        }
+        break;
+      }
   }
 
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'ca':
+      return AppLocalizationsCa();
+    case 'de':
+      return AppLocalizationsDe();
     case 'en':
       return AppLocalizationsEn();
     case 'es':
       return AppLocalizationsEs();
+    case 'eu':
+      return AppLocalizationsEu();
+    case 'pl':
+      return AppLocalizationsPl();
+    case 'ru':
+      return AppLocalizationsRu();
+    case 'uk':
+      return AppLocalizationsUk();
   }
 
   throw FlutterError(

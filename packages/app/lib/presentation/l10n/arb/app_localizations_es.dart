@@ -93,6 +93,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String get language => 'Idioma';
 
   @override
+  String get ukrainian => 'Ukraine';
+
+  @override
+  String get polish => 'Poland';
+
+  @override
+  String get unitedKingdom => 'United Kingdom';
+
+  @override
+  String get valencian => 'Valencian';
+
+  @override
+  String get catalan => 'Catalan';
+
+  @override
+  String get asturian => 'Asturian';
+
+  @override
+  String get basque => 'Basque';
+
+  @override
+  String get galician => 'Galician';
+
+  @override
   String get usa => 'USA';
 
   @override

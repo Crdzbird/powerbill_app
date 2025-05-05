@@ -1,0 +1,198 @@
+{
+    "@@locale": "ca",
+    "powerbill": "PowerBill",
+    "today": "{today}",
+    "@today": {
+        "description": "Current day",
+        "placeholders": {
+            "today": {
+                "type": "DateTime",
+                "format": "d/MM/yyyy",
+                "example": "11/10/2021",
+                "description": "Based on the current date and time",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "dayWithTime": "{today}",
+    "@dayWithTime": {
+        "description": "Current day",
+        "placeholders": {
+            "today": {
+                "type": "DateTime",
+                "format": "H:mm:ss",
+                "example": "11/10/2021",
+                "description": "Based on the current date and time",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "costWithTax": "{cost} {currency} (amb IVA)",
+    "@costWithTax": {
+        "description": "Cost of the item including tax",
+        "placeholders": {
+            "cost": {
+                "type": "double",
+                "format": "decimalPattern",
+                "description": "The cost of the item in EUR"
+            },
+            "currency": {
+                "type": "String",
+                "description": "Currency symbol"
+            }
+        }
+    },
+    "costWithTaxExempt": "{cost} {currency} (sense IVA)",
+    "@costWithTaxExempt": {
+        "description": "Cost of the item excluding tax",
+        "placeholders": {
+            "cost": {
+                "type": "double",
+                "format": "decimalPattern",
+                "description": "The cost of the item in EUR"
+            },
+            "currency": {
+                "type": "String",
+                "description": "Currency symbol"
+            }
+        }
+    },
+    "from": "de {from} a {to}",
+    "@from": {
+        "description": "Time range",
+        "placeholders": {
+            "from": {
+                "type": "DateTime",
+                "format": "H:mm",
+                "isCustomDateFormat": "true"
+            },
+            "to": {
+                "type": "DateTime",
+                "format": "H:mm",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "zero": "0,0000 {currency}",
+    "@zero": {
+        "description": "Zero value with currency",
+        "placeholders": {
+            "currency": {
+                "type": "String",
+                "description": "Currency symbol"
+            }
+        }
+    },
+    "settings": "Configuració",
+    "openSourceLicenses": "Llicències de codi obert",
+    "appNameAndVersion": "PowerBill v{version}",
+    "@appNameAndVersion": {
+        "description": "App name and version",
+        "placeholders": {
+            "version": {
+                "type": "String",
+                "description": "App version"
+            }
+        }
+    },
+    "authors": "\u00A9 2025 PowerBill. Tots els drets reservats.",
+    "detailBrief": "PowerBill és una eina potent per gestionar i analitzar el consum d'energia. Proporciona informació detallada sobre els patrons de consum d'energia, ajudant-te a prendre decisions informades sobre el teu consum energètic.",
+    "language": "Idioma",
+    "@language": {
+        "description": "The language message"
+    },
+    "ukrainian": "Ucraïnès",
+    "polish": "Polonès",
+    "unitedKingdom": "Regne Unit",
+    "valencian": "Valencià",
+    "catalan": "Català",
+    "asturian": "Asturià",
+    "basque": "Basc",
+    "galician": "Gallec",
+    "usa": "EUA",
+    "italy": "Itàlia",
+    "spain": "Espanya",
+    "germany": "Alemanya",
+    "france": "França",
+    "portugal": "Portugal",
+    "russia": "Rússia",
+    "japan": "Japó",
+    "china": "Xina",
+    "korea": "Corea",
+    "india": "Índia",
+    "brazil": "Brasil",
+    "mexico": "Mèxic",
+    "argentina": "Argentina",
+    "chile": "Xile",
+    "colombia": "Colòmbia",
+    "peru": "Perú",
+    "venezuela": "Veneçuela",
+    "ecuador": "Equador",
+    "bolivia": "Bolívia",
+    "paraguay": "Paraguai",
+    "uruguay": "Uruguai",
+    "costaRica": "Costa Rica",
+    "panama": "Panamà",
+    "nicaragua": "Nicaragua",
+    "honduras": "Hondures",
+    "elSalvador": "El Salvador",
+    "guatemala": "Guatemala",
+    "belize": "Belize",
+    "cuba": "Cuba",
+    "dominicanRepublic": "Rep. Dom.",
+    "puertoRico": "P. Rico",
+    "haiti": "Haití",
+    "jamaica": "Jamaica",
+    "bahamas": "Bahames",
+    "barbados": "Barbados",
+    "trinidadAndTobago": "Tr. i Tob.",
+    "guyana": "Guyana",
+    "suriname": "Surinam",
+    "sweden": "Suècia",
+    "norway": "Noruega",
+    "denmark": "Dinamarca",
+    "finland": "Finlàndia",
+    "iceland": "Islàndia",
+    "turkey": "Turquia",
+    "belgium": "Bèlgica",
+    "switzerland": "Suïssa",
+    "poland": "Polònia",
+    "canada": "Canadà",
+    "thailand": "Tailàndia",
+    "vietnam": "Vietnam",
+    "southKorea": "Corea del Sud",
+    "taiwan": "Taiwan",
+    "indonesia": "Indonèsia",
+    "netherlands": "Països Baixos",
+    "changeLanguage": "Canviar idioma",
+    "selectLanguage": "Seleccionar idioma",
+    "theme": "Tema",
+    "changeTheme": "Canviar tema",
+    "selectTheme": "Seleccionar tema",
+    "font": "Font",
+    "changeFont": "Canviar font",
+    "selectFont": "Seleccionar font",
+    "colorBlindness": "Mode daltonisme",
+    "selectColorBlindness": "Seleccionar mode daltonisme",
+    "changeColorBlindness": "Canviar mode daltonisme",
+    "color": "Color",
+    "changeColor": "Canviar color",
+    "selectColor": "Seleccionar color",
+    "none": "Cap",
+    "protanopia": "Protanòpia",
+    "deuteranopia": "Deuteranòpia",
+    "tritanopia": "Tritanòpia",
+    "achromatopsia": "Acromatòpsia",
+    "achromatomaly": "Acromatòpsia parcial",
+    "tritanomaly": "Tritanomalia",
+    "deuteranomaly": "Deuteranomalia",
+    "protanomaly": "Protanomalia",
+    "kansas": "Kansas",
+    "polar": "Polar",
+    "segoeUI": "Segoe UI",
+    "roboto": "Roboto",
+    "dynamicNotification": "Notificacions dinàmiques",
+    "descriptionDynamicNotification": "Activa les notificacions dinàmiques per rebre actualitzacions en temps real sobre quan el cost és més alt/baix. Mantén-te informat i pren decisions més intel·ligents sobre el teu consum d'energia.",
+    "peakTime": "Hora punta",
+    "detailPeakTime": "El cost és més alt que el cost mitjà."
+}

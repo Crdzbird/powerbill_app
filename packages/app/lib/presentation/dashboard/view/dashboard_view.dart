@@ -17,19 +17,15 @@ class DashboardView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        forceMaterialTransparency: true,
-
-        title: Column(
-          children: [
-            const DateBuilder(),
-            DateTimer(
-              onTick:
-                  (current) => context
-                      .read<PowerbillCubit>()
-                      .checkCurrentTariff(current),
-            ),
-          ],
+        flexibleSpace: Align(
+          alignment: AlignmentDirectional.bottomCenter,
+          child: DateTimer(
+            onTick:
+                (current) =>
+                    context.read<PowerbillCubit>().checkCurrentTariff(current),
+          ),
         ),
+        title: const DateBuilder(),
         actions: [
           IconButtonWidget(
             tooltip: context.l10n.settings,

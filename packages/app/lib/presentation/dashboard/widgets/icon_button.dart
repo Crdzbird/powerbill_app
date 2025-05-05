@@ -52,7 +52,10 @@ class IconButtonWidget extends StatelessWidget {
           onPressed: (_loading || !_enabled) ? null : _onPressed,
           borderRadius: _borderRadius,
           color: _backgroundColor,
-          child: _loading ? const CircularProgressIndicator.adaptive() : _child,
+          child:
+              _loading
+                  ? const CircularProgressIndicator.adaptive()
+                  : Semantics(button: true, label: _tooltip, child: _child),
         ),
       );
     }

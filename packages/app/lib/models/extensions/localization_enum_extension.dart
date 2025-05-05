@@ -45,6 +45,14 @@ extension LocalizationEnumExtension on LocalizationEnum {
     LocalizationEnum.southKorea => context.l10n.southKorea,
     LocalizationEnum.taiwan => context.l10n.taiwan,
     LocalizationEnum.indonesia => context.l10n.indonesia,
+    LocalizationEnum.catalan => context.l10n.catalan,
+    LocalizationEnum.basque => context.l10n.basque,
+    LocalizationEnum.galician => context.l10n.galician,
+    LocalizationEnum.asturian => context.l10n.asturian,
+    LocalizationEnum.valencian => context.l10n.valencian,
+    LocalizationEnum.unitedKingdom => context.l10n.unitedKingdom,
+    LocalizationEnum.polish => context.l10n.polish,
+    LocalizationEnum.ukrainian => context.l10n.ukrainian,
   };
 
   (String flag, String locale) flagWithIntl(BuildContext context) => (

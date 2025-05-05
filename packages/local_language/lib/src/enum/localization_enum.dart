@@ -41,7 +41,15 @@ enum LocalizationEnum {
   bolivia(('es_BO', '🇧🇴')),
   venezuela(('es_VE', '🇻🇪')),
   dominicanRepublic(('es_DO', '🇩🇴')),
-  puertoRico(('es_PR', '🇵🇷'));
+  puertoRico(('es_PR', '🇵🇷')),
+  catalan(('ca_ES', '🇪🇸')),
+  basque(('eu_ES', '🇪🇸')),
+  galician(('gl_ES', '🇪🇸')),
+  asturian(('ast_ES', '🇪🇸')),
+  valencian(('ca_ES_valencia', '🇪🇸')),
+  unitedKingdom(('en_GB', '🇬🇧')),
+  polish(('pl_PL', '🇵🇱')),
+  ukrainian(('uk_UA', '🇺🇦'));
 
   const LocalizationEnum(this.locale);
 

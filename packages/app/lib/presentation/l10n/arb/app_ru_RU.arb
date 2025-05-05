@@ -1,0 +1,190 @@
+{
+    "@@locale": "ru_RU",
+    "powerbill": "PowerBill",
+    "today": "{today}",
+    "@today": {
+        "description": "Current day",
+        "placeholders": {
+            "today": {
+                "type": "DateTime",
+                "format": "d.MM.yyyy",
+                "example": "11.10.2021",
+                "description": "Based on the current date and time",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "dayWithTime": "{today}",
+    "@dayWithTime": {
+        "description": "Current day",
+        "placeholders": {
+            "today": {
+                "type": "DateTime",
+                "format": "H:mm:ss",
+                "example": "11.10.2021",
+                "description": "Based on the current date and time",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "costWithTax": "{cost} {currency} (с НДС)",
+    "@costWithTax": {
+        "description": "Cost of the item including tax",
+        "placeholders": {
+            "cost": {
+                "type": "double",
+                "format": "decimalPattern",
+                "description": "The cost of the item in RUB"
+            },
+            "currency": {
+                "type": "String",
+                "description": "Currency symbol"
+            }
+        }
+    },
+    "costWithTaxExempt": "{cost} {currency} (без НДС)",
+    "@costWithTaxExempt": {
+        "description": "Cost of the item excluding tax",
+        "placeholders": {
+            "cost": {
+                "type": "double",
+                "format": "decimalPattern",
+                "description": "The cost of the item in RUB"
+            },
+            "currency": {
+                "type": "String",
+                "description": "Currency symbol"
+            }
+        }
+    },
+    "from": "с {from} до {to}",
+    "@from": {
+        "description": "Time range",
+        "placeholders": {
+            "from": {
+                "type": "DateTime",
+                "format": "H:mm",
+                "isCustomDateFormat": "true"
+            },
+            "to": {
+                "type": "DateTime",
+                "format": "H:mm",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "zero": "0,0000 {currency}",
+    "@zero": {
+        "description": "Zero value with currency",
+        "placeholders": {
+            "currency": {
+                "type": "String",
+                "description": "Currency symbol"
+            }
+        }
+    },
+    "settings": "Настройки",
+    "openSourceLicenses": "Лицензии открытого исходного кода",
+    "appNameAndVersion": "PowerBill v{version}",
+    "@appNameAndVersion": {
+        "description": "App name and version",
+        "placeholders": {
+            "version": {
+                "type": "String",
+                "description": "App version"
+            }
+        }
+    },
+    "authors": "\u00A9 2025 PowerBill. Все права защищены.",
+    "detailBrief": "PowerBill — это мощный инструмент для управления и анализа потребления энергии. Он предоставляет подробную информацию о ваших моделях потребления энергии, помогая принимать обоснованные решения о вашем энергопотреблении.",
+    "language": "Язык",
+    "@language": {
+        "description": "The language message"
+    },
+    "usa": "США",
+    "italy": "Италия",
+    "spain": "Испания",
+    "germany": "Германия",
+    "france": "Франция",
+    "portugal": "Португалия",
+    "russia": "Россия",
+    "japan": "Япония",
+    "china": "Китай",
+    "korea": "Корея",
+    "india": "Индия",
+    "brazil": "Бразилия",
+    "mexico": "Мексика",
+    "argentina": "Аргентина",
+    "chile": "Чили",
+    "colombia": "Колумбия",
+    "peru": "Перу",
+    "venezuela": "Венесуэла",
+    "ecuador": "Эквадор",
+    "bolivia": "Боливия",
+    "paraguay": "Парагвай",
+    "uruguay": "Уругвай",
+    "costaRica": "Коста-Рика",
+    "panama": "Панама",
+    "nicaragua": "Никарагуа",
+    "honduras": "Гондурас",
+    "elSalvador": "Эль Сальвадор",
+    "guatemala": "Гватемала",
+    "belize": "Белиз",
+    "cuba": "Куба",
+    "dominicanRepublic": "Дом. Респ.",
+    "puertoRico": "Пуэрто-Рико",
+    "haiti": "Гаити",
+    "jamaica": "Ямайка",
+    "bahamas": "Багамы",
+    "barbados": "Барбадос",
+    "trinidadAndTobago": "Тр. и Тоб.",
+    "guyana": "Гайана",
+    "suriname": "Суринам",
+    "sweden": "Швеция",
+    "norway": "Норвегия",
+    "denmark": "Дания",
+    "finland": "Финляндия",
+    "iceland": "Исландия",
+    "turkey": "Турция",
+    "belgium": "Бельгия",
+    "switzerland": "Швейцария",
+    "poland": "Польша",
+    "canada": "Канада",
+    "thailand": "Таиланд",
+    "vietnam": "Вьетнам",
+    "southKorea": "Южная Корея",
+    "taiwan": "Тайвань",
+    "indonesia": "Индонезия",
+    "netherlands": "Нидерланды",
+    "changeLanguage": "Изменить язык",
+    "selectLanguage": "Выбрать язык",
+    "theme": "Тема",
+    "changeTheme": "Изменить тему",
+    "selectTheme": "Выбрать тему",
+    "font": "Шрифт",
+    "changeFont": "Изменить шрифт",
+    "selectFont": "Выбрать шрифт",
+    "colorBlindness": "Режим дальтонизма",
+    "selectColorBlindness": "Выбрать режим дальтонизма",
+    "changeColorBlindness": "Изменить режим дальтонизма",
+    "color": "Цвет",
+    "changeColor": "Изменить цвет",
+    "selectColor": "Выбрать цвет",
+    "none": "Нет",
+    "protanopia": "Протанопия",
+    "deuteranopia": "Дейтеранопия",
+    "tritanopia": "Тританопия",
+    "achromatopsia": "Ахроматопсия",
+    "achromatomaly": "Ахроматомалия",
+    "tritanomaly": "Тританомалия",
+    "deuteranomaly": "Дейтераномалия",
+    "protanomaly": "Протаномалия",
+    "kansas": "Канзас",
+    "polar": "Полярная",
+    "segoeUI": "Segoe UI",
+    "roboto": "Roboto",
+    "dynamicNotification": "Динамические уведомления",
+    "descriptionDynamicNotification": "Включите динамические уведомления, чтобы получать обновления в реальном времени о том, когда стоимость выше/ниже. Будьте в курсе и принимайте более разумные решения относительно использования энергии.",
+    "peakTime": "Пиковое время",
+    "detailPeakTime": "Стоимость выше средней стоимости."
+}

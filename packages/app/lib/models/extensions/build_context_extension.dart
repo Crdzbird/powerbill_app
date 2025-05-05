@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:ui';
 
 import 'package:extensive_extensions/extensive_extensions.dart';
 import 'package:flutter/foundation.dart';
@@ -105,15 +104,13 @@ extension BuildContextExtension on BuildContext {
       constraints: constraints,
       backgroundColor: theme.colorScheme.surface,
       barrierLabel: materialLocalizations.modalBarrierDismissLabel,
+      clipBehavior: Clip.antiAliasWithSaveLayer,
       builder: (bContext) {
         return PopScope(
           onPopInvokedWithResult:
               (didPop, result) => _keys.remove(key.toStringHashCode),
           canPop: canPop,
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
-            child: SafeArea(top: false, child: child),
-          ),
+          child: SafeArea(top: false, child: child),
         );
       },
     );

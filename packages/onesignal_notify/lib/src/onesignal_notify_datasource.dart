@@ -46,4 +46,6 @@ sealed class OneSignalNotifyDatasource {
 
   /// Register the highest tag.
   Future<void> removeLowestTag();
+
+  bool get hasPermission;
 }

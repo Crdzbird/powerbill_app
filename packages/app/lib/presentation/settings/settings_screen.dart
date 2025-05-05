@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:power_bill/models/enums/key_enum.dart';
 import 'package:power_bill/models/extensions/build_context_extension.dart';
 import 'package:power_bill/presentation/l10n/l10n.dart';
@@ -7,10 +6,10 @@ import 'package:power_bill/presentation/settings/cubit/daltonism/widget/daltonis
 import 'package:power_bill/presentation/settings/cubit/daltonism/widget/daltonism_chip.dart';
 import 'package:power_bill/presentation/settings/cubit/font/widget/font_bottomsheet.dart';
 import 'package:power_bill/presentation/settings/cubit/font/widget/font_chip.dart';
-import 'package:power_bill/presentation/settings/cubit/local_notification/local_notification_cubit.dart';
 import 'package:power_bill/presentation/settings/widgets/language/language_bottomsheet.dart';
 import 'package:power_bill/presentation/settings/widgets/language/language_chip.dart';
 import 'package:power_bill/presentation/settings/widgets/license_tile.dart';
+import 'package:power_bill/presentation/settings/widgets/onesignal/onesignal_builder.dart';
 import 'package:power_bill/presentation/settings/widgets/theme/theme_bottomsheet.dart';
 import 'package:power_bill/presentation/settings/widgets/theme/theme_chip.dart';
 import 'package:power_bill/presentation/settings/widgets/version_tile/builder/version_tile_builder.dart';
@@ -100,37 +99,7 @@ class SettingsScreen extends StatelessWidget {
                           ),
                     ),
                   ),
-                  SliverToBoxAdapter(
-                    child: SwitchListTile.adaptive(
-                      title: Text(
-                        context.l10n.dynamicNotification,
-                        style: context.textTheme.bodyMedium,
-                      ),
-                      subtitle: Text(
-                        context.l10n.descriptionDynamicNotification,
-                        style: context.textTheme.labelMedium,
-                      ),
-                      onChanged:
-                          (bool value) =>
-                              value
-                                  ? context
-                                      .read<LocalNotificationCubit>()
-                                      .enableNotification(
-                                        // isIos: context.isApple,
-                                        // inputData: {
-                                        //   'title': context.l10n.peakTime,
-                                        //   'body': context.l10n.detailPeakTime,
-                                        // },
-                                      )
-                                  : context
-                                      .read<LocalNotificationCubit>()
-                                      .disableNotification(),
-                      value: context.select(
-                        (LocalNotificationCubit cubit) => cubit.state,
-                      ),
-                      applyCupertinoTheme: context.isApple,
-                    ),
-                  ),
+                  const SliverToBoxAdapter(child: OnesignalBuilder()),
                 ],
               ),
             ),

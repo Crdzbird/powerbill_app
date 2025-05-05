@@ -58,4 +58,7 @@ final class OnesignalNotify extends OneSignalNotifyDatasource {
   @override
   Future<void> removeHighTariff() =>
       OneSignal.User.removeTag(OneSignalTags.highest.tag);
+
+  @override
+  bool get hasPermission => OneSignal.Notifications.permission;
 }

@@ -1,0 +1,198 @@
+{
+    "@@locale": "es_NI",
+    "powerbill": "PowerBill",
+    "today": "{today}",
+    "@today": {
+        "description": "Current day",
+        "placeholders": {
+            "today": {
+                "type": "DateTime",
+                "format": "d/MM/yyyy",
+                "example": "11/10/2021",
+                "description": "Based on the current date and time",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "dayWithTime": "{today}",
+    "@dayWithTime": {
+        "description": "Current day",
+        "placeholders": {
+            "today": {
+                "type": "DateTime",
+                "format": "h:mm:ss a",
+                "example": "11/10/2021",
+                "description": "Based on the current date and time",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "costWithTax": "{cost} {currency} (incl. impuesto)",
+    "@costWithTax": {
+        "description": "Cost of the item including tax",
+        "placeholders": {
+            "cost": {
+                "type": "double",
+                "format": "decimalPattern",
+                "description": "The cost of the item in USD"
+            },
+            "currency": {
+                "type": "String",
+                "description": "Currency symbol"
+            }
+        }
+    },
+    "costWithTaxExempt": "{cost} {currency} (excl. impuesto)",
+    "@costWithTaxExempt": {
+        "description": "Cost of the item excluding tax",
+        "placeholders": {
+            "cost": {
+                "type": "double",
+                "format": "decimalPattern",
+                "description": "The cost of the item in USD"
+            },
+            "currency": {
+                "type": "String",
+                "description": "Currency symbol"
+            }
+        }
+    },
+    "from": "de {from} a {to}",
+    "@from": {
+        "description": "Time range",
+        "placeholders": {
+            "from": {
+                "type": "DateTime",
+                "format": "h:mm a",
+                "isCustomDateFormat": "true"
+            },
+            "to": {
+                "type": "DateTime",
+                "format": "h:mm a",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "zero": "0.0000 {currency}",
+    "@zero": {
+        "description": "Zero value with currency",
+        "placeholders": {
+            "currency": {
+                "type": "String",
+                "description": "Currency symbol"
+            }
+        }
+    },
+    "settings": "Configuración",
+    "openSourceLicenses": "Licencias de código abierto",
+    "appNameAndVersion": "PowerBill v{version}",
+    "@appNameAndVersion": {
+        "description": "App name and version",
+        "placeholders": {
+            "version": {
+                "type": "String",
+                "description": "App version"
+            }
+        }
+    },
+    "authors": "\u00A9 2025 PowerBill. Todos los derechos reservados.",
+    "detailBrief": "PowerBill es una aplicación de gestión de facturas de energía que permite a los usuarios rastrear y administrar sus facturas de energía de manera eficiente.\nCon una interfaz fácil de usar",
+    "language":"Idioma",
+    "@language": {
+        "description": "The language message"
+    },
+    "ukrainian": "Ucraniano",
+    "polish": "Polaco",
+    "unitedKingdom": "Reino Unido",
+    "valencian": "Valenciano",
+    "catalan": "Catalán",
+    "asturian": "Asturiano",
+    "basque": "Vasco",
+    "galician": "Gallego",
+    "usa": "USA",
+    "italy": "Italia",
+    "spain": "España",
+    "germany": "Alemania",
+    "france": "Francia",
+    "portugal": "Portugal",
+    "russia": "Rusia",
+    "japan": "Japón",
+    "china": "China",
+    "korea": "Korea",
+    "india": "India",
+    "brazil": "Brazil",
+    "mexico": "Mexico",
+    "argentina": "Argentina",
+    "chile": "Chile",
+    "colombia": "Colombia",
+    "peru": "Peru",
+    "venezuela": "Venezuela",
+    "ecuador": "Ecuador",
+    "bolivia": "Bolivia",
+    "paraguay": "Paraguay",
+    "uruguay": "Uruguay",
+    "costaRica": "Costa Rica",
+    "panama": "Panama",
+    "nicaragua": "Nicaragua",
+    "honduras": "Honduras",
+    "elSalvador": "El Salvador",
+    "guatemala": "Guatemala",
+    "belize": "Belize",
+    "cuba": "Cuba",
+    "dominicanRepublic": "Dom. Rep.",
+    "puertoRico": "P. Rico",
+    "haiti": "Haiti",
+    "jamaica": "Jamaica",
+    "bahamas": "Bahamas",
+    "barbados": "Barbados",
+    "trinidadAndTobago": "Tr & Tob",
+    "guyana": "Guyana",
+    "suriname": "Surinam",
+    "sweden": "Suecia",
+    "norway": "Noruega",
+    "denmark": "Dinamarca",
+    "finland": "Finlandia",
+    "iceland": "Islandia",
+    "turkey": "Turquía",
+    "belgium": "Bélgica",
+    "switzerland": "Suiza",
+    "poland": "Polonia",
+    "canada": "Canadá",
+    "thailand": "Tailandia",
+    "vietnam": "Vietnam",
+    "southKorea": "Corea del Sur",
+    "taiwan": "Taiwán",
+    "indonesia": "Indonesia",
+    "netherlands": "Países Bajos",
+    "changeLanguage": "Cambiar idioma",
+    "selectLanguage": "Seleccionar idioma",
+    "theme": "Tema",
+    "changeTheme": "Cambiar tema",
+    "selectTheme": "Seleccionar tema",
+    "font": "Fuente",
+    "changeFont": "Cambiar fuente",
+    "selectFont": "Seleccionar fuente",
+    "colorBlindness": "Modo de daltonismo",
+    "selectColorBlindness": "Seleccionar modo de daltonismo",
+    "changeColorBlindness": "Cambiar modo de daltonismo",
+    "color": "Color",
+    "changeColor": "Cambiar color",
+    "selectColor": "Seleccionar color",
+    "none": "Ninguno",
+    "protanopia": "Protanopia",
+    "deuteranopia": "Deuteranopia",
+    "tritanopia": "Tritanopia",
+    "achromatopsia": "Achromatopsia",
+    "achromatomaly": "Achromatomaly",
+    "tritanomaly": "Tritanomaly",
+    "deuteranomaly": "Deuteranomaly",
+    "protanomaly": "Protanomaly",
+    "kansas": "Kansas",
+    "polar": "Polar",
+    "segoeUI": "Segoe UI",
+    "roboto": "Roboto",
+    "dynamicNotification": "Notificaciones dinámicas",
+    "descriptionDynamicNotification": "Las notificaciones dinámicas son una forma de recibir actualizaciones en tiempo real sobre eventos importantes relacionados con su factura de energía. Estas notificaciones pueden incluir alertas sobre cambios en las tarifas y otra información relevante que le ayude a administrar su consumo de energía de manera más efectiva.",
+    "peakTime": "Hora pico",
+    "detailPeakTime": "Costo es mayor que el promedio"
+}

@@ -90,28 +90,28 @@ class AppLocalizationsPl extends AppLocalizations {
   String get language => 'Język';
 
   @override
-  String get ukrainian => 'Ukraine';
+  String get ukrainian => 'Ukraiński';
 
   @override
-  String get polish => 'Poland';
+  String get polish => 'Polski';
 
   @override
-  String get unitedKingdom => 'United Kingdom';
+  String get unitedKingdom => 'Wielka Brytania';
 
   @override
-  String get valencian => 'Valencian';
+  String get valencian => 'Walencjański';
 
   @override
-  String get catalan => 'Catalan';
+  String get catalan => 'Kataloński';
 
   @override
-  String get asturian => 'Asturian';
+  String get asturian => 'Asturyjski';
 
   @override
-  String get basque => 'Basque';
+  String get basque => 'Baskijski';
 
   @override
-  String get galician => 'Galician';
+  String get galician => 'Galicyjski';
 
   @override
   String get usa => 'USA';
@@ -457,6 +457,30 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get language => 'Język';
+
+  @override
+  String get ukrainian => 'Ukraiński';
+
+  @override
+  String get polish => 'Polski';
+
+  @override
+  String get unitedKingdom => 'Wielka Brytania';
+
+  @override
+  String get valencian => 'Walencjański';
+
+  @override
+  String get catalan => 'Kataloński';
+
+  @override
+  String get asturian => 'Asturyjski';
+
+  @override
+  String get basque => 'Baskijski';
+
+  @override
+  String get galician => 'Galicyjski';
 
   @override
   String get usa => 'USA';

@@ -114,6 +114,7 @@ abstract class AppLocalizations {
     Locale('en', 'GB'),
     Locale('es'),
     Locale('es', 'ES'),
+    Locale('es', 'NI'),
     Locale('eu'),
     Locale('eu', 'ES'),
     Locale('pl'),
@@ -832,6 +833,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
         switch (locale.countryCode) {
           case 'ES':
             return AppLocalizationsEsEs();
+          case 'NI':
+            return AppLocalizationsEsNi();
         }
         break;
       }

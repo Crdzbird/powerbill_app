@@ -19,5 +19,7 @@ sealed class DevicePermissionDatasource {
   /// Returns a [Future] that completes with a [bool] indicating whether the permission is granted or not.
   Future<bool> checkPermission(Permission permission);
 
+  Future<List<bool>> checkPermissions(List<Permission> permissions);
+
   bool isGranted(PermissionStatus permissionStatus);
 }

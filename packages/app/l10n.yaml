@@ -6,3 +6,4 @@ preferred-supported-locales: en
 format: true
 nullable-getter: false
 synthetic-package: false
+untranslated-messages-file: untranslated_messages.json

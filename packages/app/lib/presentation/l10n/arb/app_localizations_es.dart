@@ -93,28 +93,28 @@ class AppLocalizationsEs extends AppLocalizations {
   String get language => 'Idioma';
 
   @override
-  String get ukrainian => 'Ukraine';
+  String get ukrainian => 'Ucraniano';
 
   @override
-  String get polish => 'Poland';
+  String get polish => 'Polaco';
 
   @override
-  String get unitedKingdom => 'United Kingdom';
+  String get unitedKingdom => 'Reino Unido';
 
   @override
-  String get valencian => 'Valencian';
+  String get valencian => 'Valenciano';
 
   @override
-  String get catalan => 'Catalan';
+  String get catalan => 'Catalán';
 
   @override
-  String get asturian => 'Asturian';
+  String get asturian => 'Asturiano';
 
   @override
-  String get basque => 'Basque';
+  String get basque => 'Vasco';
 
   @override
-  String get galician => 'Galician';
+  String get galician => 'Gallego';
 
   @override
   String get usa => 'USA';
@@ -463,6 +463,402 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get language => 'Idioma';
+
+  @override
+  String get ukrainian => 'Ucraniano';
+
+  @override
+  String get polish => 'Polaco';
+
+  @override
+  String get unitedKingdom => 'Reino Unido';
+
+  @override
+  String get valencian => 'Valenciano';
+
+  @override
+  String get catalan => 'Catalán';
+
+  @override
+  String get asturian => 'Asturiano';
+
+  @override
+  String get basque => 'Vasco';
+
+  @override
+  String get galician => 'Gallego';
+
+  @override
+  String get usa => 'USA';
+
+  @override
+  String get italy => 'Italia';
+
+  @override
+  String get spain => 'España';
+
+  @override
+  String get germany => 'Alemania';
+
+  @override
+  String get france => 'Francia';
+
+  @override
+  String get portugal => 'Portugal';
+
+  @override
+  String get russia => 'Rusia';
+
+  @override
+  String get japan => 'Japón';
+
+  @override
+  String get china => 'China';
+
+  @override
+  String get korea => 'Korea';
+
+  @override
+  String get india => 'India';
+
+  @override
+  String get brazil => 'Brazil';
+
+  @override
+  String get mexico => 'Mexico';
+
+  @override
+  String get argentina => 'Argentina';
+
+  @override
+  String get chile => 'Chile';
+
+  @override
+  String get colombia => 'Colombia';
+
+  @override
+  String get peru => 'Peru';
+
+  @override
+  String get venezuela => 'Venezuela';
+
+  @override
+  String get ecuador => 'Ecuador';
+
+  @override
+  String get bolivia => 'Bolivia';
+
+  @override
+  String get paraguay => 'Paraguay';
+
+  @override
+  String get uruguay => 'Uruguay';
+
+  @override
+  String get costaRica => 'Costa Rica';
+
+  @override
+  String get panama => 'Panama';
+
+  @override
+  String get nicaragua => 'Nicaragua';
+
+  @override
+  String get honduras => 'Honduras';
+
+  @override
+  String get elSalvador => 'El Salvador';
+
+  @override
+  String get guatemala => 'Guatemala';
+
+  @override
+  String get belize => 'Belize';
+
+  @override
+  String get cuba => 'Cuba';
+
+  @override
+  String get dominicanRepublic => 'Dom. Rep.';
+
+  @override
+  String get puertoRico => 'P. Rico';
+
+  @override
+  String get haiti => 'Haiti';
+
+  @override
+  String get jamaica => 'Jamaica';
+
+  @override
+  String get bahamas => 'Bahamas';
+
+  @override
+  String get barbados => 'Barbados';
+
+  @override
+  String get trinidadAndTobago => 'Tr & Tob';
+
+  @override
+  String get guyana => 'Guyana';
+
+  @override
+  String get suriname => 'Surinam';
+
+  @override
+  String get sweden => 'Suecia';
+
+  @override
+  String get norway => 'Noruega';
+
+  @override
+  String get denmark => 'Dinamarca';
+
+  @override
+  String get finland => 'Finlandia';
+
+  @override
+  String get iceland => 'Islandia';
+
+  @override
+  String get turkey => 'Turquía';
+
+  @override
+  String get belgium => 'Bélgica';
+
+  @override
+  String get switzerland => 'Suiza';
+
+  @override
+  String get poland => 'Polonia';
+
+  @override
+  String get canada => 'Canadá';
+
+  @override
+  String get thailand => 'Tailandia';
+
+  @override
+  String get vietnam => 'Vietnam';
+
+  @override
+  String get southKorea => 'Corea del Sur';
+
+  @override
+  String get taiwan => 'Taiwán';
+
+  @override
+  String get indonesia => 'Indonesia';
+
+  @override
+  String get netherlands => 'Países Bajos';
+
+  @override
+  String get changeLanguage => 'Cambiar idioma';
+
+  @override
+  String get selectLanguage => 'Seleccionar idioma';
+
+  @override
+  String get theme => 'Tema';
+
+  @override
+  String get changeTheme => 'Cambiar tema';
+
+  @override
+  String get selectTheme => 'Seleccionar tema';
+
+  @override
+  String get font => 'Fuente';
+
+  @override
+  String get changeFont => 'Cambiar fuente';
+
+  @override
+  String get selectFont => 'Seleccionar fuente';
+
+  @override
+  String get colorBlindness => 'Modo de daltonismo';
+
+  @override
+  String get selectColorBlindness => 'Seleccionar modo de daltonismo';
+
+  @override
+  String get changeColorBlindness => 'Cambiar modo de daltonismo';
+
+  @override
+  String get color => 'Color';
+
+  @override
+  String get changeColor => 'Cambiar color';
+
+  @override
+  String get selectColor => 'Seleccionar color';
+
+  @override
+  String get none => 'Ninguno';
+
+  @override
+  String get protanopia => 'Protanopia';
+
+  @override
+  String get deuteranopia => 'Deuteranopia';
+
+  @override
+  String get tritanopia => 'Tritanopia';
+
+  @override
+  String get achromatopsia => 'Achromatopsia';
+
+  @override
+  String get achromatomaly => 'Achromatomaly';
+
+  @override
+  String get tritanomaly => 'Tritanomaly';
+
+  @override
+  String get deuteranomaly => 'Deuteranomaly';
+
+  @override
+  String get protanomaly => 'Protanomaly';
+
+  @override
+  String get kansas => 'Kansas';
+
+  @override
+  String get polar => 'Polar';
+
+  @override
+  String get segoeUI => 'Segoe UI';
+
+  @override
+  String get roboto => 'Roboto';
+
+  @override
+  String get dynamicNotification => 'Notificaciones dinámicas';
+
+  @override
+  String get descriptionDynamicNotification =>
+      'Las notificaciones dinámicas son una forma de recibir actualizaciones en tiempo real sobre eventos importantes relacionados con su factura de energía. Estas notificaciones pueden incluir alertas sobre cambios en las tarifas y otra información relevante que le ayude a administrar su consumo de energía de manera más efectiva.';
+
+  @override
+  String get peakTime => 'Hora pico';
+
+  @override
+  String get detailPeakTime => 'Costo es mayor que el promedio';
+}
+
+/// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
+class AppLocalizationsEsNi extends AppLocalizationsEs {
+  AppLocalizationsEsNi() : super('es_NI');
+
+  @override
+  String get powerbill => 'PowerBill';
+
+  @override
+  String today(DateTime today) {
+    final intl.DateFormat todayDateFormat = intl.DateFormat(
+      'd/MM/yyyy',
+      localeName,
+    );
+    final String todayString = todayDateFormat.format(today);
+
+    return '$todayString';
+  }
+
+  @override
+  String dayWithTime(DateTime today) {
+    final intl.DateFormat todayDateFormat = intl.DateFormat(
+      'h:mm:ss a',
+      localeName,
+    );
+    final String todayString = todayDateFormat.format(today);
+
+    return '$todayString';
+  }
+
+  @override
+  String costWithTax(double cost, String currency) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return '$costString $currency (incl. impuesto)';
+  }
+
+  @override
+  String costWithTaxExempt(double cost, String currency) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return '$costString $currency (excl. impuesto)';
+  }
+
+  @override
+  String from(DateTime from, DateTime to) {
+    final intl.DateFormat fromDateFormat = intl.DateFormat(
+      'h:mm a',
+      localeName,
+    );
+    final String fromString = fromDateFormat.format(from);
+    final intl.DateFormat toDateFormat = intl.DateFormat('h:mm a', localeName);
+    final String toString = toDateFormat.format(to);
+
+    return 'de $fromString a $toString';
+  }
+
+  @override
+  String zero(String currency) {
+    return '0.0000 $currency';
+  }
+
+  @override
+  String get settings => 'Configuración';
+
+  @override
+  String get openSourceLicenses => 'Licencias de código abierto';
+
+  @override
+  String appNameAndVersion(String version) {
+    return 'PowerBill v$version';
+  }
+
+  @override
+  String get authors => '© 2025 PowerBill. Todos los derechos reservados.';
+
+  @override
+  String get detailBrief =>
+      'PowerBill es una aplicación de gestión de facturas de energía que permite a los usuarios rastrear y administrar sus facturas de energía de manera eficiente.\nCon una interfaz fácil de usar';
+
+  @override
+  String get language => 'Idioma';
+
+  @override
+  String get ukrainian => 'Ucraniano';
+
+  @override
+  String get polish => 'Polaco';
+
+  @override
+  String get unitedKingdom => 'Reino Unido';
+
+  @override
+  String get valencian => 'Valenciano';
+
+  @override
+  String get catalan => 'Catalán';
+
+  @override
+  String get asturian => 'Asturiano';
+
+  @override
+  String get basque => 'Vasco';
+
+  @override
+  String get galician => 'Gallego';
 
   @override
   String get usa => 'USA';

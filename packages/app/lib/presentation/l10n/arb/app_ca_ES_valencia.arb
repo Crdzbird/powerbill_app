@@ -101,6 +101,14 @@
     "@language": {
       "description": "Missatge de l'idioma"
     },
+    "ukrainian": "Ucraïnès",
+    "polish": "Polonès",
+    "unitedKingdom": "Regne Unit",
+    "valencian": "Valencià",
+    "catalan": "Català",
+    "asturian": "Asturià",
+    "basque": "Basc",
+    "galician": "Gallec",
     "usa": "EUA",
     "italy": "Itàlia",
     "spain": "Espanya",

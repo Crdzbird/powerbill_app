@@ -12,23 +12,22 @@ class SplashView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<OnesignalCubit, OnesignalState>(
-      listener: (lContext, state) {
-        if (state is OnesignalGranted || state is OnesignalDenied) {
-          context.go(PowerbillScreenEnum.dashboard.path);
-        }
-      },
-      child: Scaffold(
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              AssetImageWidget(
-                ImageEnum.powerbillSplash,
-                semanticsLabel: context.l10n.powerbill,
-              ),
-            ],
-          ),
+    final state = context.select((OnesignalCubit cubit) => cubit.state);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (state is OnesignalGranted || state is OnesignalDenied) {
+        context.go(PowerbillScreenEnum.dashboard.path);
+      }
+    });
+    return Scaffold(
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            AssetImageWidget(
+              ImageEnum.powerbillSplash,
+              semanticsLabel: context.l10n.powerbill,
+            ),
+          ],
         ),
       ),
     );

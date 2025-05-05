@@ -37,4 +37,12 @@ final class DevicePermission extends DevicePermissionDatasource {
         PermissionStatus.restricted =>
           false,
       };
+
+  @override
+  Future<List<bool>> checkPermissions(List<Permission> permissions) async {
+    final result = await Future.wait(
+      permissions.map((permission) async => permission.status),
+    );
+    return result.map((status) => status.isGranted).toList();
+  }
 }

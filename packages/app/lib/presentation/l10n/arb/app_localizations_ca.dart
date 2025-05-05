@@ -831,6 +831,30 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
   String get language => 'Idioma';
 
   @override
+  String get ukrainian => 'Ucraïnès';
+
+  @override
+  String get polish => 'Polonès';
+
+  @override
+  String get unitedKingdom => 'Regne Unit';
+
+  @override
+  String get valencian => 'Valencià';
+
+  @override
+  String get catalan => 'Català';
+
+  @override
+  String get asturian => 'Asturià';
+
+  @override
+  String get basque => 'Basc';
+
+  @override
+  String get galician => 'Gallec';
+
+  @override
   String get usa => 'EUA';
 
   @override

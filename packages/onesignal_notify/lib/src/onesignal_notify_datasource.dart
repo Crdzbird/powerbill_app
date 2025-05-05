@@ -17,7 +17,7 @@ sealed class OneSignalNotifyDatasource {
   void logLevel(OSLogLevel level, {bool isDebug = false});
 
   /// Initialize OneSignal with the given app ID.
-  void init(String appId) => OneSignal.initialize(appId);
+  void init(String appId);
 
   /// Enable request permission to send notifications.
   Future<bool> enableRequestPermission();

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dart_envs/dart_envs.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_notification/local_notification.dart';
 import 'package:onesignal_notify/onesignal_notify.dart';
@@ -39,38 +40,50 @@ class LocalNotificationCubit extends Cubit<bool> {
 
   Future<bool> hasPermission(bool isIos) async {
     if (!isIos) return true;
-    final hasPermission = await _devicePermissionDatasource.checkPermission(
+    final hasPermissions = await _devicePermissionDatasource.checkPermissions([
       Permission.backgroundRefresh,
+      Permission.notification,
+    ]);
+    if (hasPermissions.every((element) => element)) return true;
+    await _devicePermissionDatasource.requestPermissions(
+      kPermissions: [Permission.backgroundRefresh, Permission.notification],
     );
-    if (hasPermission) return true;
-    final status = await _devicePermissionDatasource.requestPermission(
-      Permission.backgroundRefresh,
-    );
-    return status.hasGranted;
+    return hasPermission(isIos);
   }
 
   Future<void> enableNotification({
     bool isIos = false,
     Map<String, dynamic> inputData = const {},
   }) async {
-    final result = await hasPermission(isIos);
-    if (!result) {
+    try {
+      _oneSignalNotifyDatasource.init(DartEnvs().onesignalApiKey);
+      final result = await hasPermission(isIos);
+      if (!result) {
+        emit(false);
+        return;
+      }
+      await Future.wait([
+        // _workmanagerDatasource.init(),
+        _oneSignalNotifyDatasource.enableRequestPermission(),
+        _oneSignalNotifyDatasource.registerLowestTag(),
+        _oneSignalNotifyDatasource.registerHighTariff(),
+        _localNotificationDatasource.enableNotification(),
+      ]);
+      // await _workmanagerDatasource.startTask(isIos, inputData);
+      emit(true);
+    } on Exception catch (e) {
+      print('Error enabling notification: $e');
       emit(false);
-      return;
     }
-    await Future.wait([
-      // _workmanagerDatasource.init(),
-      _localNotificationDatasource.enableNotification(),
-      _oneSignalNotifyDatasource.registerHighTariff(),
-    ]);
-    // await _workmanagerDatasource.startTask(isIos, inputData);
-    emit(true);
   }
 
   Future<void> disableNotification() async {
     await Future.wait([
       _localNotificationDatasource.disableNotification(),
+      _oneSignalNotifyDatasource.disableRequestPermission(),
       _oneSignalNotifyDatasource.removeHighTariff(),
+      _oneSignalNotifyDatasource.removeLowestTag(),
+
       // _workmanagerDatasource.cancelAll(),
     ]);
     emit(false);

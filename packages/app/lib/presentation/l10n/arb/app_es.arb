@@ -101,6 +101,14 @@
     "@language": {
         "description": "The language message"
     },
+    "ukrainian": "Ucraniano",
+    "polish": "Polaco",
+    "unitedKingdom": "Reino Unido",
+    "valencian": "Valenciano",
+    "catalan": "Catalán",
+    "asturian": "Asturiano",
+    "basque": "Vasco",
+    "galician": "Gallego",
     "usa": "USA",
     "italy": "Italia",
     "spain": "España",

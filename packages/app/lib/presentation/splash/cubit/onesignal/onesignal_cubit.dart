@@ -17,28 +17,23 @@ final class OnesignalCubit extends Cubit<OnesignalState> {
   final OneSignalNotifyDatasource _oneSignalNotifyDatasource;
   final DevicePermissionDatasource _devicePermissionDatasource;
 
-  Future<void> init() async {
+  void init() {
+    emit(OnesignalLoading());
     try {
-      emit(OnesignalLoading());
       _oneSignalNotifyDatasource
         ..init(DartEnvs().onesignalApiKey)
         ..logLevel(OSLogLevel.debug, isDebug: DartEnvs().debug);
 
-      final hasPermission = await _devicePermissionDatasource.checkPermission(
-        Permission.notification,
-      );
-      if (hasPermission) {
-        await setNotifications();
-        return emit(const OnesignalGranted());
-      }
-      final status = await _devicePermissionDatasource.requestPermission(
-        Permission.notification,
-      );
-      if (status.hasGranted) {
-        await setNotifications();
-        return emit(const OnesignalGranted());
-      }
-      emit(const OnesignalDenied());
+      emit(const OnesignalGranted());
+    } on Exception catch (e) {
+      emit(OnesignalError(e.toString()));
+    }
+  }
+
+  Future<void> setNotification() async {
+    try {
+      await _oneSignalNotifyDatasource.enableRequestPermission();
+      await _oneSignalNotifyDatasource.registerLowestTag();
     } on Exception catch (e) {
       emit(OnesignalError(e.toString()));
     }

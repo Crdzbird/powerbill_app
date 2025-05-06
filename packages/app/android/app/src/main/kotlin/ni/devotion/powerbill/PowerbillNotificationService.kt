@@ -1,8 +1,8 @@
-package com.example.verygoodcore
+package ni.devotion.powerbill
 
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
-import com.example.verygoodcore.power_bill.R
+import ni.devotion.powerbill.R
 import com.onesignal.notifications.INotificationReceivedEvent
 import com.onesignal.notifications.INotificationServiceExtension
 

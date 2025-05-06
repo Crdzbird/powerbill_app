@@ -1,4 +1,4 @@
-package com.example.verygoodcore.power_bill
+package ni.devotion.powerbill
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -6,6 +6,7 @@ import 'package:power_bill/presentation/settings/cubit/daltonism/widget/daltonis
 import 'package:power_bill/presentation/settings/cubit/daltonism/widget/daltonism_chip.dart';
 import 'package:power_bill/presentation/settings/cubit/font/widget/font_bottomsheet.dart';
 import 'package:power_bill/presentation/settings/cubit/font/widget/font_chip.dart';
+import 'package:power_bill/presentation/settings/widgets/gdpr/gdpr_builder.dart';
 import 'package:power_bill/presentation/settings/widgets/language/language_bottomsheet.dart';
 import 'package:power_bill/presentation/settings/widgets/language/language_chip.dart';
 import 'package:power_bill/presentation/settings/widgets/license_tile.dart';
@@ -100,6 +101,7 @@ class SettingsScreen extends StatelessWidget {
                     ),
                   ),
                   const SliverToBoxAdapter(child: OnesignalBuilder()),
+                  const SliverToBoxAdapter(child: GdprBuilder()),
                 ],
               ),
             ),

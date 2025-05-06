@@ -194,5 +194,7 @@
     "dynamicNotification": "Notificaciones dinámicas",
     "descriptionDynamicNotification": "Las notificaciones dinámicas son una forma de recibir actualizaciones en tiempo real sobre eventos importantes relacionados con su factura de energía. Estas notificaciones pueden incluir alertas sobre cambios en las tarifas y otra información relevante que le ayude a administrar su consumo de energía de manera más efectiva.",
     "peakTime": "Hora pico",
-    "detailPeakTime": "Costo es mayor que el promedio"
+    "detailPeakTime": "Costo es mayor que el promedio",
+    "gdpr": "GDPR",
+    "dataCollection": "Recogida de datos"
 }

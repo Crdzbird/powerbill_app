@@ -371,6 +371,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get detailPeakTime => 'Koszt jest wyższy niż średni koszt.';
+
+  @override
+  String get gdpr => 'GDPR';
+
+  @override
+  String get dataCollection => 'Zbieranie danych';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -740,4 +746,10 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get detailPeakTime => 'Koszt jest wyższy niż średni koszt.';
+
+  @override
+  String get gdpr => 'GDPR';
+
+  @override
+  String get dataCollection => 'Zbieranie danych';
 }

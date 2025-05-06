@@ -371,6 +371,12 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get detailPeakTime => 'Вартість вища за середню вартість.';
+
+  @override
+  String get gdpr => 'GDPR';
+
+  @override
+  String get dataCollection => 'Збір і використання даних';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -740,4 +746,10 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get detailPeakTime => 'Вартість вища за середню вартість.';
+
+  @override
+  String get gdpr => 'GDPR';
+
+  @override
+  String get dataCollection => 'Збір і використання даних';
 }

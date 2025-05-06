@@ -374,6 +374,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get detailPeakTime => 'Cost is higher than the average cost.';
+
+  @override
+  String get gdpr => 'GDPR';
+
+  @override
+  String get dataCollection => 'Data Collection and Usage';
 }
 
 /// The translations for English (`en_EN`).
@@ -746,6 +752,12 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get detailPeakTime => 'Cost is higher than the average cost.';
+
+  @override
+  String get gdpr => 'GDPR';
+
+  @override
+  String get dataCollection => 'Data Collection and Usage';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -1118,4 +1130,10 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get detailPeakTime => 'Cost is higher than the average cost.';
+
+  @override
+  String get gdpr => 'GDPR';
+
+  @override
+  String get dataCollection => 'Data Collection and Usage';
 }

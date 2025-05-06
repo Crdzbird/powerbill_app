@@ -371,6 +371,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get detailPeakTime => 'Стоимость выше средней стоимости.';
+
+  @override
+  String get gdpr => 'GDPR';
+
+  @override
+  String get dataCollection => 'Сбор и использование данных';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -740,4 +746,10 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get detailPeakTime => 'Стоимость выше средней стоимости.';
+
+  @override
+  String get gdpr => 'GDPR';
+
+  @override
+  String get dataCollection => 'Сбор и использование данных';
 }

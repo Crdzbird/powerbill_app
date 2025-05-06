@@ -372,6 +372,12 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get detailPeakTime =>
       'Die Kosten sind höher als die durchschnittlichen Kosten.';
+
+  @override
+  String get gdpr => 'GDPR';
+
+  @override
+  String get dataCollection => 'Datenerfassung';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -742,4 +748,10 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
   @override
   String get detailPeakTime =>
       'Die Kosten sind höher als die durchschnittlichen Kosten.';
+
+  @override
+  String get gdpr => 'GDPR';
+
+  @override
+  String get dataCollection => 'Datenerfassung';
 }

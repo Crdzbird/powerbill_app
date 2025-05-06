@@ -374,6 +374,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get detailPeakTime => 'Costo es mayor que el promedio';
+
+  @override
+  String get gdpr => 'GDPR';
+
+  @override
+  String get dataCollection => 'Recogida de datos';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -746,6 +752,12 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get detailPeakTime => 'Costo es mayor que el promedio';
+
+  @override
+  String get gdpr => 'GDPR';
+
+  @override
+  String get dataCollection => 'Recogida de datos';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -1118,4 +1130,10 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get detailPeakTime => 'Costo es mayor que el promedio';
+
+  @override
+  String get gdpr => 'GDPR';
+
+  @override
+  String get dataCollection => 'Recogida de datos';
 }

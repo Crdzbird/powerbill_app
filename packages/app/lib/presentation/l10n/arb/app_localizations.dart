@@ -766,6 +766,18 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Cost is higher than the average cost.'**
   String get detailPeakTime;
+
+  /// No description provided for @gdpr.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'GDPR'**
+  String get gdpr;
+
+  /// No description provided for @dataCollection.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Data Collection and Usage'**
+  String get dataCollection;
 }
 
 class _AppLocalizationsDelegate

@@ -194,6 +194,8 @@
     "dynamicNotification": "Notificacions dinàmiques",
     "descriptionDynamicNotification": "Activa les notificacions dinàmiques per a rebre actualitzacions en temps real sobre quan el cost és més alt o més baix. Mantén-te informat i pren decisions intel·ligents sobre el teu consum d'energia.",
     "peakTime": "Hora punta",
-    "detailPeakTime": "El cost és superior al cost mitjà."
+    "detailPeakTime": "El cost és superior al cost mitjà.",
+    "gdpr": "GDPR",
+    "dataCollection": "Recollida de dades"
   }
   

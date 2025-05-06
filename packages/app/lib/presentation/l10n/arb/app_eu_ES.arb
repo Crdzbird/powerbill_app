@@ -194,5 +194,7 @@
     "dynamicNotification": "Jakinarazpen dinamikoak",
     "descriptionDynamicNotification": "Aktibatu jakinarazpen dinamikoak denbora errealean kostua noiz den altuagoa/baxuagoa jakiteko. Egon informatuta eta hartu erabaki adimentsuagoak zure energia erabilerari buruz.",
     "peakTime": "Ordu gailurra",
-    "detailPeakTime": "Kostua batez besteko kostua baino altuagoa da."
+    "detailPeakTime": "Kostua batez besteko kostua baino altuagoa da.",
+    "gdpr": "GDPR",
+    "dataCollection": "Datuen bilketa"
 }

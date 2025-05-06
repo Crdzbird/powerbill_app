@@ -194,5 +194,7 @@
     "dynamicNotification": "Dynamische Benachrichtigungen",
     "descriptionDynamicNotification": "Aktivieren Sie dynamische Benachrichtigungen, um Echtzeit-Updates darüber zu erhalten, wann die Kosten höher/niedriger sind. Bleiben Sie informiert und treffen Sie klügere Entscheidungen bezüglich Ihres Energieverbrauchs.",
     "peakTime": "Spitzenzeit",
-    "detailPeakTime": "Die Kosten sind höher als die durchschnittlichen Kosten."
+    "detailPeakTime": "Die Kosten sind höher als die durchschnittlichen Kosten.",
+    "gdpr": "GDPR",
+    "dataCollection": "Datenerfassung"
 }

@@ -194,5 +194,7 @@
     "dynamicNotification": "Dynamiczne powiadomienia",
     "descriptionDynamicNotification": "Włącz dynamiczne powiadomienia, aby otrzymywać aktualizacje w czasie rzeczywistym o tym, kiedy koszt jest wyższy/niższy. Bądź na bieżąco i podejmuj mądrzejsze decyzje dotyczące zużycia energii.",
     "peakTime": "Czas szczytu",
-    "detailPeakTime": "Koszt jest wyższy niż średni koszt."
+    "detailPeakTime": "Koszt jest wyższy niż średni koszt.",
+    "gdpr": "GDPR",
+    "dataCollection": "Zbieranie danych"
 }

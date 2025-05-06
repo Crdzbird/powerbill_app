@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_ads/google_ads.dart';
 import 'package:local_font/local_font.dart';
+import 'package:local_gdpr/local_gdpr.dart';
 import 'package:local_language/local_language.dart';
 import 'package:local_package_info/local_package_info.dart';
 import 'package:local_powerbill/local_powerbill.dart';
@@ -14,6 +15,7 @@ import 'package:power_bill/presentation/app/view/app_view.dart';
 import 'package:power_bill/presentation/dashboard/timer/local_timer.dart';
 import 'package:power_bill/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
 import 'package:power_bill/presentation/settings/cubit/font/font_cubit.dart';
+import 'package:power_bill/presentation/settings/cubit/gdpr/gdpr_cubit.dart';
 import 'package:power_bill/presentation/settings/cubit/language/language_cubit.dart';
 import 'package:power_bill/presentation/settings/cubit/onesignal/onesignal_cubit.dart';
 import 'package:power_bill/presentation/settings/cubit/theme/theme_cubit.dart';
@@ -35,11 +37,13 @@ class AppScreen extends StatelessWidget {
     required LocalThemeDatasource localThemeDatasource,
     required LocalFontDatasource localFontDatasource,
     required DaltonismDatasource daltonismDatasource,
+    required GdprLocalDatasource gdprLocalDatasource,
     required OnesignalCubit onesignalCubit,
     required LanguageCubit languageCubit,
     required ThemeCubit themeCubit,
     required FontCubit fontCubit,
     required DaltonismCubit daltonismCubit,
+    required GdprCubit gdprCubit,
     super.key,
   }) : _googleAdsDatasource = googleAdsDatasource,
        _powerbillApiClientDatasource = powerbillApiClientDatasource,
@@ -54,11 +58,13 @@ class AppScreen extends StatelessWidget {
        _localThemeDatasource = localThemeDatasource,
        _localFontDatasource = localFontDatasource,
        _daltonismDatasource = daltonismDatasource,
+       _gdprLocalDatasource = gdprLocalDatasource,
        _languageCubit = languageCubit,
        _themeCubit = themeCubit,
        _fontCubit = fontCubit,
        _daltonismCubit = daltonismCubit,
-       _onesignalCubit = onesignalCubit;
+       _onesignalCubit = onesignalCubit,
+       _gdprCubit = gdprCubit;
 
   final GoogleAdsDatasource _googleAdsDatasource;
   final PowerbillApiClientDatasource _powerbillApiClientDatasource;
@@ -73,11 +79,13 @@ class AppScreen extends StatelessWidget {
   final LocalThemeDatasource _localThemeDatasource;
   final LocalFontDatasource _localFontDatasource;
   final DaltonismDatasource _daltonismDatasource;
+  final GdprLocalDatasource _gdprLocalDatasource;
   final LanguageCubit _languageCubit;
   final ThemeCubit _themeCubit;
   final FontCubit _fontCubit;
   final DaltonismCubit _daltonismCubit;
   final OnesignalCubit _onesignalCubit;
+  final GdprCubit _gdprCubit;
 
   @override
   Widget build(BuildContext context) {
@@ -96,6 +104,7 @@ class AppScreen extends StatelessWidget {
         RepositoryProvider.value(value: _localThemeDatasource),
         RepositoryProvider.value(value: _localFontDatasource),
         RepositoryProvider.value(value: _daltonismDatasource),
+        RepositoryProvider.value(value: _gdprLocalDatasource),
       ],
       child: MultiBlocProvider(
         providers: [
@@ -104,6 +113,7 @@ class AppScreen extends StatelessWidget {
           BlocProvider.value(value: _fontCubit),
           BlocProvider.value(value: _daltonismCubit),
           BlocProvider.value(value: _onesignalCubit),
+          BlocProvider.value(value: _gdprCubit),
         ],
         child: AppView(),
       ),

@@ -371,6 +371,12 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get detailPeakTime => 'El cost és més alt que el cost mitjà.';
+
+  @override
+  String get gdpr => 'GDPR';
+
+  @override
+  String get dataCollection => 'Recollida de dades';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -740,6 +746,12 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get detailPeakTime => 'El cost és més alt que el cost mitjà.';
+
+  @override
+  String get gdpr => 'GDPR';
+
+  @override
+  String get dataCollection => 'Recollida de dades';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -1112,4 +1124,10 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get detailPeakTime => 'El cost és superior al cost mitjà.';
+
+  @override
+  String get gdpr => 'GDPR';
+
+  @override
+  String get dataCollection => 'Recollida de dades';
 }

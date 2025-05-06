@@ -371,6 +371,12 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get detailPeakTime => 'Kostua batez besteko kostua baino altuagoa da.';
+
+  @override
+  String get gdpr => 'GDPR';
+
+  @override
+  String get dataCollection => 'Datuen bilketa';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -740,4 +746,10 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get detailPeakTime => 'Kostua batez besteko kostua baino altuagoa da.';
+
+  @override
+  String get gdpr => 'GDPR';
+
+  @override
+  String get dataCollection => 'Datuen bilketa';
 }

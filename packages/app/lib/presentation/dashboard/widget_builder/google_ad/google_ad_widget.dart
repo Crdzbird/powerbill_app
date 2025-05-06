@@ -13,7 +13,7 @@ class GoogleAdWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<GoogleAdsCubit>().showAd(
-        context.width.truncate(),
+        (context.isPortrait ? context.width : context.width * .3).truncate(),
         isIos: context.isApple,
         androidAdUnitId: DartEnvs().androidAdUnitId,
         iosAdUnitId: DartEnvs().iosAdUnitId,
@@ -26,7 +26,7 @@ class GoogleAdWidget extends StatelessWidget {
         builder: (bContext, state) {
           return switch (state) {
             AdLoading() => Container(
-              width: context.width,
+              width: context.isPortrait ? context.width : context.width * .3,
               height: context.isApple ? 50 : 60,
               decoration: BoxDecoration(
                 color: context.theme.colorScheme.primary,
@@ -40,5 +40,3 @@ class GoogleAdWidget extends StatelessWidget {
     );
   }
 }
-
-// keytool -list -v -keystore /Users/crdzbird/flutterApps/power_bill/packages/app/android/keystore.jks -alias powerbill

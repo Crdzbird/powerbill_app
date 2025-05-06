@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:daltonism/daltonism.dart';
 import 'package:dart_envs/dart_envs.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/widgets.dart';
 import 'package:google_ads/google_ads.dart';
 import 'package:local_font/local_font.dart';
@@ -13,6 +14,7 @@ import 'package:local_theme/local_theme.dart';
 import 'package:onesignal_notify/onesignal_notify.dart';
 import 'package:permission_request/permission_request.dart';
 import 'package:power_bill/bootstrap.dart';
+import 'package:power_bill/presentation/app/firebase/firebase_options.dart';
 import 'package:power_bill/presentation/app/screen/app_screen.dart';
 import 'package:power_bill/presentation/dashboard/timer/local_timer.dart';
 import 'package:power_bill/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
@@ -31,6 +33,7 @@ Future<void> main() async {
     SharedPreferencesWithCache.create(
       cacheOptions: const SharedPreferencesWithCacheOptions(),
     ),
+    Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform),
   ]);
   final devicePermissionDatasource = DevicePermission();
   final onesignalNotify = OnesignalNotify();

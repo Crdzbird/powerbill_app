@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "992422193970",
+    "project_id": "powerbill-20793",
+    "storage_bucket": "powerbill-20793.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:992422193970:android:22c35640a0e4105bc9c52b",
+        "android_client_info": {
+          "package_name": "ni.devotion.powerbill"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBX9AyT7y81QqUIhgiFCijXJCYxgQVhAO8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

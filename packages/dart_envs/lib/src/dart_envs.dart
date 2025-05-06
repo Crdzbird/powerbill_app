@@ -42,6 +42,61 @@ final class DartEnvs {
   /// The ad unit ID for Android.
   String get androidAdUnitId => const String.fromEnvironment('androidAdUnitId');
 
+  /// Firebase project ID.
+  String get projectId => const String.fromEnvironment('projectId');
+
+  /// Firebase bundle ID for Apple.
+  String get bundleIdIosMac => const String.fromEnvironment('bundleIdIosMac');
+
+  /// Firebase messaging sender ID.
+  String get messagingSenderId =>
+      const String.fromEnvironment('messagingSenderId');
+
+  /// Firebase storage bucket.
+  String get storageBucket => const String.fromEnvironment('storageBucket');
+
+  /// Firebase API key for web and windows.
+  String get apiKeyFirebaseWindowWeb =>
+      const String.fromEnvironment('apiKeyFirebaseWindowWeb');
+
+  /// Firebase API key for Android.
+  String get apiKeyFirebaseAndroid =>
+      const String.fromEnvironment('apiKeyFirebaseAndroid');
+
+  /// Firebase API key for iOS and macOS.
+  String get apiKeyFirebaseIosMac =>
+      const String.fromEnvironment('apiKeyFirebaseIosMac');
+
+  /// Firebase auth domain for web and windows.
+  String get authDomainWebWindows =>
+      const String.fromEnvironment('authDomainWebWindows');
+
+  /// Firebase auth domain for iOS and macOS.
+  String get appIdAndroid => const String.fromEnvironment('appIdAndroid');
+
+  /// Firebase app ID for iOS and macOS.
+  String get appIdIos => const String.fromEnvironment('appIdIos');
+
+  /// Firebase app ID for web.
+  String get appIdWeb => const String.fromEnvironment('appIdWeb');
+
+  /// Firebase app ID for macOS.
+  String get appIdMacos => const String.fromEnvironment('appIdMacos');
+
+  /// Firebase app ID for Windows.
+  String get appIdWindows => const String.fromEnvironment('appIdWindows');
+
+  /// Firebase app ID for Linux.
+  String get appIdLinux => const String.fromEnvironment('appIdLinux');
+
+  /// Firebase measurement ID for web.
+  String get measurementIdWeb =>
+      const String.fromEnvironment('measurementIdWeb');
+
+  /// Firebase measurement ID for iOS and macOS.
+  String get measurementIdWindows =>
+      const String.fromEnvironment('measurementIdWindows');
+
   /// Whether the application is in debug mode.
   bool get debug => _debug == 'true';
 }

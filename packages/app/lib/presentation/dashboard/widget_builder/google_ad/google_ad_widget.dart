@@ -40,3 +40,5 @@ class GoogleAdWidget extends StatelessWidget {
     );
   }
 }
+
+// keytool -list -v -keystore /Users/crdzbird/flutterApps/power_bill/packages/app/android/keystore.jks -alias powerbill

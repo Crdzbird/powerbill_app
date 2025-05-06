@@ -14,16 +14,15 @@ final class GoogleAds extends GoogleAdsDatasource {
     bool isIos = false,
     int adWidth = 320,
     AdSize adSize = AdSize.banner,
+    String iosAdUnitId = '',
+    String androidAdUnitId = '',
   }) async {
     final size = await AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(
       adWidth,
     );
     return BannerAd(
       size: size ?? adSize,
-      adUnitId:
-          isIos
-              ? 'ca-app-pub-3437307038833129/3136713461'
-              : 'ca-app-pub-3437307038833129/6507329873',
+      adUnitId: isIos ? iosAdUnitId : androidAdUnitId,
       listener: listener,
       request: request,
     );

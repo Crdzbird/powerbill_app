@@ -10,5 +10,7 @@ sealed class GoogleAdsDatasource {
     bool isIos = false,
     int adWidth = 320,
     AdSize adSize = AdSize.banner,
+    String iosAdUnitId = '',
+    String androidAdUnitId = '',
   });
 }

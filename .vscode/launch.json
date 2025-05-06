@@ -27,6 +27,10 @@
         "notificationChannelDescription=Power Bill Channel Reminder",
         "--dart-define",
         "debug=true",
+        "--dart-define",
+        "iosAdUnitId=ca-app-pub-3437307038833129/3136713461",
+        "--dart-define",
+        "androidAdUnitId=ca-app-pub-3437307038833129/6507329873",
         "--target",
         "lib/main_development.dart"
       ]
@@ -54,6 +58,10 @@
         "debug=true",
         "--dart-define",
         "notificationChannelDescription=Power Bill Channel Reminder",
+        "--dart-define",
+        "iosAdUnitId=ca-app-pub-3437307038833129/3136713461",
+        "--dart-define",
+        "androidAdUnitId=ca-app-pub-3437307038833129/6507329873",
         "--target",
         "lib/main_staging.dart"
       ]
@@ -81,6 +89,10 @@
         "notificationChannelDescription=Power Bill Channel Reminder",
         "--dart-define",
         "debug=false",
+        "--dart-define",
+        "iosAdUnitId=ca-app-pub-3437307038833129/3136713461",
+        "--dart-define",
+        "androidAdUnitId=ca-app-pub-3437307038833129/6507329873",
         "--target",
         "lib/main_production.dart"
       ]

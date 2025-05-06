@@ -36,6 +36,12 @@ final class DartEnvs {
   String get _debug =>
       const String.fromEnvironment('debug', defaultValue: 'false');
 
+  /// The ad unit ID for iOS.
+  String get iosAdUnitId => const String.fromEnvironment('iosAdUnitId');
+
+  /// The ad unit ID for Android.
+  String get androidAdUnitId => const String.fromEnvironment('androidAdUnitId');
+
   /// Whether the application is in debug mode.
   bool get debug => _debug == 'true';
 }

@@ -1,3 +1,4 @@
+import 'package:dart_envs/dart_envs.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_ads/google_ads.dart';
@@ -12,8 +13,10 @@ class GoogleAdWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<GoogleAdsCubit>().showAd(
-        context.isApple,
         context.width.truncate(),
+        isIos: context.isApple,
+        androidAdUnitId: DartEnvs().androidAdUnitId,
+        iosAdUnitId: DartEnvs().iosAdUnitId,
       );
     });
     return SizedBox(

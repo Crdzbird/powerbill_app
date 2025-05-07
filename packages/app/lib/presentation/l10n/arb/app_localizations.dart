@@ -778,6 +778,18 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Data Collection and Usage'**
   String get dataCollection;
+
+  /// No description provided for @accept.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Accept'**
+  String get accept;
+
+  /// No description provided for @decline.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Decline'**
+  String get decline;
 }
 
 class _AppLocalizationsDelegate

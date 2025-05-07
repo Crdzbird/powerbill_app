@@ -5,7 +5,8 @@ enum KeyEnum {
   languageKey(Key('language')),
   themeKey(Key('theme')),
   fontKey(Key('font')),
-  colorKey(Key('color'));
+  colorKey(Key('color')),
+  gdprKey(Key('gdpr'));
 
   const KeyEnum(this.key);
   final Key key;

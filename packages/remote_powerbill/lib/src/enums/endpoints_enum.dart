@@ -1,5 +1,6 @@
 enum EndpointsEnum {
-  fetchPowerbills('/api/powerbills');
+  fetchPowerbills('/api/powerbills'),
+  gdpr('/public/gdpr/gdpr.html');
 
   const EndpointsEnum(this.path);
 

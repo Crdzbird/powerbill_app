@@ -380,6 +380,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get dataCollection => 'Recogida de datos';
+
+  @override
+  String get accept => 'Aceptar';
+
+  @override
+  String get decline => 'Rechazar';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -758,6 +764,12 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get dataCollection => 'Recogida de datos';
+
+  @override
+  String get accept => 'Aceptar';
+
+  @override
+  String get decline => 'Rechazar';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -1136,4 +1148,10 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get dataCollection => 'Recogida de datos';
+
+  @override
+  String get accept => 'Aceptar';
+
+  @override
+  String get decline => 'Rechazar';
 }

@@ -196,5 +196,7 @@
     "peakTime": "Пікова година",
     "detailPeakTime": "Вартість вища за середню вартість.",
     "gdpr": "GDPR",
-    "dataCollection": "Збір і використання даних"
+    "dataCollection": "Збір і використання даних",
+    "accept": "Прийняти",
+    "decline": "Відхилити"
 }

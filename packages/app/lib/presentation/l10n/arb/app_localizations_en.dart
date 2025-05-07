@@ -380,6 +380,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dataCollection => 'Data Collection and Usage';
+
+  @override
+  String get accept => 'Accept';
+
+  @override
+  String get decline => 'Decline';
 }
 
 /// The translations for English (`en_EN`).
@@ -758,6 +764,12 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get dataCollection => 'Data Collection and Usage';
+
+  @override
+  String get accept => 'Accept';
+
+  @override
+  String get decline => 'Decline';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -1136,4 +1148,10 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get dataCollection => 'Data Collection and Usage';
+
+  @override
+  String get accept => 'Accept';
+
+  @override
+  String get decline => 'Decline';
 }

@@ -196,5 +196,7 @@
     "peakTime": "Ordu gailurra",
     "detailPeakTime": "Kostua batez besteko kostua baino altuagoa da.",
     "gdpr": "GDPR",
-    "dataCollection": "Datuen bilketa"
+    "dataCollection": "Datuen bilketa",
+    "accept": "Onartu",
+    "decline": "Ukatu"
 }

@@ -196,6 +196,8 @@
     "peakTime": "Hora punta",
     "detailPeakTime": "El cost és superior al cost mitjà.",
     "gdpr": "GDPR",
-    "dataCollection": "Recollida de dades"
+    "dataCollection": "Recollida de dades",
+    "accept": "Acceptar",
+    "decline": "Rebutjar"
   }
   

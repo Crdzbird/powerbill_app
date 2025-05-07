@@ -196,5 +196,7 @@
     "peakTime": "Peak time",
     "detailPeakTime": "Cost is higher than the average cost.",
     "gdpr": "GDPR",
-    "dataCollection": "Data Collection and Usage"
+    "dataCollection": "Data Collection and Usage",
+    "accept": "Accept",
+    "decline": "Decline"
 }

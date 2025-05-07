@@ -377,6 +377,12 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get dataCollection => 'Datuen bilketa';
+
+  @override
+  String get accept => 'Onartu';
+
+  @override
+  String get decline => 'Ukatu';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -752,4 +758,10 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get dataCollection => 'Datuen bilketa';
+
+  @override
+  String get accept => 'Onartu';
+
+  @override
+  String get decline => 'Ukatu';
 }

@@ -377,6 +377,12 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get dataCollection => 'Recollida de dades';
+
+  @override
+  String get accept => 'Acceptar';
+
+  @override
+  String get decline => 'Rebutjar';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -752,6 +758,12 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get dataCollection => 'Recollida de dades';
+
+  @override
+  String get accept => 'Acceptar';
+
+  @override
+  String get decline => 'Rebutjar';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -1130,4 +1142,10 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get dataCollection => 'Recollida de dades';
+
+  @override
+  String get accept => 'Acceptar';
+
+  @override
+  String get decline => 'Rebutjar';
 }

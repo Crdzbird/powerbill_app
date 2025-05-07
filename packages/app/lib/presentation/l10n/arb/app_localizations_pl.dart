@@ -377,6 +377,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get dataCollection => 'Zbieranie danych';
+
+  @override
+  String get accept => 'Zaakceptować';
+
+  @override
+  String get decline => 'Odrzucić';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -752,4 +758,10 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get dataCollection => 'Zbieranie danych';
+
+  @override
+  String get accept => 'Zaakceptować';
+
+  @override
+  String get decline => 'Odrzucić';
 }

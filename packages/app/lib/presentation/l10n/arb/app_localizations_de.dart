@@ -378,6 +378,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get dataCollection => 'Datenerfassung';
+
+  @override
+  String get accept => 'Akzeptieren';
+
+  @override
+  String get decline => 'Ablehnen';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -754,4 +760,10 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get dataCollection => 'Datenerfassung';
+
+  @override
+  String get accept => 'Akzeptieren';
+
+  @override
+  String get decline => 'Ablehnen';
 }

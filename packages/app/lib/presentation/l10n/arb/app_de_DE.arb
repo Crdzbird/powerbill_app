@@ -196,5 +196,7 @@
     "peakTime": "Spitzenzeit",
     "detailPeakTime": "Die Kosten sind höher als die durchschnittlichen Kosten.",
     "gdpr": "GDPR",
-    "dataCollection": "Datenerfassung"
+    "dataCollection": "Datenerfassung",
+    "accept": "Akzeptieren",
+    "decline": "Ablehnen"
 }

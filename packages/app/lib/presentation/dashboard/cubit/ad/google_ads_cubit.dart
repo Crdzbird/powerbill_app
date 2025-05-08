@@ -9,7 +9,7 @@ final class GoogleAdsCubit extends Cubit<GoogleAdsState> {
     : _googleAdsDatasource = googleAdsDatasource,
       super(AdLoading());
   final GoogleAdsDatasource _googleAdsDatasource;
-  late final BannerAd _bannerAd;
+  BannerAd? _bannerAd;
 
   Future<void> init() => _googleAdsDatasource.init();
 
@@ -20,6 +20,7 @@ final class GoogleAdsCubit extends Cubit<GoogleAdsState> {
     String iosAdUnitId = '',
   }) async {
     try {
+      if (_bannerAd != null) return;
       _bannerAd = await _googleAdsDatasource.bannerAd(
         isIos: isIos,
         adWidth: width,
@@ -29,8 +30,8 @@ final class GoogleAdsCubit extends Cubit<GoogleAdsState> {
           onAdFailedToLoad: (ad, error) => emit(AdFailure(error.message)),
         ),
       );
-      await _bannerAd.load();
-      emit(AdLoaded(ad: _bannerAd, bannerAd: _bannerAd));
+      await _bannerAd?.load();
+      emit(AdLoaded(ad: _bannerAd!, bannerAd: _bannerAd!));
     } on Exception catch (e) {
       emit(AdFailure(e.toString()));
     }
@@ -38,7 +39,7 @@ final class GoogleAdsCubit extends Cubit<GoogleAdsState> {
 
   @override
   Future<void> close() async {
-    await _bannerAd.dispose();
+    await _bannerAd?.dispose();
     return super.close();
   }
 }

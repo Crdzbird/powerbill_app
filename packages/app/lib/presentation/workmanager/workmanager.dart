@@ -82,7 +82,7 @@ final class WorkManagerService extends WorkmanagerDatasource {
   }
 
   @override
-  Future<void> startTask(bool isIos, Map<String, dynamic> inputData) {
+  Future<void> startTask(Map<String, dynamic> inputData, {bool isIos = false}) {
     return Future.value();
     // if (isIos) {
     //   return Workmanager().registerPeriodicTask(

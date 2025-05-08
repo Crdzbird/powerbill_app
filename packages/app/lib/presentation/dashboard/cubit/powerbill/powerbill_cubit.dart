@@ -43,8 +43,9 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
     );
   }
 
-  Future<void> fetchPowerbills(DateTime date) async {
+  Future<void> fetchPowerbills(DateTime date, {bool refresh = false}) async {
     emit(PowerbillLoading());
+    if (refresh) _tempPb = PowerbillEntity();
     final recordsExist = await _powerbillRepository.recordsExist(date);
     if (recordsExist) {
       await localPowerbills(date);

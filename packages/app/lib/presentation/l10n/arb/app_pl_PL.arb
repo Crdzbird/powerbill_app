@@ -198,5 +198,6 @@
     "gdpr": "GDPR",
     "dataCollection": "Zbieranie danych",
     "accept": "Zaakceptować",
-    "decline": "Odrzucić"
+    "decline": "Odrzucić",
+    "update": "Aktualizować"
 }

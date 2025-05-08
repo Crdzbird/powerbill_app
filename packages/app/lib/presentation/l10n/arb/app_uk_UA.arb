@@ -198,5 +198,6 @@
     "gdpr": "GDPR",
     "dataCollection": "Збір і використання даних",
     "accept": "Прийняти",
-    "decline": "Відхилити"
+    "decline": "Відхилити",
+    "update": "Оновити"
 }

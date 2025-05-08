@@ -790,6 +790,12 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Decline'**
   String get decline;
+
+  /// No description provided for @update.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Update'**
+  String get update;
 }
 
 class _AppLocalizationsDelegate

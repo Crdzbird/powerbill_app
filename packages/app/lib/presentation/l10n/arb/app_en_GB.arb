@@ -198,5 +198,6 @@
     "gdpr": "GDPR",
     "dataCollection": "Data Collection and Usage",
     "accept": "Accept",
-    "decline": "Decline"
+    "decline": "Decline",
+    "update": "Update"
 }

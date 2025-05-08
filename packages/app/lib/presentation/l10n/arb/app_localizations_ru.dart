@@ -383,6 +383,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get decline => 'Отклонить';
+
+  @override
+  String get update => 'Обновить';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -764,4 +767,7 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get decline => 'Отклонить';
+
+  @override
+  String get update => 'Обновить';
 }

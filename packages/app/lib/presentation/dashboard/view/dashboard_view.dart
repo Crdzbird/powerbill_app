@@ -1,3 +1,4 @@
+import 'package:extensive_extensions/extensive_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -16,6 +17,15 @@ class DashboardView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: IconButtonWidget(
+          tooltip: context.l10n.update,
+          child: const Icon(Icons.refresh),
+          onPressed:
+              () => context.read<PowerbillCubit>().fetchPowerbills(
+                DateTime.now().toUtcNoTime(),
+                refresh: true,
+              ),
+        ),
         centerTitle: true,
         flexibleSpace: Align(
           alignment: AlignmentDirectional.bottomCenter,

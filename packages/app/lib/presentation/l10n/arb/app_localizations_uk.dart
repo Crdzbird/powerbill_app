@@ -383,6 +383,9 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get decline => 'Відхилити';
+
+  @override
+  String get update => 'Оновити';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -764,4 +767,7 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get decline => 'Відхилити';
+
+  @override
+  String get update => 'Оновити';
 }

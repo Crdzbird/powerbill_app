@@ -386,6 +386,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get decline => 'Decline';
+
+  @override
+  String get update => 'Update';
 }
 
 /// The translations for English (`en_EN`).
@@ -770,6 +773,9 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get decline => 'Decline';
+
+  @override
+  String get update => 'Update';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -1154,4 +1160,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get decline => 'Decline';
+
+  @override
+  String get update => 'Update';
 }

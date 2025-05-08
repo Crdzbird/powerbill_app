@@ -198,5 +198,6 @@
     "gdpr": "GDPR",
     "dataCollection": "Datuen bilketa",
     "accept": "Onartu",
-    "decline": "Ukatu"
+    "decline": "Ukatu",
+    "update": "Eguneratu"
 }

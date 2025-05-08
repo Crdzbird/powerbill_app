@@ -383,6 +383,9 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get decline => 'Odrzucić';
+
+  @override
+  String get update => 'Aktualizować';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -764,4 +767,7 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get decline => 'Odrzucić';
+
+  @override
+  String get update => 'Aktualizować';
 }

@@ -14,15 +14,10 @@ class PowerbillNotificationService: INotificationServiceExtension {
           builder.priority = NotificationCompat.PRIORITY_MAX
           builder.setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             builder.setStyle(NotificationCompat.BigTextStyle().bigText(notification.body))
-            builder.setSmallIcon(R.drawable.ic_notification)
+            builder.setSmallIcon(R.mipmap.ic_launcher_background)
             builder.setAutoCancel(true)
             builder.setContentTitle(notification.title)
             builder.setContentText(notification.body)
-           builder.setShowWhen(true)
-          builder.setColor(ContextCompat.getColor(
-             context,
-             R.color.ic_launcher_background
-          ))
        }
        notification.display()
     }

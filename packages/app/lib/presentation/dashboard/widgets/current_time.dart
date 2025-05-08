@@ -22,7 +22,7 @@ class CurrentTime extends StatelessWidget {
         ),
       );
     }
-    return Text(
+    return SelectableText(
       context.l10n.today(_time),
       style: context.textTheme.titleMedium?.copyWith(
         fontWeight: FontWeight.w700,

@@ -24,7 +24,7 @@ class DateTimer extends StatelessWidget {
         WidgetsBinding.instance.addPostFrameCallback(
           (_) => _onTick?.call(snapshot.data!),
         );
-        return Text(
+        return SelectableText(
           context.l10n.dayWithTime(snapshot.data!),
           style: context.textTheme.labelSmall,
         );

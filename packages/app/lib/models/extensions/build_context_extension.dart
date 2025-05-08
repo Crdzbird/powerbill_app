@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:extensive_extensions/extensive_extensions.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -26,6 +27,11 @@ extension BuildContextExtension on BuildContext {
   Orientation get orientation => MediaQuery.orientationOf(this);
 
   Brightness get brightness => Theme.of(this).brightness;
+
+  TextSelectionControls get textSelectionControls =>
+      isApple
+          ? CupertinoTextSelectionControls()
+          : MaterialTextSelectionControls();
 
   MaterialLocalizations get materialLocalizations =>
       MaterialLocalizations.of(this);

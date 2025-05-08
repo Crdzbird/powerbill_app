@@ -13,35 +13,41 @@ class ResponsiveDashboard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (context.isPortrait) {
-      return const Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Spacer(),
-          TextAmountNoTaxBuilder(),
-          TextAmountTaxBuilder(),
-          LoattieLoader(LottieEnum.lightbulb, loop: true),
-          TimePeriodBuilder(),
-          Spacer(),
-          AdBuilder(),
-        ],
-      );
-    }
-    return const Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: [
-        LoattieLoader(LottieEnum.lightbulb, loop: true),
-        Column(
+      return SelectionArea(
+        selectionControls: context.textSelectionControls,
+        child: const Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Spacer(),
             TextAmountNoTaxBuilder(),
             TextAmountTaxBuilder(),
+            LoattieLoader(LottieEnum.lightbulb, loop: true),
             TimePeriodBuilder(),
             Spacer(),
             AdBuilder(),
           ],
         ),
-      ],
+      );
+    }
+    return SelectionArea(
+      selectionControls: context.textSelectionControls,
+      child: const Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          LoattieLoader(LottieEnum.lightbulb, loop: true),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Spacer(),
+              TextAmountNoTaxBuilder(),
+              TextAmountTaxBuilder(),
+              TimePeriodBuilder(),
+              Spacer(),
+              AdBuilder(),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

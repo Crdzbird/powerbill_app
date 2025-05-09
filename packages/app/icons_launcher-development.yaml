@@ -3,7 +3,7 @@ icons_launcher:
     android:
       enable: true
       image_path: "assets/icons/powerbill.png"
-      notification_image: "assets/icons/rounded_powerbill.png"
+      notification_image: "assets/icons/powerbill_notification.png"
       # adaptive_background_color: '#ffffff'
       adaptive_background_image: "assets/icons/powerbill.png"
       adaptive_foreground_image: "assets/icons/powerbill.png"

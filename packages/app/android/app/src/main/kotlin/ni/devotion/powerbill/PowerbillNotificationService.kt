@@ -1,7 +1,6 @@
 package ni.devotion.powerbill
 
 import androidx.core.app.NotificationCompat
-import androidx.core.content.ContextCompat
 import com.onesignal.notifications.INotificationReceivedEvent
 import com.onesignal.notifications.INotificationServiceExtension
 

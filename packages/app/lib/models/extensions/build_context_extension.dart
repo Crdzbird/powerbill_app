@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui';
 
 import 'package:extensive_extensions/extensive_extensions.dart';
 import 'package:flutter/cupertino.dart';
@@ -27,6 +28,13 @@ extension BuildContextExtension on BuildContext {
   Orientation get orientation => MediaQuery.orientationOf(this);
 
   Brightness get brightness => Theme.of(this).brightness;
+
+  FlutterView get view => View.of(this);
+
+  List<Locale> get deviceLocales =>
+      WidgetsBinding.instance.platformDispatcher.locales
+          .where((locale) => locale.languageCode.isNotEmpty)
+          .toList();
 
   TextSelectionControls get textSelectionControls =>
       isApple

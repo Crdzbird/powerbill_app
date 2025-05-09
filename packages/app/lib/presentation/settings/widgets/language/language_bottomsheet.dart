@@ -4,7 +4,6 @@ import 'package:local_language/local_language.dart';
 import 'package:power_bill/models/extensions/build_context_extension.dart';
 import 'package:power_bill/models/extensions/locale_extension.dart';
 import 'package:power_bill/models/extensions/locale_list_extension.dart';
-import 'package:power_bill/presentation/l10n/arb/app_localizations.dart';
 import 'package:power_bill/presentation/l10n/l10n.dart';
 import 'package:power_bill/presentation/settings/cubit/language/language_cubit.dart';
 import 'package:power_bill/presentation/settings/widgets/language/language_listview.dart';
@@ -35,7 +34,7 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
                 stretch: true,
               ),
               LanguageListViewWidget(
-                languages: AppLocalizations.supportedLocales.toLocaleEnumList,
+                languages: context.deviceLocales.toLocaleEnumList,
                 selectedLanguage: context.locale.toLocaleEnum,
                 onLanguageSelected:
                     (value) => setState(() => curentSelection = value),

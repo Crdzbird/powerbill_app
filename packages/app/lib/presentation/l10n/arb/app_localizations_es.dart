@@ -389,6 +389,17 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get update => 'Actualizar';
+
+  @override
+  String chartTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.H(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get energyConsumptionForecast => 'Previsión de consumo energético';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -776,6 +787,17 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get update => 'Actualizar';
+
+  @override
+  String chartTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.H(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get energyConsumptionForecast => 'Previsión de consumo energético';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -1163,4 +1185,15 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get update => 'Actualizar';
+
+  @override
+  String chartTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.H(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get energyConsumptionForecast => 'Previsión de consumo energético';
 }

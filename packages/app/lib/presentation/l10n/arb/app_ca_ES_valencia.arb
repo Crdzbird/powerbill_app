@@ -199,6 +199,20 @@
     "dataCollection": "Recollida de dades",
     "accept": "Acceptar",
     "decline": "Rebutjar",
-    "update": "Actualitzar"
+    "update": "Actualitzar",
+    "chartTime": "{time}",
+    "@chartTime": {
+        "description": "Time in chart",
+        "placeholders": {
+            "time": {
+                "type": "DateTime",
+                "format": "H",
+                "example": "18",
+                "description": "Based on the current date and time",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "energyConsumptionForecast": "Previsió de consum energètic"
   }
   

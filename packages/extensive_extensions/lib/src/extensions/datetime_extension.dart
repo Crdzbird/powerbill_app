@@ -9,8 +9,11 @@ extension DatetimeExtension on DateTime {
     return DateTime.utc(year, month, day);
   }
 
-  DateTime toLocal() {
-    return DateTime.fromMillisecondsSinceEpoch(millisecondsSinceEpoch);
+  DateTime toLocale({bool isUtc = false}) {
+    return DateTime.fromMillisecondsSinceEpoch(
+      millisecondsSinceEpoch,
+      isUtc: isUtc,
+    );
   }
 
   String custom({String dateFormat = 'yyyy-MM-dd HH:mm:ss'}) =>

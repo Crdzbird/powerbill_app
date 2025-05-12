@@ -31,7 +31,7 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
     _tempPb = _powerbills.firstWhere(
       (powerbill) =>
           current.hour == powerbill.start.hour &&
-          current.hour <= powerbill.end.hour,
+          (current.hour <= powerbill.end.hour || powerbill.end.hour == 0),
       orElse: PowerbillEntity.new,
     );
     emit(

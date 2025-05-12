@@ -386,6 +386,17 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get update => 'Actualitzar';
+
+  @override
+  String chartTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.H(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get energyConsumptionForecast => 'Previsió de consum energètic';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -770,6 +781,17 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get update => 'Actualitzar';
+
+  @override
+  String chartTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.H(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get energyConsumptionForecast => 'Previsió de consum energètic';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -1157,4 +1179,15 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get update => 'Actualitzar';
+
+  @override
+  String chartTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.H(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get energyConsumptionForecast => 'Previsió de consum energètic';
 }

@@ -199,5 +199,19 @@
     "dataCollection": "Datuen bilketa",
     "accept": "Onartu",
     "decline": "Ukatu",
-    "update": "Eguneratu"
+    "update": "Eguneratu",
+    "chartTime": "{time}",
+    "@chartTime": {
+        "description": "Time in chart",
+        "placeholders": {
+            "time": {
+                "type": "DateTime",
+                "format": "H",
+                "example": "18",
+                "description": "Based on the current date and time",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "energyConsumptionForecast": "Energia kontsumoaren iragarpena"
 }

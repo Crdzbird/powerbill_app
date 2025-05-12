@@ -386,6 +386,17 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get update => 'Обновить';
+
+  @override
+  String chartTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.H(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get energyConsumptionForecast => 'Прогноз потребления энергии';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -770,4 +781,15 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get update => 'Обновить';
+
+  @override
+  String chartTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.H(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get energyConsumptionForecast => 'Прогноз потребления энергии';
 }

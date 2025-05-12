@@ -796,6 +796,18 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Update'**
   String get update;
+
+  /// Time in chart
+  ///
+  /// In en_EN, this message translates to:
+  /// **'{time}'**
+  String chartTime(DateTime time);
+
+  /// No description provided for @energyConsumptionForecast.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Energy consumption forecast'**
+  String get energyConsumptionForecast;
 }
 
 class _AppLocalizationsDelegate

@@ -199,5 +199,19 @@
     "dataCollection": "Збір і використання даних",
     "accept": "Прийняти",
     "decline": "Відхилити",
-    "update": "Оновити"
+    "update": "Оновити",
+    "chartTime": "{time}",
+    "@chartTime": {
+        "description": "Time in chart",
+        "placeholders": {
+            "time": {
+                "type": "DateTime",
+                "format": "H",
+                "example": "18",
+                "description": "Based on the current date and time",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "energyConsumptionForecast": "Прогноз споживання енергії"
 }

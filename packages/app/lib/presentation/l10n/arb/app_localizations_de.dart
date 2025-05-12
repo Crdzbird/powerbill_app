@@ -387,6 +387,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get update => 'Aktualisieren';
+
+  @override
+  String chartTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.H(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get energyConsumptionForecast => 'Energieverbrauchsprognose';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -772,4 +783,15 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get update => 'Aktualisieren';
+
+  @override
+  String chartTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.H(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get energyConsumptionForecast => 'Energieverbrauchsprognose';
 }

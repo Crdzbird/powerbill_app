@@ -386,6 +386,17 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get update => 'Aktualizować';
+
+  @override
+  String chartTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.H(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get energyConsumptionForecast => 'Prognoza zużycia energii';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -770,4 +781,15 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get update => 'Aktualizować';
+
+  @override
+  String chartTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.H(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get energyConsumptionForecast => 'Prognoza zużycia energii';
 }

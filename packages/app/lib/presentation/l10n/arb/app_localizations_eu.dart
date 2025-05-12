@@ -386,6 +386,17 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get update => 'Eguneratu';
+
+  @override
+  String chartTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.H(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get energyConsumptionForecast => 'Energia kontsumoaren iragarpena';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -770,4 +781,15 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get update => 'Eguneratu';
+
+  @override
+  String chartTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.H(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get energyConsumptionForecast => 'Energia kontsumoaren iragarpena';
 }

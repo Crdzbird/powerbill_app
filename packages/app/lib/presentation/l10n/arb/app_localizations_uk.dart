@@ -386,6 +386,17 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get update => 'Оновити';
+
+  @override
+  String chartTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.H(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get energyConsumptionForecast => 'Прогноз споживання енергії';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -770,4 +781,15 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get update => 'Оновити';
+
+  @override
+  String chartTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.H(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get energyConsumptionForecast => 'Прогноз споживання енергії';
 }

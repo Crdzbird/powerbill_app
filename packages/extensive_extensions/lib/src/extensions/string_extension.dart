@@ -23,6 +23,21 @@ extension StringExtension on String {
     return Color.fromRGBO(red, green, blue, opacity);
   }
 
+  List<Color> generateGradientColors(int colorCount, {double opacity = 1.0}) {
+    assert(
+      opacity >= 0.0 && opacity <= 1.0,
+      'Opacity must be between 0.0 and 1.0',
+    );
+    assert(colorCount > 0, 'colorCount must be greater than 0');
+    final colors = <Color>[];
+    for (var i = 0; i < colorCount; i++) {
+      final color = '$this$i'.toColor(opacity: opacity);
+      colors.add(color);
+    }
+
+    return colors;
+  }
+
   bool get isNumeric => double.tryParse(this) != null;
 
   bool get isUpperCaseOrNumeric => this == toUpperCase() || isNumeric;

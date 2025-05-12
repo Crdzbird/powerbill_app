@@ -199,5 +199,19 @@
     "dataCollection": "Datenerfassung",
     "accept": "Akzeptieren",
     "decline": "Ablehnen",
-    "update": "Aktualisieren"
+    "update": "Aktualisieren",
+    "chartTime": "{time}",
+    "@chartTime": {
+        "description": "Time in chart",
+        "placeholders": {
+            "time": {
+                "type": "DateTime",
+                "format": "H",
+                "example": "18",
+                "description": "Based on the current date and time",
+                "isCustomDateFormat": "true"
+            }
+        }
+    },
+    "energyConsumptionForecast": "Energieverbrauchsprognose"
 }

@@ -25,6 +25,17 @@ class PowerbillEntity extends Equatable {
        ivaAmount = ivaAmount ?? 0.0,
        currency = currency ?? '€/kWh';
 
+  /// Default constructor for [PowerbillEntity].
+  PowerbillEntity.defaultConstructor()
+    : id = 0,
+      date = DateTime.now(),
+      start = DateTime.now(),
+      end = DateTime.now(),
+      amount = 0.0,
+      ivaAmount = 0.0,
+      currency = '€/kWh',
+      cheapest = false;
+
   /// Factory constructor that accepts a [Map<String, dynamic>] as a parameter.
   /// Returns a [PowerbillEntity] instance.
   factory PowerbillEntity.fromMap(Map<String, dynamic>? json) {

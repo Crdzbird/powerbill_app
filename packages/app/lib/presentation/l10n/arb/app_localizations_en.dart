@@ -389,6 +389,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get update => 'Update';
+
+  @override
+  String chartTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.H(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get energyConsumptionForecast => 'Energy consumption forecast';
 }
 
 /// The translations for English (`en_EN`).
@@ -776,6 +787,17 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get update => 'Update';
+
+  @override
+  String chartTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.H(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get energyConsumptionForecast => 'Energy consumption forecast';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -1163,4 +1185,15 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get update => 'Update';
+
+  @override
+  String chartTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.H(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get energyConsumptionForecast => 'Energy consumption forecast';
 }

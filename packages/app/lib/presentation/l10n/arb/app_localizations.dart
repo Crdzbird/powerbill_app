@@ -808,6 +808,12 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Energy consumption forecast'**
   String get energyConsumptionForecast;
+
+  /// No description provided for @chronologicalPrice.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Chronological price'**
+  String get chronologicalPrice;
 }
 
 class _AppLocalizationsDelegate

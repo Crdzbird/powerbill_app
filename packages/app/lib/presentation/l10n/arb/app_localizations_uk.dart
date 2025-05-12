@@ -397,6 +397,9 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get energyConsumptionForecast => 'Прогноз споживання енергії';
+
+  @override
+  String get chronologicalPrice => 'Хронологічна ціна';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -792,4 +795,7 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get energyConsumptionForecast => 'Прогноз споживання енергії';
+
+  @override
+  String get chronologicalPrice => 'Хронологічна ціна';
 }

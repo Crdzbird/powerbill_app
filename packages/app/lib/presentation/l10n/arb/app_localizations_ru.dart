@@ -397,6 +397,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get energyConsumptionForecast => 'Прогноз потребления энергии';
+
+  @override
+  String get chronologicalPrice => 'Хронологическая цена';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -792,4 +795,7 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get energyConsumptionForecast => 'Прогноз потребления энергии';
+
+  @override
+  String get chronologicalPrice => 'Хронологическая цена';
 }

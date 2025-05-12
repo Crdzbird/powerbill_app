@@ -397,6 +397,9 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get energyConsumptionForecast => 'Previsió de consum energètic';
+
+  @override
+  String get chronologicalPrice => 'Preu cronològic';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -792,6 +795,9 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get energyConsumptionForecast => 'Previsió de consum energètic';
+
+  @override
+  String get chronologicalPrice => 'Preu cronològic';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -1190,4 +1196,7 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get energyConsumptionForecast => 'Previsió de consum energètic';
+
+  @override
+  String get chronologicalPrice => 'Preu cronològic';
 }

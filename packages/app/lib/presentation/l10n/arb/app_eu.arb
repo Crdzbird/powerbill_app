@@ -213,5 +213,6 @@
             }
         }
     },
-    "energyConsumptionForecast": "Energia kontsumoaren iragarpena"
+    "energyConsumptionForecast": "Energia kontsumoaren iragarpena",
+    "chronologicalPrice": "Prezio kronologikoa"
 }

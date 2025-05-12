@@ -397,6 +397,9 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get energyConsumptionForecast => 'Prognoza zużycia energii';
+
+  @override
+  String get chronologicalPrice => 'Chronologiczna cena';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -792,4 +795,7 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get energyConsumptionForecast => 'Prognoza zużycia energii';
+
+  @override
+  String get chronologicalPrice => 'Chronologiczna cena';
 }

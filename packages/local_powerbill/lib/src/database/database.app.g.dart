@@ -54,15 +54,12 @@ class _$DatabaseAppBuilder implements $DatabaseAppBuilderContract {
 
   @override
   Future<DatabaseApp> build() async {
-    final path = name != null
-        ? await sqfliteDatabaseFactory.getDatabasePath(name!)
-        : ':memory:';
+    final path =
+        name != null
+            ? await sqfliteDatabaseFactory.getDatabasePath(name!)
+            : ':memory:';
     final database = _$DatabaseApp();
-    database.database = await database.open(
-      path,
-      _migrations,
-      _callback,
-    );
+    database.database = await database.open(path, _migrations, _callback);
     return database;
   }
 }
@@ -90,13 +87,18 @@ class _$DatabaseApp extends DatabaseApp {
       },
       onUpgrade: (database, startVersion, endVersion) async {
         await MigrationAdapter.runMigrations(
-            database, startVersion, endVersion, migrations);
+          database,
+          startVersion,
+          endVersion,
+          migrations,
+        );
 
         await callback?.onUpgrade?.call(database, startVersion, endVersion);
       },
       onCreate: (database, version) async {
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `PowerbillEntity` (`id` INTEGER NOT NULL, `date` INTEGER NOT NULL, `start` INTEGER NOT NULL, `end` INTEGER NOT NULL, `amount` REAL NOT NULL, `ivaAmount` REAL NOT NULL, `currency` TEXT NOT NULL, `cheapest` INTEGER NOT NULL, PRIMARY KEY (`id`))');
+          'CREATE TABLE IF NOT EXISTS `PowerbillEntity` (`id` INTEGER NOT NULL, `date` INTEGER NOT NULL, `start` INTEGER NOT NULL, `end` INTEGER NOT NULL, `amount` REAL NOT NULL, `ivaAmount` REAL NOT NULL, `currency` TEXT NOT NULL, `cheapest` INTEGER NOT NULL, PRIMARY KEY (`id`))',
+        );
 
         await callback?.onCreate?.call(database, version);
       },
@@ -111,51 +113,52 @@ class _$DatabaseApp extends DatabaseApp {
 }
 
 class _$PowerbillDao extends PowerbillDao {
-  _$PowerbillDao(
-    this.database,
-    this.changeListener,
-  )   : _queryAdapter = QueryAdapter(database),
-        _powerbillEntityInsertionAdapter = InsertionAdapter(
-            database,
-            'PowerbillEntity',
-            (PowerbillEntity item) => <String, Object?>{
-                  'id': item.id,
-                  'date': _dateTimeConverter.encode(item.date),
-                  'start': _dateTimeConverter.encode(item.start),
-                  'end': _dateTimeConverter.encode(item.end),
-                  'amount': item.amount,
-                  'ivaAmount': item.ivaAmount,
-                  'currency': item.currency,
-                  'cheapest': item.cheapest ? 1 : 0
-                }),
-        _powerbillEntityUpdateAdapter = UpdateAdapter(
-            database,
-            'PowerbillEntity',
-            ['id'],
-            (PowerbillEntity item) => <String, Object?>{
-                  'id': item.id,
-                  'date': _dateTimeConverter.encode(item.date),
-                  'start': _dateTimeConverter.encode(item.start),
-                  'end': _dateTimeConverter.encode(item.end),
-                  'amount': item.amount,
-                  'ivaAmount': item.ivaAmount,
-                  'currency': item.currency,
-                  'cheapest': item.cheapest ? 1 : 0
-                }),
-        _powerbillEntityDeletionAdapter = DeletionAdapter(
-            database,
-            'PowerbillEntity',
-            ['id'],
-            (PowerbillEntity item) => <String, Object?>{
-                  'id': item.id,
-                  'date': _dateTimeConverter.encode(item.date),
-                  'start': _dateTimeConverter.encode(item.start),
-                  'end': _dateTimeConverter.encode(item.end),
-                  'amount': item.amount,
-                  'ivaAmount': item.ivaAmount,
-                  'currency': item.currency,
-                  'cheapest': item.cheapest ? 1 : 0
-                });
+  _$PowerbillDao(this.database, this.changeListener)
+    : _queryAdapter = QueryAdapter(database),
+      _powerbillEntityInsertionAdapter = InsertionAdapter(
+        database,
+        'PowerbillEntity',
+        (PowerbillEntity item) => <String, Object?>{
+          'id': item.id,
+          'date': _dateTimeConverter.encode(item.date),
+          'start': _dateTimeConverter.encode(item.start),
+          'end': _dateTimeConverter.encode(item.end),
+          'amount': item.amount,
+          'ivaAmount': item.ivaAmount,
+          'currency': item.currency,
+          'cheapest': item.cheapest ? 1 : 0,
+        },
+      ),
+      _powerbillEntityUpdateAdapter = UpdateAdapter(
+        database,
+        'PowerbillEntity',
+        ['id'],
+        (PowerbillEntity item) => <String, Object?>{
+          'id': item.id,
+          'date': _dateTimeConverter.encode(item.date),
+          'start': _dateTimeConverter.encode(item.start),
+          'end': _dateTimeConverter.encode(item.end),
+          'amount': item.amount,
+          'ivaAmount': item.ivaAmount,
+          'currency': item.currency,
+          'cheapest': item.cheapest ? 1 : 0,
+        },
+      ),
+      _powerbillEntityDeletionAdapter = DeletionAdapter(
+        database,
+        'PowerbillEntity',
+        ['id'],
+        (PowerbillEntity item) => <String, Object?>{
+          'id': item.id,
+          'date': _dateTimeConverter.encode(item.date),
+          'start': _dateTimeConverter.encode(item.start),
+          'end': _dateTimeConverter.encode(item.end),
+          'amount': item.amount,
+          'ivaAmount': item.ivaAmount,
+          'currency': item.currency,
+          'cheapest': item.cheapest ? 1 : 0,
+        },
+      );
 
   final sqflite.DatabaseExecutor database;
 
@@ -171,8 +174,10 @@ class _$PowerbillDao extends PowerbillDao {
 
   @override
   Future<PowerbillEntity?> getPowerbillById(int id) async {
-    return _queryAdapter.query('SELECT * FROM PowerbillEntity WHERE id = ?1',
-        mapper: (Map<String, Object?> row) => PowerbillEntity(
+    return _queryAdapter.query(
+      'SELECT * FROM PowerbillEntity WHERE id = ?1',
+      mapper:
+          (Map<String, Object?> row) => PowerbillEntity(
             id: row['id'] as int,
             date: _dateTimeNullConverter.decode(row['date'] as int),
             start: _dateTimeNullConverter.decode(row['start'] as int),
@@ -180,15 +185,18 @@ class _$PowerbillDao extends PowerbillDao {
             amount: row['amount'] as double?,
             ivaAmount: row['ivaAmount'] as double?,
             currency: row['currency'] as String?,
-            cheapest: (row['cheapest'] as int) != 0),
-        arguments: [id]);
+            cheapest: (row['cheapest'] as int) != 0,
+          ),
+      arguments: [id],
+    );
   }
 
   @override
   Future<List<PowerbillEntity>> getPowerbillByDate(DateTime date) async {
     return _queryAdapter.queryList(
-        'SELECT * FROM PowerbillEntity WHERE date = ?1',
-        mapper: (Map<String, Object?> row) => PowerbillEntity(
+      'SELECT * FROM PowerbillEntity WHERE date = ?1',
+      mapper:
+          (Map<String, Object?> row) => PowerbillEntity(
             id: row['id'] as int,
             date: _dateTimeNullConverter.decode(row['date'] as int),
             start: _dateTimeNullConverter.decode(row['start'] as int),
@@ -196,15 +204,18 @@ class _$PowerbillDao extends PowerbillDao {
             amount: row['amount'] as double?,
             ivaAmount: row['ivaAmount'] as double?,
             currency: row['currency'] as String?,
-            cheapest: (row['cheapest'] as int) != 0),
-        arguments: [_dateTimeConverter.encode(date)]);
+            cheapest: (row['cheapest'] as int) != 0,
+          ),
+      arguments: [_dateTimeConverter.encode(date)],
+    );
   }
 
   @override
   Future<PowerbillEntity?> getCheapestPowerbillToday() async {
     return _queryAdapter.query(
-        'SELECT * FROM PowerbillEntity where cheapest = true order by date desc limit 1',
-        mapper: (Map<String, Object?> row) => PowerbillEntity(
+      'SELECT * FROM PowerbillEntity where cheapest = true order by date desc limit 1',
+      mapper:
+          (Map<String, Object?> row) => PowerbillEntity(
             id: row['id'] as int,
             date: _dateTimeNullConverter.decode(row['date'] as int),
             start: _dateTimeNullConverter.decode(row['start'] as int),
@@ -212,13 +223,17 @@ class _$PowerbillDao extends PowerbillDao {
             amount: row['amount'] as double?,
             ivaAmount: row['ivaAmount'] as double?,
             currency: row['currency'] as String?,
-            cheapest: (row['cheapest'] as int) != 0));
+            cheapest: (row['cheapest'] as int) != 0,
+          ),
+    );
   }
 
   @override
   Future<List<PowerbillEntity>> getAllPowerbills() async {
-    return _queryAdapter.queryList('SELECT * FROM PowerbillEntity',
-        mapper: (Map<String, Object?> row) => PowerbillEntity(
+    return _queryAdapter.queryList(
+      'SELECT * FROM PowerbillEntity',
+      mapper:
+          (Map<String, Object?> row) => PowerbillEntity(
             id: row['id'] as int,
             date: _dateTimeNullConverter.decode(row['date'] as int),
             start: _dateTimeNullConverter.decode(row['start'] as int),
@@ -226,7 +241,9 @@ class _$PowerbillDao extends PowerbillDao {
             amount: row['amount'] as double?,
             ivaAmount: row['ivaAmount'] as double?,
             currency: row['currency'] as String?,
-            cheapest: (row['cheapest'] as int) != 0));
+            cheapest: (row['cheapest'] as int) != 0,
+          ),
+    );
   }
 
   @override
@@ -235,8 +252,9 @@ class _$PowerbillDao extends PowerbillDao {
     DateTime endDate,
   ) async {
     return _queryAdapter.queryList(
-        'SELECT * FROM PowerbillEntity WHERE date >= ?1 AND date <= ?2',
-        mapper: (Map<String, Object?> row) => PowerbillEntity(
+      'SELECT * FROM PowerbillEntity WHERE date >= ?1 AND date <= ?2',
+      mapper:
+          (Map<String, Object?> row) => PowerbillEntity(
             id: row['id'] as int,
             date: _dateTimeNullConverter.decode(row['date'] as int),
             start: _dateTimeNullConverter.decode(row['start'] as int),
@@ -244,18 +262,21 @@ class _$PowerbillDao extends PowerbillDao {
             amount: row['amount'] as double?,
             ivaAmount: row['ivaAmount'] as double?,
             currency: row['currency'] as String?,
-            cheapest: (row['cheapest'] as int) != 0),
-        arguments: [
-          _dateTimeConverter.encode(startDate),
-          _dateTimeConverter.encode(endDate)
-        ]);
+            cheapest: (row['cheapest'] as int) != 0,
+          ),
+      arguments: [
+        _dateTimeConverter.encode(startDate),
+        _dateTimeConverter.encode(endDate),
+      ],
+    );
   }
 
   @override
   Future<List<PowerbillEntity>> getAllCheapestPowerbills() async {
     return _queryAdapter.queryList(
-        'SELECT * FROM PowerbillEntity where cheapest = true',
-        mapper: (Map<String, Object?> row) => PowerbillEntity(
+      'SELECT * FROM PowerbillEntity where cheapest = true',
+      mapper:
+          (Map<String, Object?> row) => PowerbillEntity(
             id: row['id'] as int,
             date: _dateTimeNullConverter.decode(row['date'] as int),
             start: _dateTimeNullConverter.decode(row['start'] as int),
@@ -263,7 +284,9 @@ class _$PowerbillDao extends PowerbillDao {
             amount: row['amount'] as double?,
             ivaAmount: row['ivaAmount'] as double?,
             currency: row['currency'] as String?,
-            cheapest: (row['cheapest'] as int) != 0));
+            cheapest: (row['cheapest'] as int) != 0,
+          ),
+    );
   }
 
   @override
@@ -274,15 +297,17 @@ class _$PowerbillDao extends PowerbillDao {
   @override
   Future<void> deletePowerbillByDate(DateTime date) async {
     await _queryAdapter.queryNoReturn(
-        'DELETE FROM PowerbillEntity WHERE date = ?1',
-        arguments: [_dateTimeConverter.encode(date)]);
+      'DELETE FROM PowerbillEntity WHERE date = ?1',
+      arguments: [_dateTimeConverter.encode(date)],
+    );
   }
 
   @override
   Future<PowerbillEntity?> recordsExist(DateTime date) async {
     return _queryAdapter.query(
-        'SELECT * FROM PowerbillEntity WHERE date = ?1 limit 1',
-        mapper: (Map<String, Object?> row) => PowerbillEntity(
+      'SELECT * FROM PowerbillEntity WHERE date = ?1 limit 1',
+      mapper:
+          (Map<String, Object?> row) => PowerbillEntity(
             id: row['id'] as int,
             date: _dateTimeNullConverter.decode(row['date'] as int),
             start: _dateTimeNullConverter.decode(row['start'] as int),
@@ -290,26 +315,34 @@ class _$PowerbillDao extends PowerbillDao {
             amount: row['amount'] as double?,
             ivaAmount: row['ivaAmount'] as double?,
             currency: row['currency'] as String?,
-            cheapest: (row['cheapest'] as int) != 0),
-        arguments: [_dateTimeConverter.encode(date)]);
+            cheapest: (row['cheapest'] as int) != 0,
+          ),
+      arguments: [_dateTimeConverter.encode(date)],
+    );
   }
 
   @override
   Future<void> insertPowerbill(PowerbillEntity powerbill) async {
     await _powerbillEntityInsertionAdapter.insert(
-        powerbill, OnConflictStrategy.replace);
+      powerbill,
+      OnConflictStrategy.replace,
+    );
   }
 
   @override
   Future<List<int>> insertPowerbills(List<PowerbillEntity> powerbills) {
     return _powerbillEntityInsertionAdapter.insertListAndReturnIds(
-        powerbills, OnConflictStrategy.replace);
+      powerbills,
+      OnConflictStrategy.replace,
+    );
   }
 
   @override
   Future<void> updatePowerbill(PowerbillEntity powerbill) async {
     await _powerbillEntityUpdateAdapter.update(
-        powerbill, OnConflictStrategy.abort);
+      powerbill,
+      OnConflictStrategy.abort,
+    );
   }
 
   @override

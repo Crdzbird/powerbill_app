@@ -400,6 +400,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get energyConsumptionForecast => 'Previsión de consumo energético';
+
+  @override
+  String get chronologicalPrice => 'Precio cronológico';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -798,6 +801,9 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get energyConsumptionForecast => 'Previsión de consumo energético';
+
+  @override
+  String get chronologicalPrice => 'Precio cronológico';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -1196,4 +1202,7 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get energyConsumptionForecast => 'Previsión de consumo energético';
+
+  @override
+  String get chronologicalPrice => 'Precio cronológico';
 }

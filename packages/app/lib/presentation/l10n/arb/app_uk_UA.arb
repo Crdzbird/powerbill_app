@@ -213,5 +213,6 @@
             }
         }
     },
-    "energyConsumptionForecast": "Прогноз споживання енергії"
+    "energyConsumptionForecast": "Прогноз споживання енергії",
+    "chronologicalPrice": "Хронологічна ціна"
 }

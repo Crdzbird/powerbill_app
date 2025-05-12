@@ -63,7 +63,6 @@ class TrendChart extends StatelessWidget {
                         show: true,
                         applyCutOffY: true,
                         cutOffY: _powerbills.lowestAmount,
-
                         gradient: LinearGradient(
                           colors: context.l10n.powerbill.generateGradientColors(
                             4,

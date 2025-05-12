@@ -397,6 +397,9 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get energyConsumptionForecast => 'Energia kontsumoaren iragarpena';
+
+  @override
+  String get chronologicalPrice => 'Prezio kronologikoa';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -792,4 +795,7 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get energyConsumptionForecast => 'Energia kontsumoaren iragarpena';
+
+  @override
+  String get chronologicalPrice => 'Prezio kronologikoa';
 }

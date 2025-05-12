@@ -686,10 +686,10 @@ packages:
     dependency: transitive
     description:
       name: onesignal_flutter
-      sha256: e4262d34bcbbd3f005f0254e27ad5e7f095f6a689666a0ad16a319ab6624b82d
+      sha256: acb0e04ab9fe8dc7e8d7b507ce880907261f57309bca5f0ae44dda89125c46fd
       url: "https://pub.dev"
     source: hosted
-    version: "5.3.1"
+    version: "5.3.2"
   package_config:
     dependency: transitive
     description:

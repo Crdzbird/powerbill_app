@@ -1,8 +1,8 @@
 part of 'powerbill_repository.dart';
 
 /// Use case for [PowerbillRepository].
-/// This class handles the business logic for fetching powerbills from both local and remote sources.
-/// [PowerbillApiClientDatasource] is used to fetch Powerbills from a remote server.
+/// This class handles the logic for fetching powerbills from  local and remote.
+/// [PowerbillApiClientDatasource] is used to fetch Powerbills from a server.
 /// [PowerbillDao] is used to fetch Powerbills from a local database.
 class PowerbillUsecase extends PowerbillRepository {
   PowerbillUsecase({
@@ -13,9 +13,9 @@ class PowerbillUsecase extends PowerbillRepository {
   final PowerbillApiClientDatasource _powerbillApiClient;
   final PowerbillDao _powerbillDao;
 
-  /// Fetches powerbills from a remote server and stores them in a local database.
-  /// If the remote fetch fails, it retrieves powerbills from the local database.
-  /// Returns a tuple containing an error message (if any) and a list of [PowerbillEntity].
+  /// Fetches powerbills from a server and stores them in a local database.
+  /// If the remote fetch fails, it retrieves powerbills from the  database.
+  /// Returns a tuple containing an error message and list [PowerbillEntity].
   /// If the fetch is successful, the error message will be null.
   /// If the fetch fails, the error message will contain the error details.
   @override

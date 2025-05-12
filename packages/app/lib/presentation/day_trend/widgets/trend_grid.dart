@@ -53,12 +53,19 @@ class TrendGrid extends StatelessWidget {
                   ),
                   SliverList.separated(
                     itemCount: 5,
-                    separatorBuilder: (_, __) => const SizedBox(height: 10),
+                    separatorBuilder:
+                        (_, __) => Divider(
+                          color: context.colorScheme.outline,
+                          endIndent: context.width * .05,
+                          indent: context.width * .05,
+                        ),
+
                     itemBuilder: (sContext, _) {
                       return PlatformTile(
                         title: TimePeriod.shimmer(),
                         trailing: Column(
                           crossAxisAlignment: CrossAxisAlignment.end,
+                          mainAxisAlignment: MainAxisAlignment.center,
                           spacing: 5,
                           children: [
                             TextAmountNoTax.shimmer(),
@@ -85,7 +92,11 @@ class TrendGrid extends StatelessWidget {
                   SliverList.separated(
                     itemCount: _powerbills.length,
                     separatorBuilder:
-                        (context, index) => const SizedBox(height: 10),
+                        (context, index) => Divider(
+                          color: context.colorScheme.outline,
+                          endIndent: context.width * .05,
+                          indent: context.width * .05,
+                        ),
                     itemBuilder: (sContext, index) {
                       final powerbill = _powerbills[index];
                       return PlatformTile(
@@ -96,6 +107,7 @@ class TrendGrid extends StatelessWidget {
                         ),
                         trailing: Column(
                           crossAxisAlignment: CrossAxisAlignment.end,
+                          mainAxisAlignment: MainAxisAlignment.center,
                           spacing: 5,
                           children: [
                             TextAmountNoTax.amount(

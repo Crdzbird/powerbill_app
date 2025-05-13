@@ -15,7 +15,7 @@ class ThemeBottomSheet extends StatefulWidget {
 }
 
 class _ThemeBottomSheetState extends State<ThemeBottomSheet> {
-  ThemeEnum? curentSelection;
+  ThemeEnum? currentSelection;
   @override
   Widget build(BuildContext context) {
     final theme = context.select((ThemeCubit cubit) => cubit.themeEnum);
@@ -38,22 +38,22 @@ class _ThemeBottomSheetState extends State<ThemeBottomSheet> {
                     themes: ThemeEnum.values,
                     selectedTheme: theme,
                     onThemeSelected:
-                        (value) => setState(() => curentSelection = value),
+                        (value) => setState(() => currentSelection = value),
                   ),
                 ],
               ),
             ),
             TextButton(
               onPressed:
-                  curentSelection != null
-                      ? () {
-                        bContext.read<ThemeCubit>().changeTheme(
-                          curentSelection?.theme,
-                        );
-                        Navigator.pop(bContext);
-                      }
+                  currentSelection != null
+                      ? () => bContext.read<ThemeCubit>().changeTheme(
+                        currentSelection?.theme,
+                      )
                       : null,
-              child: Text(bContext.l10n.changeTheme),
+              child: Text(
+                bContext.l10n.changeTheme,
+                style: context.textTheme.bodyMedium,
+              ),
             ),
           ],
         );

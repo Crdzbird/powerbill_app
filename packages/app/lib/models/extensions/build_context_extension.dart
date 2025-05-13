@@ -116,7 +116,6 @@ extension BuildContextExtension on BuildContext {
       enableDrag: enableDrag,
       useSafeArea: useSafeArea,
       constraints: constraints,
-      backgroundColor: theme.colorScheme.surface,
       barrierLabel: materialLocalizations.modalBarrierDismissLabel,
       clipBehavior: Clip.antiAliasWithSaveLayer,
       builder: (bContext) {

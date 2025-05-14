@@ -7,6 +7,8 @@ environment:
   sdk: ^3.7.2
   flutter: ">=1.17.0"
 
+resolution: workspace
+
 dependencies:
   bloc: ^9.0.0
   daltonism: ^0.1.0
@@ -43,7 +45,6 @@ dependencies:
 #       url: https://github.com/fluttercommunity/flutter_workmanager.git
 #       path: workmanager
 #       ref: main
-resolution: workspace
 
 dev_dependencies:
   bloc_test: ^10.0.0

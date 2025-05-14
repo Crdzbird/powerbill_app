@@ -97,6 +97,9 @@ final class DartEnvs {
   String get measurementIdWindows =>
       const String.fromEnvironment('measurementIdWindows');
 
+  String get homeWidgetGroupId =>
+      const String.fromEnvironment('homeWidgetGroupId');
+
   /// Whether the application is in debug mode.
   bool get debug => _debug == 'true';
 }

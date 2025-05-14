@@ -40,13 +40,14 @@ class _FontBottomSheetState extends State<FontBottomSheet> {
             ],
           ),
         ),
-        TextButton(
+        OutlinedButton(
           onPressed:
               currentSelection != null
                   ? () {
                     context.read<FontCubit>().changeFont(
                       currentSelection?.font,
                     );
+                    setState(() => currentSelection = null);
                   }
                   : null,
           child: Text(context.l10n.changeFont),

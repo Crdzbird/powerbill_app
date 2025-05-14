@@ -12,8 +12,8 @@ enum DaltonismEnum {
   const DaltonismEnum(this.type);
 
   factory DaltonismEnum.fromId(String? id) => DaltonismEnum.values.firstWhere(
-        (element) => element.type == id,
-        orElse: () => DaltonismEnum.none,
-      );
+    (element) => element.type == id,
+    orElse: () => DaltonismEnum.none,
+  );
   final String type;
 }

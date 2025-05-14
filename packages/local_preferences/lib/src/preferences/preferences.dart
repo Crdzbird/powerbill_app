@@ -46,19 +46,17 @@ final class Preferences implements PreferencesDataSource {
   }
 
   @override
-  Future<void> writeAsync<T>(String key, {required T value}) async {
-    return switch (T) {
-      const (String) => _sharedPreferencesAsync.setString(key, value as String),
-      const (int) => _sharedPreferencesAsync.setInt(key, value as int),
-      const (double) => _sharedPreferencesAsync.setDouble(key, value as double),
-      const (bool) => _sharedPreferencesAsync.setBool(key, value as bool),
-      const (List<String>) => _sharedPreferencesAsync.setStringList(
-        key,
-        value as List<String>,
-      ),
-      _ => throw ArgumentError('Unsupported value type'),
-    };
-  }
+  Future<void> writeAsync<T>(String key, {required T value}) => switch (T) {
+    const (String) => _sharedPreferencesAsync.setString(key, value as String),
+    const (int) => _sharedPreferencesAsync.setInt(key, value as int),
+    const (double) => _sharedPreferencesAsync.setDouble(key, value as double),
+    const (bool) => _sharedPreferencesAsync.setBool(key, value as bool),
+    const (List<String>) => _sharedPreferencesAsync.setStringList(
+      key,
+      value as List<String>,
+    ),
+    _ => throw ArgumentError('Unsupported value type'),
+  };
 
   @override
   Future<void> clearAsync(String key) => _sharedPreferencesAsync.remove(key);

@@ -43,17 +43,17 @@ class _ThemeBottomSheetState extends State<ThemeBottomSheet> {
                 ],
               ),
             ),
-            TextButton(
+            OutlinedButton(
               onPressed:
                   currentSelection != null
-                      ? () => bContext.read<ThemeCubit>().changeTheme(
-                        currentSelection?.theme,
-                      )
+                      ? () {
+                        bContext.read<ThemeCubit>().changeTheme(
+                          currentSelection?.theme,
+                        );
+                        setState(() => currentSelection = null);
+                      }
                       : null,
-              child: Text(
-                bContext.l10n.changeTheme,
-                style: context.textTheme.bodyMedium,
-              ),
+              child: Text(bContext.l10n.changeTheme),
             ),
           ],
         );

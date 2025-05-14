@@ -43,13 +43,14 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
             ],
           ),
         ),
-        TextButton(
+        OutlinedButton(
           onPressed:
               curentSelection != null
                   ? () {
                     context.read<LanguageCubit>().changeLanguage(
                       curentSelection!.locale.$1,
                     );
+                    setState(() => curentSelection = null);
                   }
                   : null,
           child: Text(context.l10n.changeLanguage),

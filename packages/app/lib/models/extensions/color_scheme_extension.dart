@@ -7,10 +7,6 @@ extension ColorSchemeExtension on ColorScheme {
     return ColorScheme.fromSeed(
       brightness: brightness,
       seedColor: seed?.colorBlindness(type) ?? primary.colorBlindness(type),
-      primary: seed?.colorBlindness(type) ?? primary.colorBlindness(type),
-      secondary: seed?.colorBlindness(type) ?? secondary.colorBlindness(type),
-      tertiary: seed?.colorBlindness(type) ?? tertiary.colorBlindness(type),
-      error: seed?.colorBlindness(type) ?? error.colorBlindness(type),
     );
   }
 }

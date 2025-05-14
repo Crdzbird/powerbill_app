@@ -30,9 +30,15 @@ class VersionTile extends StatelessWidget {
             ),
             applicationLegalese: context.l10n.authors,
             children: <Widget>[
-              Text(context.l10n.appNameAndVersion(device.version)),
+              Text(
+                context.l10n.appNameAndVersion(device.version),
+                style: context.textTheme.labelLarge,
+              ),
               const SizedBox(height: 20),
-              Text(context.l10n.detailBrief),
+              Text(
+                context.l10n.detailBrief,
+                style: context.textTheme.labelMedium,
+              ),
             ],
           ),
     );

@@ -6,6 +6,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:local_font/local_font.dart';
 import 'package:power_bill/models/extensions/color_scheme_extension.dart';
 import 'package:power_bill/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
 import 'package:power_bill/presentation/settings/cubit/font/font_cubit.dart';
@@ -63,6 +64,12 @@ extension BuildContextExtension on BuildContext {
       ),
       useMaterial3: true,
       fontFamily: select((FontCubit cubit) => cubit.state).font,
+      fontFamilyFallback: FontEnum.fonts,
+      brightness: Brightness.light,
+      platform: defaultTargetPlatform,
+      cupertinoOverrideTheme: const NoDefaultCupertinoThemeData(
+        brightness: Brightness.light,
+      ),
       colorScheme: ColorScheme.fromSeed(
         seedColor: Colors.blue,
       ).colorBlindnessColorScheme(
@@ -77,8 +84,14 @@ extension BuildContextExtension on BuildContext {
           TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
         },
       ),
+      platform: defaultTargetPlatform,
       useMaterial3: true,
+      cupertinoOverrideTheme: const NoDefaultCupertinoThemeData(
+        brightness: Brightness.dark,
+      ),
       fontFamily: select((FontCubit cubit) => cubit.state).font,
+      fontFamilyFallback: FontEnum.fonts,
+      brightness: Brightness.dark,
       colorScheme: ColorScheme.fromSeed(
         brightness: Brightness.dark,
         seedColor: Colors.blue,

@@ -40,13 +40,14 @@ class _DaltonismBottomSheetState extends State<DaltonismBottomSheet> {
             ],
           ),
         ),
-        TextButton(
+        OutlinedButton(
           onPressed:
               currentSelection != null
                   ? () {
                     context.read<DaltonismCubit>().change(
                       currentSelection?.type,
                     );
+                    setState(() => currentSelection = null);
                   }
                   : null,
           child: Text(context.l10n.changeColorBlindness),

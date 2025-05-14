@@ -18,8 +18,11 @@ class LanguageCubit extends Cubit<Locale> {
 
   void listenLanguage() =>
       _languageStream = _languageLocalizationDatasource.languageStream.listen(
-        (String? localeCode) =>
-            emit(localeCode == null ? const Locale('en') : localeCode.toLocale),
+        (String? localeCode) => emit(
+          localeCode == null
+              ? Locale(LocalizationEnum.spain.locale.$1)
+              : localeCode.toLocale,
+        ),
       );
 
   late final StreamSubscription<String?>? _languageStream;

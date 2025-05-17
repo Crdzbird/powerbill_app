@@ -50,6 +50,10 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSLocationUsageDescription</key>
+	<string>PowerBill uses location just for location metrics</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>PowerBill uses location just for location metrics</string>  
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>
@@ -78,5 +82,18 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
+    <key>method</key>
+    <string>ad-hoc</string>
+    <key>teamID</key>
+    <string>SJ4Z8QFZ44</string>
+    <key>provisioningProfiles</key>
+    <dict>
+        <key>ni.devotion.powerbill</key>
+        <string>PowerBilll Distribution Adhoc</string>
+    </dict>
+    <key>signingCertificate</key>
+    <string>Apple Distribution</string>
+    <key>signingStyle</key>
+    <string>automatic</string>
 </dict>
 </plist>

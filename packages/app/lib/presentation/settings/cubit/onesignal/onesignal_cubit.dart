@@ -20,7 +20,8 @@ final class OnesignalCubit extends Cubit<bool> {
     try {
       _oneSignalNotifyDatasource
         ..init(appId)
-        ..logLevel(OSLogLevel.verbose, isDebug: isDebug);
+        ..logLevel(OSLogLevel.verbose, isDebug: isDebug)
+        ..disableLocationDataShare();
       emit(_oneSignalNotifyDatasource.hasPermission);
     } on Exception catch (_) {
       emit(false);
@@ -49,8 +50,11 @@ final class OnesignalCubit extends Cubit<bool> {
 
   Future<void> enableNotification() async {
     try {
-      final result = await hasPermission();
-      if (!result) {
+      final result = await Future.wait<dynamic>([
+        hasPermission(),
+        _oneSignalNotifyDatasource.disableLocationDataShare(),
+      ]);
+      if (!(result[0] as bool)) {
         emit(false);
         return;
       }

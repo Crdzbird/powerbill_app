@@ -47,5 +47,8 @@ sealed class OneSignalNotifyDatasource {
   /// Register the highest tag.
   Future<void> removeLowestTag();
 
+  /// Disable location data share.
+  Future<void> disableLocationDataShare();
+
   bool get hasPermission;
 }

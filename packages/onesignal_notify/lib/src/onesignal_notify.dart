@@ -56,6 +56,10 @@ final class OnesignalNotify extends OneSignalNotifyDatasource {
   }
 
   @override
+  Future<void> disableLocationDataShare() =>
+      OneSignal.Location.setShared(false);
+
+  @override
   Future<void> removeHighTariff() =>
       OneSignal.User.removeTag(OneSignalTags.highest.tag);
 

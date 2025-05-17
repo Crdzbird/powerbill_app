@@ -23,8 +23,8 @@ open:
 	open $(COVERAGE_DIR)/index.html
 
 
-VERSION = 0.1.1
-BUILD_NUMBER = 2
+VERSION = 1.0.11
+BUILD_NUMBER = 4
 FLUTTER := flutter
 FLAVOR := production
 TARGET := lib/main_production.dart

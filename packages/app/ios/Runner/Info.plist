@@ -16,8 +16,25 @@
 	<string>6.0</string>
 	<key>CFBundleLocalizations</key>
 	<array>
+		<string>ca</string>
+		<string>ca-ES</string>
+		<string>ca-ES-valencia</string>
+		<string>de</string>
+		<string>de-DE</string>
 		<string>en</string>
+		<string>en-EN</string>
+		<string>en-GB</string>
 		<string>es</string>
+		<string>es-ES</string>
+		<string>es-NI</string>
+		<string>eu</string>
+		<string>eu-ES</string>
+		<string>pl</string>
+		<string>pl-PL</string>
+		<string>ru</string>
+		<string>ru-RU</string>
+		<string>uk</string>
+		<string>uk-UA</string>
 	</array>
 	<key>CFBundleName</key>
 	<string>PowerBill</string>

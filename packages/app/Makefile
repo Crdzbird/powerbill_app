@@ -37,6 +37,23 @@ BUILD_ARGS := \
 	--dart-define notificationChannel=PowerBillNotifier \
 	--dart-define notificationChannelDescription=Power Bill Channel Reminder \
 	--dart-define debug=false \
+	--dart-define iosAdUnitId=ca-app-pub-3437307038833129/3136713461 \
+	--dart-define androidAdUnitId=ca-app-pub-3437307038833129/6507329873 \
+	--dart-define messagingSenderId=992422193970 \
+	--dart-define projectId=powerbill-20793 \
+	--dart-define bundleIdIosMac=ni.devotion.powerbill \
+	--dart-define authDomainWebWindows=powerbill-20793.firebaseapp.com \
+	--dart-define measurementIdWeb=G-MWRGVJ15N0 \
+	--dart-define measurementIdWindows=G-TC998PBJX8 \
+	--dart-define storageBucket=powerbill-20793.firebasestorage.app \
+	--dart-define apiKeyFirebaseWindowWeb=AIzaSyDezub8Rp0xbsX25QjXYDd1zdJJXV1wkGw \
+	--dart-define apiKeyFirebaseAndroid=AIzaSyBX9AyT7y81QqUIhgiFCijXJCYxgQVhAO8 \
+	--dart-define apiKeyFirebaseIosMac=AIzaSyAUL3T5wvcD1sPxx9W_fWha_otf_zrnMGc \
+	--dart-define appIdAndroid=1:992422193970:android:22c35640a0e4105bc9c52b \
+	--dart-define appIdWeb=1:992422193970:web:c927fd23524579a4c9c52b \
+	--dart-define appIdIos=1:992422193970:ios:c1099390c911649bc9c52b \
+	--dart-define appIdMacos=1:992422193970:ios:c8f07a30ee6dd3f0c9c52b \
+	--dart-define appIdWindows=1:992422193970:web:9df121f1244461d4c9c52b \
     --target $(TARGET)
 
 .PHONY: apk aab ios clean

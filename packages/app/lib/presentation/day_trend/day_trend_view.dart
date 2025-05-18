@@ -37,6 +37,7 @@ class DayTrendView extends StatelessWidget {
                           TrendChart.shimmer(height: bContext.height * 0.5),
                         PowerbillLoaded() => TrendChart(
                           height: bContext.height * 0.5,
+                          width: bContext.width,
                           powerbills: state.powerbills.transformTimes(),
                         ),
                       };

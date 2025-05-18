@@ -103,7 +103,7 @@ class TrendGrid extends StatelessWidget {
                         title: TimePeriod.period(
                           from: powerbill.start.toLocale(isUtc: true),
                           to: powerbill.end.toLocale(isUtc: true),
-                          style: context.textTheme.labelMedium,
+                          style: context.textTheme.labelSmall,
                         ),
                         trailing: Column(
                           crossAxisAlignment: CrossAxisAlignment.end,
@@ -112,11 +112,11 @@ class TrendGrid extends StatelessWidget {
                           children: [
                             TextAmountNoTax.amount(
                               amount: powerbill.amount,
-                              style: context.textTheme.labelMedium,
+                              style: context.textTheme.labelSmall,
                             ),
                             TextAmountTax.amount(
                               amount: powerbill.ivaAmount,
-                              style: context.textTheme.labelMedium,
+                              style: context.textTheme.labelSmall,
                             ),
                           ],
                         ),

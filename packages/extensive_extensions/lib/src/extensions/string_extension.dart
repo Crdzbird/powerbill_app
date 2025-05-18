@@ -49,6 +49,22 @@ extension StringExtension on String {
     return Locale(parts[0], parts[1]);
   }
 
+  double calculateAdaptiveFontSize({
+    required double availableWidth,
+    double minFontSize = 8.0,
+    double maxFontSize = 24.0,
+    double widthPerCharFactor = 0.6,
+  }) {
+    if (isEmpty) return maxFontSize; // Handle edge case
+
+    // Estimated average character width is roughly 0.6x the font size
+    // (this is an approximation and varies by font)
+    final estimatedFontSize = availableWidth / (length * widthPerCharFactor);
+
+    // Clamp the font size between min and max values
+    return estimatedFontSize.clamp(minFontSize, maxFontSize);
+  }
+
   String buildUrl({
     Map<String, String> pathParams = const {},
     Map<String, String> queryParams = const {},

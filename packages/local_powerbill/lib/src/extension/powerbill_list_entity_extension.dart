@@ -80,9 +80,11 @@ extension PowerbillListEntityExtension on List<PowerbillEntity> {
 
   double maxTime() {
     if (isEmpty) return 0;
-    return map(
-      (bill) => bill.start.hour,
-    ).reduce((a, b) => a > b ? a : b).toDouble();
+    final max =
+        map(
+          (bill) => bill.start.hour,
+        ).reduce((a, b) => a > b ? a : b).toDouble();
+    return max == 23 ? 24 : max;
   }
 
   double minTime() {

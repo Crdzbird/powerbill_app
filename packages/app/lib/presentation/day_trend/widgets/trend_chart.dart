@@ -29,18 +29,42 @@ class TrendChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
+    return Container(
       width: _width ?? context.width,
       height: _height ?? context.height,
+      margin: const EdgeInsets.only(top: 8, left: 8, right: 8),
       child:
           _shimmer
               ? LineChart(
                 LineChartData(minX: 0, maxX: 1, minY: 0, maxY: 1),
               ).shimmer(context)
               : LineChart(
+                transformationConfig: const FlTransformationConfig(
+                  scaleAxis: FlScaleAxis.free,
+                  trackpadScrollCausesScale: true,
+                ),
                 LineChartData(
                   minX: _powerbills.minTime(),
                   maxX: _powerbills.maxTime(),
+                  rangeAnnotations: RangeAnnotations(
+                    verticalRangeAnnotations: [
+                      VerticalRangeAnnotation(
+                        x1: _powerbills.minTime(),
+                        x2: _powerbills.maxTime(),
+                        color: context.theme.colorScheme.surfaceContainer
+                            .withAlpha(50),
+                      ),
+                    ],
+                    horizontalRangeAnnotations: [
+                      HorizontalRangeAnnotation(
+                        y1: _powerbills.lowestAmount,
+                        y2: _powerbills.highestAmount,
+                        color: context.theme.colorScheme.surfaceContainer
+                            .withAlpha(50),
+                      ),
+                    ],
+                  ),
+
                   minY: _powerbills.lowestAmount,
                   maxY: _powerbills.highestAmount,
                   lineTouchData: LineTouchData(
@@ -56,47 +80,81 @@ class TrendChart extends StatelessWidget {
                     LineChartBarData(
                       spots: _powerbills.sortByStart().toFlSpots(),
                       barWidth: 5,
-
-                      isCurved: true,
-                      isStrokeCapRound: true,
+                      dotData: FlDotData(
+                        getDotPainter:
+                            (p0, p1, p2, p3) => FlDotCirclePainter(
+                              color: '$p1'.toColor(),
+                              strokeColor: '$p1'.toColor().withAlpha(150),
+                            ),
+                      ),
                       belowBarData: BarAreaData(
                         show: true,
-                        applyCutOffY: true,
                         cutOffY: _powerbills.lowestAmount,
                         gradient: LinearGradient(
                           colors: context.l10n.powerbill.generateGradientColors(
-                            4,
+                            3,
                           ),
                           begin: Alignment.bottomCenter,
                           end: Alignment.topCenter,
                         ),
                       ),
-                      color: context.theme.colorScheme.tertiary.withAlpha(150),
+                      color: context.l10n.powerbill.toColor(),
                     ),
                   ],
                   titlesData: FlTitlesData(
-                    leftTitles: const AxisTitles(
+                    leftTitles: AxisTitles(
                       sideTitles: SideTitles(
                         showTitles: true,
-                        reservedSize: 45,
-                        minIncluded: false,
-                      ),
-                    ),
-                    rightTitles: const AxisTitles(),
-                    topTitles: const AxisTitles(),
-                    bottomTitles: AxisTitles(
-                      sideTitles: SideTitles(
-                        showTitles: true,
-                        minIncluded: false,
+                        reservedSize: 40,
                         getTitlesWidget:
                             (value, meta) => SideTitleWidget(
                               meta: meta,
+                              fitInside: SideTitleFitInsideData.fromTitleMeta(
+                                meta,
+                              ),
                               child: Text(
-                                context.l10n.chartTime(value.toHour()),
+                                context.l10n.cost(value),
+                                style: context.textTheme.labelMedium?.copyWith(
+                                  fontSize: context.l10n
+                                      .cost(value)
+                                      .calculateAdaptiveFontSize(
+                                        availableWidth:
+                                            meta.sideTitles.interval ??
+                                            meta.sideTitles.reservedSize,
+                                        maxFontSize: 10,
+                                      ),
+                                ),
                               ),
                             ),
                       ),
                     ),
+                    bottomTitles: AxisTitles(
+                      sideTitles: SideTitles(
+                        showTitles: true,
+                        getTitlesWidget:
+                            (value, meta) => SideTitleWidget(
+                              meta: meta,
+                              fitInside: SideTitleFitInsideData.fromTitleMeta(
+                                meta,
+                              ),
+                              child: Text(
+                                context.l10n.chartTime(value.toHour()),
+                                style: context.textTheme.labelMedium?.copyWith(
+                                  fontSize: context.l10n
+                                      .chartTime(value.toHour())
+                                      .calculateAdaptiveFontSize(
+                                        availableWidth:
+                                            meta.sideTitles.interval ??
+                                            meta.sideTitles.reservedSize,
+                                        maxFontSize: 10,
+                                      ),
+                                ),
+                              ),
+                            ),
+                      ),
+                    ),
+                    rightTitles: const AxisTitles(),
+                    topTitles: const AxisTitles(),
                   ),
                   borderData: FlBorderData(
                     show: true,

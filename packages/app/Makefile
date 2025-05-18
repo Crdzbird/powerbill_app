@@ -23,8 +23,8 @@ open:
 	open $(COVERAGE_DIR)/index.html
 
 
-VERSION = 1.0.11
-BUILD_NUMBER = 4
+VERSION = 1.0.2
+BUILD_NUMBER = 5
 FLUTTER := flutter
 FLAVOR := production
 TARGET := lib/main_production.dart
@@ -64,7 +64,7 @@ apk:
 aab:
 	$(FLUTTER) build appbundle --obfuscate --release --split-debug-info --target-platform android-arm,android-arm64 $(BUILD_ARGS) --build-name=$(VERSION) --build-number=$(BUILD_NUMBER)
 
-ios:
+ipa:
 	$(FLUTTER) build ipa --release --obfuscate --split-debug-info=build/ios/symbols --export-options-plist="./ios/Runner/Info.plist" $(BUILD_ARGS) --build-name=$(VERSION) --build-number=$(BUILD_NUMBER)
 
 clean:

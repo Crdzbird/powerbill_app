@@ -206,7 +206,7 @@
         "placeholders": {
             "time": {
                 "type": "DateTime",
-                "format": "H",
+                "format": "H a",
                 "example": "18",
                 "description": "Based on the current date and time",
                 "isCustomDateFormat": "true"

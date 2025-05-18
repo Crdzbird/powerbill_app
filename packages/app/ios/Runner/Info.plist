@@ -59,7 +59,7 @@
 		<string>remote-notification</string>
 		<string>audio</string>
 		<string>fetch</string>
-		<string>processing</string>
+		<!-- <string>processing</string> -->
 	</array>
 	<key>NSUserNotificationsUsageDescription</key>
 	<string>PowerBill request permission to send high/low tariff notifications</string>
@@ -85,7 +85,7 @@
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
     <key>method</key>
-    <string>ad-hoc</string>
+    <string>app-store</string>
     <key>teamID</key>
     <string>SJ4Z8QFZ44</string>
     <key>provisioningProfiles</key>

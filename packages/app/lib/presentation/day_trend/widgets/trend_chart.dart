@@ -6,6 +6,7 @@ import 'package:power_bill/models/extensions/build_context_extension.dart';
 import 'package:power_bill/models/extensions/widget_extension.dart';
 import 'package:power_bill/models/powerbill_list_transformer.dart';
 import 'package:power_bill/presentation/l10n/l10n.dart';
+import 'package:power_bill/presentation/widgets/marquee_text.dart';
 
 class TrendChart extends StatelessWidget {
   const TrendChart({
@@ -106,23 +107,18 @@ class TrendChart extends StatelessWidget {
                       sideTitles: SideTitles(
                         showTitles: true,
                         reservedSize: 40,
+                        minIncluded: false,
                         getTitlesWidget:
                             (value, meta) => SideTitleWidget(
                               meta: meta,
                               fitInside: SideTitleFitInsideData.fromTitleMeta(
                                 meta,
                               ),
-                              child: Text(
-                                context.l10n.cost(value),
-                                style: context.textTheme.labelMedium?.copyWith(
-                                  fontSize: context.l10n
-                                      .cost(value)
-                                      .calculateAdaptiveFontSize(
-                                        availableWidth:
-                                            meta.sideTitles.interval ??
-                                            meta.sideTitles.reservedSize,
-                                        maxFontSize: 10,
-                                      ),
+                              child: MarqueeText(
+                                startPauseDuration: const Duration(seconds: 2),
+                                child: Text(
+                                  context.l10n.cost(value),
+                                  style: context.textTheme.labelMedium,
                                 ),
                               ),
                             ),
@@ -137,16 +133,20 @@ class TrendChart extends StatelessWidget {
                               fitInside: SideTitleFitInsideData.fromTitleMeta(
                                 meta,
                               ),
-                              child: Text(
-                                context.l10n.chartTime(value.toHour()),
-                                style: context.textTheme.labelMedium?.copyWith(
-                                  fontSize: context.l10n
-                                      .chartTime(value.toHour())
-                                      .calculateAdaptiveFontSize(
-                                        availableWidth:
-                                            meta.sideTitles.interval ??
-                                            meta.sideTitles.reservedSize,
-                                        maxFontSize: 10,
+                              child: MarqueeText(
+                                startPauseDuration: const Duration(seconds: 2),
+                                child: Text(
+                                  context.l10n.chartTime(value.toHour()),
+                                  style: context.textTheme.labelMedium
+                                      ?.copyWith(
+                                        fontSize: context.l10n
+                                            .chartTime(value.toHour())
+                                            .calculateAdaptiveFontSize(
+                                              availableWidth:
+                                                  meta.sideTitles.interval ??
+                                                  meta.sideTitles.reservedSize,
+                                              maxFontSize: 13,
+                                            ),
                                       ),
                                 ),
                               ),

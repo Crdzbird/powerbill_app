@@ -389,7 +389,7 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String chartTime(DateTime time) {
-    final intl.DateFormat timeDateFormat = intl.DateFormat.H(localeName);
+    final intl.DateFormat timeDateFormat = intl.DateFormat('H a', localeName);
     final String timeString = timeDateFormat.format(time);
 
     return '$timeString';
@@ -801,7 +801,7 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String chartTime(DateTime time) {
-    final intl.DateFormat timeDateFormat = intl.DateFormat.H(localeName);
+    final intl.DateFormat timeDateFormat = intl.DateFormat('H a', localeName);
     final String timeString = timeDateFormat.format(time);
 
     return '$timeString';

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:power_bill/models/extensions/build_context_extension.dart';
 import 'package:power_bill/presentation/l10n/l10n.dart';
+import 'package:power_bill/presentation/widgets/marquee_text.dart';
 
 class TimePeriod extends StatelessWidget {
   TimePeriod({
@@ -28,21 +29,28 @@ class TimePeriod extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (_shimmer) {
-      return Text(
+      return MarqueeText(
+        child: Text(
+          context.l10n.from(_from, _to),
+          style:
+              _style ??
+              context.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+          textAlign: TextAlign.center,
+        ),
+      );
+    }
+    return MarqueeText(
+      child: Text(
         context.l10n.from(_from, _to),
         style:
             _style ??
             context.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w700,
             ),
-      );
-    }
-    return Text(
-      context.l10n.from(_from, _to),
-      style:
-          _style ??
-          context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-      textAlign: TextAlign.center,
+        textAlign: TextAlign.center,
+      ),
     );
   }
 }

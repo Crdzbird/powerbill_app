@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:power_bill/models/extensions/build_context_extension.dart';
 import 'package:power_bill/models/extensions/widget_extension.dart';
 import 'package:power_bill/presentation/l10n/l10n.dart';
+import 'package:power_bill/presentation/widgets/marquee_text.dart';
 
 class TextAmountTax extends StatelessWidget {
   const TextAmountTax({
@@ -29,22 +30,28 @@ class TextAmountTax extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (_shimmer) {
-      return Text(
-        context.l10n.zero(_currency),
+      return MarqueeText(
+        child: Text(
+          context.l10n.zero(_currency),
+          style:
+              _style ??
+              context.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+          textAlign: TextAlign.center,
+        ).shimmer(context),
+      );
+    }
+    return MarqueeText(
+      child: Text(
+        context.l10n.costWithTax(_amount, _currency),
         style:
             _style ??
             context.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w700,
             ),
         textAlign: TextAlign.center,
-      ).shimmer(context);
-    }
-    return Text(
-      context.l10n.costWithTax(_amount, _currency),
-      style:
-          _style ??
-          context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-      textAlign: TextAlign.center,
+      ),
     );
   }
 }

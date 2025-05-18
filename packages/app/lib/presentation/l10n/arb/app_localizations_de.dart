@@ -401,6 +401,20 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get chronologicalPrice => 'Chronologischer Preis';
+
+  @override
+  String cost(double cost) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.currency(
+      locale: localeName,
+      decimalDigits: 2,
+      name: 'EUR',
+      symbol: '€',
+      customPattern: '¤#0.00',
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return '$costString';
+  }
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -800,4 +814,18 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get chronologicalPrice => 'Chronologischer Preis';
+
+  @override
+  String cost(double cost) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.currency(
+      locale: localeName,
+      decimalDigits: 2,
+      name: 'EUR',
+      symbol: '€',
+      customPattern: '¤#0.00',
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return '$costString';
+  }
 }

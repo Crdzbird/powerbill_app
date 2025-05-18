@@ -403,6 +403,20 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get chronologicalPrice => 'Precio cronológico';
+
+  @override
+  String cost(double cost) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.currency(
+      locale: localeName,
+      decimalDigits: 2,
+      name: 'EUR',
+      symbol: '€',
+      customPattern: '¤#0.00',
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return '$costString';
+  }
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -804,6 +818,20 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get chronologicalPrice => 'Precio cronológico';
+
+  @override
+  String cost(double cost) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.currency(
+      locale: localeName,
+      decimalDigits: 2,
+      name: 'EUR',
+      symbol: '€',
+      customPattern: '¤#0.00',
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return '$costString';
+  }
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -1205,4 +1233,18 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get chronologicalPrice => 'Precio cronológico';
+
+  @override
+  String cost(double cost) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.currency(
+      locale: localeName,
+      decimalDigits: 2,
+      name: 'EUR',
+      symbol: '€',
+      customPattern: '¤#0.00',
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return '$costString';
+  }
 }

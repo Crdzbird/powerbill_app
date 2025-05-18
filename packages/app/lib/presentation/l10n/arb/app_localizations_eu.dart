@@ -400,6 +400,20 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get chronologicalPrice => 'Prezio kronologikoa';
+
+  @override
+  String cost(double cost) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.currency(
+      locale: localeName,
+      decimalDigits: 2,
+      name: 'EUR',
+      symbol: '€',
+      customPattern: '¤#0.00',
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return '$costString';
+  }
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -798,4 +812,18 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get chronologicalPrice => 'Prezio kronologikoa';
+
+  @override
+  String cost(double cost) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.currency(
+      locale: localeName,
+      decimalDigits: 2,
+      name: 'EUR',
+      symbol: '€',
+      customPattern: '¤#0.00',
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return '$costString';
+  }
 }

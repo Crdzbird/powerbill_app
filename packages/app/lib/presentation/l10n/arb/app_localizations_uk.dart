@@ -400,6 +400,20 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get chronologicalPrice => 'Хронологічна ціна';
+
+  @override
+  String cost(double cost) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.currency(
+      locale: localeName,
+      decimalDigits: 2,
+      name: 'EUR',
+      symbol: '€',
+      customPattern: '¤#0.00',
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return '$costString';
+  }
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -798,4 +812,18 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get chronologicalPrice => 'Хронологічна ціна';
+
+  @override
+  String cost(double cost) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.currency(
+      locale: localeName,
+      decimalDigits: 2,
+      name: 'EUR',
+      symbol: '€',
+      customPattern: '¤#0.00',
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return '$costString';
+  }
 }

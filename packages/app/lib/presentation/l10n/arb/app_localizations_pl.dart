@@ -400,6 +400,20 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get chronologicalPrice => 'Chronologiczna cena';
+
+  @override
+  String cost(double cost) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.currency(
+      locale: localeName,
+      decimalDigits: 2,
+      name: 'EUR',
+      symbol: '€',
+      customPattern: '¤#0.00',
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return '$costString';
+  }
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -798,4 +812,18 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get chronologicalPrice => 'Chronologiczna cena';
+
+  @override
+  String cost(double cost) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.currency(
+      locale: localeName,
+      decimalDigits: 2,
+      name: 'EUR',
+      symbol: '€',
+      customPattern: '¤#0.00',
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return '$costString';
+  }
 }

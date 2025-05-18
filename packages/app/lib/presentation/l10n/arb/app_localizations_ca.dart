@@ -400,6 +400,20 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get chronologicalPrice => 'Preu cronològic';
+
+  @override
+  String cost(double cost) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.currency(
+      locale: localeName,
+      decimalDigits: 2,
+      name: 'EUR',
+      symbol: '€',
+      customPattern: '¤#0.00',
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return '$costString';
+  }
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -798,6 +812,20 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get chronologicalPrice => 'Preu cronològic';
+
+  @override
+  String cost(double cost) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.currency(
+      locale: localeName,
+      decimalDigits: 2,
+      name: 'EUR',
+      symbol: '€',
+      customPattern: '¤#0.00',
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return '$costString';
+  }
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -1199,4 +1227,18 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get chronologicalPrice => 'Preu cronològic';
+
+  @override
+  String cost(double cost) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.currency(
+      locale: localeName,
+      decimalDigits: 2,
+      name: 'EUR',
+      symbol: '€',
+      customPattern: '¤#0.00',
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return '$costString';
+  }
 }

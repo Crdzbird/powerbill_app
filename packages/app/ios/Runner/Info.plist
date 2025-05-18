@@ -53,14 +53,16 @@
 	<key>NSLocationUsageDescription</key>
 	<string>PowerBill uses location just for location metrics</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>PowerBill uses location just for location metrics</string>  
+	<string>PowerBill uses location just for location metrics</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>
 		<string>audio</string>
 		<string>fetch</string>
-		<!-- <string>processing</string> -->
+		<string>processing</string>
 	</array>
+	<key>NSUserNotificationsUsageDescription</key>
+	<string>PowerBill request permission to send high/low tariff notifications</string>
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-3437307038833129~1596401086</string>
 	<key>UILaunchStoryboardName</key>

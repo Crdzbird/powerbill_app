@@ -21,5 +21,8 @@ sealed class DevicePermissionDatasource {
 
   Future<List<bool>> checkPermissions(List<Permission> permissions);
 
+  /// Opens the app settings.
+  Future<bool> openSettings();
+
   bool isGranted(PermissionStatus permissionStatus);
 }

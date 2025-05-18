@@ -814,6 +814,12 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Chronological price'**
   String get chronologicalPrice;
+
+  /// Decimal value
+  ///
+  /// In en_EN, this message translates to:
+  /// **'{cost}'**
+  String cost(double cost);
 }
 
 class _AppLocalizationsDelegate

@@ -214,6 +214,22 @@
         }
     },
     "energyConsumptionForecast": "Previsió de consum energètic",
-    "chronologicalPrice": "Preu cronològic"
+    "chronologicalPrice": "Preu cronològic",
+    "decimal": "{value}",
+    "cost": "{cost}",
+    "@cost": {
+        "description": "Decimal value",
+        "placeholders": {
+            "cost": {
+                "type": "double",
+                "format": "currency",
+                "optionalParameters": {
+                    "decimalDigits": 2,
+                    "name": "EUR",
+                    "symbol": "\u20AC",
+                    "customPattern": "¤#0.00"
+                }
+            }
+        }
+    }
   }
-  

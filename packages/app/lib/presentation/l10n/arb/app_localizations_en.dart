@@ -403,6 +403,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chronologicalPrice => 'Chronological price';
+
+  @override
+  String cost(double cost) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.currency(
+      locale: localeName,
+      decimalDigits: 2,
+      name: 'EUR',
+      symbol: '€',
+      customPattern: '¤#0.00',
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return '$costString';
+  }
 }
 
 /// The translations for English (`en_EN`).
@@ -804,6 +818,20 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get chronologicalPrice => 'Chronological price';
+
+  @override
+  String cost(double cost) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.currency(
+      locale: localeName,
+      decimalDigits: 2,
+      name: 'EUR',
+      symbol: '€',
+      customPattern: '¤#0.00',
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return '$costString';
+  }
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -1205,4 +1233,18 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get chronologicalPrice => 'Chronological price';
+
+  @override
+  String cost(double cost) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.currency(
+      locale: localeName,
+      decimalDigits: 2,
+      name: 'EUR',
+      symbol: '€',
+      customPattern: '¤#0.00',
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return '$costString';
+  }
 }

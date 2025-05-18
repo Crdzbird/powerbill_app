@@ -8,12 +8,10 @@ final class DevicePermission extends DevicePermissionDatasource {
     return switch (permissionStatus) {
       PermissionStatus.limited ||
       PermissionStatus.granted ||
-      PermissionStatus.provisional =>
-        true,
+      PermissionStatus.provisional => true,
       PermissionStatus.denied ||
       PermissionStatus.permanentlyDenied ||
-      PermissionStatus.restricted =>
-        false,
+      PermissionStatus.restricted => false,
     };
   }
 
@@ -25,17 +23,17 @@ final class DevicePermission extends DevicePermissionDatasource {
   Future<void> requestPermissions({required List<Permission> kPermissions}) =>
       Future.forEach(kPermissions, (Permission element) => element.request());
 
+  Future<bool> openSettings() => openAppSettings();
+
   @override
   bool isGranted(PermissionStatus permissionStatus) =>
       switch (permissionStatus) {
         PermissionStatus.limited ||
         PermissionStatus.granted ||
-        PermissionStatus.provisional =>
-          true,
+        PermissionStatus.provisional => true,
         PermissionStatus.denied ||
         PermissionStatus.permanentlyDenied ||
-        PermissionStatus.restricted =>
-          false,
+        PermissionStatus.restricted => false,
       };
 
   @override

@@ -16,6 +16,6 @@ final class LocalTheme extends LocalThemeDatasource {
 
   @override
   Stream<ThemeMode?> get modeStream => _preferencesDataSource
-      .listen<String>(PreferencesEnum.font.cachedName)
+      .listen<String>(PreferencesEnum.theme.cachedName)
       .mapTo(ThemeModeExtension.from as ThemeMode);
 }

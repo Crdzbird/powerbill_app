@@ -1,8 +1,8 @@
+import 'package:app/presentation/settings/cubit/local_package/local_package_cubit.dart';
+import 'package:app/presentation/settings/widgets/version_tile/version_tile.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_package_info/local_package_info.dart';
-import 'package:power_bill/presentation/settings/cubit/local_package/local_package_cubit.dart';
-import 'package:power_bill/presentation/settings/widgets/version_tile/version_tile.dart';
 
 class VersionTileBuilder extends StatelessWidget {
   const VersionTileBuilder({super.key, LocalPackageCubit? localPackageCubit})

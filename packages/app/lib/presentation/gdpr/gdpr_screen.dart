@@ -1,8 +1,8 @@
+import 'package:app/presentation/gdpr/gdpr_view.dart';
+import 'package:app/presentation/settings/cubit/gdpr/gdpr_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_gdpr/local_gdpr.dart';
-import 'package:power_bill/presentation/gdpr/gdpr_view.dart';
-import 'package:power_bill/presentation/settings/cubit/gdpr/gdpr_cubit.dart';
 
 class GdprScreen extends StatelessWidget {
   const GdprScreen({super.key, GdprCubit? gdprCubit})

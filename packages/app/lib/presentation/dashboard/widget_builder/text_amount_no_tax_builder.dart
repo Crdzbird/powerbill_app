@@ -1,7 +1,7 @@
+import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
+import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:power_bill/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
-import 'package:power_bill/presentation/dashboard/widgets/text_amount_no_tax.dart';
 
 class TextAmountNoTaxBuilder extends StatelessWidget {
   const TextAmountNoTaxBuilder({super.key});

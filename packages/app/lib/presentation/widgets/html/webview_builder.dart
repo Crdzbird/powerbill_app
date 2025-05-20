@@ -1,5 +1,5 @@
+import 'package:app/presentation/widgets/html/generic_webview.dart';
 import 'package:flutter/material.dart';
-import 'package:power_bill/presentation/widgets/html/generic_webview.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class WebviewBuilder extends StatelessWidget {

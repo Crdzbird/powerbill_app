@@ -1,12 +1,12 @@
+import 'package:app/models/extensions/build_context_extension.dart';
+import 'package:app/models/extensions/widget_extension.dart';
+import 'package:app/models/powerbill_list_transformer.dart';
+import 'package:app/presentation/l10n/l10n.dart';
+import 'package:app/presentation/widgets/marquee_text.dart';
 import 'package:extensive_extensions/extensive_extensions.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:local_powerbill/local_powerbill.dart';
-import 'package:power_bill/models/extensions/build_context_extension.dart';
-import 'package:power_bill/models/extensions/widget_extension.dart';
-import 'package:power_bill/models/powerbill_list_transformer.dart';
-import 'package:power_bill/presentation/l10n/l10n.dart';
-import 'package:power_bill/presentation/widgets/marquee_text.dart';
 
 class TrendChart extends StatelessWidget {
   const TrendChart({
@@ -65,7 +65,6 @@ class TrendChart extends StatelessWidget {
                       ),
                     ],
                   ),
-
                   minY: _powerbills.lowestAmount,
                   maxY: _powerbills.highestAmount,
                   lineTouchData: LineTouchData(

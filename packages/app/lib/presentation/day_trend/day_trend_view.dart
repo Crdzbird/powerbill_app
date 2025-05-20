@@ -1,12 +1,12 @@
+import 'package:app/models/extensions/build_context_extension.dart';
+import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
+import 'package:app/presentation/day_trend/widgets/trend_chart.dart';
+import 'package:app/presentation/day_trend/widgets/trend_grid.dart';
+import 'package:app/presentation/l10n/l10n.dart';
+import 'package:app/presentation/widgets/platform_draggable_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_powerbill/local_powerbill.dart';
-import 'package:power_bill/models/extensions/build_context_extension.dart';
-import 'package:power_bill/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
-import 'package:power_bill/presentation/day_trend/widgets/trend_chart.dart';
-import 'package:power_bill/presentation/day_trend/widgets/trend_grid.dart';
-import 'package:power_bill/presentation/l10n/l10n.dart';
-import 'package:power_bill/presentation/widgets/platform_draggable_sheet.dart';
 
 class DayTrendView extends StatelessWidget {
   const DayTrendView({super.key});

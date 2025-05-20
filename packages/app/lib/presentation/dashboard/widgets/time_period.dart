@@ -1,7 +1,7 @@
+import 'package:app/models/extensions/build_context_extension.dart';
+import 'package:app/presentation/l10n/l10n.dart';
+import 'package:app/presentation/widgets/marquee_text.dart';
 import 'package:flutter/material.dart';
-import 'package:power_bill/models/extensions/build_context_extension.dart';
-import 'package:power_bill/presentation/l10n/l10n.dart';
-import 'package:power_bill/presentation/widgets/marquee_text.dart';
 
 class TimePeriod extends StatelessWidget {
   TimePeriod({

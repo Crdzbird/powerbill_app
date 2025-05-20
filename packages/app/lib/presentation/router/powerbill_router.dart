@@ -1,10 +1,10 @@
+import 'package:app/presentation/dashboard/screen/dashboard_screen.dart';
+import 'package:app/presentation/day_trend/day_trend_screen.dart';
+import 'package:app/presentation/router/constants_router.dart';
+import 'package:app/presentation/router/powerbill_screen_enum.dart';
+import 'package:app/presentation/settings/settings_screen.dart';
+import 'package:app/presentation/splash/screen/splash_screen.dart';
 import 'package:go_router/go_router.dart';
-import 'package:power_bill/presentation/dashboard/screen/dashboard_screen.dart';
-import 'package:power_bill/presentation/day_trend/day_trend_screen.dart';
-import 'package:power_bill/presentation/router/constants_router.dart';
-import 'package:power_bill/presentation/router/powerbill_screen_enum.dart';
-import 'package:power_bill/presentation/settings/settings_screen.dart';
-import 'package:power_bill/presentation/splash/screen/splash_screen.dart';
 
 class PowerbillRouter {
   GoRouter get router => GoRouter(

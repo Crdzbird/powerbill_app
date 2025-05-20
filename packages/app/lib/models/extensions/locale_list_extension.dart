@@ -1,7 +1,7 @@
 import 'dart:ui';
 
+import 'package:app/models/extensions/locale_extension.dart';
 import 'package:local_language/local_language.dart';
-import 'package:power_bill/models/extensions/locale_extension.dart';
 
 extension LocaleListExtension on List<Locale> {
   List<LocalizationEnum> get toLocaleEnumList =>

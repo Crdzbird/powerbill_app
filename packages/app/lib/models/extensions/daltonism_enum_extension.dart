@@ -1,6 +1,6 @@
+import 'package:app/presentation/l10n/l10n.dart';
 import 'package:daltonism/daltonism.dart';
 import 'package:flutter/material.dart';
-import 'package:power_bill/presentation/l10n/l10n.dart';
 
 extension DaltonismEnumExtension on DaltonismEnum {
   String toIntl(BuildContext context) => switch (this) {

@@ -1,3 +1,11 @@
+import 'package:app/presentation/app/view/app_view.dart';
+import 'package:app/presentation/dashboard/timer/local_timer.dart';
+import 'package:app/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
+import 'package:app/presentation/settings/cubit/font/font_cubit.dart';
+import 'package:app/presentation/settings/cubit/gdpr/gdpr_cubit.dart';
+import 'package:app/presentation/settings/cubit/language/language_cubit.dart';
+import 'package:app/presentation/settings/cubit/onesignal/onesignal_cubit.dart';
+import 'package:app/presentation/settings/cubit/theme/theme_cubit.dart';
 import 'package:daltonism/daltonism.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,14 +19,6 @@ import 'package:local_preferences/local_preferences.dart';
 import 'package:local_theme/local_theme.dart';
 import 'package:onesignal_notify/onesignal_notify.dart';
 import 'package:permission_request/permission_request.dart';
-import 'package:power_bill/presentation/app/view/app_view.dart';
-import 'package:power_bill/presentation/dashboard/timer/local_timer.dart';
-import 'package:power_bill/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
-import 'package:power_bill/presentation/settings/cubit/font/font_cubit.dart';
-import 'package:power_bill/presentation/settings/cubit/gdpr/gdpr_cubit.dart';
-import 'package:power_bill/presentation/settings/cubit/language/language_cubit.dart';
-import 'package:power_bill/presentation/settings/cubit/onesignal/onesignal_cubit.dart';
-import 'package:power_bill/presentation/settings/cubit/theme/theme_cubit.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
 

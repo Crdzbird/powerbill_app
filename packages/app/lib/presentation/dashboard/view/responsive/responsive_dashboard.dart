@@ -1,14 +1,14 @@
+import 'package:app/models/enums/lottie_enum.dart';
+import 'package:app/models/extensions/build_context_extension.dart';
+import 'package:app/presentation/dashboard/widget_builder/google_ad/ad_builder.dart';
+import 'package:app/presentation/dashboard/widget_builder/text_amount_no_tax_builder.dart';
+import 'package:app/presentation/dashboard/widget_builder/text_amount_tax_builder.dart';
+import 'package:app/presentation/dashboard/widget_builder/time_period_builder.dart';
+import 'package:app/presentation/dashboard/widgets/lottie_loader.dart';
+import 'package:app/presentation/l10n/l10n.dart';
+import 'package:app/presentation/router/powerbill_screen_enum.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:power_bill/models/enums/lottie_enum.dart';
-import 'package:power_bill/models/extensions/build_context_extension.dart';
-import 'package:power_bill/presentation/dashboard/widget_builder/google_ad/ad_builder.dart';
-import 'package:power_bill/presentation/dashboard/widget_builder/text_amount_no_tax_builder.dart';
-import 'package:power_bill/presentation/dashboard/widget_builder/text_amount_tax_builder.dart';
-import 'package:power_bill/presentation/dashboard/widget_builder/time_period_builder.dart';
-import 'package:power_bill/presentation/dashboard/widgets/lottie_loader.dart';
-import 'package:power_bill/presentation/l10n/l10n.dart';
-import 'package:power_bill/presentation/router/powerbill_screen_enum.dart';
 
 class ResponsiveDashboard extends StatelessWidget {
   const ResponsiveDashboard({super.key});

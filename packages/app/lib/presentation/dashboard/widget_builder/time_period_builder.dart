@@ -1,8 +1,8 @@
+import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
+import 'package:app/presentation/dashboard/widgets/current_time.dart';
+import 'package:app/presentation/dashboard/widgets/time_period.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:power_bill/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
-import 'package:power_bill/presentation/dashboard/widgets/current_time.dart';
-import 'package:power_bill/presentation/dashboard/widgets/time_period.dart';
 
 class TimePeriodBuilder extends StatelessWidget {
   const TimePeriodBuilder({super.key});

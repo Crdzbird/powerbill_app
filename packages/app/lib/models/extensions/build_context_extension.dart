@@ -1,15 +1,15 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:app/models/extensions/color_scheme_extension.dart';
+import 'package:app/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
+import 'package:app/presentation/settings/cubit/font/font_cubit.dart';
 import 'package:extensive_extensions/extensive_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_font/local_font.dart';
-import 'package:power_bill/models/extensions/color_scheme_extension.dart';
-import 'package:power_bill/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
-import 'package:power_bill/presentation/settings/cubit/font/font_cubit.dart';
 
 extension BuildContextExtension on BuildContext {
   Map<String, Completer<Object?>> get _keys => <String, Completer<Object?>>{};
@@ -60,6 +60,10 @@ extension BuildContextExtension on BuildContext {
         builders: <TargetPlatform, PageTransitionsBuilder>{
           TargetPlatform.android: PredictiveBackPageTransitionsBuilder(),
           TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.windows: FadeUpwardsPageTransitionsBuilder(),
+          TargetPlatform.fuchsia: FadeUpwardsPageTransitionsBuilder(),
+          TargetPlatform.linux: FadeUpwardsPageTransitionsBuilder(),
         },
       ),
       useMaterial3: true,
@@ -82,6 +86,10 @@ extension BuildContextExtension on BuildContext {
         builders: <TargetPlatform, PageTransitionsBuilder>{
           TargetPlatform.android: PredictiveBackPageTransitionsBuilder(),
           TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.windows: FadeUpwardsPageTransitionsBuilder(),
+          TargetPlatform.fuchsia: FadeUpwardsPageTransitionsBuilder(),
+          TargetPlatform.linux: FadeUpwardsPageTransitionsBuilder(),
         },
       ),
       platform: defaultTargetPlatform,

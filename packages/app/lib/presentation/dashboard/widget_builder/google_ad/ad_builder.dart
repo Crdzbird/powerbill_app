@@ -1,8 +1,8 @@
+import 'package:app/presentation/dashboard/cubit/ad/google_ads_cubit.dart';
+import 'package:app/presentation/dashboard/widget_builder/google_ad/google_ad_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_ads/google_ads.dart';
-import 'package:power_bill/presentation/dashboard/cubit/ad/google_ads_cubit.dart';
-import 'package:power_bill/presentation/dashboard/widget_builder/google_ad/google_ad_widget.dart';
 
 class AdBuilder extends StatelessWidget {
   const AdBuilder({super.key, GoogleAdsCubit? googleAdsCubit})

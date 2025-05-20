@@ -1,10 +1,10 @@
+import 'package:app/models/extensions/build_context_extension.dart';
+import 'package:app/models/extensions/widget_extension.dart';
+import 'package:app/presentation/dashboard/cubit/ad/google_ads_cubit.dart';
 import 'package:dart_envs/dart_envs.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_ads/google_ads.dart';
-import 'package:power_bill/models/extensions/build_context_extension.dart';
-import 'package:power_bill/models/extensions/widget_extension.dart';
-import 'package:power_bill/presentation/dashboard/cubit/ad/google_ads_cubit.dart';
 
 class GoogleAdWidget extends StatelessWidget {
   const GoogleAdWidget({super.key});

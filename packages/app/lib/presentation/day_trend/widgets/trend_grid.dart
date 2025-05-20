@@ -1,13 +1,13 @@
+import 'package:app/models/extensions/build_context_extension.dart';
+import 'package:app/models/extensions/widget_extension.dart';
+import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
+import 'package:app/presentation/dashboard/widgets/text_amount_tax.dart';
+import 'package:app/presentation/dashboard/widgets/time_period.dart';
+import 'package:app/presentation/l10n/l10n.dart';
+import 'package:app/presentation/widgets/platform_tile.dart'; // for formatting date
 import 'package:extensive_extensions/extensive_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:local_powerbill/local_powerbill.dart';
-import 'package:power_bill/models/extensions/build_context_extension.dart';
-import 'package:power_bill/models/extensions/widget_extension.dart';
-import 'package:power_bill/presentation/dashboard/widgets/text_amount_no_tax.dart';
-import 'package:power_bill/presentation/dashboard/widgets/text_amount_tax.dart';
-import 'package:power_bill/presentation/dashboard/widgets/time_period.dart';
-import 'package:power_bill/presentation/l10n/l10n.dart';
-import 'package:power_bill/presentation/widgets/platform_tile.dart'; // for formatting date
 
 class TrendGrid extends StatelessWidget {
   const TrendGrid({

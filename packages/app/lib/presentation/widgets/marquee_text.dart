@@ -1,5 +1,5 @@
+import 'package:app/presentation/widgets/fading_edge_scrollview.dart';
 import 'package:flutter/material.dart';
-import 'package:power_bill/presentation/widgets/fading_edge_scrollview.dart';
 
 class MarqueeTextController extends ChangeNotifier {
   MarqueeTextController({bool autoStart = false}) : _started = autoStart;

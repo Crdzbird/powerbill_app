@@ -23,6 +23,7 @@ final class DevicePermission extends DevicePermissionDatasource {
   Future<void> requestPermissions({required List<Permission> kPermissions}) =>
       Future.forEach(kPermissions, (Permission element) => element.request());
 
+  @override
   Future<bool> openSettings() => openAppSettings();
 
   @override
@@ -39,7 +40,7 @@ final class DevicePermission extends DevicePermissionDatasource {
   @override
   Future<List<bool>> checkPermissions(List<Permission> permissions) async {
     final result = await Future.wait(
-      permissions.map((permission) async => permission.status),
+      permissions.map((permission) => permission.status),
     );
     return result.map((status) => status.isGranted).toList();
   }

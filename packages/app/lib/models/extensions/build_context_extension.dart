@@ -110,6 +110,72 @@ extension BuildContextExtension on BuildContext {
     ),
   );
 
+  Future<Object?> showAdaptiveDatePicker(
+    Key key, {
+    required ValueSetter<DateTime> onDateTimeChanged,
+    ValueSetter<DatePickerEntryMode>? onDatePickerModeChanged,
+    DateTime? initialDate,
+    DateTime? firstDate,
+    DateTime? lastDate,
+    DateTime? current,
+    DatePickerEntryMode initialEntryMode = DatePickerEntryMode.calendar,
+    DatePickerMode initialDatePickerMode = DatePickerMode.day,
+    CupertinoDatePickerMode mode = CupertinoDatePickerMode.dateAndTime,
+    bool useRootNavigator = true,
+    bool canPop = true,
+  }) {
+    if (_keys.containsKey('${key.hashCode}')) {
+      return _keys[key.toStringHashCode]!.future;
+    }
+    _keys[key.toStringHashCode] = Completer<Object?>();
+    if (isApple) {
+      return showCupertinoModalPopup<Object?>(
+        context: this,
+        useRootNavigator: useRootNavigator,
+        barrierDismissible: canPop,
+        builder: (bContext) {
+          return PopScope(
+            onPopInvokedWithResult:
+                (didPop, result) => _keys.remove(key.toStringHashCode),
+            canPop: canPop,
+            child: SizedBox(
+              height: bContext.height * .25,
+              width: bContext.width,
+              child: CupertinoDatePicker(
+                backgroundColor: bContext.colorScheme.surface,
+                mode: CupertinoDatePickerMode.date,
+                initialDateTime: initialDate ?? DateTime.now(),
+                maximumDate: lastDate,
+                minimumDate: firstDate,
+                onDateTimeChanged: onDateTimeChanged,
+              ),
+            ),
+          );
+        },
+      );
+    }
+    return showDatePicker(
+      context: this,
+      initialDate: initialDate ?? DateTime.now(),
+      firstDate: firstDate ?? DateTime.now(),
+      lastDate: lastDate ?? DateTime.now(),
+      initialDatePickerMode: initialDatePickerMode,
+      onDatePickerModeChange: onDatePickerModeChanged,
+      builder: (_, child) {
+        return PopScope(
+          onPopInvokedWithResult:
+              (didPop, result) => _keys.remove(key.toStringHashCode),
+          canPop: canPop,
+          child: child ?? const SizedBox.shrink(),
+        );
+      },
+      currentDate: current ?? DateTime.now(),
+      initialEntryMode: initialEntryMode,
+      useRootNavigator: useRootNavigator,
+      locale: locale,
+    );
+  }
+
   Future<Object?> showSheet(
     Key key, {
     required Widget child,
@@ -139,7 +205,7 @@ extension BuildContextExtension on BuildContext {
       constraints: constraints,
       barrierLabel: materialLocalizations.modalBarrierDismissLabel,
       clipBehavior: Clip.antiAliasWithSaveLayer,
-      builder: (bContext) {
+      builder: (_) {
         return PopScope(
           onPopInvokedWithResult:
               (didPop, result) => _keys.remove(key.toStringHashCode),

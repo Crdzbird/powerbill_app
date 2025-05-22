@@ -141,7 +141,10 @@ extension BuildContextExtension on BuildContext {
                 (didPop, result) => _keys.remove(key.toStringHashCode),
             canPop: canPop,
             child: Container(
-              height: bContext.height * .25,
+              height:
+                  bContext.isPortrait
+                      ? bContext.height * .25
+                      : bContext.height * .4,
               width: bContext.width,
               decoration: BoxDecoration(
                 color: bContext.colorScheme.surface,

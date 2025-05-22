@@ -35,8 +35,8 @@ class PowerbillRouter {
             builder:
                 (_, state) => DayTrendScreen(
                   date:
-                      (state.extra! as Map<String, dynamic>)['date']
-                          as DateTime,
+                      (state.extra as Map<String, dynamic>?)?['date']
+                          as DateTime?,
                 ),
           ),
         ],

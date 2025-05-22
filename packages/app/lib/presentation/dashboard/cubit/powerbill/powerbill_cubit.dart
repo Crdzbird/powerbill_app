@@ -43,6 +43,9 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
     );
   }
 
+  Future<List<DateTime>> availableDays() =>
+      _powerbillRepository.getAvailableDays();
+
   Future<void> fetchPowerbills(DateTime date, {bool refresh = false}) async {
     emit(PowerbillLoading());
     if (refresh) _tempPb = PowerbillEntity();

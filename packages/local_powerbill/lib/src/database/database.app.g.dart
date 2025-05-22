@@ -296,7 +296,8 @@ class _$PowerbillDao extends PowerbillDao {
 
   @override
   Future<List<DateTime>> getUniqueDates() async {
-    return _queryAdapter.queryList('SELECT DISTINCT date from PowerbillEntity',
+    return _queryAdapter.queryList(
+        'SELECT DISTINCT date from PowerbillEntity ORDER BY date ASC',
         mapper: (Map<String, Object?> row) =>
             _dateTimeConverter.decode(row.values.first as int));
   }

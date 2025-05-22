@@ -6,7 +6,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 
 class DayTrendScreen extends StatelessWidget {
-  const DayTrendScreen({super.key});
+  const DayTrendScreen({super.key, DateTime? date}) : _date = date;
+
+  final DateTime? _date;
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +16,7 @@ class DayTrendScreen extends StatelessWidget {
       create:
           (bpContext) =>
               PowerbillCubit(bpContext.read<PowerbillRepository>())
-                ..localPowerbills(DateTime.now().toUtcNoTime()),
+                ..localPowerbills(_date ?? DateTime.now().toUtcNoTime()),
       child: const DayTrendView(),
     );
   }

@@ -112,8 +112,9 @@ extension BuildContextExtension on BuildContext {
 
   Future<Object?> showAdaptiveDatePicker(
     Key key, {
-    required ValueSetter<DateTime> onDateTimeChanged,
+    ValueSetter<DateTime>? onDateTimeChanged,
     ValueSetter<DatePickerEntryMode>? onDatePickerModeChanged,
+    ValueSetter<DateTime>? onCupertinoDateConfirmed,
     DateTime? initialDate,
     DateTime? firstDate,
     DateTime? lastDate,
@@ -129,6 +130,7 @@ extension BuildContextExtension on BuildContext {
     }
     _keys[key.toStringHashCode] = Completer<Object?>();
     if (isApple) {
+      var selectedDate = initialDate ?? DateTime.now();
       return showCupertinoModalPopup<Object?>(
         context: this,
         useRootNavigator: useRootNavigator,
@@ -138,16 +140,62 @@ extension BuildContextExtension on BuildContext {
             onPopInvokedWithResult:
                 (didPop, result) => _keys.remove(key.toStringHashCode),
             canPop: canPop,
-            child: SizedBox(
+            child: Container(
               height: bContext.height * .25,
               width: bContext.width,
-              child: CupertinoDatePicker(
-                backgroundColor: bContext.colorScheme.surface,
-                mode: CupertinoDatePickerMode.date,
-                initialDateTime: initialDate ?? DateTime.now(),
-                maximumDate: lastDate,
-                minimumDate: firstDate,
-                onDateTimeChanged: onDateTimeChanged,
+              decoration: BoxDecoration(
+                color: bContext.colorScheme.surface,
+                borderRadius: BorderRadius.vertical(
+                  top: Radius.circular(bContext.width * .05),
+                ),
+              ),
+              child: StatefulBuilder(
+                builder: (stateContext, setState) {
+                  return Column(
+                    spacing: 8,
+                    children: [
+                      Flexible(
+                        child: CupertinoDatePicker(
+                          backgroundColor: stateContext.colorScheme.surface,
+                          mode: mode,
+                          initialDateTime: initialDate ?? DateTime.now(),
+                          maximumDate: lastDate,
+                          minimumDate: firstDate,
+                          onDateTimeChanged: (DateTime value) {
+                            setState(() {
+                              selectedDate = value;
+                            });
+                            onDateTimeChanged?.call(value);
+                          },
+                        ),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Spacer(),
+                          CupertinoButton(
+                            onPressed:
+                                selectedDate == DateTime.now()
+                                    ? null
+                                    : () {
+                                      Navigator.of(
+                                        stateContext,
+                                      ).pop(selectedDate);
+                                    },
+                            child: Text(materialLocalizations.okButtonLabel),
+                          ),
+                          CupertinoButton(
+                            onPressed: Navigator.of(stateContext).pop,
+                            child: Text(
+                              materialLocalizations.cancelButtonLabel,
+                            ),
+                          ),
+                          const Spacer(),
+                        ],
+                      ),
+                    ],
+                  );
+                },
               ),
             ),
           );
@@ -160,7 +208,10 @@ extension BuildContextExtension on BuildContext {
       firstDate: firstDate ?? DateTime.now(),
       lastDate: lastDate ?? DateTime.now(),
       initialDatePickerMode: initialDatePickerMode,
-      onDatePickerModeChange: onDatePickerModeChanged,
+      onDatePickerModeChange: (value) {
+        onDatePickerModeChanged?.call(value);
+        Navigator.of(this).pop(value);
+      },
       builder: (_, child) {
         return PopScope(
           onPopInvokedWithResult:

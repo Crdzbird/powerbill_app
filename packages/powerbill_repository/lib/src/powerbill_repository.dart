@@ -29,4 +29,7 @@ sealed class PowerbillRepository {
   /// - [PowerbillDao] is used to fetch the data.
   /// Returns the cheapest [PowerbillEntity] for today.
   Future<PowerbillEntity?> getCheapestPowerbillToday();
+
+  /// Fetches every available day from a local database.
+  Future<List<DateTime>> getAvailableDays();
 }

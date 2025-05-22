@@ -32,7 +32,12 @@ class PowerbillRouter {
             parentNavigatorKey: ConstantsRouter.rootNavigatorKey,
             path: PowerbillScreenEnum.dayTrend.getSegments(1),
             name: PowerbillScreenEnum.dayTrend.getSegments(1),
-            builder: (_, __) => const DayTrendScreen(),
+            builder:
+                (_, state) => DayTrendScreen(
+                  date:
+                      (state.extra! as Map<String, dynamic>)['date']
+                          as DateTime,
+                ),
           ),
         ],
       ),

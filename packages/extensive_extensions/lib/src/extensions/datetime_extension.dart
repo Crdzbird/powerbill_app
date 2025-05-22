@@ -9,6 +9,10 @@ extension DatetimeExtension on DateTime {
     return DateTime.utc(year, month, day);
   }
 
+  DateTime toLastHourMinuteSecond() {
+    return DateTime(year, month, day, 23);
+  }
+
   DateTime toLocale({bool isUtc = false}) {
     return DateTime.fromMillisecondsSinceEpoch(
       millisecondsSinceEpoch,

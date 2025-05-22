@@ -36,6 +36,6 @@ abstract class PowerbillDao {
   Future<void> deletePowerbillByDate(DateTime date);
   @Query('SELECT * FROM PowerbillEntity WHERE date = :date limit 1')
   Future<PowerbillEntity?> recordsExist(DateTime date);
-  @Query('SELECT DISTINCT date from PowerbillEntity')
+  @Query('SELECT DISTINCT date from PowerbillEntity ORDER BY date ASC')
   Future<List<DateTime>> getUniqueDates();
 }

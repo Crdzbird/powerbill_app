@@ -59,4 +59,13 @@ class PowerbillUsecase extends PowerbillRepository {
   @override
   Future<PowerbillEntity?> getCheapestPowerbillToday() =>
       _powerbillDao.getCheapestPowerbillToday();
+
+  @override
+  Future<List<DateTime>> getAvailableDays() async {
+    final result = await _powerbillDao.getUniqueDates();
+    return result.map((e) {
+      if (e == result.last) return e.toLastHourMinuteSecond();
+      return e.toUtcNoTime();
+    }).toList();
+  }
 }

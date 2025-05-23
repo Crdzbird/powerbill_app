@@ -414,6 +414,15 @@ class AppLocalizationsUk extends AppLocalizations {
 
     return '$costString';
   }
+
+  @override
+  String get light => 'Світла';
+
+  @override
+  String get dark => 'Темна';
+
+  @override
+  String get system => 'Система';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -826,4 +835,13 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
     return '$costString';
   }
+
+  @override
+  String get light => 'Світла';
+
+  @override
+  String get dark => 'Темна';
+
+  @override
+  String get system => 'Системна';
 }

@@ -417,6 +417,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
     return '$costString';
   }
+
+  @override
+  String get light => 'Claro';
+
+  @override
+  String get dark => 'Oscuro';
+
+  @override
+  String get system => 'Sistema';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -832,6 +841,15 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
     return '$costString';
   }
+
+  @override
+  String get light => 'Claro';
+
+  @override
+  String get dark => 'Oscuro';
+
+  @override
+  String get system => 'Sistema';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -1247,4 +1265,13 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
     return '$costString';
   }
+
+  @override
+  String get light => 'Claro';
+
+  @override
+  String get dark => 'Oscuro';
+
+  @override
+  String get system => 'Sistema';
 }

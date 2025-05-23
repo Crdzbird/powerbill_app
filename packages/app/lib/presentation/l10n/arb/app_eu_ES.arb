@@ -230,5 +230,8 @@
                 }
             }
         }
-    }
+    },
+    "light": "Argia",
+    "dark": "Iluna",
+    "system": "Sistema"
 }

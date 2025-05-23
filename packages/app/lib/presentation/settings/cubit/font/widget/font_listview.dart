@@ -39,7 +39,9 @@ class _FontListViewState extends State<FontListView> {
         return PlatformTile(
           title: Text(
             widget._fonts[index].font,
-            style: context.textTheme.titleMedium,
+            style: context.textTheme.titleMedium?.copyWith(
+              fontFamily: widget._fonts[index].font,
+            ),
           ),
           trailing:
               selectedIndex == index

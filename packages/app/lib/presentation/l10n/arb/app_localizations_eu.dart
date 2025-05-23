@@ -414,6 +414,15 @@ class AppLocalizationsEu extends AppLocalizations {
 
     return '$costString';
   }
+
+  @override
+  String get light => 'Argia';
+
+  @override
+  String get dark => 'Iluna';
+
+  @override
+  String get system => 'Sistema';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -826,4 +835,13 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
     return '$costString';
   }
+
+  @override
+  String get light => 'Argia';
+
+  @override
+  String get dark => 'Iluna';
+
+  @override
+  String get system => 'Sistema';
 }

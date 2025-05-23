@@ -230,5 +230,8 @@
                 }
             }
         }
-    }
+    },
+    "light": "Clar",
+    "dark": "Fosc",
+    "system": "Sistema"
 }

@@ -417,6 +417,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
     return '$costString';
   }
+
+  @override
+  String get light => 'Light';
+
+  @override
+  String get dark => 'Dark';
+
+  @override
+  String get system => 'System';
 }
 
 /// The translations for English (`en_EN`).
@@ -832,6 +841,15 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
     return '$costString';
   }
+
+  @override
+  String get light => 'Light';
+
+  @override
+  String get dark => 'Dark';
+
+  @override
+  String get system => 'System';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -1247,4 +1265,13 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
     return '$costString';
   }
+
+  @override
+  String get light => 'Light';
+
+  @override
+  String get dark => 'Dark';
+
+  @override
+  String get system => 'System';
 }

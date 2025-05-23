@@ -414,6 +414,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
     return '$costString';
   }
+
+  @override
+  String get light => 'Светлая';
+
+  @override
+  String get dark => 'Темная';
+
+  @override
+  String get system => 'Системная';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -826,4 +835,13 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
     return '$costString';
   }
+
+  @override
+  String get light => 'Светлая';
+
+  @override
+  String get dark => 'Темная';
+
+  @override
+  String get system => 'Системная';
 }

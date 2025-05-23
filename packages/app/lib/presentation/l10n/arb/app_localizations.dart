@@ -820,6 +820,24 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'{cost}'**
   String cost(double cost);
+
+  /// No description provided for @light.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Light'**
+  String get light;
+
+  /// No description provided for @dark.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Dark'**
+  String get dark;
+
+  /// No description provided for @system.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'System'**
+  String get system;
 }
 
 class _AppLocalizationsDelegate

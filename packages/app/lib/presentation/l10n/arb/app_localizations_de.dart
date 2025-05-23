@@ -415,6 +415,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
     return '$costString';
   }
+
+  @override
+  String get light => 'Hell';
+
+  @override
+  String get dark => 'Dunkel';
+
+  @override
+  String get system => 'System';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -828,4 +837,13 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
     return '$costString';
   }
+
+  @override
+  String get light => 'Hell';
+
+  @override
+  String get dark => 'Dunkel';
+
+  @override
+  String get system => 'System';
 }

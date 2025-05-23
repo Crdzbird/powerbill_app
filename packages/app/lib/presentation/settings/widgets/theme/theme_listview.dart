@@ -1,4 +1,5 @@
 import 'package:app/models/extensions/build_context_extension.dart';
+import 'package:app/models/extensions/theme_enum_extension.dart';
 import 'package:app/presentation/widgets/platform_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:local_theme/local_theme.dart';
@@ -34,11 +35,11 @@ class _ThemeListViewState extends State<ThemeListView> {
   Widget build(BuildContext context) {
     return SliverList.separated(
       itemCount: widget._themes.length,
-      separatorBuilder: (context, index) => const SizedBox(height: 10),
+      separatorBuilder: (_, __) => const SizedBox(height: 10),
       itemBuilder: (sContext, index) {
         return PlatformTile(
           title: Text(
-            widget._themes[index].theme,
+            widget._themes[index].toIntl(sContext),
             style: context.textTheme.titleMedium,
           ),
           trailing:

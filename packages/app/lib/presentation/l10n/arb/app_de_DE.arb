@@ -230,5 +230,8 @@
                 }
             }
         }
-    }
+    },
+    "light": "Hell",
+    "dark": "Dunkel",
+    "system": "System"
 }

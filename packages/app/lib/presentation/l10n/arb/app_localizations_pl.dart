@@ -414,6 +414,15 @@ class AppLocalizationsPl extends AppLocalizations {
 
     return '$costString';
   }
+
+  @override
+  String get light => 'Jasny';
+
+  @override
+  String get dark => 'Ciemny';
+
+  @override
+  String get system => 'System';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -826,4 +835,13 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
     return '$costString';
   }
+
+  @override
+  String get light => 'Jasny';
+
+  @override
+  String get dark => 'Ciemny';
+
+  @override
+  String get system => 'System';
 }

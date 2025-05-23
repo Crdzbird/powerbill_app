@@ -414,6 +414,15 @@ class AppLocalizationsCa extends AppLocalizations {
 
     return '$costString';
   }
+
+  @override
+  String get light => 'Clar';
+
+  @override
+  String get dark => 'Fosc';
+
+  @override
+  String get system => 'Sistema';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -826,6 +835,15 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
     return '$costString';
   }
+
+  @override
+  String get light => 'Clar';
+
+  @override
+  String get dark => 'Fosc';
+
+  @override
+  String get system => 'Sistema';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -1241,4 +1259,13 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
     return '$costString';
   }
+
+  @override
+  String get light => 'Clar';
+
+  @override
+  String get dark => 'Fosc';
+
+  @override
+  String get system => 'Sistema';
 }

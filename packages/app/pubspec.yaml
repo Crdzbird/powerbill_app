@@ -4,7 +4,7 @@ version: 1.0.0
 publish_to: none
 
 environment:
-  sdk: ^3.7.2
+  sdk: ^3.8.0
   flutter: ">=1.17.0"
 
 dependencies:
@@ -121,3 +121,4 @@ flutter:
         - asset: assets/fonts/segoe/segoe_ui_normal.ttf
           weight: 100
   uses-material-design: true
+  generate: true

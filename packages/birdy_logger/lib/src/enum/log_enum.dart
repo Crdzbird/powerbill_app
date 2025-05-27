@@ -17,12 +17,12 @@ enum LogEnum {
   /// Purple fatal message, indicating critical errors that may cause application failure.
   fatal('💥', '\x1B[35m');
 
+  /// Creates a new instance of [LogEnum] with the specified emoji and color code.
+  const LogEnum(this.emoji, this.colorCode);
+
   /// Emoji representing the log level.
   final String emoji;
 
   /// ANSI color code for the log level, used for console output.
   final String colorCode;
-
-  /// Creates a new instance of [LogEnum] with the specified emoji and color code.
-  const LogEnum(this.emoji, this.colorCode);
 }

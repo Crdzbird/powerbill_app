@@ -10,8 +10,14 @@ class FadingEdgeScrollView extends StatefulWidget {
     required this.gradientFractionOnStart,
     required this.gradientFractionOnEnd,
     super.key,
-  }) : assert(gradientFractionOnStart >= 0 && gradientFractionOnStart <= 1),
-       assert(gradientFractionOnEnd >= 0 && gradientFractionOnEnd <= 1);
+  }) : assert(
+         gradientFractionOnStart >= 0 && gradientFractionOnStart <= 1,
+         ' gradientFractionOnStart must be between 0 and 1',
+       ),
+       assert(
+         gradientFractionOnEnd >= 0 && gradientFractionOnEnd <= 1,
+         ' gradientFractionOnEnd must be between 0 and 1',
+       );
 
   /// Constructor for creating [FadingEdgeScrollView] with [ScrollView] as child
   /// child must have [ScrollView.controller] set
@@ -70,7 +76,6 @@ class FadingEdgeScrollView extends StatefulWidget {
     double gradientFractionOnEnd = 0.1,
   }) {
     final controller = child.controller;
-    //ignore: unnecessary_null_comparison
     if (controller == null) {
       throw Exception('Child must have controller set');
     }
@@ -202,11 +207,10 @@ class FadingEdgeScrollViewState extends State<FadingEdgeScrollView>
 
   @override
   Widget build(BuildContext context) => ShaderMask(
-    shaderCallback:
-        (bounds) => _createShaderGradient().createShader(
-          bounds.shift(Offset(-bounds.left, -bounds.top)),
-          textDirection: Directionality.of(context),
-        ),
+    shaderCallback: (bounds) => _createShaderGradient().createShader(
+      bounds.shift(Offset(-bounds.left, -bounds.top)),
+      textDirection: Directionality.of(context),
+    ),
     blendMode: BlendMode.dstIn,
     // Catching ScrollMetricsNotifications from the Scrollable child.
     // This way we get notified if the size of the underlying list changes.
@@ -238,8 +242,8 @@ class FadingEdgeScrollViewState extends State<FadingEdgeScrollView>
 
   AlignmentGeometry get _gradientStart =>
       widget.scrollDirection == Axis.vertical
-          ? _verticalStart
-          : _horizontalStart;
+      ? _verticalStart
+      : _horizontalStart;
 
   AlignmentGeometry get _gradientEnd =>
       widget.scrollDirection == Axis.vertical ? _verticalEnd : _horizontalEnd;
@@ -250,15 +254,13 @@ class FadingEdgeScrollViewState extends State<FadingEdgeScrollView>
   Alignment get _verticalEnd =>
       widget.reverse ? Alignment.topCenter : Alignment.bottomCenter;
 
-  AlignmentDirectional get _horizontalStart =>
-      widget.reverse
-          ? AlignmentDirectional.centerEnd
-          : AlignmentDirectional.centerStart;
+  AlignmentDirectional get _horizontalStart => widget.reverse
+      ? AlignmentDirectional.centerEnd
+      : AlignmentDirectional.centerStart;
 
-  AlignmentDirectional get _horizontalEnd =>
-      widget.reverse
-          ? AlignmentDirectional.centerStart
-          : AlignmentDirectional.centerEnd;
+  AlignmentDirectional get _horizontalEnd => widget.reverse
+      ? AlignmentDirectional.centerStart
+      : AlignmentDirectional.centerEnd;
 
   List<Color> _getColors(bool showGradientAtStart, bool showGradientAtEnd) => [
     if (showGradientAtStart) Colors.transparent else Colors.white,

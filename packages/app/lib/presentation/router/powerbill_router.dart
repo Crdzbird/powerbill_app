@@ -14,30 +14,28 @@ class PowerbillRouter {
         parentNavigatorKey: ConstantsRouter.rootNavigatorKey,
         path: PowerbillScreenEnum.splash.path,
         name: PowerbillScreenEnum.splash.name,
-        builder: (_, __) => const SplashScreen(),
+        builder: (_, _) => const SplashScreen(),
       ),
       GoRoute(
         parentNavigatorKey: ConstantsRouter.rootNavigatorKey,
         path: PowerbillScreenEnum.dashboard.path,
         name: PowerbillScreenEnum.dashboard.name,
-        builder: (_, __) => const DashboardScreen(),
+        builder: (_, _) => const DashboardScreen(),
         routes: [
           GoRoute(
             parentNavigatorKey: ConstantsRouter.rootNavigatorKey,
             path: PowerbillScreenEnum.settings.getSegments(1),
             name: PowerbillScreenEnum.settings.getSegments(1),
-            builder: (_, __) => const SettingsScreen(),
+            builder: (_, _) => const SettingsScreen(),
           ),
           GoRoute(
             parentNavigatorKey: ConstantsRouter.rootNavigatorKey,
             path: PowerbillScreenEnum.dayTrend.getSegments(1),
             name: PowerbillScreenEnum.dayTrend.getSegments(1),
-            builder:
-                (_, state) => DayTrendScreen(
-                  date:
-                      (state.extra as Map<String, dynamic>?)?['date']
-                          as DateTime?,
-                ),
+            builder: (_, state) => DayTrendScreen(
+              date:
+                  (state.extra as Map<String, dynamic>?)?['date'] as DateTime?,
+            ),
           ),
         ],
       ),

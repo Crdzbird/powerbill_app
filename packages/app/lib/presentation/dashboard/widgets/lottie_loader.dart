@@ -46,7 +46,7 @@ class LoattieLoader extends StatelessWidget {
       filterQuality: FilterQuality.high,
       repeat: _loop,
       animate: _animate,
-      errorBuilder: (_, __, ___) => const CircularProgressIndicator.adaptive(),
+      errorBuilder: (_, _, _) => const CircularProgressIndicator.adaptive(),
       renderCache: RenderCache.raster,
       key: key,
     ),

@@ -36,94 +36,91 @@ class TrendGrid extends StatelessWidget {
       child: CustomScrollView(
         controller: _scrollController,
         semanticChildCount: _shimmer ? 5 : _powerbills.length,
-        slivers:
-            _shimmer
-                ? [
-                  SliverPadding(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    sliver: SliverToBoxAdapter(
-                      child: Text(
-                        context.l10n.chronologicalPrice,
-                        style: context.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                        textAlign: TextAlign.center,
-                      ).shimmer(context),
-                    ),
-                  ),
-                  SliverList.separated(
-                    itemCount: 5,
-                    separatorBuilder:
-                        (_, __) => Divider(
-                          color: context.colorScheme.outline,
-                          endIndent: context.width * .05,
-                          indent: context.width * .05,
-                        ),
-
-                    itemBuilder: (sContext, _) {
-                      return PlatformTile(
-                        title: TimePeriod.shimmer(),
-                        trailing: Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          spacing: 5,
-                          children: [
-                            TextAmountNoTax.shimmer(),
-                            TextAmountTax.shimmer(),
-                          ],
-                        ),
-                      ).shimmer(sContext);
-                    },
-                  ),
-                ]
-                : [
-                  SliverPadding(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    sliver: SliverToBoxAdapter(
-                      child: Text(
-                        context.l10n.chronologicalPrice,
-                        style: context.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                        textAlign: TextAlign.center,
+        slivers: _shimmer
+            ? [
+                SliverPadding(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  sliver: SliverToBoxAdapter(
+                    child: Text(
+                      context.l10n.chronologicalPrice,
+                      style: context.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
                       ),
+                      textAlign: TextAlign.center,
+                    ).shimmer(context),
+                  ),
+                ),
+                SliverList.separated(
+                  itemCount: 5,
+                  separatorBuilder: (_, _) => Divider(
+                    color: context.colorScheme.outline,
+                    endIndent: context.width * .05,
+                    indent: context.width * .05,
+                  ),
+
+                  itemBuilder: (sContext, _) {
+                    return PlatformTile(
+                      title: TimePeriod.shimmer(),
+                      trailing: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        spacing: 5,
+                        children: [
+                          TextAmountNoTax.shimmer(),
+                          TextAmountTax.shimmer(),
+                        ],
+                      ),
+                    ).shimmer(sContext);
+                  },
+                ),
+              ]
+            : [
+                SliverPadding(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  sliver: SliverToBoxAdapter(
+                    child: Text(
+                      context.l10n.chronologicalPrice,
+                      style: context.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                      textAlign: TextAlign.center,
                     ),
                   ),
-                  SliverList.separated(
-                    itemCount: _powerbills.length,
-                    separatorBuilder:
-                        (context, index) => Divider(
-                          color: context.colorScheme.outline,
-                          endIndent: context.width * .05,
-                          indent: context.width * .05,
-                        ),
-                    itemBuilder: (sContext, index) {
-                      final powerbill = _powerbills[index];
-                      return PlatformTile(
-                        title: TimePeriod.period(
-                          from: powerbill.start.toLocale(isUtc: true),
-                          to: powerbill.end.toLocale(isUtc: true),
-                          style: context.textTheme.labelSmall,
-                        ),
-                        trailing: Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          spacing: 5,
-                          children: [
-                            TextAmountNoTax.amount(
-                              amount: powerbill.amount,
-                              style: context.textTheme.labelSmall,
-                            ),
-                            TextAmountTax.amount(
-                              amount: powerbill.ivaAmount,
-                              style: context.textTheme.labelSmall,
-                            ),
-                          ],
-                        ),
-                      );
-                    },
+                ),
+                SliverList.separated(
+                  itemCount: _powerbills.length,
+                  separatorBuilder: (context, index) => Divider(
+                    color: context.colorScheme.outline,
+                    endIndent: context.width * .05,
+                    indent: context.width * .05,
                   ),
-                ],
+                  itemBuilder: (sContext, index) {
+                    final powerbill = _powerbills[index];
+                    return PlatformTile(
+                      title: TimePeriod.period(
+                        from: powerbill.start.toLocale(isUtc: true),
+                        to: powerbill.end.toLocale(isUtc: true),
+                        style: context.textTheme.labelSmall,
+                      ),
+                      trailing: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        spacing: 5,
+                        children: [
+                          TextAmountNoTax.amount(
+                            amount: powerbill.amount,
+                            style: context.textTheme.labelSmall,
+                          ),
+                          TextAmountTax.amount(
+                            amount: powerbill.ivaAmount,
+                            style: context.textTheme.labelSmall,
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ],
       ),
     );
   }

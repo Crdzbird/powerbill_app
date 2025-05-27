@@ -35,17 +35,16 @@ class _ThemeListViewState extends State<ThemeListView> {
   Widget build(BuildContext context) {
     return SliverList.separated(
       itemCount: widget._themes.length,
-      separatorBuilder: (_, __) => const SizedBox(height: 10),
+      separatorBuilder: (_, _) => const SizedBox(height: 10),
       itemBuilder: (sContext, index) {
         return PlatformTile(
           title: Text(
             widget._themes[index].toIntl(sContext),
             style: context.textTheme.titleMedium,
           ),
-          trailing:
-              selectedIndex == index
-                  ? const Icon(Icons.check)
-                  : const SizedBox.shrink(),
+          trailing: selectedIndex == index
+              ? const Icon(Icons.check)
+              : const SizedBox.shrink(),
           onTap: () {
             setState(() => selectedIndex = index);
             widget._onThemeSelected?.call(widget._themes[index]);

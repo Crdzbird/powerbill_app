@@ -38,7 +38,6 @@ extension BirdyLoggerExtension on Object {
         return '$file:$lineNum';
       }
     } catch (_) {
-      // Ignore errors in extracting caller info
       return '';
     }
     return '';

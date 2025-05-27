@@ -43,10 +43,9 @@ class _FontListViewState extends State<FontListView> {
               fontFamily: widget._fonts[index].font,
             ),
           ),
-          trailing:
-              selectedIndex == index
-                  ? const Icon(Icons.check)
-                  : const SizedBox.shrink(),
+          trailing: selectedIndex == index
+              ? const Icon(Icons.check)
+              : const SizedBox.shrink(),
           onTap: () {
             setState(() => selectedIndex = index);
             widget._onFontSelected?.call(widget._fonts[index]);

@@ -1,0 +1,12 @@
+name: birdy_logger
+description: A Very Good Project created by Very Good CLI.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.8.0
+resolution: workspace
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

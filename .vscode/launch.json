@@ -61,7 +61,6 @@
         "appIdMacos=1:992422193970:ios:c8f07a30ee6dd3f0c9c52b",
         "--dart-define",
         "appIdWindows=1:992422193970:web:9df121f1244461d4c9c52b",
-
         "--target",
         "lib/main_development.dart"
       ]

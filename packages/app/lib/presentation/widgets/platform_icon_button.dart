@@ -2,8 +2,8 @@ import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-class IconButtonWidget extends StatelessWidget {
-  const IconButtonWidget({
+class PlatformIconButton extends StatelessWidget {
+  const PlatformIconButton({
     required Widget child,
     VoidCallback? onPressed,
     super.key,
@@ -52,10 +52,9 @@ class IconButtonWidget extends StatelessWidget {
           onPressed: (_loading || !_enabled) ? null : _onPressed,
           borderRadius: _borderRadius,
           color: _backgroundColor,
-          child:
-              _loading
-                  ? const CircularProgressIndicator.adaptive()
-                  : Semantics(button: true, label: _tooltip, child: _child),
+          child: _loading
+              ? const CircularProgressIndicator.adaptive()
+              : Semantics(button: true, label: _tooltip, child: _child),
         ),
       );
     }
@@ -67,22 +66,19 @@ class IconButtonWidget extends StatelessWidget {
       tooltip: _tooltip,
       style: context.theme.iconButtonTheme.style?.copyWith(
         elevation: WidgetStatePropertyAll(_elevation),
-        foregroundColor:
-            _backgroundColor != null
-                ? WidgetStateProperty.all(_backgroundColor)
-                : null,
-        fixedSize:
-            _width != null && _height == null
-                ? WidgetStateProperty.all(Size.fromWidth(_width))
-                : _width == null && _height != null
-                ? WidgetStateProperty.all(Size.fromHeight(_height))
-                : _width != null && _height != null
-                ? WidgetStateProperty.all(Size(_width, _height))
-                : null,
-        padding:
-            _padding != null
-                ? WidgetStateProperty.all(_padding)
-                : WidgetStateProperty.all(EdgeInsets.zero),
+        foregroundColor: _backgroundColor != null
+            ? WidgetStateProperty.all(_backgroundColor)
+            : null,
+        fixedSize: _width != null && _height == null
+            ? WidgetStateProperty.all(Size.fromWidth(_width))
+            : _width == null && _height != null
+            ? WidgetStateProperty.all(Size.fromHeight(_height))
+            : _width != null && _height != null
+            ? WidgetStateProperty.all(Size(_width, _height))
+            : null,
+        padding: _padding != null
+            ? WidgetStateProperty.all(_padding)
+            : WidgetStateProperty.all(EdgeInsets.zero),
         shape: WidgetStateProperty.all(
           RoundedRectangleBorder(borderRadius: _borderRadius),
         ),

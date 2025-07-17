@@ -4,6 +4,8 @@ import 'dart:ui';
 import 'package:app/models/extensions/color_scheme_extension.dart';
 import 'package:app/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
 import 'package:app/presentation/settings/cubit/font/font_cubit.dart';
+import 'package:app/presentation/widgets/platform_outline_button.dart';
+import 'package:app/presentation/widgets/platform_text_button.dart';
 import 'package:extensive_extensions/extensive_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
@@ -32,15 +34,16 @@ extension BuildContextExtension on BuildContext {
 
   FlutterView get view => View.of(this);
 
-  List<Locale> get deviceLocales =>
-      WidgetsBinding.instance.platformDispatcher.locales
-          .where((locale) => locale.languageCode.isNotEmpty)
-          .toList();
+  List<Locale> get deviceLocales => WidgetsBinding
+      .instance
+      .platformDispatcher
+      .locales
+      .where((locale) => locale.languageCode.isNotEmpty)
+      .toList();
 
-  TextSelectionControls get textSelectionControls =>
-      isApple
-          ? CupertinoTextSelectionControls()
-          : MaterialTextSelectionControls();
+  TextSelectionControls get textSelectionControls => isApple
+      ? CupertinoTextSelectionControls()
+      : MaterialTextSelectionControls();
 
   MaterialLocalizations get materialLocalizations =>
       MaterialLocalizations.of(this);
@@ -74,12 +77,11 @@ extension BuildContextExtension on BuildContext {
       cupertinoOverrideTheme: const NoDefaultCupertinoThemeData(
         brightness: Brightness.light,
       ),
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: Colors.blue,
-      ).colorBlindnessColorScheme(
-        select((DaltonismCubit cubit) => cubit.state),
-        seed: Colors.blue,
-      ),
+      colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue)
+          .colorBlindnessColorScheme(
+            select((DaltonismCubit cubit) => cubit.state),
+            seed: Colors.blue,
+          ),
     ),
     ThemeData(
       pageTransitionsTheme: const PageTransitionsTheme(
@@ -100,13 +102,14 @@ extension BuildContextExtension on BuildContext {
       fontFamily: select((FontCubit cubit) => cubit.state).font,
       fontFamilyFallback: FontEnum.fonts,
       brightness: Brightness.dark,
-      colorScheme: ColorScheme.fromSeed(
-        brightness: Brightness.dark,
-        seedColor: Colors.blue,
-      ).colorBlindnessColorScheme(
-        select((DaltonismCubit cubit) => cubit.state),
-        seed: Colors.blue,
-      ),
+      colorScheme:
+          ColorScheme.fromSeed(
+            brightness: Brightness.dark,
+            seedColor: Colors.blue,
+          ).colorBlindnessColorScheme(
+            select((DaltonismCubit cubit) => cubit.state),
+            seed: Colors.blue,
+          ),
     ),
   );
 
@@ -137,14 +140,13 @@ extension BuildContextExtension on BuildContext {
         barrierDismissible: canPop,
         builder: (bContext) {
           return PopScope(
-            onPopInvokedWithResult:
-                (didPop, result) => _keys.remove(key.toStringHashCode),
+            onPopInvokedWithResult: (didPop, result) =>
+                _keys.remove(key.toStringHashCode),
             canPop: canPop,
             child: Container(
-              height:
-                  bContext.isPortrait
-                      ? bContext.height * .25
-                      : bContext.height * .4,
+              height: bContext.isPortrait
+                  ? bContext.height * .25
+                  : bContext.height * .4,
               width: bContext.width,
               decoration: BoxDecoration(
                 color: bContext.colorScheme.surface,
@@ -176,18 +178,17 @@ extension BuildContextExtension on BuildContext {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           const Spacer(),
-                          CupertinoButton(
-                            onPressed:
-                                selectedDate == DateTime.now()
-                                    ? null
-                                    : () {
-                                      Navigator.of(
-                                        stateContext,
-                                      ).pop(selectedDate);
-                                    },
+                          PlatformOutlinedButton(
+                            onPressed: selectedDate == DateTime.now()
+                                ? null
+                                : () {
+                                    Navigator.of(
+                                      stateContext,
+                                    ).pop(selectedDate);
+                                  },
                             child: Text(materialLocalizations.okButtonLabel),
                           ),
-                          CupertinoButton(
+                          PlatformTextButton(
                             onPressed: Navigator.of(stateContext).pop,
                             child: Text(
                               materialLocalizations.cancelButtonLabel,
@@ -217,8 +218,8 @@ extension BuildContextExtension on BuildContext {
       },
       builder: (_, child) {
         return PopScope(
-          onPopInvokedWithResult:
-              (didPop, result) => _keys.remove(key.toStringHashCode),
+          onPopInvokedWithResult: (didPop, result) =>
+              _keys.remove(key.toStringHashCode),
           canPop: canPop,
           child: child ?? const SizedBox.shrink(),
         );
@@ -261,8 +262,8 @@ extension BuildContextExtension on BuildContext {
       clipBehavior: Clip.antiAliasWithSaveLayer,
       builder: (_) {
         return PopScope(
-          onPopInvokedWithResult:
-              (didPop, result) => _keys.remove(key.toStringHashCode),
+          onPopInvokedWithResult: (didPop, result) =>
+              _keys.remove(key.toStringHashCode),
           canPop: canPop,
           child: SafeArea(top: false, child: child),
         );

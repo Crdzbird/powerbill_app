@@ -2,6 +2,7 @@ import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/l10n/l10n.dart';
 import 'package:app/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
 import 'package:app/presentation/settings/cubit/daltonism/widget/daltonism_listview.dart';
+import 'package:app/presentation/widgets/platform_outline_button.dart';
 import 'package:app/presentation/widgets/platform_sliver_appbar.dart';
 import 'package:daltonism/daltonism.dart';
 import 'package:flutter/material.dart';
@@ -34,22 +35,19 @@ class _DaltonismBottomSheetState extends State<DaltonismBottomSheet> {
               DaltonismListView(
                 daltonismEnum: DaltonismEnum.values,
                 current: context.select((DaltonismCubit cubit) => cubit.state),
-                onBlindnessSelected:
-                    (value) => setState(() => currentSelection = value),
+                onBlindnessSelected: (value) =>
+                    setState(() => currentSelection = value),
               ),
             ],
           ),
         ),
-        OutlinedButton(
-          onPressed:
-              currentSelection != null
-                  ? () {
-                    context.read<DaltonismCubit>().change(
-                      currentSelection?.type,
-                    );
-                    setState(() => currentSelection = null);
-                  }
-                  : null,
+        PlatformOutlinedButton(
+          onPressed: currentSelection != null
+              ? () {
+                  context.read<DaltonismCubit>().change(currentSelection?.type);
+                  setState(() => currentSelection = null);
+                }
+              : null,
           child: Text(context.l10n.changeColorBlindness),
         ),
       ],

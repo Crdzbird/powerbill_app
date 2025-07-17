@@ -2,6 +2,8 @@ import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/l10n/l10n.dart';
 import 'package:app/presentation/settings/cubit/gdpr/gdpr_cubit.dart';
 import 'package:app/presentation/widgets/html/webview_builder.dart';
+import 'package:app/presentation/widgets/platform_elevated_button.dart';
+import 'package:app/presentation/widgets/platform_text_button.dart';
 import 'package:dart_envs/dart_envs.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -22,24 +24,22 @@ class GdprView extends StatelessWidget {
         url: '${DartEnvs().baseUrl}${EndpointsEnum.gdpr.path}',
       ),
       persistentFooterButtons: [
-        ElevatedButton(
-          onPressed:
-              gdprStatus
-                  ? null
-                  : () {
-                    context.read<GdprCubit>().enableGdpr();
-                    Navigator.pop(context);
-                  },
+        PlatformElevatedButton(
+          onPressed: gdprStatus
+              ? null
+              : () {
+                  context.read<GdprCubit>().enableGdpr();
+                  Navigator.pop(context);
+                },
           child: Text(context.l10n.accept, style: context.textTheme.bodyMedium),
         ),
-        TextButton(
-          onPressed:
-              gdprStatus
-                  ? () {
-                    context.read<GdprCubit>().disableGdpr();
-                    Navigator.pop(context);
-                  }
-                  : null,
+        PlatformTextButton(
+          onPressed: gdprStatus
+              ? () {
+                  context.read<GdprCubit>().disableGdpr();
+                  Navigator.pop(context);
+                }
+              : null,
           child: Text(
             context.l10n.decline,
             style: context.textTheme.bodyMedium,

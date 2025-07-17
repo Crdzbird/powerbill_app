@@ -2,6 +2,7 @@ import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/l10n/l10n.dart';
 import 'package:app/presentation/settings/cubit/theme/theme_cubit.dart';
 import 'package:app/presentation/settings/widgets/theme/theme_listview.dart';
+import 'package:app/presentation/widgets/platform_outline_button.dart';
 import 'package:app/presentation/widgets/platform_sliver_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -37,22 +38,21 @@ class _ThemeBottomSheetState extends State<ThemeBottomSheet> {
                   ThemeListView(
                     themes: ThemeEnum.values,
                     selectedTheme: theme,
-                    onThemeSelected:
-                        (value) => setState(() => currentSelection = value),
+                    onThemeSelected: (value) =>
+                        setState(() => currentSelection = value),
                   ),
                 ],
               ),
             ),
-            OutlinedButton(
-              onPressed:
-                  currentSelection != null
-                      ? () {
-                        bContext.read<ThemeCubit>().changeTheme(
-                          currentSelection?.theme,
-                        );
-                        setState(() => currentSelection = null);
-                      }
-                      : null,
+            PlatformOutlinedButton(
+              onPressed: currentSelection != null
+                  ? () {
+                      bContext.read<ThemeCubit>().changeTheme(
+                        currentSelection?.theme,
+                      );
+                      setState(() => currentSelection = null);
+                    }
+                  : null,
               child: Text(bContext.l10n.changeTheme),
             ),
           ],

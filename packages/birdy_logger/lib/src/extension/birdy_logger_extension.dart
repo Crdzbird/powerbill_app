@@ -4,8 +4,8 @@ import 'dart:io';
 import 'package:birdy_logger/src/enum/log_enum.dart';
 
 extension BirdyLoggerExtension on Object {
-  void blog(
-    bool isDebug, {
+  void blog({
+    bool isDebug = true,
     String tag = 'APP',
     LogEnum level = LogEnum.debug,
     bool enableColors = true,

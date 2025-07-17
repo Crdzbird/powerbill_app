@@ -2,9 +2,9 @@ import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart'
 import 'package:app/presentation/dashboard/view/responsive/responsive_dashboard.dart';
 import 'package:app/presentation/dashboard/widget_builder/date_builder.dart';
 import 'package:app/presentation/dashboard/widgets/date_timer.dart';
-import 'package:app/presentation/dashboard/widgets/icon_button.dart';
 import 'package:app/presentation/l10n/l10n.dart';
 import 'package:app/presentation/router/powerbill_screen_enum.dart';
+import 'package:app/presentation/widgets/platform_icon_button.dart';
 import 'package:extensive_extensions/extensive_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,27 +17,25 @@ class DashboardView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButtonWidget(
+        leading: PlatformIconButton(
           tooltip: context.l10n.update,
           child: const Icon(Icons.refresh),
-          onPressed:
-              () => context.read<PowerbillCubit>().fetchPowerbills(
-                DateTime.now().toUtcNoTime(),
-                refresh: true,
-              ),
+          onPressed: () => context.read<PowerbillCubit>().fetchPowerbills(
+            DateTime.now().toUtcNoTime(),
+            refresh: true,
+          ),
         ),
         centerTitle: true,
         flexibleSpace: Align(
           alignment: AlignmentDirectional.bottomCenter,
           child: DateTimer(
-            onTick:
-                (current) =>
-                    context.read<PowerbillCubit>().checkCurrentTariff(current),
+            onTick: (current) =>
+                context.read<PowerbillCubit>().checkCurrentTariff(current),
           ),
         ),
         title: const DateBuilder(),
         actions: [
-          IconButtonWidget(
+          PlatformIconButton(
             tooltip: context.l10n.settings,
             child: const Icon(Icons.settings),
             onPressed: () => context.go(PowerbillScreenEnum.settings.path),

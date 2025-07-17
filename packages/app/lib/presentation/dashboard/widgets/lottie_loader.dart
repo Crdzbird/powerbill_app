@@ -1,5 +1,6 @@
 import 'package:app/models/enums/lottie_enum.dart';
 import 'package:app/models/extensions/build_context_extension.dart';
+import 'package:app/presentation/widgets/platform_icon_button.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 
@@ -33,10 +34,10 @@ class LoattieLoader extends StatelessWidget {
   final String? _label;
 
   @override
-  Widget build(BuildContext context) => IconButton(
+  Widget build(BuildContext context) => PlatformIconButton(
     onPressed: _onPressed,
     tooltip: _label,
-    icon: Lottie.asset(
+    child: Lottie.asset(
       _lottieEnum.path,
       height: _height,
       width: _width,

@@ -2,6 +2,7 @@ import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/l10n/l10n.dart';
 import 'package:app/presentation/settings/cubit/font/font_cubit.dart';
 import 'package:app/presentation/settings/cubit/font/widget/font_listview.dart';
+import 'package:app/presentation/widgets/platform_outline_button.dart';
 import 'package:app/presentation/widgets/platform_sliver_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -34,22 +35,19 @@ class _FontBottomSheetState extends State<FontBottomSheet> {
               FontListView(
                 fonts: FontEnum.values,
                 selectedFont: context.select((FontCubit cubit) => cubit.state),
-                onFontSelected:
-                    (value) => setState(() => currentSelection = value),
+                onFontSelected: (value) =>
+                    setState(() => currentSelection = value),
               ),
             ],
           ),
         ),
-        OutlinedButton(
-          onPressed:
-              currentSelection != null
-                  ? () {
-                    context.read<FontCubit>().changeFont(
-                      currentSelection?.font,
-                    );
-                    setState(() => currentSelection = null);
-                  }
-                  : null,
+        PlatformOutlinedButton(
+          onPressed: currentSelection != null
+              ? () {
+                  context.read<FontCubit>().changeFont(currentSelection?.font);
+                  setState(() => currentSelection = null);
+                }
+              : null,
           child: Text(context.l10n.changeFont),
         ),
       ],

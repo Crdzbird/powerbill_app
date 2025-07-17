@@ -5,6 +5,7 @@ import 'package:app/models/extensions/localization_enum_list_extension.dart';
 import 'package:app/presentation/l10n/l10n.dart';
 import 'package:app/presentation/settings/cubit/language/language_cubit.dart';
 import 'package:app/presentation/settings/widgets/language/language_listview.dart';
+import 'package:app/presentation/widgets/platform_outline_button.dart';
 import 'package:app/presentation/widgets/platform_sliver_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -37,22 +38,21 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
               LanguageListViewWidget(
                 languages: context.deviceLocales.toLocaleEnumList.noDuplicates,
                 selectedLanguage: context.locale.toLocaleEnum,
-                onLanguageSelected:
-                    (value) => setState(() => curentSelection = value),
+                onLanguageSelected: (value) =>
+                    setState(() => curentSelection = value),
               ),
             ],
           ),
         ),
-        OutlinedButton(
-          onPressed:
-              curentSelection != null
-                  ? () {
-                    context.read<LanguageCubit>().changeLanguage(
-                      curentSelection!.locale.$1,
-                    );
-                    setState(() => curentSelection = null);
-                  }
-                  : null,
+        PlatformOutlinedButton(
+          onPressed: curentSelection != null
+              ? () {
+                  context.read<LanguageCubit>().changeLanguage(
+                    curentSelection!.locale.$1,
+                  );
+                  setState(() => curentSelection = null);
+                }
+              : null,
           child: Text(context.l10n.changeLanguage),
         ),
       ],

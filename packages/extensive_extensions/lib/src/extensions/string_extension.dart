@@ -79,10 +79,9 @@ extension StringExtension on String {
     });
 
     // make sure no extra path params slipped through
-    final expectedKeys =
-        RegExp(
-          r'\{(\w+)\}',
-        ).allMatches(this).map((m) => m.group(1)).whereType<String>().toSet();
+    final expectedKeys = RegExp(
+      r'\{(\w+)\}',
+    ).allMatches(this).map((m) => m.group(1)).whereType<String>().toSet();
     final extras = pathParams.keys.toSet().difference(expectedKeys);
     if (extras.isNotEmpty) {
       throw ArgumentError('Unexpected path params: $extras');

@@ -9,7 +9,7 @@ resolution: workspace
 
 dependencies:
   extensive_extensions: ^0.1.0
-  flutter_local_notifications: ^19.3.0
+  flutter_local_notifications: ^19.3.1
   local_preferences: ^0.1.0
 
 dev_dependencies:

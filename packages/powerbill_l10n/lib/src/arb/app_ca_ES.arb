@@ -279,5 +279,7 @@
     "compareExplainer": "La tarifa regulada (PVPC) és la que paga la majoria de les llars. El mercat majorista és el que es paga als generadors: es mou més i pot baixar de zero quan hi ha molta producció solar.",
     "retry": "Torna-ho a provar",
     "badRequest": "La sol·licitud no era vàlida.",
-    "somethingWentWrong": "No s'ha pogut contactar amb el servei de preus."
+    "somethingWentWrong": "No s'ha pogut contactar amb el servei de preus.",
+    "liquidGlass": "Barres translúcides",
+    "descriptionLiquidGlass": "Desenfoca el que hi ha darrere de la barra de navegació. Es desactiva sola si fas servir Reduir transparència o Augmentar contrast."
 }

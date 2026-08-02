@@ -3,6 +3,7 @@ import 'package:app/presentation/dashboard/timer/local_timer.dart';
 import 'package:app/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
 import 'package:app/presentation/settings/cubit/font/font_cubit.dart';
 import 'package:app/presentation/settings/cubit/gdpr/gdpr_cubit.dart';
+import 'package:app/presentation/settings/cubit/glass/glass_cubit.dart';
 import 'package:app/presentation/settings/cubit/language/language_cubit.dart';
 import 'package:app/presentation/settings/cubit/onesignal/onesignal_cubit.dart';
 import 'package:app/presentation/settings/cubit/theme/theme_cubit.dart';
@@ -113,6 +114,8 @@ class AppScreen extends StatelessWidget {
           BlocProvider.value(value: _daltonismCubit),
           BlocProvider.value(value: _onesignalCubit),
           BlocProvider.value(value: _gdprCubit),
+          // Built here rather than threaded through all three entrypoints.
+          BlocProvider(create: (_) => GlassCubit(_preferencesDatasource)),
         ],
         child: AppView(),
       ),

@@ -578,6 +578,13 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get system => 'Система';
+
+  @override
+  String get liquidGlass => 'Напівпрозорі панелі';
+
+  @override
+  String get descriptionLiquidGlass =>
+      'Розмиває те, що за панеллю навігації. Вимикається саме, якщо увімкнено «Зменшення прозорості» або «Збільшення контрасту».';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -1154,4 +1161,11 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get system => 'Системна';
+
+  @override
+  String get liquidGlass => 'Напівпрозорі панелі';
+
+  @override
+  String get descriptionLiquidGlass =>
+      'Розмиває те, що за панеллю навігації. Вимикається саме, якщо увімкнено «Зменшення прозорості» або «Збільшення контрасту».';
 }

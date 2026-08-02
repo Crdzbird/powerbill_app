@@ -580,6 +580,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get system => 'System';
+
+  @override
+  String get liquidGlass => 'Translucent bars';
+
+  @override
+  String get descriptionLiquidGlass =>
+      'Blurs what is behind the navigation bar. Turns itself off when you use Reduce Transparency or Increase Contrast.';
 }
 
 /// The translations for English (`en_EN`).
@@ -1158,6 +1165,13 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get system => 'System';
+
+  @override
+  String get liquidGlass => 'Translucent bars';
+
+  @override
+  String get descriptionLiquidGlass =>
+      'Blurs what is behind the navigation bar. Turns itself off when you use Reduce Transparency or Increase Contrast.';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -1736,4 +1750,11 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get system => 'System';
+
+  @override
+  String get liquidGlass => 'Translucent bars';
+
+  @override
+  String get descriptionLiquidGlass =>
+      'Blurs what is behind the navigation bar. Turns itself off when you use Reduce Transparency or Increase Contrast.';
 }

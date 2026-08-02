@@ -577,6 +577,13 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get system => 'System';
+
+  @override
+  String get liquidGlass => 'Półprzezroczyste paski';
+
+  @override
+  String get descriptionLiquidGlass =>
+      'Rozmywa to, co znajduje się za paskiem nawigacji. Wyłącza się samo, gdy używasz Ogranicz przezroczystość lub Zwiększ kontrast.';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -1152,4 +1159,11 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get system => 'System';
+
+  @override
+  String get liquidGlass => 'Półprzezroczyste paski';
+
+  @override
+  String get descriptionLiquidGlass =>
+      'Rozmywa to, co znajduje się za paskiem nawigacji. Wyłącza się samo, gdy używasz Ogranicz przezroczystość lub Zwiększ kontrast.';
 }

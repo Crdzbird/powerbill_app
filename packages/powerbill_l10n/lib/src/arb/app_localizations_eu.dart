@@ -579,6 +579,13 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get system => 'Sistema';
+
+  @override
+  String get liquidGlass => 'Barra zeharrargiak';
+
+  @override
+  String get descriptionLiquidGlass =>
+      'Nabigazio-barraren atzean dagoena lausotzen du. Gardentasuna murriztu edo kontrastea handitu erabiltzen baduzu, bere kabuz itzaltzen da.';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -1156,4 +1163,11 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get system => 'Sistema';
+
+  @override
+  String get liquidGlass => 'Barra zeharrargiak';
+
+  @override
+  String get descriptionLiquidGlass =>
+      'Nabigazio-barraren atzean dagoena lausotzen du. Gardentasuna murriztu edo kontrastea handitu erabiltzen baduzu, bere kabuz itzaltzen da.';
 }

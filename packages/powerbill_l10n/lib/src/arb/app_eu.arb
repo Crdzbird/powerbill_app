@@ -279,5 +279,7 @@
     "compareExplainer": "Tarifa arautua (PVPC) da etxe gehienek ordaintzen dutena. Handizkako merkatua sortzaileei ordaintzen zaiena da: gehiago mugitzen da eta zerotik behera jaits daiteke eguzki-ekoizpena handia denean.",
     "retry": "Saiatu berriro",
     "badRequest": "Eskaera ez zen baliozkoa.",
-    "somethingWentWrong": "Ezin izan da prezio-zerbitzura iritsi."
+    "somethingWentWrong": "Ezin izan da prezio-zerbitzura iritsi.",
+    "liquidGlass": "Barra zeharrargiak",
+    "descriptionLiquidGlass": "Nabigazio-barraren atzean dagoena lausotzen du. Gardentasuna murriztu edo kontrastea handitu erabiltzen baduzu, bere kabuz itzaltzen da."
 }

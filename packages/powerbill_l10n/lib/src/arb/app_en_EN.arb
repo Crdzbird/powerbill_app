@@ -93,9 +93,9 @@
             }
         }
     },
-    "authors": "\u00A9 2025 PowerBill. All rights reserved.",
+    "authors": "© 2025 PowerBill. All rights reserved.",
     "detailBrief": "PowerBill is a powerful tool for managing and analyzing your energy consumption. It provides detailed insights into your energy usage patterns, helping you make informed decisions about your energy consumption.",
-    "language":"Language",
+    "language": "Language",
     "@language": {
         "description": "The language message"
     },
@@ -239,32 +239,84 @@
     "waterHeater": "Water heater",
     "electricCar": "Electric car",
     "recommendedSlot": "Start at {start}",
-    "@recommendedSlot": {"description": "Recommended window start", "placeholders": {"start": {"type": "String"}}},
+    "@recommendedSlot": {
+        "description": "Recommended window start",
+        "placeholders": {
+            "start": {
+                "type": "String"
+            }
+        }
+    },
     "slotRange": "{start} to {end}",
-    "@slotRange": {"description": "Window range", "placeholders": {"start": {"type": "String"}, "end": {"type": "String"}}},
+    "@slotRange": {
+        "description": "Window range",
+        "placeholders": {
+            "start": {
+                "type": "String"
+            },
+            "end": {
+                "type": "String"
+            }
+        }
+    },
     "durationHours": "{hours}h",
-    "@durationHours": {"description": "Window length in hours", "placeholders": {"hours": {"type": "String"}}},
+    "@durationHours": {
+        "description": "Window length in hours",
+        "placeholders": {
+            "hours": {
+                "type": "String"
+            }
+        }
+    },
     "estimatedCost": "About {cost} EUR",
-    "@estimatedCost": {"description": "Estimated run cost", "placeholders": {"cost": {"type": "String"}}},
+    "@estimatedCost": {
+        "description": "Estimated run cost",
+        "placeholders": {
+            "cost": {
+                "type": "String"
+            }
+        }
+    },
     "assumesPower": "Estimate, assuming about {watts} W",
-    "@assumesPower": {"description": "Power assumption behind the estimate", "placeholders": {"watts": {"type": "String"}}},
+    "@assumesPower": {
+        "description": "Power assumption behind the estimate",
+        "placeholders": {
+            "watts": {
+                "type": "String"
+            }
+        }
+    },
     "savingVersusWorst": "Saves about {amount} EUR against the priciest slot",
-    "@savingVersusWorst": {"description": "Saving against the worst window", "placeholders": {"amount": {"type": "String"}}},
+    "@savingVersusWorst": {
+        "description": "Saving against the worst window",
+        "placeholders": {
+            "amount": {
+                "type": "String"
+            }
+        }
+    },
     "otherGoodSlots": "Other good times",
     "tomorrowBadge": "Tomorrow",
     "paidToUse": "Price goes negative in this window",
-    "noWindowAvailable": "Not enough published hours left today for this one. Try a shorter load, or check back once tomorrow\u2019s prices arrive.",
+    "noWindowAvailable": "Not enough published hours left today for this one. Try a shorter load, or check back once tomorrow’s prices arrive.",
     "noPricesYet": "No prices cached yet. Reconnect and refresh.",
     "averagePriceLabel": "Average",
     "cheapestLabel": "Cheapest",
     "dearestLabel": "Priciest",
     "intervalsPublished": "{count} intervals",
-    "@intervalsPublished": {"description": "How many intervals a source published", "placeholders": {"count": {"type": "int"}}},
+    "@intervalsPublished": {
+        "description": "How many intervals a source published",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
     "regulatedTariff": "Regulated",
     "wholesaleMarket": "Wholesale",
     "defaultSourceBadge": "Default",
     "noDataPublished": "Nothing published for this day",
-    "compareExplainer": "The regulated tariff (PVPC) is what most homes pay. The wholesale market is what generators are paid \u2014 it moves further, and can go below zero when solar output is high.",
+    "compareExplainer": "The regulated tariff (PVPC) is what most homes pay. The wholesale market is what generators are paid — it moves further, and can go below zero when solar output is high.",
     "retry": "Retry",
     "badRequest": "That request was not valid.",
     "somethingWentWrong": "Could not reach the price service.",
@@ -278,7 +330,7 @@
                 "optionalParameters": {
                     "decimalDigits": 2,
                     "name": "EUR",
-                    "symbol": "\u20AC",
+                    "symbol": "€",
                     "customPattern": "¤#0.00"
                 }
             }
@@ -286,5 +338,7 @@
     },
     "light": "Light",
     "dark": "Dark",
-    "system": "System"
+    "system": "System",
+    "liquidGlass": "Translucent bars",
+    "descriptionLiquidGlass": "Blurs what is behind the navigation bar. Turns itself off when you use Reduce Transparency or Increase Contrast."
 }

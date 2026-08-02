@@ -5,6 +5,7 @@ import 'package:app/presentation/settings/cubit/daltonism/widget/daltonism_chip.
 import 'package:app/presentation/settings/cubit/font/widget/font_bottomsheet.dart';
 import 'package:app/presentation/settings/cubit/font/widget/font_chip.dart';
 import 'package:app/presentation/settings/widgets/gdpr/gdpr_builder.dart';
+import 'package:app/presentation/settings/widgets/glass/glass_tile.dart';
 import 'package:app/presentation/settings/widgets/language/language_bottomsheet.dart';
 import 'package:app/presentation/settings/widgets/language/language_chip.dart';
 import 'package:app/presentation/settings/widgets/license_tile.dart';
@@ -100,6 +101,7 @@ class SettingsScreen extends StatelessWidget {
                           ),
                     ),
                   ),
+                  const SliverToBoxAdapter(child: GlassTile()),
                   const SliverToBoxAdapter(child: OnesignalBuilder()),
                   const SliverToBoxAdapter(child: GdprBuilder()),
                 ],

@@ -2,6 +2,7 @@ import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/app/utils/locale_resolution.dart';
 import 'package:app/presentation/app/utils/platform_scroll_behavior.dart';
 import 'package:app/presentation/router/powerbill_router.dart';
+import 'package:app/presentation/settings/cubit/glass/glass_cubit.dart';
 import 'package:app/presentation/settings/cubit/language/language_cubit.dart';
 import 'package:app/presentation/settings/cubit/theme/theme_cubit.dart';
 import 'package:dart_envs/dart_envs.dart';
@@ -9,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
+import 'package:powerbill_ui/powerbill_ui.dart';
 
 class AppView extends StatelessWidget {
   AppView({super.key, GoRouter? router})
@@ -31,6 +33,12 @@ class AppView extends StatelessWidget {
       locale: context.select<LanguageCubit, Locale>((cubit) => cubit.state),
       scrollBehavior: PlatformScrollBehavior(),
       routerConfig: pbRouter,
+      // Inside MaterialApp, so the scope can read the theme it
+      // needs to know which platform this is.
+      builder: (bContext, child) => GlassScope(
+        enabled: bContext.select<GlassCubit, bool>((c) => c.state),
+        child: child ?? const SizedBox.shrink(),
+      ),
     );
   }
 }

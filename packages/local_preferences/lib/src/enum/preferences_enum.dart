@@ -4,7 +4,8 @@ enum PreferencesEnum {
   font('font'),
   color('color'),
   dynamicNotification('dynamicNotification'),
-  colorBlindness('colorBlindness');
+  colorBlindness('colorBlindness'),
+  liquidGlass('liquidGlass');
 
   const PreferencesEnum(this.cachedName);
 

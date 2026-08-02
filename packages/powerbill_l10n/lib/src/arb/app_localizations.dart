@@ -1126,6 +1126,18 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'System'**
   String get system;
+
+  /// No description provided for @liquidGlass.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Translucent bars'**
+  String get liquidGlass;
+
+  /// No description provided for @descriptionLiquidGlass.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Blurs what is behind the navigation bar. Turns itself off when you use Reduce Transparency or Increase Contrast.'**
+  String get descriptionLiquidGlass;
 }
 
 class _AppLocalizationsDelegate

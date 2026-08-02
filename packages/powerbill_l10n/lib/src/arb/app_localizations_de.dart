@@ -581,6 +581,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get system => 'System';
+
+  @override
+  String get liquidGlass => 'Transparente Leisten';
+
+  @override
+  String get descriptionLiquidGlass =>
+      'Weichzeichnet, was hinter der Navigationsleiste liegt. Schaltet sich selbst ab, wenn Sie Transparenz reduzieren oder Kontrast erhöhen verwenden.';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -1160,4 +1167,11 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get system => 'System';
+
+  @override
+  String get liquidGlass => 'Transparente Leisten';
+
+  @override
+  String get descriptionLiquidGlass =>
+      'Weichzeichnet, was hinter der Navigationsleiste liegt. Schaltet sich selbst ab, wenn Sie Transparenz reduzieren oder Kontrast erhöhen verwenden.';
 }

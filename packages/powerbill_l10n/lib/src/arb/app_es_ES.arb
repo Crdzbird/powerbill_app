@@ -279,5 +279,7 @@
     "compareExplainer": "La tarifa regulada (PVPC) es la que paga la mayoría de los hogares. El mercado mayorista es lo que se paga a los generadores: se mueve más y puede bajar de cero cuando hay mucha producción solar.",
     "retry": "Reintentar",
     "badRequest": "La solicitud no era válida.",
-    "somethingWentWrong": "No se ha podido contactar con el servicio de precios."
+    "somethingWentWrong": "No se ha podido contactar con el servicio de precios.",
+    "liquidGlass": "Barras translúcidas",
+    "descriptionLiquidGlass": "Desenfoca lo que hay detrás de la barra de navegación. Se desactiva sola si usa Reducir transparencia o Aumentar contraste."
 }

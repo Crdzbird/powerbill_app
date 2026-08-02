@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:decimal/decimal.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:local_isolate/local_isolate.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
 
 /// Serves canned responses and records what was asked for.
@@ -40,15 +41,21 @@ class _FakeAdapter implements HttpClientAdapter {
 
 ({PowerbillApiClient client, _FakeAdapter adapter}) _clientWith(
   int status,
-  Object? body,
-) {
+  Object? body, {
+  IsolateRunner isolate = const InlineIsolateRunner(),
+}) {
   final adapter = _FakeAdapter(status, body);
   final dio = Dio(BaseOptions(baseUrl: 'https://example.test'))
     ..httpClientAdapter = adapter;
-  return (client: PowerbillApiClient(dio: dio), adapter: adapter);
+  return (
+    client: PowerbillApiClient(dio: dio, isolate: isolate),
+    adapter: adapter,
+  );
 }
 
 void main() {
+  _offThreadDecoding();
+
   group('fetchPowerbills', () {
     test('unwraps the envelope and surfaces meta.source', () async {
       final setup = _clientWith(200, {
@@ -393,6 +400,93 @@ void main() {
 
       expect(error, isNull);
       expect(healthy, isFalse);
+    });
+  });
+}
+
+/// The list endpoints hand their decoding to a background isolate once the
+/// body is big enough. Everything the app trusts has to survive that copy —
+/// most of all the exact `Decimal`, which is the reason prices are strings on
+/// the wire in the first place.
+void _offThreadDecoding() {
+  group('decoding off the main isolate', () {
+    Map<String, Object?> row(int i, String amount) => {
+      'id': i,
+      'starts_at': '2026-08-02T00:00:00Z',
+      'ends_at': '2026-08-02T01:00:00Z',
+      'amount': amount,
+      'source': 'ree_pvpc',
+      'local_date': '2026-08-02',
+      'local_start_time': '00:00',
+      'local_end_time': '01:00',
+      'hour_label': '00-01h',
+      'cheapest': false,
+    };
+
+    test('returns the same rows the inline path would', () async {
+      final body = {
+        'data': [
+          for (var i = 0; i < 30; i++) row(i, '0.2066$i'),
+        ],
+        'meta': {'count': 30, 'timezone': 'Europe/Madrid', 'source': 'ree_pvpc'},
+      };
+
+      // threshold: 1 forces the hop regardless of how small the stub is.
+      final offThread = _clientWith(
+        200,
+        body,
+        isolate: const ComputeIsolateRunner(threshold: 1),
+      );
+      final inline = _clientWith(200, body);
+
+      final (offError, offResult) = await offThread.client.fetchPowerbills();
+      final (inError, inResult) = await inline.client.fetchPowerbills();
+
+      expect(offError, isNull);
+      expect(inError, isNull);
+      expect(offResult!.data, hasLength(30));
+      expect(
+        offResult.data.map((p) => p.amount),
+        inResult!.data.map((p) => p.amount),
+      );
+      expect(offResult.meta.source, inResult.meta.source);
+    });
+
+    test('an exact price is not rounded by the crossing', () async {
+      // A double would lose this. The whole point of keeping amount a String
+      // is that it never becomes one, isolate boundary included.
+      const exact = '-0.000123456789012345';
+      final setup = _clientWith(
+        200,
+        {
+          'data': [row(1, exact)],
+          'meta': {'count': 1, 'timezone': 'Europe/Madrid'},
+        },
+        isolate: const ComputeIsolateRunner(threshold: 1),
+      );
+
+      final (error, result) = await setup.client.fetchPowerbills();
+
+      expect(error, isNull);
+      expect(result!.data.single.amount, exact);
+      expect(result.data.single.value, Decimal.parse(exact));
+    });
+
+    test('a malformed body reports as malformed, not as a crash', () async {
+      final setup = _clientWith(
+        200,
+        {'not': 'an envelope'},
+        isolate: const ComputeIsolateRunner(threshold: 1),
+      );
+
+      final (error, result) = await setup.client.fetchPowerbills();
+
+      // The value here is that it comes back as a value at all: a body the
+      // isolate cannot make sense of must not surface as a crash on the
+      // other side of the boundary.
+      expect(result, isNull);
+      expect(error?.code, ApiErrorCode.unknown);
+      expect(error?.message, contains('envelope'));
     });
   });
 }

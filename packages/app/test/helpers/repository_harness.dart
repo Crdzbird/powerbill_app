@@ -3,8 +3,10 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:drift/native.dart';
+import 'package:local_isolate/local_isolate.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
+
 
 /// Serves canned JSON per request path, and records what was asked for.
 ///
@@ -58,7 +60,11 @@ class RepositoryHarness {
     final dio = Dio(BaseOptions(baseUrl: 'https://example.test'))
       ..httpClientAdapter = adapter;
     repository = PowerbillUsecase(
-      powerbillApiClient: PowerbillApiClient(dio: dio),
+      powerbillApiClient: PowerbillApiClient(
+        dio: dio,
+        // Inline, so a test never races a background isolate.
+        isolate: const InlineIsolateRunner(),
+      ),
       powerbillDao: database.powerbillDao,
     );
   }

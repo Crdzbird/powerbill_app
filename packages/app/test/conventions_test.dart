@@ -74,8 +74,8 @@ void main() {
     'packages/local_powerbill/lib/src/planner/price_window.dart': 165,
     'packages/powerbill_repository/lib/src/powerbill_repository.dart': 119,
     'packages/powerbill_repository/lib/src/powerbill_usecase.dart': 250,
-    'packages/remote_powerbill/lib/src/client/datasource/powerbill_api_client.dart': 272,
-    'packages/remote_powerbill/lib/src/client/datasource/powerbill_api_client_datasource.dart': 117,
+    'packages/remote_powerbill/lib/src/client/datasource/powerbill_api_client.dart': 283,
+    'packages/remote_powerbill/lib/src/client/datasource/powerbill_api_client_datasource.dart': 118,
     'packages/remote_powerbill/lib/src/models/api_error.dart': 155,
     'packages/remote_powerbill/lib/src/models/powerbill.dart': 271,
   };

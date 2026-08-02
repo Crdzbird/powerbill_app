@@ -3,13 +3,18 @@ part of 'powerbill_api_client_datasource.dart';
 /// HTTP client that fetches PowerBill data from the remote API.
 /// - [_dio] is the [Dio] instance used to make HTTP requests.
 class PowerbillApiClient extends PowerbillApiClientDatasource {
-  PowerbillApiClient({Dio? dio})
-    : _dio =
+  PowerbillApiClient({Dio? dio, IsolateRunner? isolate})
+    : _isolate = isolate ?? const ComputeIsolateRunner(),
+      _dio =
           dio ?? Dio(BaseOptions(baseUrl: DartEnvs().baseUrl))
             ..addLoggerInterceptor();
 
   /// The [Dio] instance used to make HTTP requests.
   final Dio _dio;
+
+  /// Decides whether turning a response into models is worth an isolate.
+  /// See [ComputeIsolateRunner] for the measurements behind its threshold.
+  final IsolateRunner _isolate;
 
   @override
   Future<(ApiError?, ApiEnvelope<List<Powerbill>>?)> fetchPowerbills({
@@ -30,7 +35,7 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
           'resolution': resolution?.wire,
         }),
       ),
-      Powerbill.fromMap,
+      decodePowerbills,
     );
   }
 
@@ -117,13 +122,13 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
       EndpointsEnum.priceCompare.path.buildUrl(
         queryParams: _query({'date': _day(date)}),
       ),
-      PriceStats.fromMap,
+      decodePriceStats,
     );
   }
 
   @override
   Future<(ApiError?, ApiEnvelope<List<PriceSource>>?)> fetchSources() {
-    return _getList(EndpointsEnum.sources.path, PriceSource.fromMap);
+    return _getList(EndpointsEnum.sources.path, decodePriceSources);
   }
 
   @override
@@ -206,13 +211,20 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   }
 
   /// Issues a GET whose envelope holds a JSON array.
+  ///
+  /// [decode] must be top-level — see `list_decoders.dart` — so it can run on
+  /// a background isolate when the body is big enough to be worth it.
   Future<(ApiError?, ApiEnvelope<List<T>>?)> _getList<T>(
     String url,
-    T Function(Map<String, dynamic>) itemBuilder,
+    ApiEnvelope<List<T>>? Function(Object? body) decode,
   ) async {
     try {
       final result = await _dio.get<Object>(url);
-      final envelope = ApiEnvelopeDecoder.decodeList(result.data, itemBuilder);
+      final envelope = await _isolate.run(
+        decode,
+        result.data,
+        cost: result.payloadSize,
+      );
       if (envelope == null) {
         return (const ApiError.malformed('Expected a {data, meta} envelope '
             'with a list payload.'), null);

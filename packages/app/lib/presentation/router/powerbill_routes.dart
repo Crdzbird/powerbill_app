@@ -1,0 +1,58 @@
+import 'package:app/presentation/router/powerbill_route.dart';
+import 'package:go_router/go_router.dart';
+
+/// Every screen the app can navigate to.
+///
+/// A route that is not listed here cannot be reached, and one that is listed
+/// but not wired into the router fails `router_test`.
+abstract final class PowerbillRoutes {
+  /// The shell that owns the tab bar. Not a route itself — the tabs are
+  /// branches of a [StatefulShellRoute], which has no path of its own.
+  static const shell = '/powerbill';
+
+  static final splash = PowerbillRoute.root(name: 'splash', segment: '/');
+
+  static final dashboard = PowerbillRoute.root(
+    name: 'dashboardTab',
+    segment: '$shell/dashboard',
+  );
+
+  static final bestHours = PowerbillRoute.root(
+    name: 'bestHoursTab',
+    segment: '$shell/best_hours',
+  );
+
+  static final compare = PowerbillRoute.root(
+    name: 'compareTab',
+    segment: '$shell/compare',
+  );
+
+  /// Top level, deliberately: it renders over the shell without the tab bar,
+  /// and it is reached with `push` so the back gesture returns to the tab it
+  /// was opened from rather than exiting the app.
+  static final settings = PowerbillRoute.root(
+    name: 'settings',
+    segment: '/settings',
+  );
+
+  static final PowerbillRoute dayTrend = dashboard.child(
+    name: 'dayTrend',
+    segment: 'day_trend',
+  );
+
+  static final PowerbillRoute history = dashboard.child(
+    name: 'history',
+    segment: 'history',
+  );
+
+  /// Every declared route, in no particular order.
+  static final List<PowerbillRoute> all = [
+    splash,
+    dashboard,
+    bestHours,
+    compare,
+    settings,
+    dayTrend,
+    history,
+  ];
+}

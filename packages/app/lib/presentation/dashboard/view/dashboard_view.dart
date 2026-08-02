@@ -3,7 +3,7 @@ import 'package:app/presentation/dashboard/view/responsive/responsive_dashboard.
 import 'package:app/presentation/dashboard/widget_builder/date_builder.dart';
 import 'package:app/presentation/dashboard/widgets/date_timer.dart';
 import 'package:app/presentation/l10n/l10n.dart';
-import 'package:app/presentation/router/powerbill_screen_enum.dart';
+import 'package:app/presentation/router/powerbill_routes.dart';
 import 'package:app/presentation/widgets/platform_icon_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -36,7 +36,7 @@ class DashboardView extends StatelessWidget {
             tooltip: context.l10n.history,
             child: const Icon(Icons.calendar_month),
             onPressed: () =>
-                context.push(PowerbillScreenEnum.dashboardHistory.path),
+                context.push(PowerbillRoutes.history.path),
           ),
           PlatformIconButton(
             tooltip: context.l10n.settings,
@@ -45,7 +45,7 @@ class DashboardView extends StatelessWidget {
             // replace the stack with a single entry and Android's back
             // gesture would exit the app instead of returning here.
             onPressed: () =>
-                context.push(PowerbillScreenEnum.settings.path),
+                context.push(PowerbillRoutes.settings.path),
           ),
         ],
       ),

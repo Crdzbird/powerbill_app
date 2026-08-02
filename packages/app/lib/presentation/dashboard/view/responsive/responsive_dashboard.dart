@@ -6,7 +6,7 @@ import 'package:app/presentation/dashboard/widget_builder/text_amount_tax_builde
 import 'package:app/presentation/dashboard/widget_builder/time_period_builder.dart';
 import 'package:app/presentation/dashboard/widgets/lottie_loader.dart';
 import 'package:app/presentation/l10n/l10n.dart';
-import 'package:app/presentation/router/powerbill_screen_enum.dart';
+import 'package:app/presentation/router/powerbill_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -60,7 +60,7 @@ class _PortraitLayout extends StatelessWidget {
           loop: true,
           label: context.l10n.energyConsumptionForecast,
           onPressed: () =>
-              context.go(PowerbillScreenEnum.dashboardDayTrend.path),
+              context.go(PowerbillRoutes.dayTrend.path),
         ),
         const TimePeriodBuilder(),
         const Spacer(),
@@ -87,7 +87,7 @@ class _LandscapeLayout extends StatelessWidget {
             loop: true,
             label: context.l10n.energyConsumptionForecast,
             onPressed: () =>
-                context.go(PowerbillScreenEnum.dashboardDayTrend.path),
+                context.go(PowerbillRoutes.dayTrend.path),
           ),
         ),
         const Flexible(

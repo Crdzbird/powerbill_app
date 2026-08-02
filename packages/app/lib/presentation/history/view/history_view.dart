@@ -4,7 +4,7 @@ import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:app/presentation/history/cubit/history_cubit.dart';
 import 'package:app/presentation/history/widgets/month_grid.dart';
 import 'package:app/presentation/l10n/l10n.dart';
-import 'package:app/presentation/router/powerbill_screen_enum.dart';
+import 'package:app/presentation/router/powerbill_routes.dart';
 import 'package:app/presentation/widgets/adaptive_scroll_view.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
@@ -71,7 +71,7 @@ class _LoadedBody extends StatelessWidget {
           MonthGrid(
             state: state,
             onDaySelected: (localDate) => context.push(
-              PowerbillScreenEnum.dashboardDayTrend.path,
+              PowerbillRoutes.dayTrend.path,
               extra: {'localDate': localDate},
             ),
           ),

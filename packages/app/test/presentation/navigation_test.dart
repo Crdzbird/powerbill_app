@@ -6,7 +6,7 @@ import 'package:app/presentation/dashboard/timer/local_timer.dart';
 import 'package:app/presentation/dashboard/view/dashboard_view.dart';
 import 'package:app/presentation/l10n/arb/app_localizations.dart';
 import 'package:app/presentation/router/powerbill_router.dart';
-import 'package:app/presentation/router/powerbill_screen_enum.dart';
+import 'package:app/presentation/router/powerbill_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -85,18 +85,18 @@ void main() {
     }
 
     test('settings is top level, so it must be pushed', () {
-      expect(depthOf(PowerbillScreenEnum.settings.path), 1);
+      expect(depthOf(PowerbillRoutes.settings.path), 1);
     });
 
     test('day trend and history nest under the dashboard', () {
       // These carry a parent in the match stack, so `go` still leaves
       // something to pop back to.
       expect(
-        depthOf(PowerbillScreenEnum.dashboardDayTrend.path),
+        depthOf(PowerbillRoutes.dayTrend.path),
         greaterThan(1),
       );
       expect(
-        depthOf(PowerbillScreenEnum.dashboardHistory.path),
+        depthOf(PowerbillRoutes.history.path),
         greaterThan(1),
       );
     });
@@ -114,22 +114,22 @@ class GoRouterHarness {
 
   late final GoRouter _router = GoRouter(
     navigatorKey: _navigatorKey,
-    initialLocation: PowerbillScreenEnum.dashboardTab.path,
+    initialLocation: PowerbillRoutes.dashboard.path,
     routes: [
       GoRoute(
-        path: PowerbillScreenEnum.dashboardTab.path,
+        path: PowerbillRoutes.dashboard.path,
         builder: (_, _) => const DashboardView(),
       ),
       GoRoute(
-        path: PowerbillScreenEnum.settings.path,
+        path: PowerbillRoutes.settings.path,
         builder: (_, _) => const Scaffold(body: Text('settings')),
       ),
       GoRoute(
-        path: PowerbillScreenEnum.dashboardHistory.path,
+        path: PowerbillRoutes.history.path,
         builder: (_, _) => const Scaffold(body: Text('history')),
       ),
       GoRoute(
-        path: PowerbillScreenEnum.dashboardDayTrend.path,
+        path: PowerbillRoutes.dayTrend.path,
         builder: (_, _) => const Scaffold(body: Text('day trend')),
       ),
     ],

@@ -5,7 +5,7 @@ import 'package:app/presentation/day_trend/day_trend_screen.dart';
 import 'package:app/presentation/history/screen/history_screen.dart';
 import 'package:app/presentation/powerbill_tabholder/screen/powerbill_screen.dart';
 import 'package:app/presentation/router/constants_router.dart';
-import 'package:app/presentation/router/powerbill_screen_enum.dart';
+import 'package:app/presentation/router/powerbill_routes.dart';
 import 'package:go_router/go_router.dart';
 
 final class PowerbillTabRoute {
@@ -21,17 +21,13 @@ final class PowerbillTabRoute {
         PowerbillScreen(navigationShell: navigationShell),
     branches: [
       StatefulShellBranch(
-        initialLocation: PowerbillScreenEnum.dashboardTab.path,
+        initialLocation: PowerbillRoutes.dashboard.path,
         navigatorKey: ConstantsRouter.powerbillNavigatorKey,
         routes: [
-          GoRoute(
-            path: PowerbillScreenEnum.dashboardTab.path,
-            name: PowerbillScreenEnum.dashboardTab.name,
+          PowerbillRoutes.dashboard.go(
             builder: (_, _) => const DashboardScreen(),
             routes: [
-              GoRoute(
-                path: PowerbillScreenEnum.dashboardDayTrend.getSegments(1),
-                name: PowerbillScreenEnum.dashboardDayTrend.getSegments(1),
+              PowerbillRoutes.dayTrend.go(
                 builder: (_, state) => DayTrendScreen(
                   // A `yyyy-MM-dd` string: a calendar day survives a route
                   // hand-off intact, where an instant would not.
@@ -40,9 +36,7 @@ final class PowerbillTabRoute {
                           as String?,
                 ),
               ),
-              GoRoute(
-                path: PowerbillScreenEnum.dashboardHistory.getSegments(1),
-                name: PowerbillScreenEnum.dashboardHistory.getSegments(1),
+              PowerbillRoutes.history.go(
                 builder: (_, _) => const HistoryScreen(),
               ),
             ],
@@ -52,24 +46,18 @@ final class PowerbillTabRoute {
       // Replaces the placeholder that used to sit on this branch.
       StatefulShellBranch(
         navigatorKey: ConstantsRouter.bestHoursNavigatorKey,
-        initialLocation: PowerbillScreenEnum.bestHoursTab.path,
+        initialLocation: PowerbillRoutes.bestHours.path,
         routes: [
-          GoRoute(
-            path: PowerbillScreenEnum.bestHoursTab.path,
-            name: PowerbillScreenEnum.bestHoursTab.name,
+          PowerbillRoutes.bestHours.go(
             builder: (_, _) => const BestHoursScreen(),
           ),
         ],
       ),
       StatefulShellBranch(
         navigatorKey: ConstantsRouter.compareNavigatorKey,
-        initialLocation: PowerbillScreenEnum.compareTab.path,
+        initialLocation: PowerbillRoutes.compare.path,
         routes: [
-          GoRoute(
-            path: PowerbillScreenEnum.compareTab.path,
-            name: PowerbillScreenEnum.compareTab.name,
-            builder: (_, _) => const CompareScreen(),
-          ),
+          PowerbillRoutes.compare.go(builder: (_, _) => const CompareScreen()),
         ],
       ),
     ],

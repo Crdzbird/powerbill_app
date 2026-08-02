@@ -1,6 +1,6 @@
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/dashboard/widgets/current_time.dart';
-import 'package:app/presentation/router/powerbill_screen_enum.dart';
+import 'package:app/presentation/router/powerbill_routes.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -24,7 +24,7 @@ class DateBuilder extends StatelessWidget {
             // whenever the user is browsing another day.
             localDate: state.localDate ?? '',
             onTextTap: () =>
-                bContext.push(PowerbillScreenEnum.dashboardHistory.path),
+                bContext.push(PowerbillRoutes.history.path),
           ),
         };
       },

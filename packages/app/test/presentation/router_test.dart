@@ -1,15 +1,16 @@
 @TestOn('vm')
 library;
 
+import 'package:app/presentation/router/powerbill_route.dart';
 import 'package:app/presentation/router/powerbill_router.dart';
-import 'package:app/presentation/router/powerbill_screen_enum.dart';
+import 'package:app/presentation/router/powerbill_routes.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 /// Every location the app can be sent to, and whether the router knows it.
 ///
-/// `PowerbillScreenEnum` is the single source of navigation targets — the app
-/// only ever calls `go`/`push` with `SomeScreen.path`. So if every value here
+/// `PowerbillRoutes` is the single source of navigation targets — the app
+/// only ever calls `go`/`push` with `SomeRoute.path`. So if every entry here
 /// resolves, no navigation in the app can raise
 /// `GoException: no routes for location: ...`.
 ///
@@ -19,12 +20,6 @@ import 'package:go_router/go_router.dart';
 /// route really lived under `/powerbill/dashboard` and nothing matched
 /// `/settings`.
 void main() {
-  /// Locations that are containers rather than destinations.
-  ///
-  /// `powerbillTabView` is the shell's own prefix; the app navigates to the
-  /// branches, never to the bare prefix.
-  const notDestinations = {PowerbillScreenEnum.powerbillTabView};
-
   /// Whether [location] matches a route in [router]'s configuration.
   bool resolves(GoRouter router, String location) => router.configuration
       .findMatch(Uri.parse(location))
@@ -32,9 +27,7 @@ void main() {
       .isNotEmpty;
 
   group('every navigable location resolves', () {
-    for (final screen in PowerbillScreenEnum.values) {
-      if (notDestinations.contains(screen)) continue;
-
+    for (final screen in PowerbillRoutes.all) {
       test('${screen.name} -> ${screen.path}', () {
         final router = PowerbillRouter().router;
         addTearDown(router.dispose);
@@ -61,7 +54,7 @@ void main() {
     test('settings sits at the top level, outside the tab shell', () {
       // A settings screen that resolved only under the dashboard branch would
       // still "work" from the dashboard and fail from every other tab.
-      expect(resolves(router, PowerbillScreenEnum.settings.path), isTrue);
+      expect(resolves(router, PowerbillRoutes.settings.path), isTrue);
       expect(
         resolves(router, '/powerbill/dashboard/settings'),
         isFalse,
@@ -73,28 +66,28 @@ void main() {
       // These are pushed on top of the dashboard and keep the tab bar, so
       // unlike settings they are genuinely nested.
       expect(
-        PowerbillScreenEnum.dashboardDayTrend.path,
-        startsWith(PowerbillScreenEnum.dashboardTab.path),
+        PowerbillRoutes.dayTrend.path,
+        startsWith(PowerbillRoutes.dashboard.path),
       );
       expect(
-        PowerbillScreenEnum.dashboardHistory.path,
-        startsWith(PowerbillScreenEnum.dashboardTab.path),
+        PowerbillRoutes.history.path,
+        startsWith(PowerbillRoutes.dashboard.path),
       );
       expect(
-        resolves(router, PowerbillScreenEnum.dashboardDayTrend.path),
+        resolves(router, PowerbillRoutes.dayTrend.path),
         isTrue,
       );
       expect(
-        resolves(router, PowerbillScreenEnum.dashboardHistory.path),
+        resolves(router, PowerbillRoutes.history.path),
         isTrue,
       );
     });
 
     test('each tab branch has its own reachable root', () {
       for (final tab in [
-        PowerbillScreenEnum.dashboardTab,
-        PowerbillScreenEnum.bestHoursTab,
-        PowerbillScreenEnum.compareTab,
+        PowerbillRoutes.dashboard,
+        PowerbillRoutes.bestHours,
+        PowerbillRoutes.compare,
       ]) {
         expect(resolves(router, tab.path), isTrue, reason: tab.name);
       }
@@ -107,22 +100,54 @@ void main() {
     });
   });
 
-  group('PowerbillScreenEnum', () {
-    test('every path is absolute and unique', () {
-      final paths = PowerbillScreenEnum.values.map((s) => s.path).toList();
+  group('the route registry', () {
+    test('every location is absolute and unique', () {
+      final paths = PowerbillRoutes.all.map((s) => s.path).toList();
       for (final path in paths) {
         expect(path, startsWith('/'), reason: path);
       }
       expect(paths.toSet(), hasLength(paths.length));
     });
 
-    test('getSegments returns the trailing segments used by sub-routes', () {
-      expect(PowerbillScreenEnum.dashboardDayTrend.getSegments(1), 'day_trend');
-      expect(PowerbillScreenEnum.dashboardHistory.getSegments(1), 'history');
-      // Sub-route paths must be relative, or go_router nests them twice.
+    test('every name is unique, since go_router keys on it', () {
+      final names = PowerbillRoutes.all.map((s) => s.name).toList();
+      expect(names.toSet(), hasLength(names.length));
+    });
+
+    test('a nested route declares a relative segment', () {
+      // The property the whole type exists to hold: what go_router is given
+      // for a child must be relative, or the child lands at parent + path and
+      // the location that was written matches nothing.
+      for (final route in PowerbillRoutes.all.where((r) => r.parent != null)) {
+        expect(route.segment, isNot(startsWith('/')), reason: route.name);
+      }
+      expect(PowerbillRoutes.dayTrend.segment, 'day_trend');
+      expect(PowerbillRoutes.history.segment, 'history');
+    });
+
+    test('a nested location is derived, not written out', () {
       expect(
-        PowerbillScreenEnum.dashboardHistory.getSegments(1),
-        isNot(startsWith('/')),
+        PowerbillRoutes.dayTrend.path,
+        '${PowerbillRoutes.dashboard.path}/day_trend',
+      );
+    });
+
+    test('declaring a child with an absolute segment is rejected', () {
+      // Asserts are on in tests, which is where this is meant to fire — the
+      // mistake is caught at the declaration rather than at navigation time.
+      expect(
+        () => PowerbillRoutes.dashboard.child(
+          name: 'oops',
+          segment: '/settings',
+        ),
+        throwsA(isA<AssertionError>()),
+      );
+    });
+
+    test('declaring a top-level route with a relative segment is rejected', () {
+      expect(
+        () => PowerbillRoute.root(name: 'oops', segment: 'settings'),
+        throwsA(isA<AssertionError>()),
       );
     });
   });

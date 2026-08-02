@@ -12,6 +12,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
+import 'package:powerbill_ui/powerbill_ui.dart';
 
 class HistoryView extends StatelessWidget {
   const HistoryView({super.key});
@@ -267,25 +268,10 @@ class _EmptyBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    return SystemState.empty(
+      icon: Icons.event_busy,
+      message: message,
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 48),
-      child: Column(
-        spacing: 12,
-        children: [
-          Icon(
-            Icons.event_busy,
-            size: 40,
-            color: context.colorScheme.onSurfaceVariant,
-          ),
-          Text(
-            message,
-            textAlign: TextAlign.center,
-            style: context.textTheme.bodyMedium?.copyWith(
-              color: context.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
-      ),
     );
   }
 }
@@ -297,36 +283,17 @@ class _ErrorBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          spacing: 12,
-          children: [
-            Icon(
-              Icons.error_outline,
-              size: 40,
-              color: context.colorScheme.error,
-            ),
-            Text(
-              // Branch on the code, never the message.
-              state.isUserError
-                  ? context.l10n.badRequest
-                  : context.l10n.somethingWentWrong,
-              textAlign: TextAlign.center,
-              style: context.textTheme.bodyMedium,
-            ),
-            FilledButton(
-              onPressed: () => context.read<HistoryCubit>().loadMonth(
-                year: state.year,
-                month: state.month,
-              ),
-              child: Text(context.l10n.retry),
-            ),
-          ],
-        ),
+    return SystemState(
+      // Branch on the code, never the message: a 400 is the caller's fault
+      // and must read as a user error, not as a crash.
+      message: state.isUserError
+          ? context.l10n.badRequest
+          : context.l10n.somethingWentWrong,
+      onRetry: () => context.read<HistoryCubit>().loadMonth(
+        year: state.year,
+        month: state.month,
       ),
+      retryLabel: context.l10n.retry,
     );
   }
 }

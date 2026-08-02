@@ -11,6 +11,7 @@ import 'package:app/presentation/widgets/platform_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
+import 'package:powerbill_ui/powerbill_ui.dart';
 
 class BestHoursView extends StatelessWidget {
   const BestHoursView({super.key});
@@ -159,27 +160,12 @@ class _EmptyBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    return SystemState.empty(
+      icon: hasIntervals ? Icons.hourglass_empty : Icons.cloud_off,
+      message: hasIntervals
+          ? context.l10n.noWindowAvailable
+          : context.l10n.noPricesYet,
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
-      child: Column(
-        spacing: 12,
-        children: [
-          Icon(
-            hasIntervals ? Icons.hourglass_empty : Icons.cloud_off,
-            size: 40,
-            color: context.colorScheme.onSurfaceVariant,
-          ),
-          Text(
-            hasIntervals
-                ? context.l10n.noWindowAvailable
-                : context.l10n.noPricesYet,
-            textAlign: TextAlign.center,
-            style: context.textTheme.bodyMedium?.copyWith(
-              color: context.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
-      ),
     );
   }
 }
@@ -191,34 +177,14 @@ class _ErrorBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          spacing: 12,
-          children: [
-            Icon(
-              Icons.error_outline,
-              size: 40,
-              color: context.colorScheme.error,
-            ),
-            Text(
-              // Branch on the code, never the message: a 400 is the caller's
-              // fault and must read as a user error, not as a crash.
-              state.isUserError
-                  ? context.l10n.badRequest
-                  : context.l10n.somethingWentWrong,
-              textAlign: TextAlign.center,
-              style: context.textTheme.bodyMedium,
-            ),
-            FilledButton(
-              onPressed: () => context.read<BestHoursCubit>().load(),
-              child: Text(context.l10n.retry),
-            ),
-          ],
-        ),
-      ),
+    return SystemState(
+      // Branch on the code, never the message: a 400 is the caller's fault
+      // and must read as a user error, not as a crash.
+      message: state.isUserError
+          ? context.l10n.badRequest
+          : context.l10n.somethingWentWrong,
+      onRetry: () => context.read<BestHoursCubit>().load(),
+      retryLabel: context.l10n.retry,
     );
   }
 }

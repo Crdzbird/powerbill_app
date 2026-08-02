@@ -6,6 +6,7 @@ import 'package:app/presentation/widgets/adaptive_scroll_view.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:powerbill_ui/powerbill_ui.dart';
 
 class CompareView extends StatelessWidget {
   const CompareView({super.key});
@@ -261,25 +262,10 @@ class _EmptyBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    return SystemState.empty(
+      icon: Icons.inbox,
+      message: message,
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
-      child: Column(
-        spacing: 12,
-        children: [
-          Icon(
-            Icons.inbox,
-            size: 40,
-            color: context.colorScheme.onSurfaceVariant,
-          ),
-          Text(
-            message,
-            textAlign: TextAlign.center,
-            style: context.textTheme.bodyMedium?.copyWith(
-              color: context.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
-      ),
     );
   }
 }
@@ -291,32 +277,14 @@ class _ErrorBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          spacing: 12,
-          children: [
-            Icon(
-              Icons.error_outline,
-              size: 40,
-              color: context.colorScheme.error,
-            ),
-            Text(
-              state.isUserError
-                  ? context.l10n.badRequest
-                  : context.l10n.somethingWentWrong,
-              textAlign: TextAlign.center,
-              style: context.textTheme.bodyMedium,
-            ),
-            FilledButton(
-              onPressed: () => context.read<CompareCubit>().load(),
-              child: Text(context.l10n.retry),
-            ),
-          ],
-        ),
-      ),
+    return SystemState(
+      // Branch on the code, never the message: a 400 is the caller's fault
+      // and must read as a user error, not as a crash.
+      message: state.isUserError
+          ? context.l10n.badRequest
+          : context.l10n.somethingWentWrong,
+      onRetry: () => context.read<CompareCubit>().load(),
+      retryLabel: context.l10n.retry,
     );
   }
 }

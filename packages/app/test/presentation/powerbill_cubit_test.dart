@@ -270,6 +270,49 @@ void main() {
     });
   });
 
+
+  /// `currentTariffDay` stores the one interval covering now, so it can answer
+  /// "which day is it" without the network next time. That single row used to
+  /// satisfy the cache check, so the dashboard read it straight back and showed
+  /// a day exactly one hour long — with the rest of the day never fetched.
+  group('a day warmed by the tariff-day lookup', () {
+    test('still fetches the rest of the day', () async {
+      harness = RepositoryHarness({
+        '/api/powerbills': (200, dayPayload('2026-08-02')),
+      });
+      // Exactly what currentTariffDay leaves behind: one interval.
+      await harness.seed(
+        intervalsFrom(['0.16300'], from: DateTime.utc(2026, 8, 2, 19)),
+      );
+
+      final cubit = PowerbillCubit(harness.repository);
+      await cubit.fetchPowerbills(localDate: '2026-08-02');
+
+      expect(
+        harness.adapter.requested.where((r) => r == '/api/powerbills'),
+        hasLength(1),
+        reason: 'one stored interval is not a day',
+      );
+      expect((cubit.state as PowerbillLoaded).powerbills, hasLength(24));
+    });
+
+    test('a genuinely cached day still makes no request', () async {
+      harness = RepositoryHarness();
+      await harness.seed(
+        intervalsFrom(
+          ['0.10', '0.20', '0.30'],
+          from: DateTime.utc(2026, 8, 2, 10),
+        ),
+      );
+
+      final cubit = PowerbillCubit(harness.repository);
+      await cubit.fetchPowerbills(localDate: '2026-08-02');
+
+      expect(harness.adapter.requested, isEmpty);
+      expect((cubit.state as PowerbillLoaded).powerbills, hasLength(3));
+    });
+  });
+
 }
 
 final class _BrokenPublisher implements WidgetPublisher {

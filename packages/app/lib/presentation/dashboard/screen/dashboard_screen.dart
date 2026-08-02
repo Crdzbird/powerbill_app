@@ -14,6 +14,12 @@ class DashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Resolved here, not inside `create`. Reading localisations subscribes to
+    // an InheritedWidget, and `create` runs once in a lifecycle that can never
+    // be rebuilt — doing it there throws "tried to listen to an
+    // InheritedWidget in a life-cycle that will never be called again".
+    final l10n = context.l10n;
+
     return BlocProvider(
       create: (bpContext) {
         final cubit = PowerbillCubit(
@@ -23,7 +29,7 @@ class DashboardScreen extends StatelessWidget {
           widgetPublisher: const HomeWidgetPublisher(
             iOSAppGroupId: powerbillAppGroupId,
           ),
-          localizations: bpContext.l10n,
+          localizations: l10n,
         );
         // Fire-and-forget on purpose: the cubit emits loading
         // immediately and the UI renders from its stream.

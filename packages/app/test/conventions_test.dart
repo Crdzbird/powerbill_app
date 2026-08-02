@@ -33,7 +33,7 @@ void main() {
     'packages/app/lib/presentation/best_hours/widgets/best_window_card.dart': 160,
     'packages/app/lib/presentation/compare/cubit/compare_state.dart': 104,
     'packages/app/lib/presentation/compare/view/compare_view.dart': 291,
-    'packages/app/lib/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart': 164,
+    'packages/app/lib/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart': 167,
     'packages/app/lib/presentation/dashboard/view/responsive/responsive_dashboard.dart': 110,
     'packages/app/lib/presentation/day_trend/widgets/trend_chart.dart': 200,
     'packages/app/lib/presentation/day_trend/widgets/trend_grid.dart': 122,

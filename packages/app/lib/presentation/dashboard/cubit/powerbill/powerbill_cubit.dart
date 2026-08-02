@@ -91,7 +91,11 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
 
     emit(PowerbillLoading());
 
-    if (!refresh && await _powerbillRepository.recordsExist(day)) {
+    // More than one row, not merely "some". `currentTariffDay` stores the
+    // single interval covering now, purely to answer "which day is it"
+    // offline — and that one row used to be enough to make the day look
+    // cached, so the dashboard read it back and showed a day one hour long.
+    if (!refresh && await _powerbillRepository.countForDate(day) > 1) {
       await _emitCached(day);
       return;
     }

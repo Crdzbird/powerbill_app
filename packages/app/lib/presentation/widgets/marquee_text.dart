@@ -81,6 +81,8 @@ class _MarqueeTextState extends State<MarqueeText> {
   late final ScrollController _scrollController;
   late final MarqueeTextController _marqueeController;
   bool _needsScrolling = false;
+  Timer? _pauseTimer;
+  Completer<void>? _pauseCompleter;
 
   double get maxScrollExtent =>
       _scrollController.hasClients
@@ -112,6 +114,9 @@ class _MarqueeTextState extends State<MarqueeText> {
 
   @override
   void dispose() {
+    // Before the controller goes, so a pause in flight cannot wake up and
+    // animate a disposed ScrollController.
+    _cancelPause();
     _scrollController.removeListener(_checkIfNeedsScrolling);
     _marqueeController.removeListener(_handleMarqueeControllerChanged);
     _scrollController.dispose();
@@ -129,6 +134,36 @@ class _MarqueeTextState extends State<MarqueeText> {
     if (_marqueeController.started && _needsScrolling) {
       unawaited(_scroll());
     }
+  }
+
+  /// A pause that is cut short when the widget goes away.
+  ///
+  /// `Future.delayed` cannot be cancelled. A marquee disposed mid-pause left a
+  /// timer pending for up to [MarqueeText.startPauseDuration] — ten seconds by
+  /// default — which then resumed the loop against an already-disposed
+  /// ScrollController.
+  ///
+  /// It only bites when the marquee is actually running, which is to say when
+  /// the text does not fit: long strings, and any large accessibility font
+  /// scale.
+  Future<void> _pause(Duration duration) {
+    _cancelPause();
+    final completer = Completer<void>();
+    _pauseCompleter = completer;
+    _pauseTimer = Timer(duration, () {
+      if (!completer.isCompleted) completer.complete();
+    });
+    return completer.future;
+  }
+
+  /// Cancels any pause in flight, completing its future so the loop resumes
+  /// and exits through its own guards rather than hanging.
+  void _cancelPause() {
+    _pauseTimer?.cancel();
+    _pauseTimer = null;
+    final completer = _pauseCompleter;
+    _pauseCompleter = null;
+    if (completer != null && !completer.isCompleted) completer.complete();
   }
 
   /// Check if the content needs scrolling
@@ -151,25 +186,33 @@ class _MarqueeTextState extends State<MarqueeText> {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          _checkIfNeedsScrolling();
-        });
+    // Deliberately NOT wrapped in a LayoutBuilder.
+    //
+    // This used to be one, purely to re-run the check below on every layout —
+    // its `constraints` were never read. LayoutBuilder refuses to report
+    // intrinsic dimensions, and because a MarqueeText wraps every price on the
+    // dashboard, that made the whole screen unmeasurable: a parent that sizes
+    // by intrinsic height (SliverFillRemaining, IntrinsicHeight) crashed with
+    // `Null check operator used on a null value` in the viewport.
+    //
+    // Without it, intrinsics pass straight through — SingleChildScrollView and
+    // ShaderMask both delegate to the child — so the text can grow with the
+    // user's font scale and its ancestors can measure it and scroll.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _checkIfNeedsScrolling();
+    });
 
-        final scrollView = SingleChildScrollView(
-          physics: const NeverScrollableScrollPhysics(),
-          scrollDirection: widget.scrollDirection,
-          controller: _scrollController,
-          child: widget.child,
-        );
-
-        // Only apply fading edge if scrolling is actually needed
-        return _needsScrolling
-            ? FadingEdgeScrollView.fromSingleChildScrollView(child: scrollView)
-            : scrollView;
-      },
+    final scrollView = SingleChildScrollView(
+      physics: const NeverScrollableScrollPhysics(),
+      scrollDirection: widget.scrollDirection,
+      controller: _scrollController,
+      child: widget.child,
     );
+
+    // Only apply fading edge if scrolling is actually needed
+    return _needsScrolling
+        ? FadingEdgeScrollView.fromSingleChildScrollView(child: scrollView)
+        : scrollView;
   }
 
   Future<void> _scroll() async {
@@ -184,7 +227,7 @@ class _MarqueeTextState extends State<MarqueeText> {
     // Main scrolling loop
     while (_isScrollingAllowed()) {
       // Step 1: Initial pause before scrolling begins
-      await Future<void>.delayed(widget.startPauseDuration);
+      await _pause(widget.startPauseDuration);
       if (!_canContinueScrolling(requiredOffset: 0)) break;
 
       // Step 2: Scroll to the end
@@ -196,9 +239,7 @@ class _MarqueeTextState extends State<MarqueeText> {
       if (!_canContinueScrolling(requiredOffset: maxScrollExtent)) break;
 
       // Step 3: Pause at the end
-      await Future<void>.delayed(
-        widget.endPauseDuration ?? widget.startPauseDuration,
-      );
+      await _pause(widget.endPauseDuration ?? widget.startPauseDuration);
       if (!_canContinueScrolling(requiredOffset: maxScrollExtent)) break;
 
       // Step 4: Scroll back to the beginning
@@ -212,7 +253,9 @@ class _MarqueeTextState extends State<MarqueeText> {
 
   /// Check if scrolling is allowed based on controller state and need
   bool _isScrollingAllowed() {
-    return _scrollController.hasClients &&
+    // `mounted` first: after dispose, touching the ScrollController throws.
+    return mounted &&
+        _scrollController.hasClients &&
         _marqueeController.started &&
         _needsScrolling;
   }

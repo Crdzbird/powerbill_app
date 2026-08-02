@@ -1,3 +1,4 @@
+import 'package:app/models/extensions/powerbill_cache_extension.dart';
 import 'package:app/models/extensions/widget_interval_extension.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
@@ -13,7 +14,9 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
     PowerbillRepository powerbillRepository, {
     WidgetPublisher? widgetPublisher,
     AppLocalizations? localizations,
-  }) : _powerbillRepository = powerbillRepository,
+    DateTime Function()? clock,
+  }) : _now = clock ?? DateTime.now,
+       _powerbillRepository = powerbillRepository,
        _widgetPublisher = widgetPublisher,
        _localizations = localizations,
        super(PowerbillLoading());
@@ -29,6 +32,10 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
   /// widget the next time the dashboard opens. Only the band words lag; the
   /// prices are right either way.
   final AppLocalizations? _localizations;
+
+  /// Reads the current instant. Injectable so a test can decide which hour it
+  /// is instead of depending on when it happens to run.
+  final DateTime Function() _now;
 
   List<PowerbillEntity> get _powerbills => switch (state) {
     final PowerbillLoaded loaded => loaded.powerbills,
@@ -91,13 +98,12 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
 
     emit(PowerbillLoading());
 
-    // More than one row, not merely "some". `currentTariffDay` stores the
-    // single interval covering now, purely to answer "which day is it"
-    // offline — and that one row used to be enough to make the day look
-    // cached, so the dashboard read it back and showed a day one hour long.
-    if (!refresh && await _powerbillRepository.countForDate(day) > 1) {
-      await _emitCached(day);
-      return;
+    if (!refresh) {
+      final stored = await _powerbillRepository.getPowerbillByDate(day);
+      if (stored.coversMoment(_now())) {
+        await _emitLoaded(stored);
+        return;
+      }
     }
 
     final result = await _powerbillRepository.fetchByDate(
@@ -114,7 +120,7 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
     emit(
       PowerbillLoaded(
         powerbills: powerbills,
-        currentPowerbill: powerbills.currentAt(DateTime.now()),
+        currentPowerbill: powerbills.currentAt(_now()),
         cheapestPowerbill: await localCheapestPowerbillToday(),
       ),
     );
@@ -153,15 +159,18 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
   }
 
   /// Emits [day] from the database. Assumes a loading state is already shown.
-  Future<void> _emitCached(String day) async {
-    final powerbills = await _powerbillRepository.getPowerbillByDate(day);
+  Future<void> _emitCached(String day) async =>
+      _emitLoaded(await _powerbillRepository.getPowerbillByDate(day));
+
+  /// Emits [powerbills] and hands them to the home-screen widgets.
+  Future<void> _emitLoaded(List<PowerbillEntity> powerbills) async {
     emit(
       PowerbillLoaded(
         powerbills: powerbills,
-        currentPowerbill: powerbills.currentAt(DateTime.now()),
+        currentPowerbill: powerbills.currentAt(_now()),
         cheapestPowerbill: await localCheapestPowerbillToday(),
       ),
     );
-    await _publish(day, powerbills);
+    await _publish(powerbills.firstOrNull?.localDate ?? '', powerbills);
   }
 }

@@ -46,20 +46,35 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
   Future<List<String>> availableDays() =>
       _powerbillRepository.getAvailableDays();
 
-  /// Loads one day, from the cache when it is already there.
+  /// Loads a day, going to the network only when the cache has nothing for
+  /// it.
   ///
-  /// Omitting [localDate] loads the publication zone's current tariff day —
-  /// resolved from the data, never from the device clock.
+  /// The dashboard calls this once, when it is first built. After that:
+  ///
+  /// - Re-entering the screen is a **no-op** while the same day is already
+  ///   loaded. Previously every rebuild re-queried the database and flashed
+  ///   the loading state.
+  /// - A **new day whose prices are already cached** is read straight from the
+  ///   database. The date rolling over is not by itself a reason to fetch;
+  ///   only the absence of data for that day is.
+  ///
+  /// So the app issues at most one request per day it has never seen, and
+  /// none at all once that day is stored. [refresh] is the deliberate
+  /// exception, for the pull-to-refresh and the toolbar button.
   Future<void> fetchPowerbills({
     String? localDate,
     bool refresh = false,
     String? source,
   }) async {
-    emit(PowerbillLoading());
+    // Cache-first, so this is a local read once anything is stored.
     final day = localDate ?? await _powerbillRepository.currentTariffDay();
 
+    if (!refresh && _isAlreadyShowing(day)) return;
+
+    emit(PowerbillLoading());
+
     if (!refresh && await _powerbillRepository.recordsExist(day)) {
-      await localPowerbills(day);
+      await _emitCached(day);
       return;
     }
 
@@ -83,16 +98,32 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
     );
   }
 
+  /// Whether [day] is already on screen with data.
+  ///
+  /// Guards against redundant work, not against staleness — a day's prices do
+  /// not change once published, so there is nothing to miss by not re-reading.
+  bool _isAlreadyShowing(String day) {
+    final current = state;
+    return current is PowerbillLoaded &&
+        current.powerbills.isNotEmpty &&
+        current.localDate == day;
+  }
+
   /// The cheapest cached interval of the most recent cached day.
   Future<PowerbillEntity?> localCheapestPowerbillToday() =>
       _powerbillRepository.getCheapestPowerbillToday();
 
-  /// Loads one day from the cache only.
+  /// Loads one day from the cache only, never the network.
   ///
   /// Omitting [localDate] uses the current tariff day.
   Future<void> localPowerbills([String? localDate]) async {
     emit(PowerbillLoading());
     final day = localDate ?? await _powerbillRepository.currentTariffDay();
+    await _emitCached(day);
+  }
+
+  /// Emits [day] from the database. Assumes a loading state is already shown.
+  Future<void> _emitCached(String day) async {
     final powerbills = await _powerbillRepository.getPowerbillByDate(day);
     emit(
       PowerbillLoaded(

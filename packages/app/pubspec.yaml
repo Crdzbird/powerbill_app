@@ -38,6 +38,7 @@ dependencies:
   onesignal_notify: ^0.1.0
   permission_request: ^0.1.0
   powerbill_repository: ^0.1.0
+  powerbill_ui: ^0.1.0
   remote_powerbill: ^0.1.0
   shimmer: ^3.0.0
   url_launcher: ^6.3.2

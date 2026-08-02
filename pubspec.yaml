@@ -24,6 +24,7 @@ workspace:
   - packages/google_ads
   - packages/local_gdpr
   - packages/local_firebase
+  - packages/powerbill_ui
 
 dependencies:
   equatable: ^2.0.7

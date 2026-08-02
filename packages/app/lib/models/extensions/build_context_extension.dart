@@ -12,6 +12,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_font/local_font.dart';
+import 'package:powerbill_ui/powerbill_ui.dart';
 
 extension BuildContextExtension on BuildContext {
   Map<String, Completer<Object?>> get _keys => <String, Completer<Object?>>{};
@@ -36,13 +37,12 @@ extension BuildContextExtension on BuildContext {
 
   MediaQueryData get mediaQuery => MediaQuery.of(this);
 
-  (bool isMobile, bool isTable, bool isDesktop) get deviceType {
-    return (
-      width < 600,
-      width > 600 && width < 1200,
-      width >= 1200,
-    );
-  }
+  /// The width class this screen is being laid out at.
+  PowerbillBreakpoint get breakpoint =>
+      PowerbillBreakpoint.resolve(MediaQuery.sizeOf(this));
+
+  /// Spacing tokens for the current width class.
+  PowerbillLayout get layout => PowerbillLayout.of(breakpoint);
 
   List<Locale> get deviceLocales => WidgetsBinding
       .instance

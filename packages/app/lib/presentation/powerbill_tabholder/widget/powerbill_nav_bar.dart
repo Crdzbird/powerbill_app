@@ -12,7 +12,8 @@ class PowerbillNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (context.deviceType != (true, false, false)) {
+    // The rail takes over above 600, and only one of the two may be present.
+    if (context.breakpoint.usesNavigationRail) {
       return const SizedBox.shrink();
     }
     return NavigationBar(

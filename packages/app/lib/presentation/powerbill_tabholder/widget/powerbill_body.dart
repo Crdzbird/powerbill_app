@@ -19,7 +19,7 @@ class PowerbillBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Phones get the bottom bar instead; tablets and desktops get the rail.
-    if (context.deviceType == (true, false, false)) return _child;
+    if (!context.breakpoint.usesNavigationRail) return _child;
     return Row(
       children: [
         NavigationRail(

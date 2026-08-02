@@ -1,4 +1,6 @@
+import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:flutter/material.dart';
+import 'package:powerbill_ui/powerbill_ui.dart';
 
 /// A [CustomScrollView] whose content stops growing past a readable width.
 ///
@@ -14,28 +16,29 @@ class AdaptiveScrollView extends StatelessWidget {
     required List<Widget> slivers,
     super.key,
     ScrollController? controller,
-    double maxContentWidth = readableWidth,
+    double? maxContentWidth,
     EdgeInsets padding = EdgeInsets.zero,
   }) : _slivers = slivers,
        _controller = controller,
        _maxContentWidth = maxContentWidth,
        _padding = padding;
 
-  /// Roughly the point past which a line of body text stops being comfortable
-  /// to read. Wide enough for the month grid's seven columns to stay square.
-  static const double readableWidth = 720;
-
   final List<Widget> _slivers;
   final ScrollController? _controller;
-  final double _maxContentWidth;
+
+  /// Overrides the width class's own cap. Null means "use the token", which
+  /// is no cap at all on a phone and [PowerbillLayout.readableWidth] above it.
+  final double? _maxContentWidth;
   final EdgeInsets _padding;
 
   @override
   Widget build(BuildContext context) {
+    final maxWidth =
+        _maxContentWidth ?? context.layout.contentMaxWidth ?? double.infinity;
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: _maxContentWidth),
+        constraints: BoxConstraints(maxWidth: maxWidth),
         child: CustomScrollView(
           controller: _controller,
           // Always scrollable so pull-to-refresh still works on a short

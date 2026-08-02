@@ -90,8 +90,7 @@ struct PowerbillWidget: Widget {
 
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: PriceProvider()) { entry in
-            PriceView(entry: entry)
-                .containerBackground(.fill.tertiary, for: .widget)
+            PriceView(entry: entry).widgetBackground()
         }
         .configurationDisplayName("Electricity price")
         .description("The price for the hour you are in, and how it compares to the rest of the day.")

@@ -60,3 +60,17 @@ struct PriceView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
+
+extension View {
+    /// iOS 17 requires a widget to declare its background through
+    /// `containerBackground`, and renders it wrong without one. Earlier
+    /// versions have no such API, so they get ordinary padding.
+    @ViewBuilder
+    func widgetBackground() -> some View {
+        if #available(iOS 17.0, *) {
+            containerBackground(.fill.tertiary, for: .widget)
+        } else {
+            padding()
+        }
+    }
+}

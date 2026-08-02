@@ -41,7 +41,11 @@ class DashboardView extends StatelessWidget {
           PlatformIconButton(
             tooltip: context.l10n.settings,
             child: const Icon(Icons.settings),
-            onPressed: () => context.go(PowerbillScreenEnum.settings.path),
+            // push, not go: settings is a top-level route, so `go` would
+            // replace the stack with a single entry and Android's back
+            // gesture would exit the app instead of returning here.
+            onPressed: () =>
+                context.push(PowerbillScreenEnum.settings.path),
           ),
         ],
       ),

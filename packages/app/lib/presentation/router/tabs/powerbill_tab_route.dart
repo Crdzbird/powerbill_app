@@ -6,7 +6,6 @@ import 'package:app/presentation/history/screen/history_screen.dart';
 import 'package:app/presentation/powerbill_tabholder/screen/powerbill_screen.dart';
 import 'package:app/presentation/router/constants_router.dart';
 import 'package:app/presentation/router/powerbill_screen_enum.dart';
-import 'package:app/presentation/settings/settings_screen.dart';
 import 'package:go_router/go_router.dart';
 
 final class PowerbillTabRoute {
@@ -45,12 +44,6 @@ final class PowerbillTabRoute {
                 path: PowerbillScreenEnum.dashboardHistory.getSegments(1),
                 name: PowerbillScreenEnum.dashboardHistory.getSegments(1),
                 builder: (_, _) => const HistoryScreen(),
-              ),
-              GoRoute(
-                parentNavigatorKey: ConstantsRouter.rootNavigatorKey,
-                path: PowerbillScreenEnum.settings.path,
-                name: PowerbillScreenEnum.settings.path,
-                builder: (_, _) => const SettingsScreen(),
               ),
             ],
           ),

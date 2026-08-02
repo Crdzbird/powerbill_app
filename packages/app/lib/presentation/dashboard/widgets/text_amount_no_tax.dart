@@ -46,7 +46,12 @@ class TextAmountNoTax extends StatelessWidget {
   Widget build(BuildContext context) {
     final style =
         _style ??
-        context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700);
+        context.textTheme.titleMedium?.copyWith(
+          fontWeight: FontWeight.w700,
+          // Tabular figures so a column of prices stays aligned on the
+          // decimal point instead of shifting as the digits change.
+          fontFeatures: const [FontFeature.tabularFigures()],
+        );
 
     if (_shimmer) {
       return MarqueeText(

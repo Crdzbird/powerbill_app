@@ -1,12 +1,10 @@
 import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/models/extensions/widget_extension.dart';
-import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
-import 'package:app/presentation/dashboard/widgets/text_amount_tax.dart';
-import 'package:app/presentation/dashboard/widgets/time_period.dart';
+import 'package:app/presentation/day_trend/widgets/trend_row.dart';
 import 'package:app/presentation/l10n/l10n.dart';
-import 'package:app/presentation/widgets/platform_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:local_powerbill/local_powerbill.dart';
+import 'package:powerbill_ui/powerbill_ui.dart';
 
 class TrendGrid extends StatelessWidget {
   const TrendGrid({
@@ -25,8 +23,29 @@ class TrendGrid extends StatelessWidget {
   final ScrollController? _scrollController;
   final bool _shimmer;
 
+  /// The day's shape, as the three numbers a band is measured against.
+  ///
+  /// Computed once per build rather than per row: each of these walks the
+  /// whole list, and the wholesale series publishes ninety-six rows.
+  ///
+  /// This is where the stats cross into `double`, and the only place they do.
+  /// A band is a visual bucket, not arithmetic — every amount on screen is
+  /// still rendered from the exact `Decimal`.
+  ({double min, double max, double average})? _dayShape() {
+    final minimum = _powerbills.lowestAmount;
+    final maximum = _powerbills.highestAmount;
+    final average = _powerbills.calculateAverageAmount();
+    if (minimum == null || maximum == null || average == null) return null;
+    return (
+      min: minimum.toDouble(),
+      max: maximum.toDouble(),
+      average: average.toDouble(),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final shape = _dayShape();
     return DecoratedBox(
       decoration: BoxDecoration(
         color: context.colorScheme.surfaceContainer,
@@ -57,20 +76,7 @@ class TrendGrid extends StatelessWidget {
                     indent: context.width * .05,
                   ),
 
-                  itemBuilder: (sContext, _) {
-                    return PlatformTile(
-                      title: TimePeriod.shimmer(),
-                      trailing: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        spacing: 5,
-                        children: [
-                          TextAmountNoTax.shimmer(),
-                          TextAmountTax.shimmer(),
-                        ],
-                      ),
-                    ).shimmer(sContext);
-                  },
+                  itemBuilder: (_, _) => const TrendRow.shimmer(),
                 ),
               ]
             : [
@@ -95,29 +101,16 @@ class TrendGrid extends StatelessWidget {
                   ),
                   itemBuilder: (sContext, index) {
                     final powerbill = _powerbills[index];
-                    return PlatformTile(
-                      // The publisher's own label, rendered verbatim. No
-                      // reformatting, so a Madrid 12:00-13:00 tariff reads
-                      // "12-13h" on a phone set to London or New York too.
-                      title: TimePeriod.period(
-                        label: powerbill.displayRange,
-                        style: context.textTheme.labelSmall,
-                      ),
-                      trailing: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        spacing: 5,
-                        children: [
-                          TextAmountNoTax.amount(
-                            amount: powerbill.value,
-                            style: context.textTheme.labelSmall,
-                          ),
-                          TextAmountTax.amount(
-                            amount: powerbill.value,
-                            style: context.textTheme.labelSmall,
-                          ),
-                        ],
-                      ),
+                    return TrendRow(
+                      powerbill: powerbill,
+                      band: shape == null
+                          ? PriceBand.average
+                          : PriceBand.of(
+                              powerbill.value.toDouble(),
+                              min: shape.min,
+                              max: shape.max,
+                              average: shape.average,
+                            ),
                     );
                   },
                 ),

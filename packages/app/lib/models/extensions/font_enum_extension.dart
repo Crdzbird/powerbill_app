@@ -1,6 +1,6 @@
-import 'package:app/presentation/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:local_font/local_font.dart';
+import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 extension FontsEnumExtension on FontEnum {
   String toIntl(BuildContext context) => switch (this) {

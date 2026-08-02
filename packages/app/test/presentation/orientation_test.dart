@@ -7,11 +7,10 @@ import 'package:app/presentation/compare/cubit/compare_cubit.dart';
 import 'package:app/presentation/compare/view/compare_view.dart';
 import 'package:app/presentation/history/cubit/history_cubit.dart';
 import 'package:app/presentation/history/view/history_view.dart';
-import 'package:app/presentation/l10n/arb/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 import '../helpers/repository_harness.dart';
 

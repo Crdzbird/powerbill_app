@@ -2,10 +2,9 @@
 library;
 
 import 'package:app/presentation/day_trend/widgets/trend_grid.dart';
-import 'package:app/presentation/l10n/arb/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
 import '../helpers/repository_harness.dart';

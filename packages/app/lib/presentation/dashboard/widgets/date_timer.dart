@@ -1,9 +1,9 @@
 import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/models/extensions/widget_extension.dart';
 import 'package:app/presentation/dashboard/timer/local_timer.dart';
-import 'package:app/presentation/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 class DateTimer extends StatelessWidget {
   const DateTimer({super.key, ValueSetter<DateTime>? onTick})

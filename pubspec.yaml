@@ -24,6 +24,7 @@ workspace:
   - packages/google_ads
   - packages/local_gdpr
   - packages/local_firebase
+  - packages/powerbill_l10n
   - packages/powerbill_ui
 
 dependencies:

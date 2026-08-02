@@ -1,0 +1,26 @@
+name: powerbill_l10n
+description: >-
+  PowerBill's translated strings, and the generated lookups for them. Owned
+  here rather than by the app so every PowerBill surface shows the same
+  wording in the same eighteen locales.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.8.1
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^10.3.0
+
+flutter:
+  generate: true

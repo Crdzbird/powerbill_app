@@ -5,10 +5,10 @@ import 'package:app/presentation/dashboard/widget_builder/text_amount_no_tax_bui
 import 'package:app/presentation/dashboard/widget_builder/text_amount_tax_builder.dart';
 import 'package:app/presentation/dashboard/widget_builder/time_period_builder.dart';
 import 'package:app/presentation/dashboard/widgets/lottie_loader.dart';
-import 'package:app/presentation/l10n/l10n.dart';
 import 'package:app/presentation/router/powerbill_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 /// The dashboard body, laid out for the current orientation.
 ///

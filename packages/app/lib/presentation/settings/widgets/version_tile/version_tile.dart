@@ -1,12 +1,12 @@
 import 'package:app/models/enums/image_enum.dart';
 import 'package:app/models/extensions/build_context_extension.dart';
-import 'package:app/presentation/l10n/l10n.dart';
 import 'package:app/presentation/settings/cubit/local_package/local_package_cubit.dart';
 import 'package:app/presentation/splash/widgets/asset_image_widget.dart';
 import 'package:app/presentation/widgets/platform_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_package_info/local_package_info.dart';
+import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 class VersionTile extends StatelessWidget {
   const VersionTile({super.key});

@@ -1,12 +1,12 @@
 import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/models/extensions/widget_extension.dart';
 import 'package:app/models/powerbill_list_transformer.dart';
-import 'package:app/presentation/l10n/l10n.dart';
 import 'package:app/presentation/widgets/marquee_text.dart';
 import 'package:extensive_extensions/extensive_extensions.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:local_powerbill/local_powerbill.dart';
+import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 class TrendChart extends StatelessWidget {
   const TrendChart({

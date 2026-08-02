@@ -3,7 +3,6 @@ import 'package:app/models/extensions/price_extension.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:app/presentation/history/cubit/history_cubit.dart';
 import 'package:app/presentation/history/widgets/month_grid.dart';
-import 'package:app/presentation/l10n/l10n.dart';
 import 'package:app/presentation/router/powerbill_routes.dart';
 import 'package:app/presentation/widgets/adaptive_scroll_view.dart';
 import 'package:decimal/decimal.dart';
@@ -11,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 

@@ -1,9 +1,9 @@
 import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/models/extensions/price_extension.dart';
 import 'package:app/presentation/history/cubit/history_cubit.dart';
-import 'package:app/presentation/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 
 /// A month of tariff days, tinted by how the day's average compares to the

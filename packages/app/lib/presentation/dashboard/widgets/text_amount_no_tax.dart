@@ -1,10 +1,10 @@
 import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/models/extensions/price_extension.dart';
 import 'package:app/models/extensions/widget_extension.dart';
-import 'package:app/presentation/l10n/l10n.dart';
 import 'package:app/presentation/widgets/marquee_text.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
+import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 /// The price of an interval, excluding VAT.
 ///

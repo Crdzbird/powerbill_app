@@ -4,15 +4,14 @@ library;
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/dashboard/timer/local_timer.dart';
 import 'package:app/presentation/dashboard/view/dashboard_view.dart';
-import 'package:app/presentation/l10n/arb/app_localizations.dart';
 import 'package:app/presentation/router/powerbill_router.dart';
 import 'package:app/presentation/router/powerbill_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_ads/google_ads.dart';
+import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 import '../helpers/repository_harness.dart';
 

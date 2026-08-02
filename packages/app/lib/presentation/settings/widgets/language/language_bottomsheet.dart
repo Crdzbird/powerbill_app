@@ -4,7 +4,6 @@ import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/models/extensions/locale_extension.dart';
 import 'package:app/models/extensions/locale_list_extension.dart';
 import 'package:app/models/extensions/localization_enum_list_extension.dart';
-import 'package:app/presentation/l10n/l10n.dart';
 import 'package:app/presentation/settings/cubit/language/language_cubit.dart';
 import 'package:app/presentation/settings/widgets/language/language_listview.dart';
 import 'package:app/presentation/widgets/platform_outline_button.dart';
@@ -12,6 +11,7 @@ import 'package:app/presentation/widgets/platform_sliver_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_language/local_language.dart';
+import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 class LanguageBottomSheet extends StatefulWidget {
   const LanguageBottomSheet({super.key});

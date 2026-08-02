@@ -1,6 +1,6 @@
-import 'package:app/presentation/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:local_language/local_language.dart';
+import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 extension LocalizationEnumExtension on LocalizationEnum {
   String toIntl(BuildContext context) => switch (this) {

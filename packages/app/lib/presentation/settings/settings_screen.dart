@@ -1,6 +1,5 @@
 import 'package:app/models/enums/key_enum.dart';
 import 'package:app/models/extensions/build_context_extension.dart';
-import 'package:app/presentation/l10n/l10n.dart';
 import 'package:app/presentation/settings/cubit/daltonism/widget/daltonism_bottomsheet.dart';
 import 'package:app/presentation/settings/cubit/daltonism/widget/daltonism_chip.dart';
 import 'package:app/presentation/settings/cubit/font/widget/font_bottomsheet.dart';
@@ -16,6 +15,7 @@ import 'package:app/presentation/settings/widgets/version_tile/builder/version_t
 import 'package:app/presentation/widgets/platform_sliver_appbar.dart';
 import 'package:app/presentation/widgets/platform_tile.dart';
 import 'package:flutter/material.dart';
+import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});

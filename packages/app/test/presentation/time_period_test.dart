@@ -1,8 +1,7 @@
 import 'package:app/presentation/dashboard/widgets/time_period.dart';
-import 'package:app/presentation/l10n/arb/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 
 Widget _wrap(Widget child, {Locale locale = const Locale('en')}) {

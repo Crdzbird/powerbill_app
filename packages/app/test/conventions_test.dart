@@ -85,7 +85,8 @@ void main() {
       path.endsWith('.g.dart') ||
       path.endsWith('.freezed.dart') ||
       path.endsWith('.drift.dart') ||
-      path.contains('/l10n/arb/') ||
+      // `flutter gen-l10n` output, wherever the ARB directory sits.
+      path.contains('app_localizations') ||
       path.contains('/example/');
 
   /// The workspace root, found by walking up from wherever the test runs.

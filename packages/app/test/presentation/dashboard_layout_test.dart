@@ -3,13 +3,12 @@ library;
 
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/dashboard/view/responsive/responsive_dashboard.dart';
-import 'package:app/presentation/l10n/arb/app_localizations.dart';
 import 'package:app/presentation/widgets/marquee_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_ads/google_ads.dart';
+import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 import '../helpers/repository_harness.dart';
 

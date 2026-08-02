@@ -13,7 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// nothing reads. That is how three new screens shipped English-only into
 /// eighteen locales without a single red build.
 void main() {
-  final directory = Directory('lib/presentation/l10n/arb');
+  final directory = Directory('lib/src/arb');
 
   Map<String, Object?> arb(File file) =>
       jsonDecode(file.readAsStringSync()) as Map<String, Object?>;
@@ -34,7 +34,7 @@ void main() {
     expect(
       directory.existsSync(),
       isTrue,
-      reason: 'run this from packages/app',
+      reason: 'run this from packages/powerbill_l10n',
     );
     template = File('${directory.path}/app_en_EN.arb');
     reference = arb(template);

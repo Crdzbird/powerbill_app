@@ -2,6 +2,7 @@ import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart'
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:powerbill_repository/powerbill_repository.dart';
 
 class TextAmountNoTaxBuilder extends StatelessWidget {
   const TextAmountNoTaxBuilder({super.key});
@@ -12,9 +13,11 @@ class TextAmountNoTaxBuilder extends StatelessWidget {
       builder: (bContext, state) {
         return switch (state) {
           PowerbillLoading() || PowerbillError() => TextAmountNoTax.shimmer(),
-          PowerbillLoaded() => TextAmountNoTax.amount(
-            amount: state.currentPowerbill.amount,
-            currency: state.currentPowerbill.currency,
+          // No covering interval means nothing has been ingested for right
+          // now; the shimmer says "unknown" rather than inventing a price.
+          PowerbillLoaded(currentPowerbill: null) => TextAmountNoTax.shimmer(),
+          PowerbillLoaded(:final currentPowerbill) => TextAmountNoTax.amount(
+            amount: currentPowerbill!.value,
           ),
         };
       },

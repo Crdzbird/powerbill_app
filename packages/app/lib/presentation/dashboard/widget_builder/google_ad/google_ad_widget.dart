@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/models/extensions/widget_extension.dart';
 import 'package:app/presentation/dashboard/cubit/ad/google_ads_cubit.dart';
@@ -12,11 +14,13 @@ class GoogleAdWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<GoogleAdsCubit>().showAd(
-        (context.isPortrait ? context.width : context.width * .3).truncate(),
-        isIos: context.isApple,
-        androidAdUnitId: DartEnvs().androidAdUnitId,
-        iosAdUnitId: DartEnvs().iosAdUnitId,
+      unawaited(
+        context.read<GoogleAdsCubit>().showAd(
+          (context.isPortrait ? context.width : context.width * .3).truncate(),
+          isIos: context.isApple,
+          androidAdUnitId: DartEnvs().androidAdUnitId,
+          iosAdUnitId: DartEnvs().iosAdUnitId,
+        ),
       );
     });
     return SizedBox(

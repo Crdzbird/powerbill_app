@@ -6,7 +6,6 @@ import 'package:app/presentation/l10n/l10n.dart';
 import 'package:app/presentation/widgets/platform_draggable_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:local_powerbill/local_powerbill.dart';
 
 class DayTrendView extends StatelessWidget {
   const DayTrendView({super.key});
@@ -38,7 +37,7 @@ class DayTrendView extends StatelessWidget {
                         PowerbillLoaded() => TrendChart(
                           height: bContext.height * 0.5,
                           width: bContext.width,
-                          powerbills: state.powerbills.transformTimes(),
+                          powerbills: state.powerbills,
                         ),
                       };
                     },
@@ -59,7 +58,7 @@ class DayTrendView extends StatelessWidget {
                       scrollController: scrollController,
                     ),
                     PowerbillLoaded() => TrendGrid(
-                      powerbills: state.powerbills.transformTimes(),
+                      powerbills: state.powerbills,
                       scrollController: scrollController,
                     ),
                   };

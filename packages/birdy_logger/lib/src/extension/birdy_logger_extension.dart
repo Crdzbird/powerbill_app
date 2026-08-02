@@ -3,7 +3,11 @@ import 'dart:io';
 
 import 'package:birdy_logger/src/enum/log_enum.dart';
 
+/// Adds structured logging to any object.
 extension BirdyLoggerExtension on Object {
+  /// Logs this object at [level], tagged with [tag].
+  ///
+  /// A no-op unless [isDebug]. [showCallerInfo] prefixes the call site.
   void blog({
     bool isDebug = true,
     String tag = 'APP',

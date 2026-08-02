@@ -6,13 +6,16 @@ import 'package:app/presentation/splash/widgets/asset_image_widget.dart';
 import 'package:app/presentation/widgets/platform_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:local_package_info/local_package_info.dart';
 
 class VersionTile extends StatelessWidget {
   const VersionTile({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final device = context.select((LocalPackageCubit cubit) => cubit.state);
+    final device = context.select<LocalPackageCubit, LocalDevice>(
+      (cubit) => cubit.state,
+    );
     return PlatformTile(
       title: Text(
         context.l10n.appNameAndVersion(device.version),

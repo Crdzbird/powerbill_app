@@ -19,17 +19,17 @@ class AppView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      onGenerateTitle: (BuildContext titleContext) =>
+      onGenerateTitle: (titleContext) =>
           titleContext.l10n.powerbill,
-      showPerformanceOverlay: DartEnvs().debug,
+      // showPerformanceOverlay: DartEnvs().debug,
       theme: context.themeModes.$1,
       darkTheme: context.themeModes.$2,
       debugShowCheckedModeBanner: DartEnvs().debug,
-      themeMode: context.select((ThemeCubit cubit) => cubit.state),
+      themeMode: context.select<ThemeCubit, ThemeMode>((cubit) => cubit.state),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       localeListResolutionCallback: localeResolution,
-      locale: context.select((LanguageCubit cubit) => cubit.state),
+      locale: context.select<LanguageCubit, Locale>((cubit) => cubit.state),
       scrollBehavior: PlatformScrollBehavior(),
       routerConfig: pbRouter,
     );

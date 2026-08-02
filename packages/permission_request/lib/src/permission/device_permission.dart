@@ -21,7 +21,7 @@ final class DevicePermission extends DevicePermissionDatasource {
 
   @override
   Future<void> requestPermissions({required List<Permission> kPermissions}) =>
-      Future.forEach(kPermissions, (Permission element) => element.request());
+      Future.forEach(kPermissions, (element) => element.request());
 
   @override
   Future<bool> openSettings() => openAppSettings();

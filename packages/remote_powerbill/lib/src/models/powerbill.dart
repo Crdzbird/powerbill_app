@@ -1,143 +1,255 @@
 import 'dart:convert';
 
+import 'package:decimal/decimal.dart';
 import 'package:equatable/equatable.dart';
 
 /// {@template Powerbill}
-/// Model representing the Powerbill data.
+/// One priced interval of the day, as served by `GET /api/powerbills`.
+///
+/// ```json
+/// {
+///   "id": 1,
+///   "starts_at": "2026-08-02T00:00:00+02:00",
+///   "ends_at":   "2026-08-02T01:00:00+02:00",
+///   "amount": "0.20669",
+///   "currency": "eur",
+///   "cheapest": false,
+///   "source": "ree_pvpc",
+///   "local_date": "2026-08-02",
+///   "local_start_time": "00:00",
+///   "local_end_time": "01:00",
+///   "hour_label": "00-01h"
+/// }
+/// ```
+///
+/// ## Never do timezone maths on these values
+///
+/// Dart's [DateTime] knows only UTC and the device's own zone — it has no
+/// named-timezone support. A phone set to London calling `.toLocal()` on a
+/// Madrid 12:00-13:00 tariff renders 11:00-12:00, which is simply wrong for
+/// the user's electricity bill.
+///
+/// That is why every row ships pre-rendered display fields in the publication
+/// zone (`meta.timezone`, currently `Europe/Madrid`):
+///
+/// - [startsAt] / [endsAt] are absolute instants. Use them for ordering, for
+///   "is this the interval happening right now", and for comparisons.
+/// - [localDate], [localStartTime], [localEndTime] and [hourLabel] are for
+///   display. **Render them verbatim.** Do not derive them from [startsAt],
+///   and do not add the `timezone` package to try.
 /// {@endtemplate}
 final class Powerbill extends Equatable {
   /// {@macro Powerbill}
-  Powerbill({
+  const Powerbill({
+    required this.startsAt,
+    required this.endsAt,
     this.id = 0,
-    DateTime? date,
-    DateTime? start,
-    DateTime? end,
-    double? amount,
-    double? ivaAmount,
-    String? currency,
+    this.amount = '0',
+    this.localDate = '',
+    this.localStartTime = '',
+    this.localEndTime = '',
+    this.hourLabel = '',
+    this.source = '',
     this.cheapest = false,
-  }) : date = date ?? DateTime.now(),
-       start = start ?? DateTime.now(),
-       end = end ?? DateTime.now(),
-       amount = amount ?? 0.0,
-       ivaAmount = ivaAmount ?? 0.0,
-       currency = currency ?? '€/kWh';
+  });
 
-  /// Factory constructor that accepts a [Map<String, dynamic>] as a parameter.
-  /// Returns a [Powerbill] instance.
+  /// Builds a [Powerbill] from one decoded row of the `data` array.
   factory Powerbill.fromMap(Map<String, dynamic>? json) {
-    if (json == null) return Powerbill();
+    if (json == null) return Powerbill.empty();
     return Powerbill(
       id: json['id'] as int? ?? 0,
-      date: DateTime.tryParse(json['date'] as String? ?? '') ?? DateTime.now(),
-      start:
-          DateTime.tryParse(json['start'] as String? ?? '') ?? DateTime.now(),
-      end: DateTime.tryParse(json['end'] as String? ?? '') ?? DateTime.now(),
-      amount: double.tryParse(json['amount'] as String? ?? '') ?? 0.0,
-      ivaAmount:
-          (json['ivaAmount'] as double? ??
-              double.tryParse(json['amount'] as String? ?? '') ??
-              0.0) *
-          1.21,
-      currency: json['currency'] as String? ?? '€/kWh',
+      // `starts_at`/`ends_at` carry a real UTC offset ("+02:00"), so
+      // DateTime.parse yields the correct absolute instant. `.toUtc()` only
+      // changes the representation, never the instant — it makes the "this is
+      // an absolute instant, not a wall clock" invariant explicit.
+      startsAt: _instant(json['starts_at']),
+      endsAt: _instant(json['ends_at']),
+      // Kept as the exact decimal string the API sent. Parsing to double here
+      // would silently lose precision at the 5th decimal place.
+      amount: _amount(json['amount']),
+      localDate: json['local_date'] as String? ?? '',
+      localStartTime: json['local_start_time'] as String? ?? '',
+      localEndTime: json['local_end_time'] as String? ?? '',
+      hourLabel: json['hour_label'] as String? ?? '',
+      source: json['source'] as String? ?? '',
       cheapest: json['cheapest'] as bool? ?? false,
     );
   }
 
-  /// Converts a [Map<String, dynamic>] or a [String] to a [Powerbill].
+  /// Converts a [Map] or a JSON [String] into a [Powerbill].
   factory Powerbill.fromJson(dynamic data) {
-    if (data == null) return Powerbill();
+    if (data == null) return Powerbill.empty();
     if (data is String) {
-      return Powerbill.fromMap(json.decode(data) as Map<String, dynamic>);
+      final decoded = json.decode(data);
+      if (decoded is Map) {
+        return Powerbill.fromMap(Map<String, dynamic>.from(decoded));
+      }
+      return Powerbill.empty();
     }
-    if (data is Map<String, dynamic>) return Powerbill.fromMap(data);
-    return Powerbill();
+    if (data is Map) return Powerbill.fromMap(Map<String, dynamic>.from(data));
+    return Powerbill.empty();
   }
 
-  /// Converts a [List<dynamic>] to a list of [Powerbill].
-  /// Returns an empty list if [data] is `null`.
+  /// A placeholder with no interval and a zero amount.
+  ///
+  /// Deliberately anchored at the epoch rather than `DateTime.now()`: a
+  /// sentinel that silently claims to be "now" is how a missing row ends up
+  /// rendered as if it were the current tariff.
+  factory Powerbill.empty() => Powerbill(
+    startsAt: DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
+    endsAt: DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
+  );
+
+  /// The interval id, unique per row across the whole backend.
+  final int id;
+
+  /// Absolute instant this interval begins. Held in UTC.
+  ///
+  /// For ordering and "is this now" only — never for display.
+  final DateTime startsAt;
+
+  /// Absolute instant this interval ends. Held in UTC.
+  final DateTime endsAt;
+
+  /// The price, as the exact decimal string the API sent, e.g. `"0.20669"`.
+  ///
+  /// **Kept as a [String] on purpose.** Prices run to five decimal places and
+  /// small differences matter, so this must never round-trip through a
+  /// [double]. Use [value] for arithmetic and comparisons.
+  ///
+  /// Prices can be negative — the wholesale series regularly goes below zero
+  /// when Spanish solar output is high.
+  final String amount;
+
+  /// The tariff day as a plain date string, e.g. `"2026-08-02"`.
+  ///
+  /// A date, not a moment. The old API modelled this as an instant at UTC
+  /// midnight, which made devices west of Madrid render the previous day.
+  final String localDate;
+
+  /// Wall-clock start in the publication zone, e.g. `"12:00"`. Print as-is.
+  final String localStartTime;
+
+  /// Wall-clock end in the publication zone, e.g. `"13:00"`. Print as-is.
+  final String localEndTime;
+
+  /// The label the Spanish sources publish, e.g. `"12-13h"`.
+  ///
+  /// **Not always an hour.** The wholesale series is published on 15-minute
+  /// intervals, where this reads `"00:00-00:15"`. Do not parse it — display it.
+  final String hourLabel;
+
+  /// Which series this row came from, e.g. `ree_pvpc`.
+  final String source;
+
+  /// Whether this is the cheapest interval of its day.
+  final bool cheapest;
+
+  /// The price as an exact decimal, safe for arithmetic and comparison.
+  ///
+  /// Handles negatives correctly, unlike anything built on `max(0, …)`.
+  Decimal get value => Decimal.tryParse(amount) ?? Decimal.zero;
+
+  /// Whether this interval is below zero — a real, recurring case on the
+  /// wholesale series, not a data error.
+  bool get isNegative => value < Decimal.zero;
+
+  /// Whether [instant] falls inside this interval: `startsAt <= t < endsAt`.
+  ///
+  /// Half-open on purpose, so back-to-back intervals never both match.
+  /// Compares absolute instants, so it is correct regardless of the device's
+  /// timezone and works for 15-minute rows as readily as hourly ones.
+  bool covers(DateTime instant) {
+    final utc = instant.toUtc();
+    return !utc.isBefore(startsAt) && utc.isBefore(endsAt);
+  }
+
+  /// A display range built from the pre-rendered wall-clock fields.
+  ///
+  /// Prefers [hourLabel] — it is what the publisher itself prints. Falls back
+  /// to `local_start_time`-`local_end_time` when the label is absent.
+  String get displayRange {
+    if (hourLabel.isNotEmpty) return hourLabel;
+    if (localStartTime.isEmpty && localEndTime.isEmpty) return '';
+    return '$localStartTime-$localEndTime';
+  }
+
+  /// Converts a JSON array — or a JSON [String] holding one — into a list.
+  ///
+  /// Note this takes the **`data` array**, not the whole envelope body. Use
+  /// `ApiEnvelopeDecoder.decodeList` to unwrap `{data, meta}` first.
   static List<Powerbill> fromJsonList(dynamic data) {
     if (data == null) return <Powerbill>[];
     if (data is String) {
-      return List<Powerbill>.from(
-        (json.decode(data) as Iterable<dynamic>).map(Powerbill.fromJson),
-      );
+      final decoded = json.decode(data);
+      if (decoded is List) return decoded.map(Powerbill.fromJson).toList();
+      return <Powerbill>[];
     }
-    if (data is List<dynamic>) {
-      return List<Powerbill>.from(data.map(Powerbill.fromJson));
-    }
+    if (data is List) return data.map(Powerbill.fromJson).toList();
     return <Powerbill>[];
   }
 
-  /// Converts this [Powerbill] to a [String].
-  /// Returns a [List<String>] representation of the [Powerbill].
-  List<String> toJsonList() {
-    return List<String>.from(
-      List<dynamic>.from(toMap as Iterable).map((x) => json.encode(x)),
-    );
+  static DateTime _instant(dynamic raw) {
+    final parsed = DateTime.tryParse(raw as String? ?? '');
+    if (parsed == null) {
+      return DateTime.fromMillisecondsSinceEpoch(0, isUtc: true);
+    }
+    return parsed.toUtc();
   }
 
-  /// The id of the power bill.
-  final int id;
-
-  /// The date of the power bill.
-  final DateTime date;
-
-  /// The start date of the power bill.
-  final DateTime start;
-
-  /// The end date of the power bill.
-  final DateTime end;
-
-  /// The amount of the power bill.
-  final double amount;
-
-  /// The amount of the power bill including VAT.
-  final double ivaAmount;
-
-  /// The currency of the power bill.
-  final String currency;
-
-  /// The cheapest power bill.
-  final bool cheapest;
-
-  /// Returns a [String] representation of the [Powerbill].
-  String get toJson => json.encode(toMap);
+  /// Reads `amount` without ever going through a [double].
+  ///
+  /// The API sends a JSON string; a number is tolerated only so a stray
+  /// backend regression degrades instead of crashing.
+  static String _amount(dynamic raw) {
+    if (raw is String && raw.isNotEmpty) return raw;
+    if (raw is num) return raw.toString();
+    return '0';
+  }
 
   /// Replicate this [Powerbill] with some changes.
   Powerbill copyWith({
     int? id,
-    DateTime? date,
-    DateTime? start,
-    DateTime? end,
-    double? amount,
-    double? ivaAmount,
-    String? currency,
+    DateTime? startsAt,
+    DateTime? endsAt,
+    String? amount,
+    String? localDate,
+    String? localStartTime,
+    String? localEndTime,
+    String? hourLabel,
+    String? source,
     bool? cheapest,
   }) {
     return Powerbill(
       id: id ?? this.id,
-      date: date ?? this.date,
-      start: start ?? this.start,
-      end: end ?? this.end,
+      startsAt: startsAt ?? this.startsAt,
+      endsAt: endsAt ?? this.endsAt,
       amount: amount ?? this.amount,
-      ivaAmount: ivaAmount ?? this.ivaAmount,
-      currency: currency ?? this.currency,
+      localDate: localDate ?? this.localDate,
+      localStartTime: localStartTime ?? this.localStartTime,
+      localEndTime: localEndTime ?? this.localEndTime,
+      hourLabel: hourLabel ?? this.hourLabel,
+      source: source ?? this.source,
       cheapest: cheapest ?? this.cheapest,
     );
   }
 
-  /// Converts this [Powerbill] to a [Map<String, dynamic>].
+  /// Converts this [Powerbill] back to the API's wire shape.
   Map<String, dynamic> get toMap => {
     'id': id,
-    'date': date.toIso8601String(),
-    'start': start.toIso8601String(),
-    'end': end.toIso8601String(),
+    'starts_at': startsAt.toIso8601String(),
+    'ends_at': endsAt.toIso8601String(),
     'amount': amount,
-    'ivaAmount': ivaAmount,
-    'currency': currency,
+    'local_date': localDate,
+    'local_start_time': localStartTime,
+    'local_end_time': localEndTime,
+    'hour_label': hourLabel,
+    'source': source,
     'cheapest': cheapest,
   };
+
+  /// Returns a JSON [String] representation of this [Powerbill].
+  String get toJson => json.encode(toMap);
 
   @override
   bool get stringify => true;
@@ -145,12 +257,14 @@ final class Powerbill extends Equatable {
   @override
   List<Object?> get props => [
     id,
-    date,
-    start,
-    end,
+    startsAt,
+    endsAt,
     amount,
-    ivaAmount,
-    currency,
+    localDate,
+    localStartTime,
+    localEndTime,
+    hourLabel,
+    source,
     cheapest,
   ];
 }

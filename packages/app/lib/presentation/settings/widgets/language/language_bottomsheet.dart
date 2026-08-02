@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/models/extensions/locale_extension.dart';
 import 'package:app/models/extensions/locale_list_extension.dart';
@@ -47,8 +49,10 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
         PlatformOutlinedButton(
           onPressed: curentSelection != null
               ? () {
-                  context.read<LanguageCubit>().changeLanguage(
-                    curentSelection!.locale.$1,
+                  unawaited(
+                    context.read<LanguageCubit>().changeLanguage(
+                      curentSelection!.locale.$1,
+                    ),
                   );
                   setState(() => curentSelection = null);
                 }

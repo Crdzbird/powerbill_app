@@ -12,7 +12,7 @@ class SplashView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback(
-      (_) => context.go(PowerbillScreenEnum.dashboard.path),
+      (_) => context.go(PowerbillScreenEnum.dashboardTab.path),
     );
     return Scaffold(
       body: AssetImageWidget(

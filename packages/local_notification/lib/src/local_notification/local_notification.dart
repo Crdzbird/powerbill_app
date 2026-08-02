@@ -35,8 +35,10 @@ final class LocalNotification extends LocalNotificationDatasource {
   _onDidReceiveBackgroundNotificationResponse;
 
   @override
+  // flutter_local_notifications 22 moved every plugin entry point to named
+  // parameters; the positional forms below are gone.
   Future<bool?> init() => _flutterLocalNotificationsPlugin.initialize(
-    InitializationSettings(
+    settings: InitializationSettings(
       android: _android,
       iOS: _iOS,
       macOS: _macOS,
@@ -50,7 +52,7 @@ final class LocalNotification extends LocalNotificationDatasource {
 
   @override
   Future<void> cancel(int id) {
-    return _flutterLocalNotificationsPlugin.cancel(id);
+    return _flutterLocalNotificationsPlugin.cancel(id: id);
   }
 
   @override
@@ -68,11 +70,11 @@ final class LocalNotification extends LocalNotificationDatasource {
     NotificationDetails? notificationDetails,
   }) {
     return _flutterLocalNotificationsPlugin.periodicallyShow(
-      id,
-      title,
-      body,
-      repeatInterval,
-      notificationDetails ?? const NotificationDetails(),
+      id: id,
+      title: title,
+      body: body,
+      repeatInterval: repeatInterval,
+      notificationDetails: notificationDetails ?? const NotificationDetails(),
       payload: payload,
       androidScheduleMode: AndroidScheduleMode.exact,
     );
@@ -87,10 +89,10 @@ final class LocalNotification extends LocalNotificationDatasource {
     NotificationDetails? notificationDetails,
   }) {
     return _flutterLocalNotificationsPlugin.show(
-      id,
-      title,
-      body,
-      notificationDetails ?? const NotificationDetails(),
+      id: id,
+      title: title,
+      body: body,
+      notificationDetails: notificationDetails ?? const NotificationDetails(),
       payload: payload,
     );
   }

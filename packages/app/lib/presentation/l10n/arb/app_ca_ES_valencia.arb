@@ -32,8 +32,7 @@
       "description": "Cost de l'article amb impostos inclosos",
       "placeholders": {
         "cost": {
-          "type": "double",
-          "format": "decimalPattern",
+          "type": "String",
           "description": "Cost de l'article en USD"
         },
         "currency": {
@@ -47,8 +46,7 @@
       "description": "Cost de l'article sense impostos",
       "placeholders": {
         "cost": {
-          "type": "double",
-          "format": "decimalPattern",
+          "type": "String",
           "description": "Cost de l'article en USD"
         },
         "currency": {

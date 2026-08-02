@@ -4,8 +4,7 @@ import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_tax.dart';
 import 'package:app/presentation/dashboard/widgets/time_period.dart';
 import 'package:app/presentation/l10n/l10n.dart';
-import 'package:app/presentation/widgets/platform_tile.dart'; // for formatting date
-import 'package:extensive_extensions/extensive_extensions.dart';
+import 'package:app/presentation/widgets/platform_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:local_powerbill/local_powerbill.dart';
 
@@ -97,9 +96,11 @@ class TrendGrid extends StatelessWidget {
                   itemBuilder: (sContext, index) {
                     final powerbill = _powerbills[index];
                     return PlatformTile(
+                      // The publisher's own label, rendered verbatim. No
+                      // reformatting, so a Madrid 12:00-13:00 tariff reads
+                      // "12-13h" on a phone set to London or New York too.
                       title: TimePeriod.period(
-                        from: powerbill.start.toLocale(isUtc: true),
-                        to: powerbill.end.toLocale(isUtc: true),
+                        label: powerbill.displayRange,
                         style: context.textTheme.labelSmall,
                       ),
                       trailing: Column(
@@ -108,11 +109,11 @@ class TrendGrid extends StatelessWidget {
                         spacing: 5,
                         children: [
                           TextAmountNoTax.amount(
-                            amount: powerbill.amount,
+                            amount: powerbill.value,
                             style: context.textTheme.labelSmall,
                           ),
                           TextAmountTax.amount(
-                            amount: powerbill.ivaAmount,
+                            amount: powerbill.value,
                             style: context.textTheme.labelSmall,
                           ),
                         ],

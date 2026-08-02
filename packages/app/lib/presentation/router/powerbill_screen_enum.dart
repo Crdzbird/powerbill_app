@@ -1,8 +1,12 @@
 enum PowerbillScreenEnum {
   splash('/'),
-  dashboard('/dashboard'),
-  settings('/dashboard/settings'),
-  dayTrend('/dashboard/day_trend');
+  powerbillTabView('/powerbill'),
+  dashboardTab('/powerbill/dashboard'),
+  bestHoursTab('/powerbill/best_hours'),
+  compareTab('/powerbill/compare'),
+  settings('/settings'),
+  dashboardDayTrend('/powerbill/dashboard/day_trend'),
+  dashboardHistory('/powerbill/dashboard/history');
 
   const PowerbillScreenEnum(this.path);
   final String path;

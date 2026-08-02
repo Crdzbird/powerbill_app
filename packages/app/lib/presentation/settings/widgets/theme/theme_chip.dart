@@ -9,7 +9,7 @@ class ThemeChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = context.select((ThemeCubit cubit) => cubit);
+    final theme = context.select<ThemeCubit, ThemeCubit>((cubit) => cubit);
     return Chip(
       label: Text(
         theme.state.toIntl(context),

@@ -1,4 +1,16 @@
 include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    # Build output, including `build/ios/SourcePackages` — the vendored
+    # package sources Xcode/SPM checks out. Analysing third-party sources
+    # reported thousands of errors from code this repo does not own.
+    - build/**
+    - "**/build/**"
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "**/l10n/arb/app_localizations*.dart"
+
 linter:
   rules:
     public_member_api_docs: false

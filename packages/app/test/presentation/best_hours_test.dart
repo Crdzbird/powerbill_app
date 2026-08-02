@@ -1,0 +1,229 @@
+@TestOn('vm')
+library;
+
+import 'package:app/presentation/best_hours/cubit/best_hours_cubit.dart';
+import 'package:app/presentation/best_hours/models/appliance_preset.dart';
+import 'package:decimal/decimal.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:powerbill_repository/powerbill_repository.dart';
+
+import '../helpers/repository_harness.dart';
+
+void main() {
+  /// Local midnight on the tariff day, mirroring the `DateTime.now()` the
+  /// cubit sees in production. Local rather than UTC because `asLocalDate`
+  /// reads the value's own calendar fields — the same thing production does.
+  final dayStart = DateTime(2026, 8, 2);
+
+  late RepositoryHarness harness;
+
+  tearDown(() => harness.close());
+
+  group('BestHoursCubit', () {
+    test('recommends the cheapest window for the selected load', () async {
+      harness = RepositoryHarness();
+      await harness.seed(
+        intervalsFrom(
+          ['0.30', '0.30', '0.05', '0.05', '0.30', '0.30'],
+          from: dayStart,
+        ),
+      );
+
+      final cubit = BestHoursCubit(harness.repository);
+      await cubit.load(now: dayStart);
+
+      final state = cubit.state as BestHoursLoaded;
+      expect(state.best, isNotNull);
+      // The pre-rendered wall clock, straight off the row.
+      expect(state.best!.startLabel, '02:00');
+      expect(state.best!.endLabel, '04:00');
+      expect(state.best!.averagePrice, Decimal.parse('0.05'));
+    });
+
+    test('re-ranks for a longer load without touching the network', () async {
+      harness = RepositoryHarness();
+      await harness.seed(
+        intervalsFrom(
+          ['0.30', '0.10', '0.10', '0.10', '0.05', '0.40'],
+          from: dayStart,
+        ),
+      );
+
+      final cubit = BestHoursCubit(harness.repository);
+      await cubit.load(now: dayStart);
+      harness.adapter.requested.clear();
+
+      cubit.selectPreset(AppliancePreset.dishwasher); // 3 h
+
+      final state = cubit.state as BestHoursLoaded;
+      expect(state.preset, AppliancePreset.dishwasher);
+      expect(state.best!.span, const Duration(hours: 3));
+      // Purely local: nothing left the device to re-rank.
+      expect(harness.adapter.requested, isEmpty);
+    });
+
+    test('only considers windows that have not started yet', () async {
+      harness = RepositoryHarness();
+      // Cheapest slot is 00:00-02:00, but it is already 04:00.
+      await harness.seed(
+        intervalsFrom(
+          ['0.01', '0.01', '0.50', '0.50', '0.20', '0.20'],
+          from: dayStart,
+        ),
+      );
+
+      final cubit = BestHoursCubit(harness.repository);
+      await cubit.load(now: dayStart.add(const Duration(hours: 4)));
+
+      final state = cubit.state as BestHoursLoaded;
+      expect(state.best!.startLabel, '04:00');
+      expect(state.best!.averagePrice, Decimal.parse('0.20'));
+    });
+
+    test('extends into tomorrow when tomorrow is published', () async {
+      // 20:00 on the tariff day; tomorrow's prices are already in.
+      final evening = DateTime(2026, 8, 2, 20);
+      harness = RepositoryHarness();
+      await harness.seed([
+        ...intervalsFrom(
+          ['0.40', '0.40'],
+          from: evening,
+          firstLabelMinute: 20 * 60,
+        ),
+        ...intervalsFrom(
+          ['0.02', '0.02'],
+          from: evening.add(const Duration(hours: 2)),
+          localDate: '2026-08-03',
+        ),
+      ]);
+
+      final cubit = BestHoursCubit(harness.repository);
+      await cubit.load(now: evening);
+
+      final state = cubit.state as BestHoursLoaded;
+      expect(state.spansTomorrow, isTrue);
+      expect(state.best!.localDate, '2026-08-03');
+      expect(state.best!.averagePrice, Decimal.parse('0.02'));
+    });
+
+    test('handles a 96-row 15-minute wholesale day', () async {
+      harness = RepositoryHarness();
+      await harness.seed(
+        intervalsFrom(
+          [
+            // One cheap hour (rows 40-47) in an otherwise dear day.
+            for (var i = 0; i < 96; i++)
+              if (i >= 40 && i < 48) '0.01' else '0.30',
+          ],
+          from: dayStart,
+          each: const Duration(minutes: 15),
+          sourceCode: 'omie_spot',
+        ),
+      );
+
+      final cubit = BestHoursCubit(harness.repository);
+      await cubit.load(now: dayStart);
+
+      final state = cubit.state as BestHoursLoaded;
+      // Nothing assumed a 24-row day or an hourly grid.
+      expect(state.intervals, hasLength(96));
+      expect(state.best!.startLabel, '10:00');
+      expect(state.best!.span, const Duration(hours: 2));
+      expect(state.best!.averagePrice, Decimal.parse('0.01'));
+    });
+
+    test('reports no window when the day is too short for the load', () async {
+      harness = RepositoryHarness();
+      await harness.seed(intervalsFrom(['0.10'], from: dayStart));
+
+      final cubit = BestHoursCubit(harness.repository);
+      await cubit.load(now: dayStart);
+
+      final state = cubit.state as BestHoursLoaded;
+      expect(state.best, isNull);
+      // Distinguishable from "no data at all", which drives different copy.
+      expect(state.intervals, isNotEmpty);
+    });
+
+    test('surfaces an upstream failure by code when nothing is cached',
+        () async {
+      harness = RepositoryHarness({
+        '/api/powerbills': (
+          503,
+          {
+            'error': {
+              'code': 'upstream_unavailable',
+              'message': 'all sources down',
+            },
+          },
+        ),
+      });
+
+      final cubit = BestHoursCubit(harness.repository);
+      await cubit.load(now: dayStart);
+
+      final state = cubit.state as BestHoursError;
+      expect(state.error.code, ApiErrorCode.upstreamUnavailable);
+      // 503 is transient, not the caller's fault.
+      expect(state.isUserError, isFalse);
+    });
+
+    test('a 400 is reported as a user error, not a crash', () async {
+      harness = RepositoryHarness({
+        '/api/powerbills': (
+          400,
+          {
+            'error': {'code': 'invalid_request', 'message': 'bad date'},
+          },
+        ),
+      });
+
+      final cubit = BestHoursCubit(harness.repository);
+      await cubit.load(now: dayStart);
+
+      expect((cubit.state as BestHoursError).isUserError, isTrue);
+    });
+
+    test('saving is never negative on a flat day', () async {
+      harness = RepositoryHarness();
+      await harness.seed(
+        intervalsFrom(['0.20', '0.20', '0.20', '0.20'], from: dayStart),
+      );
+
+      final cubit = BestHoursCubit(harness.repository);
+      await cubit.load(now: dayStart);
+
+      expect((cubit.state as BestHoursLoaded).saving, Decimal.zero);
+    });
+
+    test('costs the selected load exactly', () async {
+      harness = RepositoryHarness();
+      await harness.seed(intervalsFrom(['0.20', '0.20'], from: dayStart));
+
+      final cubit = BestHoursCubit(harness.repository);
+      await cubit.load(now: dayStart);
+
+      final state = cubit.state as BestHoursLoaded;
+      // 2 h at 0.20 EUR/kWh drawing 800 W = 1.6 kWh = 0.32 EUR.
+      expect(state.preset, AppliancePreset.washingMachine);
+      expect(state.bestCost, Decimal.parse('0.32'));
+    });
+
+    test('prefers a negative-priced window and flags it', () async {
+      harness = RepositoryHarness();
+      await harness.seed(
+        intervalsFrom(
+          ['0.20', '-0.0003', '-0.0002', '0.20'],
+          from: dayStart,
+        ),
+      );
+
+      final cubit = BestHoursCubit(harness.repository);
+      await cubit.load(now: dayStart);
+
+      final state = cubit.state as BestHoursLoaded;
+      expect(state.best!.hasNegativePrice, isTrue);
+      expect(state.bestCost! < Decimal.zero, isTrue);
+    });
+  });
+}

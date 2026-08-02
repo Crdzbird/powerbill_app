@@ -1,14 +1,19 @@
 import 'package:app/models/extensions/build_context_extension.dart';
+import 'package:app/models/extensions/price_extension.dart';
 import 'package:app/models/extensions/widget_extension.dart';
 import 'package:app/presentation/l10n/l10n.dart';
 import 'package:app/presentation/widgets/marquee_text.dart';
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 
+/// The price of an interval, excluding VAT.
+///
+/// Takes a [Decimal], never a `double` — see `PriceFormatting`.
 class TextAmountNoTax extends StatelessWidget {
   const TextAmountNoTax({
     super.key,
-    double amount = 0.0,
-    String currency = '€/kWh',
+    Decimal? amount,
+    String currency = defaultUnit,
     bool shimmer = false,
     TextStyle? style,
   }) : _amount = amount,
@@ -17,39 +22,45 @@ class TextAmountNoTax extends StatelessWidget {
        _style = style;
 
   factory TextAmountNoTax.shimmer() => const TextAmountNoTax(shimmer: true);
+
   factory TextAmountNoTax.amount({
-    required double amount,
-    String currency = '€/kWh',
+    required Decimal amount,
+    String currency = defaultUnit,
     TextStyle? style,
   }) => TextAmountNoTax(amount: amount, currency: currency, style: style);
-  final double _amount;
+
+  /// The unit shown next to a price.
+  ///
+  /// Taken from `GET /api/sources` (`unit`, consistently `"EUR/kWh"`) or
+  /// hard-coded here. The row-level `currency` field is deliberately ignored:
+  /// it is `"eur"` for the API-backed sources and `"€/kWh"` for the scraped
+  /// one, a known backend inconsistency.
+  static const defaultUnit = '€/kWh';
+
+  final Decimal? _amount;
   final String _currency;
   final bool _shimmer;
   final TextStyle? _style;
 
   @override
   Widget build(BuildContext context) {
+    final style =
+        _style ??
+        context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700);
+
     if (_shimmer) {
       return MarqueeText(
         child: Text(
           context.l10n.zero(_currency),
-          style:
-              _style ??
-              context.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
+          style: style,
           textAlign: TextAlign.center,
         ).shimmer(context),
       );
     }
     return MarqueeText(
       child: Text(
-        context.l10n.costWithTaxExempt(_amount, _currency),
-        style:
-            _style ??
-            context.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
+        context.l10n.costWithTaxExempt(_amount.asPriceOr('—'), _currency),
+        style: style,
         textAlign: TextAlign.center,
       ),
     );

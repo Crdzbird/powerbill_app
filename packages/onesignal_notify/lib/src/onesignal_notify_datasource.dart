@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:onesignal_notify/src/enum/onesignal_tags.dart';
@@ -49,6 +50,14 @@ sealed class OneSignalNotifyDatasource {
 
   /// Disable location data share.
   Future<void> disableLocationDataShare();
+
+  /// This device's OneSignal id, or null before OneSignal has registered it.
+  ///
+  /// This is the `device_token` the PowerBill backend's `/api/subscriptions`
+  /// endpoints key on. It is null on a cold start until the SDK has finished
+  /// registering, so callers must handle that rather than sending an empty
+  /// string (which the API answers with a `404`).
+  Future<String?> deviceToken();
 
   bool get hasPermission;
 }

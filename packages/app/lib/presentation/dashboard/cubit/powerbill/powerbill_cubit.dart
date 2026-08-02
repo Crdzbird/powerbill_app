@@ -4,87 +4,101 @@ import 'package:powerbill_repository/powerbill_repository.dart';
 
 part 'powerbill_state.dart';
 
+/// Owns the day's intervals and which one is current.
 final class PowerbillCubit extends Cubit<PowerbillState> {
   PowerbillCubit(PowerbillRepository powerbillRepository)
     : _powerbillRepository = powerbillRepository,
       super(PowerbillLoading());
 
   final PowerbillRepository _powerbillRepository;
-  PowerbillEntity _tempPb = PowerbillEntity();
 
-  List<PowerbillEntity> get _powerbills {
-    if (state is PowerbillLoaded) {
-      return (state as PowerbillLoaded).powerbills;
-    }
-    return [];
-  }
+  List<PowerbillEntity> get _powerbills => switch (state) {
+    final PowerbillLoaded loaded => loaded.powerbills,
+    _ => const [],
+  };
 
-  PowerbillEntity get _cheapestPowerbill {
-    if (state is PowerbillLoaded) {
-      return (state as PowerbillLoaded).cheapestPowerbill;
-    }
-    return PowerbillEntity();
-  }
-
+  /// Re-resolves which interval is playing at [current].
+  ///
+  /// Matches on absolute instants (`startsAt <= now < endsAt`) rather than by
+  /// comparing `.hour`. The old hour-index match broke three ways: it could
+  /// not represent the 15-minute wholesale series, it misfired on Spain's
+  /// 23- and 25-hour DST days, and it compared device-local hours against
+  /// timestamps that were not in the device's zone.
   Future<void> checkCurrentTariff(DateTime current) async {
-    if (_tempPb.id != 0 && _tempPb.start.hour == current.hour) return;
-    _tempPb = _powerbills.firstWhere(
-      (powerbill) =>
-          current.hour == powerbill.start.hour &&
-          (current.hour <= powerbill.end.hour || powerbill.end.hour == 0),
-      orElse: PowerbillEntity.new,
-    );
+    final loaded = state;
+    if (loaded is! PowerbillLoaded) return;
+
+    final match = _powerbills.currentAt(current);
+    // Nothing to do if the same interval is still current — emitting here
+    // would rebuild the dashboard on every timer tick.
+    if (match == loaded.currentPowerbill) return;
+
     emit(
       PowerbillLoaded(
         powerbills: _powerbills,
-        currentPowerbill: _tempPb,
-        cheapestPowerbill: _cheapestPowerbill,
+        currentPowerbill: match,
+        cheapestPowerbill: loaded.cheapestPowerbill,
       ),
     );
   }
 
-  Future<List<DateTime>> availableDays() =>
+  /// Every cached day, oldest first, as `yyyy-MM-dd` strings.
+  Future<List<String>> availableDays() =>
       _powerbillRepository.getAvailableDays();
 
-  Future<void> fetchPowerbills(DateTime date, {bool refresh = false}) async {
+  /// Loads one day, from the cache when it is already there.
+  ///
+  /// Omitting [localDate] loads the publication zone's current tariff day —
+  /// resolved from the data, never from the device clock.
+  Future<void> fetchPowerbills({
+    String? localDate,
+    bool refresh = false,
+    String? source,
+  }) async {
     emit(PowerbillLoading());
-    if (refresh) _tempPb = PowerbillEntity();
-    final recordsExist = await _powerbillRepository.recordsExist(date);
-    if (recordsExist) {
-      await localPowerbills(date);
+    final day = localDate ?? await _powerbillRepository.currentTariffDay();
+
+    if (!refresh && await _powerbillRepository.recordsExist(day)) {
+      await localPowerbills(day);
       return;
     }
-    final result = await _powerbillRepository.fetchByDate(date);
-    final localPowerbill =
-        await _powerbillRepository.getCheapestPowerbillToday() ??
-        PowerbillEntity();
-    if (result.$1 != null) {
-      emit(PowerbillError(result.$1!));
+
+    final result = await _powerbillRepository.fetchByDate(
+      day,
+      source: source,
+    );
+    final error = result.$1;
+    if (error != null) {
+      emit(PowerbillError(error));
       return;
     }
+
+    final powerbills = result.$2 ?? const <PowerbillEntity>[];
     emit(
       PowerbillLoaded(
-        powerbills: result.$2 ?? [],
-        cheapestPowerbill: localPowerbill,
+        powerbills: powerbills,
+        currentPowerbill: powerbills.currentAt(DateTime.now()),
+        cheapestPowerbill: await localCheapestPowerbillToday(),
       ),
     );
   }
 
-  Future<PowerbillEntity> localCheapestPowerbillToday() async {
-    return await _powerbillRepository.getCheapestPowerbillToday() ??
-        PowerbillEntity();
-  }
+  /// The cheapest cached interval of the most recent cached day.
+  Future<PowerbillEntity?> localCheapestPowerbillToday() =>
+      _powerbillRepository.getCheapestPowerbillToday();
 
-  Future<void> localPowerbills(DateTime date) async {
+  /// Loads one day from the cache only.
+  ///
+  /// Omitting [localDate] uses the current tariff day.
+  Future<void> localPowerbills([String? localDate]) async {
     emit(PowerbillLoading());
-    final result = await Future.wait([
-      _powerbillRepository.getPowerbillByDate(date),
-      localCheapestPowerbillToday(),
-    ]);
+    final day = localDate ?? await _powerbillRepository.currentTariffDay();
+    final powerbills = await _powerbillRepository.getPowerbillByDate(day);
     emit(
       PowerbillLoaded(
-        powerbills: result[0] as List<PowerbillEntity>,
-        cheapestPowerbill: result[1] as PowerbillEntity,
+        powerbills: powerbills,
+        currentPowerbill: powerbills.currentAt(DateTime.now()),
+        cheapestPowerbill: await localCheapestPowerbillToday(),
       ),
     );
   }

@@ -28,7 +28,8 @@ class ResponsiveDashboard extends StatelessWidget {
               LottieEnum.lightbulb,
               loop: true,
               label: context.l10n.energyConsumptionForecast,
-              onPressed: () => context.go(PowerbillScreenEnum.dayTrend.path),
+              onPressed: () =>
+                  context.go(PowerbillScreenEnum.dashboardDayTrend.path),
             ),
             const TimePeriodBuilder(),
             const Spacer(),
@@ -46,7 +47,8 @@ class ResponsiveDashboard extends StatelessWidget {
             LottieEnum.lightbulb,
             loop: true,
             label: context.l10n.energyConsumptionForecast,
-            onPressed: () => context.go(PowerbillScreenEnum.dayTrend.path),
+            onPressed: () =>
+                context.go(PowerbillScreenEnum.dashboardDayTrend.path),
           ),
           const Column(
             mainAxisAlignment: MainAxisAlignment.center,

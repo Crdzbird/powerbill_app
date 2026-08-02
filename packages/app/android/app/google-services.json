@@ -23,6 +23,44 @@
           "other_platform_oauth_client": []
         }
       }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:992422193970:android:6e652f1358d9e9d5c9c52b",
+        "android_client_info": {
+          "package_name": "ni.devotion.powerbill.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBX9AyT7y81QqUIhgiFCijXJCYxgQVhAO8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:992422193970:android:a99c264981502126c9c52b",
+        "android_client_info": {
+          "package_name": "ni.devotion.powerbill.stg"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBX9AyT7y81QqUIhgiFCijXJCYxgQVhAO8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
     }
   ],
   "configuration_version": "1"

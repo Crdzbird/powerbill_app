@@ -2,6 +2,7 @@ import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart'
 import 'package:app/presentation/dashboard/widgets/text_amount_tax.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:powerbill_repository/powerbill_repository.dart';
 
 class TextAmountTaxBuilder extends StatelessWidget {
   const TextAmountTaxBuilder({super.key});
@@ -12,9 +13,10 @@ class TextAmountTaxBuilder extends StatelessWidget {
       builder: (bContext, state) {
         return switch (state) {
           PowerbillLoading() || PowerbillError() => TextAmountTax.shimmer(),
-          PowerbillLoaded() => TextAmountTax.amount(
-            amount: state.currentPowerbill.ivaAmount,
-            currency: state.currentPowerbill.currency,
+          PowerbillLoaded(currentPowerbill: null) => TextAmountTax.shimmer(),
+          // The pre-tax price; TextAmountTax applies VAT exactly.
+          PowerbillLoaded(:final currentPowerbill) => TextAmountTax.amount(
+            amount: currentPowerbill!.value,
           ),
         };
       },

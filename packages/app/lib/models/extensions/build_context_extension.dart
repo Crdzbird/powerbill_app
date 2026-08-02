@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'dart:ui';
-
 import 'package:app/models/extensions/color_scheme_extension.dart';
 import 'package:app/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
 import 'package:app/presentation/settings/cubit/font/font_cubit.dart';
 import 'package:app/presentation/widgets/platform_outline_button.dart';
 import 'package:app/presentation/widgets/platform_text_button.dart';
+import 'package:daltonism/daltonism.dart';
 import 'package:extensive_extensions/extensive_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
@@ -33,6 +33,16 @@ extension BuildContextExtension on BuildContext {
   Brightness get brightness => Theme.of(this).brightness;
 
   FlutterView get view => View.of(this);
+
+  MediaQueryData get mediaQuery => MediaQuery.of(this);
+
+  (bool isMobile, bool isTable, bool isDesktop) get deviceType {
+    return (
+      width < 600,
+      width > 600 && width < 1200,
+      width >= 1200,
+    );
+  }
 
   List<Locale> get deviceLocales => WidgetsBinding
       .instance
@@ -70,7 +80,7 @@ extension BuildContextExtension on BuildContext {
         },
       ),
       useMaterial3: true,
-      fontFamily: select((FontCubit cubit) => cubit.state).font,
+      fontFamily: select<FontCubit, FontEnum>((cubit) => cubit.state).font,
       fontFamilyFallback: FontEnum.fonts,
       brightness: Brightness.light,
       platform: defaultTargetPlatform,
@@ -79,7 +89,7 @@ extension BuildContextExtension on BuildContext {
       ),
       colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue)
           .colorBlindnessColorScheme(
-            select((DaltonismCubit cubit) => cubit.state),
+            select<DaltonismCubit, DaltonismEnum>((cubit) => cubit.state),
             seed: Colors.blue,
           ),
     ),
@@ -99,7 +109,7 @@ extension BuildContextExtension on BuildContext {
       cupertinoOverrideTheme: const NoDefaultCupertinoThemeData(
         brightness: Brightness.dark,
       ),
-      fontFamily: select((FontCubit cubit) => cubit.state).font,
+      fontFamily: select<FontCubit, FontEnum>((cubit) => cubit.state).font,
       fontFamilyFallback: FontEnum.fonts,
       brightness: Brightness.dark,
       colorScheme:
@@ -107,7 +117,7 @@ extension BuildContextExtension on BuildContext {
             brightness: Brightness.dark,
             seedColor: Colors.blue,
           ).colorBlindnessColorScheme(
-            select((DaltonismCubit cubit) => cubit.state),
+            select<DaltonismCubit, DaltonismEnum>((cubit) => cubit.state),
             seed: Colors.blue,
           ),
     ),
@@ -166,7 +176,7 @@ extension BuildContextExtension on BuildContext {
                           initialDateTime: initialDate ?? DateTime.now(),
                           maximumDate: lastDate,
                           minimumDate: firstDate,
-                          onDateTimeChanged: (DateTime value) {
+                          onDateTimeChanged: (value) {
                             setState(() {
                               selectedDate = value;
                             });

@@ -43,7 +43,8 @@ class FadingEdgeScrollView extends StatefulWidget {
     );
   }
 
-  /// Constructor for creating [FadingEdgeScrollView] with [SingleChildScrollView] as child
+  /// Constructor for creating [FadingEdgeScrollView] with a
+  /// [SingleChildScrollView] as child.
   /// child must have [SingleChildScrollView.controller] set
   factory FadingEdgeScrollView.fromSingleChildScrollView({
     required SingleChildScrollView child,
@@ -91,7 +92,7 @@ class FadingEdgeScrollView extends StatefulWidget {
     );
   }
 
-  /// Constructor for creating [FadingEdgeScrollView] with [AnimatedList] as child
+  /// Constructor for [FadingEdgeScrollView] with [AnimatedList] as child
   /// child must have [AnimatedList.controller] set
   factory FadingEdgeScrollView.fromAnimatedList({
     required AnimatedList child,
@@ -144,7 +145,7 @@ class FadingEdgeScrollView extends StatefulWidget {
 
   /// scroll controller of child widget
   ///
-  /// Look for more documentation at [ScrollView.scrollController]
+  /// Look for more documentation at [ScrollView.controller]
   final ScrollController scrollController;
 
   /// Whether the scroll view scrolls in the reading direction.
@@ -157,7 +158,8 @@ class FadingEdgeScrollView extends StatefulWidget {
   /// Look for more documentation at [ScrollView.scrollDirection]
   final Axis scrollDirection;
 
-  /// what part of screen on start half should be covered by fading edge gradient
+  /// what part of screen on start half should be covered by the fading
+  /// edge gradient
   /// [gradientFractionOnStart] must be 0 <= [gradientFractionOnStart] <= 1
   /// 0 means no gradient,
   /// 1 means gradients on start half of widget fully covers it

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/l10n/l10n.dart';
 import 'package:app/presentation/settings/cubit/theme/theme_cubit.dart';
@@ -19,7 +21,9 @@ class _ThemeBottomSheetState extends State<ThemeBottomSheet> {
   ThemeEnum? currentSelection;
   @override
   Widget build(BuildContext context) {
-    final theme = context.select((ThemeCubit cubit) => cubit.themeEnum);
+    final theme = context.select<ThemeCubit, ThemeEnum>(
+      (cubit) => cubit.themeEnum,
+    );
     return Builder(
       builder: (bContext) {
         return Column(
@@ -47,8 +51,10 @@ class _ThemeBottomSheetState extends State<ThemeBottomSheet> {
             PlatformOutlinedButton(
               onPressed: currentSelection != null
                   ? () {
-                      bContext.read<ThemeCubit>().changeTheme(
-                        currentSelection?.theme,
+                      unawaited(
+                        bContext.read<ThemeCubit>().changeTheme(
+                          currentSelection?.theme,
+                        ),
                       );
                       setState(() => currentSelection = null);
                     }

@@ -3,6 +3,7 @@ import 'package:app/models/extensions/localization_enum_extension.dart';
 import 'package:app/presentation/settings/cubit/language/language_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:local_language/local_language.dart';
 
 class LanguageChip extends StatelessWidget {
   const LanguageChip({super.key});
@@ -10,7 +11,7 @@ class LanguageChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final locale = context
-        .select((LanguageCubit cubit) => cubit.localeEnum)
+        .select<LanguageCubit, LocalizationEnum>((cubit) => cubit.localeEnum)
         .flagWithIntl(context);
     return Chip(
       label: RichText(

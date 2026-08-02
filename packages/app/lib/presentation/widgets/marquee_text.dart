@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:app/presentation/widgets/fading_edge_scrollview.dart';
 import 'package:flutter/material.dart';
 
@@ -25,7 +27,7 @@ class MarqueeText extends StatefulWidget {
   /// Optionally accepts a [MarqueeTextController] to control scroll behavior.
   ///
   /// Example:
-  /// ```
+  /// ```dart
   /// MarqueeText(
   ///   scrollDirection: Axis.horizontal,
   ///   speed: 20,
@@ -63,8 +65,8 @@ class MarqueeText extends StatefulWidget {
   /// If null, it is the same as [startPauseDuration].
   final Duration? endPauseDuration;
 
-  /// Controls the state of scrolling. If not provided, uses its default internal controller
-  /// with `autoStart` enabled.
+  /// Controls the state of scrolling. If not provided, uses its default
+  /// internal controller with `autoStart` enabled.
   final MarqueeTextController? controller;
 
   final Curve primaryCurve;
@@ -125,7 +127,7 @@ class _MarqueeTextState extends State<MarqueeText> {
   /// Handle changes in the marquee controller
   void _handleMarqueeControllerChanged() {
     if (_marqueeController.started && _needsScrolling) {
-      _scroll();
+      unawaited(_scroll());
     }
   }
 
@@ -215,7 +217,8 @@ class _MarqueeTextState extends State<MarqueeText> {
         _needsScrolling;
   }
 
-  /// Check if scrolling can continue based on current state and expected scroll offset
+  /// Check if scrolling can continue based on current state and the
+  /// expected scroll offset
   bool _canContinueScrolling({double? requiredOffset}) {
     return _isScrollingAllowed() &&
         (requiredOffset == null ||

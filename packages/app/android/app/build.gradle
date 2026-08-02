@@ -33,17 +33,21 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace "ni.devotion.powerbill"
-    compileSdkVersion flutter.compileSdkVersion
+    // Pinned ahead of flutter.compileSdkVersion (36 on Flutter 3.44):
+    // permission_handler_android 14 requires callers to compile against 37+.
+    // compileSdk only controls which APIs are available at compile time; it is
+    // independent of targetSdk (runtime behaviour) and minSdk (install range).
+    compileSdk 37
     ndkVersion "29.0.13113456"
 
     compileOptions {
         coreLibraryDesugaringEnabled = true
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
     kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_11.toString()
+        jvmTarget = JavaVersion.VERSION_17.toString()
     }
 
     sourceSets {
@@ -55,8 +59,8 @@ android {
         applicationId "ni.devotion.powerbill"
         // You can update the following values to match your application needs.
         // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
-        minSdkVersion 23
-        targetSdkVersion flutter.targetSdkVersion
+        minSdk flutter.minSdkVersion
+        targetSdk flutter.targetSdkVersion
         versionCode flutter.versionCode
         versionName flutter.versionName
     }
@@ -79,7 +83,20 @@ android {
         }
     }
 
-    flavorDimensions "default"
+    // Extract native libraries onto the filesystem at install time
+    // (extractNativeLibs=true). The drift/sqlite3 native asset ships a
+    // 16 KB-page-aligned libsqlite3.so, but loading it directly from the APK
+    // (the AGP default since API 23) requires the APK itself to be 16 KB
+    // zip-aligned — which fails to dlopen on some devices, crashing the app at
+    // database open before the splash clears.
+    // Extracting the .so sidesteps the APK-alignment requirement entirely.
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
+    flavorDimensions += "default"
     productFlavors {
         production {
             dimension "default"
@@ -116,7 +133,7 @@ flutter {
 }
 
 dependencies {
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.1.20"
-    implementation "com.onesignal:OneSignal:5.1.29"
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:2.4.10"
+    implementation "com.onesignal:OneSignal:5.9.8"
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
 }

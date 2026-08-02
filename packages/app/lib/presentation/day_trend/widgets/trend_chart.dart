@@ -28,8 +28,31 @@ class TrendChart extends StatelessWidget {
   final double? _height;
   final bool _shimmer;
 
+  /// The chart's y-range, in `double` because that is what fl_chart plots in.
+  ///
+  /// Converted from the exact `Decimal` prices at this last step only — these
+  /// are pixel bounds, not stored values.
+  ///
+  /// Nothing here clamps at zero. The wholesale series regularly goes below
+  /// zero when Spanish solar output is high, and a floor of 0 would flatten
+  /// every negative hour onto the axis and hide real information.
+  ///
+  /// A flat day (every interval identical) would otherwise give `minY == maxY`
+  /// and render as a degenerate strip, so the range is padded.
+  ({double min, double max}) get _yRange {
+    final low = _powerbills.lowestAmount?.toDouble();
+    final high = _powerbills.highestAmount?.toDouble();
+    if (low == null || high == null) return (min: 0, max: 1);
+    if (low == high) {
+      final pad = low == 0 ? 0.01 : low.abs() * 0.1;
+      return (min: low - pad, max: high + pad);
+    }
+    return (min: low, max: high);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final yRange = _yRange;
     return Container(
       width: _width ?? context.width,
       height: _height ?? context.height,
@@ -58,15 +81,15 @@ class TrendChart extends StatelessWidget {
                     ],
                     horizontalRangeAnnotations: [
                       HorizontalRangeAnnotation(
-                        y1: _powerbills.lowestAmount,
-                        y2: _powerbills.highestAmount,
+                        y1: yRange.min,
+                        y2: yRange.max,
                         color: context.theme.colorScheme.surfaceContainer
                             .withAlpha(50),
                       ),
                     ],
                   ),
-                  minY: _powerbills.lowestAmount,
-                  maxY: _powerbills.highestAmount,
+                  minY: yRange.min,
+                  maxY: yRange.max,
                   lineTouchData: LineTouchData(
                     touchTooltipData: LineTouchTooltipData(
                       getTooltipColor:
@@ -89,7 +112,7 @@ class TrendChart extends StatelessWidget {
                       ),
                       belowBarData: BarAreaData(
                         show: true,
-                        cutOffY: _powerbills.lowestAmount,
+                        cutOffY: yRange.min,
                         gradient: LinearGradient(
                           colors: context.l10n.powerbill.generateGradientColors(
                             3,

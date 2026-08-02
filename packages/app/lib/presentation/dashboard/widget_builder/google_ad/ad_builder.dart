@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:app/presentation/dashboard/cubit/ad/google_ads_cubit.dart';
 import 'package:app/presentation/dashboard/widget_builder/google_ad/google_ad_widget.dart';
 import 'package:flutter/material.dart';
@@ -13,12 +15,11 @@ class AdBuilder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value:
-          (_googleAdsCubit ??
-                GoogleAdsCubit(context.read<GoogleAdsDatasource>()))
-            ..init(),
-      child: const GoogleAdWidget(),
-    );
+    final cubit =
+        _googleAdsCubit ?? GoogleAdsCubit(context.read<GoogleAdsDatasource>());
+    // Fire-and-forget: the widget renders its loading state immediately and
+    // the cubit emits once the ad SDK is ready.
+    unawaited(cubit.init());
+    return BlocProvider.value(value: cubit, child: const GoogleAdWidget());
   }
 }

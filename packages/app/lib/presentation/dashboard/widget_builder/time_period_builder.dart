@@ -1,8 +1,8 @@
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
-import 'package:app/presentation/dashboard/widgets/current_time.dart';
 import 'package:app/presentation/dashboard/widgets/time_period.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:powerbill_repository/powerbill_repository.dart';
 
 class TimePeriodBuilder extends StatelessWidget {
   const TimePeriodBuilder({super.key});
@@ -12,10 +12,11 @@ class TimePeriodBuilder extends StatelessWidget {
     return BlocBuilder<PowerbillCubit, PowerbillState>(
       builder: (bContext, state) {
         return switch (state) {
-          PowerbillLoading() || PowerbillError() => CurrentTime.shimmer(),
-          PowerbillLoaded() => TimePeriod.period(
-            from: state.currentPowerbill.start,
-            to: state.currentPowerbill.end,
+          PowerbillLoading() || PowerbillError() => TimePeriod.shimmer(),
+          PowerbillLoaded(currentPowerbill: null) => TimePeriod.shimmer(),
+          // The publisher's own label, printed verbatim.
+          PowerbillLoaded(:final currentPowerbill) => TimePeriod.period(
+            label: currentPowerbill!.displayRange,
           ),
         };
       },

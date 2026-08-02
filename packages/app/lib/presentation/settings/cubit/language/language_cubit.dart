@@ -18,7 +18,7 @@ class LanguageCubit extends Cubit<Locale> {
 
   void listenLanguage() =>
       _languageStream = _languageLocalizationDatasource.languageStream.listen(
-        (String? localeCode) => emit(
+        (localeCode) => emit(
           localeCode == null
               ? Locale(LocalizationEnum.spain.locale.$1)
               : localeCode.toLocale,
@@ -40,8 +40,9 @@ class LanguageCubit extends Cubit<Locale> {
   }
 
   @override
-  Future<void> close() {
-    _languageStream?.cancel();
+  Future<void> close() async {
+    // Awaited so a late event cannot arrive after the cubit closes.
+    await _languageStream?.cancel();
     return super.close();
   }
 }

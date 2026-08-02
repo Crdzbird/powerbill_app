@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/l10n/l10n.dart';
 import 'package:app/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
@@ -34,7 +36,9 @@ class _DaltonismBottomSheetState extends State<DaltonismBottomSheet> {
               ),
               DaltonismListView(
                 daltonismEnum: DaltonismEnum.values,
-                current: context.select((DaltonismCubit cubit) => cubit.state),
+                current: context.select<DaltonismCubit, DaltonismEnum>(
+                  (cubit) => cubit.state,
+                ),
                 onBlindnessSelected: (value) =>
                     setState(() => currentSelection = value),
               ),
@@ -44,7 +48,11 @@ class _DaltonismBottomSheetState extends State<DaltonismBottomSheet> {
         PlatformOutlinedButton(
           onPressed: currentSelection != null
               ? () {
-                  context.read<DaltonismCubit>().change(currentSelection?.type);
+                  unawaited(
+                    context.read<DaltonismCubit>().change(
+                      currentSelection?.type,
+                    ),
+                  );
                   setState(() => currentSelection = null);
                 }
               : null,

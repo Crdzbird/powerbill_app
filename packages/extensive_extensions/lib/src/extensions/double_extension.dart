@@ -1,5 +1,6 @@
 extension DoubleExtension on double {
-  /// Converts a [double] to a [String] with the specified number of decimal places.
+  /// Converts a [double] to a [String] with the specified number of
+  /// decimal places.
   /// The decimals parameter specifies the number of decimal places to keep.
   /// The default value is 2.
   DateTime toHour() {

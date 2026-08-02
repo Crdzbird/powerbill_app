@@ -4,17 +4,12 @@ part of 'workmanager_datasource.dart';
 // void callbackDispatcher() {
 //   Workmanager().executeTask((task, inputData) async {
 //     // await loading instances
-//     final result = await Future.wait([
-//       $FloorDatabaseApp.databaseBuilder(DartEnvs().databaseName).build(),
-//       SharedPreferencesWithCache.create(
+//     // Drift opens lazily, so there is nothing to await for the database.
+//     final db = PowerbillDatabase();
+//     final preferences = Preferences(
+//       await SharedPreferencesWithCache.create(
 //         cacheOptions: const SharedPreferencesWithCacheOptions(),
 //       ),
-//     ]);
-
-//     // variables declaration
-//     final db = result[0] as DatabaseApp;
-//     final preferences = Preferences(
-//       result[1] as SharedPreferencesWithCache,
 //       SharedPreferencesAsync(),
 //     );
 
@@ -36,14 +31,13 @@ part of 'workmanager_datasource.dart';
 //       iOS: const DarwinInitializationSettings(),
 //     );
 
-//     final powerbills = await db.powerbillDao.getPowerbillByDate(
-//       DateTime.now().toUtcNoTime(),
-//     );
+//     // The publication zone's tariff day, resolved from the data rather
+//     // than the device clock.
+//     final today = await repository.currentTariffDay();
+//     final powerbills = await db.powerbillDao.getPowerbillByDate(today);
 //     final powerbillsAvg = powerbills.filterAboveAverage();
 //     if (powerbillsAvg.isEmpty) return Future.value(false);
-//     if (powerbillsAvg.filterAboveAverage().isStart(
-//       DateTime.now().toUtcTime(),
-//     )) {
+//     if (powerbillsAvg.isStart(DateTime.now())) {
 //       await localNotifications.show(
 //         id: 4745,
 //         title: inputData?['title'] as String? ?? 'Powerbill',

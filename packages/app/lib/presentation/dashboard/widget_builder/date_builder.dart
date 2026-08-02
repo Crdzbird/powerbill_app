@@ -1,13 +1,15 @@
-import 'package:app/models/enums/key_enum.dart';
-import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/dashboard/widgets/current_time.dart';
 import 'package:app/presentation/router/powerbill_screen_enum.dart';
-import 'package:extensive_extensions/extensive_extensions.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+/// The tariff day in the app bar.
+///
+/// Tapping it opens the history calendar. It used to open a bare date picker,
+/// which showed only which days existed — the calendar shows what each day
+/// actually cost, which is the thing anyone opening it wants to know.
 class DateBuilder extends StatelessWidget {
   const DateBuilder({super.key});
 
@@ -18,25 +20,11 @@ class DateBuilder extends StatelessWidget {
         return switch (state) {
           PowerbillLoading() || PowerbillError() => CurrentTime.shimmer(),
           PowerbillLoaded() => CurrentTime.time(
-            time: state.currentPowerbill.date,
-            onTextTap: () async {
-              final result =
-                  await bContext.read<PowerbillCubit>().availableDays();
-              if (bContext.mounted) {
-                final resultDate = await bContext.showAdaptiveDatePicker(
-                  KeyEnum.datePickerKey.key,
-                  firstDate: result.first,
-                  lastDate: result.last,
-                  mode: CupertinoDatePickerMode.date,
-                );
-                if (resultDate != null && bContext.mounted) {
-                  bContext.go(
-                    PowerbillScreenEnum.dayTrend.path,
-                    extra: {'date': (resultDate as DateTime).toUtcNoTime()},
-                  );
-                }
-              }
-            },
+            // The day the rows themselves declare, not "now" — those differ
+            // whenever the user is browsing another day.
+            localDate: state.localDate ?? '',
+            onTextTap: () =>
+                bContext.push(PowerbillScreenEnum.dashboardHistory.path),
           ),
         };
       },

@@ -32,8 +32,7 @@
         "description": "Cost of the item including tax",
         "placeholders": {
             "cost": {
-                "type": "double",
-                "format": "decimalPattern",
+                "type": "String",
                 "description": "The cost of the item in RUB"
             },
             "currency": {
@@ -47,8 +46,7 @@
         "description": "Cost of the item excluding tax",
         "placeholders": {
             "cost": {
-                "type": "double",
-                "format": "decimalPattern",
+                "type": "String",
                 "description": "The cost of the item in RUB"
             },
             "currency": {

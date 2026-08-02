@@ -25,11 +25,11 @@ class GdprTile extends StatelessWidget {
           style: context.textTheme.labelMedium,
         ),
         onChanged:
-            (bool value) =>
+            (value) =>
                 value
                     ? context.read<GdprCubit>().enableGdpr()
                     : context.read<GdprCubit>().disableGdpr(),
-        value: context.select((GdprCubit cubit) => cubit.state),
+        value: context.select<GdprCubit, bool>((cubit) => cubit.state),
         applyCupertinoTheme: context.isApple,
       ),
     );

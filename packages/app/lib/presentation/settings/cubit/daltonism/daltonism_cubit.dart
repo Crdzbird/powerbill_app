@@ -11,23 +11,23 @@ final class DaltonismCubit extends Cubit<DaltonismEnum> {
   }
 
   final DaltonismDatasource _daltonismDatasource;
-  late final StreamSubscription<DaltonismEnum?>? _daltonismStream;
+  late final StreamSubscription<DaltonismEnum>? _daltonismStream;
 
   void listen() {
-    _daltonismStream = _daltonismDatasource.daltonismStream.listen(
-      (data) => emit(data ?? DaltonismEnum.none),
-    );
+    _daltonismStream = _daltonismDatasource.daltonismStream.listen(emit);
   }
 
   Future<void> change(String? daltonicType) async {
     if (daltonicType == null || daltonicType.isEmpty) return;
-    await _daltonismDatasource.change(daltonicType);
+    final type = DaltonismEnum.fromId(daltonicType);
+    await _daltonismDatasource.changeDaltonism(type);
     emit(_daltonismDatasource.daltonism);
   }
 
   @override
-  Future<void> close() {
-    _daltonismStream?.cancel();
+  Future<void> close() async {
+    // Awaited so a late event cannot arrive after the cubit closes.
+    await _daltonismStream?.cancel();
     return super.close();
   }
 }

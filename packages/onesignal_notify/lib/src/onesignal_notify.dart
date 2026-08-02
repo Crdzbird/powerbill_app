@@ -4,7 +4,7 @@ part of 'onesignal_notify_datasource.dart';
 final class OnesignalNotify extends OneSignalNotifyDatasource {
   @override
   void logLevel(OSLogLevel level, {bool isDebug = false}) {
-    if (isDebug) OneSignal.Debug.setLogLevel(level);
+    if (isDebug) unawaited(OneSignal.Debug.setLogLevel(level));
   }
 
   /// Initialize OneSignal with the given app ID.
@@ -62,6 +62,9 @@ final class OnesignalNotify extends OneSignalNotifyDatasource {
   @override
   Future<void> removeHighTariff() =>
       OneSignal.User.removeTag(OneSignalTags.highest.tag);
+
+  @override
+  Future<String?> deviceToken() => OneSignal.User.getOnesignalId();
 
   @override
   bool get hasPermission => OneSignal.Notifications.permission;

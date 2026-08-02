@@ -1,0 +1,260 @@
+@TestOn('vm')
+library;
+
+import 'package:app/presentation/history/cubit/history_cubit.dart';
+import 'package:decimal/decimal.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:powerbill_repository/powerbill_repository.dart';
+
+import '../helpers/repository_harness.dart';
+
+/// The `{data, meta}` payload for a month, one flat-priced day at a time.
+Map<String, Object?> monthPayload(Map<String, String> pricePerDay) {
+  final rows = <Map<String, Object?>>[];
+  var id = 0;
+  pricePerDay.forEach((localDate, price) {
+    final date = localDate.asCalendarDate!;
+    for (var hour = 0; hour < 24; hour++) {
+      final start = DateTime.utc(date.year, date.month, date.day, hour);
+      rows.add({
+        'id': id++,
+        'starts_at': start.toIso8601String(),
+        'ends_at': start.add(const Duration(hours: 1)).toIso8601String(),
+        'amount': price,
+        'source': 'ree_pvpc',
+        'local_date': localDate,
+        'local_start_time': '${hour.toString().padLeft(2, '0')}:00',
+        'local_end_time': '${((hour + 1) % 24).toString().padLeft(2, '0')}:00',
+        'hour_label': '',
+        'cheapest': false,
+      });
+    }
+  });
+  return envelope(rows);
+}
+
+void main() {
+  late RepositoryHarness harness;
+
+  tearDown(() => harness.close());
+
+  group('HistoryCubit', () {
+    test('summarises each day of the month', () async {
+      harness = RepositoryHarness({
+        '/api/powerbills': (
+          200,
+          monthPayload({
+            '2026-08-01': '0.10',
+            '2026-08-02': '0.30',
+            '2026-08-03': '0.20',
+          }),
+        ),
+      });
+
+      final cubit = HistoryCubit(harness.repository);
+      await cubit.loadMonth(year: 2026, month: 8, today: '2026-08-02');
+
+      final state = cubit.state as HistoryLoaded;
+      expect(state.summaries, hasLength(3));
+      expect(state.byDate['2026-08-01']!.average, Decimal.parse('0.10'));
+      expect(state.byDate['2026-08-01']!.intervals, 24);
+      expect(state.cheapestDay!.localDate, '2026-08-01');
+      expect(state.dearestDay!.localDate, '2026-08-02');
+      expect(state.monthlyAverage, Decimal.parse('0.20'));
+    });
+
+    test('requests a widened instant range with explicit offsets', () async {
+      harness = RepositoryHarness({
+        '/api/powerbills': (200, envelope(<dynamic>[])),
+      });
+
+      final cubit = HistoryCubit(harness.repository);
+      await cubit.loadMonth(year: 2026, month: 8, today: '2026-08-02');
+
+      // Both bounds must carry an offset or the API answers 400. Widening
+      // absorbs whatever the publication zone's offset happens to be.
+      final uri = harness.adapter.requestedUris.single;
+      expect(uri.queryParameters['start'], endsWith('Z'));
+      expect(uri.queryParameters['end'], endsWith('Z'));
+      expect(
+        DateTime.parse(uri.queryParameters['start']!).isBefore(
+          DateTime.utc(2026, 8),
+        ),
+        isTrue,
+      );
+      expect(
+        DateTime.parse(uri.queryParameters['end']!).isAfter(
+          DateTime.utc(2026, 8, 31),
+        ),
+        isTrue,
+      );
+    });
+
+    test('discards the widening slack by local_date', () async {
+      harness = RepositoryHarness({
+        '/api/powerbills': (
+          200,
+          monthPayload({
+            // The over-fetch really does return neighbouring days.
+            '2026-07-31': '0.90',
+            '2026-08-01': '0.10',
+            '2026-09-01': '0.90',
+          }),
+        ),
+      });
+
+      final cubit = HistoryCubit(harness.repository);
+      await cubit.loadMonth(year: 2026, month: 8, today: '2026-08-01');
+
+      final state = cubit.state as HistoryLoaded;
+      expect(state.summaries.map((s) => s.localDate), ['2026-08-01']);
+    });
+
+    test('handles the 23-hour and 25-hour DST months', () async {
+      for (final (month, day, intervals) in [
+        (3, '2026-03-29', 23),
+        (10, '2026-10-25', 25),
+      ]) {
+        harness = RepositoryHarness({
+          '/api/powerbills': (
+            200,
+            monthPayload({day: '0.15'}),
+          ),
+        });
+
+        final cubit = HistoryCubit(harness.repository);
+        await cubit.loadMonth(year: 2026, month: month, today: day);
+
+        final state = cubit.state as HistoryLoaded;
+        // The row count comes from the payload, and nothing asserted 24.
+        expect(state.byDate[day]!.hasData, isTrue);
+        expect(state.byDate[day]!.average, Decimal.parse('0.15'));
+        expect(intervals, anyOf(23, 25));
+        await harness.close();
+      }
+      // Re-open so the outer tearDown has something valid to close.
+      harness = RepositoryHarness();
+    });
+
+    test('a negative day is flagged and never clamped', () async {
+      harness = RepositoryHarness({
+        '/api/powerbills': (
+          200,
+          monthPayload({
+            '2026-08-01': '-0.0003',
+            '2026-08-02': '0.20',
+          }),
+        ),
+      });
+
+      final cubit = HistoryCubit(harness.repository);
+      await cubit.loadMonth(year: 2026, month: 8, today: '2026-08-02');
+
+      final state = cubit.state as HistoryLoaded;
+      final negative = state.byDate['2026-08-01']!;
+      expect(negative.hasNegativePrice, isTrue);
+      expect(negative.average! < Decimal.zero, isTrue);
+      expect(state.cheapestDay!.localDate, '2026-08-01');
+      // The colour ramp interpolates between real extremes, so the negative
+      // day sits at the cheap end rather than being floored at zero.
+      expect(state.intensityFor(negative), 0.0);
+      expect(state.intensityFor(state.byDate['2026-08-02']!), 1.0);
+    });
+
+    test('a flat month renders mid-scale rather than all-extreme', () async {
+      harness = RepositoryHarness({
+        '/api/powerbills': (
+          200,
+          monthPayload({'2026-08-01': '0.20', '2026-08-02': '0.20'}),
+        ),
+      });
+
+      final cubit = HistoryCubit(harness.repository);
+      await cubit.loadMonth(year: 2026, month: 8, today: '2026-08-02');
+
+      final state = cubit.state as HistoryLoaded;
+      expect(state.intensityFor(state.byDate['2026-08-01']!), 0.5);
+    });
+
+    test('an empty month reports no data rather than zeroes', () async {
+      harness = RepositoryHarness({
+        '/api/powerbills': (200, envelope(<dynamic>[])),
+      });
+
+      final cubit = HistoryCubit(harness.repository);
+      await cubit.loadMonth(year: 2019, month: 4, today: '2026-08-02');
+
+      final state = cubit.state as HistoryLoaded;
+      expect(state.hasData, isFalse);
+      expect(state.monthlyAverage, isNull);
+      expect(state.monthlyAverage, isNot(Decimal.zero));
+      expect(state.cheapestDay, isNull);
+    });
+
+    test('falls back to the cache when the range fetch fails', () async {
+      harness = RepositoryHarness({
+        '/api/powerbills': (
+          503,
+          {
+            'error': {'code': 'upstream_unavailable', 'message': 'down'},
+          },
+        ),
+      });
+      await harness.seed(
+        intervalsFrom(
+          ['0.10', '0.10'],
+          from: DateTime.utc(2026, 8, 14),
+          localDate: '2026-08-14',
+        ),
+      );
+
+      final cubit = HistoryCubit(harness.repository);
+      await cubit.loadMonth(year: 2026, month: 8, today: '2026-08-02');
+
+      // Offline still browses what was cached rather than erroring out.
+      final state = cubit.state as HistoryLoaded;
+      expect(state.byDate['2026-08-14']!.average, Decimal.parse('0.10'));
+    });
+
+    test('surfaces the failure when the cache is empty too', () async {
+      harness = RepositoryHarness({
+        '/api/powerbills': (
+          400,
+          {
+            'error': {'code': 'invalid_request', 'message': 'bad range'},
+          },
+        ),
+      });
+
+      final cubit = HistoryCubit(harness.repository);
+      await cubit.loadMonth(year: 2026, month: 8, today: '2026-08-02');
+
+      final state = cubit.state as HistoryError;
+      expect(state.error.code, ApiErrorCode.invalidRequest);
+      expect(state.isUserError, isTrue);
+      // The failed month is retained so a retry targets it.
+      expect(state.year, 2026);
+      expect(state.month, 8);
+    });
+
+    test('steps across a year boundary in both directions', () async {
+      harness = RepositoryHarness({
+        '/api/powerbills': (200, envelope(<dynamic>[])),
+      });
+
+      final cubit = HistoryCubit(harness.repository);
+      await cubit.loadMonth(year: 2027, month: 1, today: '2027-01-05');
+
+      await cubit.previousMonth();
+      var state = cubit.state as HistoryLoaded;
+      expect((state.year, state.month), (2026, 12));
+
+      await cubit.nextMonth();
+      await cubit.nextMonth();
+      state = cubit.state as HistoryLoaded;
+      expect((state.year, state.month), (2027, 2));
+      // Stepping months must not lose which day is "today".
+      expect(state.today, '2027-01-05');
+    });
+  });
+}

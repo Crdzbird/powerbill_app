@@ -1,20 +1,28 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 
+/// Turns intervals into chart points.
 extension PowerbillListTransformer on List<PowerbillEntity> {
+  /// One flat step per interval, as `(fractional hour, price)` pairs.
+  ///
+  /// The x-axis comes from the pre-rendered wall-clock strings, so a
+  /// 15-minute row lands at `0.25` just as naturally as an hourly one lands at
+  /// `1.0` — and it renders identically whatever the device's timezone is.
+  ///
+  /// The y-axis is the exact `Decimal` price converted to a `double` here and
+  /// only here. That is a pixel coordinate, not a stored value: the canonical
+  /// price stays the API's decimal string all the way to this last step.
+  /// Negative prices are passed straight through — the wholesale series really
+  /// does go below zero.
   List<FlSpot> toFlSpots() {
     if (isEmpty) return [];
-    final flList = List<FlSpot>.empty(growable: true);
+    final spots = <FlSpot>[];
     for (final entity in this) {
-      final start = entity.start.hour + entity.start.minute / 60.0;
-      final end =
-          entity.end.hour == 0
-              ? 24.0
-              : entity.end.hour + entity.end.minute / 60.0;
-      flList
-        ..add(FlSpot(start, entity.amount))
-        ..add(FlSpot(end, entity.amount));
+      final price = entity.value.toDouble();
+      spots
+        ..add(FlSpot(entity.fractionalStartHour, price))
+        ..add(FlSpot(entity.fractionalEndHour, price));
     }
-    return flList;
+    return spots;
   }
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -58,22 +60,39 @@ class _PmcWebViewState extends State<GenericWebView> {
   @override
   void initState() {
     super.initState();
-    _controller =
-        WebViewController()
-          ..setJavaScriptMode(JavaScriptMode.unrestricted)
-          ..enableZoom(true)
-          ..setNavigationDelegate(
-            NavigationDelegate(
-              onHttpError: widget._onHttpError,
-              onPageFinished: widget._onPageFinished,
-              onProgress: widget._onProgress,
-              onWebResourceError: widget._onWebResourceError,
-              onPageStarted: widget._onPageStarted,
-            ),
-          );
-    if (widget._html.isNotEmpty) _controller.loadHtmlString(widget._html);
+    _controller = WebViewController();
+    // Every WebViewController setter is asynchronous. The old cascade fired
+    // them without awaiting, so configuration and the first load raced; this
+    // sequences them and starts loading only once the delegate is attached.
+    unawaited(_configure());
+  }
+
+  /// Applies the controller settings, then loads whichever source was given.
+  Future<void> _configure() async {
+    await _controller.setJavaScriptMode(JavaScriptMode.unrestricted);
+    await _controller.enableZoom(true);
+    await _controller.setNavigationDelegate(
+      NavigationDelegate(
+        onHttpError: widget._onHttpError,
+        onPageFinished: widget._onPageFinished,
+        onProgress: widget._onProgress,
+        onWebResourceError: widget._onWebResourceError,
+        onPageStarted: widget._onPageStarted,
+      ),
+    );
+    if (widget._html.isNotEmpty) {
+      await _controller.loadHtmlString(widget._html);
+    }
     if (widget._url.isNotEmpty) {
-      _controller.loadRequest(Uri.parse(widget._url));
+      await _controller.loadRequest(Uri.parse(widget._url));
+    }
+  }
+
+  /// Reloads when the user drags down from the very top — a pull to refresh.
+  Future<void> _reloadIfAtTop(DragDownDetails details) async {
+    final position = await _controller.getScrollPosition();
+    if (position.dy == 0 && details.globalPosition.direction < 1) {
+      await _controller.reload();
     }
   }
 
@@ -86,14 +105,8 @@ class _PmcWebViewState extends State<GenericWebView> {
             Factory<VerticalDragGestureRecognizer>(
               () =>
                   VerticalDragGestureRecognizer()
-                    ..onDown = (DragDownDetails dragDownDetails) {
-                      _controller.getScrollPosition().then((value) {
-                        if (value.dy == 0 &&
-                            dragDownDetails.globalPosition.direction < 1) {
-                          _controller.reload();
-                        }
-                      });
-                    },
+                    ..onDown = (dragDownDetails) =>
+                        unawaited(_reloadIfAtTop(dragDownDetails)),
             ),
           ),
     ),

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/l10n/l10n.dart';
 import 'package:app/presentation/settings/cubit/gdpr/gdpr_cubit.dart';
@@ -14,7 +16,7 @@ class GdprView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final gdprStatus = context.select((GdprCubit cubit) => cubit.state);
+    final gdprStatus = context.select<GdprCubit, bool>((cubit) => cubit.state);
     return Scaffold(
       appBar: AppBar(
         title: Text(context.l10n.gdpr, style: context.textTheme.titleMedium),
@@ -28,7 +30,7 @@ class GdprView extends StatelessWidget {
           onPressed: gdprStatus
               ? null
               : () {
-                  context.read<GdprCubit>().enableGdpr();
+                  unawaited(context.read<GdprCubit>().enableGdpr());
                   Navigator.pop(context);
                 },
           child: Text(context.l10n.accept, style: context.textTheme.bodyMedium),
@@ -36,7 +38,7 @@ class GdprView extends StatelessWidget {
         PlatformTextButton(
           onPressed: gdprStatus
               ? () {
-                  context.read<GdprCubit>().disableGdpr();
+                  unawaited(context.read<GdprCubit>().disableGdpr());
                   Navigator.pop(context);
                 }
               : null,

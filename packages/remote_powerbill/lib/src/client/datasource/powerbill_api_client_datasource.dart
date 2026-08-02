@@ -6,12 +6,111 @@ import 'package:remote_powerbill/src/extension/dio_extension.dart';
 
 part 'powerbill_api_client.dart';
 
-/// A repository that fetches [Powerbill] from a remote server.
-/// - [fetchPowerbills] fetches a List of [Powerbill].
-/// - [fetchPowerbillsByDate] fetches a List of [Powerbill] by date.
+/// A datasource that fetches PowerBill data from the remote API.
+///
+/// Every call returns an `(ApiError? error, T? success)` record — errors are
+/// values, never thrown. Exactly one side is non-null.
+///
+/// Collection and single-resource calls return an [ApiEnvelope] rather than a
+/// bare payload so callers keep access to `meta`, in particular `meta.source`
+/// (which series these rows came from) and `meta.resolution`.
 sealed class PowerbillApiClientDatasource {
-  Future<(String? error, List<Powerbill>? success)> fetchPowerbills();
-  Future<(String? error, List<Powerbill>? success)> fetchPowerbillsByDate(
-    DateTime date,
+  /// Fetches priced intervals.
+  ///
+  /// [date] is formatted `yyyy-MM-dd`; [localDate] is that same string passed
+  /// straight through, and wins when both are given.
+  ///
+  /// [start] and [end] are sent as RFC 3339 **with an explicit offset**; one
+  /// without an offset is rejected with a `400` rather than guessed at.
+  Future<(ApiError? error, ApiEnvelope<List<Powerbill>>? success)>
+  fetchPowerbills({
+    String? source,
+    DateTime? date,
+    String? localDate,
+    DateTime? start,
+    DateTime? end,
+    PriceResolutionEnum? resolution,
+  });
+
+  /// Fetches every priced interval for a single day.
+  Future<(ApiError? error, ApiEnvelope<List<Powerbill>>? success)>
+  fetchPowerbillsByDate(
+    DateTime date, {
+    String? source,
+    PriceResolutionEnum? resolution,
+  });
+
+  /// Fetches every priced interval for a single `yyyy-MM-dd` day.
+  ///
+  /// Preferred over [fetchPowerbillsByDate] wherever the caller already holds
+  /// a date string — it avoids round-tripping a calendar day through an
+  /// instant just to format it back out again.
+  Future<(ApiError? error, ApiEnvelope<List<Powerbill>>? success)>
+  fetchPowerbillsByLocalDate(
+    String localDate, {
+    String? source,
+    PriceResolutionEnum? resolution,
+  });
+
+  /// Fetches one interval by id. Errors with [ApiErrorCode.notFound] when the
+  /// id is unknown.
+  Future<(ApiError? error, ApiEnvelope<Powerbill>? success)> fetchPowerbillById(
+    int id,
   );
+
+  /// Fetches the price covering this instant.
+  ///
+  /// Errors with [ApiErrorCode.notFound] when no interval covers now — that
+  /// means nothing has been ingested yet, not that something broke.
+  Future<(ApiError? error, ApiEnvelope<Powerbill>? success)> fetchCurrentPrice({
+    String? source,
+  });
+
+  /// Fetches the cheapest slot of a day.
+  Future<(ApiError? error, ApiEnvelope<Powerbill>? success)>
+  fetchCheapestPrice({String? source, DateTime? date});
+
+  /// Fetches `count`, `min`, `max` and time-weighted `average` for a day.
+  ///
+  /// `min`/`max`/`average` come back null when the source published nothing.
+  /// Null means no data, not zero.
+  Future<(ApiError? error, ApiEnvelope<PriceStats>? success)> fetchPriceStats({
+    String? source,
+    DateTime? date,
+  });
+
+  /// Fetches every source's aggregates side by side for a day.
+  Future<(ApiError? error, ApiEnvelope<List<PriceStats>>? success)>
+  fetchPriceComparison({DateTime? date});
+
+  /// Fetches the available price series.
+  Future<(ApiError? error, ApiEnvelope<List<PriceSource>>? success)>
+  fetchSources();
+
+  /// Fetches one series by code.
+  Future<(ApiError? error, ApiEnvelope<PriceSource>? success)>
+  fetchSourceByCode(String code);
+
+  /// Triggers ingestion. `POST` — this was a `GET` on the old backend.
+  Future<(ApiError? error, bool? success)> refresh();
+
+  /// Creates or replaces this device's push subscription.
+  ///
+  /// [topics] is the **complete desired state**, not a delta: anything omitted
+  /// is unsubscribed. Send the full list every time so the call stays
+  /// idempotent and a retry is never a toggle.
+  Future<(ApiError? error, ApiEnvelope<Subscription>? success)> subscribe({
+    required String deviceToken,
+    required Set<SubscriptionTopic> topics,
+  });
+
+  /// Reads this device's push subscription.
+  Future<(ApiError? error, ApiEnvelope<Subscription>? success)>
+  fetchSubscription(String deviceToken);
+
+  /// Unsubscribes this device from everything. The API answers `204`.
+  Future<(ApiError? error, bool? success)> unsubscribe(String deviceToken);
+
+  /// Whether the backend reports itself healthy. `503` means degraded.
+  Future<(ApiError? error, bool? success)> health();
 }

@@ -34,23 +34,13 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
-  String costWithTax(double cost, String currency) {
-    final intl.NumberFormat costNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String costString = costNumberFormat.format(cost);
-
-    return '$costString $currency (amb IVA)';
+  String costWithTax(String cost, String currency) {
+    return '$cost $currency (amb IVA)';
   }
 
   @override
-  String costWithTaxExempt(double cost, String currency) {
-    final intl.NumberFormat costNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String costString = costNumberFormat.format(cost);
-
-    return '$costString $currency (sense IVA)';
+  String costWithTaxExempt(String cost, String currency) {
+    return '$cost $currency (sense IVA)';
   }
 
   @override
@@ -367,6 +357,24 @@ class AppLocalizationsCa extends AppLocalizations {
       'Activa les notificacions dinàmiques per rebre actualitzacions en temps real sobre quan el cost és més alt/baix. Mantén-te informat i pren decisions més intel·ligents sobre el teu consum d\'energia.';
 
   @override
+  String get lowestFareNotification => 'Cheapest hour';
+
+  @override
+  String get descriptionLowestFareNotification =>
+      'Get notified when the cheapest hour of the day begins, so you can run the washing machine, the dishwasher or the car charger while power costs least.';
+
+  @override
+  String get aboveAvgNotification => 'Above average price';
+
+  @override
+  String get descriptionAboveAvgNotification =>
+      'Get notified when the price rises above today\'s average, so you can put off anything that can wait.';
+
+  @override
+  String get notificationsUnavailable =>
+      'Notification settings could not be reached. They will be retried the next time you open this screen.';
+
+  @override
   String get peakTime => 'Hora punta';
 
   @override
@@ -400,6 +408,152 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get chronologicalPrice => 'Preu cronològic';
+
+  @override
+  String get history => 'History';
+
+  @override
+  String get historySubtitle =>
+      'Browse past days. Tap one to see the full breakdown.';
+
+  @override
+  String get monthAverage => 'Month average';
+
+  @override
+  String get cheapestDay => 'Cheapest day';
+
+  @override
+  String get dearestDay => 'Priciest day';
+
+  @override
+  String get noHistoryForMonth => 'No prices published for this month.';
+
+  @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
+
+  @override
+  String get todayBadge => 'Today';
+
+  @override
+  String get cheaperLegend => 'Cheaper';
+
+  @override
+  String get dearerLegend => 'Pricier';
+
+  @override
+  String get bestHours => 'Best hours';
+
+  @override
+  String get bestHoursSubtitle => 'The cheapest time to run it';
+
+  @override
+  String get compareSources => 'Compare';
+
+  @override
+  String get compareSourcesSubtitle => 'Regulated tariff vs wholesale market';
+
+  @override
+  String get washingMachine => 'Washing machine';
+
+  @override
+  String get dishwasher => 'Dishwasher';
+
+  @override
+  String get tumbleDryer => 'Tumble dryer';
+
+  @override
+  String get waterHeater => 'Water heater';
+
+  @override
+  String get electricCar => 'Electric car';
+
+  @override
+  String recommendedSlot(String start) {
+    return 'Start at $start';
+  }
+
+  @override
+  String slotRange(String start, String end) {
+    return '$start to $end';
+  }
+
+  @override
+  String durationHours(String hours) {
+    return '${hours}h';
+  }
+
+  @override
+  String estimatedCost(String cost) {
+    return 'About $cost EUR';
+  }
+
+  @override
+  String assumesPower(String watts) {
+    return 'Estimate, assuming about $watts W';
+  }
+
+  @override
+  String savingVersusWorst(String amount) {
+    return 'Saves about $amount EUR against the priciest slot';
+  }
+
+  @override
+  String get otherGoodSlots => 'Other good times';
+
+  @override
+  String get tomorrowBadge => 'Tomorrow';
+
+  @override
+  String get paidToUse => 'Price goes negative in this window';
+
+  @override
+  String get noWindowAvailable =>
+      'Not enough published hours left today for this one. Try a shorter load, or check back once tomorrow’s prices arrive.';
+
+  @override
+  String get noPricesYet => 'No prices cached yet. Reconnect and refresh.';
+
+  @override
+  String get averagePriceLabel => 'Average';
+
+  @override
+  String get cheapestLabel => 'Cheapest';
+
+  @override
+  String get dearestLabel => 'Priciest';
+
+  @override
+  String intervalsPublished(int count) {
+    return '$count intervals';
+  }
+
+  @override
+  String get regulatedTariff => 'Regulated';
+
+  @override
+  String get wholesaleMarket => 'Wholesale';
+
+  @override
+  String get defaultSourceBadge => 'Default';
+
+  @override
+  String get noDataPublished => 'Nothing published for this day';
+
+  @override
+  String get compareExplainer =>
+      'The regulated tariff (PVPC) is what most homes pay. The wholesale market is what generators are paid — it moves further, and can go below zero when solar output is high.';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get badRequest => 'That request was not valid.';
+
+  @override
+  String get somethingWentWrong => 'Could not reach the price service.';
 
   @override
   String cost(double cost) {
@@ -455,23 +609,13 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
   }
 
   @override
-  String costWithTax(double cost, String currency) {
-    final intl.NumberFormat costNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String costString = costNumberFormat.format(cost);
-
-    return '$costString $currency (amb IVA)';
+  String costWithTax(String cost, String currency) {
+    return '$cost $currency (amb IVA)';
   }
 
   @override
-  String costWithTaxExempt(double cost, String currency) {
-    final intl.NumberFormat costNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String costString = costNumberFormat.format(cost);
-
-    return '$costString $currency (sense IVA)';
+  String costWithTaxExempt(String cost, String currency) {
+    return '$cost $currency (sense IVA)';
   }
 
   @override
@@ -876,23 +1020,13 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
   }
 
   @override
-  String costWithTax(double cost, String currency) {
-    final intl.NumberFormat costNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String costString = costNumberFormat.format(cost);
-
-    return '$costString $currency (incl. impostos)';
+  String costWithTax(String cost, String currency) {
+    return '$cost $currency (incl. impostos)';
   }
 
   @override
-  String costWithTaxExempt(double cost, String currency) {
-    final intl.NumberFormat costNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String costString = costNumberFormat.format(cost);
-
-    return '$costString $currency (excl. impostos)';
+  String costWithTaxExempt(String cost, String currency) {
+    return '$cost $currency (excl. impostos)';
   }
 
   @override

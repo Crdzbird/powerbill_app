@@ -147,13 +147,13 @@ abstract class AppLocalizations {
   ///
   /// In en_EN, this message translates to:
   /// **'{cost} {currency} (incl. tax)'**
-  String costWithTax(double cost, String currency);
+  String costWithTax(String cost, String currency);
 
   /// Cost of the item excluding tax
   ///
   /// In en_EN, this message translates to:
   /// **'{cost} {currency} (excl. tax)'**
-  String costWithTaxExempt(double cost, String currency);
+  String costWithTaxExempt(String cost, String currency);
 
   /// Time range
   ///
@@ -755,6 +755,36 @@ abstract class AppLocalizations {
   /// **'Enable dynamic notifications to receive real-time updates about what time the cost it\'s higger/lower. Stay informed and make smarter decisions about your energy usage.'**
   String get descriptionDynamicNotification;
 
+  /// No description provided for @lowestFareNotification.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Cheapest hour'**
+  String get lowestFareNotification;
+
+  /// No description provided for @descriptionLowestFareNotification.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Get notified when the cheapest hour of the day begins, so you can run the washing machine, the dishwasher or the car charger while power costs least.'**
+  String get descriptionLowestFareNotification;
+
+  /// No description provided for @aboveAvgNotification.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Above average price'**
+  String get aboveAvgNotification;
+
+  /// No description provided for @descriptionAboveAvgNotification.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Get notified when the price rises above today\'s average, so you can put off anything that can wait.'**
+  String get descriptionAboveAvgNotification;
+
+  /// No description provided for @notificationsUnavailable.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Notification settings could not be reached. They will be retried the next time you open this screen.'**
+  String get notificationsUnavailable;
+
   /// No description provided for @peakTime.
   ///
   /// In en_EN, this message translates to:
@@ -814,6 +844,264 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Chronological price'**
   String get chronologicalPrice;
+
+  /// No description provided for @history.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'History'**
+  String get history;
+
+  /// No description provided for @historySubtitle.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Browse past days. Tap one to see the full breakdown.'**
+  String get historySubtitle;
+
+  /// No description provided for @monthAverage.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Month average'**
+  String get monthAverage;
+
+  /// No description provided for @cheapestDay.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Cheapest day'**
+  String get cheapestDay;
+
+  /// No description provided for @dearestDay.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Priciest day'**
+  String get dearestDay;
+
+  /// No description provided for @noHistoryForMonth.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'No prices published for this month.'**
+  String get noHistoryForMonth;
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Previous month'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Next month'**
+  String get nextMonth;
+
+  /// No description provided for @todayBadge.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Today'**
+  String get todayBadge;
+
+  /// No description provided for @cheaperLegend.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Cheaper'**
+  String get cheaperLegend;
+
+  /// No description provided for @dearerLegend.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Pricier'**
+  String get dearerLegend;
+
+  /// No description provided for @bestHours.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Best hours'**
+  String get bestHours;
+
+  /// No description provided for @bestHoursSubtitle.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'The cheapest time to run it'**
+  String get bestHoursSubtitle;
+
+  /// No description provided for @compareSources.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Compare'**
+  String get compareSources;
+
+  /// No description provided for @compareSourcesSubtitle.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Regulated tariff vs wholesale market'**
+  String get compareSourcesSubtitle;
+
+  /// No description provided for @washingMachine.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Washing machine'**
+  String get washingMachine;
+
+  /// No description provided for @dishwasher.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Dishwasher'**
+  String get dishwasher;
+
+  /// No description provided for @tumbleDryer.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Tumble dryer'**
+  String get tumbleDryer;
+
+  /// No description provided for @waterHeater.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Water heater'**
+  String get waterHeater;
+
+  /// No description provided for @electricCar.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Electric car'**
+  String get electricCar;
+
+  /// Recommended window start
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Start at {start}'**
+  String recommendedSlot(String start);
+
+  /// Window range
+  ///
+  /// In en_EN, this message translates to:
+  /// **'{start} to {end}'**
+  String slotRange(String start, String end);
+
+  /// Window length in hours
+  ///
+  /// In en_EN, this message translates to:
+  /// **'{hours}h'**
+  String durationHours(String hours);
+
+  /// Estimated run cost
+  ///
+  /// In en_EN, this message translates to:
+  /// **'About {cost} EUR'**
+  String estimatedCost(String cost);
+
+  /// Power assumption behind the estimate
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Estimate, assuming about {watts} W'**
+  String assumesPower(String watts);
+
+  /// Saving against the worst window
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Saves about {amount} EUR against the priciest slot'**
+  String savingVersusWorst(String amount);
+
+  /// No description provided for @otherGoodSlots.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Other good times'**
+  String get otherGoodSlots;
+
+  /// No description provided for @tomorrowBadge.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Tomorrow'**
+  String get tomorrowBadge;
+
+  /// No description provided for @paidToUse.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Price goes negative in this window'**
+  String get paidToUse;
+
+  /// No description provided for @noWindowAvailable.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Not enough published hours left today for this one. Try a shorter load, or check back once tomorrow’s prices arrive.'**
+  String get noWindowAvailable;
+
+  /// No description provided for @noPricesYet.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'No prices cached yet. Reconnect and refresh.'**
+  String get noPricesYet;
+
+  /// No description provided for @averagePriceLabel.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Average'**
+  String get averagePriceLabel;
+
+  /// No description provided for @cheapestLabel.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Cheapest'**
+  String get cheapestLabel;
+
+  /// No description provided for @dearestLabel.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Priciest'**
+  String get dearestLabel;
+
+  /// How many intervals a source published
+  ///
+  /// In en_EN, this message translates to:
+  /// **'{count} intervals'**
+  String intervalsPublished(int count);
+
+  /// No description provided for @regulatedTariff.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Regulated'**
+  String get regulatedTariff;
+
+  /// No description provided for @wholesaleMarket.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Wholesale'**
+  String get wholesaleMarket;
+
+  /// No description provided for @defaultSourceBadge.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Default'**
+  String get defaultSourceBadge;
+
+  /// No description provided for @noDataPublished.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Nothing published for this day'**
+  String get noDataPublished;
+
+  /// No description provided for @compareExplainer.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'The regulated tariff (PVPC) is what most homes pay. The wholesale market is what generators are paid — it moves further, and can go below zero when solar output is high.'**
+  String get compareExplainer;
+
+  /// No description provided for @retry.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @badRequest.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'That request was not valid.'**
+  String get badRequest;
+
+  /// No description provided for @somethingWentWrong.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Could not reach the price service.'**
+  String get somethingWentWrong;
 
   /// Decimal value
   ///

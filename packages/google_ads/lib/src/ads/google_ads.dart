@@ -17,9 +17,7 @@ final class GoogleAds extends GoogleAdsDatasource {
     String iosAdUnitId = '',
     String androidAdUnitId = '',
   }) async {
-    final size = await AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(
-      adWidth,
-    );
+    final size = await AdSize.getLargeAnchoredAdaptiveBannerAdSize(adWidth);
     return BannerAd(
       size: size ?? adSize,
       adUnitId: isIos ? iosAdUnitId : androidAdUnitId,

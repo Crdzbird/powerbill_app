@@ -1,14 +1,21 @@
 import 'package:app/models/extensions/build_context_extension.dart';
+import 'package:app/models/extensions/price_extension.dart';
 import 'package:app/models/extensions/widget_extension.dart';
+import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:app/presentation/l10n/l10n.dart';
 import 'package:app/presentation/widgets/marquee_text.dart';
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 
+/// The price of an interval, including VAT.
+///
+/// Takes the **pre-tax** [Decimal] and applies VAT itself, exactly, so the
+/// taxed figure is always consistent with the untaxed one beside it.
 class TextAmountTax extends StatelessWidget {
   const TextAmountTax({
     super.key,
-    double amount = 0.0,
-    String currency = '€/kWh',
+    Decimal? amount,
+    String currency = TextAmountNoTax.defaultUnit,
     bool shimmer = false,
     TextStyle? style,
   }) : _amount = amount,
@@ -17,39 +24,41 @@ class TextAmountTax extends StatelessWidget {
        _style = style;
 
   factory TextAmountTax.shimmer() => const TextAmountTax(shimmer: true);
+
   factory TextAmountTax.amount({
-    required double amount,
-    String currency = '€/kWh',
+    required Decimal amount,
+    String currency = TextAmountNoTax.defaultUnit,
     TextStyle? style,
   }) => TextAmountTax(amount: amount, currency: currency, style: style);
-  final double _amount;
+
+  /// The price *before* VAT. VAT is applied at render time.
+  final Decimal? _amount;
   final String _currency;
   final bool _shimmer;
   final TextStyle? _style;
 
   @override
   Widget build(BuildContext context) {
+    final style =
+        _style ??
+        context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700);
+
     if (_shimmer) {
       return MarqueeText(
         child: Text(
           context.l10n.zero(_currency),
-          style:
-              _style ??
-              context.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
+          style: style,
           textAlign: TextAlign.center,
         ).shimmer(context),
       );
     }
     return MarqueeText(
       child: Text(
-        context.l10n.costWithTax(_amount, _currency),
-        style:
-            _style ??
-            context.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
+        context.l10n.costWithTax(
+          _amount?.withIva.asPrice ?? '—',
+          _currency,
+        ),
+        style: style,
         textAlign: TextAlign.center,
       ),
     );

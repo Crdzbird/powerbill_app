@@ -1,0 +1,41 @@
+import 'package:decimal/decimal.dart';
+
+/// Spanish VAT, as an exact decimal.
+///
+/// `Decimal.parse` rather than a `double` literal: 1.21 is not representable
+/// in binary floating point, and multiplying a five-decimal price by an
+/// approximation of 1.21 is exactly the kind of drift this app must not have.
+final Decimal _iva = Decimal.parse('1.21');
+
+/// How many decimals prices are published to.
+const _priceScale = 5;
+
+/// Display formatting for prices.
+///
+/// Everything here starts from a [Decimal] and ends at a [String]. Prices
+/// never round-trip through a [double]: they run to five decimal places, small
+/// differences matter, and they can be negative.
+extension PriceFormatting on Decimal {
+  /// The price with VAT applied. Exact — no floating point involved.
+  Decimal get withIva => this * _iva;
+
+  /// Formatted for display, e.g. `"0.20669"` or `"-0.00030"`.
+  ///
+  /// Negative values keep their sign. Nothing here clamps at zero: the
+  /// wholesale series regularly goes below zero when Spanish solar output is
+  /// high, and that is real information, not an error to hide.
+  String get asPrice => toStringAsFixed(_priceScale);
+}
+
+/// Display formatting for prices that may be absent.
+extension NullablePriceFormatting on Decimal? {
+  /// Formatted for display, or [placeholder] when there is no value.
+  ///
+  /// A null price means the source published nothing. It does **not** mean
+  /// zero, so it must never be coalesced to `0` — a tile reading
+  /// "0.00000 EUR/kWh" for a missing day is a lie.
+  String asPriceOr(String placeholder) {
+    final value = this;
+    return value == null ? placeholder : value.asPrice;
+  }
+}

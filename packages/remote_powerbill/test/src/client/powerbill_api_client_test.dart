@@ -1,0 +1,398 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:decimal/decimal.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:remote_powerbill/remote_powerbill.dart';
+
+/// Serves canned responses and records what was asked for.
+///
+/// A real [Dio] on top of this exercises the actual request building and JSON
+/// decoding, which a mocked Dio would skip.
+class _FakeAdapter implements HttpClientAdapter {
+  _FakeAdapter(this.status, this.body);
+
+  final int status;
+  final Object? body;
+
+  RequestOptions? lastRequest;
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
+    lastRequest = options;
+    return ResponseBody.fromString(
+      body == null ? '' : json.encode(body),
+      status,
+      headers: {
+        Headers.contentTypeHeader: [Headers.jsonContentType],
+      },
+    );
+  }
+
+  @override
+  void close({bool force = false}) {}
+}
+
+({PowerbillApiClient client, _FakeAdapter adapter}) _clientWith(
+  int status,
+  Object? body,
+) {
+  final adapter = _FakeAdapter(status, body);
+  final dio = Dio(BaseOptions(baseUrl: 'https://example.test'))
+    ..httpClientAdapter = adapter;
+  return (client: PowerbillApiClient(dio: dio), adapter: adapter);
+}
+
+void main() {
+  group('fetchPowerbills', () {
+    test('unwraps the envelope and surfaces meta.source', () async {
+      final setup = _clientWith(200, {
+        'data': [
+          {
+            'id': 1,
+            'starts_at': '2026-08-02T12:00:00+02:00',
+            'ends_at': '2026-08-02T13:00:00+02:00',
+            'amount': '0.20669',
+            'source': 'ree_pvpc',
+            'local_date': '2026-08-02',
+            'local_start_time': '12:00',
+            'local_end_time': '13:00',
+            'hour_label': '12-13h',
+          },
+        ],
+        'meta': {
+          'timezone': 'Europe/Madrid',
+          'count': 1,
+          'source': 'ree_pvpc',
+          'resolution': 'native',
+        },
+      });
+
+      final (error, envelope) = await setup.client.fetchPowerbills();
+
+      expect(error, isNull);
+      expect(envelope!.data.single.hourLabel, '12-13h');
+      expect(envelope.meta.source, 'ree_pvpc');
+    });
+
+    test('a bare top-level array is reported, not thrown', () async {
+      // The shape the previous backend served.
+      final setup = _clientWith(200, [
+        {'id': 1, 'amount': '0.1'},
+      ]);
+
+      final (error, envelope) = await setup.client.fetchPowerbills();
+
+      expect(envelope, isNull);
+      expect(error, isNotNull);
+      expect(error!.code, ApiErrorCode.unknown);
+    });
+
+    test('sends date as yyyy-MM-dd', () async {
+      final setup = _clientWith(200, {
+        'data': <dynamic>[],
+        'meta': <String, dynamic>{},
+      });
+
+      await setup.client.fetchPowerbillsByLocalDate(
+        '2026-08-02',
+        source: 'omie_spot',
+        resolution: PriceResolutionEnum.hourly,
+      );
+
+      final uri = setup.adapter.lastRequest!.uri;
+      expect(uri.path, '/api/powerbills');
+      expect(uri.queryParameters['date'], '2026-08-02');
+      expect(uri.queryParameters['source'], 'omie_spot');
+      expect(uri.queryParameters['resolution'], 'hourly');
+    });
+
+    test('sends start/end as RFC 3339 WITH an explicit offset', () async {
+      final setup = _clientWith(200, {
+        'data': <dynamic>[],
+        'meta': <String, dynamic>{},
+      });
+
+      // A local DateTime. Serialised naively this would carry no offset at
+      // all, and the API answers 400 rather than guessing the zone.
+      await setup.client.fetchPowerbills(
+        start: DateTime.utc(2026, 8, 2, 10).toLocal(),
+        end: DateTime.utc(2026, 8, 2, 11).toLocal(),
+      );
+
+      final query = setup.adapter.lastRequest!.uri.queryParameters;
+      expect(query['start'], endsWith('Z'));
+      expect(query['end'], endsWith('Z'));
+      expect(DateTime.parse(query['start']!), DateTime.utc(2026, 8, 2, 10));
+    });
+
+    test('omits parameters that were not supplied', () async {
+      final setup = _clientWith(200, {
+        'data': <dynamic>[],
+        'meta': <String, dynamic>{},
+      });
+
+      await setup.client.fetchPowerbills();
+
+      expect(setup.adapter.lastRequest!.uri.queryParameters, isEmpty);
+    });
+
+    test('a 400 comes back as an invalidRequest user error', () async {
+      final setup = _clientWith(400, {
+        'error': {
+          'code': 'invalid_request',
+          'message': 'start must include a UTC offset',
+        },
+      });
+
+      final (error, envelope) = await setup.client.fetchPowerbills();
+
+      expect(envelope, isNull);
+      expect(error!.code, ApiErrorCode.invalidRequest);
+      expect(error.isUserError, isTrue);
+      expect(error.statusCode, 400);
+    });
+
+    test('a 503 comes back as retryable', () async {
+      final setup = _clientWith(503, {
+        'error': {'code': 'upstream_unavailable', 'message': 'all down'},
+      });
+
+      final (error, _) = await setup.client.fetchPowerbills();
+
+      expect(error!.code, ApiErrorCode.upstreamUnavailable);
+      expect(error.isRetryable, isTrue);
+    });
+
+    test('a 96-row 15-minute day is returned whole', () async {
+      final setup = _clientWith(200, {
+        'data': List.generate(
+          96,
+          (i) => {
+            'id': i,
+            'amount': i.isEven ? '0.05' : '-0.0003',
+            'hour_label': '00:00-00:15',
+            'source': 'omie_spot',
+          },
+        ),
+        'meta': {'count': 96, 'source': 'omie_spot', 'resolution': 'native'},
+      });
+
+      final (_, envelope) = await setup.client.fetchPowerbills(
+        source: 'omie_spot',
+      );
+
+      expect(envelope!.data, hasLength(96));
+      expect(envelope.meta.count, 96);
+      expect(envelope.data[1].value, Decimal.parse('-0.0003'));
+      expect(envelope.data[1].isNegative, isTrue);
+    });
+  });
+
+  group('prices/current', () {
+    test('unwraps a single-object envelope', () async {
+      final setup = _clientWith(200, {
+        'data': {
+          'id': 12,
+          'starts_at': '2026-08-02T12:00:00+02:00',
+          'ends_at': '2026-08-02T13:00:00+02:00',
+          'amount': '0.20669',
+          'hour_label': '12-13h',
+        },
+        'meta': {'count': 1, 'source': 'ree_pvpc'},
+      });
+
+      final (error, envelope) = await setup.client.fetchCurrentPrice();
+
+      expect(error, isNull);
+      expect(envelope!.data.id, 12);
+      expect(envelope.data.hourLabel, '12-13h');
+    });
+
+    test('404 means nothing ingested yet, and says so by code', () async {
+      final setup = _clientWith(404, {
+        'error': {'code': 'not_found', 'message': 'no interval covers now'},
+      });
+
+      final (error, _) = await setup.client.fetchCurrentPrice();
+
+      expect(error!.code, ApiErrorCode.notFound);
+      expect(error.isRetryable, isFalse);
+    });
+  });
+
+  group('prices/stats', () {
+    test('null aggregates survive the round trip as null', () async {
+      final setup = _clientWith(200, {
+        'data': {
+          'source': 'omie_spot',
+          'date': '2026-08-02',
+          'count': 0,
+          'min': null,
+          'max': null,
+          'average': null,
+        },
+        'meta': {'count': 1},
+      });
+
+      final (_, envelope) = await setup.client.fetchPriceStats(
+        source: 'omie_spot',
+      );
+
+      expect(envelope!.data.hasData, isFalse);
+      expect(envelope.data.min, isNull);
+      expect(envelope.data.average, isNull);
+    });
+  });
+
+  group('refresh', () {
+    test('is a POST, not a GET', () async {
+      final setup = _clientWith(200, {'ok': true});
+
+      final (error, ok) = await setup.client.refresh();
+
+      expect(error, isNull);
+      expect(ok, isTrue);
+      expect(setup.adapter.lastRequest!.method, 'POST');
+      expect(setup.adapter.lastRequest!.uri.path, '/api/refresh');
+    });
+  });
+
+  group('subscriptions', () {
+    test('POSTs the complete topic set, not a delta', () async {
+      final setup = _clientWith(200, {
+        'data': {
+          'device_token': 'abc',
+          'topics': ['lowest_fare', 'above_avg'],
+        },
+        'meta': <String, dynamic>{},
+      });
+
+      final (error, envelope) = await setup.client.subscribe(
+        deviceToken: 'abc',
+        topics: {SubscriptionTopic.lowestFare, SubscriptionTopic.aboveAvg},
+      );
+
+      expect(error, isNull);
+      final body = setup.adapter.lastRequest!.data as Map<String, dynamic>;
+      expect(body['device_token'], 'abc');
+      expect(
+        body['topics'],
+        unorderedEquals(<String>['lowest_fare', 'above_avg']),
+      );
+      expect(envelope!.data.topics, hasLength(2));
+    });
+
+    test('sending one topic implies unsubscribing from the other', () async {
+      final setup = _clientWith(200, {
+        'data': {
+          'device_token': 'abc',
+          'topics': ['lowest_fare'],
+        },
+        'meta': <String, dynamic>{},
+      });
+
+      final (_, envelope) = await setup.client.subscribe(
+        deviceToken: 'abc',
+        topics: {SubscriptionTopic.lowestFare},
+      );
+
+      final body = setup.adapter.lastRequest!.data as Map<String, dynamic>;
+      expect(body['topics'], <String>['lowest_fare']);
+      expect(envelope!.data.has(SubscriptionTopic.lowestFare), isTrue);
+      expect(envelope.data.has(SubscriptionTopic.aboveAvg), isFalse);
+    });
+
+    test('unsubscribe DELETEs the token', () async {
+      final setup = _clientWith(204, null);
+
+      final (error, ok) = await setup.client.unsubscribe('abc');
+
+      expect(error, isNull);
+      expect(ok, isTrue);
+      expect(setup.adapter.lastRequest!.method, 'DELETE');
+      expect(setup.adapter.lastRequest!.uri.path, '/api/subscriptions/abc');
+    });
+
+    test('an unknown topic from the server is ignored, not fatal', () async {
+      final setup = _clientWith(200, {
+        'data': {
+          'device_token': 'abc',
+          'topics': ['lowest_fare', 'a_topic_this_build_does_not_know'],
+        },
+        'meta': <String, dynamic>{},
+      });
+
+      final (error, envelope) = await setup.client.fetchSubscription('abc');
+
+      expect(error, isNull);
+      expect(envelope!.data.topics, {SubscriptionTopic.lowestFare});
+    });
+  });
+
+  group('sources', () {
+    test('exposes unit and filters the scraped cross-check feed', () async {
+      final setup = _clientWith(200, {
+        'data': [
+          {
+            'code': 'ree_pvpc',
+            'name': 'PVPC (Red Electrica REData)',
+            'kind': 'regulated',
+            'unit': 'EUR/kWh',
+            'is_default': true,
+          },
+          {
+            'code': 'omie_spot',
+            'name': 'Spot market (OMIE, via REData)',
+            'kind': 'wholesale',
+            'unit': 'EUR/kWh',
+            'is_default': false,
+          },
+          {
+            'code': 'tarifaluzhora_pvpc',
+            'name': 'PVPC (tarifaluzhora.es, scraped)',
+            'kind': 'regulated',
+            'unit': 'EUR/kWh',
+            'is_default': false,
+          },
+        ],
+        'meta': {'timezone': 'Europe/Madrid', 'count': 3},
+      });
+
+      final (_, envelope) = await setup.client.fetchSources();
+      final sources = envelope!.data;
+
+      expect(sources, hasLength(3));
+      expect(sources.every((s) => s.unit == 'EUR/kWh'), isTrue);
+      expect(sources.firstWhere((s) => s.isDefault).code, 'ree_pvpc');
+      expect(sources.firstWhere((s) => s.isWholesale).code, 'omie_spot');
+      expect(
+        sources.where((s) => s.isUserSelectable).map((s) => s.code),
+        <String>['ree_pvpc', 'omie_spot'],
+      );
+    });
+  });
+
+  group('health', () {
+    test('200 is healthy', () async {
+      final setup = _clientWith(200, {'status': 'ok'});
+      expect(await setup.client.health(), (null, true));
+    });
+
+    test('503 is degraded, reported as false rather than an error', () async {
+      final setup = _clientWith(503, {
+        'error': {'code': 'upstream_unavailable', 'message': 'degraded'},
+      });
+
+      final (error, healthy) = await setup.client.health();
+
+      expect(error, isNull);
+      expect(healthy, isFalse);
+    });
+  });
+}

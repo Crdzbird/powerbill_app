@@ -5,7 +5,6 @@ import 'package:app/presentation/dashboard/widgets/date_timer.dart';
 import 'package:app/presentation/l10n/l10n.dart';
 import 'package:app/presentation/router/powerbill_screen_enum.dart';
 import 'package:app/presentation/widgets/platform_icon_button.dart';
-import 'package:extensive_extensions/extensive_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -20,10 +19,8 @@ class DashboardView extends StatelessWidget {
         leading: PlatformIconButton(
           tooltip: context.l10n.update,
           child: const Icon(Icons.refresh),
-          onPressed: () => context.read<PowerbillCubit>().fetchPowerbills(
-            DateTime.now().toUtcNoTime(),
-            refresh: true,
-          ),
+          onPressed: () =>
+              context.read<PowerbillCubit>().fetchPowerbills(refresh: true),
         ),
         centerTitle: true,
         flexibleSpace: Align(
@@ -35,6 +32,12 @@ class DashboardView extends StatelessWidget {
         ),
         title: const DateBuilder(),
         actions: [
+          PlatformIconButton(
+            tooltip: context.l10n.history,
+            child: const Icon(Icons.calendar_month),
+            onPressed: () =>
+                context.push(PowerbillScreenEnum.dashboardHistory.path),
+          ),
           PlatformIconButton(
             tooltip: context.l10n.settings,
             child: const Icon(Icons.settings),

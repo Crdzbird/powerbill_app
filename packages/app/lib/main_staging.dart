@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:app/bootstrap.dart';
+import 'package:app/models/adapters/preferences_storage_adapter.dart';
 import 'package:app/presentation/app/screen/app_screen.dart';
 import 'package:app/presentation/dashboard/timer/local_timer.dart';
 import 'package:app/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
@@ -18,7 +19,6 @@ import 'package:local_font/local_font.dart';
 import 'package:local_gdpr/local_gdpr.dart';
 import 'package:local_language/local_language.dart';
 import 'package:local_package_info/local_package_info.dart';
-import 'package:local_powerbill/local_powerbill.dart';
 import 'package:local_preferences/local_preferences.dart';
 import 'package:local_theme/local_theme.dart';
 import 'package:onesignal_notify/onesignal_notify.dart';
@@ -28,8 +28,10 @@ import 'package:remote_powerbill/remote_powerbill.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Drift opens lazily on first query, so unlike Floor there is nothing
+  // to await here.
+  final database = PowerbillDatabase();
   final result = await Future.wait([
-    $FloorDatabaseApp.databaseBuilder(DartEnvs().databaseName).build(),
     PackageInfo.fromPlatform(),
     SharedPreferencesWithCache.create(
       cacheOptions: const SharedPreferencesWithCacheOptions(),
@@ -37,18 +39,18 @@ Future<void> main() async {
     Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform),
   ]);
   final firebaseAnalitics = FirebaseAnalytics.instanceFor(
-    app: result[3] as FirebaseApp,
+    app: result[2] as FirebaseApp,
   );
   final devicePermissionDatasource = DevicePermission();
   final onesignalNotify = OnesignalNotify();
   final powerbillApiClient = PowerbillApiClient();
-  final localPackageInfo = LocalPackageInfo(result[1] as PackageInfo);
+  final localPackageInfo = LocalPackageInfo(result[0] as PackageInfo);
   final powerbillUsecase = PowerbillUsecase(
     powerbillApiClient: powerbillApiClient,
-    powerbillDao: (result[0] as DatabaseApp).powerbillDao,
+    powerbillDao: database.powerbillDao,
   );
   final preferencesDatasource = Preferences(
-    result[2] as SharedPreferencesWithCache,
+    result[1] as SharedPreferencesWithCache,
     SharedPreferencesAsync(),
   );
   final languageLocalizationDatasource = LanguageLocalization(
@@ -57,7 +59,9 @@ Future<void> main() async {
   final googleAdsDatasource = GoogleAds(mobileAds: MobileAds.instance);
   final localThemeDatasource = LocalTheme(preferencesDatasource);
   final localFontDatasource = LocalFont(preferencesDatasource);
-  final daltonismDatasource = Daltonism(preferencesDatasource);
+  final daltonismDatasource = Daltonism(
+    PreferencesStorageAdapter(preferencesDatasource),
+  );
   final analyticDatasource = Analytic(firebaseAnalitics);
   final gdprLocalDatasource = Gdpr(analyticDatasource);
   final themeCubit = ThemeCubit(localThemeDatasource)..init();
@@ -66,6 +70,7 @@ Future<void> main() async {
   final onesignalCubit = OnesignalCubit(
     onesignalNotify,
     devicePermissionDatasource,
+    powerbillUsecase,
   )..init(DartEnvs().onesignalApiKey, isDebug: DartEnvs().debug);
   final languageCubit = LanguageCubit(languageLocalizationDatasource)
     ..initLanguage(Platform.localeName.split('_')[0]);
@@ -76,7 +81,7 @@ Future<void> main() async {
       googleAdsDatasource: googleAdsDatasource,
       oneSignalNotifyDatasource: onesignalNotify,
       powerbillApiClientDatasource: powerbillApiClient,
-      powerbillDao: (result[0] as DatabaseApp).powerbillDao,
+      powerbillDao: database.powerbillDao,
       powerbillRepository: powerbillUsecase,
       devicePermissionDatasource: devicePermissionDatasource,
       localTimerDatasource: localTimer,

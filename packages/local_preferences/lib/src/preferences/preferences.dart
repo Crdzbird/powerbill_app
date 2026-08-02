@@ -10,16 +10,17 @@ final class Preferences implements PreferencesDataSource {
   final SharedPreferencesAsync _sharedPreferencesAsync;
 
   @override
-  Future<void> write<T>(String key, {required T value}) => switch (T) {
-    const (String) => _sharedPreferences.setString(key, value as String),
-    const (int) => _sharedPreferences.setInt(key, value as int),
-    const (double) => _sharedPreferences.setDouble(key, value as double),
-    const (bool) => _sharedPreferences.setBool(key, value as bool),
-    const (List<String>) => _sharedPreferences.setStringList(
-      key,
-      value as List<String>,
+  Future<void> write<T>(String key, {required T value}) => switch (value) {
+    final String typed => _sharedPreferences.setString(key, typed),
+    final int typed => _sharedPreferences.setInt(key, typed),
+    final double typed => _sharedPreferences.setDouble(key, typed),
+    final bool typed => _sharedPreferences.setBool(key, typed),
+    final List<String> typed => _sharedPreferences.setStringList(key, typed),
+    _ => throw ArgumentError.value(
+      value,
+      'value',
+      'Unsupported preference type',
     ),
-    _ => throw ArgumentError('Unsupported value type'),
   };
 
   @override
@@ -46,16 +47,20 @@ final class Preferences implements PreferencesDataSource {
   }
 
   @override
-  Future<void> writeAsync<T>(String key, {required T value}) => switch (T) {
-    const (String) => _sharedPreferencesAsync.setString(key, value as String),
-    const (int) => _sharedPreferencesAsync.setInt(key, value as int),
-    const (double) => _sharedPreferencesAsync.setDouble(key, value as double),
-    const (bool) => _sharedPreferencesAsync.setBool(key, value as bool),
-    const (List<String>) => _sharedPreferencesAsync.setStringList(
+  Future<void> writeAsync<T>(String key, {required T value}) => switch (value) {
+    final String typed => _sharedPreferencesAsync.setString(key, typed),
+    final int typed => _sharedPreferencesAsync.setInt(key, typed),
+    final double typed => _sharedPreferencesAsync.setDouble(key, typed),
+    final bool typed => _sharedPreferencesAsync.setBool(key, typed),
+    final List<String> typed => _sharedPreferencesAsync.setStringList(
       key,
-      value as List<String>,
+      typed,
     ),
-    _ => throw ArgumentError('Unsupported value type'),
+    _ => throw ArgumentError.value(
+      value,
+      'value',
+      'Unsupported preference type',
+    ),
   };
 
   @override

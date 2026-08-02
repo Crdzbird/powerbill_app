@@ -14,7 +14,6 @@ import 'package:local_font/local_font.dart';
 import 'package:local_gdpr/local_gdpr.dart';
 import 'package:local_language/local_language.dart';
 import 'package:local_package_info/local_package_info.dart';
-import 'package:local_powerbill/local_powerbill.dart';
 import 'package:local_preferences/local_preferences.dart';
 import 'package:local_theme/local_theme.dart';
 import 'package:onesignal_notify/onesignal_notify.dart';

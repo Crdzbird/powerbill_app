@@ -1,5 +1,6 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
+part 'memory_preferences.dart';
 part 'preferences.dart';
 
 sealed class PreferencesDataSource {

@@ -3,101 +3,101 @@
     "powerbill": "PowerBill",
     "today": "{today}",
     "@today": {
-      "description": "Current day",
-      "placeholders": {
-        "today": {
-          "type": "DateTime",
-          "format": "d/MM/yyyy",
-          "example": "11/10/2021",
-          "description": "Basat en la data i hora actuals",
-          "isCustomDateFormat": "true"
+        "description": "Current day",
+        "placeholders": {
+            "today": {
+                "type": "DateTime",
+                "format": "d/MM/yyyy",
+                "example": "11/10/2021",
+                "description": "Basat en la data i hora actuals",
+                "isCustomDateFormat": "true"
+            }
         }
-      }
     },
     "dayWithTime": "{today}",
     "@dayWithTime": {
-      "description": "Dia actual",
-      "placeholders": {
-        "today": {
-          "type": "DateTime",
-          "format": "h:mm:ss a",
-          "example": "11/10/2021",
-          "description": "Basat en la data i hora actuals",
-          "isCustomDateFormat": "true"
+        "description": "Dia actual",
+        "placeholders": {
+            "today": {
+                "type": "DateTime",
+                "format": "h:mm:ss a",
+                "example": "11/10/2021",
+                "description": "Basat en la data i hora actuals",
+                "isCustomDateFormat": "true"
+            }
         }
-      }
     },
     "costWithTax": "{cost} {currency} (incl. impostos)",
     "@costWithTax": {
-      "description": "Cost de l'article amb impostos inclosos",
-      "placeholders": {
-        "cost": {
-          "type": "String",
-          "description": "Cost de l'article en USD"
-        },
-        "currency": {
-          "type": "String",
-          "description": "Símbol de moneda"
+        "description": "Cost de l'article amb impostos inclosos",
+        "placeholders": {
+            "cost": {
+                "type": "String",
+                "description": "Cost de l'article en USD"
+            },
+            "currency": {
+                "type": "String",
+                "description": "Símbol de moneda"
+            }
         }
-      }
     },
     "costWithTaxExempt": "{cost} {currency} (excl. impostos)",
     "@costWithTaxExempt": {
-      "description": "Cost de l'article sense impostos",
-      "placeholders": {
-        "cost": {
-          "type": "String",
-          "description": "Cost de l'article en USD"
-        },
-        "currency": {
-          "type": "String",
-          "description": "Símbol de moneda"
+        "description": "Cost de l'article sense impostos",
+        "placeholders": {
+            "cost": {
+                "type": "String",
+                "description": "Cost de l'article en USD"
+            },
+            "currency": {
+                "type": "String",
+                "description": "Símbol de moneda"
+            }
         }
-      }
     },
     "from": "de {from} a {to}",
     "@from": {
-      "description": "Interval de temps",
-      "placeholders": {
-        "from": {
-          "type": "DateTime",
-          "format": "h:mm a",
-          "isCustomDateFormat": "true"
-        },
-        "to": {
-          "type": "DateTime",
-          "format": "h:mm a",
-          "isCustomDateFormat": "true"
+        "description": "Interval de temps",
+        "placeholders": {
+            "from": {
+                "type": "DateTime",
+                "format": "h:mm a",
+                "isCustomDateFormat": "true"
+            },
+            "to": {
+                "type": "DateTime",
+                "format": "h:mm a",
+                "isCustomDateFormat": "true"
+            }
         }
-      }
     },
     "zero": "0.0000 {currency}",
     "@zero": {
-      "description": "Valor zero amb moneda",
-      "placeholders": {
-        "currency": {
-          "type": "String",
-          "description": "Símbol de moneda"
+        "description": "Valor zero amb moneda",
+        "placeholders": {
+            "currency": {
+                "type": "String",
+                "description": "Símbol de moneda"
+            }
         }
-      }
     },
     "settings": "Configuració",
     "openSourceLicenses": "Llicències de codi obert",
     "appNameAndVersion": "PowerBill v{version}",
     "@appNameAndVersion": {
-      "description": "Nom i versió de l'aplicació",
-      "placeholders": {
-        "version": {
-          "type": "String",
-          "description": "Versió de l'aplicació"
+        "description": "Nom i versió de l'aplicació",
+        "placeholders": {
+            "version": {
+                "type": "String",
+                "description": "Versió de l'aplicació"
+            }
         }
-      }
     },
-    "authors": "\u00A9 2025 PowerBill. Tots els drets reservats.",
+    "authors": "© 2025 PowerBill. Tots els drets reservats.",
     "detailBrief": "PowerBill és una eina potent per a gestionar i analitzar el teu consum d'energia. Proporciona informació detallada sobre els teus patrons d'ús, ajudant-te a prendre decisions informades.",
     "language": "Idioma",
     "@language": {
-      "description": "Missatge de l'idioma"
+        "description": "Missatge de l'idioma"
     },
     "ukrainian": "Ucraïnès",
     "polish": "Polonès",
@@ -213,7 +213,6 @@
     },
     "energyConsumptionForecast": "Previsió de consum energètic",
     "chronologicalPrice": "Preu cronològic",
-    "decimal": "{value}",
     "cost": "{cost}",
     "@cost": {
         "description": "Decimal value",
@@ -224,7 +223,7 @@
                 "optionalParameters": {
                     "decimalDigits": 2,
                     "name": "EUR",
-                    "symbol": "\u20AC",
+                    "symbol": "€",
                     "customPattern": "¤#0.00"
                 }
             }
@@ -232,5 +231,53 @@
     },
     "light": "Clar",
     "dark": "Fosc",
-    "system": "Sistema"
-  }
+    "system": "Sistema",
+    "lowestFareNotification": "Hora més barata",
+    "descriptionLowestFareNotification": "Rep un avís quan comenci l'hora més barata del dia, per posar la rentadora, el rentaplats o el carregador del cotxe mentre la llum costa menys.",
+    "aboveAvgNotification": "Preu per damunt de la mitjana",
+    "descriptionAboveAvgNotification": "Rep un avís quan el preu pugi per damunt de la mitjana del dia, per ajornar el que pugui esperar.",
+    "notificationsUnavailable": "No s'ha pogut accedir a la configuració de notificacions. Es tornarà a intentar la propera vegada que obris esta pantalla.",
+    "history": "Historial",
+    "historySubtitle": "Consulta dies anteriors. Toca'n un per veure el desglossament complet.",
+    "monthAverage": "Mitjana del mes",
+    "cheapestDay": "Dia més barat",
+    "dearestDay": "Dia més car",
+    "noHistoryForMonth": "No hi ha preus publicats per a este mes.",
+    "previousMonth": "Mes anterior",
+    "nextMonth": "Mes següent",
+    "todayBadge": "Hui",
+    "cheaperLegend": "Més barat",
+    "dearerLegend": "Més car",
+    "bestHours": "Millors hores",
+    "bestHoursSubtitle": "El moment més barat per posar-ho",
+    "compareSources": "Compara",
+    "compareSourcesSubtitle": "Tarifa regulada contra mercat majorista",
+    "washingMachine": "Rentadora",
+    "dishwasher": "Rentaplats",
+    "tumbleDryer": "Assecadora",
+    "waterHeater": "Escalfador d'aigua",
+    "electricCar": "Cotxe elèctric",
+    "recommendedSlot": "Comença a les {start}",
+    "slotRange": "de {start} a {end}",
+    "durationHours": "{hours} h",
+    "estimatedCost": "Uns {cost} EUR",
+    "assumesPower": "Estimació, suposant uns {watts} W",
+    "savingVersusWorst": "Estalvia uns {amount} EUR respecte al tram més car",
+    "otherGoodSlots": "Altres bones hores",
+    "tomorrowBadge": "Demà",
+    "paidToUse": "El preu baixa de zero en aquest tram",
+    "noWindowAvailable": "No queden prou hores publicades hui per a això. Prova un programa més curt o torna quan arriben els preus de demà.",
+    "noPricesYet": "Encara no hi ha preus desats. Connecta't i actualitza.",
+    "averagePriceLabel": "Mitjana",
+    "cheapestLabel": "Més barat",
+    "dearestLabel": "Més car",
+    "intervalsPublished": "{count} intervals",
+    "regulatedTariff": "Regulada",
+    "wholesaleMarket": "Majorista",
+    "defaultSourceBadge": "Predeterminada",
+    "noDataPublished": "No hi ha dades publicades per a este dia",
+    "compareExplainer": "La tarifa regulada (PVPC) és la que paga la majoria de les llars. El mercat majorista és el que es paga als generadors: es mou més i pot baixar de zero quan hi ha molta producció solar.",
+    "retry": "Torna-ho a provar",
+    "badRequest": "La sol·licitud no era vàlida.",
+    "somethingWentWrong": "No s'ha pogut contactar amb el servei de preus."
+}

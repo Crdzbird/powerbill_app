@@ -357,22 +357,22 @@ class AppLocalizationsUk extends AppLocalizations {
       'Увімкніть динамічні сповіщення, щоб отримувати оновлення в реальному часі про те, коли вартість вища/нижча. Будьте в курсі та приймайте розумніші рішення щодо використання енергії.';
 
   @override
-  String get lowestFareNotification => 'Cheapest hour';
+  String get lowestFareNotification => 'Найдешевша година';
 
   @override
   String get descriptionLowestFareNotification =>
-      'Get notified when the cheapest hour of the day begins, so you can run the washing machine, the dishwasher or the car charger while power costs least.';
+      'Отримуйте сповіщення, коли починається найдешевша година дня, щоб увімкнути пральну чи посудомийну машину або зарядку автомобіля, поки електроенергія коштує найменше.';
 
   @override
-  String get aboveAvgNotification => 'Above average price';
+  String get aboveAvgNotification => 'Ціна вище середньої';
 
   @override
   String get descriptionAboveAvgNotification =>
-      'Get notified when the price rises above today\'s average, so you can put off anything that can wait.';
+      'Отримуйте сповіщення, коли ціна піднімається вище середньої за день, щоб відкласти те, що може почекати.';
 
   @override
   String get notificationsUnavailable =>
-      'Notification settings could not be reached. They will be retried the next time you open this screen.';
+      'Не вдалося отримати налаштування сповіщень. Спробу буде повторено під час наступного відкриття цього екрана.';
 
   @override
   String get peakTime => 'Пікова година';
@@ -410,150 +410,151 @@ class AppLocalizationsUk extends AppLocalizations {
   String get chronologicalPrice => 'Хронологічна ціна';
 
   @override
-  String get history => 'History';
+  String get history => 'Історія';
 
   @override
   String get historySubtitle =>
-      'Browse past days. Tap one to see the full breakdown.';
+      'Перегляд минулих днів. Торкніться дня, щоб побачити повний розподіл.';
 
   @override
-  String get monthAverage => 'Month average';
+  String get monthAverage => 'Середнє за місяць';
 
   @override
-  String get cheapestDay => 'Cheapest day';
+  String get cheapestDay => 'Найдешевший день';
 
   @override
-  String get dearestDay => 'Priciest day';
+  String get dearestDay => 'Найдорожчий день';
 
   @override
-  String get noHistoryForMonth => 'No prices published for this month.';
+  String get noHistoryForMonth => 'За цей місяць ціни не опубліковано.';
 
   @override
-  String get previousMonth => 'Previous month';
+  String get previousMonth => 'Попередній місяць';
 
   @override
-  String get nextMonth => 'Next month';
+  String get nextMonth => 'Наступний місяць';
 
   @override
-  String get todayBadge => 'Today';
+  String get todayBadge => 'Сьогодні';
 
   @override
-  String get cheaperLegend => 'Cheaper';
+  String get cheaperLegend => 'Дешевше';
 
   @override
-  String get dearerLegend => 'Pricier';
+  String get dearerLegend => 'Дорожче';
 
   @override
-  String get bestHours => 'Best hours';
+  String get bestHours => 'Найкращі години';
 
   @override
-  String get bestHoursSubtitle => 'The cheapest time to run it';
+  String get bestHoursSubtitle => 'Найдешевший час для запуску';
 
   @override
-  String get compareSources => 'Compare';
+  String get compareSources => 'Порівняти';
 
   @override
-  String get compareSourcesSubtitle => 'Regulated tariff vs wholesale market';
+  String get compareSourcesSubtitle =>
+      'Регульований тариф проти оптового ринку';
 
   @override
-  String get washingMachine => 'Washing machine';
+  String get washingMachine => 'Пральна машина';
 
   @override
-  String get dishwasher => 'Dishwasher';
+  String get dishwasher => 'Посудомийна машина';
 
   @override
-  String get tumbleDryer => 'Tumble dryer';
+  String get tumbleDryer => 'Сушильна машина';
 
   @override
-  String get waterHeater => 'Water heater';
+  String get waterHeater => 'Водонагрівач';
 
   @override
-  String get electricCar => 'Electric car';
+  String get electricCar => 'Електромобіль';
 
   @override
   String recommendedSlot(String start) {
-    return 'Start at $start';
+    return 'Почати о $start';
   }
 
   @override
   String slotRange(String start, String end) {
-    return '$start to $end';
+    return 'з $start до $end';
   }
 
   @override
   String durationHours(String hours) {
-    return '${hours}h';
+    return '$hours год';
   }
 
   @override
   String estimatedCost(String cost) {
-    return 'About $cost EUR';
+    return 'Близько $cost EUR';
   }
 
   @override
   String assumesPower(String watts) {
-    return 'Estimate, assuming about $watts W';
+    return 'Оцінка за потужності близько $watts Вт';
   }
 
   @override
   String savingVersusWorst(String amount) {
-    return 'Saves about $amount EUR against the priciest slot';
+    return 'Заощаджує близько $amount EUR порівняно з найдорожчим інтервалом';
   }
 
   @override
-  String get otherGoodSlots => 'Other good times';
+  String get otherGoodSlots => 'Інші вдалі години';
 
   @override
-  String get tomorrowBadge => 'Tomorrow';
+  String get tomorrowBadge => 'Завтра';
 
   @override
-  String get paidToUse => 'Price goes negative in this window';
+  String get paidToUse => 'У цьому інтервалі ціна опускається нижче нуля';
 
   @override
   String get noWindowAvailable =>
-      'Not enough published hours left today for this one. Try a shorter load, or check back once tomorrow’s prices arrive.';
+      'На сьогодні опубліковано недостатньо годин для цього. Спробуйте коротшу програму або поверніться, коли з’являться завтрашні ціни.';
 
   @override
-  String get noPricesYet => 'No prices cached yet. Reconnect and refresh.';
+  String get noPricesYet => 'Ціни ще не збережено. Підключіться та оновіть.';
 
   @override
-  String get averagePriceLabel => 'Average';
+  String get averagePriceLabel => 'Середнє';
 
   @override
-  String get cheapestLabel => 'Cheapest';
+  String get cheapestLabel => 'Мінімум';
 
   @override
-  String get dearestLabel => 'Priciest';
+  String get dearestLabel => 'Максимум';
 
   @override
   String intervalsPublished(int count) {
-    return '$count intervals';
+    return 'Інтервали: $count';
   }
 
   @override
-  String get regulatedTariff => 'Regulated';
+  String get regulatedTariff => 'Регульований';
 
   @override
-  String get wholesaleMarket => 'Wholesale';
+  String get wholesaleMarket => 'Оптовий';
 
   @override
-  String get defaultSourceBadge => 'Default';
+  String get defaultSourceBadge => 'За умовчанням';
 
   @override
-  String get noDataPublished => 'Nothing published for this day';
+  String get noDataPublished => 'За цей день нічого не опубліковано';
 
   @override
   String get compareExplainer =>
-      'The regulated tariff (PVPC) is what most homes pay. The wholesale market is what generators are paid — it moves further, and can go below zero when solar output is high.';
+      'Регульований тариф (PVPC) — це те, що сплачує більшість домогосподарств. Оптовий ринок — це те, що отримують виробники: він коливається сильніше і може опускатися нижче нуля за високої сонячної генерації.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Повторити';
 
   @override
-  String get badRequest => 'That request was not valid.';
+  String get badRequest => 'Запит був некоректним.';
 
   @override
-  String get somethingWentWrong => 'Could not reach the price service.';
+  String get somethingWentWrong => 'Не вдалося зв’язатися зі службою цін.';
 
   @override
   String cost(double cost) {
@@ -932,6 +933,24 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
       'Увімкніть динамічні сповіщення, щоб отримувати оновлення в реальному часі про те, коли вартість вища/нижча. Будьте в курсі та приймайте розумніші рішення щодо використання енергії.';
 
   @override
+  String get lowestFareNotification => 'Найдешевша година';
+
+  @override
+  String get descriptionLowestFareNotification =>
+      'Отримуйте сповіщення, коли починається найдешевша година дня, щоб увімкнути пральну чи посудомийну машину або зарядку автомобіля, поки електроенергія коштує найменше.';
+
+  @override
+  String get aboveAvgNotification => 'Ціна вище середньої';
+
+  @override
+  String get descriptionAboveAvgNotification =>
+      'Отримуйте сповіщення, коли ціна піднімається вище середньої за день, щоб відкласти те, що може почекати.';
+
+  @override
+  String get notificationsUnavailable =>
+      'Не вдалося отримати налаштування сповіщень. Спробу буде повторено під час наступного відкриття цього екрана.';
+
+  @override
   String get peakTime => 'Пікова година';
 
   @override
@@ -965,6 +984,153 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get chronologicalPrice => 'Хронологічна ціна';
+
+  @override
+  String get history => 'Історія';
+
+  @override
+  String get historySubtitle =>
+      'Перегляд минулих днів. Торкніться дня, щоб побачити повний розподіл.';
+
+  @override
+  String get monthAverage => 'Середнє за місяць';
+
+  @override
+  String get cheapestDay => 'Найдешевший день';
+
+  @override
+  String get dearestDay => 'Найдорожчий день';
+
+  @override
+  String get noHistoryForMonth => 'За цей місяць ціни не опубліковано.';
+
+  @override
+  String get previousMonth => 'Попередній місяць';
+
+  @override
+  String get nextMonth => 'Наступний місяць';
+
+  @override
+  String get todayBadge => 'Сьогодні';
+
+  @override
+  String get cheaperLegend => 'Дешевше';
+
+  @override
+  String get dearerLegend => 'Дорожче';
+
+  @override
+  String get bestHours => 'Найкращі години';
+
+  @override
+  String get bestHoursSubtitle => 'Найдешевший час для запуску';
+
+  @override
+  String get compareSources => 'Порівняти';
+
+  @override
+  String get compareSourcesSubtitle =>
+      'Регульований тариф проти оптового ринку';
+
+  @override
+  String get washingMachine => 'Пральна машина';
+
+  @override
+  String get dishwasher => 'Посудомийна машина';
+
+  @override
+  String get tumbleDryer => 'Сушильна машина';
+
+  @override
+  String get waterHeater => 'Водонагрівач';
+
+  @override
+  String get electricCar => 'Електромобіль';
+
+  @override
+  String recommendedSlot(String start) {
+    return 'Почати о $start';
+  }
+
+  @override
+  String slotRange(String start, String end) {
+    return 'з $start до $end';
+  }
+
+  @override
+  String durationHours(String hours) {
+    return '$hours год';
+  }
+
+  @override
+  String estimatedCost(String cost) {
+    return 'Близько $cost EUR';
+  }
+
+  @override
+  String assumesPower(String watts) {
+    return 'Оцінка за потужності близько $watts Вт';
+  }
+
+  @override
+  String savingVersusWorst(String amount) {
+    return 'Заощаджує близько $amount EUR порівняно з найдорожчим інтервалом';
+  }
+
+  @override
+  String get otherGoodSlots => 'Інші вдалі години';
+
+  @override
+  String get tomorrowBadge => 'Завтра';
+
+  @override
+  String get paidToUse => 'У цьому інтервалі ціна опускається нижче нуля';
+
+  @override
+  String get noWindowAvailable =>
+      'На сьогодні опубліковано недостатньо годин для цього. Спробуйте коротшу програму або поверніться, коли з’являться завтрашні ціни.';
+
+  @override
+  String get noPricesYet => 'Ціни ще не збережено. Підключіться та оновіть.';
+
+  @override
+  String get averagePriceLabel => 'Середнє';
+
+  @override
+  String get cheapestLabel => 'Мінімум';
+
+  @override
+  String get dearestLabel => 'Максимум';
+
+  @override
+  String intervalsPublished(int count) {
+    return 'Інтервали: $count';
+  }
+
+  @override
+  String get regulatedTariff => 'Регульований';
+
+  @override
+  String get wholesaleMarket => 'Оптовий';
+
+  @override
+  String get defaultSourceBadge => 'За умовчанням';
+
+  @override
+  String get noDataPublished => 'За цей день нічого не опубліковано';
+
+  @override
+  String get compareExplainer =>
+      'Регульований тариф (PVPC) — це те, що сплачує більшість домогосподарств. Оптовий ринок — це те, що отримують виробники: він коливається сильніше і може опускатися нижче нуля за високої сонячної генерації.';
+
+  @override
+  String get retry => 'Повторити';
+
+  @override
+  String get badRequest => 'Запит був некоректним.';
+
+  @override
+  String get somethingWentWrong => 'Не вдалося зв’язатися зі службою цін.';
 
   @override
   String cost(double cost) {

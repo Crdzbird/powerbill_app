@@ -357,22 +357,22 @@ class AppLocalizationsEu extends AppLocalizations {
       'Aktibatu jakinarazpen dinamikoak denbora errealean kostua noiz den altuagoa/baxuagoa jakiteko. Egon informatuta eta hartu erabaki adimentsuagoak zure energia erabilerari buruz.';
 
   @override
-  String get lowestFareNotification => 'Cheapest hour';
+  String get lowestFareNotification => 'Ordurik merkeena';
 
   @override
   String get descriptionLowestFareNotification =>
-      'Get notified when the cheapest hour of the day begins, so you can run the washing machine, the dishwasher or the car charger while power costs least.';
+      'Jaso abisua eguneko ordurik merkeena hasten denean, garbigailua, ontzi-garbigailua edo autoaren kargagailua argia merkeen dagoenean erabiltzeko.';
 
   @override
-  String get aboveAvgNotification => 'Above average price';
+  String get aboveAvgNotification => 'Batez bestekoaren gaineko prezioa';
 
   @override
   String get descriptionAboveAvgNotification =>
-      'Get notified when the price rises above today\'s average, so you can put off anything that can wait.';
+      'Jaso abisua prezioa eguneko batez bestekoaren gainetik igotzen denean, itxaron dezakeena atzeratzeko.';
 
   @override
   String get notificationsUnavailable =>
-      'Notification settings could not be reached. They will be retried the next time you open this screen.';
+      'Ezin izan da jakinarazpenen ezarpenetara sartu. Pantaila hau irekitzen duzun hurrengo aldian berriro saiatuko da.';
 
   @override
   String get peakTime => 'Ordu gailurra';
@@ -410,150 +410,152 @@ class AppLocalizationsEu extends AppLocalizations {
   String get chronologicalPrice => 'Prezio kronologikoa';
 
   @override
-  String get history => 'History';
+  String get history => 'Historia';
 
   @override
   String get historySubtitle =>
-      'Browse past days. Tap one to see the full breakdown.';
+      'Ikusi aurreko egunak. Sakatu bat xehetasun osoa ikusteko.';
 
   @override
-  String get monthAverage => 'Month average';
+  String get monthAverage => 'Hilabeteko batez bestekoa';
 
   @override
-  String get cheapestDay => 'Cheapest day';
+  String get cheapestDay => 'Egunik merkeena';
 
   @override
-  String get dearestDay => 'Priciest day';
+  String get dearestDay => 'Egunik garestiena';
 
   @override
-  String get noHistoryForMonth => 'No prices published for this month.';
+  String get noHistoryForMonth =>
+      'Ez dago hilabete honetarako preziorik argitaratuta.';
 
   @override
-  String get previousMonth => 'Previous month';
+  String get previousMonth => 'Aurreko hilabetea';
 
   @override
-  String get nextMonth => 'Next month';
+  String get nextMonth => 'Hurrengo hilabetea';
 
   @override
-  String get todayBadge => 'Today';
+  String get todayBadge => 'Gaur';
 
   @override
-  String get cheaperLegend => 'Cheaper';
+  String get cheaperLegend => 'Merkeagoa';
 
   @override
-  String get dearerLegend => 'Pricier';
+  String get dearerLegend => 'Garestiagoa';
 
   @override
-  String get bestHours => 'Best hours';
+  String get bestHours => 'Ordurik onenak';
 
   @override
-  String get bestHoursSubtitle => 'The cheapest time to run it';
+  String get bestHoursSubtitle => 'Martxan jartzeko unerik merkeena';
 
   @override
-  String get compareSources => 'Compare';
+  String get compareSources => 'Konparatu';
 
   @override
-  String get compareSourcesSubtitle => 'Regulated tariff vs wholesale market';
+  String get compareSourcesSubtitle => 'Tarifa arautua vs handizkako merkatua';
 
   @override
-  String get washingMachine => 'Washing machine';
+  String get washingMachine => 'Garbigailua';
 
   @override
-  String get dishwasher => 'Dishwasher';
+  String get dishwasher => 'Ontzi-garbigailua';
 
   @override
-  String get tumbleDryer => 'Tumble dryer';
+  String get tumbleDryer => 'Lehorgailua';
 
   @override
-  String get waterHeater => 'Water heater';
+  String get waterHeater => 'Ur-berogailua';
 
   @override
-  String get electricCar => 'Electric car';
+  String get electricCar => 'Auto elektrikoa';
 
   @override
   String recommendedSlot(String start) {
-    return 'Start at $start';
+    return 'Hasi $start(e)tan';
   }
 
   @override
   String slotRange(String start, String end) {
-    return '$start to $end';
+    return '$start(e)tik $end(e)ra';
   }
 
   @override
   String durationHours(String hours) {
-    return '${hours}h';
+    return '$hours h';
   }
 
   @override
   String estimatedCost(String cost) {
-    return 'About $cost EUR';
+    return '$cost EUR inguru';
   }
 
   @override
   String assumesPower(String watts) {
-    return 'Estimate, assuming about $watts W';
+    return 'Zenbatespena, $watts W inguru suposatuta';
   }
 
   @override
   String savingVersusWorst(String amount) {
-    return 'Saves about $amount EUR against the priciest slot';
+    return '$amount EUR inguru aurrezten ditu tarterik garestienarekin alderatuta';
   }
 
   @override
-  String get otherGoodSlots => 'Other good times';
+  String get otherGoodSlots => 'Beste ordu on batzuk';
 
   @override
-  String get tomorrowBadge => 'Tomorrow';
+  String get tomorrowBadge => 'Bihar';
 
   @override
-  String get paidToUse => 'Price goes negative in this window';
+  String get paidToUse => 'Prezioa zerotik behera jaisten da tarte honetan';
 
   @override
   String get noWindowAvailable =>
-      'Not enough published hours left today for this one. Try a shorter load, or check back once tomorrow’s prices arrive.';
+      'Ez da argitaratutako ordu nahikorik geratzen gaur honetarako. Saiatu programa laburrago batekin edo itzuli biharko prezioak iristen direnean.';
 
   @override
-  String get noPricesYet => 'No prices cached yet. Reconnect and refresh.';
+  String get noPricesYet =>
+      'Oraindik ez dago preziorik gordeta. Konektatu eta eguneratu.';
 
   @override
-  String get averagePriceLabel => 'Average';
+  String get averagePriceLabel => 'Batez bestekoa';
 
   @override
-  String get cheapestLabel => 'Cheapest';
+  String get cheapestLabel => 'Merkeena';
 
   @override
-  String get dearestLabel => 'Priciest';
+  String get dearestLabel => 'Garestiena';
 
   @override
   String intervalsPublished(int count) {
-    return '$count intervals';
+    return '$count tarte';
   }
 
   @override
-  String get regulatedTariff => 'Regulated';
+  String get regulatedTariff => 'Arautua';
 
   @override
-  String get wholesaleMarket => 'Wholesale';
+  String get wholesaleMarket => 'Handizkakoa';
 
   @override
-  String get defaultSourceBadge => 'Default';
+  String get defaultSourceBadge => 'Lehenetsia';
 
   @override
-  String get noDataPublished => 'Nothing published for this day';
+  String get noDataPublished => 'Ez dago daturik argitaratuta egun honetarako';
 
   @override
   String get compareExplainer =>
-      'The regulated tariff (PVPC) is what most homes pay. The wholesale market is what generators are paid — it moves further, and can go below zero when solar output is high.';
+      'Tarifa arautua (PVPC) da etxe gehienek ordaintzen dutena. Handizkako merkatua sortzaileei ordaintzen zaiena da: gehiago mugitzen da eta zerotik behera jaits daiteke eguzki-ekoizpena handia denean.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Saiatu berriro';
 
   @override
-  String get badRequest => 'That request was not valid.';
+  String get badRequest => 'Eskaera ez zen baliozkoa.';
 
   @override
-  String get somethingWentWrong => 'Could not reach the price service.';
+  String get somethingWentWrong => 'Ezin izan da prezio-zerbitzura iritsi.';
 
   @override
   String cost(double cost) {
@@ -932,6 +934,24 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
       'Aktibatu jakinarazpen dinamikoak denbora errealean kostua noiz den altuagoa/baxuagoa jakiteko. Egon informatuta eta hartu erabaki adimentsuagoak zure energia erabilerari buruz.';
 
   @override
+  String get lowestFareNotification => 'Ordurik merkeena';
+
+  @override
+  String get descriptionLowestFareNotification =>
+      'Jaso abisua eguneko ordurik merkeena hasten denean, garbigailua, ontzi-garbigailua edo autoaren kargagailua argia merkeen dagoenean erabiltzeko.';
+
+  @override
+  String get aboveAvgNotification => 'Batez bestekoaren gaineko prezioa';
+
+  @override
+  String get descriptionAboveAvgNotification =>
+      'Jaso abisua prezioa eguneko batez bestekoaren gainetik igotzen denean, itxaron dezakeena atzeratzeko.';
+
+  @override
+  String get notificationsUnavailable =>
+      'Ezin izan da jakinarazpenen ezarpenetara sartu. Pantaila hau irekitzen duzun hurrengo aldian berriro saiatuko da.';
+
+  @override
   String get peakTime => 'Ordu gailurra';
 
   @override
@@ -965,6 +985,154 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get chronologicalPrice => 'Prezio kronologikoa';
+
+  @override
+  String get history => 'Historia';
+
+  @override
+  String get historySubtitle =>
+      'Ikusi aurreko egunak. Sakatu bat xehetasun osoa ikusteko.';
+
+  @override
+  String get monthAverage => 'Hilabeteko batez bestekoa';
+
+  @override
+  String get cheapestDay => 'Egunik merkeena';
+
+  @override
+  String get dearestDay => 'Egunik garestiena';
+
+  @override
+  String get noHistoryForMonth =>
+      'Ez dago hilabete honetarako preziorik argitaratuta.';
+
+  @override
+  String get previousMonth => 'Aurreko hilabetea';
+
+  @override
+  String get nextMonth => 'Hurrengo hilabetea';
+
+  @override
+  String get todayBadge => 'Gaur';
+
+  @override
+  String get cheaperLegend => 'Merkeagoa';
+
+  @override
+  String get dearerLegend => 'Garestiagoa';
+
+  @override
+  String get bestHours => 'Ordurik onenak';
+
+  @override
+  String get bestHoursSubtitle => 'Martxan jartzeko unerik merkeena';
+
+  @override
+  String get compareSources => 'Konparatu';
+
+  @override
+  String get compareSourcesSubtitle => 'Tarifa arautua vs handizkako merkatua';
+
+  @override
+  String get washingMachine => 'Garbigailua';
+
+  @override
+  String get dishwasher => 'Ontzi-garbigailua';
+
+  @override
+  String get tumbleDryer => 'Lehorgailua';
+
+  @override
+  String get waterHeater => 'Ur-berogailua';
+
+  @override
+  String get electricCar => 'Auto elektrikoa';
+
+  @override
+  String recommendedSlot(String start) {
+    return 'Hasi $start(e)tan';
+  }
+
+  @override
+  String slotRange(String start, String end) {
+    return '$start(e)tik $end(e)ra';
+  }
+
+  @override
+  String durationHours(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String estimatedCost(String cost) {
+    return '$cost EUR inguru';
+  }
+
+  @override
+  String assumesPower(String watts) {
+    return 'Zenbatespena, $watts W inguru suposatuta';
+  }
+
+  @override
+  String savingVersusWorst(String amount) {
+    return '$amount EUR inguru aurrezten ditu tarterik garestienarekin alderatuta';
+  }
+
+  @override
+  String get otherGoodSlots => 'Beste ordu on batzuk';
+
+  @override
+  String get tomorrowBadge => 'Bihar';
+
+  @override
+  String get paidToUse => 'Prezioa zerotik behera jaisten da tarte honetan';
+
+  @override
+  String get noWindowAvailable =>
+      'Ez da argitaratutako ordu nahikorik geratzen gaur honetarako. Saiatu programa laburrago batekin edo itzuli biharko prezioak iristen direnean.';
+
+  @override
+  String get noPricesYet =>
+      'Oraindik ez dago preziorik gordeta. Konektatu eta eguneratu.';
+
+  @override
+  String get averagePriceLabel => 'Batez bestekoa';
+
+  @override
+  String get cheapestLabel => 'Merkeena';
+
+  @override
+  String get dearestLabel => 'Garestiena';
+
+  @override
+  String intervalsPublished(int count) {
+    return '$count tarte';
+  }
+
+  @override
+  String get regulatedTariff => 'Arautua';
+
+  @override
+  String get wholesaleMarket => 'Handizkakoa';
+
+  @override
+  String get defaultSourceBadge => 'Lehenetsia';
+
+  @override
+  String get noDataPublished => 'Ez dago daturik argitaratuta egun honetarako';
+
+  @override
+  String get compareExplainer =>
+      'Tarifa arautua (PVPC) da etxe gehienek ordaintzen dutena. Handizkako merkatua sortzaileei ordaintzen zaiena da: gehiago mugitzen da eta zerotik behera jaits daiteke eguzki-ekoizpena handia denean.';
+
+  @override
+  String get retry => 'Saiatu berriro';
+
+  @override
+  String get badRequest => 'Eskaera ez zen baliozkoa.';
+
+  @override
+  String get somethingWentWrong => 'Ezin izan da prezio-zerbitzura iritsi.';
 
   @override
   String cost(double cost) {

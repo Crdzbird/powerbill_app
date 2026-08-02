@@ -360,22 +360,22 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las notificaciones dinámicas son una forma de recibir actualizaciones en tiempo real sobre eventos importantes relacionados con su factura de energía. Estas notificaciones pueden incluir alertas sobre cambios en las tarifas y otra información relevante que le ayude a administrar su consumo de energía de manera más efectiva.';
 
   @override
-  String get lowestFareNotification => 'Cheapest hour';
+  String get lowestFareNotification => 'Hora más barata';
 
   @override
   String get descriptionLowestFareNotification =>
-      'Get notified when the cheapest hour of the day begins, so you can run the washing machine, the dishwasher or the car charger while power costs least.';
+      'Reciba un aviso cuando empiece la hora más barata del día, para poner la lavadora, el lavavajillas o el cargador del coche mientras la luz cuesta menos.';
 
   @override
-  String get aboveAvgNotification => 'Above average price';
+  String get aboveAvgNotification => 'Precio por encima de la media';
 
   @override
   String get descriptionAboveAvgNotification =>
-      'Get notified when the price rises above today\'s average, so you can put off anything that can wait.';
+      'Reciba un aviso cuando el precio suba por encima de la media del día, para posponer lo que pueda esperar.';
 
   @override
   String get notificationsUnavailable =>
-      'Notification settings could not be reached. They will be retried the next time you open this screen.';
+      'No se ha podido acceder a los ajustes de notificaciones. Se reintentará la próxima vez que abra esta pantalla.';
 
   @override
   String get peakTime => 'Hora pico';
@@ -413,150 +413,153 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chronologicalPrice => 'Precio cronológico';
 
   @override
-  String get history => 'History';
+  String get history => 'Historial';
 
   @override
   String get historySubtitle =>
-      'Browse past days. Tap one to see the full breakdown.';
+      'Consulte días anteriores. Toque uno para ver el desglose completo.';
 
   @override
-  String get monthAverage => 'Month average';
+  String get monthAverage => 'Media del mes';
 
   @override
-  String get cheapestDay => 'Cheapest day';
+  String get cheapestDay => 'Día más barato';
 
   @override
-  String get dearestDay => 'Priciest day';
+  String get dearestDay => 'Día más caro';
 
   @override
-  String get noHistoryForMonth => 'No prices published for this month.';
+  String get noHistoryForMonth => 'No hay precios publicados para este mes.';
 
   @override
-  String get previousMonth => 'Previous month';
+  String get previousMonth => 'Mes anterior';
 
   @override
-  String get nextMonth => 'Next month';
+  String get nextMonth => 'Mes siguiente';
 
   @override
-  String get todayBadge => 'Today';
+  String get todayBadge => 'Hoy';
 
   @override
-  String get cheaperLegend => 'Cheaper';
+  String get cheaperLegend => 'Más barato';
 
   @override
-  String get dearerLegend => 'Pricier';
+  String get dearerLegend => 'Más caro';
 
   @override
-  String get bestHours => 'Best hours';
+  String get bestHours => 'Mejores horas';
 
   @override
-  String get bestHoursSubtitle => 'The cheapest time to run it';
+  String get bestHoursSubtitle => 'El momento más barato para ponerlo';
 
   @override
-  String get compareSources => 'Compare';
+  String get compareSources => 'Comparar';
 
   @override
-  String get compareSourcesSubtitle => 'Regulated tariff vs wholesale market';
+  String get compareSourcesSubtitle =>
+      'Tarifa regulada frente a mercado mayorista';
 
   @override
-  String get washingMachine => 'Washing machine';
+  String get washingMachine => 'Lavadora';
 
   @override
-  String get dishwasher => 'Dishwasher';
+  String get dishwasher => 'Lavavajillas';
 
   @override
-  String get tumbleDryer => 'Tumble dryer';
+  String get tumbleDryer => 'Secadora';
 
   @override
-  String get waterHeater => 'Water heater';
+  String get waterHeater => 'Termo eléctrico';
 
   @override
-  String get electricCar => 'Electric car';
+  String get electricCar => 'Coche eléctrico';
 
   @override
   String recommendedSlot(String start) {
-    return 'Start at $start';
+    return 'Empiece a las $start';
   }
 
   @override
   String slotRange(String start, String end) {
-    return '$start to $end';
+    return 'de $start a $end';
   }
 
   @override
   String durationHours(String hours) {
-    return '${hours}h';
+    return '$hours h';
   }
 
   @override
   String estimatedCost(String cost) {
-    return 'About $cost EUR';
+    return 'Unos $cost EUR';
   }
 
   @override
   String assumesPower(String watts) {
-    return 'Estimate, assuming about $watts W';
+    return 'Estimación, suponiendo unos $watts W';
   }
 
   @override
   String savingVersusWorst(String amount) {
-    return 'Saves about $amount EUR against the priciest slot';
+    return 'Ahorra unos $amount EUR frente al tramo más caro';
   }
 
   @override
-  String get otherGoodSlots => 'Other good times';
+  String get otherGoodSlots => 'Otras buenas horas';
 
   @override
-  String get tomorrowBadge => 'Tomorrow';
+  String get tomorrowBadge => 'Mañana';
 
   @override
-  String get paidToUse => 'Price goes negative in this window';
+  String get paidToUse => 'El precio baja de cero en este tramo';
 
   @override
   String get noWindowAvailable =>
-      'Not enough published hours left today for this one. Try a shorter load, or check back once tomorrow’s prices arrive.';
+      'No quedan horas publicadas suficientes hoy para esto. Pruebe con un programa más corto o vuelva cuando lleguen los precios de mañana.';
 
   @override
-  String get noPricesYet => 'No prices cached yet. Reconnect and refresh.';
+  String get noPricesYet =>
+      'Aún no hay precios guardados. Conéctese y actualice.';
 
   @override
-  String get averagePriceLabel => 'Average';
+  String get averagePriceLabel => 'Media';
 
   @override
-  String get cheapestLabel => 'Cheapest';
+  String get cheapestLabel => 'Más barato';
 
   @override
-  String get dearestLabel => 'Priciest';
+  String get dearestLabel => 'Más caro';
 
   @override
   String intervalsPublished(int count) {
-    return '$count intervals';
+    return '$count intervalos';
   }
 
   @override
-  String get regulatedTariff => 'Regulated';
+  String get regulatedTariff => 'Regulada';
 
   @override
-  String get wholesaleMarket => 'Wholesale';
+  String get wholesaleMarket => 'Mayorista';
 
   @override
-  String get defaultSourceBadge => 'Default';
+  String get defaultSourceBadge => 'Predeterminada';
 
   @override
-  String get noDataPublished => 'Nothing published for this day';
+  String get noDataPublished => 'No hay datos publicados para este día';
 
   @override
   String get compareExplainer =>
-      'The regulated tariff (PVPC) is what most homes pay. The wholesale market is what generators are paid — it moves further, and can go below zero when solar output is high.';
+      'La tarifa regulada (PVPC) es la que paga la mayoría de los hogares. El mercado mayorista es lo que se paga a los generadores: se mueve más y puede bajar de cero cuando hay mucha producción solar.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Reintentar';
 
   @override
-  String get badRequest => 'That request was not valid.';
+  String get badRequest => 'La solicitud no era válida.';
 
   @override
-  String get somethingWentWrong => 'Could not reach the price service.';
+  String get somethingWentWrong =>
+      'No se ha podido contactar con el servicio de precios.';
 
   @override
   String cost(double cost) {
@@ -938,6 +941,24 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
       'Las notificaciones dinámicas son una forma de recibir actualizaciones en tiempo real sobre eventos importantes relacionados con su factura de energía. Estas notificaciones pueden incluir alertas sobre cambios en las tarifas y otra información relevante que le ayude a administrar su consumo de energía de manera más efectiva.';
 
   @override
+  String get lowestFareNotification => 'Hora más barata';
+
+  @override
+  String get descriptionLowestFareNotification =>
+      'Reciba un aviso cuando empiece la hora más barata del día, para poner la lavadora, el lavavajillas o el cargador del coche mientras la luz cuesta menos.';
+
+  @override
+  String get aboveAvgNotification => 'Precio por encima de la media';
+
+  @override
+  String get descriptionAboveAvgNotification =>
+      'Reciba un aviso cuando el precio suba por encima de la media del día, para posponer lo que pueda esperar.';
+
+  @override
+  String get notificationsUnavailable =>
+      'No se ha podido acceder a los ajustes de notificaciones. Se reintentará la próxima vez que abra esta pantalla.';
+
+  @override
   String get peakTime => 'Hora pico';
 
   @override
@@ -971,6 +992,155 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get chronologicalPrice => 'Precio cronológico';
+
+  @override
+  String get history => 'Historial';
+
+  @override
+  String get historySubtitle =>
+      'Consulte días anteriores. Toque uno para ver el desglose completo.';
+
+  @override
+  String get monthAverage => 'Media del mes';
+
+  @override
+  String get cheapestDay => 'Día más barato';
+
+  @override
+  String get dearestDay => 'Día más caro';
+
+  @override
+  String get noHistoryForMonth => 'No hay precios publicados para este mes.';
+
+  @override
+  String get previousMonth => 'Mes anterior';
+
+  @override
+  String get nextMonth => 'Mes siguiente';
+
+  @override
+  String get todayBadge => 'Hoy';
+
+  @override
+  String get cheaperLegend => 'Más barato';
+
+  @override
+  String get dearerLegend => 'Más caro';
+
+  @override
+  String get bestHours => 'Mejores horas';
+
+  @override
+  String get bestHoursSubtitle => 'El momento más barato para ponerlo';
+
+  @override
+  String get compareSources => 'Comparar';
+
+  @override
+  String get compareSourcesSubtitle =>
+      'Tarifa regulada frente a mercado mayorista';
+
+  @override
+  String get washingMachine => 'Lavadora';
+
+  @override
+  String get dishwasher => 'Lavavajillas';
+
+  @override
+  String get tumbleDryer => 'Secadora';
+
+  @override
+  String get waterHeater => 'Termo eléctrico';
+
+  @override
+  String get electricCar => 'Coche eléctrico';
+
+  @override
+  String recommendedSlot(String start) {
+    return 'Empiece a las $start';
+  }
+
+  @override
+  String slotRange(String start, String end) {
+    return 'de $start a $end';
+  }
+
+  @override
+  String durationHours(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String estimatedCost(String cost) {
+    return 'Unos $cost EUR';
+  }
+
+  @override
+  String assumesPower(String watts) {
+    return 'Estimación, suponiendo unos $watts W';
+  }
+
+  @override
+  String savingVersusWorst(String amount) {
+    return 'Ahorra unos $amount EUR frente al tramo más caro';
+  }
+
+  @override
+  String get otherGoodSlots => 'Otras buenas horas';
+
+  @override
+  String get tomorrowBadge => 'Mañana';
+
+  @override
+  String get paidToUse => 'El precio baja de cero en este tramo';
+
+  @override
+  String get noWindowAvailable =>
+      'No quedan horas publicadas suficientes hoy para esto. Pruebe con un programa más corto o vuelva cuando lleguen los precios de mañana.';
+
+  @override
+  String get noPricesYet =>
+      'Aún no hay precios guardados. Conéctese y actualice.';
+
+  @override
+  String get averagePriceLabel => 'Media';
+
+  @override
+  String get cheapestLabel => 'Más barato';
+
+  @override
+  String get dearestLabel => 'Más caro';
+
+  @override
+  String intervalsPublished(int count) {
+    return '$count intervalos';
+  }
+
+  @override
+  String get regulatedTariff => 'Regulada';
+
+  @override
+  String get wholesaleMarket => 'Mayorista';
+
+  @override
+  String get defaultSourceBadge => 'Predeterminada';
+
+  @override
+  String get noDataPublished => 'No hay datos publicados para este día';
+
+  @override
+  String get compareExplainer =>
+      'La tarifa regulada (PVPC) es la que paga la mayoría de los hogares. El mercado mayorista es lo que se paga a los generadores: se mueve más y puede bajar de cero cuando hay mucha producción solar.';
+
+  @override
+  String get retry => 'Reintentar';
+
+  @override
+  String get badRequest => 'La solicitud no era válida.';
+
+  @override
+  String get somethingWentWrong =>
+      'No se ha podido contactar con el servicio de precios.';
 
   @override
   String cost(double cost) {
@@ -1352,6 +1522,24 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
       'Las notificaciones dinámicas son una forma de recibir actualizaciones en tiempo real sobre eventos importantes relacionados con su factura de energía. Estas notificaciones pueden incluir alertas sobre cambios en las tarifas y otra información relevante que le ayude a administrar su consumo de energía de manera más efectiva.';
 
   @override
+  String get lowestFareNotification => 'Hora más barata';
+
+  @override
+  String get descriptionLowestFareNotification =>
+      'Reciba un aviso cuando empiece la hora más barata del día, para poner la lavadora, el lavaplatos o el cargador del carro mientras la luz cuesta menos.';
+
+  @override
+  String get aboveAvgNotification => 'Precio por encima de la media';
+
+  @override
+  String get descriptionAboveAvgNotification =>
+      'Reciba un aviso cuando el precio suba por encima de la media del día, para posponer lo que pueda esperar.';
+
+  @override
+  String get notificationsUnavailable =>
+      'No se ha podido acceder a los ajustes de notificaciones. Se reintentará la próxima vez que abra esta pantalla.';
+
+  @override
   String get peakTime => 'Hora pico';
 
   @override
@@ -1385,6 +1573,155 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get chronologicalPrice => 'Precio cronológico';
+
+  @override
+  String get history => 'Historial';
+
+  @override
+  String get historySubtitle =>
+      'Consulte días anteriores. Toque uno para ver el desglose completo.';
+
+  @override
+  String get monthAverage => 'Media del mes';
+
+  @override
+  String get cheapestDay => 'Día más barato';
+
+  @override
+  String get dearestDay => 'Día más caro';
+
+  @override
+  String get noHistoryForMonth => 'No hay precios publicados para este mes.';
+
+  @override
+  String get previousMonth => 'Mes anterior';
+
+  @override
+  String get nextMonth => 'Mes siguiente';
+
+  @override
+  String get todayBadge => 'Hoy';
+
+  @override
+  String get cheaperLegend => 'Más barato';
+
+  @override
+  String get dearerLegend => 'Más caro';
+
+  @override
+  String get bestHours => 'Mejores horas';
+
+  @override
+  String get bestHoursSubtitle => 'El momento más barato para ponerlo';
+
+  @override
+  String get compareSources => 'Comparar';
+
+  @override
+  String get compareSourcesSubtitle =>
+      'Tarifa regulada frente a mercado mayorista';
+
+  @override
+  String get washingMachine => 'Lavadora';
+
+  @override
+  String get dishwasher => 'Lavaplatos';
+
+  @override
+  String get tumbleDryer => 'Secadora';
+
+  @override
+  String get waterHeater => 'Calentador de agua';
+
+  @override
+  String get electricCar => 'Carro eléctrico';
+
+  @override
+  String recommendedSlot(String start) {
+    return 'Empiece a las $start';
+  }
+
+  @override
+  String slotRange(String start, String end) {
+    return 'de $start a $end';
+  }
+
+  @override
+  String durationHours(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String estimatedCost(String cost) {
+    return 'Unos $cost EUR';
+  }
+
+  @override
+  String assumesPower(String watts) {
+    return 'Estimación, suponiendo unos $watts W';
+  }
+
+  @override
+  String savingVersusWorst(String amount) {
+    return 'Ahorra unos $amount EUR frente al tramo más caro';
+  }
+
+  @override
+  String get otherGoodSlots => 'Otras buenas horas';
+
+  @override
+  String get tomorrowBadge => 'Mañana';
+
+  @override
+  String get paidToUse => 'El precio baja de cero en este tramo';
+
+  @override
+  String get noWindowAvailable =>
+      'No quedan horas publicadas suficientes hoy para esto. Pruebe con un programa más corto o vuelva cuando lleguen los precios de mañana.';
+
+  @override
+  String get noPricesYet =>
+      'Aún no hay precios guardados. Conéctese y actualice.';
+
+  @override
+  String get averagePriceLabel => 'Media';
+
+  @override
+  String get cheapestLabel => 'Más barato';
+
+  @override
+  String get dearestLabel => 'Más caro';
+
+  @override
+  String intervalsPublished(int count) {
+    return '$count intervalos';
+  }
+
+  @override
+  String get regulatedTariff => 'Regulada';
+
+  @override
+  String get wholesaleMarket => 'Mayorista';
+
+  @override
+  String get defaultSourceBadge => 'Predeterminada';
+
+  @override
+  String get noDataPublished => 'No hay datos publicados para este día';
+
+  @override
+  String get compareExplainer =>
+      'La tarifa regulada (PVPC) es la que paga la mayoría de los hogares. El mercado mayorista es lo que se paga a los generadores: se mueve más y puede bajar de cero cuando hay mucha producción solar.';
+
+  @override
+  String get retry => 'Reintentar';
+
+  @override
+  String get badRequest => 'La solicitud no era válida.';
+
+  @override
+  String get somethingWentWrong =>
+      'No se ha podido contactar con el servicio de precios.';
 
   @override
   String cost(double cost) {

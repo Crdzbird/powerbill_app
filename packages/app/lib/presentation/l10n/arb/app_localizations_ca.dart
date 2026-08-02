@@ -357,22 +357,22 @@ class AppLocalizationsCa extends AppLocalizations {
       'Activa les notificacions dinàmiques per rebre actualitzacions en temps real sobre quan el cost és més alt/baix. Mantén-te informat i pren decisions més intel·ligents sobre el teu consum d\'energia.';
 
   @override
-  String get lowestFareNotification => 'Cheapest hour';
+  String get lowestFareNotification => 'Hora més barata';
 
   @override
   String get descriptionLowestFareNotification =>
-      'Get notified when the cheapest hour of the day begins, so you can run the washing machine, the dishwasher or the car charger while power costs least.';
+      'Rep un avís quan comenci l\'hora més barata del dia, per posar la rentadora, el rentaplats o el carregador del cotxe mentre la llum costa menys.';
 
   @override
-  String get aboveAvgNotification => 'Above average price';
+  String get aboveAvgNotification => 'Preu per damunt de la mitjana';
 
   @override
   String get descriptionAboveAvgNotification =>
-      'Get notified when the price rises above today\'s average, so you can put off anything that can wait.';
+      'Rep un avís quan el preu pugi per damunt de la mitjana del dia, per ajornar el que pugui esperar.';
 
   @override
   String get notificationsUnavailable =>
-      'Notification settings could not be reached. They will be retried the next time you open this screen.';
+      'No s\'ha pogut accedir a la configuració de notificacions. Es tornarà a intentar la propera vegada que obris aquesta pantalla.';
 
   @override
   String get peakTime => 'Hora punta';
@@ -410,120 +410,122 @@ class AppLocalizationsCa extends AppLocalizations {
   String get chronologicalPrice => 'Preu cronològic';
 
   @override
-  String get history => 'History';
+  String get history => 'Historial';
 
   @override
   String get historySubtitle =>
-      'Browse past days. Tap one to see the full breakdown.';
+      'Consulta dies anteriors. Toca\'n un per veure el desglossament complet.';
 
   @override
-  String get monthAverage => 'Month average';
+  String get monthAverage => 'Mitjana del mes';
 
   @override
-  String get cheapestDay => 'Cheapest day';
+  String get cheapestDay => 'Dia més barat';
 
   @override
-  String get dearestDay => 'Priciest day';
+  String get dearestDay => 'Dia més car';
 
   @override
-  String get noHistoryForMonth => 'No prices published for this month.';
+  String get noHistoryForMonth => 'No hi ha preus publicats per a aquest mes.';
 
   @override
-  String get previousMonth => 'Previous month';
+  String get previousMonth => 'Mes anterior';
 
   @override
-  String get nextMonth => 'Next month';
+  String get nextMonth => 'Mes següent';
 
   @override
-  String get todayBadge => 'Today';
+  String get todayBadge => 'Avui';
 
   @override
-  String get cheaperLegend => 'Cheaper';
+  String get cheaperLegend => 'Més barat';
 
   @override
-  String get dearerLegend => 'Pricier';
+  String get dearerLegend => 'Més car';
 
   @override
-  String get bestHours => 'Best hours';
+  String get bestHours => 'Millors hores';
 
   @override
-  String get bestHoursSubtitle => 'The cheapest time to run it';
+  String get bestHoursSubtitle => 'El moment més barat per posar-ho';
 
   @override
-  String get compareSources => 'Compare';
+  String get compareSources => 'Compara';
 
   @override
-  String get compareSourcesSubtitle => 'Regulated tariff vs wholesale market';
+  String get compareSourcesSubtitle =>
+      'Tarifa regulada contra mercat majorista';
 
   @override
-  String get washingMachine => 'Washing machine';
+  String get washingMachine => 'Rentadora';
 
   @override
-  String get dishwasher => 'Dishwasher';
+  String get dishwasher => 'Rentaplats';
 
   @override
-  String get tumbleDryer => 'Tumble dryer';
+  String get tumbleDryer => 'Assecadora';
 
   @override
-  String get waterHeater => 'Water heater';
+  String get waterHeater => 'Escalfador d\'aigua';
 
   @override
-  String get electricCar => 'Electric car';
+  String get electricCar => 'Cotxe elèctric';
 
   @override
   String recommendedSlot(String start) {
-    return 'Start at $start';
+    return 'Comença a les $start';
   }
 
   @override
   String slotRange(String start, String end) {
-    return '$start to $end';
+    return 'de $start a $end';
   }
 
   @override
   String durationHours(String hours) {
-    return '${hours}h';
+    return '$hours h';
   }
 
   @override
   String estimatedCost(String cost) {
-    return 'About $cost EUR';
+    return 'Uns $cost EUR';
   }
 
   @override
   String assumesPower(String watts) {
-    return 'Estimate, assuming about $watts W';
+    return 'Estimació, suposant uns $watts W';
   }
 
   @override
   String savingVersusWorst(String amount) {
-    return 'Saves about $amount EUR against the priciest slot';
+    return 'Estalvia uns $amount EUR respecte al tram més car';
   }
 
   @override
-  String get otherGoodSlots => 'Other good times';
+  String get otherGoodSlots => 'Altres bones hores';
 
   @override
-  String get tomorrowBadge => 'Tomorrow';
+  String get tomorrowBadge => 'Demà';
 
   @override
-  String get paidToUse => 'Price goes negative in this window';
+  String get paidToUse => 'El preu baixa de zero en aquest tram';
 
   @override
   String get noWindowAvailable =>
-      'Not enough published hours left today for this one. Try a shorter load, or check back once tomorrow’s prices arrive.';
+      'No queden prou hores publicades avui per a això. Prova un programa més curt o torna quan arribin els preus de demà.';
 
   @override
-  String get noPricesYet => 'No prices cached yet. Reconnect and refresh.';
+  String get noPricesYet =>
+      'Encara no hi ha preus desats. Connecta\'t i actualitza.';
 
   @override
-  String get averagePriceLabel => 'Average';
+  String get averagePriceLabel => 'Mitjana';
 
   @override
-  String get cheapestLabel => 'Cheapest';
+  String get cheapestLabel => 'Més barat';
 
   @override
-  String get dearestLabel => 'Priciest';
+  String get dearestLabel => 'Més car';
 
   @override
   String intervalsPublished(int count) {
@@ -531,29 +533,30 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
-  String get regulatedTariff => 'Regulated';
+  String get regulatedTariff => 'Regulada';
 
   @override
-  String get wholesaleMarket => 'Wholesale';
+  String get wholesaleMarket => 'Majorista';
 
   @override
-  String get defaultSourceBadge => 'Default';
+  String get defaultSourceBadge => 'Predeterminada';
 
   @override
-  String get noDataPublished => 'Nothing published for this day';
+  String get noDataPublished => 'No hi ha dades publicades per a aquest dia';
 
   @override
   String get compareExplainer =>
-      'The regulated tariff (PVPC) is what most homes pay. The wholesale market is what generators are paid — it moves further, and can go below zero when solar output is high.';
+      'La tarifa regulada (PVPC) és la que paga la majoria de les llars. El mercat majorista és el que es paga als generadors: es mou més i pot baixar de zero quan hi ha molta producció solar.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Torna-ho a provar';
 
   @override
-  String get badRequest => 'That request was not valid.';
+  String get badRequest => 'La sol·licitud no era vàlida.';
 
   @override
-  String get somethingWentWrong => 'Could not reach the price service.';
+  String get somethingWentWrong =>
+      'No s\'ha pogut contactar amb el servei de preus.';
 
   @override
   String cost(double cost) {
@@ -932,6 +935,24 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
       'Activa les notificacions dinàmiques per rebre actualitzacions en temps real sobre quan el cost és més alt/baix. Mantén-te informat i pren decisions més intel·ligents sobre el teu consum d\'energia.';
 
   @override
+  String get lowestFareNotification => 'Hora més barata';
+
+  @override
+  String get descriptionLowestFareNotification =>
+      'Rep un avís quan comenci l\'hora més barata del dia, per posar la rentadora, el rentaplats o el carregador del cotxe mentre la llum costa menys.';
+
+  @override
+  String get aboveAvgNotification => 'Preu per damunt de la mitjana';
+
+  @override
+  String get descriptionAboveAvgNotification =>
+      'Rep un avís quan el preu pugi per damunt de la mitjana del dia, per ajornar el que pugui esperar.';
+
+  @override
+  String get notificationsUnavailable =>
+      'No s\'ha pogut accedir a la configuració de notificacions. Es tornarà a intentar la propera vegada que obris aquesta pantalla.';
+
+  @override
   String get peakTime => 'Hora punta';
 
   @override
@@ -965,6 +986,155 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get chronologicalPrice => 'Preu cronològic';
+
+  @override
+  String get history => 'Historial';
+
+  @override
+  String get historySubtitle =>
+      'Consulta dies anteriors. Toca\'n un per veure el desglossament complet.';
+
+  @override
+  String get monthAverage => 'Mitjana del mes';
+
+  @override
+  String get cheapestDay => 'Dia més barat';
+
+  @override
+  String get dearestDay => 'Dia més car';
+
+  @override
+  String get noHistoryForMonth => 'No hi ha preus publicats per a aquest mes.';
+
+  @override
+  String get previousMonth => 'Mes anterior';
+
+  @override
+  String get nextMonth => 'Mes següent';
+
+  @override
+  String get todayBadge => 'Avui';
+
+  @override
+  String get cheaperLegend => 'Més barat';
+
+  @override
+  String get dearerLegend => 'Més car';
+
+  @override
+  String get bestHours => 'Millors hores';
+
+  @override
+  String get bestHoursSubtitle => 'El moment més barat per posar-ho';
+
+  @override
+  String get compareSources => 'Compara';
+
+  @override
+  String get compareSourcesSubtitle =>
+      'Tarifa regulada contra mercat majorista';
+
+  @override
+  String get washingMachine => 'Rentadora';
+
+  @override
+  String get dishwasher => 'Rentaplats';
+
+  @override
+  String get tumbleDryer => 'Assecadora';
+
+  @override
+  String get waterHeater => 'Escalfador d\'aigua';
+
+  @override
+  String get electricCar => 'Cotxe elèctric';
+
+  @override
+  String recommendedSlot(String start) {
+    return 'Comença a les $start';
+  }
+
+  @override
+  String slotRange(String start, String end) {
+    return 'de $start a $end';
+  }
+
+  @override
+  String durationHours(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String estimatedCost(String cost) {
+    return 'Uns $cost EUR';
+  }
+
+  @override
+  String assumesPower(String watts) {
+    return 'Estimació, suposant uns $watts W';
+  }
+
+  @override
+  String savingVersusWorst(String amount) {
+    return 'Estalvia uns $amount EUR respecte al tram més car';
+  }
+
+  @override
+  String get otherGoodSlots => 'Altres bones hores';
+
+  @override
+  String get tomorrowBadge => 'Demà';
+
+  @override
+  String get paidToUse => 'El preu baixa de zero en aquest tram';
+
+  @override
+  String get noWindowAvailable =>
+      'No queden prou hores publicades avui per a això. Prova un programa més curt o torna quan arribin els preus de demà.';
+
+  @override
+  String get noPricesYet =>
+      'Encara no hi ha preus desats. Connecta\'t i actualitza.';
+
+  @override
+  String get averagePriceLabel => 'Mitjana';
+
+  @override
+  String get cheapestLabel => 'Més barat';
+
+  @override
+  String get dearestLabel => 'Més car';
+
+  @override
+  String intervalsPublished(int count) {
+    return '$count intervals';
+  }
+
+  @override
+  String get regulatedTariff => 'Regulada';
+
+  @override
+  String get wholesaleMarket => 'Majorista';
+
+  @override
+  String get defaultSourceBadge => 'Predeterminada';
+
+  @override
+  String get noDataPublished => 'No hi ha dades publicades per a aquest dia';
+
+  @override
+  String get compareExplainer =>
+      'La tarifa regulada (PVPC) és la que paga la majoria de les llars. El mercat majorista és el que es paga als generadors: es mou més i pot baixar de zero quan hi ha molta producció solar.';
+
+  @override
+  String get retry => 'Torna-ho a provar';
+
+  @override
+  String get badRequest => 'La sol·licitud no era vàlida.';
+
+  @override
+  String get somethingWentWrong =>
+      'No s\'ha pogut contactar amb el servei de preus.';
 
   @override
   String cost(double cost) {
@@ -1346,6 +1516,24 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
       'Activa les notificacions dinàmiques per a rebre actualitzacions en temps real sobre quan el cost és més alt o més baix. Mantén-te informat i pren decisions intel·ligents sobre el teu consum d\'energia.';
 
   @override
+  String get lowestFareNotification => 'Hora més barata';
+
+  @override
+  String get descriptionLowestFareNotification =>
+      'Rep un avís quan comenci l\'hora més barata del dia, per posar la rentadora, el rentaplats o el carregador del cotxe mentre la llum costa menys.';
+
+  @override
+  String get aboveAvgNotification => 'Preu per damunt de la mitjana';
+
+  @override
+  String get descriptionAboveAvgNotification =>
+      'Rep un avís quan el preu pugi per damunt de la mitjana del dia, per ajornar el que pugui esperar.';
+
+  @override
+  String get notificationsUnavailable =>
+      'No s\'ha pogut accedir a la configuració de notificacions. Es tornarà a intentar la propera vegada que obris esta pantalla.';
+
+  @override
   String get peakTime => 'Hora punta';
 
   @override
@@ -1379,6 +1567,155 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get chronologicalPrice => 'Preu cronològic';
+
+  @override
+  String get history => 'Historial';
+
+  @override
+  String get historySubtitle =>
+      'Consulta dies anteriors. Toca\'n un per veure el desglossament complet.';
+
+  @override
+  String get monthAverage => 'Mitjana del mes';
+
+  @override
+  String get cheapestDay => 'Dia més barat';
+
+  @override
+  String get dearestDay => 'Dia més car';
+
+  @override
+  String get noHistoryForMonth => 'No hi ha preus publicats per a este mes.';
+
+  @override
+  String get previousMonth => 'Mes anterior';
+
+  @override
+  String get nextMonth => 'Mes següent';
+
+  @override
+  String get todayBadge => 'Hui';
+
+  @override
+  String get cheaperLegend => 'Més barat';
+
+  @override
+  String get dearerLegend => 'Més car';
+
+  @override
+  String get bestHours => 'Millors hores';
+
+  @override
+  String get bestHoursSubtitle => 'El moment més barat per posar-ho';
+
+  @override
+  String get compareSources => 'Compara';
+
+  @override
+  String get compareSourcesSubtitle =>
+      'Tarifa regulada contra mercat majorista';
+
+  @override
+  String get washingMachine => 'Rentadora';
+
+  @override
+  String get dishwasher => 'Rentaplats';
+
+  @override
+  String get tumbleDryer => 'Assecadora';
+
+  @override
+  String get waterHeater => 'Escalfador d\'aigua';
+
+  @override
+  String get electricCar => 'Cotxe elèctric';
+
+  @override
+  String recommendedSlot(String start) {
+    return 'Comença a les $start';
+  }
+
+  @override
+  String slotRange(String start, String end) {
+    return 'de $start a $end';
+  }
+
+  @override
+  String durationHours(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String estimatedCost(String cost) {
+    return 'Uns $cost EUR';
+  }
+
+  @override
+  String assumesPower(String watts) {
+    return 'Estimació, suposant uns $watts W';
+  }
+
+  @override
+  String savingVersusWorst(String amount) {
+    return 'Estalvia uns $amount EUR respecte al tram més car';
+  }
+
+  @override
+  String get otherGoodSlots => 'Altres bones hores';
+
+  @override
+  String get tomorrowBadge => 'Demà';
+
+  @override
+  String get paidToUse => 'El preu baixa de zero en aquest tram';
+
+  @override
+  String get noWindowAvailable =>
+      'No queden prou hores publicades hui per a això. Prova un programa més curt o torna quan arriben els preus de demà.';
+
+  @override
+  String get noPricesYet =>
+      'Encara no hi ha preus desats. Connecta\'t i actualitza.';
+
+  @override
+  String get averagePriceLabel => 'Mitjana';
+
+  @override
+  String get cheapestLabel => 'Més barat';
+
+  @override
+  String get dearestLabel => 'Més car';
+
+  @override
+  String intervalsPublished(int count) {
+    return '$count intervals';
+  }
+
+  @override
+  String get regulatedTariff => 'Regulada';
+
+  @override
+  String get wholesaleMarket => 'Majorista';
+
+  @override
+  String get defaultSourceBadge => 'Predeterminada';
+
+  @override
+  String get noDataPublished => 'No hi ha dades publicades per a este dia';
+
+  @override
+  String get compareExplainer =>
+      'La tarifa regulada (PVPC) és la que paga la majoria de les llars. El mercat majorista és el que es paga als generadors: es mou més i pot baixar de zero quan hi ha molta producció solar.';
+
+  @override
+  String get retry => 'Torna-ho a provar';
+
+  @override
+  String get badRequest => 'La sol·licitud no era vàlida.';
+
+  @override
+  String get somethingWentWrong =>
+      'No s\'ha pogut contactar amb el servei de preus.';
 
   @override
   String cost(double cost) {

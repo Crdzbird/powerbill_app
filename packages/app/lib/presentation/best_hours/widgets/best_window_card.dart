@@ -83,14 +83,17 @@ class BestWindowCard extends StatelessWidget {
                     color: context.colorScheme.onPrimaryContainer,
                   ),
                 ),
-                Text(
-                  context.l10n.costWithTaxExempt(
-                    _window.averagePrice.asPrice,
-                    TextAmountNoTax.defaultUnit,
-                  ),
-                  style: context.textTheme.labelLarge?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: context.colorScheme.onPrimaryContainer,
+                Flexible(
+                  child: Text(
+                    context.l10n.costWithTaxExempt(
+                      _window.averagePrice.asPrice,
+                      TextAmountNoTax.defaultUnit,
+                    ),
+                    textAlign: TextAlign.end,
+                    style: context.textTheme.labelLarge?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: context.colorScheme.onPrimaryContainer,
+                    ),
                   ),
                 ),
               ],

@@ -5,6 +5,7 @@ import 'package:app/presentation/history/cubit/history_cubit.dart';
 import 'package:app/presentation/history/widgets/month_grid.dart';
 import 'package:app/presentation/l10n/l10n.dart';
 import 'package:app/presentation/router/powerbill_screen_enum.dart';
+import 'package:app/presentation/widgets/adaptive_scroll_view.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -47,23 +48,26 @@ class _LoadedBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.only(bottom: 24),
-      children: [
-        _MonthHeader(state: state),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-          child: Text(
-            context.l10n.historySubtitle,
-            style: context.textTheme.bodySmall?.copyWith(
-              color: context.colorScheme.onSurfaceVariant,
+    return AdaptiveScrollView(
+      slivers: [
+        SliverToBoxAdapter(child: _MonthHeader(state: state)),
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: Text(
+              context.l10n.historySubtitle,
+              style: context.textTheme.bodySmall?.copyWith(
+                color: context.colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
         ),
         if (!state.hasData)
-          _EmptyBody(message: context.l10n.noHistoryForMonth)
+          SliverToBoxAdapter(
+            child: _EmptyBody(message: context.l10n.noHistoryForMonth),
+          )
         else ...[
-          _MonthSummary(state: state),
+          SliverToBoxAdapter(child: _MonthSummary(state: state)),
           MonthGrid(
             state: state,
             onDaySelected: (localDate) => context.push(
@@ -71,8 +75,9 @@ class _LoadedBody extends StatelessWidget {
               extra: {'localDate': localDate},
             ),
           ),
-          const _Legend(),
+          const SliverToBoxAdapter(child: _Legend()),
         ],
+        const SliverToBoxAdapter(child: SizedBox(height: 24)),
       ],
     );
   }
@@ -134,21 +139,29 @@ class _MonthSummary extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            _SummaryMetric(
-              label: context.l10n.monthAverage,
-              value: state.monthlyAverage,
+            // Expanded so the three metrics share the width instead of
+            // claiming their intrinsic size and overflowing a 390pt phone.
+            Expanded(
+              child: _SummaryMetric(
+                label: context.l10n.monthAverage,
+                value: state.monthlyAverage,
+              ),
             ),
             if (cheapest != null)
-              _SummaryMetric(
-                label: context.l10n.cheapestDay,
-                value: cheapest.average,
-                day: cheapest.localDate,
+              Expanded(
+                child: _SummaryMetric(
+                  label: context.l10n.cheapestDay,
+                  value: cheapest.average,
+                  day: cheapest.localDate,
+                ),
               ),
             if (dearest != null)
-              _SummaryMetric(
-                label: context.l10n.dearestDay,
-                value: dearest.average,
-                day: dearest.localDate,
+              Expanded(
+                child: _SummaryMetric(
+                  label: context.l10n.dearestDay,
+                  value: dearest.average,
+                  day: dearest.localDate,
+                ),
               ),
           ],
         ),

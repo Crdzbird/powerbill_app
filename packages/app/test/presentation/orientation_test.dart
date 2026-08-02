@@ -1,0 +1,273 @@
+@TestOn('vm')
+library;
+
+import 'package:app/presentation/best_hours/cubit/best_hours_cubit.dart';
+import 'package:app/presentation/best_hours/view/best_hours_view.dart';
+import 'package:app/presentation/compare/cubit/compare_cubit.dart';
+import 'package:app/presentation/compare/view/compare_view.dart';
+import 'package:app/presentation/history/cubit/history_cubit.dart';
+import 'package:app/presentation/history/view/history_view.dart';
+import 'package:app/presentation/l10n/arb/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../helpers/repository_harness.dart';
+
+/// The viewport shapes a screen has to survive.
+///
+/// Landscape phone is the demanding one: the usable height roughly halves,
+/// which is where an unscrollable column overflows.
+const _viewports = <String, Size>{
+  'portrait phone': Size(390, 844),
+  'landscape phone': Size(844, 390),
+  'small landscape phone': Size(667, 375),
+  'portrait tablet': Size(834, 1112),
+  'landscape tablet': Size(1280, 800),
+};
+
+Widget _wrap(Widget child) => MaterialApp(
+  locale: const Locale('en'),
+  localizationsDelegates: const [
+    AppLocalizations.delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+  ],
+  supportedLocales: AppLocalizations.supportedLocales,
+  home: child,
+);
+
+/// Renders [child] at [size] and fails on any layout overflow.
+///
+/// A RenderFlex overflow surfaces as a FlutterError during paint, which
+/// `takeException` picks up — the exact failure mode a short landscape
+/// viewport provokes.
+///
+/// Bounded pumps rather than `pumpAndSettle`: these screens sit inside a
+/// RefreshIndicator over an always-scrollable viewport, which never reaches a
+/// quiescent frame.
+Future<void> expectLaysOut(
+  WidgetTester tester,
+  Widget child,
+  Size size,
+) async {
+  tester.view
+    ..physicalSize = size
+    ..devicePixelRatio = 1.0;
+  addTearDown(tester.view.reset);
+
+  await tester.pumpWidget(_wrap(child));
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 300));
+
+  expect(
+    tester.takeException(),
+    isNull,
+    reason: 'overflowed at ${size.width.toInt()}x${size.height.toInt()}',
+  );
+}
+
+void main() {
+  group('Best Hours', () {
+    for (final entry in _viewports.entries) {
+      testWidgets('lays out on a ${entry.key}', (tester) async {
+        // The database and HTTP client are real, so the setup has to run
+        // outside the fake-async zone testWidgets installs — otherwise the
+        // sqlite futures never complete and the test simply hangs.
+        late RepositoryHarness harness;
+        late BestHoursCubit cubit;
+        final dayStart = DateTime(2026, 8, 2);
+
+        await tester.runAsync(() async {
+          harness = RepositoryHarness();
+          await harness.seed(
+            intervalsFrom(
+              ['0.30', '0.30', '0.05', '0.05', '0.30', '0.30'],
+              from: dayStart,
+            ),
+          );
+          cubit = BestHoursCubit(harness.repository);
+          await cubit.load(now: dayStart);
+        });
+        addTearDown(() => tester.runAsync(harness.close));
+
+        await expectLaysOut(
+          tester,
+          BlocProvider.value(value: cubit, child: const BestHoursView()),
+          entry.value,
+        );
+        expect(find.byType(CustomScrollView), findsWidgets);
+      });
+    }
+
+    testWidgets('a full day scrolls instead of overflowing', (tester) async {
+      late RepositoryHarness harness;
+      late BestHoursCubit cubit;
+      final dayStart = DateTime(2026, 8, 2);
+
+      await tester.runAsync(() async {
+        harness = RepositoryHarness();
+        await harness.seed(
+          intervalsFrom(List.filled(24, '0.10'), from: dayStart),
+        );
+        cubit = BestHoursCubit(harness.repository);
+        await cubit.load(now: dayStart);
+      });
+      addTearDown(() => tester.runAsync(harness.close));
+
+      // The shortest viewport in the set.
+      await expectLaysOut(
+        tester,
+        BlocProvider.value(value: cubit, child: const BestHoursView()),
+        const Size(667, 375),
+      );
+    });
+  });
+
+  group('Compare', () {
+    for (final entry in _viewports.entries) {
+      testWidgets('lays out on a ${entry.key}', (tester) async {
+        late RepositoryHarness harness;
+        late CompareCubit cubit;
+
+        await tester.runAsync(() async {
+          harness = RepositoryHarness({
+            '/api/sources': (
+              200,
+              envelope([
+                {
+                  'code': 'ree_pvpc',
+                  'name': 'PVPC (Red Electrica REData)',
+                  'kind': 'regulated',
+                  'unit': 'EUR/kWh',
+                  'is_default': true,
+                },
+                {
+                  'code': 'omie_spot',
+                  'name': 'Spot market (OMIE, via REData)',
+                  'kind': 'wholesale',
+                  'unit': 'EUR/kWh',
+                  'is_default': false,
+                },
+              ]),
+            ),
+            '/api/prices/compare': (
+              200,
+              envelope([
+                {
+                  'source': 'ree_pvpc',
+                  'count': 24,
+                  'min': '0.009',
+                  'max': '0.25224',
+                  'average': '0.13208',
+                },
+                {
+                  'source': 'omie_spot',
+                  'count': 96,
+                  'min': '-0.0003',
+                  'max': '0.089',
+                  'average': '0.0421',
+                },
+              ]),
+            ),
+          });
+          cubit = CompareCubit(harness.repository);
+          await cubit.load(localDate: '2026-08-02');
+        });
+        addTearDown(() => tester.runAsync(harness.close));
+
+        await expectLaysOut(
+          tester,
+          BlocProvider.value(value: cubit, child: const CompareView()),
+          entry.value,
+        );
+        expect(find.byType(CustomScrollView), findsWidgets);
+      });
+    }
+  });
+
+  group('History', () {
+    for (final entry in _viewports.entries) {
+      testWidgets('lays out on a ${entry.key}', (tester) async {
+        late RepositoryHarness harness;
+        late HistoryCubit cubit;
+
+        await tester.runAsync(() async {
+          // A full 31-day month, so the grid is at its tallest.
+          final rows = <Map<String, Object?>>[];
+          var id = 0;
+          for (var day = 1; day <= 31; day++) {
+            final date = '2026-08-${day.toString().padLeft(2, '0')}';
+            for (var hour = 0; hour < 24; hour++) {
+              final start = DateTime.utc(2026, 8, day, hour);
+              rows.add({
+                'id': id++,
+                'starts_at': start.toIso8601String(),
+                'ends_at': start
+                    .add(const Duration(hours: 1))
+                    .toIso8601String(),
+                'amount': '0.1$day',
+                'source': 'ree_pvpc',
+                'local_date': date,
+                'local_start_time': '00:00',
+                'local_end_time': '01:00',
+                'hour_label': '',
+                'cheapest': false,
+              });
+            }
+          }
+          harness = RepositoryHarness({
+            '/api/powerbills': (200, envelope(rows)),
+          });
+          cubit = HistoryCubit(harness.repository);
+          await cubit.loadMonth(year: 2026, month: 8, today: '2026-08-02');
+        });
+        addTearDown(() => tester.runAsync(harness.close));
+
+        await expectLaysOut(
+          tester,
+          BlocProvider.value(value: cubit, child: const HistoryView()),
+          entry.value,
+        );
+        // A real sliver, not a shrink-wrapped GridView inside a list.
+        expect(find.byType(SliverGrid), findsOneWidget);
+        expect(find.byType(GridView), findsNothing);
+      });
+    }
+  });
+
+  group('scrolling widgets', () {
+    testWidgets('the only ListView left is the horizontal preset strip', (
+      tester,
+    ) async {
+      late RepositoryHarness harness;
+      late BestHoursCubit cubit;
+      final dayStart = DateTime(2026, 8, 2);
+
+      await tester.runAsync(() async {
+        harness = RepositoryHarness();
+        await harness.seed(intervalsFrom(['0.10', '0.10'], from: dayStart));
+        cubit = BestHoursCubit(harness.repository);
+        await cubit.load(now: dayStart);
+      });
+      addTearDown(() => tester.runAsync(harness.close));
+
+      await expectLaysOut(
+        tester,
+        BlocProvider.value(value: cubit, child: const BestHoursView()),
+        const Size(390, 844),
+      );
+
+      final lists = tester.widgetList<ListView>(find.byType(ListView));
+      for (final list in lists) {
+        expect(
+          list.scrollDirection,
+          Axis.horizontal,
+          reason: 'vertical scrolling must go through slivers',
+        );
+      }
+    });
+  });
+}

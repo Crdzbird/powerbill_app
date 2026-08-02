@@ -10,6 +10,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class DayTrendView extends StatelessWidget {
   const DayTrendView({super.key});
 
+  /// How tall the chart should be for the current orientation.
+  ///
+  /// Half the viewport is right in portrait. In landscape the viewport height
+  /// roughly halves, and the draggable sheet already covers the bottom 15-35%
+  /// of it, so the same fraction left the chart a couple of centimetres tall.
+  /// Landscape gets a larger share and a floor.
+  double _chartHeight(BuildContext context) {
+    if (context.isPortrait) return context.height * 0.5;
+    return (context.height * 0.75).clamp(240.0, context.height);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -31,11 +42,12 @@ class DayTrendView extends StatelessWidget {
                 SliverToBoxAdapter(
                   child: BlocBuilder<PowerbillCubit, PowerbillState>(
                     builder: (bContext, state) {
+                      final height = _chartHeight(bContext);
                       return switch (state) {
                         PowerbillLoading() || PowerbillError() =>
-                          TrendChart.shimmer(height: bContext.height * 0.5),
+                          TrendChart.shimmer(height: height),
                         PowerbillLoaded() => TrendChart(
-                          height: bContext.height * 0.5,
+                          height: height,
                           width: bContext.width,
                           powerbills: state.powerbills,
                         ),
@@ -49,7 +61,9 @@ class DayTrendView extends StatelessWidget {
           PlatformDraggableSheet(
             initialChildSize: .15,
             minChildSize: .15,
-            maxChildSize: .35,
+            // Landscape has far less height to give away, so the expanded
+            // sheet takes a larger share of it to stay usable.
+            maxChildSize: context.isPortrait ? .35 : .6,
             builder: (pBContext, scrollController) {
               return BlocBuilder<PowerbillCubit, PowerbillState>(
                 builder: (bContext, state) {

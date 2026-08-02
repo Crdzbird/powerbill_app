@@ -2,6 +2,7 @@ import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/models/extensions/price_extension.dart';
 import 'package:app/presentation/compare/cubit/compare_cubit.dart';
 import 'package:app/presentation/l10n/l10n.dart';
+import 'package:app/presentation/widgets/adaptive_scroll_view.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -46,33 +47,42 @@ class _LoadedBody extends StatelessWidget {
     return RefreshIndicator.adaptive(
       onRefresh: () =>
           context.read<CompareCubit>().load(localDate: state.localDate),
-      child: ListView(
-        padding: const EdgeInsets.only(bottom: 24),
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-            child: Text(
-              context.l10n.compareSourcesSubtitle,
-              style: context.textTheme.bodyMedium?.copyWith(
-                color: context.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ),
-          if (comparisons.isEmpty)
-            _EmptyBody(message: context.l10n.noDataPublished)
-          else ...[
-            for (final comparison in comparisons)
-              _SourceCard(comparison: comparison),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      child: AdaptiveScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
               child: Text(
-                context.l10n.compareExplainer,
-                style: context.textTheme.bodySmall?.copyWith(
+                context.l10n.compareSourcesSubtitle,
+                style: context.textTheme.bodyMedium?.copyWith(
                   color: context.colorScheme.onSurfaceVariant,
                 ),
               ),
             ),
+          ),
+          if (comparisons.isEmpty)
+            SliverToBoxAdapter(
+              child: _EmptyBody(message: context.l10n.noDataPublished),
+            )
+          else ...[
+            SliverList.builder(
+              itemCount: comparisons.length,
+              itemBuilder: (listContext, index) =>
+                  _SourceCard(comparison: comparisons[index]),
+            ),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                child: Text(
+                  context.l10n.compareExplainer,
+                  style: context.textTheme.bodySmall?.copyWith(
+                    color: context.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ),
           ],
+          const SliverToBoxAdapter(child: SizedBox(height: 24)),
         ],
       ),
     );
@@ -156,21 +166,30 @@ class _SourceCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  _Metric(
-                    label: context.l10n.cheapestLabel,
-                    value: stats.min,
-                    unit: comparison.unit,
+                  // Expanded so three metrics share the width instead of
+                  // claiming their intrinsic size and overflowing a 390pt
+                  // phone.
+                  Expanded(
+                    child: _Metric(
+                      label: context.l10n.cheapestLabel,
+                      value: stats.min,
+                      unit: comparison.unit,
+                    ),
                   ),
-                  _Metric(
-                    label: context.l10n.averagePriceLabel,
-                    value: stats.average,
-                    unit: comparison.unit,
-                    emphasised: true,
+                  Expanded(
+                    child: _Metric(
+                      label: context.l10n.averagePriceLabel,
+                      value: stats.average,
+                      unit: comparison.unit,
+                      emphasised: true,
+                    ),
                   ),
-                  _Metric(
-                    label: context.l10n.dearestLabel,
-                    value: stats.max,
-                    unit: comparison.unit,
+                  Expanded(
+                    child: _Metric(
+                      label: context.l10n.dearestLabel,
+                      value: stats.max,
+                      unit: comparison.unit,
+                    ),
                   ),
                 ],
               ),

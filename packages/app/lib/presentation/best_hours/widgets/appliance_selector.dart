@@ -28,6 +28,10 @@ extension AppliancePresetX on AppliancePreset {
 ///
 /// Selecting one only changes the requested duration, so the re-rank is
 /// instant and offline — no request leaves the device.
+///
+/// Stays a [ListView] rather than becoming a sliver: it scrolls on the cross
+/// axis inside a fixed-height box, which is the one case a sliver in the
+/// surrounding vertical viewport cannot express.
 class ApplianceSelector extends StatelessWidget {
   const ApplianceSelector({
     required AppliancePreset selected,

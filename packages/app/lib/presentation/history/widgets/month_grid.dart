@@ -9,6 +9,9 @@ import 'package:powerbill_repository/powerbill_repository.dart';
 /// A month of tariff days, tinted by how the day's average compares to the
 /// rest of the month.
 ///
+/// This **is a sliver** — place it directly in a `CustomScrollView.slivers`,
+/// not inside a box widget.
+///
 /// ## Colour is never the only signal
 ///
 /// Every cell also carries its day number and its price in text, and the
@@ -42,40 +45,45 @@ class MonthGrid extends StatelessWidget {
     final leading = (firstWeekday - firstDayOfWeek) % 7;
     final byDate = _state.byDate;
 
-    return Column(
-      children: [
-        _WeekdayHeader(firstDayOfWeek: firstDayOfWeek),
-        GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
+    // A real SliverGrid rather than a shrink-wrapped GridView inside a list:
+    // shrink-wrapping forces a full layout pass over every cell on each frame,
+    // and disables the viewport's own scrolling in favour of the parent's.
+    return SliverMainAxisGroup(
+      slivers: [
+        SliverToBoxAdapter(
+          child: _WeekdayHeader(firstDayOfWeek: firstDayOfWeek),
+        ),
+        SliverPadding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 7,
-            mainAxisSpacing: 4,
-            crossAxisSpacing: 4,
-            childAspectRatio: 0.85,
+          sliver: SliverGrid.builder(
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 7,
+              mainAxisSpacing: 4,
+              crossAxisSpacing: 4,
+              childAspectRatio: 0.85,
+            ),
+            itemCount: leading + daysInMonth,
+            itemBuilder: (cellContext, index) {
+              if (index < leading) return const SizedBox.shrink();
+              final day = index - leading + 1;
+              final date = DateTime.utc(
+                _state.year,
+                _state.month,
+                day,
+              ).asLocalDate;
+              return _DayCell(
+                day: day,
+                summary: byDate[date],
+                intensity: byDate[date] == null
+                    ? 0
+                    : _state.intensityFor(byDate[date]!),
+                isToday: date == _state.today,
+                onTap: byDate[date]?.hasData ?? false
+                    ? () => _onDaySelected(date)
+                    : null,
+              );
+            },
           ),
-          itemCount: leading + daysInMonth,
-          itemBuilder: (cellContext, index) {
-            if (index < leading) return const SizedBox.shrink();
-            final day = index - leading + 1;
-            final date = DateTime.utc(
-              _state.year,
-              _state.month,
-              day,
-            ).asLocalDate;
-            return _DayCell(
-              day: day,
-              summary: byDate[date],
-              intensity: byDate[date] == null
-                  ? 0
-                  : _state.intensityFor(byDate[date]!),
-              isToday: date == _state.today,
-              onTap: byDate[date]?.hasData ?? false
-                  ? () => _onDaySelected(date)
-                  : null,
-            );
-          },
         ),
       ],
     );

@@ -6,6 +6,7 @@ import 'package:app/presentation/best_hours/widgets/appliance_selector.dart';
 import 'package:app/presentation/best_hours/widgets/best_window_card.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:app/presentation/l10n/l10n.dart';
+import 'package:app/presentation/widgets/adaptive_scroll_view.dart';
 import 'package:app/presentation/widgets/platform_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -51,48 +52,63 @@ class _LoadedBody extends StatelessWidget {
     return RefreshIndicator.adaptive(
       onRefresh: () =>
           context.read<BestHoursCubit>().load(preset: state.preset),
-      child: ListView(
-        padding: const EdgeInsets.only(bottom: 24),
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-            child: Text(
-              context.l10n.bestHoursSubtitle,
-              style: context.textTheme.bodyMedium?.copyWith(
-                color: context.colorScheme.onSurfaceVariant,
+      child: AdaptiveScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+              child: Text(
+                context.l10n.bestHoursSubtitle,
+                style: context.textTheme.bodyMedium?.copyWith(
+                  color: context.colorScheme.onSurfaceVariant,
+                ),
               ),
             ),
           ),
-          ApplianceSelector(
-            selected: state.preset,
-            onSelected: context.read<BestHoursCubit>().selectPreset,
+          SliverToBoxAdapter(
+            child: ApplianceSelector(
+              selected: state.preset,
+              onSelected: context.read<BestHoursCubit>().selectPreset,
+            ),
           ),
-          const SizedBox(height: 16),
+          const SliverToBoxAdapter(child: SizedBox(height: 16)),
           if (best == null)
-            _EmptyBody(hasIntervals: state.intervals.isNotEmpty)
+            SliverToBoxAdapter(
+              child: _EmptyBody(hasIntervals: state.intervals.isNotEmpty),
+            )
           else ...[
-            BestWindowCard(
-              window: best,
-              preset: state.preset,
-              saving: state.saving,
-              showTomorrowBadge:
-                  state.spansTomorrow &&
-                  best.localDate != state.intervals.first.localDate,
+            SliverToBoxAdapter(
+              child: BestWindowCard(
+                window: best,
+                preset: state.preset,
+                saving: state.saving,
+                showTomorrowBadge:
+                    state.spansTomorrow &&
+                    best.localDate != state.intervals.first.localDate,
+              ),
             ),
             if (state.alternatives.isNotEmpty) ...[
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
-                child: Text(
-                  context.l10n.otherGoodSlots,
-                  style: context.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
+                  child: Text(
+                    context.l10n.otherGoodSlots,
+                    style: context.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
               ),
-              for (final window in state.alternatives)
-                _AlternativeTile(window: window, preset: state.preset),
+              SliverList.builder(
+                itemCount: state.alternatives.length,
+                itemBuilder: (listContext, index) => _AlternativeTile(
+                  window: state.alternatives[index],
+                  preset: state.preset,
+                ),
+              ),
             ],
           ],
+          const SliverToBoxAdapter(child: SizedBox(height: 24)),
         ],
       ),
     );

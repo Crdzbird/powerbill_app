@@ -28,6 +28,7 @@ dependencies:
   local_firebase: ^0.1.0
   local_font: ^0.1.0
   local_gdpr: ^0.1.0
+  local_home_widget: ^0.1.0
   local_isolate: ^0.1.0
   local_language: ^0.1.0
   local_notification: ^0.1.0

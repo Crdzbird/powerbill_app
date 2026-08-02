@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The widget cannot read the app's ColorScheme: it renders in the launcher's
+  process from RemoteViews, with no Flutter engine and no daltonism
+  correction. So the bands are given fixed colours here, chosen to hold
+  contrast on the light surface, and the glyph carries the meaning regardless.
+-->
+<resources>
+    <string name="widget_description">The current electricity price, and how it compares to the rest of the day.</string>
+    <string name="widget_no_data">No prices yet</string>
+
+    <color name="widget_surface">#FFF7F9FC</color>
+    <color name="widget_label">#FF5A6472</color>
+    <color name="widget_band_cheap">#FF1B6B3A</color>
+    <color name="widget_band_average">#FF3A4250</color>
+    <color name="widget_band_above">#FF8A4B12</color>
+    <color name="widget_band_top">#FFA3161B</color>
+</resources>

@@ -1,0 +1,22 @@
+name: local_home_widget
+description: >-
+  Publishes the current tariff day to the home-screen widgets, in a shape they
+  can re-render from on their own once the app has stopped running.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.8.1
+resolution: workspace
+
+dependencies:
+  decimal: ^3.2.4
+  flutter:
+    sdk: flutter
+  home_widget: ^0.9.0
+  powerbill_ui: ^0.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^10.3.0

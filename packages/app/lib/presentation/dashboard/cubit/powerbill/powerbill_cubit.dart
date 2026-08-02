@@ -1,16 +1,25 @@
+import 'package:app/models/extensions/widget_interval_extension.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:local_home_widget/local_home_widget.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 
 part 'powerbill_state.dart';
 
 /// Owns the day's intervals and which one is current.
 final class PowerbillCubit extends Cubit<PowerbillState> {
-  PowerbillCubit(PowerbillRepository powerbillRepository)
-    : _powerbillRepository = powerbillRepository,
-      super(PowerbillLoading());
+  PowerbillCubit(
+    PowerbillRepository powerbillRepository, {
+    WidgetPublisher? widgetPublisher,
+  }) : _powerbillRepository = powerbillRepository,
+       _widgetPublisher = widgetPublisher,
+       super(PowerbillLoading());
 
   final PowerbillRepository _powerbillRepository;
+
+  /// Publishes the day to the home-screen widgets, or null where there are
+  /// none to publish to — the tests, and any surface without a launcher.
+  final WidgetPublisher? _widgetPublisher;
 
   List<PowerbillEntity> get _powerbills => switch (state) {
     final PowerbillLoaded loaded => loaded.powerbills,
@@ -96,6 +105,7 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
         cheapestPowerbill: await localCheapestPowerbillToday(),
       ),
     );
+    await _widgetPublisher?.publishDay(day, powerbills);
   }
 
   /// Whether [day] is already on screen with data.
@@ -132,5 +142,6 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
         cheapestPowerbill: await localCheapestPowerbillToday(),
       ),
     );
+    await _widgetPublisher?.publishDay(day, powerbills);
   }
 }

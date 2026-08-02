@@ -3,7 +3,9 @@ library;
 
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:local_home_widget/local_home_widget.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
+import 'package:powerbill_ui/powerbill_ui.dart';
 
 import '../helpers/repository_harness.dart';
 
@@ -188,4 +190,82 @@ void main() {
       expect((cubit.state as PowerbillLoaded).powerbills, hasLength(1));
     });
   });
+  /// The home-screen widget renders whatever it was last given and has no way
+  /// to notice a new day on its own, so every load has to hand it the day —
+  /// including the ones served from cache.
+  group('publishing to the home-screen widget', () {
+    test('publishes the day it just loaded', () async {
+      harness = RepositoryHarness({
+        '/api/powerbills': (200, dayPayload('2026-08-02')),
+      });
+      final publisher = MemoryWidgetPublisher();
+
+      final cubit = PowerbillCubit(
+        harness.repository,
+        widgetPublisher: publisher,
+      );
+      await cubit.fetchPowerbills(localDate: '2026-08-02');
+
+      expect(publisher.writes, hasLength(1));
+      expect(publisher.writes.single.tariffDay, '2026-08-02');
+      expect(publisher.writes.single.slots, hasLength(24));
+    });
+
+    test('publishes from cache too, not only after a fetch', () async {
+      harness = RepositoryHarness();
+      await harness.seed(
+        intervalsFrom(['0.10', '0.30'], from: DateTime.utc(2026, 8, 2, 10)),
+      );
+      final publisher = MemoryWidgetPublisher();
+
+      final cubit = PowerbillCubit(
+        harness.repository,
+        widgetPublisher: publisher,
+      );
+      await cubit.localPowerbills('2026-08-02');
+
+      expect(publisher.writes, hasLength(1));
+      expect(publisher.writes.single.slots.first.band, PriceBand.cheap);
+      expect(publisher.writes.single.slots.last.band, PriceBand.top);
+    });
+
+    test('a publisher that throws does not take the screen down', () async {
+      harness = RepositoryHarness();
+      await harness.seed(
+        intervalsFrom(['0.10'], from: DateTime.utc(2026, 8, 2, 10)),
+      );
+
+      final cubit = PowerbillCubit(
+        harness.repository,
+        widgetPublisher: _BrokenPublisher(),
+      );
+      await cubit.localPowerbills('2026-08-02');
+
+      // A stale widget is a smaller problem than a dashboard that will not
+      // open.
+      expect(cubit.state, isA<PowerbillLoaded>());
+    });
+
+    test('works with no publisher at all', () async {
+      harness = RepositoryHarness();
+      await harness.seed(
+        intervalsFrom(['0.10'], from: DateTime.utc(2026, 8, 2, 10)),
+      );
+
+      final cubit = PowerbillCubit(harness.repository);
+      await cubit.localPowerbills('2026-08-02');
+
+      expect(cubit.state, isA<PowerbillLoaded>());
+    });
+  });
+
+}
+
+final class _BrokenPublisher implements WidgetPublisher {
+  @override
+  Future<void> publish(WidgetPayload payload) async =>
+      throw StateError('no launcher');
+
+  @override
+  Future<WidgetPayload?> published() async => null;
 }

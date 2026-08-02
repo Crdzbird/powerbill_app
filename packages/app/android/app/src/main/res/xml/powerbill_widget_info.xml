@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  updatePeriodMillis is the backstop, not the mechanism. The framework floors
+  it at thirty minutes and will not align it to the hour, so the provider
+  schedules its own alarm for the moment the current slot ends. This is here
+  only to recover a widget whose alarm was dropped while the device was idle.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="110dp"
+    android:minHeight="40dp"
+    android:targetCellWidth="2"
+    android:targetCellHeight="1"
+    android:updatePeriodMillis="1800000"
+    android:initialLayout="@layout/powerbill_widget"
+    android:previewLayout="@layout/powerbill_widget"
+    android:resizeMode="horizontal|vertical"
+    android:description="@string/widget_description"
+    android:widgetCategory="home_screen" />

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Lightened for a dark launcher. The hues match the light set so a user who
+  switches theme sees the same four bands, not a different scheme.
+-->
+<resources>
+    <color name="widget_surface">#FF11161D</color>
+    <color name="widget_label">#FF9AA4B2</color>
+    <color name="widget_band_cheap">#FF6FD79B</color>
+    <color name="widget_band_average">#FFC7CEDA</color>
+    <color name="widget_band_above">#FFF0B071</color>
+    <color name="widget_band_top">#FFFF8A8F</color>
+</resources>

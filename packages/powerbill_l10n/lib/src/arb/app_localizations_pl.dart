@@ -584,6 +584,21 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get descriptionLiquidGlass =>
       'Rozmywa to, co znajduje się za paskiem nawigacji. Wyłącza się samo, gdy używasz Ogranicz przezroczystość lub Zwiększ kontrast.';
+
+  @override
+  String get bandCheap => 'Tanio';
+
+  @override
+  String get bandAverage => 'Średnio';
+
+  @override
+  String get bandAbove => 'Drogo';
+
+  @override
+  String get bandTop => 'Szczyt';
+
+  @override
+  String get widgetNoData => 'Brak cen';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -1166,4 +1181,19 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
   @override
   String get descriptionLiquidGlass =>
       'Rozmywa to, co znajduje się za paskiem nawigacji. Wyłącza się samo, gdy używasz Ogranicz przezroczystość lub Zwiększ kontrast.';
+
+  @override
+  String get bandCheap => 'Tanio';
+
+  @override
+  String get bandAverage => 'Średnio';
+
+  @override
+  String get bandAbove => 'Drogo';
+
+  @override
+  String get bandTop => 'Szczyt';
+
+  @override
+  String get widgetNoData => 'Brak cen';
 }

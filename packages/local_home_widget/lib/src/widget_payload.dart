@@ -4,12 +4,10 @@ import 'package:local_home_widget/src/widget_slot.dart';
 
 /// A whole tariff day, published for the home-screen widgets to read.
 ///
-/// The day is published in one write rather than the current hour being
-/// pushed twenty-four times. A widget has to keep showing the right price
-/// long after the app has been killed, and both platforms can re-render from
-/// stored data without waking Dart at all — iOS builds a timeline from it,
-/// Android reads it on each update. Pushing only "now" would mean the app
-/// must run every hour, which neither platform will promise.
+/// Published in one write rather than the current hour pushed twenty-four
+/// times: a widget must stay right long after the app is killed, and both
+/// platforms can re-render from stored data without waking Dart — iOS builds
+/// a timeline from it, Android reads it on each update.
 class WidgetPayload {
   /// Creates a payload.
   const WidgetPayload({
@@ -17,6 +15,8 @@ class WidgetPayload {
     required this.unit,
     required this.slots,
     required this.updatedAt,
+    required this.bandLabels,
+    required this.emptyLabel,
   });
 
   /// Reads a payload back from stored JSON.
@@ -28,13 +28,16 @@ class WidgetPayload {
         WidgetSlot.fromJson(slot as Map<String, dynamic>),
     ],
     updatedAt: json['at'] as int,
+    bandLabels: {
+      for (final entry in (json['labels'] as Map? ?? {}).entries)
+        entry.key as String: entry.value as String,
+    },
+    emptyLabel: json['empty'] as String? ?? '',
   );
 
-  /// Parses what was stored, or null if it is absent or unreadable.
-  ///
-  /// Unreadable has to be survivable: this string outlives app versions, and
-  /// a widget that threw on an old payload would be a permanently blank
-  /// widget with no way for the user to clear it.
+  /// Parses what was stored, or null if absent or unreadable. Unreadable
+  /// must be survivable: this string outlives app versions, and a widget that
+  /// threw on an old one would be blank with no way for the user to fix it.
   static WidgetPayload? tryParse(String? stored) {
     if (stored == null || stored.isEmpty) return null;
     try {
@@ -46,7 +49,7 @@ class WidgetPayload {
     }
   }
 
-  /// The publisher's calendar day, `yyyy-MM-dd`.
+  /// The publisher's calendar day.
   final String tariffDay;
 
   /// The unit shown next to the price.
@@ -58,6 +61,14 @@ class WidgetPayload {
   /// When this was published, in milliseconds since epoch.
   final int updatedAt;
 
+  /// The band names, already translated. Carried here because neither widget
+  /// can translate: a launcher and an extension each render in their own
+  /// process, with no reach into the app's localisations.
+  final Map<String, String> bandLabels;
+
+  /// What to say when there is no price to show, already translated.
+  final String emptyLabel;
+
   /// The slot covering [instant], or null when the day does not reach it.
   WidgetSlot? slotAt(int instant) {
     for (final slot in slots) {
@@ -68,11 +79,9 @@ class WidgetPayload {
 
   /// Whether the published day no longer covers [instant].
   ///
-  /// This is what "refresh at midnight" actually means here. The rollover is
-  /// read from the data — the last slot's end — rather than from the device
-  /// clock striking twelve, because the tariff day belongs to the publisher's
-  /// zone and a phone in another one would otherwise roll over at the wrong
-  /// moment. An empty day is always stale.
+  /// What "refresh at midnight" means here. Read from the data — the last
+  /// slot's end — not the device clock, because the tariff day belongs to the
+  /// publisher's zone. An empty day is always stale.
   bool isStaleAt(int instant) =>
       slots.isEmpty || instant >= slots.last.endsAt;
 
@@ -85,5 +94,7 @@ class WidgetPayload {
     'unit': unit,
     'slots': [for (final slot in slots) slot.toJson()],
     'at': updatedAt,
+    'labels': bandLabels,
+    'empty': emptyLabel,
   };
 }

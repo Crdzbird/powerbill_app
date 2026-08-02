@@ -17,10 +17,11 @@
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
 		8BC401FD5E3B324C09053E6A /* PowerbillWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FFD7FD2D841415BC9B9ECDF7 /* PowerbillWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		8F8B013D0E088D02472E100E /* PriceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 600F35481266D9C3F7365252 /* PriceView.swift */; };
+		8BD4BF303089348D6E5233F6 /* DayChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DE0811984C019F060E70D3C /* DayChart.swift */; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
+		ED858ACDED0AFAC14C7F040A /* PriceEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 259927137AC672976CB9E9F7 /* PriceEntryView.swift */; };
 		FC6EF6BD2DBA25D30012EFE6 /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FC6EF6B62DBA25D30012EFE6 /* OneSignalNotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		FC6EF6CD2DBA2A740012EFE6 /* OneSignalExtension in Frameworks */ = {isa = PBXBuildFile; productRef = FC6EF6CC2DBA2A740012EFE6 /* OneSignalExtension */; };
 /* End PBXBuildFile section */
@@ -77,14 +78,15 @@
 /* Begin PBXFileReference section */
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
 		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
+		259927137AC672976CB9E9F7 /* PriceEntryView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceEntryView.swift; sourceTree = "<group>"; };
 		331C807B294A618700263BE5 /* RunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerTests.swift; sourceTree = "<group>"; };
 		331C8081294A63A400263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
 		45BFF1A0EE8A7247F68E46C6 /* GoogleService-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "Runner/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		47451871944C54E0E4F041E5 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		57DEAE723626CBF364F0E061 /* PowerbillWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillWidget.swift; sourceTree = "<group>"; };
+		5DE0811984C019F060E70D3C /* DayChart.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DayChart.swift; sourceTree = "<group>"; };
 		5FAB61A6DE14A86D2F07C75E /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		600F35481266D9C3F7365252 /* PriceView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceView.swift; sourceTree = "<group>"; };
 		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
 		74858FAE1ED2DC5600515810 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		78E0A7A72DC9AD7400C4905E /* FlutterGeneratedPluginSwiftPackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = FlutterGeneratedPluginSwiftPackage; path = Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage; sourceTree = "<group>"; };
@@ -175,10 +177,11 @@
 			isa = PBXGroup;
 			children = (
 				57DEAE723626CBF364F0E061 /* PowerbillWidget.swift */,
-				600F35481266D9C3F7365252 /* PriceView.swift */,
 				9D307F238D1CFFD5DAA11DF3 /* TariffDay.swift */,
 				5FAB61A6DE14A86D2F07C75E /* Info.plist */,
 				FEE1054386AEA0409D77E774 /* PowerbillWidget.entitlements */,
+				5DE0811984C019F060E70D3C /* DayChart.swift */,
+				259927137AC672976CB9E9F7 /* PriceEntryView.swift */,
 			);
 			name = PowerbillWidget;
 			path = PowerbillWidget;
@@ -473,8 +476,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				1D1635E4320B9EDDBF8D8DB1 /* PowerbillWidget.swift in Sources */,
-				8F8B013D0E088D02472E100E /* PriceView.swift in Sources */,
 				0C13916632FDDEBD8B8FD1FF /* TariffDay.swift in Sources */,
+				8BD4BF303089348D6E5233F6 /* DayChart.swift in Sources */,
+				ED858ACDED0AFAC14C7F040A /* PriceEntryView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

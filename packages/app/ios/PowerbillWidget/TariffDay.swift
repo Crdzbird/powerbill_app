@@ -10,6 +10,10 @@ struct TariffDay: Decodable {
     let unit: String
     let slots: [Slot]
     let at: Int
+    /// Band names in the user's language; the extension cannot translate.
+    let labels: [String: String]
+    /// What to say when there is nothing to show, already translated.
+    let empty: String
 
     struct Slot: Decodable {
         /// Start and end as milliseconds since epoch, UTC.
@@ -21,6 +25,9 @@ struct TariffDay: Decodable {
         let a: String
         /// cheap · average · above · top
         let b: String
+        /// This price's height in the day's chart, 0 to 100, worked out by the
+        /// app so nothing here has to parse an exact decimal into a double.
+        let h: Int
 
         var startsAt: Date { Date(timeIntervalSince1970: Double(s) / 1000) }
         var endsAt: Date { Date(timeIntervalSince1970: Double(e) / 1000) }

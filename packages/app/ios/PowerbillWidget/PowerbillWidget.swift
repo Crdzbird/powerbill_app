@@ -1,10 +1,10 @@
 import SwiftUI
 import WidgetKit
 
-/// The App Group both the app and this extension are members of. Must match
-/// `HomeWidgetPublisher.iOSAppGroupId` on the Dart side, and must be enabled
-/// as a capability on *both* targets — without it this extension reads its
-/// own empty container and the widget stays blank with nothing logged.
+/// The App Group the app and this extension share. Must match
+/// `powerbillAppGroupId` on the Dart side and the entitlements on both
+/// targets — without it this extension reads its own empty container and the
+/// widget renders blank with nothing logged to say why.
 private let appGroupId = "group.ni.devotion.powerbill"
 
 /// Must match `HomeWidgetPublisher.payloadKey`.
@@ -16,67 +16,85 @@ struct PriceEntry: TimelineEntry {
     let amount: String
     let unit: String
     let band: String
-    /// True when there is no published day covering this moment.
+    /// The band's name in the user's language, translated by the app.
+    let bandLabel: String
+    /// The whole day, so the chart can show where this hour sits in it.
+    let slots: [TariffDay.Slot]
+    /// Which of [slots] this entry is showing.
+    let currentIndex: Int?
+    let emptyLabel: String
     let isEmpty: Bool
 
-    static func empty(at date: Date) -> PriceEntry {
+    static func empty(at date: Date, saying message: String) -> PriceEntry {
         PriceEntry(
-            date: date, label: "", amount: "—", unit: "",
-            band: "average", isEmpty: true
+            date: date, label: "", amount: "—", unit: "", band: "average",
+            bandLabel: "", slots: [], currentIndex: nil,
+            emptyLabel: message.isEmpty ? "No prices yet" : message,
+            isEmpty: true
         )
     }
 }
 
-/// Builds one entry per remaining slot of the day.
+/// Builds one entry per remaining interval of the day.
 ///
 /// This is why the whole day is published rather than the current hour: the
 /// system renders each entry at its own date with no code running, so the
 /// price turns over on the hour whether or not the app is alive. The timeline
-/// is asked to reload when the day ends, which is what "refresh at midnight"
-/// means here — the publisher's midnight, read from the data, not the
-/// device's.
+/// reloads when the day ends — the publisher's midnight, read from the data.
 struct PriceProvider: TimelineProvider {
     func placeholder(in context: Context) -> PriceEntry {
         PriceEntry(
-            date: Date(), label: "12-13h", amount: "0.12",
-            unit: "€/kWh", band: "cheap", isEmpty: false
+            date: Date(), label: "03-04h", amount: "0.0891", unit: "€/kWh",
+            band: "cheap", bandLabel: "Low",
+            slots: (0..<24).map { hour in
+                TariffDay.Slot(
+                    s: 0, e: 0, l: "", a: "", b: hour < 8 ? "cheap" : "above",
+                    h: hour < 8 ? 20 + hour * 3 : 90 - abs(14 - hour) * 5
+                )
+            },
+            currentIndex: 3, emptyLabel: "", isEmpty: false
         )
     }
 
     func getSnapshot(in context: Context, completion: @escaping (PriceEntry) -> Void) {
-        completion(entries(from: Date()).first ?? .empty(at: Date()))
+        completion(entries(from: Date()).first ?? .empty(at: Date(), saying: ""))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<PriceEntry>) -> Void) {
         let now = Date()
         let day = TariffDay.load(appGroupId: appGroupId, key: payloadKey)
-        let timeline = entries(from: now)
 
         // Retry in an hour when there is nothing to show: the extension cannot
-        // fetch, so it waits for the app to publish a new day. Never asking
-        // again would leave the widget blank until something else opened the
-        // app.
+        // fetch, so it waits for the app to publish. Never asking again would
+        // leave the widget blank until something else opened the app.
         let reloadAt = day?.endsAt.map { max($0, now.addingTimeInterval(60)) }
             ?? now.addingTimeInterval(3600)
 
-        completion(Timeline(entries: timeline, policy: .after(reloadAt)))
+        completion(Timeline(entries: entries(from: now), policy: .after(reloadAt)))
     }
 
     private func entries(from now: Date) -> [PriceEntry] {
         guard let day = TariffDay.load(appGroupId: appGroupId, key: payloadKey)
-        else { return [.empty(at: now)] }
+        else { return [.empty(at: now, saying: "")] }
 
-        let upcoming = day.slots.filter { $0.endsAt > now }
-        guard !upcoming.isEmpty else { return [.empty(at: now)] }
+        let upcoming = day.slots.indices.filter { day.slots[$0].endsAt > now }
+        guard !upcoming.isEmpty else {
+            return [.empty(at: now, saying: day.empty)]
+        }
 
-        return upcoming.map { slot in
-            PriceEntry(
+        return upcoming.map { index in
+            let slot = day.slots[index]
+            return PriceEntry(
                 // The first entry renders now; the rest at their own start.
                 date: max(slot.startsAt, now),
                 label: slot.l,
                 amount: slot.a,
                 unit: day.unit,
                 band: slot.b,
+                bandLabel: day.labels[slot.b] ?? "",
+                slots: day.slots,
+                currentIndex: index,
+                emptyLabel: day.empty,
                 isEmpty: false
             )
         }
@@ -90,10 +108,25 @@ struct PowerbillWidget: Widget {
 
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: PriceProvider()) { entry in
-            PriceView(entry: entry).widgetBackground()
+            PowerbillWidgetView(entry: entry).widgetBackground()
         }
         .configurationDisplayName("Electricity price")
-        .description("The price for the hour you are in, and how it compares to the rest of the day.")
-        .supportedFamilies([.systemSmall, .accessoryRectangular])
+        .description("What power costs this hour, and how that compares to the rest of the day.")
+        .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular])
+    }
+}
+
+/// Picks the layout for the family the system asked for.
+struct PowerbillWidgetView: View {
+    @Environment(\.widgetFamily) private var family
+    let entry: PriceEntry
+
+    var body: some View {
+        switch family {
+        case .accessoryRectangular:
+            PriceAccessoryView(entry: entry)
+        default:
+            PriceEntryView(entry: entry)
+        }
     }
 }

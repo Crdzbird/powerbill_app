@@ -585,6 +585,21 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get descriptionLiquidGlass =>
       'Размывает то, что находится за панелью навигации. Отключается само, если включены «Уменьшение прозрачности» или «Увеличение контраста».';
+
+  @override
+  String get bandCheap => 'Дёшево';
+
+  @override
+  String get bandAverage => 'Средне';
+
+  @override
+  String get bandAbove => 'Дорого';
+
+  @override
+  String get bandTop => 'Пик';
+
+  @override
+  String get widgetNoData => 'Цен пока нет';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -1168,4 +1183,19 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
   @override
   String get descriptionLiquidGlass =>
       'Размывает то, что находится за панелью навигации. Отключается само, если включены «Уменьшение прозрачности» или «Увеличение контраста».';
+
+  @override
+  String get bandCheap => 'Дёшево';
+
+  @override
+  String get bandAverage => 'Средне';
+
+  @override
+  String get bandAbove => 'Дорого';
+
+  @override
+  String get bandTop => 'Пик';
+
+  @override
+  String get widgetNoData => 'Цен пока нет';
 }

@@ -587,6 +587,21 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get descriptionLiquidGlass =>
       'Desenfoca el que hi ha darrere de la barra de navegació. Es desactiva sola si fas servir Reduir transparència o Augmentar contrast.';
+
+  @override
+  String get bandCheap => 'Barat';
+
+  @override
+  String get bandAverage => 'Mitjà';
+
+  @override
+  String get bandAbove => 'Car';
+
+  @override
+  String get bandTop => 'Punta';
+
+  @override
+  String get widgetNoData => 'Encara sense preus';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -1172,6 +1187,21 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
   @override
   String get descriptionLiquidGlass =>
       'Desenfoca el que hi ha darrere de la barra de navegació. Es desactiva sola si fas servir Reduir transparència o Augmentar contrast.';
+
+  @override
+  String get bandCheap => 'Barat';
+
+  @override
+  String get bandAverage => 'Mitjà';
+
+  @override
+  String get bandAbove => 'Car';
+
+  @override
+  String get bandTop => 'Punta';
+
+  @override
+  String get widgetNoData => 'Encara sense preus';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -1760,4 +1790,19 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
   @override
   String get descriptionLiquidGlass =>
       'Desenfoca el que hi ha darrere de la barra de navegació. Es desactiva sola si fas servir Reduir transparència o Augmentar contrast.';
+
+  @override
+  String get bandCheap => 'Barat';
+
+  @override
+  String get bandAverage => 'Mitjà';
+
+  @override
+  String get bandAbove => 'Car';
+
+  @override
+  String get bandTop => 'Punta';
+
+  @override
+  String get widgetNoData => 'Encara sense preus';
 }

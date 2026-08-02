@@ -2,6 +2,7 @@ import 'package:app/models/extensions/widget_interval_extension.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:local_home_widget/local_home_widget.dart';
+import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 
 part 'powerbill_state.dart';
@@ -11,8 +12,10 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
   PowerbillCubit(
     PowerbillRepository powerbillRepository, {
     WidgetPublisher? widgetPublisher,
+    AppLocalizations? localizations,
   }) : _powerbillRepository = powerbillRepository,
        _widgetPublisher = widgetPublisher,
+       _localizations = localizations,
        super(PowerbillLoading());
 
   final PowerbillRepository _powerbillRepository;
@@ -20,6 +23,12 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
   /// Publishes the day to the home-screen widgets, or null where there are
   /// none to publish to — the tests, and any surface without a launcher.
   final WidgetPublisher? _widgetPublisher;
+
+  /// The strings the widget shows, which it cannot look up for itself.
+  /// Captured when the dashboard is created, so a language change reaches the
+  /// widget the next time the dashboard opens. Only the band words lag; the
+  /// prices are right either way.
+  final AppLocalizations? _localizations;
 
   List<PowerbillEntity> get _powerbills => switch (state) {
     final PowerbillLoaded loaded => loaded.powerbills,
@@ -105,7 +114,14 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
         cheapestPowerbill: await localCheapestPowerbillToday(),
       ),
     );
-    await _widgetPublisher?.publishDay(day, powerbills);
+    await _publish(day, powerbills);
+  }
+
+  /// Hands the day to the home-screen widgets.
+  Future<void> _publish(String day, List<PowerbillEntity> powerbills) async {
+    final l10n = _localizations;
+    if (l10n == null) return;
+    await _widgetPublisher?.publishDay(day, powerbills, l10n: l10n);
   }
 
   /// Whether [day] is already on screen with data.
@@ -142,6 +158,6 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
         cheapestPowerbill: await localCheapestPowerbillToday(),
       ),
     );
-    await _widgetPublisher?.publishDay(day, powerbills);
+    await _publish(day, powerbills);
   }
 }

@@ -23,6 +23,7 @@ class WidgetSlot {
     required this.label,
     required this.amount,
     required this.band,
+    required this.heightPercent,
   });
 
   /// Reads a slot back from stored JSON.
@@ -32,6 +33,7 @@ class WidgetSlot {
     label: json['l'] as String,
     amount: json['a'] as String,
     band: PriceBand.values.byName(json['b'] as String),
+    heightPercent: json['h'] as int? ?? 50,
   );
 
   /// When this interval starts, in milliseconds since epoch, UTC.
@@ -49,6 +51,14 @@ class WidgetSlot {
   /// How this price compares to the rest of its day.
   final PriceBand band;
 
+  /// This price's height in the day's chart, 0 to 100.
+  ///
+  /// Computed here because the widget must not: the amounts are exact decimal
+  /// strings, and asking a launcher or an extension to parse them into
+  /// doubles to work out a bar height is how a rounding bug ends up on
+  /// someone's home screen. Native code draws the number it is given.
+  final int heightPercent;
+
   /// Whether [instant] falls in this interval. Half-open, so the boundary
   /// hour belongs to the slot starting at it and there is never a moment that
   /// matches two slots or none.
@@ -63,5 +73,6 @@ class WidgetSlot {
     'l': label,
     'a': amount,
     'b': band.name,
+    'h': heightPercent,
   };
 }

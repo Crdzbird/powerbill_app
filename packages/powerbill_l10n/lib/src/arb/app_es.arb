@@ -281,5 +281,10 @@
     "badRequest": "La solicitud no era válida.",
     "somethingWentWrong": "No se ha podido contactar con el servicio de precios.",
     "liquidGlass": "Barras translúcidas",
-    "descriptionLiquidGlass": "Desenfoca lo que hay detrás de la barra de navegación. Se desactiva sola si usa Reducir transparencia o Aumentar contraste."
+    "descriptionLiquidGlass": "Desenfoca lo que hay detrás de la barra de navegación. Se desactiva sola si usa Reducir transparencia o Aumentar contraste.",
+    "bandCheap": "Barato",
+    "bandAverage": "Medio",
+    "bandAbove": "Caro",
+    "bandTop": "Punta",
+    "widgetNoData": "Aún sin precios"
 }

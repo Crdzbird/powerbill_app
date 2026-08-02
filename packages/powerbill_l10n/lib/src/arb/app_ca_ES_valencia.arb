@@ -281,5 +281,10 @@
     "badRequest": "La sol·licitud no era vàlida.",
     "somethingWentWrong": "No s'ha pogut contactar amb el servei de preus.",
     "liquidGlass": "Barres translúcides",
-    "descriptionLiquidGlass": "Desenfoca el que hi ha darrere de la barra de navegació. Es desactiva sola si fas servir Reduir transparència o Augmentar contrast."
+    "descriptionLiquidGlass": "Desenfoca el que hi ha darrere de la barra de navegació. Es desactiva sola si fas servir Reduir transparència o Augmentar contrast.",
+    "bandCheap": "Barat",
+    "bandAverage": "Mitjà",
+    "bandAbove": "Car",
+    "bandTop": "Punta",
+    "widgetNoData": "Encara sense preus"
 }

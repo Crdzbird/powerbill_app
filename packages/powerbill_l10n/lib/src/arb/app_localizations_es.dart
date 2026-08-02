@@ -590,6 +590,21 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get descriptionLiquidGlass =>
       'Desenfoca lo que hay detrás de la barra de navegación. Se desactiva sola si usa Reducir transparencia o Aumentar contraste.';
+
+  @override
+  String get bandCheap => 'Barato';
+
+  @override
+  String get bandAverage => 'Medio';
+
+  @override
+  String get bandAbove => 'Caro';
+
+  @override
+  String get bandTop => 'Punta';
+
+  @override
+  String get widgetNoData => 'Aún sin precios';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -1178,6 +1193,21 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   @override
   String get descriptionLiquidGlass =>
       'Desenfoca lo que hay detrás de la barra de navegación. Se desactiva sola si usa Reducir transparencia o Aumentar contraste.';
+
+  @override
+  String get bandCheap => 'Barato';
+
+  @override
+  String get bandAverage => 'Medio';
+
+  @override
+  String get bandAbove => 'Caro';
+
+  @override
+  String get bandTop => 'Punta';
+
+  @override
+  String get widgetNoData => 'Aún sin precios';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -1766,4 +1796,19 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
   @override
   String get descriptionLiquidGlass =>
       'Desenfoca lo que hay detrás de la barra de navegación. Se desactiva sola si usa Reducir transparencia o Aumentar contraste.';
+
+  @override
+  String get bandCheap => 'Barato';
+
+  @override
+  String get bandAverage => 'Medio';
+
+  @override
+  String get bandAbove => 'Caro';
+
+  @override
+  String get bandTop => 'Punta';
+
+  @override
+  String get widgetNoData => 'Aún sin precios';
 }

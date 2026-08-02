@@ -586,6 +586,21 @@ class AppLocalizationsEu extends AppLocalizations {
   @override
   String get descriptionLiquidGlass =>
       'Nabigazio-barraren atzean dagoena lausotzen du. Gardentasuna murriztu edo kontrastea handitu erabiltzen baduzu, bere kabuz itzaltzen da.';
+
+  @override
+  String get bandCheap => 'Merkea';
+
+  @override
+  String get bandAverage => 'Ertaina';
+
+  @override
+  String get bandAbove => 'Garestia';
+
+  @override
+  String get bandTop => 'Gailurra';
+
+  @override
+  String get widgetNoData => 'Preziorik ez oraindik';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -1170,4 +1185,19 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
   @override
   String get descriptionLiquidGlass =>
       'Nabigazio-barraren atzean dagoena lausotzen du. Gardentasuna murriztu edo kontrastea handitu erabiltzen baduzu, bere kabuz itzaltzen da.';
+
+  @override
+  String get bandCheap => 'Merkea';
+
+  @override
+  String get bandAverage => 'Ertaina';
+
+  @override
+  String get bandAbove => 'Garestia';
+
+  @override
+  String get bandTop => 'Gailurra';
+
+  @override
+  String get widgetNoData => 'Preziorik ez oraindik';
 }

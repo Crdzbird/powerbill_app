@@ -281,5 +281,10 @@
     "badRequest": "That request was not valid.",
     "somethingWentWrong": "Could not reach the price service.",
     "liquidGlass": "Translucent bars",
-    "descriptionLiquidGlass": "Blurs what is behind the navigation bar. Turns itself off when you use Reduce Transparency or Increase Contrast."
+    "descriptionLiquidGlass": "Blurs what is behind the navigation bar. Turns itself off when you use Reduce Transparency or Increase Contrast.",
+    "bandCheap": "Low",
+    "bandAverage": "Average",
+    "bandAbove": "High",
+    "bandTop": "Peak",
+    "widgetNoData": "No prices yet"
 }

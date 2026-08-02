@@ -588,6 +588,21 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get descriptionLiquidGlass =>
       'Weichzeichnet, was hinter der Navigationsleiste liegt. Schaltet sich selbst ab, wenn Sie Transparenz reduzieren oder Kontrast erhöhen verwenden.';
+
+  @override
+  String get bandCheap => 'Günstig';
+
+  @override
+  String get bandAverage => 'Mittel';
+
+  @override
+  String get bandAbove => 'Teuer';
+
+  @override
+  String get bandTop => 'Spitze';
+
+  @override
+  String get widgetNoData => 'Noch keine Preise';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -1174,4 +1189,19 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
   @override
   String get descriptionLiquidGlass =>
       'Weichzeichnet, was hinter der Navigationsleiste liegt. Schaltet sich selbst ab, wenn Sie Transparenz reduzieren oder Kontrast erhöhen verwenden.';
+
+  @override
+  String get bandCheap => 'Günstig';
+
+  @override
+  String get bandAverage => 'Mittel';
+
+  @override
+  String get bandAbove => 'Teuer';
+
+  @override
+  String get bandTop => 'Spitze';
+
+  @override
+  String get widgetNoData => 'Noch keine Preise';
 }

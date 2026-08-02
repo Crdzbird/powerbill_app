@@ -281,5 +281,10 @@
     "badRequest": "To żądanie było nieprawidłowe.",
     "somethingWentWrong": "Nie udało się połączyć z usługą cen.",
     "liquidGlass": "Półprzezroczyste paski",
-    "descriptionLiquidGlass": "Rozmywa to, co znajduje się za paskiem nawigacji. Wyłącza się samo, gdy używasz Ogranicz przezroczystość lub Zwiększ kontrast."
+    "descriptionLiquidGlass": "Rozmywa to, co znajduje się za paskiem nawigacji. Wyłącza się samo, gdy używasz Ogranicz przezroczystość lub Zwiększ kontrast.",
+    "bandCheap": "Tanio",
+    "bandAverage": "Średnio",
+    "bandAbove": "Drogo",
+    "bandTop": "Szczyt",
+    "widgetNoData": "Brak cen"
 }

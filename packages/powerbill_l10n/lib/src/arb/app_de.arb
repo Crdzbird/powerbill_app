@@ -281,5 +281,10 @@
     "badRequest": "Diese Anfrage war ungültig.",
     "somethingWentWrong": "Der Preisdienst war nicht erreichbar.",
     "liquidGlass": "Transparente Leisten",
-    "descriptionLiquidGlass": "Weichzeichnet, was hinter der Navigationsleiste liegt. Schaltet sich selbst ab, wenn Sie Transparenz reduzieren oder Kontrast erhöhen verwenden."
+    "descriptionLiquidGlass": "Weichzeichnet, was hinter der Navigationsleiste liegt. Schaltet sich selbst ab, wenn Sie Transparenz reduzieren oder Kontrast erhöhen verwenden.",
+    "bandCheap": "Günstig",
+    "bandAverage": "Mittel",
+    "bandAbove": "Teuer",
+    "bandTop": "Spitze",
+    "widgetNoData": "Noch keine Preise"
 }

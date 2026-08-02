@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A neutral tinted capsule behind the band label. The label and glyph are
+     tinted per band at runtime; the pill stays neutral so it never competes
+     with the price for attention. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="99dp" />
+    <solid android:color="@color/widget_pill" />
+</shape>

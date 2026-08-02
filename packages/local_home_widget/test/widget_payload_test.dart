@@ -26,6 +26,13 @@ WidgetPayload build(List<String> amounts) => WidgetPayloadBuilder.build(
   unit: '€/kWh',
   intervals: day(amounts),
   updatedAt: DateTime.utc(2026, 8, 1, 22),
+  bandLabels: const {
+    'cheap': 'Barato',
+    'average': 'Medio',
+    'above': 'Caro',
+    'top': 'Punta',
+  },
+  emptyLabel: 'Aún sin precios',
 );
 
 void main() {
@@ -130,6 +137,65 @@ void main() {
     });
   });
 
+  group('the chart', () {
+    test('scales against the day, not against zero', () {
+      // Prices cluster. Drawn from zero, a day swinging from 0.08 to 0.25
+      // would be a row of near-identical bars, hiding the one thing the
+      // chart exists to show.
+      final payload = build(['0.20', '0.24', '0.28']);
+      final heights = payload.slots.map((s) => s.heightPercent).toList();
+
+      expect(heights.first, lessThan(20));
+      expect(heights.last, 100);
+      expect(heights[1], inInclusiveRange(40, 60));
+    });
+
+    test('never draws an hour as nothing', () {
+      // The cheapest hour is still an hour, and a zero-height bar reads as a
+      // gap in the row rather than as the trough it is.
+      final payload = build(['0.05', '0.25']);
+      expect(payload.slots.first.heightPercent, greaterThan(0));
+    });
+
+    test('rises with the price and never falls', () {
+      final payload = build(['0.05', '0.09', '0.14', '0.22', '0.30']);
+      final heights = payload.slots.map((s) => s.heightPercent).toList();
+      for (var i = 1; i < heights.length; i++) {
+        expect(heights[i], greaterThan(heights[i - 1]));
+      }
+    });
+
+    test('a flat day draws a flat row rather than dividing by zero', () {
+      final payload = build(['0.10', '0.10', '0.10']);
+      expect(payload.slots.map((s) => s.heightPercent).toSet(), hasLength(1));
+    });
+  });
+
+  group('the words the widget cannot look up', () {
+    test('travel with the payload', () {
+      final payload = build(['0.05', '0.25']);
+      expect(payload.bandLabels['cheap'], 'Barato');
+      expect(payload.emptyLabel, 'Aún sin precios');
+    });
+
+    test('survive storage', () {
+      final restored = WidgetPayload.tryParse(build(['0.05']).encode())!;
+      expect(restored.bandLabels['top'], 'Punta');
+      expect(restored.emptyLabel, 'Aún sin precios');
+    });
+
+    test('are absent rather than wrong when nothing was given', () {
+      final payload = WidgetPayloadBuilder.build(
+        day: '2026-08-02',
+        unit: '€/kWh',
+        intervals: day(['0.10']),
+        updatedAt: DateTime.utc(2026, 8, 1, 22),
+      );
+      expect(payload.bandLabels, isEmpty);
+      expect(payload.emptyLabel, isEmpty);
+    });
+  });
+
   group('surviving storage', () {
     test('round-trips', () {
       final original = build(['0.05', '0.12', '0.25']);
@@ -141,6 +207,10 @@ void main() {
       expect(restored.slots.first.amount, original.slots.first.amount);
       expect(restored.slots.first.band, original.slots.first.band);
       expect(restored.slots.first.startsAt, original.slots.first.startsAt);
+      expect(
+        restored.slots.first.heightPercent,
+        original.slots.first.heightPercent,
+      );
     });
 
     test('a payload from an older version reads as absent, not as a crash', () {

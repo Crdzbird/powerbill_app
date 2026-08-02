@@ -11,6 +11,7 @@
 
     <color name="widget_surface">#FFF7F9FC</color>
     <color name="widget_label">#FF5A6472</color>
+    <color name="widget_pill">#14000000</color>
     <color name="widget_band_cheap">#FF1B6B3A</color>
     <color name="widget_band_average">#FF3A4250</color>
     <color name="widget_band_above">#FF8A4B12</color>

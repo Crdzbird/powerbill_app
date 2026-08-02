@@ -281,5 +281,10 @@
     "badRequest": "Eskaera ez zen baliozkoa.",
     "somethingWentWrong": "Ezin izan da prezio-zerbitzura iritsi.",
     "liquidGlass": "Barra zeharrargiak",
-    "descriptionLiquidGlass": "Nabigazio-barraren atzean dagoena lausotzen du. Gardentasuna murriztu edo kontrastea handitu erabiltzen baduzu, bere kabuz itzaltzen da."
+    "descriptionLiquidGlass": "Nabigazio-barraren atzean dagoena lausotzen du. Gardentasuna murriztu edo kontrastea handitu erabiltzen baduzu, bere kabuz itzaltzen da.",
+    "bandCheap": "Merkea",
+    "bandAverage": "Ertaina",
+    "bandAbove": "Garestia",
+    "bandTop": "Gailurra",
+    "widgetNoData": "Preziorik ez oraindik"
 }

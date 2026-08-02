@@ -1,6 +1,8 @@
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:local_home_widget/local_home_widget.dart';
+import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
+import 'package:powerbill_ui/powerbill_ui.dart';
 
 /// Turns stored intervals into what the home-screen widget package needs.
 ///
@@ -31,7 +33,11 @@ extension PublishDayExtension on WidgetPublisher {
   /// home screen, and no reason for either to take the dashboard down with
   /// them — a stale widget is a smaller problem than a screen that will not
   /// open.
-  Future<void> publishDay(String day, List<PowerbillEntity> powerbills) async {
+  Future<void> publishDay(
+    String day,
+    List<PowerbillEntity> powerbills, {
+    required AppLocalizations l10n,
+  }) async {
     try {
       await publish(
         WidgetPayloadBuilder.build(
@@ -39,6 +45,16 @@ extension PublishDayExtension on WidgetPublisher {
           unit: TextAmountNoTax.defaultUnit,
           updatedAt: DateTime.now(),
           intervals: powerbills.asWidgetIntervals,
+          // Translated here because the widget cannot translate: it renders
+          // in the launcher's process, or in an extension, with no access to
+          // the app's localisations.
+          bandLabels: {
+            PriceBand.cheap.name: l10n.bandCheap,
+            PriceBand.average.name: l10n.bandAverage,
+            PriceBand.above.name: l10n.bandAbove,
+            PriceBand.top.name: l10n.bandTop,
+          },
+          emptyLabel: l10n.widgetNoData,
         ),
       );
     } on Object {

@@ -585,6 +585,21 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get descriptionLiquidGlass =>
       'Розмиває те, що за панеллю навігації. Вимикається саме, якщо увімкнено «Зменшення прозорості» або «Збільшення контрасту».';
+
+  @override
+  String get bandCheap => 'Дешево';
+
+  @override
+  String get bandAverage => 'Середньо';
+
+  @override
+  String get bandAbove => 'Дорого';
+
+  @override
+  String get bandTop => 'Пік';
+
+  @override
+  String get widgetNoData => 'Цін поки немає';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -1168,4 +1183,19 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
   @override
   String get descriptionLiquidGlass =>
       'Розмиває те, що за панеллю навігації. Вимикається саме, якщо увімкнено «Зменшення прозорості» або «Збільшення контрасту».';
+
+  @override
+  String get bandCheap => 'Дешево';
+
+  @override
+  String get bandAverage => 'Середньо';
+
+  @override
+  String get bandAbove => 'Дорого';
+
+  @override
+  String get bandTop => 'Пік';
+
+  @override
+  String get widgetNoData => 'Цін поки немає';
 }

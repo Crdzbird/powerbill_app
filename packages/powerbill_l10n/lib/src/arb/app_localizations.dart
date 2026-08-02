@@ -1138,6 +1138,36 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Blurs what is behind the navigation bar. Turns itself off when you use Reduce Transparency or Increase Contrast.'**
   String get descriptionLiquidGlass;
+
+  /// No description provided for @bandCheap.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Low'**
+  String get bandCheap;
+
+  /// No description provided for @bandAverage.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Average'**
+  String get bandAverage;
+
+  /// No description provided for @bandAbove.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'High'**
+  String get bandAbove;
+
+  /// No description provided for @bandTop.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Peak'**
+  String get bandTop;
+
+  /// No description provided for @widgetNoData.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'No prices yet'**
+  String get widgetNoData;
 }
 
 class _AppLocalizationsDelegate

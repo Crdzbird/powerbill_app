@@ -2,8 +2,10 @@
 library;
 
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:local_home_widget/local_home_widget.dart';
+import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
@@ -203,6 +205,9 @@ void main() {
       final cubit = PowerbillCubit(
         harness.repository,
         widgetPublisher: publisher,
+        localizations: await AppLocalizations.delegate.load(
+          const Locale('en'),
+        ),
       );
       await cubit.fetchPowerbills(localDate: '2026-08-02');
 
@@ -221,6 +226,9 @@ void main() {
       final cubit = PowerbillCubit(
         harness.repository,
         widgetPublisher: publisher,
+        localizations: await AppLocalizations.delegate.load(
+          const Locale('en'),
+        ),
       );
       await cubit.localPowerbills('2026-08-02');
 
@@ -238,6 +246,9 @@ void main() {
       final cubit = PowerbillCubit(
         harness.repository,
         widgetPublisher: _BrokenPublisher(),
+        localizations: await AppLocalizations.delegate.load(
+          const Locale('en'),
+        ),
       );
       await cubit.localPowerbills('2026-08-02');
 

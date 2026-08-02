@@ -6,6 +6,7 @@
 <resources>
     <color name="widget_surface">#FF11161D</color>
     <color name="widget_label">#FF9AA4B2</color>
+    <color name="widget_pill">#1FFFFFFF</color>
     <color name="widget_band_cheap">#FF6FD79B</color>
     <color name="widget_band_average">#FFC7CEDA</color>
     <color name="widget_band_above">#FFF0B071</color>

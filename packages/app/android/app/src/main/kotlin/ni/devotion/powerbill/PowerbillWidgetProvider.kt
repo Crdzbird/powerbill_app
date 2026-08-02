@@ -5,17 +5,20 @@ import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.view.View
 import android.widget.RemoteViews
 import es.antonborri.home_widget.HomeWidgetProvider
 import org.json.JSONObject
 
 /**
- * The home-screen widget: the price for the hour you are in, and how it
- * compares to the rest of the day.
+ * The home-screen widget: what power costs this hour, and how that compares
+ * to the rest of the day.
  *
- * Reads the whole tariff day that Dart published and picks the slot covering
- * now, so the price changes on the hour without the app running. Everything it
- * needs is already stored; nothing here fetches.
+ * Reads the whole tariff day the app published and picks the interval covering
+ * now, so the price turns over on the hour without the app running. Nothing
+ * here fetches, parses a price, or translates: the payload arrives with the
+ * band already decided, the bar heights already worked out and the words
+ * already in the user's language.
  */
 class PowerbillWidgetProvider : HomeWidgetProvider() {
 
@@ -25,39 +28,66 @@ class PowerbillWidgetProvider : HomeWidgetProvider() {
         appWidgetIds: IntArray,
         widgetData: SharedPreferences,
     ) {
-        val payload = widgetData.getString(PAYLOAD_KEY, null)
+        val day = Day.parse(widgetData.getString(PAYLOAD_KEY, null))
         val now = System.currentTimeMillis()
-        val slot = payload?.let { currentSlot(it, now) }
+        val index = day?.indexAt(now) ?: -1
 
         appWidgetIds.forEach { id ->
             val views = RemoteViews(context.packageName, R.layout.powerbill_widget)
-            if (slot == null) {
-                views.setTextViewText(R.id.widget_label, context.getString(R.string.widget_no_data))
-                views.setTextViewText(R.id.widget_amount, "—")
-                views.setTextViewText(R.id.widget_glyph, "")
-                views.setTextViewText(R.id.widget_unit, "")
+            if (day == null || index < 0) {
+                renderEmpty(context, views, day)
             } else {
-                views.setTextViewText(R.id.widget_label, slot.label)
-                views.setTextViewText(R.id.widget_amount, slot.amount)
-                views.setTextViewText(R.id.widget_unit, slot.unit)
-                views.setTextViewText(R.id.widget_glyph, glyphFor(slot.band))
-                views.setTextColor(R.id.widget_glyph, context.getColor(colourFor(slot.band)))
-                views.setTextColor(R.id.widget_amount, context.getColor(colourFor(slot.band)))
+                render(context, views, day, index)
             }
             views.setOnClickPendingIntent(R.id.widget_root, launchApp(context))
             appWidgetManager.updateAppWidget(id, views)
         }
 
-        // The next redraw is scheduled for the moment this slot ends, so the
-        // price turns over with the hour rather than whenever Android next
-        // feels like running the 30-minute minimum period.
-        WidgetRefreshScheduler.scheduleNext(context, slot?.endsAt)
+        WidgetRefreshScheduler.scheduleNext(
+            context,
+            if (index >= 0) day?.slots?.get(index)?.endsAt else null,
+        )
     }
 
     override fun onDisabled(context: Context) {
         super.onDisabled(context)
-        // The last instance is gone: stop waking the device for it.
         WidgetRefreshScheduler.cancel(context)
+    }
+
+    private fun render(context: Context, views: RemoteViews, day: Day, index: Int) {
+        val slot = day.slots[index]
+        val colour = context.getColor(colourFor(slot.band))
+
+        views.setViewVisibility(R.id.widget_empty, View.GONE)
+        views.setViewVisibility(R.id.widget_content, View.VISIBLE)
+        views.setTextViewText(R.id.widget_label, slot.label)
+        views.setTextViewText(R.id.widget_amount, slot.amount)
+        views.setTextViewText(R.id.widget_unit, day.unit)
+        views.setTextViewText(R.id.widget_glyph, glyphFor(slot.band))
+        views.setTextViewText(R.id.widget_band, day.labels[slot.band] ?: "")
+        views.setTextColor(R.id.widget_glyph, colour)
+        views.setTextColor(R.id.widget_band, colour)
+        views.setTextColor(R.id.widget_amount, colour)
+
+        views.setImageViewBitmap(
+            R.id.widget_chart,
+            DayChartRenderer.render(
+                day.slots.map {
+                    DayChartRenderer.Bar(it.height, context.getColor(colourFor(it.band)))
+                },
+                index,
+            ),
+        )
+    }
+
+    private fun renderEmpty(context: Context, views: RemoteViews, day: Day?) {
+        views.setViewVisibility(R.id.widget_content, View.GONE)
+        views.setViewVisibility(R.id.widget_empty, View.VISIBLE)
+        views.setTextViewText(
+            R.id.widget_empty,
+            day?.empty?.takeIf { it.isNotEmpty() }
+                ?: context.getString(R.string.widget_no_data),
+        )
     }
 
     private fun launchApp(context: Context): PendingIntent {
@@ -74,47 +104,63 @@ class PowerbillWidgetProvider : HomeWidgetProvider() {
     data class Slot(
         val label: String,
         val amount: String,
-        val unit: String,
         val band: String,
+        val height: Int,
+        val startsAt: Long,
         val endsAt: Long,
     )
+
+    /** A published tariff day. */
+    data class Day(
+        val unit: String,
+        val empty: String,
+        val labels: Map<String, String>,
+        val slots: List<Slot>,
+    ) {
+        /** Which interval covers [now], or -1 when the day does not reach it. */
+        fun indexAt(now: Long): Int =
+            slots.indexOfFirst { now >= it.startsAt && now < it.endsAt }
+
+        companion object {
+            /**
+             * Reads what the app stored, or null when it is absent or was
+             * written by a version this one cannot read. A widget that threw
+             * here would be permanently blank with no way for the user to fix
+             * it, so nothing about this is allowed to be fatal.
+             */
+            fun parse(payload: String?): Day? = try {
+                payload?.let {
+                    val root = JSONObject(it)
+                    val raw = root.getJSONArray("slots")
+                    val labels = root.optJSONObject("labels")
+                    Day(
+                        unit = root.optString("unit", ""),
+                        empty = root.optString("empty", ""),
+                        labels = labels?.keys()?.asSequence()
+                            ?.associateWith { key -> labels.optString(key, "") }
+                            ?: emptyMap(),
+                        slots = (0 until raw.length()).map { i ->
+                            val slot = raw.getJSONObject(i)
+                            Slot(
+                                label = slot.optString("l", ""),
+                                amount = slot.optString("a", "—"),
+                                band = slot.optString("b", "average"),
+                                height = slot.optInt("h", 50),
+                                startsAt = slot.getLong("s"),
+                                endsAt = slot.getLong("e"),
+                            )
+                        },
+                    )
+                }
+            } catch (error: Exception) {
+                null
+            }
+        }
+    }
 
     companion object {
         /** Must match `HomeWidgetPublisher.payloadKey`. */
         const val PAYLOAD_KEY = "powerbill_tariff_day"
-
-        /**
-         * The slot covering [now], or null when the stored day does not reach
-         * it — a rolled-over day, or a day that was never published.
-         *
-         * A payload written by an older version must read as "nothing to
-         * show" rather than crash: a widget that throws here is a permanently
-         * blank widget the user cannot fix.
-         */
-        fun currentSlot(payload: String, now: Long): Slot? = try {
-            val root = JSONObject(payload)
-            val unit = root.optString("unit", "")
-            val slots = root.getJSONArray("slots")
-            var found: Slot? = null
-            for (i in 0 until slots.length()) {
-                val slot = slots.getJSONObject(i)
-                val startsAt = slot.getLong("s")
-                val endsAt = slot.getLong("e")
-                if (now in startsAt until endsAt) {
-                    found = Slot(
-                        label = slot.optString("l", ""),
-                        amount = slot.optString("a", "—"),
-                        unit = unit,
-                        band = slot.optString("b", "average"),
-                        endsAt = endsAt,
-                    )
-                    break
-                }
-            }
-            found
-        } catch (error: Exception) {
-            null
-        }
 
         /**
          * The band's glyph, which carries the meaning on its own so the widget

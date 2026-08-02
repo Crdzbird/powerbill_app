@@ -587,6 +587,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get descriptionLiquidGlass =>
       'Blurs what is behind the navigation bar. Turns itself off when you use Reduce Transparency or Increase Contrast.';
+
+  @override
+  String get bandCheap => 'Low';
+
+  @override
+  String get bandAverage => 'Average';
+
+  @override
+  String get bandAbove => 'High';
+
+  @override
+  String get bandTop => 'Peak';
+
+  @override
+  String get widgetNoData => 'No prices yet';
 }
 
 /// The translations for English (`en_EN`).
@@ -1172,6 +1187,21 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
   @override
   String get descriptionLiquidGlass =>
       'Blurs what is behind the navigation bar. Turns itself off when you use Reduce Transparency or Increase Contrast.';
+
+  @override
+  String get bandCheap => 'Low';
+
+  @override
+  String get bandAverage => 'Average';
+
+  @override
+  String get bandAbove => 'High';
+
+  @override
+  String get bandTop => 'Peak';
+
+  @override
+  String get widgetNoData => 'No prices yet';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -1757,4 +1787,19 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   @override
   String get descriptionLiquidGlass =>
       'Blurs what is behind the navigation bar. Turns itself off when you use Reduce Transparency or Increase Contrast.';
+
+  @override
+  String get bandCheap => 'Low';
+
+  @override
+  String get bandAverage => 'Average';
+
+  @override
+  String get bandAbove => 'High';
+
+  @override
+  String get bandTop => 'Peak';
+
+  @override
+  String get widgetNoData => 'No prices yet';
 }

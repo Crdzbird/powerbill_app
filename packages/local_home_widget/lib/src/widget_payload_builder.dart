@@ -1,4 +1,5 @@
 import 'package:decimal/decimal.dart';
+import 'package:local_home_widget/src/day_range.dart';
 import 'package:local_home_widget/src/widget_payload.dart';
 import 'package:local_home_widget/src/widget_slot.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
@@ -30,14 +31,21 @@ abstract final class WidgetPayloadBuilder {
     required String unit,
     required List<IntervalInput> intervals,
     required DateTime updatedAt,
+    Map<String, String> bandLabels = const {},
+    String emptyLabel = '',
   }) {
     final ordered = [...intervals]
       ..sort((a, b) => a.startsAt.compareTo(b.startsAt));
+    // Doubles from here on, and only to pick a bucket and a bar height. The
+    // amount the widget shows is still the exact string.
+    final range = ordered.isEmpty ? null : DayRange.of(ordered);
 
     return WidgetPayload(
       tariffDay: day,
       unit: unit,
       updatedAt: updatedAt.millisecondsSinceEpoch,
+      bandLabels: bandLabels,
+      emptyLabel: emptyLabel,
       slots: [
         for (final interval in ordered)
           WidgetSlot(
@@ -47,37 +55,14 @@ abstract final class WidgetPayloadBuilder {
             endsAt: interval.endsAt.toUtc().millisecondsSinceEpoch,
             label: interval.label,
             amount: interval.amount,
-            band: _bandOf(interval, ordered),
+            band: range?.bandFor(interval.value.toDouble()) ??
+                PriceBand.average,
+            heightPercent:
+                range?.heightFor(interval.value.toDouble()) ??
+                DayRange.minimumBar,
           ),
       ],
     );
   }
 
-  static PriceBand _bandOf(
-    IntervalInput interval,
-    List<IntervalInput> day,
-  ) {
-    if (day.isEmpty) return PriceBand.average;
-
-    var minimum = day.first.value;
-    var maximum = day.first.value;
-    var total = Decimal.zero;
-    for (final entry in day) {
-      if (entry.value < minimum) minimum = entry.value;
-      if (entry.value > maximum) maximum = entry.value;
-      total += entry.value;
-    }
-    final average = (total / Decimal.fromInt(day.length)).toDecimal(
-      scaleOnInfinitePrecision: 10,
-    );
-
-    // Doubles only here, and only to pick a bucket — see `PriceBand.of`. The
-    // amount the widget shows is still the exact string.
-    return PriceBand.of(
-      interval.value.toDouble(),
-      min: minimum.toDouble(),
-      max: maximum.toDouble(),
-      average: average.toDouble(),
-    );
-  }
 }

@@ -1,6 +1,9 @@
-import 'package:daltonism/src/color_transform/color_transform.dart';
+import 'dart:ui' as ui;
+
 import 'package:daltonism/src/enum/daltonism_enum.dart';
 import 'package:daltonism/src/enum/severity_enum.dart';
+import 'package:daltonism/src/widgets/daltonism_matrix_fallback.dart';
+import 'package:daltonism/src/widgets/daltonism_shader.dart';
 import 'package:flutter/widgets.dart';
 
 /// Applies a color vision deficiency simulation or correction filter
@@ -48,51 +51,37 @@ class DaltonismImageFilter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!enabled || type == DaltonismEnum.none) return child;
-
-    final matrix = switch (mode) {
-      DaltonismFilterMode.simulate => ColorTransform.colorFilterMatrix(
-        type,
+    if (!DaltonismShader.isSupported) {
+      return DaltonismMatrixFallback(
+        type: type,
         severity: severity,
-      ),
-      DaltonismFilterMode.correct => _correctionMatrix(type, severity),
-    };
+        mode: mode,
+        child: child,
+      );
+    }
 
-    return ColorFiltered(
-      colorFilter: ColorFilter.matrix(matrix),
-      child: child,
+    return FutureBuilder<ui.FragmentProgram>(
+      future: DaltonismShader.program(),
+      builder: (context, snapshot) {
+        final program = snapshot.data;
+        // Unfiltered for the frame or two before the program compiles, and
+        // permanently if it fails to. Approximating instead would show a
+        // colour-blind user a filter that is wrong in a way they cannot see.
+        if (program == null) return child;
+
+        return ImageFiltered(
+          imageFilter: ui.ImageFilter.shader(
+            DaltonismShader.configure(
+              program,
+              type,
+              severity: severity,
+              correct: mode == DaltonismFilterMode.correct,
+            ),
+          ),
+          child: child,
+        );
+      },
     );
-  }
-
-  /// Builds an approximate correction matrix.
-  ///
-  /// True per-pixel Daltonize correction requires per-pixel computation
-  /// that isn't possible with a single 5x4 matrix. This approximation
-  /// boosts the channels that the deficiency weakens.
-  static List<double> _correctionMatrix(
-    DaltonismEnum type,
-    Severity severity,
-  ) {
-    final f = severity.factor;
-
-    final (rBoost, gBoost, bBoost) = switch (type) {
-      DaltonismEnum.protanomaly ||
-      DaltonismEnum.protanopia => (0.0, 0.3, 0.3),
-      DaltonismEnum.deuteranomaly ||
-      DaltonismEnum.deuteranopia => (0.3, 0.0, 0.3),
-      DaltonismEnum.tritanomaly ||
-      DaltonismEnum.tritanopia => (0.3, 0.3, 0.0),
-      DaltonismEnum.achromatopsia ||
-      DaltonismEnum.achromatomaly => (0.15, 0.15, 0.15),
-      DaltonismEnum.none => (0.0, 0.0, 0.0),
-    };
-
-    // Boost missing channels while keeping the matrix normalized
-    return [
-      1 + rBoost * f, gBoost * f * 0.1, bBoost * f * 0.1, 0, 0, //
-      rBoost * f * 0.1, 1 + gBoost * f, bBoost * f * 0.1, 0, 0, //
-      rBoost * f * 0.1, gBoost * f * 0.1, 1 + bBoost * f, 0, 0, //
-      0, 0, 0, 1, 0, //
-    ];
   }
 }
 

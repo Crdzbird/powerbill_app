@@ -61,5 +61,7 @@ export 'src/validator/color_pair_validator.dart';
 export 'src/widgets/daltonism_animated_filter.dart';
 export 'src/widgets/daltonism_debug_overlay.dart';
 export 'src/widgets/daltonism_image_filter.dart';
+export 'src/widgets/daltonism_matrix_fallback.dart';
+export 'src/widgets/daltonism_shader.dart';
 export 'src/widgets/daltonism_simulator.dart';
 export 'src/widgets/daltonism_theme_builder.dart';

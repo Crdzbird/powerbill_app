@@ -61,7 +61,6 @@ void main() {
     'packages/daltonism/lib/src/utils/color_parsing.dart': 139,
     'packages/daltonism/lib/src/widgets/daltonism_animated_filter.dart': 102,
     'packages/daltonism/lib/src/widgets/daltonism_debug_overlay.dart': 233,
-    'packages/daltonism/lib/src/widgets/daltonism_image_filter.dart': 106,
     'packages/extensive_extensions/lib/src/extensions/string_extension.dart': 117,
     'packages/local_notification/lib/src/local_notification/local_notification.dart': 123,
     'packages/local_powerbill/lib/src/datasource/powerbill/powerbill_dao.dart': 344,

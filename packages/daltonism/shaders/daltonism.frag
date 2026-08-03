@@ -62,24 +62,27 @@ void main() {
   vec3 straight = src.a > 0.0 ? src.rgb / src.a : src.rgb;
 
   vec3 lin = decode(straight);
-  vec3 simulated = clamp(
-    vec3(dot(uRow0, lin), dot(uRow1, lin), dot(uRow2, lin)),
-    0.0,
-    1.0
-  );
 
-  // Severity is blended on the encoded values, matching what
-  // ColorTransform.simulate does, so the two paths agree exactly.
-  vec3 simSrgb = mix(straight, encode(simulated), uSeverity);
+  // Severity blends the matrix towards identity, which is the same thing as
+  // blending in linear light and is what ColorTransform.simulate does.
+  vec3 r0 = mix(vec3(1.0, 0.0, 0.0), uRow0, uSeverity);
+  vec3 r1 = mix(vec3(0.0, 1.0, 0.0), uRow1, uSeverity);
+  vec3 r2 = mix(vec3(0.0, 0.0, 1.0), uRow2, uSeverity);
+
+  vec3 simSrgb = encode(
+    clamp(vec3(dot(r0, lin), dot(r1, lin), dot(r2, lin)), 0.0, 1.0)
+  );
 
   vec3 result;
   if (uMode < 0.5) {
     result = simSrgb;
   } else {
     // Daltonize: take what the viewer cannot see and put it where they can.
-    vec3 err = lin - decode(simSrgb);
+    // On the encoded channels, because that is where the shift coefficients
+    // were chosen — see ColorTransform.correct.
+    vec3 err = straight - simSrgb;
     vec3 shift = vec3(dot(uShift0, err), dot(uShift1, err), dot(uShift2, err));
-    result = encode(clamp(lin + shift, 0.0, 1.0));
+    result = clamp(straight + shift, 0.0, 1.0);
   }
 
   fragColor = vec4(result * src.a, src.a);

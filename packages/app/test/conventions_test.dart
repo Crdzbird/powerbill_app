@@ -24,7 +24,6 @@ void main() {
   /// Paths are relative to the workspace root.
   const overBudget = <String, int>{
     'packages/app/lib/models/extensions/build_context_extension.dart': 283,
-    'packages/app/lib/models/extensions/color_extension.dart': 248,
     'packages/app/lib/presentation/app/screen/app_screen.dart': 119,
     'packages/app/lib/presentation/best_hours/view/best_hours_view.dart': 190,
     'packages/app/lib/presentation/best_hours/widgets/best_window_card.dart': 159,
@@ -48,8 +47,8 @@ void main() {
     'packages/app/lib/presentation/widgets/platform_text_button.dart': 215,
     'packages/app/lib/presentation/widgets/platform_tile.dart': 113,
     'packages/daltonism/lib/src/adaptive/adaptive_color_scheme.dart': 124,
-    'packages/daltonism/lib/src/color_transform/color_matrix.dart': 130,
-    'packages/daltonism/lib/src/color_transform/color_transform.dart': 137,
+    'packages/daltonism/lib/src/color_transform/color_matrix.dart': 131,
+    'packages/daltonism/lib/src/color_transform/color_transform.dart': 148,
     'packages/daltonism/lib/src/contrast/wcag_contrast.dart': 129,
     'packages/daltonism/lib/src/detection/color_blindness_test.dart': 292,
     'packages/daltonism/lib/src/enum/daltonism_enum.dart': 241,

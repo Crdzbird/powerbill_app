@@ -9,8 +9,18 @@ import 'package:daltonism/src/utils/gamma.dart';
 abstract final class ColorTransform {
   /// Simulates how [color] appears to someone with the given [type].
   ///
-  /// When [severity] is less than [Severity.complete], the result is linearly
-  /// interpolated between the original and fully-simulated color.
+  /// Below [Severity.complete] the result is interpolated between the original
+  /// and the fully-simulated colour **in linear light**, not on the encoded
+  /// channels. Two reasons, and they are the same reason twice.
+  ///
+  /// Blending partial vision is a blend of light, so it belongs in the space
+  /// where light adds. And blending in linear is algebraically identical to
+  /// interpolating the matrix itself between identity and the full transform —
+  /// `lerp(I, M, f) · v == lerp(v, M · v, f)` — which is how the anomalous
+  /// trichromacy literature derives its partial matrices, and what
+  /// [colorFilterMatrix] has always done. Interpolating on encoded channels
+  /// agreed with neither: at half severity it put protanopic red two dozen
+  /// levels off.
   static Color simulate(
     Color color,
     DaltonismEnum type, {
@@ -19,18 +29,28 @@ abstract final class ColorTransform {
     if (type == DaltonismEnum.none) return color;
 
     final matrix = ColorMatrix.matrixFor(type);
-    final simulated = _applyMatrix(matrix, color);
+    if (severity == Severity.complete) return _applyMatrix(matrix, color);
 
-    if (severity == Severity.complete) return simulated;
-
-    return _lerp(color, simulated, severity.factor);
+    return _applyMatrix(
+      _lerpMatrix(ColorMatrix.identity, matrix, severity.factor),
+      color,
+    );
   }
 
   /// Returns a corrected color that compensates for the given [type].
   ///
-  /// Uses the Daltonize algorithm: simulates the deficiency, computes the
-  /// error between original and simulated, shifts that error into channels
-  /// the viewer can perceive, and adds it back to the original.
+  /// Daltonize: simulate the deficiency, take the error between the original
+  /// and the simulation, redistribute it into channels the viewer can still
+  /// tell apart, and add it back.
+  ///
+  /// The error and the shift are computed on the **encoded** channels, unlike
+  /// the simulation itself, which is linear. That is deliberate rather than
+  /// sloppy: the 0.7 coefficients in the shift matrices are empirical, taken
+  /// from implementations that work on gamma-encoded RGB, and applying them to
+  /// linear values does not apply them at the strength they were chosen for.
+  /// It cost real chroma — protanopic red used to correct to a washed-out pink
+  /// instead of the saturated magenta the algorithm intends, and the whole
+  /// point of correcting is to keep colours apart.
   static Color correct(
     Color color,
     DaltonismEnum type, {
@@ -40,33 +60,23 @@ abstract final class ColorTransform {
 
     final simulated = simulate(color, type, severity: severity);
 
-    // Error: what the viewer is missing
-    final errR = Gamma.srgbToLinear(color.r) - Gamma.srgbToLinear(simulated.r);
-    final errG = Gamma.srgbToLinear(color.g) - Gamma.srgbToLinear(simulated.g);
-    final errB = Gamma.srgbToLinear(color.b) - Gamma.srgbToLinear(simulated.b);
+    // What the viewer is missing.
+    final errR = color.r - simulated.r;
+    final errG = color.g - simulated.g;
+    final errB = color.b - simulated.b;
 
-    // Shift the error into visible channels
+    // Where they can still see it. Not clamped: a negative shift is how a
+    // channel gets taken away to make room for another.
     final shift = ColorMatrix.correctionShiftFor(type);
     final shiftR = shift[0] * errR + shift[1] * errG + shift[2] * errB;
     final shiftG = shift[3] * errR + shift[4] * errG + shift[5] * errB;
     final shiftB = shift[6] * errR + shift[7] * errG + shift[8] * errB;
 
-    // Add shifted error back to the original
-    final corrR = Gamma.linearToSrgb(
-      (Gamma.srgbToLinear(color.r) + shiftR).clamp(0.0, 1.0),
-    );
-    final corrG = Gamma.linearToSrgb(
-      (Gamma.srgbToLinear(color.g) + shiftG).clamp(0.0, 1.0),
-    );
-    final corrB = Gamma.linearToSrgb(
-      (Gamma.srgbToLinear(color.b) + shiftB).clamp(0.0, 1.0),
-    );
-
     return Color.from(
       alpha: color.a,
-      red: corrR,
-      green: corrG,
-      blue: corrB,
+      red: (color.r + shiftR).clamp(0.0, 1.0),
+      green: (color.g + shiftG).clamp(0.0, 1.0),
+      blue: (color.b + shiftB).clamp(0.0, 1.0),
     );
   }
 
@@ -126,12 +136,13 @@ abstract final class ColorTransform {
     return Color.from(alpha: c.a, red: r, green: g, blue: b);
   }
 
-  static Color _lerp(Color a, Color b, double t) => Color.from(
-    alpha: a.a,
-    red: _lerpD(a.r, b.r, t),
-    green: _lerpD(a.g, b.g, t),
-    blue: _lerpD(a.b, b.b, t),
-  );
+  static List<double> _lerpMatrix(
+    List<double> a,
+    List<double> b,
+    double t,
+  ) => [
+    for (var i = 0; i < 9; i++) _lerpD(a[i], b[i], t),
+  ];
 
   static double _lerpD(double a, double b, double t) => a + (b - a) * t;
 }

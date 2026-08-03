@@ -17,7 +17,7 @@ abstract final class ColorMatrix {
   ///  m20, m21, m22]
   /// ```
   static List<double> matrixFor(DaltonismEnum type) => switch (type) {
-    DaltonismEnum.none => _identity,
+    DaltonismEnum.none => identity,
     DaltonismEnum.protanomaly => _protanomaly,
     DaltonismEnum.deuteranomaly => _deuteranomaly,
     DaltonismEnum.tritanomaly => _tritanomaly,
@@ -28,8 +28,9 @@ abstract final class ColorMatrix {
     DaltonismEnum.achromatomaly => _achromatomaly,
   };
 
-  // Identity (no transformation)
-  static const _identity = [
+  /// No transformation. Public because interpolating a partial severity means
+  /// blending the full matrix towards it.
+  static const identity = [
     1.0, 0.0, 0.0, //
     0.0, 1.0, 0.0, //
     0.0, 0.0, 1.0, //
@@ -96,7 +97,7 @@ abstract final class ColorMatrix {
   /// These matrices redistribute the color error (original − simulated) into
   /// channels the viewer can perceive, improving distinguishability.
   static List<double> correctionShiftFor(DaltonismEnum type) => switch (type) {
-    DaltonismEnum.none => _identity,
+    DaltonismEnum.none => identity,
     DaltonismEnum.protanomaly ||
     DaltonismEnum.protanopia => _protanCorrection,
     DaltonismEnum.deuteranomaly ||
@@ -104,7 +105,7 @@ abstract final class ColorMatrix {
     DaltonismEnum.tritanomaly ||
     DaltonismEnum.tritanopia => _tritanCorrection,
     DaltonismEnum.achromatopsia ||
-    DaltonismEnum.achromatomaly => _identity,
+    DaltonismEnum.achromatomaly => identity,
   };
 
   // Shifts red error into green/blue

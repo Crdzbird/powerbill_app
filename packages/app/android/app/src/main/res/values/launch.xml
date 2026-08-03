@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Matches the app's light surface, so the splash does not flash a
+         different white than the first frame. -->
+    <color name="launch_background">#FDFDFF</color>
+</resources>

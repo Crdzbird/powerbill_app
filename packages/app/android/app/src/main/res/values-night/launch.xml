@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark mode used to get the same hardcoded white as light: the splash
+         flashed white and then the app painted itself black. -->
+    <color name="launch_background">#0E0E13</color>
+</resources>

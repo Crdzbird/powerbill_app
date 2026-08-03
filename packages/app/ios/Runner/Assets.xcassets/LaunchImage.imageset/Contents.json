@@ -1,23 +1,8 @@
 {
   "images" : [
-    {
-      "filename" : "powerbill 1.png",
-      "idiom" : "universal",
-      "scale" : "1x"
-    },
-    {
-      "filename" : "powerbill.png",
-      "idiom" : "universal",
-      "scale" : "2x"
-    },
-    {
-      "filename" : "powerbill 2.png",
-      "idiom" : "universal",
-      "scale" : "3x"
-    }
+    { "filename" : "launch_mark@1x.png", "idiom" : "universal", "scale" : "1x" },
+    { "filename" : "launch_mark@2x.png", "idiom" : "universal", "scale" : "2x" },
+    { "filename" : "launch_mark@3x.png", "idiom" : "universal", "scale" : "3x" }
   ],
-  "info" : {
-    "author" : "xcode",
-    "version" : 1
-  }
+  "info" : { "author" : "xcode", "version" : 1 }
 }

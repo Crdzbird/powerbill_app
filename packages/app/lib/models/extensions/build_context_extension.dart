@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:ui';
-import 'package:app/models/extensions/color_extension.dart';
 import 'package:app/models/extensions/color_scheme_extension.dart';
 import 'package:app/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
 import 'package:app/presentation/settings/cubit/font/font_cubit.dart';
@@ -126,18 +125,21 @@ extension BuildContextExtension on BuildContext {
     ),
   );
 
-  /// The price ramp, corrected for the user's colour vision.
+  /// The price ramp, left alone.
   ///
-  /// The scheme gets this correction on its way through
-  /// `colorBlindnessColorScheme`; these four are not part of the scheme, so
-  /// they have to be put through the same transform explicitly or they would
-  /// be the only colours on screen that ignore the setting.
-  PricePositioning _prices(Brightness brightness) {
-    final type = select<DaltonismCubit, DaltonismEnum>((cubit) => cubit.state);
-    return PricePositioning.semantic(
-      brightness,
-    ).map((colour) => colour.colorBlindness(type));
-  }
+  /// It used to be put through `colorBlindness`, which *simulates* a
+  /// deficiency. That is the wrong direction for a user who already has one:
+  /// they then view the simulated colour through their own eyes, so the
+  /// transform lands twice. Measured in Lab across all eight types, it made
+  /// the worst-separated pair of bands closer every single time — an
+  /// accessibility setting that left things slightly worse than switching it
+  /// off.
+  ///
+  /// Daltonizing instead helps protanopia and tritanopia and hurts
+  /// deuteranopia, so there is no one transform to reach for either. The ramp
+  /// is spread in lightness precisely so it needs none: see [lightPriceRamp].
+  PricePositioning _prices(Brightness brightness) =>
+      PricePositioning.semantic(brightness);
 
   Future<Object?> showAdaptiveDatePicker(
     Key key, {

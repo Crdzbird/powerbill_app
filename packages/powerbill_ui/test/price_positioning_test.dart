@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:daltonism/daltonism.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -222,4 +224,77 @@ void main() {
       everyElement(black),
     );
   });
+
+  group('surviving a colour-vision deficiency', () {
+    // The band is what the user reads a price by, so it has to survive being
+    // seen through their own eyes. Everything here measures the *perceived*
+    // colour — the rendered ramp put through the simulation for that type —
+    // because that, not the hex value, is what reaches them.
+    //
+    // The previous ramp separated its worst pair by 0.5 delta-E under
+    // achromatopsia, which is to say the four bands were one colour.
+    for (final brightness in Brightness.values) {
+      for (final type in DaltonismEnum.values) {
+        if (type == DaltonismEnum.none) continue;
+
+        test('${brightness.name} bands stay apart under ${type.name}', () {
+          final ramp = PricePositioning.semantic(brightness);
+          final seen = {
+            for (final band in PriceBand.values)
+              band: ColorTransform.simulate(ramp(band), type),
+          };
+
+          for (final a in PriceBand.values) {
+            for (final b in PriceBand.values) {
+              if (a.index >= b.index) continue;
+              expect(
+                _deltaE(seen[a]!, seen[b]!),
+                greaterThan(_floor(type)),
+                reason: '${a.name} and ${b.name} merge under ${type.name}',
+              );
+            }
+          }
+        });
+      }
+    }
+  });
 }
+
+/// Perceptual distance, CIE76. Far better than any RGB metric at answering the
+/// only question that matters here: can these two be told apart.
+double _deltaE(Color a, Color b) {
+  List<double> lab(Color c) {
+    double lin(double v) => v <= 0.04045
+        ? v / 12.92
+        : math.pow((v + 0.055) / 1.055, 2.4).toDouble();
+    final r = lin(c.r);
+    final g = lin(c.g);
+    final bl = lin(c.b);
+    final x = (0.4124 * r + 0.3576 * g + 0.1805 * bl) / 0.95047;
+    final y = 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+    final z = (0.0193 * r + 0.1192 * g + 0.9505 * bl) / 1.08883;
+    double f(double t) =>
+        t > 0.008856 ? math.pow(t, 1 / 3).toDouble() : 7.787 * t + 16 / 116;
+    return [116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))];
+  }
+
+  final p = lab(a);
+  final q = lab(b);
+  return math.sqrt(
+    math.pow(p[0] - q[0], 2) +
+        math.pow(p[1] - q[1], 2) +
+        math.pow(p[2] - q[2], 2),
+  );
+}
+
+/// The separation this ramp actually achieves, per type.
+///
+/// Total colour blindness gets a lower bar, and honestly so: with no hue left
+/// at all, four bands can only be told apart by lightness, and four lightness
+/// steps that also clear 3:1 contrast on both surfaces do not leave much room.
+/// That is the case the glyph and the bar length were always carrying — colour
+/// has never been the only channel here.
+double _floor(DaltonismEnum type) => switch (type) {
+  DaltonismEnum.achromatopsia || DaltonismEnum.achromatomaly => 6,
+  _ => 7,
+};

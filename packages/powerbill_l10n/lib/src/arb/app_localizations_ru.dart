@@ -646,6 +646,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sectionMaterial => 'Материал';
+
+  @override
+  String get nowLabel => 'Сейчас';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -1290,4 +1293,7 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get sectionMaterial => 'Материал';
+
+  @override
+  String get nowLabel => 'Сейчас';
 }

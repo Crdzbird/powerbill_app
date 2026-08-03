@@ -1252,6 +1252,12 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Material'**
   String get sectionMaterial;
+
+  /// No description provided for @nowLabel.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Now'**
+  String get nowLabel;
 }
 
 class _AppLocalizationsDelegate

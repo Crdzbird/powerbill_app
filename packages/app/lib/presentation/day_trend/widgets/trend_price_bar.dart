@@ -50,24 +50,31 @@ class TrendPriceBar extends StatelessWidget {
         // Half the height, so both ends are round rather than clipped
         // square. Not a token: it follows from the height.
         borderRadius: BorderRadius.circular(_height / 2),
-        child: LayoutBuilder(
-          builder: (context, constraints) => Stack(
+        // FractionallySizedBox rather than a LayoutBuilder, which cannot
+        // answer an intrinsic-height query — and the dashboard measures its
+        // whole body that way. Reusing this widget there with a LayoutBuilder
+        // inside it made the screen render nothing at all.
+        child: SizedBox(
+          height: _height,
+          child: Stack(
             children: [
               // The track, so a cheap hour still reads as a short bar in a
               // full-width slot rather than as a missing one.
-              Container(
-                height: _height,
-                width: constraints.maxWidth,
-                color: context.colorScheme.surfaceContainerHighest,
+              Positioned.fill(
+                child: ColoredBox(
+                  color: context.colorScheme.surfaceContainerHighest,
+                ),
               ),
-              Container(
-                height: _height,
+              FractionallySizedBox(
+                alignment: Alignment.centerLeft,
                 // A floor of a few percent, or the cheapest hour of every day
                 // renders as nothing at all.
-                width: constraints.maxWidth * (0.04 + _safeFraction * 0.96),
-                decoration: BoxDecoration(
-                  color: colour,
-                  borderRadius: BorderRadius.circular(_height / 2),
+                widthFactor: 0.04 + _safeFraction * 0.96,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: colour,
+                    borderRadius: BorderRadius.circular(_height / 2),
+                  ),
                 ),
               ),
             ],

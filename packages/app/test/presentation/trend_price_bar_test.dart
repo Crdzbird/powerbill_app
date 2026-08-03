@@ -17,9 +17,9 @@ void main() {
         ),
       ),
     );
-    // The filled half is the second Container in the stack.
-    final fills = find.byType(Container);
-    return tester.getSize(fills.at(1));
+    // The filled half is the fraction-sized box; the track behind it always
+    // spans the full width.
+    return tester.getSize(find.byType(FractionallySizedBox));
   }
 
   testWidgets('the cheapest hour still draws something', (tester) async {

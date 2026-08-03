@@ -300,5 +300,6 @@
     "sectionPrivacy": "Конфиденциальность",
     "sectionAbout": "О приложении",
     "materialStandard": "Обычный",
-    "sectionMaterial": "Материал"
+    "sectionMaterial": "Материал",
+    "nowLabel": "Сейчас"
 }

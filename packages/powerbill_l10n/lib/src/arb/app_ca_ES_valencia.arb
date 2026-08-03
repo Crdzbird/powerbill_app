@@ -300,5 +300,6 @@
     "sectionPrivacy": "Privacitat",
     "sectionAbout": "Quant a",
     "materialStandard": "Estàndard",
-    "sectionMaterial": "Material"
+    "sectionMaterial": "Material",
+    "nowLabel": "Ara"
 }

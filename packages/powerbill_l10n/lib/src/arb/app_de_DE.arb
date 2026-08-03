@@ -300,5 +300,6 @@
     "sectionPrivacy": "Datenschutz",
     "sectionAbout": "Über",
     "materialStandard": "Standard",
-    "sectionMaterial": "Material"
+    "sectionMaterial": "Material",
+    "nowLabel": "Jetzt"
 }

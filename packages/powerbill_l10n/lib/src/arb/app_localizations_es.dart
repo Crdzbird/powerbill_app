@@ -651,6 +651,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sectionMaterial => 'Material';
+
+  @override
+  String get nowLabel => 'Ahora';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -1300,6 +1303,9 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get sectionMaterial => 'Material';
+
+  @override
+  String get nowLabel => 'Ahora';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -1949,4 +1955,7 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get sectionMaterial => 'Material';
+
+  @override
+  String get nowLabel => 'Ahora';
 }

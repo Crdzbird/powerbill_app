@@ -646,6 +646,9 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get sectionMaterial => 'Матеріал';
+
+  @override
+  String get nowLabel => 'Зараз';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -1290,4 +1293,7 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get sectionMaterial => 'Матеріал';
+
+  @override
+  String get nowLabel => 'Зараз';
 }

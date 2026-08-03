@@ -647,6 +647,9 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get sectionMaterial => 'Materiala';
+
+  @override
+  String get nowLabel => 'Orain';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -1292,4 +1295,7 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get sectionMaterial => 'Materiala';
+
+  @override
+  String get nowLabel => 'Orain';
 }

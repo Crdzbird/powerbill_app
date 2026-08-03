@@ -300,5 +300,6 @@
     "sectionPrivacy": "Конфіденційність",
     "sectionAbout": "Про застосунок",
     "materialStandard": "Звичайний",
-    "sectionMaterial": "Матеріал"
+    "sectionMaterial": "Матеріал",
+    "nowLabel": "Зараз"
 }

@@ -3,6 +3,8 @@ library;
 
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/dashboard/view/responsive/responsive_dashboard.dart';
+import 'package:app/presentation/dashboard/widgets/lottie_loader.dart';
+import 'package:app/presentation/dashboard/widgets/price_hero.dart';
 import 'package:app/presentation/widgets/marquee_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -27,17 +29,34 @@ void main() {
     WidgetTester tester,
     Size size, {
     double textScale = 1.0,
+    bool coveringNow = false,
   }) async {
     late RepositoryHarness harness;
     late PowerbillCubit cubit;
 
     await tester.runAsync(() async {
       harness = RepositoryHarness();
+      // A fixed past day never contains the current hour, so
+      // `currentPowerbill` is null and anything keyed to "now" has nothing to
+      // render. Seed today when the test is about what is on screen.
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+      final day =
+          '${today.year.toString().padLeft(4, '0')}-'
+          '${today.month.toString().padLeft(2, '0')}-'
+          '${today.day.toString().padLeft(2, '0')}';
+
       await harness.seed(
-        intervalsFrom(['0.20669', '0.20669'], from: DateTime(2026, 8, 2)),
+        coveringNow
+            ? intervalsFrom(
+                [for (var h = 0; h < 24; h++) '0.${10 + h}000'],
+                from: today,
+                localDate: day,
+              )
+            : intervalsFrom(['0.20669', '0.20669'], from: DateTime(2026, 8, 2)),
       );
       cubit = PowerbillCubit(harness.repository);
-      await cubit.localPowerbills('2026-08-02');
+      await cubit.localPowerbills(coveringNow ? day : '2026-08-02');
     });
     addTearDown(() => tester.runAsync(harness.close));
 
@@ -177,6 +196,51 @@ void main() {
     testWidgets('lays out in landscape', (tester) async {
       await pumpDashboard(tester, const Size(844, 390));
       expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('actually shows the price', (tester) async {
+      // Every test above asserts only that nothing threw, which is how a
+      // dashboard that rendered a completely empty body passed all of them.
+      // A layout that does not crash and a layout that shows something are
+      // different claims and both are worth making.
+      await pumpDashboard(tester, const Size(390, 844), coveringNow: true);
+
+      expect(tester.takeException(), isNull);
+      expect(find.byType(PriceHero), findsOneWidget);
+      expect(
+        find.textContaining('0.'),
+        findsWidgets,
+        reason: 'the seeded price is nowhere on screen',
+      );
+    });
+
+    testWidgets('gives the hero real height', (tester) async {
+      // The flex children of a Column measure as zero under the intrinsic
+      // pass SliverFillRemaining does, so a widget wrapped in Flexible here
+      // collapses silently rather than failing.
+      await pumpDashboard(tester, const Size(390, 844), coveringNow: true);
+
+      expect(tester.getSize(find.byType(PriceHero)).height, greaterThan(60));
+    });
+
+    testWidgets('the price is not clipped', (tester) async {
+      // It carries its unit and "(incl. tax)" in one string, which at display
+      // size ran past the right edge and lost its last digits.
+      await pumpDashboard(tester, const Size(390, 844), coveringNow: true);
+
+      final hero = tester.getSize(find.byType(PriceHero));
+      expect(hero.width, lessThanOrEqualTo(390));
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('the animation keeps its height', (tester) async {
+      // Flexible would have given it zero here, which is how it vanished.
+      await pumpDashboard(tester, const Size(390, 844), coveringNow: true);
+
+      expect(
+        tester.getSize(find.byType(LoattieLoader)).height,
+        greaterThan(100),
+      );
     });
 
     testWidgets('scrolls rather than overflowing', (tester) async {

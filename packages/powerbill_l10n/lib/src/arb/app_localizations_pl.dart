@@ -645,6 +645,9 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get sectionMaterial => 'Materiał';
+
+  @override
+  String get nowLabel => 'Teraz';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -1288,4 +1291,7 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get sectionMaterial => 'Materiał';
+
+  @override
+  String get nowLabel => 'Teraz';
 }

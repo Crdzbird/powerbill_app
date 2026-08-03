@@ -293,7 +293,7 @@ class AppLocalizationsEu extends AppLocalizations {
   String get selectFont => 'Hautatu letra-tipoa';
 
   @override
-  String get colorBlindness => 'Daltonismo modua';
+  String get colorBlindness => 'Kolore-ikusmena';
 
   @override
   String get selectColorBlindness => 'Hautatu daltonismo modua';
@@ -361,14 +361,14 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get descriptionLowestFareNotification =>
-      'Jaso abisua eguneko ordurik merkeena hasten denean, garbigailua, ontzi-garbigailua edo autoaren kargagailua argia merkeen dagoenean erabiltzeko.';
+      'Eguneko ordurik merkeena hasten denean.';
 
   @override
   String get aboveAvgNotification => 'Batez bestekoaren gaineko prezioa';
 
   @override
   String get descriptionAboveAvgNotification =>
-      'Jaso abisua prezioa eguneko batez bestekoaren gainetik igotzen denean, itxaron dezakeena atzeratzeko.';
+      'Prezioa eguneko batez bestekoa gainditzen duenean.';
 
   @override
   String get notificationsUnavailable =>
@@ -397,7 +397,7 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String chartTime(DateTime time) {
-    final intl.DateFormat timeDateFormat = intl.DateFormat('H a', localeName);
+    final intl.DateFormat timeDateFormat = intl.DateFormat('H:mm', localeName);
     final String timeString = timeDateFormat.format(time);
 
     return '$timeString';
@@ -607,28 +607,28 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get descriptionWindowNotification =>
-      'Jaso abisua eguneko hiru orduko tarterik merkeena hurbiltzen denean, zerbait luzea antolatzeko: ontzi-garbigailua edo autoa kargatzea.';
+      'Hiru orduko tarterik merkeena hurbiltzen denean.';
 
   @override
   String get freeNotification => 'Ia doan';
 
   @override
   String get descriptionFreeNotification =>
-      'Jaso abisua argia kilowattordu bakoitzeko zentimo batera edo gutxiagora jaisten denean.';
+      'Argia kWh-ko zentimo batera edo gutxiagora jaisten denean.';
 
   @override
   String get unusualNotification => 'Ohiz kanpoko eguna';
 
   @override
   String get descriptionUnusualNotification =>
-      'Jaso abisua eguna azken hogeita hamar egunetakoaz oso bestelakoa denean, merkeagoa zein garestiagoa izan.';
+      'Eguna azken hogeita hamarretatik urruntzen denean.';
 
   @override
   String get spikeNotification => 'Prezioa igotzear';
 
   @override
   String get descriptionSpikeNotification =>
-      'Jaso abisua hurrengo ordua honen bikoitza gutxienez kostatuko denean, egiten ari zarena lehenago amaitzeko.';
+      'Hurrengo ordua honen bikoitza kostatzen denean.';
 
   @override
   String get sectionAppearance => 'Itxura';
@@ -932,7 +932,7 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
   String get selectFont => 'Hautatu letra-tipoa';
 
   @override
-  String get colorBlindness => 'Daltonismo modua';
+  String get colorBlindness => 'Kolore-ikusmena';
 
   @override
   String get selectColorBlindness => 'Hautatu daltonismo modua';
@@ -1000,14 +1000,14 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get descriptionLowestFareNotification =>
-      'Jaso abisua eguneko ordurik merkeena hasten denean, garbigailua, ontzi-garbigailua edo autoaren kargagailua argia merkeen dagoenean erabiltzeko.';
+      'Eguneko ordurik merkeena hasten denean.';
 
   @override
   String get aboveAvgNotification => 'Batez bestekoaren gaineko prezioa';
 
   @override
   String get descriptionAboveAvgNotification =>
-      'Jaso abisua prezioa eguneko batez bestekoaren gainetik igotzen denean, itxaron dezakeena atzeratzeko.';
+      'Prezioa eguneko batez bestekoa gainditzen duenean.';
 
   @override
   String get notificationsUnavailable =>
@@ -1036,7 +1036,7 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String chartTime(DateTime time) {
-    final intl.DateFormat timeDateFormat = intl.DateFormat('H a', localeName);
+    final intl.DateFormat timeDateFormat = intl.DateFormat('H:mm', localeName);
     final String timeString = timeDateFormat.format(time);
 
     return '$timeString';
@@ -1246,28 +1246,28 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get descriptionWindowNotification =>
-      'Jaso abisua eguneko hiru orduko tarterik merkeena hurbiltzen denean, zerbait luzea antolatzeko: ontzi-garbigailua edo autoa kargatzea.';
+      'Hiru orduko tarterik merkeena hurbiltzen denean.';
 
   @override
   String get freeNotification => 'Ia doan';
 
   @override
   String get descriptionFreeNotification =>
-      'Jaso abisua argia kilowattordu bakoitzeko zentimo batera edo gutxiagora jaisten denean.';
+      'Argia kWh-ko zentimo batera edo gutxiagora jaisten denean.';
 
   @override
   String get unusualNotification => 'Ohiz kanpoko eguna';
 
   @override
   String get descriptionUnusualNotification =>
-      'Jaso abisua eguna azken hogeita hamar egunetakoaz oso bestelakoa denean, merkeagoa zein garestiagoa izan.';
+      'Eguna azken hogeita hamarretatik urruntzen denean.';
 
   @override
   String get spikeNotification => 'Prezioa igotzear';
 
   @override
   String get descriptionSpikeNotification =>
-      'Jaso abisua hurrengo ordua honen bikoitza gutxienez kostatuko denean, egiten ari zarena lehenago amaitzeko.';
+      'Hurrengo ordua honen bikoitza kostatzen denean.';
 
   @override
   String get sectionAppearance => 'Itxura';

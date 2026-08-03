@@ -1,0 +1,91 @@
+import 'package:app/models/extensions/build_context_extension.dart';
+import 'package:extensive_extensions/extensive_extensions.dart';
+import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/material.dart';
+import 'package:powerbill_l10n/powerbill_l10n.dart';
+
+/// How many horizontal gridlines the chart aims for.
+///
+/// fl_chart picks its own interval when you do not give it one, and on a
+/// €0.06–€0.21 day it chose about sixteen: the labels collided into each other
+/// at the top of the axis and were clipped at both ends. Five is enough to
+/// read a price off the chart and few enough that they never touch.
+const _targetHorizontalLines = 5;
+
+/// Hours between labels on the time axis.
+///
+/// Every four hours gives seven labels across a day, which fits a phone in
+/// portrait without crowding and still lands on the times people look for.
+const _hoursBetweenLabels = 4.0;
+
+/// The gap between horizontal gridlines for a range of [min] to [max].
+///
+/// Rounded up to a step people count in — 1, 2, 2.5 or 5 cents and their
+/// powers — rather than whatever `span / 4` happens to be. An axis labelled
+/// €0.0985 is arithmetically correct and useless, and the same number has to
+/// serve both the gridlines and the labels or they drift apart: the lines end
+/// up sitting between the prices instead of on them.
+double horizontalInterval(double min, double max) {
+  final span = (max - min).abs();
+  if (span == 0) return 1;
+
+  final rough = span / (_targetHorizontalLines - 1);
+  var magnitude = 0.0001;
+  while (magnitude < 1000) {
+    for (final step in const [1.0, 2.0, 2.5, 5.0]) {
+      final candidate = step * magnitude;
+      if (candidate >= rough) return candidate;
+    }
+    magnitude *= 10;
+  }
+  return rough;
+}
+
+/// The gap between labels on the time axis.
+double verticalInterval() => _hoursBetweenLabels;
+
+/// Prices down the left edge.
+///
+/// These were scrolling marquees, which is a strange thing for an axis to do —
+/// a label that moves cannot be read at a glance, and reading a value off the
+/// axis is the whole job. They are plain text now, with room reserved for the
+/// widest price so nothing is cut off.
+AxisTitles priceAxis(BuildContext context, double min, double max) =>
+    AxisTitles(
+  sideTitles: SideTitles(
+    showTitles: true,
+    reservedSize: 56,
+    // The same step the gridlines use, so every line carries a label and
+    // every label sits on a line.
+    interval: horizontalInterval(min, max),
+    minIncluded: false,
+    maxIncluded: false,
+    getTitlesWidget: (value, meta) => SideTitleWidget(
+      meta: meta,
+      child: Text(
+        context.l10n.cost(value),
+        style: context.textTheme.labelSmall?.copyWith(
+          color: context.colorScheme.onSurfaceVariant,
+        ),
+      ),
+    ),
+  ),
+);
+
+/// Times along the bottom.
+AxisTitles timeAxis(BuildContext context) => AxisTitles(
+  sideTitles: SideTitles(
+    showTitles: true,
+    reservedSize: 28,
+    interval: verticalInterval(),
+    getTitlesWidget: (value, meta) => SideTitleWidget(
+      meta: meta,
+      child: Text(
+        context.l10n.chartTime(value.toHour()),
+        style: context.textTheme.labelSmall?.copyWith(
+          color: context.colorScheme.onSurfaceVariant,
+        ),
+      ),
+    ),
+  ),
+);

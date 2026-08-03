@@ -293,7 +293,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get selectFont => 'Schriftart auswählen';
 
   @override
-  String get colorBlindness => 'Farbenblindheitsmodus';
+  String get colorBlindness => 'Farbsehen';
 
   @override
   String get selectColorBlindness => 'Farbenblindheitsmodus auswählen';
@@ -361,14 +361,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get descriptionLowestFareNotification =>
-      'Lassen Sie sich benachrichtigen, wenn die günstigste Stunde des Tages beginnt, damit Waschmaschine, Spülmaschine oder Autoladegerät laufen können, während der Strom am wenigsten kostet.';
+      'Wenn die günstigste Stunde des Tages beginnt.';
 
   @override
   String get aboveAvgNotification => 'Preis über dem Durchschnitt';
 
   @override
   String get descriptionAboveAvgNotification =>
-      'Lassen Sie sich benachrichtigen, wenn der Preis über den heutigen Durchschnitt steigt, damit Sie alles verschieben können, was warten kann.';
+      'Wenn der Preis über den Tagesdurchschnitt steigt.';
 
   @override
   String get notificationsUnavailable =>
@@ -398,7 +398,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String chartTime(DateTime time) {
-    final intl.DateFormat timeDateFormat = intl.DateFormat('H a', localeName);
+    final intl.DateFormat timeDateFormat = intl.DateFormat('H:mm', localeName);
     final String timeString = timeDateFormat.format(time);
 
     return '$timeString';
@@ -609,28 +609,28 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get descriptionWindowNotification =>
-      'Lassen Sie sich benachrichtigen, wenn der günstigste Dreistundenblock des Tages bevorsteht, um Längeres wie Spülmaschine oder Autoladen zu planen.';
+      'Wenn der günstigste Dreistundenblock bevorsteht.';
 
   @override
   String get freeNotification => 'Fast umsonst';
 
   @override
   String get descriptionFreeNotification =>
-      'Lassen Sie sich benachrichtigen, wenn der Strom auf einen Cent je Kilowattstunde oder weniger fällt.';
+      'Wenn der Strom auf einen Cent je kWh oder weniger fällt.';
 
   @override
   String get unusualNotification => 'Ungewöhnlicher Tag';
 
   @override
   String get descriptionUnusualNotification =>
-      'Lassen Sie sich benachrichtigen, wenn der Tag deutlich von den letzten dreißig Tagen abweicht — ungewöhnlich günstig oder ungewöhnlich teuer.';
+      'Wenn der Tag stark von den letzten dreißig abweicht.';
 
   @override
   String get spikeNotification => 'Preis steigt gleich';
 
   @override
   String get descriptionSpikeNotification =>
-      'Lassen Sie sich benachrichtigen, wenn die nächste Stunde mindestens doppelt so viel kostet wie diese, damit Sie vorher fertig werden.';
+      'Wenn die nächste Stunde doppelt so viel kostet.';
 
   @override
   String get sectionAppearance => 'Darstellung';
@@ -934,7 +934,7 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
   String get selectFont => 'Schriftart auswählen';
 
   @override
-  String get colorBlindness => 'Farbenblindheitsmodus';
+  String get colorBlindness => 'Farbsehen';
 
   @override
   String get selectColorBlindness => 'Farbenblindheitsmodus auswählen';
@@ -1002,14 +1002,14 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get descriptionLowestFareNotification =>
-      'Lassen Sie sich benachrichtigen, wenn die günstigste Stunde des Tages beginnt, damit Waschmaschine, Spülmaschine oder Autoladegerät laufen können, während der Strom am wenigsten kostet.';
+      'Wenn die günstigste Stunde des Tages beginnt.';
 
   @override
   String get aboveAvgNotification => 'Preis über dem Durchschnitt';
 
   @override
   String get descriptionAboveAvgNotification =>
-      'Lassen Sie sich benachrichtigen, wenn der Preis über den heutigen Durchschnitt steigt, damit Sie alles verschieben können, was warten kann.';
+      'Wenn der Preis über den Tagesdurchschnitt steigt.';
 
   @override
   String get notificationsUnavailable =>
@@ -1039,7 +1039,7 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String chartTime(DateTime time) {
-    final intl.DateFormat timeDateFormat = intl.DateFormat('H a', localeName);
+    final intl.DateFormat timeDateFormat = intl.DateFormat('H:mm', localeName);
     final String timeString = timeDateFormat.format(time);
 
     return '$timeString';
@@ -1250,28 +1250,28 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get descriptionWindowNotification =>
-      'Lassen Sie sich benachrichtigen, wenn der günstigste Dreistundenblock des Tages bevorsteht, um Längeres wie Spülmaschine oder Autoladen zu planen.';
+      'Wenn der günstigste Dreistundenblock bevorsteht.';
 
   @override
   String get freeNotification => 'Fast umsonst';
 
   @override
   String get descriptionFreeNotification =>
-      'Lassen Sie sich benachrichtigen, wenn der Strom auf einen Cent je Kilowattstunde oder weniger fällt.';
+      'Wenn der Strom auf einen Cent je kWh oder weniger fällt.';
 
   @override
   String get unusualNotification => 'Ungewöhnlicher Tag';
 
   @override
   String get descriptionUnusualNotification =>
-      'Lassen Sie sich benachrichtigen, wenn der Tag deutlich von den letzten dreißig Tagen abweicht — ungewöhnlich günstig oder ungewöhnlich teuer.';
+      'Wenn der Tag stark von den letzten dreißig abweicht.';
 
   @override
   String get spikeNotification => 'Preis steigt gleich';
 
   @override
   String get descriptionSpikeNotification =>
-      'Lassen Sie sich benachrichtigen, wenn die nächste Stunde mindestens doppelt so viel kostet wie diese, damit Sie vorher fertig werden.';
+      'Wenn die nächste Stunde doppelt so viel kostet.';
 
   @override
   String get sectionAppearance => 'Darstellung';

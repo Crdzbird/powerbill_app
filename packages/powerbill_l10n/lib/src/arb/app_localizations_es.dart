@@ -296,7 +296,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get selectFont => 'Seleccionar fuente';
 
   @override
-  String get colorBlindness => 'Modo de daltonismo';
+  String get colorBlindness => 'Visión del color';
 
   @override
   String get selectColorBlindness => 'Seleccionar modo de daltonismo';
@@ -364,14 +364,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get descriptionLowestFareNotification =>
-      'Reciba un aviso cuando empiece la hora más barata del día, para poner la lavadora, el lavavajillas o el cargador del coche mientras la luz cuesta menos.';
+      'Cuando empieza la hora más barata del día.';
 
   @override
   String get aboveAvgNotification => 'Precio por encima de la media';
 
   @override
   String get descriptionAboveAvgNotification =>
-      'Reciba un aviso cuando el precio suba por encima de la media del día, para posponer lo que pueda esperar.';
+      'Cuando el precio supera la media del día.';
 
   @override
   String get notificationsUnavailable =>
@@ -400,7 +400,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String chartTime(DateTime time) {
-    final intl.DateFormat timeDateFormat = intl.DateFormat('H a', localeName);
+    final intl.DateFormat timeDateFormat = intl.DateFormat('H:mm', localeName);
     final String timeString = timeDateFormat.format(time);
 
     return '$timeString';
@@ -611,28 +611,28 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get descriptionWindowNotification =>
-      'Reciba un aviso cuando se acerque el bloque de tres horas más barato del día, para programar algo largo como el lavavajillas o cargar el coche.';
+      'Cuando se acerca el bloque de tres horas más barato.';
 
   @override
   String get freeNotification => 'Casi gratis';
 
   @override
   String get descriptionFreeNotification =>
-      'Reciba un aviso cuando la luz baje a un céntimo por kilovatio hora o menos.';
+      'Cuando la luz baja a un céntimo por kWh o menos.';
 
   @override
   String get unusualNotification => 'Día atípico';
 
   @override
   String get descriptionUnusualNotification =>
-      'Reciba un aviso cuando el día se aparte mucho de lo que ha costado en los últimos treinta días, ya sea más barato o más caro de lo normal.';
+      'Cuando el día se aparta mucho de los últimos treinta.';
 
   @override
   String get spikeNotification => 'El precio va a subir';
 
   @override
   String get descriptionSpikeNotification =>
-      'Reciba un aviso cuando la hora siguiente cueste al menos el doble que esta, para que pueda terminar antes lo que esté haciendo.';
+      'Cuando la hora siguiente cuesta el doble que esta.';
 
   @override
   String get sectionAppearance => 'Apariencia';
@@ -939,7 +939,7 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String get selectFont => 'Seleccionar fuente';
 
   @override
-  String get colorBlindness => 'Modo de daltonismo';
+  String get colorBlindness => 'Visión del color';
 
   @override
   String get selectColorBlindness => 'Seleccionar modo de daltonismo';
@@ -1007,14 +1007,14 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get descriptionLowestFareNotification =>
-      'Reciba un aviso cuando empiece la hora más barata del día, para poner la lavadora, el lavavajillas o el cargador del coche mientras la luz cuesta menos.';
+      'Cuando empieza la hora más barata del día.';
 
   @override
   String get aboveAvgNotification => 'Precio por encima de la media';
 
   @override
   String get descriptionAboveAvgNotification =>
-      'Reciba un aviso cuando el precio suba por encima de la media del día, para posponer lo que pueda esperar.';
+      'Cuando el precio supera la media del día.';
 
   @override
   String get notificationsUnavailable =>
@@ -1043,7 +1043,7 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String chartTime(DateTime time) {
-    final intl.DateFormat timeDateFormat = intl.DateFormat('H a', localeName);
+    final intl.DateFormat timeDateFormat = intl.DateFormat('H:mm', localeName);
     final String timeString = timeDateFormat.format(time);
 
     return '$timeString';
@@ -1254,28 +1254,28 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get descriptionWindowNotification =>
-      'Reciba un aviso cuando se acerque el bloque de tres horas más barato del día, para programar algo largo como el lavavajillas o cargar el coche.';
+      'Cuando se acerca el bloque de tres horas más barato.';
 
   @override
   String get freeNotification => 'Casi gratis';
 
   @override
   String get descriptionFreeNotification =>
-      'Reciba un aviso cuando la luz baje a un céntimo por kilovatio hora o menos.';
+      'Cuando la luz baja a un céntimo por kWh o menos.';
 
   @override
   String get unusualNotification => 'Día atípico';
 
   @override
   String get descriptionUnusualNotification =>
-      'Reciba un aviso cuando el día se aparte mucho de lo que ha costado en los últimos treinta días, ya sea más barato o más caro de lo normal.';
+      'Cuando el día se aparta mucho de los últimos treinta.';
 
   @override
   String get spikeNotification => 'El precio va a subir';
 
   @override
   String get descriptionSpikeNotification =>
-      'Reciba un aviso cuando la hora siguiente cueste al menos el doble que esta, para que pueda terminar antes lo que esté haciendo.';
+      'Cuando la hora siguiente cuesta el doble que esta.';
 
   @override
   String get sectionAppearance => 'Apariencia';
@@ -1582,7 +1582,7 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
   String get selectFont => 'Seleccionar fuente';
 
   @override
-  String get colorBlindness => 'Modo de daltonismo';
+  String get colorBlindness => 'Visión del color';
 
   @override
   String get selectColorBlindness => 'Seleccionar modo de daltonismo';
@@ -1650,14 +1650,14 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get descriptionLowestFareNotification =>
-      'Reciba un aviso cuando empiece la hora más barata del día, para poner la lavadora, el lavaplatos o el cargador del carro mientras la luz cuesta menos.';
+      'Cuando empieza la hora más barata del día.';
 
   @override
   String get aboveAvgNotification => 'Precio por encima de la media';
 
   @override
   String get descriptionAboveAvgNotification =>
-      'Reciba un aviso cuando el precio suba por encima de la media del día, para posponer lo que pueda esperar.';
+      'Cuando el precio supera la media del día.';
 
   @override
   String get notificationsUnavailable =>
@@ -1686,7 +1686,7 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String chartTime(DateTime time) {
-    final intl.DateFormat timeDateFormat = intl.DateFormat('H a', localeName);
+    final intl.DateFormat timeDateFormat = intl.DateFormat('H:mm', localeName);
     final String timeString = timeDateFormat.format(time);
 
     return '$timeString';
@@ -1897,28 +1897,28 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get descriptionWindowNotification =>
-      'Reciba un aviso cuando se acerque el bloque de tres horas más barato del día, para programar algo largo como el lavavajillas o cargar el coche.';
+      'Cuando se acerca el bloque de tres horas más barato.';
 
   @override
   String get freeNotification => 'Casi gratis';
 
   @override
   String get descriptionFreeNotification =>
-      'Reciba un aviso cuando la luz baje a un céntimo por kilovatio hora o menos.';
+      'Cuando la luz baja a un céntimo por kWh o menos.';
 
   @override
   String get unusualNotification => 'Día atípico';
 
   @override
   String get descriptionUnusualNotification =>
-      'Reciba un aviso cuando el día se aparte mucho de lo que ha costado en los últimos treinta días, ya sea más barato o más caro de lo normal.';
+      'Cuando el día se aparta mucho de los últimos treinta.';
 
   @override
   String get spikeNotification => 'El precio va a subir';
 
   @override
   String get descriptionSpikeNotification =>
-      'Reciba un aviso cuando la hora siguiente cueste al menos el doble que esta, para que pueda terminar antes lo que esté haciendo.';
+      'Cuando la hora siguiente cuesta el doble que esta.';
 
   @override
   String get sectionAppearance => 'Apariencia';

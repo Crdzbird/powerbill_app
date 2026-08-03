@@ -293,7 +293,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get selectFont => 'Wybierz czcionkę';
 
   @override
-  String get colorBlindness => 'Tryb daltonizmu';
+  String get colorBlindness => 'Widzenie barw';
 
   @override
   String get selectColorBlindness => 'Wybierz tryb daltonizmu';
@@ -361,14 +361,14 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get descriptionLowestFareNotification =>
-      'Otrzymaj powiadomienie, gdy zacznie się najtańsza godzina dnia, aby włączyć pralkę, zmywarkę lub ładowarkę samochodu, gdy prąd kosztuje najmniej.';
+      'Gdy zaczyna się najtańsza godzina dnia.';
 
   @override
   String get aboveAvgNotification => 'Cena powyżej średniej';
 
   @override
   String get descriptionAboveAvgNotification =>
-      'Otrzymaj powiadomienie, gdy cena wzrośnie powyżej dzisiejszej średniej, aby odłożyć to, co może poczekać.';
+      'Gdy cena przekracza dzisiejszą średnią.';
 
   @override
   String get notificationsUnavailable =>
@@ -397,7 +397,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String chartTime(DateTime time) {
-    final intl.DateFormat timeDateFormat = intl.DateFormat('H a', localeName);
+    final intl.DateFormat timeDateFormat = intl.DateFormat('H:mm', localeName);
     final String timeString = timeDateFormat.format(time);
 
     return '$timeString';
@@ -605,28 +605,28 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get descriptionWindowNotification =>
-      'Otrzymaj powiadomienie, gdy zbliża się najtańszy trzygodzinny blok dnia, aby zaplanować coś długiego — zmywarkę albo ładowanie samochodu.';
+      'Gdy zbliża się najtańszy trzygodzinny blok.';
 
   @override
   String get freeNotification => 'Prawie za darmo';
 
   @override
   String get descriptionFreeNotification =>
-      'Otrzymaj powiadomienie, gdy prąd spadnie do grosza za kilowatogodzinę lub mniej.';
+      'Gdy prąd spada do grosza za kWh lub mniej.';
 
   @override
   String get unusualNotification => 'Nietypowy dzień';
 
   @override
   String get descriptionUnusualNotification =>
-      'Otrzymaj powiadomienie, gdy dzień znacznie odbiega od ostatnich trzydziestu dni — nietypowo tanio albo nietypowo drogo.';
+      'Gdy dzień mocno odbiega od ostatnich trzydziestu.';
 
   @override
   String get spikeNotification => 'Cena zaraz skoczy';
 
   @override
   String get descriptionSpikeNotification =>
-      'Otrzymaj powiadomienie, gdy następna godzina kosztuje co najmniej dwa razy tyle co ta, abyś zdążył skończyć.';
+      'Gdy następna godzina kosztuje dwa razy tyle.';
 
   @override
   String get sectionAppearance => 'Wygląd';
@@ -930,7 +930,7 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
   String get selectFont => 'Wybierz czcionkę';
 
   @override
-  String get colorBlindness => 'Tryb daltonizmu';
+  String get colorBlindness => 'Widzenie barw';
 
   @override
   String get selectColorBlindness => 'Wybierz tryb daltonizmu';
@@ -998,14 +998,14 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get descriptionLowestFareNotification =>
-      'Otrzymaj powiadomienie, gdy zacznie się najtańsza godzina dnia, aby włączyć pralkę, zmywarkę lub ładowarkę samochodu, gdy prąd kosztuje najmniej.';
+      'Gdy zaczyna się najtańsza godzina dnia.';
 
   @override
   String get aboveAvgNotification => 'Cena powyżej średniej';
 
   @override
   String get descriptionAboveAvgNotification =>
-      'Otrzymaj powiadomienie, gdy cena wzrośnie powyżej dzisiejszej średniej, aby odłożyć to, co może poczekać.';
+      'Gdy cena przekracza dzisiejszą średnią.';
 
   @override
   String get notificationsUnavailable =>
@@ -1034,7 +1034,7 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String chartTime(DateTime time) {
-    final intl.DateFormat timeDateFormat = intl.DateFormat('H a', localeName);
+    final intl.DateFormat timeDateFormat = intl.DateFormat('H:mm', localeName);
     final String timeString = timeDateFormat.format(time);
 
     return '$timeString';
@@ -1242,28 +1242,28 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get descriptionWindowNotification =>
-      'Otrzymaj powiadomienie, gdy zbliża się najtańszy trzygodzinny blok dnia, aby zaplanować coś długiego — zmywarkę albo ładowanie samochodu.';
+      'Gdy zbliża się najtańszy trzygodzinny blok.';
 
   @override
   String get freeNotification => 'Prawie za darmo';
 
   @override
   String get descriptionFreeNotification =>
-      'Otrzymaj powiadomienie, gdy prąd spadnie do grosza za kilowatogodzinę lub mniej.';
+      'Gdy prąd spada do grosza za kWh lub mniej.';
 
   @override
   String get unusualNotification => 'Nietypowy dzień';
 
   @override
   String get descriptionUnusualNotification =>
-      'Otrzymaj powiadomienie, gdy dzień znacznie odbiega od ostatnich trzydziestu dni — nietypowo tanio albo nietypowo drogo.';
+      'Gdy dzień mocno odbiega od ostatnich trzydziestu.';
 
   @override
   String get spikeNotification => 'Cena zaraz skoczy';
 
   @override
   String get descriptionSpikeNotification =>
-      'Otrzymaj powiadomienie, gdy następna godzina kosztuje co najmniej dwa razy tyle co ta, abyś zdążył skończyć.';
+      'Gdy następna godzina kosztuje dwa razy tyle.';
 
   @override
   String get sectionAppearance => 'Wygląd';

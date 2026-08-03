@@ -293,7 +293,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get selectFont => 'Seleccionar font';
 
   @override
-  String get colorBlindness => 'Mode daltonisme';
+  String get colorBlindness => 'Visió del color';
 
   @override
   String get selectColorBlindness => 'Seleccionar mode daltonisme';
@@ -361,14 +361,14 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get descriptionLowestFareNotification =>
-      'Rep un avís quan comenci l\'hora més barata del dia, per posar la rentadora, el rentaplats o el carregador del cotxe mentre la llum costa menys.';
+      'Quan comença l\'hora més barata del dia.';
 
   @override
   String get aboveAvgNotification => 'Preu per damunt de la mitjana';
 
   @override
   String get descriptionAboveAvgNotification =>
-      'Rep un avís quan el preu pugi per damunt de la mitjana del dia, per ajornar el que pugui esperar.';
+      'Quan el preu supera la mitjana del dia.';
 
   @override
   String get notificationsUnavailable =>
@@ -397,7 +397,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String chartTime(DateTime time) {
-    final intl.DateFormat timeDateFormat = intl.DateFormat('H a', localeName);
+    final intl.DateFormat timeDateFormat = intl.DateFormat('H:mm', localeName);
     final String timeString = timeDateFormat.format(time);
 
     return '$timeString';
@@ -608,28 +608,28 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get descriptionWindowNotification =>
-      'Rep un avís quan s\'acosti el bloc de tres hores més barat del dia, per programar alguna cosa llarga com el rentaplats o carregar el cotxe.';
+      'Quan s\'acosta el bloc de tres hores més barat.';
 
   @override
   String get freeNotification => 'Gairebé gratis';
 
   @override
   String get descriptionFreeNotification =>
-      'Rep un avís quan la llum baixi a un cèntim per quilowatt hora o menys.';
+      'Quan la llum baixa a un cèntim per kWh o menys.';
 
   @override
   String get unusualNotification => 'Dia atípic';
 
   @override
   String get descriptionUnusualNotification =>
-      'Rep un avís quan el dia s\'aparti molt del que ha costat els últims trenta dies, tant si és més barat com més car del normal.';
+      'Quan el dia s\'aparta molt dels últims trenta.';
 
   @override
   String get spikeNotification => 'El preu pujarà';
 
   @override
   String get descriptionSpikeNotification =>
-      'Rep un avís quan l\'hora següent costi almenys el doble que aquesta, per poder acabar abans el que estiguis fent.';
+      'Quan l\'hora següent costa el doble que aquesta.';
 
   @override
   String get sectionAppearance => 'Aparença';
@@ -933,7 +933,7 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
   String get selectFont => 'Seleccionar font';
 
   @override
-  String get colorBlindness => 'Mode daltonisme';
+  String get colorBlindness => 'Visió del color';
 
   @override
   String get selectColorBlindness => 'Seleccionar mode daltonisme';
@@ -1001,14 +1001,14 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get descriptionLowestFareNotification =>
-      'Rep un avís quan comenci l\'hora més barata del dia, per posar la rentadora, el rentaplats o el carregador del cotxe mentre la llum costa menys.';
+      'Quan comença l\'hora més barata del dia.';
 
   @override
   String get aboveAvgNotification => 'Preu per damunt de la mitjana';
 
   @override
   String get descriptionAboveAvgNotification =>
-      'Rep un avís quan el preu pugi per damunt de la mitjana del dia, per ajornar el que pugui esperar.';
+      'Quan el preu supera la mitjana del dia.';
 
   @override
   String get notificationsUnavailable =>
@@ -1037,7 +1037,7 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String chartTime(DateTime time) {
-    final intl.DateFormat timeDateFormat = intl.DateFormat('H a', localeName);
+    final intl.DateFormat timeDateFormat = intl.DateFormat('H:mm', localeName);
     final String timeString = timeDateFormat.format(time);
 
     return '$timeString';
@@ -1248,28 +1248,28 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get descriptionWindowNotification =>
-      'Rep un avís quan s\'acosti el bloc de tres hores més barat del dia, per programar alguna cosa llarga com el rentaplats o carregar el cotxe.';
+      'Quan s\'acosta el bloc de tres hores més barat.';
 
   @override
   String get freeNotification => 'Gairebé gratis';
 
   @override
   String get descriptionFreeNotification =>
-      'Rep un avís quan la llum baixi a un cèntim per quilowatt hora o menys.';
+      'Quan la llum baixa a un cèntim per kWh o menys.';
 
   @override
   String get unusualNotification => 'Dia atípic';
 
   @override
   String get descriptionUnusualNotification =>
-      'Rep un avís quan el dia s\'aparti molt del que ha costat els últims trenta dies, tant si és més barat com més car del normal.';
+      'Quan el dia s\'aparta molt dels últims trenta.';
 
   @override
   String get spikeNotification => 'El preu pujarà';
 
   @override
   String get descriptionSpikeNotification =>
-      'Rep un avís quan l\'hora següent costi almenys el doble que aquesta, per poder acabar abans el que estiguis fent.';
+      'Quan l\'hora següent costa el doble que aquesta.';
 
   @override
   String get sectionAppearance => 'Aparença';
@@ -1576,7 +1576,7 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
   String get selectFont => 'Seleccionar tipografia';
 
   @override
-  String get colorBlindness => 'Mode per a daltonisme';
+  String get colorBlindness => 'Visió del color';
 
   @override
   String get selectColorBlindness => 'Seleccionar mode per a daltonisme';
@@ -1644,14 +1644,14 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get descriptionLowestFareNotification =>
-      'Rep un avís quan comenci l\'hora més barata del dia, per posar la rentadora, el rentaplats o el carregador del cotxe mentre la llum costa menys.';
+      'Quan comença l\'hora més barata del dia.';
 
   @override
   String get aboveAvgNotification => 'Preu per damunt de la mitjana';
 
   @override
   String get descriptionAboveAvgNotification =>
-      'Rep un avís quan el preu pugi per damunt de la mitjana del dia, per ajornar el que pugui esperar.';
+      'Quan el preu supera la mitjana del dia.';
 
   @override
   String get notificationsUnavailable =>
@@ -1680,7 +1680,7 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String chartTime(DateTime time) {
-    final intl.DateFormat timeDateFormat = intl.DateFormat('H a', localeName);
+    final intl.DateFormat timeDateFormat = intl.DateFormat('H:mm', localeName);
     final String timeString = timeDateFormat.format(time);
 
     return '$timeString';
@@ -1891,28 +1891,28 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get descriptionWindowNotification =>
-      'Rep un avís quan s\'acosti el bloc de tres hores més barat del dia, per programar alguna cosa llarga com el rentaplats o carregar el cotxe.';
+      'Quan s\'acosta el bloc de tres hores més barat.';
 
   @override
   String get freeNotification => 'Gairebé gratis';
 
   @override
   String get descriptionFreeNotification =>
-      'Rep un avís quan la llum baixi a un cèntim per quilowatt hora o menys.';
+      'Quan la llum baixa a un cèntim per kWh o menys.';
 
   @override
   String get unusualNotification => 'Dia atípic';
 
   @override
   String get descriptionUnusualNotification =>
-      'Rep un avís quan el dia s\'aparti molt del que ha costat els últims trenta dies, tant si és més barat com més car del normal.';
+      'Quan el dia s\'aparta molt dels últims trenta.';
 
   @override
   String get spikeNotification => 'El preu pujarà';
 
   @override
   String get descriptionSpikeNotification =>
-      'Rep un avís quan l\'hora següent costi almenys el doble que aquesta, per poder acabar abans el que estiguis fent.';
+      'Quan l\'hora següent costa el doble que aquesta.';
 
   @override
   String get sectionAppearance => 'Aparença';

@@ -293,7 +293,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get selectFont => 'Вибрати шрифт';
 
   @override
-  String get colorBlindness => 'Режим дальтонізму';
+  String get colorBlindness => 'Кольоровий зір';
 
   @override
   String get selectColorBlindness => 'Вибрати режим дальтонізму';
@@ -361,14 +361,14 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get descriptionLowestFareNotification =>
-      'Отримуйте сповіщення, коли починається найдешевша година дня, щоб увімкнути пральну чи посудомийну машину або зарядку автомобіля, поки електроенергія коштує найменше.';
+      'Коли починається найдешевша година дня.';
 
   @override
   String get aboveAvgNotification => 'Ціна вище середньої';
 
   @override
   String get descriptionAboveAvgNotification =>
-      'Отримуйте сповіщення, коли ціна піднімається вище середньої за день, щоб відкласти те, що може почекати.';
+      'Коли ціна піднімається вище середньої за день.';
 
   @override
   String get notificationsUnavailable =>
@@ -397,7 +397,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String chartTime(DateTime time) {
-    final intl.DateFormat timeDateFormat = intl.DateFormat('H a', localeName);
+    final intl.DateFormat timeDateFormat = intl.DateFormat('H:mm', localeName);
     final String timeString = timeDateFormat.format(time);
 
     return '$timeString';
@@ -606,28 +606,28 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get descriptionWindowNotification =>
-      'Отримуйте сповіщення, коли наближається найдешевший тригодинний інтервал дня, щоб запланувати щось довге — посудомийну машину або зарядку автомобіля.';
+      'Коли наближається найдешевший тригодинний інтервал.';
 
   @override
   String get freeNotification => 'Майже безкоштовно';
 
   @override
   String get descriptionFreeNotification =>
-      'Отримуйте сповіщення, коли електроенергія падає до одного цента за кіловат-годину або нижче.';
+      'Коли ціна падає до цента за кВт·год або нижче.';
 
   @override
   String get unusualNotification => 'Незвичайний день';
 
   @override
   String get descriptionUnusualNotification =>
-      'Отримуйте сповіщення, коли день суттєво відрізняється від останніх тридцяти днів — незвично дешево або незвично дорого.';
+      'Коли день суттєво відрізняється від останніх тридцяти.';
 
   @override
   String get spikeNotification => 'Ціна ось-ось зросте';
 
   @override
   String get descriptionSpikeNotification =>
-      'Отримуйте сповіщення, коли наступна година коштує щонайменше вдвічі дорожче за поточну, щоб устигнути завершити.';
+      'Коли наступна година коштує вдвічі дорожче.';
 
   @override
   String get sectionAppearance => 'Оформлення';
@@ -931,7 +931,7 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
   String get selectFont => 'Вибрати шрифт';
 
   @override
-  String get colorBlindness => 'Режим дальтонізму';
+  String get colorBlindness => 'Кольоровий зір';
 
   @override
   String get selectColorBlindness => 'Вибрати режим дальтонізму';
@@ -999,14 +999,14 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get descriptionLowestFareNotification =>
-      'Отримуйте сповіщення, коли починається найдешевша година дня, щоб увімкнути пральну чи посудомийну машину або зарядку автомобіля, поки електроенергія коштує найменше.';
+      'Коли починається найдешевша година дня.';
 
   @override
   String get aboveAvgNotification => 'Ціна вище середньої';
 
   @override
   String get descriptionAboveAvgNotification =>
-      'Отримуйте сповіщення, коли ціна піднімається вище середньої за день, щоб відкласти те, що може почекати.';
+      'Коли ціна піднімається вище середньої за день.';
 
   @override
   String get notificationsUnavailable =>
@@ -1035,7 +1035,7 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String chartTime(DateTime time) {
-    final intl.DateFormat timeDateFormat = intl.DateFormat('H a', localeName);
+    final intl.DateFormat timeDateFormat = intl.DateFormat('H:mm', localeName);
     final String timeString = timeDateFormat.format(time);
 
     return '$timeString';
@@ -1244,28 +1244,28 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get descriptionWindowNotification =>
-      'Отримуйте сповіщення, коли наближається найдешевший тригодинний інтервал дня, щоб запланувати щось довге — посудомийну машину або зарядку автомобіля.';
+      'Коли наближається найдешевший тригодинний інтервал.';
 
   @override
   String get freeNotification => 'Майже безкоштовно';
 
   @override
   String get descriptionFreeNotification =>
-      'Отримуйте сповіщення, коли електроенергія падає до одного цента за кіловат-годину або нижче.';
+      'Коли ціна падає до цента за кВт·год або нижче.';
 
   @override
   String get unusualNotification => 'Незвичайний день';
 
   @override
   String get descriptionUnusualNotification =>
-      'Отримуйте сповіщення, коли день суттєво відрізняється від останніх тридцяти днів — незвично дешево або незвично дорого.';
+      'Коли день суттєво відрізняється від останніх тридцяти.';
 
   @override
   String get spikeNotification => 'Ціна ось-ось зросте';
 
   @override
   String get descriptionSpikeNotification =>
-      'Отримуйте сповіщення, коли наступна година коштує щонайменше вдвічі дорожче за поточну, щоб устигнути завершити.';
+      'Коли наступна година коштує вдвічі дорожче.';
 
   @override
   String get sectionAppearance => 'Оформлення';

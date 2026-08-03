@@ -1,13 +1,24 @@
 import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/models/extensions/widget_extension.dart';
 import 'package:app/models/powerbill_list_transformer.dart';
-import 'package:app/presentation/widgets/marquee_text.dart';
-import 'package:extensive_extensions/extensive_extensions.dart';
+import 'package:app/presentation/day_trend/widgets/trend_chart_axes.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:local_powerbill/local_powerbill.dart';
-import 'package:powerbill_l10n/powerbill_l10n.dart';
+import 'package:powerbill_ui/powerbill_ui.dart';
 
+/// The day's price curve.
+///
+/// ## What this used to look like
+///
+/// Every point carried a different colour, because the dot painter hashed the
+/// stringified x-value into one — so a price chart came out as confetti, with
+/// twenty-four hues that meant nothing. The fill and the line were hashed the
+/// same way, off a localised string. Colour on a chart should carry meaning or
+/// stay out of the way; this did neither.
+///
+/// Now the line is one colour and only two dots are drawn: the cheapest hour
+/// and the dearest. Those are the two things anyone reads this chart to find.
 class TrendChart extends StatelessWidget {
   const TrendChart({
     super.key,
@@ -47,153 +58,114 @@ class TrendChart extends StatelessWidget {
       final pad = low == 0 ? 0.01 : low.abs() * 0.1;
       return (min: low - pad, max: high + pad);
     }
-    return (min: low, max: high);
+    // A little headroom, so the peak is not welded to the top edge.
+    final headroom = (high - low) * 0.08;
+    return (min: low - headroom, max: high + headroom);
   }
 
   @override
   Widget build(BuildContext context) {
     final yRange = _yRange;
+    final spots = _powerbills.sortByStart().toFlSpots();
+
     return Container(
       width: _width ?? context.width,
       height: _height ?? context.height,
-      margin: const EdgeInsets.only(top: 8, left: 8, right: 8),
-      child:
-          _shimmer
-              ? LineChart(
-                LineChartData(minX: 0, maxX: 1, minY: 0, maxY: 1),
-              ).shimmer(context)
-              : LineChart(
-                transformationConfig: const FlTransformationConfig(
-                  scaleAxis: FlScaleAxis.free,
-                  trackpadScrollCausesScale: true,
-                ),
-                LineChartData(
-                  minX: _powerbills.minTime(),
-                  maxX: _powerbills.maxTime(),
-                  rangeAnnotations: RangeAnnotations(
-                    verticalRangeAnnotations: [
-                      VerticalRangeAnnotation(
-                        x1: _powerbills.minTime(),
-                        x2: _powerbills.maxTime(),
-                        color: context.theme.colorScheme.surfaceContainer
-                            .withAlpha(50),
-                      ),
-                    ],
-                    horizontalRangeAnnotations: [
-                      HorizontalRangeAnnotation(
-                        y1: yRange.min,
-                        y2: yRange.max,
-                        color: context.theme.colorScheme.surfaceContainer
-                            .withAlpha(50),
-                      ),
-                    ],
-                  ),
-                  minY: yRange.min,
-                  maxY: yRange.max,
-                  lineTouchData: LineTouchData(
-                    touchTooltipData: LineTouchTooltipData(
-                      getTooltipColor:
-                          (touchedSpot) =>
-                              context.theme.colorScheme.surface.withAlpha(150),
-                      fitInsideHorizontally: true,
-                      fitInsideVertically: true,
-                    ),
-                  ),
-                  lineBarsData: [
-                    LineChartBarData(
-                      spots: _powerbills.sortByStart().toFlSpots(),
-                      barWidth: 5,
-                      dotData: FlDotData(
-                        getDotPainter:
-                            (p0, p1, p2, p3) => FlDotCirclePainter(
-                              color: '$p1'.toColor(),
-                              strokeColor: '$p1'.toColor().withAlpha(150),
-                            ),
-                      ),
-                      belowBarData: BarAreaData(
-                        show: true,
-                        cutOffY: yRange.min,
-                        gradient: LinearGradient(
-                          colors: context.l10n.powerbill.generateGradientColors(
-                            3,
-                          ),
-                          begin: Alignment.bottomCenter,
-                          end: Alignment.topCenter,
-                        ),
-                      ),
-                      color: context.l10n.powerbill.toColor(),
-                    ),
-                  ],
-                  titlesData: FlTitlesData(
-                    leftTitles: AxisTitles(
-                      sideTitles: SideTitles(
-                        showTitles: true,
-                        reservedSize: 40,
-                        minIncluded: false,
-                        getTitlesWidget:
-                            (value, meta) => SideTitleWidget(
-                              meta: meta,
-                              fitInside: SideTitleFitInsideData.fromTitleMeta(
-                                meta,
-                              ),
-                              child: MarqueeText(
-                                startPauseDuration: const Duration(seconds: 2),
-                                child: Text(
-                                  context.l10n.cost(value),
-                                  style: context.textTheme.labelMedium,
-                                ),
-                              ),
-                            ),
-                      ),
-                    ),
-                    bottomTitles: AxisTitles(
-                      sideTitles: SideTitles(
-                        showTitles: true,
-                        getTitlesWidget:
-                            (value, meta) => SideTitleWidget(
-                              meta: meta,
-                              fitInside: SideTitleFitInsideData.fromTitleMeta(
-                                meta,
-                              ),
-                              child: MarqueeText(
-                                startPauseDuration: const Duration(seconds: 2),
-                                child: Text(
-                                  context.l10n.chartTime(value.toHour()),
-                                  style: context.textTheme.labelMedium
-                                      ?.copyWith(
-                                        fontSize: context.l10n
-                                            .chartTime(value.toHour())
-                                            .calculateAdaptiveFontSize(
-                                              availableWidth:
-                                                  meta.sideTitles.interval ??
-                                                  meta.sideTitles.reservedSize,
-                                              maxFontSize: 13,
-                                            ),
-                                      ),
-                                ),
-                              ),
-                            ),
-                      ),
-                    ),
-                    rightTitles: const AxisTitles(),
-                    topTitles: const AxisTitles(),
-                  ),
-                  borderData: FlBorderData(
-                    show: true,
-                    border: Border(
-                      bottom: BorderSide(
-                        color: context.theme.colorScheme.primary.withValues(
-                          alpha: 0.2,
-                        ),
-                        width: 4,
-                      ),
-                      left: const BorderSide(color: Colors.transparent),
-                      right: const BorderSide(color: Colors.transparent),
-                      top: const BorderSide(color: Colors.transparent),
-                    ),
-                  ),
-                ),
+      margin: const EdgeInsets.fromLTRB(8, 8, 16, 8),
+      child: _shimmer
+          ? LineChart(
+              LineChartData(minX: 0, maxX: 1, minY: 0, maxY: 1),
+            ).shimmer(context)
+          : LineChart(
+              transformationConfig: const FlTransformationConfig(
+                scaleAxis: FlScaleAxis.free,
+                trackpadScrollCausesScale: true,
               ),
+              LineChartData(
+                minX: _powerbills.minTime(),
+                maxX: _powerbills.maxTime(),
+                minY: yRange.min,
+                maxY: yRange.max,
+                gridData: FlGridData(
+                  drawVerticalLine: false,
+                  horizontalInterval: horizontalInterval(
+                    yRange.min,
+                    yRange.max,
+                  ),
+                  getDrawingHorizontalLine: (value) => FlLine(
+                    color: context.colorScheme.outlineVariant.withValues(
+                      alpha: 0.4,
+                    ),
+                    strokeWidth: 1,
+                  ),
+                ),
+                lineTouchData: LineTouchData(
+                  touchTooltipData: LineTouchTooltipData(
+                    getTooltipColor: (_) =>
+                        context.colorScheme.inverseSurface.withValues(
+                          alpha: 0.9,
+                        ),
+                    fitInsideHorizontally: true,
+                    fitInsideVertically: true,
+                  ),
+                ),
+                lineBarsData: [_series(context, spots, yRange.min)],
+                titlesData: FlTitlesData(
+                  leftTitles: priceAxis(context, yRange.min, yRange.max),
+                  bottomTitles: timeAxis(context),
+                  rightTitles: const AxisTitles(),
+                  topTitles: const AxisTitles(),
+                ),
+                borderData: FlBorderData(show: false),
+              ),
+            ),
+    );
+  }
+
+  LineChartBarData _series(
+    BuildContext context,
+    List<FlSpot> spots,
+    double baseline,
+  ) {
+    final prices = PricePositioning.of(context);
+    final cheapest = spots.isEmpty
+        ? null
+        : spots.reduce((a, b) => b.y < a.y ? b : a);
+    final dearest = spots.isEmpty
+        ? null
+        : spots.reduce((a, b) => b.y > a.y ? b : a);
+
+    return LineChartBarData(
+      spots: spots,
+      barWidth: 3,
+      isStrokeCapRound: true,
+      color: context.colorScheme.primary,
+      dotData: FlDotData(
+        // Twenty-four dots is noise. Two is information.
+        checkToShowDot: (spot, _) => spot == cheapest || spot == dearest,
+        getDotPainter: (spot, _, _, _) => FlDotCirclePainter(
+          radius: 5,
+          // The same palette the rows below the chart band their prices with,
+          // so the cheapest hour is one colour in both places — and it passes
+          // through the colour-vision setting along with everything else.
+          color: spot == cheapest ? prices.cheap : prices.top,
+          strokeWidth: 2,
+          strokeColor: context.colorScheme.surface,
+        ),
+      ),
+      belowBarData: BarAreaData(
+        show: true,
+        cutOffY: baseline,
+        applyCutOffY: true,
+        gradient: LinearGradient(
+          begin: Alignment.bottomCenter,
+          end: Alignment.topCenter,
+          colors: [
+            context.colorScheme.primary.withValues(alpha: 0.02),
+            context.colorScheme.primary.withValues(alpha: 0.28),
+          ],
+        ),
+      ),
     );
   }
 }

@@ -632,7 +632,7 @@ abstract class AppLocalizations {
   /// No description provided for @colorBlindness.
   ///
   /// In en_EN, this message translates to:
-  /// **'Color blindness mode'**
+  /// **'Color vision'**
   String get colorBlindness;
 
   /// No description provided for @selectColorBlindness.
@@ -764,7 +764,7 @@ abstract class AppLocalizations {
   /// No description provided for @descriptionLowestFareNotification.
   ///
   /// In en_EN, this message translates to:
-  /// **'Get notified when the cheapest hour of the day begins, so you can run the washing machine, the dishwasher or the car charger while power costs least.'**
+  /// **'When the cheapest hour of the day begins.'**
   String get descriptionLowestFareNotification;
 
   /// No description provided for @aboveAvgNotification.
@@ -776,7 +776,7 @@ abstract class AppLocalizations {
   /// No description provided for @descriptionAboveAvgNotification.
   ///
   /// In en_EN, this message translates to:
-  /// **'Get notified when the price rises above today\'s average, so you can put off anything that can wait.'**
+  /// **'When the price rises above today\'s average.'**
   String get descriptionAboveAvgNotification;
 
   /// No description provided for @notificationsUnavailable.
@@ -1178,7 +1178,7 @@ abstract class AppLocalizations {
   /// No description provided for @descriptionWindowNotification.
   ///
   /// In en_EN, this message translates to:
-  /// **'Get notified when the cheapest three-hour block of the day is coming up, so you can plan something long like the dishwasher or charging the car.'**
+  /// **'When the cheapest three-hour block is coming up.'**
   String get descriptionWindowNotification;
 
   /// No description provided for @freeNotification.
@@ -1190,7 +1190,7 @@ abstract class AppLocalizations {
   /// No description provided for @descriptionFreeNotification.
   ///
   /// In en_EN, this message translates to:
-  /// **'Get notified when power drops to a cent per kilowatt hour or less.'**
+  /// **'When power drops to a cent per kWh or less.'**
   String get descriptionFreeNotification;
 
   /// No description provided for @unusualNotification.
@@ -1202,7 +1202,7 @@ abstract class AppLocalizations {
   /// No description provided for @descriptionUnusualNotification.
   ///
   /// In en_EN, this message translates to:
-  /// **'Get notified when the day is well off what the last thirty days cost, whether that is unusually cheap or unusually dear.'**
+  /// **'When the day is well off the last thirty.'**
   String get descriptionUnusualNotification;
 
   /// No description provided for @spikeNotification.
@@ -1214,7 +1214,7 @@ abstract class AppLocalizations {
   /// No description provided for @descriptionSpikeNotification.
   ///
   /// In en_EN, this message translates to:
-  /// **'Get notified when the next hour costs at least twice this one, so you can finish what you are doing first.'**
+  /// **'When the next hour costs at least twice this one.'**
   String get descriptionSpikeNotification;
 
   /// No description provided for @sectionAppearance.

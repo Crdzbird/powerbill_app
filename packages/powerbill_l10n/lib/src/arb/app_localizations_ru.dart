@@ -293,7 +293,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get selectFont => 'Выбрать шрифт';
 
   @override
-  String get colorBlindness => 'Режим дальтонизма';
+  String get colorBlindness => 'Цветовое зрение';
 
   @override
   String get selectColorBlindness => 'Выбрать режим дальтонизма';
@@ -361,14 +361,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get descriptionLowestFareNotification =>
-      'Получайте уведомление, когда начинается самый дешёвый час дня, чтобы запустить стиральную или посудомоечную машину либо зарядку автомобиля, пока электричество стоит меньше всего.';
+      'Когда начинается самый дешёвый час дня.';
 
   @override
   String get aboveAvgNotification => 'Цена выше средней';
 
   @override
   String get descriptionAboveAvgNotification =>
-      'Получайте уведомление, когда цена поднимается выше средней за день, чтобы отложить то, что может подождать.';
+      'Когда цена поднимается выше средней за день.';
 
   @override
   String get notificationsUnavailable =>
@@ -397,7 +397,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String chartTime(DateTime time) {
-    final intl.DateFormat timeDateFormat = intl.DateFormat('H a', localeName);
+    final intl.DateFormat timeDateFormat = intl.DateFormat('H:mm', localeName);
     final String timeString = timeDateFormat.format(time);
 
     return '$timeString';
@@ -606,28 +606,28 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get descriptionWindowNotification =>
-      'Получайте уведомление, когда приближается самый дешёвый трёхчасовой интервал дня, чтобы запланировать что-то долгое — посудомоечную машину или зарядку автомобиля.';
+      'Когда приближается самый дешёвый трёхчасовой интервал.';
 
   @override
   String get freeNotification => 'Почти бесплатно';
 
   @override
   String get descriptionFreeNotification =>
-      'Получайте уведомление, когда электричество падает до одного цента за киловатт-час или ниже.';
+      'Когда цена падает до цента за кВт·ч или ниже.';
 
   @override
   String get unusualNotification => 'Необычный день';
 
   @override
   String get descriptionUnusualNotification =>
-      'Получайте уведомление, когда день сильно отличается от последних тридцати дней — необычно дёшево или необычно дорого.';
+      'Когда день сильно отличается от последних тридцати.';
 
   @override
   String get spikeNotification => 'Цена вот-вот вырастет';
 
   @override
   String get descriptionSpikeNotification =>
-      'Получайте уведомление, когда следующий час стоит минимум вдвое дороже текущего, чтобы успеть закончить.';
+      'Когда следующий час стоит вдвое дороже текущего.';
 
   @override
   String get sectionAppearance => 'Оформление';
@@ -931,7 +931,7 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
   String get selectFont => 'Выбрать шрифт';
 
   @override
-  String get colorBlindness => 'Режим дальтонизма';
+  String get colorBlindness => 'Цветовое зрение';
 
   @override
   String get selectColorBlindness => 'Выбрать режим дальтонизма';
@@ -999,14 +999,14 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get descriptionLowestFareNotification =>
-      'Получайте уведомление, когда начинается самый дешёвый час дня, чтобы запустить стиральную или посудомоечную машину либо зарядку автомобиля, пока электричество стоит меньше всего.';
+      'Когда начинается самый дешёвый час дня.';
 
   @override
   String get aboveAvgNotification => 'Цена выше средней';
 
   @override
   String get descriptionAboveAvgNotification =>
-      'Получайте уведомление, когда цена поднимается выше средней за день, чтобы отложить то, что может подождать.';
+      'Когда цена поднимается выше средней за день.';
 
   @override
   String get notificationsUnavailable =>
@@ -1035,7 +1035,7 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String chartTime(DateTime time) {
-    final intl.DateFormat timeDateFormat = intl.DateFormat('H a', localeName);
+    final intl.DateFormat timeDateFormat = intl.DateFormat('H:mm', localeName);
     final String timeString = timeDateFormat.format(time);
 
     return '$timeString';
@@ -1244,28 +1244,28 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get descriptionWindowNotification =>
-      'Получайте уведомление, когда приближается самый дешёвый трёхчасовой интервал дня, чтобы запланировать что-то долгое — посудомоечную машину или зарядку автомобиля.';
+      'Когда приближается самый дешёвый трёхчасовой интервал.';
 
   @override
   String get freeNotification => 'Почти бесплатно';
 
   @override
   String get descriptionFreeNotification =>
-      'Получайте уведомление, когда электричество падает до одного цента за киловатт-час или ниже.';
+      'Когда цена падает до цента за кВт·ч или ниже.';
 
   @override
   String get unusualNotification => 'Необычный день';
 
   @override
   String get descriptionUnusualNotification =>
-      'Получайте уведомление, когда день сильно отличается от последних тридцати дней — необычно дёшево или необычно дорого.';
+      'Когда день сильно отличается от последних тридцати.';
 
   @override
   String get spikeNotification => 'Цена вот-вот вырастет';
 
   @override
   String get descriptionSpikeNotification =>
-      'Получайте уведомление, когда следующий час стоит минимум вдвое дороже текущего, чтобы успеть закончить.';
+      'Когда следующий час стоит вдвое дороже текущего.';
 
   @override
   String get sectionAppearance => 'Оформление';

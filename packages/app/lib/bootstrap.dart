@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'dart:developer';
 
+import 'package:app/background/widget_refresh.dart';
 import 'package:bloc/bloc.dart';
 import 'package:dart_envs/dart_envs.dart';
 import 'package:flutter/widgets.dart';
+import 'package:local_home_widget/local_home_widget.dart';
 
 class AppBlocObserver extends BlocObserver {
   const AppBlocObserver();
@@ -32,5 +34,10 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
     };
   }
   Bloc.observer = const AppBlocObserver();
+  // Registered once at startup, not at the call site that needs it: this
+  // hands Flutter a callback handle it can look up from a background isolate
+  // later, when the home-screen widget's day has run out and there is no app
+  // running to ask.
+  await registerWidgetCallback(refreshWidgetInBackground);
   runApp(await builder());
 }

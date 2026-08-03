@@ -43,10 +43,16 @@ class PowerbillWidgetProvider : HomeWidgetProvider() {
             appWidgetManager.updateAppWidget(id, views)
         }
 
-        WidgetRefreshScheduler.scheduleNext(
-            context,
-            if (index >= 0) day?.slots?.get(index)?.endsAt else null,
-        )
+        val current = if (index >= 0) day?.slots?.get(index) else null
+        if (current != null) {
+            WidgetRefreshScheduler.scheduleNext(context, current.endsAt)
+        } else {
+            // Nothing covers now: the day rolled over, or none was ever
+            // published. Ask Dart for a new one, and keep the retry alarm in
+            // case it cannot be had yet.
+            WidgetRefreshScheduler.requestFetch(context)
+            WidgetRefreshScheduler.scheduleNext(context, null)
+        }
     }
 
     override fun onDisabled(context: Context) {

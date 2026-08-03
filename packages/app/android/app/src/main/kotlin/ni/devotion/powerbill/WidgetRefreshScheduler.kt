@@ -3,8 +3,10 @@ package ni.devotion.powerbill
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 
 /**
  * Wakes the widget when the price it is showing stops being the current one.
@@ -56,6 +58,36 @@ object WidgetRefreshScheduler {
         )
     }
 
+    /**
+     * Asks Dart to fetch the day, in a background isolate, with no app
+     * running.
+     *
+     * The widget cannot fetch for itself: it renders in the launcher's
+     * process from RemoteViews, with no engine and no network policy of its
+     * own. This broadcast reaches the home_widget plugin's receiver, which
+     * enqueues a WorkManager job that starts an isolate and calls the Dart
+     * entrypoint — so the existing API client, database and publisher are
+     * reused rather than reimplemented in Kotlin.
+     *
+     * Only sent when the published day has actually run out. Waking an
+     * isolate on every redraw would be a battery complaint, and the widget
+     * already has everything it needs for the other twenty-three hours.
+     */
+    fun requestFetch(context: Context) {
+        // The package is read at runtime, not hardcoded: the development and
+        // staging flavours carry `.dev` and `.stg` suffixes, and a fixed
+        // component name would quietly resolve to nothing on both.
+        val intent = Intent().apply {
+            component = ComponentName(context.packageName, BACKGROUND_RECEIVER)
+            data = Uri.parse("powerbill://$REFRESH_HOST")
+        }
+        try {
+            context.sendBroadcast(intent)
+        } catch (error: Exception) {
+            // The widget keeps its empty state and the retry alarm stands.
+        }
+    }
+
     /** Stops the scheduled redraw. */
     fun cancel(context: Context) {
         val alarms = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
@@ -79,4 +111,10 @@ object WidgetRefreshScheduler {
     }
 
     private const val RETRY_WHEN_EMPTY = 15 * 60_000L
+
+    /** Must match `widgetRefreshHost` on the Dart side. */
+    private const val REFRESH_HOST = "refresh-tariff-day"
+
+    private const val BACKGROUND_RECEIVER =
+        "es.antonborri.home_widget.HomeWidgetBackgroundReceiver"
 }

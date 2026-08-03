@@ -14,6 +14,13 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
             </intent-filter>
         </receiver>
+        <!-- Runs a Dart entrypoint in a background isolate when the widget
+             asks for a fetch. The home_widget plugin ships this class but no
+             manifest entry for it, so it is declared here. Not exported: the
+             only thing that broadcasts to it is our own widget provider. -->
+        <receiver
+            android:name="es.antonborri.home_widget.HomeWidgetBackgroundReceiver"
+            android:exported="false" />
         <!-- The home-screen widget. Not exported to other apps beyond what
              the launcher needs: the only action it answers is the framework's
              own update broadcast. -->

@@ -339,8 +339,8 @@
     "light": "Light",
     "dark": "Dark",
     "system": "System",
-    "liquidGlass": "Translucent bars",
-    "descriptionLiquidGlass": "Blurs what is behind the navigation bar. Turns itself off when you use Reduce Transparency or Increase Contrast.",
+    "liquidGlass": "Liquid Glass",
+    "descriptionLiquidGlass": "Frosts the bars and sheets so what is behind them shows through. Falls back to solid with Reduce Transparency or Increase Contrast.",
     "bandCheap": "Low",
     "bandAverage": "Average",
     "bandAbove": "High",
@@ -357,5 +357,7 @@
     "sectionAppearance": "Appearance",
     "sectionNotifications": "Notifications",
     "sectionPrivacy": "Privacy",
-    "sectionAbout": "About"
+    "sectionAbout": "About",
+    "materialStandard": "Standard",
+    "sectionMaterial": "Material"
 }

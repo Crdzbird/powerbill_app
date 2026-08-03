@@ -280,8 +280,8 @@
     "retry": "Erneut versuchen",
     "badRequest": "Diese Anfrage war ungültig.",
     "somethingWentWrong": "Der Preisdienst war nicht erreichbar.",
-    "liquidGlass": "Transparente Leisten",
-    "descriptionLiquidGlass": "Weichzeichnet, was hinter der Navigationsleiste liegt. Schaltet sich selbst ab, wenn Sie Transparenz reduzieren oder Kontrast erhöhen verwenden.",
+    "liquidGlass": "Liquid Glass",
+    "descriptionLiquidGlass": "Mattiert Leisten und Blätter, sodass der Hintergrund durchscheint. Wird bei Transparenz reduzieren oder Kontrast erhöhen wieder deckend.",
     "bandCheap": "Günstig",
     "bandAverage": "Mittel",
     "bandAbove": "Teuer",
@@ -298,5 +298,7 @@
     "sectionAppearance": "Darstellung",
     "sectionNotifications": "Benachrichtigungen",
     "sectionPrivacy": "Datenschutz",
-    "sectionAbout": "Über"
+    "sectionAbout": "Über",
+    "materialStandard": "Standard",
+    "sectionMaterial": "Material"
 }

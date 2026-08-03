@@ -581,11 +581,11 @@ class AppLocalizationsEu extends AppLocalizations {
   String get system => 'Sistema';
 
   @override
-  String get liquidGlass => 'Barra zeharrargiak';
+  String get liquidGlass => 'Beira likidoa';
 
   @override
   String get descriptionLiquidGlass =>
-      'Nabigazio-barraren atzean dagoena lausotzen du. Gardentasuna murriztu edo kontrastea handitu erabiltzen baduzu, bere kabuz itzaltzen da.';
+      'Barrak eta orriak lausotzen ditu atzean dagoena ikusteko. Solidora itzultzen da Gardentasuna murriztu edo Kontrastea handitu erabiltzean.';
 
   @override
   String get bandCheap => 'Merkea';
@@ -641,6 +641,12 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get sectionAbout => 'Honi buruz';
+
+  @override
+  String get materialStandard => 'Estandarra';
+
+  @override
+  String get sectionMaterial => 'Materiala';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -1220,11 +1226,11 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
   String get system => 'Sistema';
 
   @override
-  String get liquidGlass => 'Barra zeharrargiak';
+  String get liquidGlass => 'Beira likidoa';
 
   @override
   String get descriptionLiquidGlass =>
-      'Nabigazio-barraren atzean dagoena lausotzen du. Gardentasuna murriztu edo kontrastea handitu erabiltzen baduzu, bere kabuz itzaltzen da.';
+      'Barrak eta orriak lausotzen ditu atzean dagoena ikusteko. Solidora itzultzen da Gardentasuna murriztu edo Kontrastea handitu erabiltzean.';
 
   @override
   String get bandCheap => 'Merkea';
@@ -1280,4 +1286,10 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get sectionAbout => 'Honi buruz';
+
+  @override
+  String get materialStandard => 'Estandarra';
+
+  @override
+  String get sectionMaterial => 'Materiala';
 }

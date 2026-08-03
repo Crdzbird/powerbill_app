@@ -5,6 +5,7 @@ import 'package:powerbill_ui/src/glass/glass_blur.dart';
 import 'package:powerbill_ui/src/glass/glass_scope.dart';
 import 'package:powerbill_ui/src/tokens/powerbill_radius.dart';
 
+part 'glass_solid.dart';
 part 'glass_surface.dart';
 
 /// A chrome surface that frosts what is behind it, or renders solid.
@@ -35,6 +36,7 @@ final class Glass extends StatelessWidget {
     required this.child,
     super.key,
     this.blur = GlassBlur.regular,
+    this.brandTint = false,
     this.radius = PowerbillRadius.lg,
     this.padding,
   });
@@ -44,6 +46,11 @@ final class Glass extends StatelessWidget {
 
   /// How much to blur the backdrop.
   final GlassBlur blur;
+
+  /// Tints the surface with the brand colour instead of the neutral one, for
+  /// accent chrome that should read as part of the app rather than as a pane
+  /// over it.
+  final bool brandTint;
 
   /// Corner radius. Pills pass [PowerbillRadius.full].
   final double radius;
@@ -58,6 +65,7 @@ final class Glass extends StatelessWidget {
     }
     return _GlassSurface(
       blur: blur,
+      brandTint: brandTint,
       radius: radius,
       padding: padding,
       child: child,

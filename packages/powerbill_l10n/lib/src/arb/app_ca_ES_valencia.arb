@@ -280,8 +280,8 @@
     "retry": "Torna-ho a provar",
     "badRequest": "La sol·licitud no era vàlida.",
     "somethingWentWrong": "No s'ha pogut contactar amb el servei de preus.",
-    "liquidGlass": "Barres translúcides",
-    "descriptionLiquidGlass": "Desenfoca el que hi ha darrere de la barra de navegació. Es desactiva sola si fas servir Reduir transparència o Augmentar contrast.",
+    "liquidGlass": "Vidre líquid",
+    "descriptionLiquidGlass": "Esmerila les barres i els fulls perquè es vegi què hi ha al darrere. Torna a sòlid amb Redueix la transparència o Augmenta el contrast.",
     "bandCheap": "Barat",
     "bandAverage": "Mitjà",
     "bandAbove": "Car",
@@ -298,5 +298,7 @@
     "sectionAppearance": "Aparença",
     "sectionNotifications": "Notificacions",
     "sectionPrivacy": "Privacitat",
-    "sectionAbout": "Quant a"
+    "sectionAbout": "Quant a",
+    "materialStandard": "Estàndard",
+    "sectionMaterial": "Material"
 }

@@ -583,11 +583,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get system => 'System';
 
   @override
-  String get liquidGlass => 'Transparente Leisten';
+  String get liquidGlass => 'Liquid Glass';
 
   @override
   String get descriptionLiquidGlass =>
-      'Weichzeichnet, was hinter der Navigationsleiste liegt. Schaltet sich selbst ab, wenn Sie Transparenz reduzieren oder Kontrast erhöhen verwenden.';
+      'Mattiert Leisten und Blätter, sodass der Hintergrund durchscheint. Wird bei Transparenz reduzieren oder Kontrast erhöhen wieder deckend.';
 
   @override
   String get bandCheap => 'Günstig';
@@ -643,6 +643,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sectionAbout => 'Über';
+
+  @override
+  String get materialStandard => 'Standard';
+
+  @override
+  String get sectionMaterial => 'Material';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -1224,11 +1230,11 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
   String get system => 'System';
 
   @override
-  String get liquidGlass => 'Transparente Leisten';
+  String get liquidGlass => 'Liquid Glass';
 
   @override
   String get descriptionLiquidGlass =>
-      'Weichzeichnet, was hinter der Navigationsleiste liegt. Schaltet sich selbst ab, wenn Sie Transparenz reduzieren oder Kontrast erhöhen verwenden.';
+      'Mattiert Leisten und Blätter, sodass der Hintergrund durchscheint. Wird bei Transparenz reduzieren oder Kontrast erhöhen wieder deckend.';
 
   @override
   String get bandCheap => 'Günstig';
@@ -1284,4 +1290,10 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get sectionAbout => 'Über';
+
+  @override
+  String get materialStandard => 'Standard';
+
+  @override
+  String get sectionMaterial => 'Material';
 }

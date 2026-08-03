@@ -579,11 +579,11 @@ class AppLocalizationsPl extends AppLocalizations {
   String get system => 'System';
 
   @override
-  String get liquidGlass => 'Półprzezroczyste paski';
+  String get liquidGlass => 'Płynne szkło';
 
   @override
   String get descriptionLiquidGlass =>
-      'Rozmywa to, co znajduje się za paskiem nawigacji. Wyłącza się samo, gdy używasz Ogranicz przezroczystość lub Zwiększ kontrast.';
+      'Matowi paski i arkusze, żeby prześwitywało to, co za nimi. Wraca do pełnego krycia przy Ogranicz przezroczystość lub Zwiększ kontrast.';
 
   @override
   String get bandCheap => 'Tanio';
@@ -639,6 +639,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get sectionAbout => 'Informacje';
+
+  @override
+  String get materialStandard => 'Standardowy';
+
+  @override
+  String get sectionMaterial => 'Materiał';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -1216,11 +1222,11 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
   String get system => 'System';
 
   @override
-  String get liquidGlass => 'Półprzezroczyste paski';
+  String get liquidGlass => 'Płynne szkło';
 
   @override
   String get descriptionLiquidGlass =>
-      'Rozmywa to, co znajduje się za paskiem nawigacji. Wyłącza się samo, gdy używasz Ogranicz przezroczystość lub Zwiększ kontrast.';
+      'Matowi paski i arkusze, żeby prześwitywało to, co za nimi. Wraca do pełnego krycia przy Ogranicz przezroczystość lub Zwiększ kontrast.';
 
   @override
   String get bandCheap => 'Tanio';
@@ -1276,4 +1282,10 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get sectionAbout => 'Informacje';
+
+  @override
+  String get materialStandard => 'Standardowy';
+
+  @override
+  String get sectionMaterial => 'Materiał';
 }

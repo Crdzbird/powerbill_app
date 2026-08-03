@@ -291,6 +291,11 @@ extension BuildContextExtension on BuildContext {
           onPopInvokedWithResult: (didPop, result) =>
               _keys.remove(key.toStringHashCode),
           canPop: canPop,
+          // Deliberately not glass. The material is for floating chrome, not
+          // for surfaces you read: with the sheet frosted, the settings list
+          // behind it showed through the language list in front of it and
+          // both became hard to read. Tinting hard enough to fix that just
+          // makes an opaque sheet with extra steps.
           child: SafeArea(top: false, child: child),
         );
       },

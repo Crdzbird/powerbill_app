@@ -2,6 +2,7 @@ import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:powerbill_ui/powerbill_ui.dart';
 
 class PlatformSliverAppbar extends StatelessWidget {
   const PlatformSliverAppbar({
@@ -29,6 +30,10 @@ class PlatformSliverAppbar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (defaultTargetPlatform == TargetPlatform.iOS) {
+      // An opaque colour here overrides the bar's own translucency, so with
+      // Liquid Glass on it is left null and iOS renders its real material
+      // rather than a blur this app painted to imitate one.
+      final glass = GlassScope.isActiveIn(context);
       return CupertinoSliverNavigationBar(
         leading:
             _leading ?? BackButton(onPressed: () => Navigator.pop(context)),
@@ -36,9 +41,10 @@ class PlatformSliverAppbar extends StatelessWidget {
         alwaysShowMiddle: _centerTitle ?? true,
         stretch: _stretch,
         largeTitle: _title,
-        backgroundColor:
-            context.theme.appBarTheme.backgroundColor ??
-            context.theme.colorScheme.surfaceBright,
+        backgroundColor: glass
+            ? null
+            : context.theme.appBarTheme.backgroundColor ??
+                  context.theme.colorScheme.surfaceBright,
         brightness: context.brightness,
       );
     }

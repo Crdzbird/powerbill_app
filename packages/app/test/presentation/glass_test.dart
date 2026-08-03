@@ -4,6 +4,7 @@ library;
 import 'package:app/presentation/powerbill_tabholder/widget/powerbill_nav_bar.dart';
 import 'package:app/presentation/settings/cubit/glass/glass_cubit.dart';
 import 'package:app/presentation/settings/widgets/glass/glass_tile.dart';
+import 'package:app/presentation/settings/widgets/settings_segmented.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -117,11 +118,16 @@ void main() {
       await tester.pumpWidget(tileHost(platform: TargetPlatform.iOS));
       await tester.pump();
 
-      expect(find.byType(SwitchListTile), findsOneWidget);
+      expect(find.byType(SettingsSegmented), findsOneWidget);
+      // Both materials are named. The old switch said "Translucent bars" and
+      // left the alternative unnamed, which is fine for on/off and wrong for
+      // a choice between two things.
+      expect(find.text('Standard'), findsOneWidget);
+      expect(find.text('Liquid Glass'), findsOneWidget);
     });
 
     testWidgets('is absent everywhere else', (tester) async {
-      // A switch that visibly does nothing invites the user to conclude the
+      // A control that visibly does nothing invites the user to conclude the
       // app is broken.
       for (final platform in [
         TargetPlatform.android,
@@ -131,7 +137,11 @@ void main() {
         await tester.pumpWidget(tileHost(platform: platform));
         await tester.pump();
 
-        expect(find.byType(SwitchListTile), findsNothing, reason: '$platform');
+        expect(
+          find.byType(SettingsSegmented),
+          findsNothing,
+          reason: '$platform',
+        );
       }
     });
 
@@ -142,12 +152,22 @@ void main() {
       );
       await tester.pump();
 
-      await tester.tap(find.byType(SwitchListTile));
+      await tester.tap(find.text('Liquid Glass'));
       await tester.pumpAndSettle();
 
       expect(
         preferences.values[PreferencesEnum.liquidGlass.cachedName],
         isTrue,
+      );
+
+      // And back, which a segmented control has to support explicitly — a
+      // switch got the return trip for free.
+      await tester.tap(find.text('Standard'));
+      await tester.pumpAndSettle();
+
+      expect(
+        preferences.values[PreferencesEnum.liquidGlass.cachedName],
+        isFalse,
       );
     });
   });

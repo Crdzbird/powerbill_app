@@ -580,11 +580,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get system => 'Системная';
 
   @override
-  String get liquidGlass => 'Полупрозрачные панели';
+  String get liquidGlass => 'Жидкое стекло';
 
   @override
   String get descriptionLiquidGlass =>
-      'Размывает то, что находится за панелью навигации. Отключается само, если включены «Уменьшение прозрачности» или «Увеличение контраста».';
+      'Матирует панели и листы, чтобы сквозь них просвечивал фон. Возвращается к сплошному при «Уменьшении прозрачности» или «Увеличении контраста».';
 
   @override
   String get bandCheap => 'Дёшево';
@@ -640,6 +640,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sectionAbout => 'О приложении';
+
+  @override
+  String get materialStandard => 'Обычный';
+
+  @override
+  String get sectionMaterial => 'Материал';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -1218,11 +1224,11 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
   String get system => 'Системная';
 
   @override
-  String get liquidGlass => 'Полупрозрачные панели';
+  String get liquidGlass => 'Жидкое стекло';
 
   @override
   String get descriptionLiquidGlass =>
-      'Размывает то, что находится за панелью навигации. Отключается само, если включены «Уменьшение прозрачности» или «Увеличение контраста».';
+      'Матирует панели и листы, чтобы сквозь них просвечивал фон. Возвращается к сплошному при «Уменьшении прозрачности» или «Увеличении контраста».';
 
   @override
   String get bandCheap => 'Дёшево';
@@ -1278,4 +1284,10 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get sectionAbout => 'О приложении';
+
+  @override
+  String get materialStandard => 'Обычный';
+
+  @override
+  String get sectionMaterial => 'Материал';
 }

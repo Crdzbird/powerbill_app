@@ -582,11 +582,11 @@ class AppLocalizationsCa extends AppLocalizations {
   String get system => 'Sistema';
 
   @override
-  String get liquidGlass => 'Barres translúcides';
+  String get liquidGlass => 'Vidre líquid';
 
   @override
   String get descriptionLiquidGlass =>
-      'Desenfoca el que hi ha darrere de la barra de navegació. Es desactiva sola si fas servir Reduir transparència o Augmentar contrast.';
+      'Esmerila les barres i els fulls perquè es vegi què hi ha al darrere. Torna a sòlid amb Redueix la transparència o Augmenta el contrast.';
 
   @override
   String get bandCheap => 'Barat';
@@ -642,6 +642,12 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get sectionAbout => 'Quant a';
+
+  @override
+  String get materialStandard => 'Estàndard';
+
+  @override
+  String get sectionMaterial => 'Material';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -1222,11 +1228,11 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
   String get system => 'Sistema';
 
   @override
-  String get liquidGlass => 'Barres translúcides';
+  String get liquidGlass => 'Vidre líquid';
 
   @override
   String get descriptionLiquidGlass =>
-      'Desenfoca el que hi ha darrere de la barra de navegació. Es desactiva sola si fas servir Reduir transparència o Augmentar contrast.';
+      'Esmerila les barres i els fulls perquè es vegi què hi ha al darrere. Torna a sòlid amb Redueix la transparència o Augmenta el contrast.';
 
   @override
   String get bandCheap => 'Barat';
@@ -1282,6 +1288,12 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get sectionAbout => 'Quant a';
+
+  @override
+  String get materialStandard => 'Estàndard';
+
+  @override
+  String get sectionMaterial => 'Material';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -1865,11 +1877,11 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
   String get system => 'Sistema';
 
   @override
-  String get liquidGlass => 'Barres translúcides';
+  String get liquidGlass => 'Vidre líquid';
 
   @override
   String get descriptionLiquidGlass =>
-      'Desenfoca el que hi ha darrere de la barra de navegació. Es desactiva sola si fas servir Reduir transparència o Augmentar contrast.';
+      'Esmerila les barres i els fulls perquè es vegi què hi ha al darrere. Torna a sòlid amb Redueix la transparència o Augmenta el contrast.';
 
   @override
   String get bandCheap => 'Barat';
@@ -1925,4 +1937,10 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get sectionAbout => 'Quant a';
+
+  @override
+  String get materialStandard => 'Estàndard';
+
+  @override
+  String get sectionMaterial => 'Material';
 }

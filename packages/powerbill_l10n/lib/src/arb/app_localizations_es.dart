@@ -585,11 +585,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get system => 'Sistema';
 
   @override
-  String get liquidGlass => 'Barras translúcidas';
+  String get liquidGlass => 'Vidrio líquido';
 
   @override
   String get descriptionLiquidGlass =>
-      'Desenfoca lo que hay detrás de la barra de navegación. Se desactiva sola si usa Reducir transparencia o Aumentar contraste.';
+      'Esmerila las barras y las hojas para que se vea lo que hay detrás. Vuelve a sólido con Reducir transparencia o Aumentar contraste.';
 
   @override
   String get bandCheap => 'Barato';
@@ -645,6 +645,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sectionAbout => 'Acerca de';
+
+  @override
+  String get materialStandard => 'Estándar';
+
+  @override
+  String get sectionMaterial => 'Material';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -1228,11 +1234,11 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String get system => 'Sistema';
 
   @override
-  String get liquidGlass => 'Barras translúcidas';
+  String get liquidGlass => 'Vidrio líquido';
 
   @override
   String get descriptionLiquidGlass =>
-      'Desenfoca lo que hay detrás de la barra de navegación. Se desactiva sola si usa Reducir transparencia o Aumentar contraste.';
+      'Esmerila las barras y las hojas para que se vea lo que hay detrás. Vuelve a sólido con Reducir transparencia o Aumentar contraste.';
 
   @override
   String get bandCheap => 'Barato';
@@ -1288,6 +1294,12 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get sectionAbout => 'Acerca de';
+
+  @override
+  String get materialStandard => 'Estándar';
+
+  @override
+  String get sectionMaterial => 'Material';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -1871,11 +1883,11 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
   String get system => 'Sistema';
 
   @override
-  String get liquidGlass => 'Barras translúcidas';
+  String get liquidGlass => 'Vidrio líquido';
 
   @override
   String get descriptionLiquidGlass =>
-      'Desenfoca lo que hay detrás de la barra de navegación. Se desactiva sola si usa Reducir transparencia o Aumentar contraste.';
+      'Esmerila las barras y las hojas para que se vea lo que hay detrás. Vuelve a sólido con Reducir transparencia o Aumentar contraste.';
 
   @override
   String get bandCheap => 'Barato';
@@ -1931,4 +1943,10 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get sectionAbout => 'Acerca de';
+
+  @override
+  String get materialStandard => 'Estándar';
+
+  @override
+  String get sectionMaterial => 'Material';
 }

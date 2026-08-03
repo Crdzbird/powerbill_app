@@ -1130,13 +1130,13 @@ abstract class AppLocalizations {
   /// No description provided for @liquidGlass.
   ///
   /// In en_EN, this message translates to:
-  /// **'Translucent bars'**
+  /// **'Liquid Glass'**
   String get liquidGlass;
 
   /// No description provided for @descriptionLiquidGlass.
   ///
   /// In en_EN, this message translates to:
-  /// **'Blurs what is behind the navigation bar. Turns itself off when you use Reduce Transparency or Increase Contrast.'**
+  /// **'Frosts the bars and sheets so what is behind them shows through. Falls back to solid with Reduce Transparency or Increase Contrast.'**
   String get descriptionLiquidGlass;
 
   /// No description provided for @bandCheap.
@@ -1240,6 +1240,18 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'About'**
   String get sectionAbout;
+
+  /// No description provided for @materialStandard.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Standard'**
+  String get materialStandard;
+
+  /// No description provided for @sectionMaterial.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Material'**
+  String get sectionMaterial;
 }
 
 class _AppLocalizationsDelegate

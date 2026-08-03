@@ -280,8 +280,8 @@
     "retry": "Reintentar",
     "badRequest": "La solicitud no era válida.",
     "somethingWentWrong": "No se ha podido contactar con el servicio de precios.",
-    "liquidGlass": "Barras translúcidas",
-    "descriptionLiquidGlass": "Desenfoca lo que hay detrás de la barra de navegación. Se desactiva sola si usa Reducir transparencia o Aumentar contraste.",
+    "liquidGlass": "Vidrio líquido",
+    "descriptionLiquidGlass": "Esmerila las barras y las hojas para que se vea lo que hay detrás. Vuelve a sólido con Reducir transparencia o Aumentar contraste.",
     "bandCheap": "Barato",
     "bandAverage": "Medio",
     "bandAbove": "Caro",
@@ -298,5 +298,7 @@
     "sectionAppearance": "Apariencia",
     "sectionNotifications": "Notificaciones",
     "sectionPrivacy": "Privacidad",
-    "sectionAbout": "Acerca de"
+    "sectionAbout": "Acerca de",
+    "materialStandard": "Estándar",
+    "sectionMaterial": "Material"
 }

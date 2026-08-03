@@ -582,11 +582,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get system => 'System';
 
   @override
-  String get liquidGlass => 'Translucent bars';
+  String get liquidGlass => 'Liquid Glass';
 
   @override
   String get descriptionLiquidGlass =>
-      'Blurs what is behind the navigation bar. Turns itself off when you use Reduce Transparency or Increase Contrast.';
+      'Frosts the bars and sheets so what is behind them shows through. Falls back to solid with Reduce Transparency or Increase Contrast.';
 
   @override
   String get bandCheap => 'Low';
@@ -642,6 +642,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sectionAbout => 'About';
+
+  @override
+  String get materialStandard => 'Standard';
+
+  @override
+  String get sectionMaterial => 'Material';
 }
 
 /// The translations for English (`en_EN`).
@@ -1222,11 +1228,11 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
   String get system => 'System';
 
   @override
-  String get liquidGlass => 'Translucent bars';
+  String get liquidGlass => 'Liquid Glass';
 
   @override
   String get descriptionLiquidGlass =>
-      'Blurs what is behind the navigation bar. Turns itself off when you use Reduce Transparency or Increase Contrast.';
+      'Frosts the bars and sheets so what is behind them shows through. Falls back to solid with Reduce Transparency or Increase Contrast.';
 
   @override
   String get bandCheap => 'Low';
@@ -1282,6 +1288,12 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get sectionAbout => 'About';
+
+  @override
+  String get materialStandard => 'Standard';
+
+  @override
+  String get sectionMaterial => 'Material';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -1862,11 +1874,11 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get system => 'System';
 
   @override
-  String get liquidGlass => 'Translucent bars';
+  String get liquidGlass => 'Liquid Glass';
 
   @override
   String get descriptionLiquidGlass =>
-      'Blurs what is behind the navigation bar. Turns itself off when you use Reduce Transparency or Increase Contrast.';
+      'Frosts the bars and sheets so what is behind them shows through. Falls back to solid with Reduce Transparency or Increase Contrast.';
 
   @override
   String get bandCheap => 'Low';
@@ -1922,4 +1934,10 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get sectionAbout => 'About';
+
+  @override
+  String get materialStandard => 'Standard';
+
+  @override
+  String get sectionMaterial => 'Material';
 }

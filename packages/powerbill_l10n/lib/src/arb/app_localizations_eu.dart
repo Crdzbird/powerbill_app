@@ -601,6 +601,34 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get widgetNoData => 'Preziorik ez oraindik';
+
+  @override
+  String get windowNotification => 'Tarterik merkeena';
+
+  @override
+  String get descriptionWindowNotification =>
+      'Jaso abisua eguneko hiru orduko tarterik merkeena hurbiltzen denean, zerbait luzea antolatzeko: ontzi-garbigailua edo autoa kargatzea.';
+
+  @override
+  String get freeNotification => 'Ia doan';
+
+  @override
+  String get descriptionFreeNotification =>
+      'Jaso abisua argia kilowattordu bakoitzeko zentimo batera edo gutxiagora jaisten denean.';
+
+  @override
+  String get unusualNotification => 'Ohiz kanpoko eguna';
+
+  @override
+  String get descriptionUnusualNotification =>
+      'Jaso abisua eguna azken hogeita hamar egunetakoaz oso bestelakoa denean, merkeagoa zein garestiagoa izan.';
+
+  @override
+  String get spikeNotification => 'Prezioa igotzear';
+
+  @override
+  String get descriptionSpikeNotification =>
+      'Jaso abisua hurrengo ordua honen bikoitza gutxienez kostatuko denean, egiten ari zarena lehenago amaitzeko.';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -1200,4 +1228,32 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get widgetNoData => 'Preziorik ez oraindik';
+
+  @override
+  String get windowNotification => 'Tarterik merkeena';
+
+  @override
+  String get descriptionWindowNotification =>
+      'Jaso abisua eguneko hiru orduko tarterik merkeena hurbiltzen denean, zerbait luzea antolatzeko: ontzi-garbigailua edo autoa kargatzea.';
+
+  @override
+  String get freeNotification => 'Ia doan';
+
+  @override
+  String get descriptionFreeNotification =>
+      'Jaso abisua argia kilowattordu bakoitzeko zentimo batera edo gutxiagora jaisten denean.';
+
+  @override
+  String get unusualNotification => 'Ohiz kanpoko eguna';
+
+  @override
+  String get descriptionUnusualNotification =>
+      'Jaso abisua eguna azken hogeita hamar egunetakoaz oso bestelakoa denean, merkeagoa zein garestiagoa izan.';
+
+  @override
+  String get spikeNotification => 'Prezioa igotzear';
+
+  @override
+  String get descriptionSpikeNotification =>
+      'Jaso abisua hurrengo ordua honen bikoitza gutxienez kostatuko denean, egiten ari zarena lehenago amaitzeko.';
 }

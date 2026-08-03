@@ -31,11 +31,9 @@ final class OnesignalState extends Equatable {
   /// Branch on `error.code`, never on `error.message`.
   final ApiError? error;
 
-  /// Whether the cheapest-hour notification is on.
-  bool get lowestFare => topics.contains(SubscriptionTopic.lowestFare);
+  /// Whether [topic] is on.
+  bool isOn(SubscriptionTopic topic) => topics.contains(topic);
 
-  /// Whether the above-average-price notification is on.
-  bool get aboveAvg => topics.contains(SubscriptionTopic.aboveAvg);
 
   /// Whether any topic is on.
   bool get isSubscribed => topics.isNotEmpty;

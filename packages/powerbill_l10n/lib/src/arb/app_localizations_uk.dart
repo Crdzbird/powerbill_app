@@ -600,6 +600,34 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get widgetNoData => 'Цін поки немає';
+
+  @override
+  String get windowNotification => 'Найдешевше вікно';
+
+  @override
+  String get descriptionWindowNotification =>
+      'Отримуйте сповіщення, коли наближається найдешевший тригодинний інтервал дня, щоб запланувати щось довге — посудомийну машину або зарядку автомобіля.';
+
+  @override
+  String get freeNotification => 'Майже безкоштовно';
+
+  @override
+  String get descriptionFreeNotification =>
+      'Отримуйте сповіщення, коли електроенергія падає до одного цента за кіловат-годину або нижче.';
+
+  @override
+  String get unusualNotification => 'Незвичайний день';
+
+  @override
+  String get descriptionUnusualNotification =>
+      'Отримуйте сповіщення, коли день суттєво відрізняється від останніх тридцяти днів — незвично дешево або незвично дорого.';
+
+  @override
+  String get spikeNotification => 'Ціна ось-ось зросте';
+
+  @override
+  String get descriptionSpikeNotification =>
+      'Отримуйте сповіщення, коли наступна година коштує щонайменше вдвічі дорожче за поточну, щоб устигнути завершити.';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -1198,4 +1226,32 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get widgetNoData => 'Цін поки немає';
+
+  @override
+  String get windowNotification => 'Найдешевше вікно';
+
+  @override
+  String get descriptionWindowNotification =>
+      'Отримуйте сповіщення, коли наближається найдешевший тригодинний інтервал дня, щоб запланувати щось довге — посудомийну машину або зарядку автомобіля.';
+
+  @override
+  String get freeNotification => 'Майже безкоштовно';
+
+  @override
+  String get descriptionFreeNotification =>
+      'Отримуйте сповіщення, коли електроенергія падає до одного цента за кіловат-годину або нижче.';
+
+  @override
+  String get unusualNotification => 'Незвичайний день';
+
+  @override
+  String get descriptionUnusualNotification =>
+      'Отримуйте сповіщення, коли день суттєво відрізняється від останніх тридцяти днів — незвично дешево або незвично дорого.';
+
+  @override
+  String get spikeNotification => 'Ціна ось-ось зросте';
+
+  @override
+  String get descriptionSpikeNotification =>
+      'Отримуйте сповіщення, коли наступна година коштує щонайменше вдвічі дорожче за поточну, щоб устигнути завершити.';
 }

@@ -600,6 +600,34 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get widgetNoData => 'Цен пока нет';
+
+  @override
+  String get windowNotification => 'Самое дешёвое окно';
+
+  @override
+  String get descriptionWindowNotification =>
+      'Получайте уведомление, когда приближается самый дешёвый трёхчасовой интервал дня, чтобы запланировать что-то долгое — посудомоечную машину или зарядку автомобиля.';
+
+  @override
+  String get freeNotification => 'Почти бесплатно';
+
+  @override
+  String get descriptionFreeNotification =>
+      'Получайте уведомление, когда электричество падает до одного цента за киловатт-час или ниже.';
+
+  @override
+  String get unusualNotification => 'Необычный день';
+
+  @override
+  String get descriptionUnusualNotification =>
+      'Получайте уведомление, когда день сильно отличается от последних тридцати дней — необычно дёшево или необычно дорого.';
+
+  @override
+  String get spikeNotification => 'Цена вот-вот вырастет';
+
+  @override
+  String get descriptionSpikeNotification =>
+      'Получайте уведомление, когда следующий час стоит минимум вдвое дороже текущего, чтобы успеть закончить.';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -1198,4 +1226,32 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get widgetNoData => 'Цен пока нет';
+
+  @override
+  String get windowNotification => 'Самое дешёвое окно';
+
+  @override
+  String get descriptionWindowNotification =>
+      'Получайте уведомление, когда приближается самый дешёвый трёхчасовой интервал дня, чтобы запланировать что-то долгое — посудомоечную машину или зарядку автомобиля.';
+
+  @override
+  String get freeNotification => 'Почти бесплатно';
+
+  @override
+  String get descriptionFreeNotification =>
+      'Получайте уведомление, когда электричество падает до одного цента за киловатт-час или ниже.';
+
+  @override
+  String get unusualNotification => 'Необычный день';
+
+  @override
+  String get descriptionUnusualNotification =>
+      'Получайте уведомление, когда день сильно отличается от последних тридцати дней — необычно дёшево или необычно дорого.';
+
+  @override
+  String get spikeNotification => 'Цена вот-вот вырастет';
+
+  @override
+  String get descriptionSpikeNotification =>
+      'Получайте уведомление, когда следующий час стоит минимум вдвое дороже текущего, чтобы успеть закончить.';
 }

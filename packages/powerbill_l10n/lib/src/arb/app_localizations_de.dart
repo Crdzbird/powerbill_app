@@ -603,6 +603,34 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get widgetNoData => 'Noch keine Preise';
+
+  @override
+  String get windowNotification => 'Günstigstes Zeitfenster';
+
+  @override
+  String get descriptionWindowNotification =>
+      'Lassen Sie sich benachrichtigen, wenn der günstigste Dreistundenblock des Tages bevorsteht, um Längeres wie Spülmaschine oder Autoladen zu planen.';
+
+  @override
+  String get freeNotification => 'Fast umsonst';
+
+  @override
+  String get descriptionFreeNotification =>
+      'Lassen Sie sich benachrichtigen, wenn der Strom auf einen Cent je Kilowattstunde oder weniger fällt.';
+
+  @override
+  String get unusualNotification => 'Ungewöhnlicher Tag';
+
+  @override
+  String get descriptionUnusualNotification =>
+      'Lassen Sie sich benachrichtigen, wenn der Tag deutlich von den letzten dreißig Tagen abweicht — ungewöhnlich günstig oder ungewöhnlich teuer.';
+
+  @override
+  String get spikeNotification => 'Preis steigt gleich';
+
+  @override
+  String get descriptionSpikeNotification =>
+      'Lassen Sie sich benachrichtigen, wenn die nächste Stunde mindestens doppelt so viel kostet wie diese, damit Sie vorher fertig werden.';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -1204,4 +1232,32 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get widgetNoData => 'Noch keine Preise';
+
+  @override
+  String get windowNotification => 'Günstigstes Zeitfenster';
+
+  @override
+  String get descriptionWindowNotification =>
+      'Lassen Sie sich benachrichtigen, wenn der günstigste Dreistundenblock des Tages bevorsteht, um Längeres wie Spülmaschine oder Autoladen zu planen.';
+
+  @override
+  String get freeNotification => 'Fast umsonst';
+
+  @override
+  String get descriptionFreeNotification =>
+      'Lassen Sie sich benachrichtigen, wenn der Strom auf einen Cent je Kilowattstunde oder weniger fällt.';
+
+  @override
+  String get unusualNotification => 'Ungewöhnlicher Tag';
+
+  @override
+  String get descriptionUnusualNotification =>
+      'Lassen Sie sich benachrichtigen, wenn der Tag deutlich von den letzten dreißig Tagen abweicht — ungewöhnlich günstig oder ungewöhnlich teuer.';
+
+  @override
+  String get spikeNotification => 'Preis steigt gleich';
+
+  @override
+  String get descriptionSpikeNotification =>
+      'Lassen Sie sich benachrichtigen, wenn die nächste Stunde mindestens doppelt so viel kostet wie diese, damit Sie vorher fertig werden.';
 }

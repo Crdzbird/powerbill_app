@@ -286,5 +286,13 @@
     "bandAverage": "Średnio",
     "bandAbove": "Drogo",
     "bandTop": "Szczyt",
-    "widgetNoData": "Brak cen"
+    "widgetNoData": "Brak cen",
+    "windowNotification": "Najtańsze okno",
+    "descriptionWindowNotification": "Otrzymaj powiadomienie, gdy zbliża się najtańszy trzygodzinny blok dnia, aby zaplanować coś długiego — zmywarkę albo ładowanie samochodu.",
+    "freeNotification": "Prawie za darmo",
+    "descriptionFreeNotification": "Otrzymaj powiadomienie, gdy prąd spadnie do grosza za kilowatogodzinę lub mniej.",
+    "unusualNotification": "Nietypowy dzień",
+    "descriptionUnusualNotification": "Otrzymaj powiadomienie, gdy dzień znacznie odbiega od ostatnich trzydziestu dni — nietypowo tanio albo nietypowo drogo.",
+    "spikeNotification": "Cena zaraz skoczy",
+    "descriptionSpikeNotification": "Otrzymaj powiadomienie, gdy następna godzina kosztuje co najmniej dwa razy tyle co ta, abyś zdążył skończyć."
 }

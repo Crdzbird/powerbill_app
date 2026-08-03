@@ -9,7 +9,19 @@ enum SubscriptionTopic {
   lowestFare('lowest_fare'),
 
   /// The price rising above today's average.
-  aboveAvg('above_avg');
+  aboveAvg('above_avg'),
+
+  /// The cheapest three-hour block still ahead, for planning a long load.
+  window('window'),
+
+  /// Power at or near nothing — a price at or below one cent.
+  free('free'),
+
+  /// A day well off its own thirty-day baseline, cheap or dear.
+  unusual('unusual'),
+
+  /// The next interval costing at least twice the current one.
+  spike('spike');
 
   const SubscriptionTopic(this.wire);
 

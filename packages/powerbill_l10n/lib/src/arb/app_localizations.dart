@@ -1168,6 +1168,54 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'No prices yet'**
   String get widgetNoData;
+
+  /// No description provided for @windowNotification.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Cheapest window'**
+  String get windowNotification;
+
+  /// No description provided for @descriptionWindowNotification.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Get notified when the cheapest three-hour block of the day is coming up, so you can plan something long like the dishwasher or charging the car.'**
+  String get descriptionWindowNotification;
+
+  /// No description provided for @freeNotification.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Almost free'**
+  String get freeNotification;
+
+  /// No description provided for @descriptionFreeNotification.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Get notified when power drops to a cent per kilowatt hour or less.'**
+  String get descriptionFreeNotification;
+
+  /// No description provided for @unusualNotification.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Unusual day'**
+  String get unusualNotification;
+
+  /// No description provided for @descriptionUnusualNotification.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Get notified when the day is well off what the last thirty days cost, whether that is unusually cheap or unusually dear.'**
+  String get descriptionUnusualNotification;
+
+  /// No description provided for @spikeNotification.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Price about to jump'**
+  String get spikeNotification;
+
+  /// No description provided for @descriptionSpikeNotification.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Get notified when the next hour costs at least twice this one, so you can finish what you are doing first.'**
+  String get descriptionSpikeNotification;
 }
 
 class _AppLocalizationsDelegate

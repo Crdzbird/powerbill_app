@@ -605,6 +605,34 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get widgetNoData => 'Aún sin precios';
+
+  @override
+  String get windowNotification => 'Franja más barata';
+
+  @override
+  String get descriptionWindowNotification =>
+      'Reciba un aviso cuando se acerque el bloque de tres horas más barato del día, para programar algo largo como el lavavajillas o cargar el coche.';
+
+  @override
+  String get freeNotification => 'Casi gratis';
+
+  @override
+  String get descriptionFreeNotification =>
+      'Reciba un aviso cuando la luz baje a un céntimo por kilovatio hora o menos.';
+
+  @override
+  String get unusualNotification => 'Día atípico';
+
+  @override
+  String get descriptionUnusualNotification =>
+      'Reciba un aviso cuando el día se aparte mucho de lo que ha costado en los últimos treinta días, ya sea más barato o más caro de lo normal.';
+
+  @override
+  String get spikeNotification => 'El precio va a subir';
+
+  @override
+  String get descriptionSpikeNotification =>
+      'Reciba un aviso cuando la hora siguiente cueste al menos el doble que esta, para que pueda terminar antes lo que esté haciendo.';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -1208,6 +1236,34 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get widgetNoData => 'Aún sin precios';
+
+  @override
+  String get windowNotification => 'Franja más barata';
+
+  @override
+  String get descriptionWindowNotification =>
+      'Reciba un aviso cuando se acerque el bloque de tres horas más barato del día, para programar algo largo como el lavavajillas o cargar el coche.';
+
+  @override
+  String get freeNotification => 'Casi gratis';
+
+  @override
+  String get descriptionFreeNotification =>
+      'Reciba un aviso cuando la luz baje a un céntimo por kilovatio hora o menos.';
+
+  @override
+  String get unusualNotification => 'Día atípico';
+
+  @override
+  String get descriptionUnusualNotification =>
+      'Reciba un aviso cuando el día se aparte mucho de lo que ha costado en los últimos treinta días, ya sea más barato o más caro de lo normal.';
+
+  @override
+  String get spikeNotification => 'El precio va a subir';
+
+  @override
+  String get descriptionSpikeNotification =>
+      'Reciba un aviso cuando la hora siguiente cueste al menos el doble que esta, para que pueda terminar antes lo que esté haciendo.';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -1811,4 +1867,32 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get widgetNoData => 'Aún sin precios';
+
+  @override
+  String get windowNotification => 'Franja más barata';
+
+  @override
+  String get descriptionWindowNotification =>
+      'Reciba un aviso cuando se acerque el bloque de tres horas más barato del día, para programar algo largo como el lavavajillas o cargar el coche.';
+
+  @override
+  String get freeNotification => 'Casi gratis';
+
+  @override
+  String get descriptionFreeNotification =>
+      'Reciba un aviso cuando la luz baje a un céntimo por kilovatio hora o menos.';
+
+  @override
+  String get unusualNotification => 'Día atípico';
+
+  @override
+  String get descriptionUnusualNotification =>
+      'Reciba un aviso cuando el día se aparte mucho de lo que ha costado en los últimos treinta días, ya sea más barato o más caro de lo normal.';
+
+  @override
+  String get spikeNotification => 'El precio va a subir';
+
+  @override
+  String get descriptionSpikeNotification =>
+      'Reciba un aviso cuando la hora siguiente cueste al menos el doble que esta, para que pueda terminar antes lo que esté haciendo.';
 }

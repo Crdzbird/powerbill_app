@@ -286,5 +286,13 @@
     "bandAverage": "Ertaina",
     "bandAbove": "Garestia",
     "bandTop": "Gailurra",
-    "widgetNoData": "Preziorik ez oraindik"
+    "widgetNoData": "Preziorik ez oraindik",
+    "windowNotification": "Tarterik merkeena",
+    "descriptionWindowNotification": "Jaso abisua eguneko hiru orduko tarterik merkeena hurbiltzen denean, zerbait luzea antolatzeko: ontzi-garbigailua edo autoa kargatzea.",
+    "freeNotification": "Ia doan",
+    "descriptionFreeNotification": "Jaso abisua argia kilowattordu bakoitzeko zentimo batera edo gutxiagora jaisten denean.",
+    "unusualNotification": "Ohiz kanpoko eguna",
+    "descriptionUnusualNotification": "Jaso abisua eguna azken hogeita hamar egunetakoaz oso bestelakoa denean, merkeagoa zein garestiagoa izan.",
+    "spikeNotification": "Prezioa igotzear",
+    "descriptionSpikeNotification": "Jaso abisua hurrengo ordua honen bikoitza gutxienez kostatuko denean, egiten ari zarena lehenago amaitzeko."
 }

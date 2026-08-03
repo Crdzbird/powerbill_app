@@ -599,6 +599,34 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get widgetNoData => 'Brak cen';
+
+  @override
+  String get windowNotification => 'Najtańsze okno';
+
+  @override
+  String get descriptionWindowNotification =>
+      'Otrzymaj powiadomienie, gdy zbliża się najtańszy trzygodzinny blok dnia, aby zaplanować coś długiego — zmywarkę albo ładowanie samochodu.';
+
+  @override
+  String get freeNotification => 'Prawie za darmo';
+
+  @override
+  String get descriptionFreeNotification =>
+      'Otrzymaj powiadomienie, gdy prąd spadnie do grosza za kilowatogodzinę lub mniej.';
+
+  @override
+  String get unusualNotification => 'Nietypowy dzień';
+
+  @override
+  String get descriptionUnusualNotification =>
+      'Otrzymaj powiadomienie, gdy dzień znacznie odbiega od ostatnich trzydziestu dni — nietypowo tanio albo nietypowo drogo.';
+
+  @override
+  String get spikeNotification => 'Cena zaraz skoczy';
+
+  @override
+  String get descriptionSpikeNotification =>
+      'Otrzymaj powiadomienie, gdy następna godzina kosztuje co najmniej dwa razy tyle co ta, abyś zdążył skończyć.';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -1196,4 +1224,32 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get widgetNoData => 'Brak cen';
+
+  @override
+  String get windowNotification => 'Najtańsze okno';
+
+  @override
+  String get descriptionWindowNotification =>
+      'Otrzymaj powiadomienie, gdy zbliża się najtańszy trzygodzinny blok dnia, aby zaplanować coś długiego — zmywarkę albo ładowanie samochodu.';
+
+  @override
+  String get freeNotification => 'Prawie za darmo';
+
+  @override
+  String get descriptionFreeNotification =>
+      'Otrzymaj powiadomienie, gdy prąd spadnie do grosza za kilowatogodzinę lub mniej.';
+
+  @override
+  String get unusualNotification => 'Nietypowy dzień';
+
+  @override
+  String get descriptionUnusualNotification =>
+      'Otrzymaj powiadomienie, gdy dzień znacznie odbiega od ostatnich trzydziestu dni — nietypowo tanio albo nietypowo drogo.';
+
+  @override
+  String get spikeNotification => 'Cena zaraz skoczy';
+
+  @override
+  String get descriptionSpikeNotification =>
+      'Otrzymaj powiadomienie, gdy następna godzina kosztuje co najmniej dwa razy tyle co ta, abyś zdążył skończyć.';
 }

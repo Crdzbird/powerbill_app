@@ -286,5 +286,13 @@
     "bandAverage": "Mittel",
     "bandAbove": "Teuer",
     "bandTop": "Spitze",
-    "widgetNoData": "Noch keine Preise"
+    "widgetNoData": "Noch keine Preise",
+    "windowNotification": "Günstigstes Zeitfenster",
+    "descriptionWindowNotification": "Lassen Sie sich benachrichtigen, wenn der günstigste Dreistundenblock des Tages bevorsteht, um Längeres wie Spülmaschine oder Autoladen zu planen.",
+    "freeNotification": "Fast umsonst",
+    "descriptionFreeNotification": "Lassen Sie sich benachrichtigen, wenn der Strom auf einen Cent je Kilowattstunde oder weniger fällt.",
+    "unusualNotification": "Ungewöhnlicher Tag",
+    "descriptionUnusualNotification": "Lassen Sie sich benachrichtigen, wenn der Tag deutlich von den letzten dreißig Tagen abweicht — ungewöhnlich günstig oder ungewöhnlich teuer.",
+    "spikeNotification": "Preis steigt gleich",
+    "descriptionSpikeNotification": "Lassen Sie sich benachrichtigen, wenn die nächste Stunde mindestens doppelt so viel kostet wie diese, damit Sie vorher fertig werden."
 }

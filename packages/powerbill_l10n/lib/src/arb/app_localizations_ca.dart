@@ -602,6 +602,34 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get widgetNoData => 'Encara sense preus';
+
+  @override
+  String get windowNotification => 'Franja més barata';
+
+  @override
+  String get descriptionWindowNotification =>
+      'Rep un avís quan s\'acosti el bloc de tres hores més barat del dia, per programar alguna cosa llarga com el rentaplats o carregar el cotxe.';
+
+  @override
+  String get freeNotification => 'Gairebé gratis';
+
+  @override
+  String get descriptionFreeNotification =>
+      'Rep un avís quan la llum baixi a un cèntim per quilowatt hora o menys.';
+
+  @override
+  String get unusualNotification => 'Dia atípic';
+
+  @override
+  String get descriptionUnusualNotification =>
+      'Rep un avís quan el dia s\'aparti molt del que ha costat els últims trenta dies, tant si és més barat com més car del normal.';
+
+  @override
+  String get spikeNotification => 'El preu pujarà';
+
+  @override
+  String get descriptionSpikeNotification =>
+      'Rep un avís quan l\'hora següent costi almenys el doble que aquesta, per poder acabar abans el que estiguis fent.';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -1202,6 +1230,34 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get widgetNoData => 'Encara sense preus';
+
+  @override
+  String get windowNotification => 'Franja més barata';
+
+  @override
+  String get descriptionWindowNotification =>
+      'Rep un avís quan s\'acosti el bloc de tres hores més barat del dia, per programar alguna cosa llarga com el rentaplats o carregar el cotxe.';
+
+  @override
+  String get freeNotification => 'Gairebé gratis';
+
+  @override
+  String get descriptionFreeNotification =>
+      'Rep un avís quan la llum baixi a un cèntim per quilowatt hora o menys.';
+
+  @override
+  String get unusualNotification => 'Dia atípic';
+
+  @override
+  String get descriptionUnusualNotification =>
+      'Rep un avís quan el dia s\'aparti molt del que ha costat els últims trenta dies, tant si és més barat com més car del normal.';
+
+  @override
+  String get spikeNotification => 'El preu pujarà';
+
+  @override
+  String get descriptionSpikeNotification =>
+      'Rep un avís quan l\'hora següent costi almenys el doble que aquesta, per poder acabar abans el que estiguis fent.';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -1805,4 +1861,32 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get widgetNoData => 'Encara sense preus';
+
+  @override
+  String get windowNotification => 'Franja més barata';
+
+  @override
+  String get descriptionWindowNotification =>
+      'Rep un avís quan s\'acosti el bloc de tres hores més barat del dia, per programar alguna cosa llarga com el rentaplats o carregar el cotxe.';
+
+  @override
+  String get freeNotification => 'Gairebé gratis';
+
+  @override
+  String get descriptionFreeNotification =>
+      'Rep un avís quan la llum baixi a un cèntim per quilowatt hora o menys.';
+
+  @override
+  String get unusualNotification => 'Dia atípic';
+
+  @override
+  String get descriptionUnusualNotification =>
+      'Rep un avís quan el dia s\'aparti molt del que ha costat els últims trenta dies, tant si és més barat com més car del normal.';
+
+  @override
+  String get spikeNotification => 'El preu pujarà';
+
+  @override
+  String get descriptionSpikeNotification =>
+      'Rep un avís quan l\'hora següent costi almenys el doble que aquesta, per poder acabar abans el que estiguis fent.';
 }

@@ -1,16 +1,17 @@
 import 'package:app/models/extensions/build_context_extension.dart';
+import 'package:app/models/extensions/subscription_topic_extension.dart';
 import 'package:app/presentation/settings/cubit/onesignal/onesignal_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 
-/// The two push notification switches.
+/// One switch per push notification topic.
 ///
-/// Both write through [OnesignalCubit.setTopic], which sends the **full**
-/// topic set in one `POST` every time. Flipping either switch therefore
-/// re-asserts the other's current value rather than clearing it, and a retry
-/// after a failed write is safe.
+/// Every switch writes through [OnesignalCubit.setTopic], which sends the
+/// **full** topic set in one `POST` each time. Flipping one therefore
+/// re-asserts all the others rather than clearing them, and a retry after a
+/// failed write is safe.
 class OnesignalTile extends StatelessWidget {
   const OnesignalTile({super.key});
 
@@ -34,20 +35,16 @@ class OnesignalTile extends StatelessWidget {
                   ),
                 ),
               ),
-            _TopicSwitch(
-              title: bContext.l10n.lowestFareNotification,
-              subtitle: bContext.l10n.descriptionLowestFareNotification,
-              value: state.lowestFare,
-              enabled: !state.isBusy,
-              topic: SubscriptionTopic.lowestFare,
-            ),
-            _TopicSwitch(
-              title: bContext.l10n.aboveAvgNotification,
-              subtitle: bContext.l10n.descriptionAboveAvgNotification,
-              value: state.aboveAvg,
-              enabled: !state.isBusy,
-              topic: SubscriptionTopic.aboveAvg,
-            ),
+            // Walked from the enum, so a topic the backend gains needs no
+            // change here beyond describing it.
+            for (final topic in SubscriptionTopic.values)
+              _TopicSwitch(
+                title: topic.title(bContext.l10n),
+                subtitle: topic.description(bContext.l10n),
+                value: state.isOn(topic),
+                enabled: !state.isBusy,
+                topic: topic,
+              ),
           ],
         );
       },

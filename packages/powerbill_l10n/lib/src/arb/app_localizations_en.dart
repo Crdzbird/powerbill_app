@@ -602,6 +602,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get widgetNoData => 'No prices yet';
+
+  @override
+  String get windowNotification => 'Cheapest window';
+
+  @override
+  String get descriptionWindowNotification =>
+      'Get notified when the cheapest three-hour block of the day is coming up, so you can plan something long like the dishwasher or charging the car.';
+
+  @override
+  String get freeNotification => 'Almost free';
+
+  @override
+  String get descriptionFreeNotification =>
+      'Get notified when power drops to a cent per kilowatt hour or less.';
+
+  @override
+  String get unusualNotification => 'Unusual day';
+
+  @override
+  String get descriptionUnusualNotification =>
+      'Get notified when the day is well off what the last thirty days cost, whether that is unusually cheap or unusually dear.';
+
+  @override
+  String get spikeNotification => 'Price about to jump';
+
+  @override
+  String get descriptionSpikeNotification =>
+      'Get notified when the next hour costs at least twice this one, so you can finish what you are doing first.';
 }
 
 /// The translations for English (`en_EN`).
@@ -1202,6 +1230,34 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get widgetNoData => 'No prices yet';
+
+  @override
+  String get windowNotification => 'Cheapest window';
+
+  @override
+  String get descriptionWindowNotification =>
+      'Get notified when the cheapest three-hour block of the day is coming up, so you can plan something long like the dishwasher or charging the car.';
+
+  @override
+  String get freeNotification => 'Almost free';
+
+  @override
+  String get descriptionFreeNotification =>
+      'Get notified when power drops to a cent per kilowatt hour or less.';
+
+  @override
+  String get unusualNotification => 'Unusual day';
+
+  @override
+  String get descriptionUnusualNotification =>
+      'Get notified when the day is well off what the last thirty days cost, whether that is unusually cheap or unusually dear.';
+
+  @override
+  String get spikeNotification => 'Price about to jump';
+
+  @override
+  String get descriptionSpikeNotification =>
+      'Get notified when the next hour costs at least twice this one, so you can finish what you are doing first.';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -1802,4 +1858,32 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get widgetNoData => 'No prices yet';
+
+  @override
+  String get windowNotification => 'Cheapest window';
+
+  @override
+  String get descriptionWindowNotification =>
+      'Get notified when the cheapest three-hour block of the day is coming up, so you can plan something long like the dishwasher or charging the car.';
+
+  @override
+  String get freeNotification => 'Almost free';
+
+  @override
+  String get descriptionFreeNotification =>
+      'Get notified when power drops to a cent per kilowatt hour or less.';
+
+  @override
+  String get unusualNotification => 'Unusual day';
+
+  @override
+  String get descriptionUnusualNotification =>
+      'Get notified when the day is well off what the last thirty days cost, whether that is unusually cheap or unusually dear.';
+
+  @override
+  String get spikeNotification => 'Price about to jump';
+
+  @override
+  String get descriptionSpikeNotification =>
+      'Get notified when the next hour costs at least twice this one, so you can finish what you are doing first.';
 }

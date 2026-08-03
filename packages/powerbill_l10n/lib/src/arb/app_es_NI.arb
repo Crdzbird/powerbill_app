@@ -286,5 +286,13 @@
     "bandAverage": "Medio",
     "bandAbove": "Caro",
     "bandTop": "Punta",
-    "widgetNoData": "Aún sin precios"
+    "widgetNoData": "Aún sin precios",
+    "windowNotification": "Franja más barata",
+    "descriptionFreeNotification": "Reciba un aviso cuando la luz baje a un céntimo por kilovatio hora o menos.",
+    "descriptionWindowNotification": "Reciba un aviso cuando se acerque el bloque de tres horas más barato del día, para programar algo largo como el lavavajillas o cargar el coche.",
+    "freeNotification": "Casi gratis",
+    "unusualNotification": "Día atípico",
+    "descriptionUnusualNotification": "Reciba un aviso cuando el día se aparte mucho de lo que ha costado en los últimos treinta días, ya sea más barato o más caro de lo normal.",
+    "spikeNotification": "El precio va a subir",
+    "descriptionSpikeNotification": "Reciba un aviso cuando la hora siguiente cueste al menos el doble que esta, para que pueda terminar antes lo que esté haciendo."
 }

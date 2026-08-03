@@ -17,8 +17,10 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 /// same way, off a localised string. Colour on a chart should carry meaning or
 /// stay out of the way; this did neither.
 ///
-/// Now the line is one colour and only two dots are drawn: the cheapest hour
-/// and the dearest. Those are the two things anyone reads this chart to find.
+/// Now the stroke carries the price ramp — green along the cheap hours, red
+/// through the peak — so the most prominent thing on the chart says what band
+/// you are looking at without a legend. Two dots are drawn, the cheapest hour
+/// and the dearest, which are the two things anyone opens this to find.
 class TrendChart extends StatelessWidget {
   const TrendChart({
     super.key,
@@ -67,6 +69,7 @@ class TrendChart extends StatelessWidget {
   Widget build(BuildContext context) {
     final yRange = _yRange;
     final spots = _powerbills.sortByStart().toFlSpots();
+    final prices = PricePositioning.of(context);
 
     return Container(
       width: _width ?? context.width,
@@ -92,11 +95,14 @@ class TrendChart extends StatelessWidget {
                     yRange.min,
                     yRange.max,
                   ),
+                  // Dashed and faint. A gridline is there to be measured
+                  // against, not looked at.
                   getDrawingHorizontalLine: (value) => FlLine(
                     color: context.colorScheme.outlineVariant.withValues(
-                      alpha: 0.4,
+                      alpha: 0.5,
                     ),
                     strokeWidth: 1,
+                    dashArray: const [3, 5],
                   ),
                 ),
                 lineTouchData: LineTouchData(
@@ -109,7 +115,7 @@ class TrendChart extends StatelessWidget {
                     fitInsideVertically: true,
                   ),
                 ),
-                lineBarsData: [_series(context, spots, yRange.min)],
+                lineBarsData: [_series(context, prices, spots, yRange.min)],
                 titlesData: FlTitlesData(
                   leftTitles: priceAxis(context, yRange.min, yRange.max),
                   bottomTitles: timeAxis(context),
@@ -124,10 +130,10 @@ class TrendChart extends StatelessWidget {
 
   LineChartBarData _series(
     BuildContext context,
+    PricePositioning prices,
     List<FlSpot> spots,
     double baseline,
   ) {
-    final prices = PricePositioning.of(context);
     final cheapest = spots.isEmpty
         ? null
         : spots.reduce((a, b) => b.y < a.y ? b : a);
@@ -137,14 +143,24 @@ class TrendChart extends StatelessWidget {
 
     return LineChartBarData(
       spots: spots,
-      barWidth: 3,
+      barWidth: 4,
       isStrokeCapRound: true,
-      color: context.colorScheme.primary,
+      isStrokeJoinRound: true,
+      // The stroke carries the ramp, so the line's colour where you are
+      // looking tells you the price band without a legend or a lookup: green
+      // along the cheap hours, red through the peak. A single flat colour
+      // spent the most prominent thing on the chart saying nothing.
+      gradient: LinearGradient(
+        begin: Alignment.bottomCenter,
+        end: Alignment.topCenter,
+        colors: [prices.cheap, prices.average, prices.above, prices.top],
+        stops: const [0.0, 0.45, 0.72, 1.0],
+      ),
       dotData: FlDotData(
         // Twenty-four dots is noise. Two is information.
         checkToShowDot: (spot, _) => spot == cheapest || spot == dearest,
         getDotPainter: (spot, _, _, _) => FlDotCirclePainter(
-          radius: 5,
+          radius: 4.5,
           // The same palette the rows below the chart band their prices with,
           // so the cheapest hour is one colour in both places — and it passes
           // through the colour-vision setting along with everything else.
@@ -157,13 +173,18 @@ class TrendChart extends StatelessWidget {
         show: true,
         cutOffY: baseline,
         applyCutOffY: true,
+        // The same ramp underneath, faint at the bottom so the fill reads as
+        // depth rather than as a second chart.
         gradient: LinearGradient(
           begin: Alignment.bottomCenter,
           end: Alignment.topCenter,
           colors: [
-            context.colorScheme.primary.withValues(alpha: 0.02),
-            context.colorScheme.primary.withValues(alpha: 0.28),
+            prices.cheap.withValues(alpha: 0.04),
+            prices.average.withValues(alpha: 0.12),
+            prices.above.withValues(alpha: 0.18),
+            prices.top.withValues(alpha: 0.26),
           ],
+          stops: const [0.0, 0.45, 0.72, 1.0],
         ),
       ),
     );

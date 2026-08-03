@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:ui';
+import 'package:app/models/extensions/color_extension.dart';
 import 'package:app/models/extensions/color_scheme_extension.dart';
 import 'package:app/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
 import 'package:app/presentation/settings/cubit/font/font_cubit.dart';
@@ -92,6 +93,7 @@ extension BuildContextExtension on BuildContext {
             select<DaltonismCubit, DaltonismEnum>((cubit) => cubit.state),
             seed: Colors.blue,
           ),
+      extensions: [_prices(Brightness.light)],
     ),
     ThemeData(
       pageTransitionsTheme: const PageTransitionsTheme(
@@ -120,8 +122,22 @@ extension BuildContextExtension on BuildContext {
             select<DaltonismCubit, DaltonismEnum>((cubit) => cubit.state),
             seed: Colors.blue,
           ),
+      extensions: [_prices(Brightness.dark)],
     ),
   );
+
+  /// The price ramp, corrected for the user's colour vision.
+  ///
+  /// The scheme gets this correction on its way through
+  /// `colorBlindnessColorScheme`; these four are not part of the scheme, so
+  /// they have to be put through the same transform explicitly or they would
+  /// be the only colours on screen that ignore the setting.
+  PricePositioning _prices(Brightness brightness) {
+    final type = select<DaltonismCubit, DaltonismEnum>((cubit) => cubit.state);
+    return PricePositioning.semantic(
+      brightness,
+    ).map((colour) => colour.colorBlindness(type));
+  }
 
   Future<Object?> showAdaptiveDatePicker(
     Key key, {

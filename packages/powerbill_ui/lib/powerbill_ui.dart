@@ -10,6 +10,7 @@ export 'src/layout/powerbill_breakpoint.dart';
 export 'src/layout/powerbill_layout.dart';
 export 'src/price/price_band.dart';
 export 'src/price/price_positioning.dart';
+export 'src/price/price_ramp.dart';
 export 'src/tokens/powerbill_motion.dart';
 export 'src/tokens/powerbill_radius.dart';
 export 'src/tokens/powerbill_spacing.dart';

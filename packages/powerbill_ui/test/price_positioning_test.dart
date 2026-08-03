@@ -157,4 +157,69 @@ void main() {
       });
     });
   });
+
+  /// Rough perceptual distance, enough to catch two bands collapsing together.
+  double distance(Color a, Color b) =>
+      ((a.r - b.r).abs() * 0.3 +
+              (a.g - b.g).abs() * 0.59 +
+              (a.b - b.b).abs() * 0.11) +
+      ((a.r - b.r).abs() + (a.g - b.g).abs() + (a.b - b.b).abs()) / 3;
+
+  for (final brightness in Brightness.values) {
+    group('the ${brightness.name} ramp', () {
+      final ramp = PricePositioning.semantic(brightness);
+
+      test('separates every band from every other', () {
+        final bands = {
+          'cheap': ramp.cheap,
+          'average': ramp.average,
+          'above': ramp.above,
+          'top': ramp.top,
+        };
+        for (final a in bands.entries) {
+          for (final b in bands.entries) {
+            if (a.key == b.key) continue;
+            expect(
+              distance(a.value, b.value),
+              greaterThan(0.12),
+              reason: '${a.key} and ${b.key} are too close to rank',
+            );
+          }
+        }
+      });
+
+      test('runs cheap to dear, not back on itself', () {
+        // Red rises and green falls across the ramp. Neither has to be
+        // monotonic on its own, but the two ends must be unmistakable.
+        expect(ramp.top.r, greaterThan(ramp.cheap.r));
+        expect(ramp.cheap.g, greaterThan(ramp.top.g));
+      });
+
+      test('stays visible against its own surface', () {
+        final surface = brightness == Brightness.dark
+            ? const Color(0xFF101014)
+            : const Color(0xFFFDFDFF);
+        for (final colour in [ramp.cheap, ramp.average, ramp.above, ramp.top]) {
+          expect(
+            distance(colour, surface),
+            greaterThan(0.2),
+            reason: 'a band this close to the background disappears',
+          );
+        }
+      });
+    });
+  }
+
+  test('map reaches all four bands', () {
+    // The colour-vision correction goes through here. A band it skipped would
+    // be the one thing on screen ignoring the setting.
+    const black = Color(0xFF000000);
+    final flattened = PricePositioning.semantic(Brightness.light).map(
+      (_) => black,
+    );
+    expect(
+      [flattened.cheap, flattened.average, flattened.above, flattened.top],
+      everyElement(black),
+    );
+  });
 }

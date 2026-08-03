@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:powerbill_ui/src/price/price_band.dart';
+import 'package:powerbill_ui/src/price/price_ramp.dart';
 
 /// The colours the four [PriceBand]s render in.
 ///
-/// These are derived from the active [ColorScheme] rather than fixed to a
-/// palette. That is not a stylistic preference: the app's scheme is built with
-/// `ColorScheme.fromSeed` and then corrected for the user's colour-vision type
-/// before it reaches the widget tree. A hardcoded green would sail straight
-/// past that correction and be the one colour on screen the user cannot
-/// distinguish.
+/// [PricePositioning.semantic] is the real ramp: green through amber to red.
 ///
-/// It is still a [ThemeExtension], so a theme may override the whole set — but
-/// [PricePositioning.of] falls back to the derived values, so nothing breaks
-/// if a theme forgets to register it.
+/// Always put it through [map] with the user's colour-vision correction first.
+/// The scheme gets that correction on its way through the theme; these do not,
+/// and an uncorrected ramp would be the one thing on screen ignoring the
+/// setting.
 @immutable
 final class PricePositioning extends ThemeExtension<PricePositioning> {
   const PricePositioning({
@@ -22,20 +19,21 @@ final class PricePositioning extends ThemeExtension<PricePositioning> {
     required this.top,
   });
 
-  /// Derives the set from [scheme].
-  ///
-  /// `tertiary` already means "cheapest" elsewhere in the app and `error`
-  /// already means "dearest", so those two are kept. The middle two are
-  /// interpolations between them, which keeps the whole ramp inside the
-  /// corrected scheme.
-  factory PricePositioning.fromColorScheme(ColorScheme scheme) {
-    return PricePositioning(
-      cheap: scheme.tertiary,
-      average: scheme.onSurfaceVariant,
-      above: Color.lerp(scheme.onSurfaceVariant, scheme.error, 0.6)!,
-      top: scheme.error,
-    );
-  }
+  /// The fallback, for a theme that registers no extension.
+  factory PricePositioning.fromColorScheme(ColorScheme scheme) =>
+      PricePositioning._(priceRampFromScheme(scheme));
+
+  /// The semantic ramp for [brightness]. Put it through [map] first.
+  factory PricePositioning.semantic(Brightness brightness) =>
+      PricePositioning._(
+        brightness == Brightness.dark ? darkPriceRamp : lightPriceRamp,
+      );
+
+  PricePositioning._(({Color cheap, Color average, Color above, Color top}) r)
+    : cheap = r.cheap,
+      average = r.average,
+      above = r.above,
+      top = r.top;
 
   /// The set in scope, or one derived from the ambient theme.
   factory PricePositioning.of(BuildContext context) {
@@ -63,6 +61,16 @@ final class PricePositioning extends ThemeExtension<PricePositioning> {
     PriceBand.above => above,
     PriceBand.top => top,
   };
+
+  /// The four bands with [transform] applied to each — the seam the
+  /// colour-vision correction goes through, so this package need not depend on
+  /// the one that corrects.
+  PricePositioning map(Color Function(Color) transform) => PricePositioning(
+    cheap: transform(cheap),
+    average: transform(average),
+    above: transform(above),
+    top: transform(top),
+  );
 
   @override
   PricePositioning copyWith({

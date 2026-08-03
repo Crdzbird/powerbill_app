@@ -13,23 +13,17 @@ class LanguageChip extends StatelessWidget {
     final locale = context
         .select<LanguageCubit, LocalizationEnum>((cubit) => cubit.localeEnum)
         .flagWithIntl(context);
-    return Chip(
-      label: RichText(
-        text: TextSpan(
-          text: locale.$2,
-          style: context.textTheme.bodyMedium?.copyWith(
-            fontWeight: FontWeight.w700,
-          ),
-          children: [
-            const WidgetSpan(child: SizedBox(width: 5)),
-            TextSpan(
-              text: locale.$1,
-              style: context.textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ],
+    return RichText(
+      text: TextSpan(
+        text: locale.$2,
+        style: context.textTheme.bodyMedium?.copyWith(
+          color: context.colorScheme.onSurfaceVariant,
+          fontWeight: FontWeight.w600,
         ),
+        children: [
+          const WidgetSpan(child: SizedBox(width: 5)),
+          TextSpan(text: locale.$1),
+        ],
       ),
     );
   }

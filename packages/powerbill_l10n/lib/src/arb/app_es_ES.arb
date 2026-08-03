@@ -294,5 +294,9 @@
     "unusualNotification": "Día atípico",
     "descriptionUnusualNotification": "Reciba un aviso cuando el día se aparte mucho de lo que ha costado en los últimos treinta días, ya sea más barato o más caro de lo normal.",
     "spikeNotification": "El precio va a subir",
-    "descriptionSpikeNotification": "Reciba un aviso cuando la hora siguiente cueste al menos el doble que esta, para que pueda terminar antes lo que esté haciendo."
+    "descriptionSpikeNotification": "Reciba un aviso cuando la hora siguiente cueste al menos el doble que esta, para que pueda terminar antes lo que esté haciendo.",
+    "sectionAppearance": "Apariencia",
+    "sectionNotifications": "Notificaciones",
+    "sectionPrivacy": "Privacidad",
+    "sectionAbout": "Acerca de"
 }

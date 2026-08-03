@@ -627,6 +627,18 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get descriptionSpikeNotification =>
       'Otrzymaj powiadomienie, gdy następna godzina kosztuje co najmniej dwa razy tyle co ta, abyś zdążył skończyć.';
+
+  @override
+  String get sectionAppearance => 'Wygląd';
+
+  @override
+  String get sectionNotifications => 'Powiadomienia';
+
+  @override
+  String get sectionPrivacy => 'Prywatność';
+
+  @override
+  String get sectionAbout => 'Informacje';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -1252,4 +1264,16 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
   @override
   String get descriptionSpikeNotification =>
       'Otrzymaj powiadomienie, gdy następna godzina kosztuje co najmniej dwa razy tyle co ta, abyś zdążył skończyć.';
+
+  @override
+  String get sectionAppearance => 'Wygląd';
+
+  @override
+  String get sectionNotifications => 'Powiadomienia';
+
+  @override
+  String get sectionPrivacy => 'Prywatność';
+
+  @override
+  String get sectionAbout => 'Informacje';
 }

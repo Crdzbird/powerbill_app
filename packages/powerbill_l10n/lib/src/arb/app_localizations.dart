@@ -1216,6 +1216,30 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Get notified when the next hour costs at least twice this one, so you can finish what you are doing first.'**
   String get descriptionSpikeNotification;
+
+  /// No description provided for @sectionAppearance.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Appearance'**
+  String get sectionAppearance;
+
+  /// No description provided for @sectionNotifications.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Notifications'**
+  String get sectionNotifications;
+
+  /// No description provided for @sectionPrivacy.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Privacy'**
+  String get sectionPrivacy;
+
+  /// No description provided for @sectionAbout.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'About'**
+  String get sectionAbout;
 }
 
 class _AppLocalizationsDelegate

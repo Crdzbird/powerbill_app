@@ -37,7 +37,6 @@ void main() {
     'packages/app/lib/presentation/history/view/history_view.dart': 299,
     'packages/app/lib/presentation/history/widgets/month_grid.dart': 208,
     'packages/app/lib/presentation/settings/cubit/onesignal/onesignal_cubit.dart': 174,
-    'packages/app/lib/presentation/settings/settings_screen.dart': 117,
     'packages/app/lib/presentation/widgets/fading_edge_scrollview.dart': 314,
     'packages/app/lib/presentation/widgets/html/generic_webview.dart': 114,
     'packages/app/lib/presentation/widgets/html/webview_builder.dart': 101,

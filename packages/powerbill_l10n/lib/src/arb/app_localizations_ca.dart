@@ -630,6 +630,18 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get descriptionSpikeNotification =>
       'Rep un avís quan l\'hora següent costi almenys el doble que aquesta, per poder acabar abans el que estiguis fent.';
+
+  @override
+  String get sectionAppearance => 'Aparença';
+
+  @override
+  String get sectionNotifications => 'Notificacions';
+
+  @override
+  String get sectionPrivacy => 'Privacitat';
+
+  @override
+  String get sectionAbout => 'Quant a';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -1258,6 +1270,18 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
   @override
   String get descriptionSpikeNotification =>
       'Rep un avís quan l\'hora següent costi almenys el doble que aquesta, per poder acabar abans el que estiguis fent.';
+
+  @override
+  String get sectionAppearance => 'Aparença';
+
+  @override
+  String get sectionNotifications => 'Notificacions';
+
+  @override
+  String get sectionPrivacy => 'Privacitat';
+
+  @override
+  String get sectionAbout => 'Quant a';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -1889,4 +1913,16 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
   @override
   String get descriptionSpikeNotification =>
       'Rep un avís quan l\'hora següent costi almenys el doble que aquesta, per poder acabar abans el que estiguis fent.';
+
+  @override
+  String get sectionAppearance => 'Aparença';
+
+  @override
+  String get sectionNotifications => 'Notificacions';
+
+  @override
+  String get sectionPrivacy => 'Privacitat';
+
+  @override
+  String get sectionAbout => 'Quant a';
 }

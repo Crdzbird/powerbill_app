@@ -13,14 +13,12 @@ class FontChip extends StatelessWidget {
     final fontEnum = context.select<FontCubit, FontEnum>(
       (cubit) => cubit.state,
     );
-    return Chip(
-      label: Text(
+    return Text(
         fontEnum.toIntl(context),
         style: context.textTheme.bodyMedium?.copyWith(
           fontWeight: FontWeight.w700,
           fontFamily: fontEnum.font,
         ),
-      ),
-    );
+      );
   }
 }

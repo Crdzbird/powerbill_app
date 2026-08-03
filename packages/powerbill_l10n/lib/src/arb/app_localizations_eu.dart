@@ -629,6 +629,18 @@ class AppLocalizationsEu extends AppLocalizations {
   @override
   String get descriptionSpikeNotification =>
       'Jaso abisua hurrengo ordua honen bikoitza gutxienez kostatuko denean, egiten ari zarena lehenago amaitzeko.';
+
+  @override
+  String get sectionAppearance => 'Itxura';
+
+  @override
+  String get sectionNotifications => 'Jakinarazpenak';
+
+  @override
+  String get sectionPrivacy => 'Pribatutasuna';
+
+  @override
+  String get sectionAbout => 'Honi buruz';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -1256,4 +1268,16 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
   @override
   String get descriptionSpikeNotification =>
       'Jaso abisua hurrengo ordua honen bikoitza gutxienez kostatuko denean, egiten ari zarena lehenago amaitzeko.';
+
+  @override
+  String get sectionAppearance => 'Itxura';
+
+  @override
+  String get sectionNotifications => 'Jakinarazpenak';
+
+  @override
+  String get sectionPrivacy => 'Pribatutasuna';
+
+  @override
+  String get sectionAbout => 'Honi buruz';
 }

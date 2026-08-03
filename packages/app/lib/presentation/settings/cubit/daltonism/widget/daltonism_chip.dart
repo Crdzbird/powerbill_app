@@ -13,13 +13,11 @@ class DaltonismChip extends StatelessWidget {
     final type = context.select<DaltonismCubit, DaltonismEnum>(
       (cubit) => cubit.state,
     );
-    return Chip(
-      label: Text(
+    return Text(
         type.toIntl(context),
         style: context.textTheme.bodyMedium?.copyWith(
-          fontWeight: FontWeight.w700,
+          fontWeight: FontWeight.w600,
         ),
-      ),
-    );
+      );
   }
 }

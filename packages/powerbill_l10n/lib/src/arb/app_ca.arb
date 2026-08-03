@@ -294,5 +294,9 @@
     "unusualNotification": "Dia atípic",
     "descriptionUnusualNotification": "Rep un avís quan el dia s'aparti molt del que ha costat els últims trenta dies, tant si és més barat com més car del normal.",
     "spikeNotification": "El preu pujarà",
-    "descriptionSpikeNotification": "Rep un avís quan l'hora següent costi almenys el doble que aquesta, per poder acabar abans el que estiguis fent."
+    "descriptionSpikeNotification": "Rep un avís quan l'hora següent costi almenys el doble que aquesta, per poder acabar abans el que estiguis fent.",
+    "sectionAppearance": "Aparença",
+    "sectionNotifications": "Notificacions",
+    "sectionPrivacy": "Privacitat",
+    "sectionAbout": "Quant a"
 }

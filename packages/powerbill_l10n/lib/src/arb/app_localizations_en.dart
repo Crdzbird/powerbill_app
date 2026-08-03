@@ -630,6 +630,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get descriptionSpikeNotification =>
       'Get notified when the next hour costs at least twice this one, so you can finish what you are doing first.';
+
+  @override
+  String get sectionAppearance => 'Appearance';
+
+  @override
+  String get sectionNotifications => 'Notifications';
+
+  @override
+  String get sectionPrivacy => 'Privacy';
+
+  @override
+  String get sectionAbout => 'About';
 }
 
 /// The translations for English (`en_EN`).
@@ -1258,6 +1270,18 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
   @override
   String get descriptionSpikeNotification =>
       'Get notified when the next hour costs at least twice this one, so you can finish what you are doing first.';
+
+  @override
+  String get sectionAppearance => 'Appearance';
+
+  @override
+  String get sectionNotifications => 'Notifications';
+
+  @override
+  String get sectionPrivacy => 'Privacy';
+
+  @override
+  String get sectionAbout => 'About';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -1886,4 +1910,16 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   @override
   String get descriptionSpikeNotification =>
       'Get notified when the next hour costs at least twice this one, so you can finish what you are doing first.';
+
+  @override
+  String get sectionAppearance => 'Appearance';
+
+  @override
+  String get sectionNotifications => 'Notifications';
+
+  @override
+  String get sectionPrivacy => 'Privacy';
+
+  @override
+  String get sectionAbout => 'About';
 }

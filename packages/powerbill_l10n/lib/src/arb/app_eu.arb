@@ -294,5 +294,9 @@
     "unusualNotification": "Ohiz kanpoko eguna",
     "descriptionUnusualNotification": "Jaso abisua eguna azken hogeita hamar egunetakoaz oso bestelakoa denean, merkeagoa zein garestiagoa izan.",
     "spikeNotification": "Prezioa igotzear",
-    "descriptionSpikeNotification": "Jaso abisua hurrengo ordua honen bikoitza gutxienez kostatuko denean, egiten ari zarena lehenago amaitzeko."
+    "descriptionSpikeNotification": "Jaso abisua hurrengo ordua honen bikoitza gutxienez kostatuko denean, egiten ari zarena lehenago amaitzeko.",
+    "sectionAppearance": "Itxura",
+    "sectionNotifications": "Jakinarazpenak",
+    "sectionPrivacy": "Pribatutasuna",
+    "sectionAbout": "Honi buruz"
 }

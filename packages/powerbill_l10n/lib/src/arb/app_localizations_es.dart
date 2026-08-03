@@ -633,6 +633,18 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get descriptionSpikeNotification =>
       'Reciba un aviso cuando la hora siguiente cueste al menos el doble que esta, para que pueda terminar antes lo que esté haciendo.';
+
+  @override
+  String get sectionAppearance => 'Apariencia';
+
+  @override
+  String get sectionNotifications => 'Notificaciones';
+
+  @override
+  String get sectionPrivacy => 'Privacidad';
+
+  @override
+  String get sectionAbout => 'Acerca de';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -1264,6 +1276,18 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   @override
   String get descriptionSpikeNotification =>
       'Reciba un aviso cuando la hora siguiente cueste al menos el doble que esta, para que pueda terminar antes lo que esté haciendo.';
+
+  @override
+  String get sectionAppearance => 'Apariencia';
+
+  @override
+  String get sectionNotifications => 'Notificaciones';
+
+  @override
+  String get sectionPrivacy => 'Privacidad';
+
+  @override
+  String get sectionAbout => 'Acerca de';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -1895,4 +1919,16 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
   @override
   String get descriptionSpikeNotification =>
       'Reciba un aviso cuando la hora siguiente cueste al menos el doble que esta, para que pueda terminar antes lo que esté haciendo.';
+
+  @override
+  String get sectionAppearance => 'Apariencia';
+
+  @override
+  String get sectionNotifications => 'Notificaciones';
+
+  @override
+  String get sectionPrivacy => 'Privacidad';
+
+  @override
+  String get sectionAbout => 'Acerca de';
 }

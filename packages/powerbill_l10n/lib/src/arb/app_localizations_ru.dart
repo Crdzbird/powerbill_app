@@ -628,6 +628,18 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get descriptionSpikeNotification =>
       'Получайте уведомление, когда следующий час стоит минимум вдвое дороже текущего, чтобы успеть закончить.';
+
+  @override
+  String get sectionAppearance => 'Оформление';
+
+  @override
+  String get sectionNotifications => 'Уведомления';
+
+  @override
+  String get sectionPrivacy => 'Конфиденциальность';
+
+  @override
+  String get sectionAbout => 'О приложении';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -1254,4 +1266,16 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
   @override
   String get descriptionSpikeNotification =>
       'Получайте уведомление, когда следующий час стоит минимум вдвое дороже текущего, чтобы успеть закончить.';
+
+  @override
+  String get sectionAppearance => 'Оформление';
+
+  @override
+  String get sectionNotifications => 'Уведомления';
+
+  @override
+  String get sectionPrivacy => 'Конфиденциальность';
+
+  @override
+  String get sectionAbout => 'О приложении';
 }

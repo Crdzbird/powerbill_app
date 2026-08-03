@@ -628,6 +628,18 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get descriptionSpikeNotification =>
       'Отримуйте сповіщення, коли наступна година коштує щонайменше вдвічі дорожче за поточну, щоб устигнути завершити.';
+
+  @override
+  String get sectionAppearance => 'Оформлення';
+
+  @override
+  String get sectionNotifications => 'Сповіщення';
+
+  @override
+  String get sectionPrivacy => 'Конфіденційність';
+
+  @override
+  String get sectionAbout => 'Про застосунок';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -1254,4 +1266,16 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
   @override
   String get descriptionSpikeNotification =>
       'Отримуйте сповіщення, коли наступна година коштує щонайменше вдвічі дорожче за поточну, щоб устигнути завершити.';
+
+  @override
+  String get sectionAppearance => 'Оформлення';
+
+  @override
+  String get sectionNotifications => 'Сповіщення';
+
+  @override
+  String get sectionPrivacy => 'Конфіденційність';
+
+  @override
+  String get sectionAbout => 'Про застосунок';
 }

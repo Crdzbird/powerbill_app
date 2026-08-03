@@ -631,6 +631,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get descriptionSpikeNotification =>
       'Lassen Sie sich benachrichtigen, wenn die nächste Stunde mindestens doppelt so viel kostet wie diese, damit Sie vorher fertig werden.';
+
+  @override
+  String get sectionAppearance => 'Darstellung';
+
+  @override
+  String get sectionNotifications => 'Benachrichtigungen';
+
+  @override
+  String get sectionPrivacy => 'Datenschutz';
+
+  @override
+  String get sectionAbout => 'Über';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -1260,4 +1272,16 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
   @override
   String get descriptionSpikeNotification =>
       'Lassen Sie sich benachrichtigen, wenn die nächste Stunde mindestens doppelt so viel kostet wie diese, damit Sie vorher fertig werden.';
+
+  @override
+  String get sectionAppearance => 'Darstellung';
+
+  @override
+  String get sectionNotifications => 'Benachrichtigungen';
+
+  @override
+  String get sectionPrivacy => 'Datenschutz';
+
+  @override
+  String get sectionAbout => 'Über';
 }

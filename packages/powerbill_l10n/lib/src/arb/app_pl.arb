@@ -294,5 +294,9 @@
     "unusualNotification": "Nietypowy dzień",
     "descriptionUnusualNotification": "Otrzymaj powiadomienie, gdy dzień znacznie odbiega od ostatnich trzydziestu dni — nietypowo tanio albo nietypowo drogo.",
     "spikeNotification": "Cena zaraz skoczy",
-    "descriptionSpikeNotification": "Otrzymaj powiadomienie, gdy następna godzina kosztuje co najmniej dwa razy tyle co ta, abyś zdążył skończyć."
+    "descriptionSpikeNotification": "Otrzymaj powiadomienie, gdy następna godzina kosztuje co najmniej dwa razy tyle co ta, abyś zdążył skończyć.",
+    "sectionAppearance": "Wygląd",
+    "sectionNotifications": "Powiadomienia",
+    "sectionPrivacy": "Prywatność",
+    "sectionAbout": "Informacje"
 }

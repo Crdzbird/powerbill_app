@@ -2,6 +2,7 @@ import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/models/extensions/price_extension.dart';
 import 'package:app/presentation/compare/cubit/compare_cubit.dart';
 import 'package:app/presentation/widgets/adaptive_scroll_view.dart';
+import 'package:app/presentation/widgets/glass_app_bar.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,7 +15,7 @@ class CompareView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
+      appBar: GlassAppBar(
         centerTitle: true,
         title: Text(
           context.l10n.compareSources,

@@ -4,6 +4,7 @@ library;
 import 'dart:async';
 
 import 'package:app/models/extensions/build_context_extension.dart';
+import 'package:app/presentation/widgets/glass_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
@@ -76,4 +77,92 @@ void main() {
 
     expect(find.byType(BackdropFilter), findsNothing);
   });
+
+  testWidgets('a bar clears its own background so glass shows', (
+    tester,
+  ) async {
+    // Glass behind an opaque bar is an expensive no-op: the filter runs and
+    // nothing of it is ever visible. Both of Material's opaque layers have to
+    // go — the background and the surface tint that rises on scroll.
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(platform: TargetPlatform.iOS),
+        home: const GlassScope(
+          enabled: true,
+          child: Scaffold(
+            appBar: GlassAppBar(title: Text('forecast')),
+            body: SizedBox.shrink(),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    final bar = tester.widget<AppBar>(find.byType(AppBar));
+    expect(bar.backgroundColor, Colors.transparent);
+    expect(bar.surfaceTintColor, Colors.transparent);
+    expect(find.byType(BackdropFilter), findsOneWidget);
+  });
+
+  testWidgets('and keeps it when the material is off', (tester) async {
+    // Untouched, not swapped for the solid fallback: a bar on a platform that
+    // never had glass must render exactly as it did before.
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(platform: TargetPlatform.iOS),
+        home: const GlassScope(
+          // Explicit, because the assertion is about this being off.
+          // ignore: avoid_redundant_argument_values
+          enabled: false,
+          child: Scaffold(
+            appBar: GlassAppBar(title: Text('forecast')),
+            body: SizedBox.shrink(),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    final bar = tester.widget<AppBar>(find.byType(AppBar));
+    expect(bar.backgroundColor, isNull);
+    expect(bar.surfaceTintColor, isNull);
+    expect(find.byType(BackdropFilter), findsNothing);
+  });
+
+  // AppBar derives the status-bar icon colour from its own background, and a
+  // transparent one reads as dark — so it chose white icons and put them on
+  // light glass, where they disappeared. Only visible by running it.
+  //
+  // Two tests rather than a loop: pumping a second MaterialApp with the same
+  // shape reuses elements, and the bar kept the first theme's answer.
+  for (final (brightness, expected) in [
+    (Brightness.light, Brightness.dark),
+    (Brightness.dark, Brightness.light),
+  ]) {
+    testWidgets('status bar icons stay legible in $brightness', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(
+            platform: TargetPlatform.iOS,
+            brightness: brightness,
+          ),
+          home: const GlassScope(
+            enabled: true,
+            child: Scaffold(
+              appBar: GlassAppBar(title: Text('forecast')),
+              body: SizedBox.shrink(),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      final bar = tester.widget<AppBar>(find.byType(AppBar));
+      expect(
+        bar.systemOverlayStyle?.statusBarIconBrightness,
+        expected,
+        reason: 'icons vanish on a $brightness backdrop',
+      );
+    });
+  }
 }

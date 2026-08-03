@@ -6,6 +6,7 @@ import 'package:app/presentation/best_hours/widgets/appliance_selector.dart';
 import 'package:app/presentation/best_hours/widgets/best_window_card.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:app/presentation/widgets/adaptive_scroll_view.dart';
+import 'package:app/presentation/widgets/glass_app_bar.dart';
 import 'package:app/presentation/widgets/platform_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,7 +20,7 @@ class BestHoursView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
+      appBar: GlassAppBar(
         centerTitle: true,
         title: Text(
           context.l10n.bestHours,

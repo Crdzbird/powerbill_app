@@ -92,25 +92,27 @@ class TrendGrid extends StatelessWidget {
                     ),
                   ),
                 ),
-                SliverList.separated(
+                // No separators any more. Every row carries a bar, and a bar
+                // every few pixels already gives the list its rhythm — a rule
+                // between each pair on top of that was one line too many.
+                SliverList.builder(
                   itemCount: _powerbills.length,
-                  separatorBuilder: (context, index) => Divider(
-                    color: context.colorScheme.outline,
-                    endIndent: context.width * .05,
-                    indent: context.width * .05,
-                  ),
                   itemBuilder: (sContext, index) {
                     final powerbill = _powerbills[index];
+                    final value = powerbill.value.toDouble();
                     return TrendRow(
                       powerbill: powerbill,
                       band: shape == null
                           ? PriceBand.average
                           : PriceBand.of(
-                              powerbill.value.toDouble(),
+                              value,
                               min: shape.min,
                               max: shape.max,
                               average: shape.average,
                             ),
+                      fraction: shape == null
+                          ? 0.5
+                          : _fraction(value, shape.min, shape.max),
                     );
                   },
                 ),
@@ -118,4 +120,15 @@ class TrendGrid extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Where [value] sits between [min] and [max], as 0 to 1.
+///
+/// A day whose hours are all priced identically has no range to sit in, so
+/// every bar goes to the middle rather than dividing by zero or drawing
+/// twenty-four full ones.
+double _fraction(double value, double min, double max) {
+  final span = max - min;
+  if (span <= 0) return 0.5;
+  return ((value - min) / span).clamp(0.0, 1.0);
 }

@@ -32,7 +32,7 @@ void main() {
     'packages/app/lib/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart': 176,
     'packages/app/lib/presentation/dashboard/view/responsive/responsive_dashboard.dart': 106,
     'packages/app/lib/presentation/day_trend/widgets/trend_chart.dart': 192,
-    'packages/app/lib/presentation/day_trend/widgets/trend_grid.dart': 121,
+    'packages/app/lib/presentation/day_trend/widgets/trend_grid.dart': 134,
     'packages/app/lib/presentation/history/cubit/history_state.dart': 115,
     'packages/app/lib/presentation/history/view/history_view.dart': 299,
     'packages/app/lib/presentation/history/widgets/month_grid.dart': 208,

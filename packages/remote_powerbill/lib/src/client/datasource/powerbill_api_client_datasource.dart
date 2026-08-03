@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:dart_envs/dart_envs.dart';
 import 'package:dio/dio.dart';
 import 'package:extensive_extensions/extensive_extensions.dart';

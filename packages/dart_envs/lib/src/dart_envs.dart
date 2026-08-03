@@ -1,7 +1,9 @@
+import 'package:dart_envs/src/firebase_envs.dart';
+
 /// Dart environment variables.
 ///
 /// This library provides access to environment variables defined in the Dart
-final class DartEnvs {
+final class DartEnvs with FirebaseEnvs {
   /// Singleton instance of [DartEnvs].
   factory DartEnvs() => _self;
 
@@ -11,6 +13,13 @@ final class DartEnvs {
 
   /// The base URL for the application.
   String get baseUrl => const String.fromEnvironment('baseUrl');
+
+  /// The app's Ed25519 signing key, base64, for the API's appauth check.
+  ///
+  /// Empty when the build was not given one, which is supported rather than
+  /// broken: the client then sends no signature headers. Never committed —
+  /// the private half belongs to whoever runs the API.
+  String get appPrivateKey => const String.fromEnvironment('appPrivateKey');
 
   /// The database name for the application.
   String get databaseName => const String.fromEnvironment(
@@ -38,46 +47,17 @@ final class DartEnvs {
 
 
 
-  /// Firebase project ID.
-  String get projectId => const String.fromEnvironment('projectId');
 
-  /// Firebase bundle ID for Apple.
-  String get bundleIdIosMac => const String.fromEnvironment('bundleIdIosMac');
 
-  /// Firebase messaging sender ID.
-  String get messagingSenderId =>
-      const String.fromEnvironment('messagingSenderId');
 
-  /// Firebase storage bucket.
-  String get storageBucket => const String.fromEnvironment('storageBucket');
 
-  /// Firebase API key for web and windows.
-  String get apiKeyFirebaseWindowWeb =>
-      const String.fromEnvironment('apiKeyFirebaseWindowWeb');
 
-  /// Firebase API key for Android.
-  String get apiKeyFirebaseAndroid =>
-      const String.fromEnvironment('apiKeyFirebaseAndroid');
 
-  /// Firebase API key for iOS and macOS.
-  String get apiKeyFirebaseIosMac =>
-      const String.fromEnvironment('apiKeyFirebaseIosMac');
 
-  /// Firebase auth domain for web and windows.
-  String get authDomainWebWindows =>
-      const String.fromEnvironment('authDomainWebWindows');
 
-  /// Firebase auth domain for iOS and macOS.
-  String get appIdAndroid => const String.fromEnvironment('appIdAndroid');
 
-  /// Firebase app ID for iOS and macOS.
-  String get appIdIos => const String.fromEnvironment('appIdIos');
 
-  /// Firebase app ID for web.
-  String get appIdWeb => const String.fromEnvironment('appIdWeb');
 
-  /// Firebase app ID for macOS.
-  String get appIdMacos => const String.fromEnvironment('appIdMacos');
 
   /// Firebase app ID for Windows.
   String get appIdWindows => const String.fromEnvironment('appIdWindows');

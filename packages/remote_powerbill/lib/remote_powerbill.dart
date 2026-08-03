@@ -3,6 +3,9 @@ library;
 
 export 'src/client/datasource/powerbill_api_client_datasource.dart';
 export 'src/client/interceptors/dio_interceptor.dart';
+export 'src/client/signing/app_signer.dart';
+export 'src/client/signing/ed25519_app_signer.dart';
+export 'src/client/signing/unsigned_app_signer.dart';
 export 'src/enums/endpoints_enum.dart';
 export 'src/enums/price_resolution_enum.dart';
 export 'src/models/api_envelope.dart';

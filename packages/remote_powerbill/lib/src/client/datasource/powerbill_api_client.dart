@@ -3,11 +3,20 @@ part of 'powerbill_api_client_datasource.dart';
 /// HTTP client that fetches PowerBill data from the remote API.
 /// - [_dio] is the [Dio] instance used to make HTTP requests.
 class PowerbillApiClient extends PowerbillApiClientDatasource {
-  PowerbillApiClient({Dio? dio, IsolateRunner? isolate})
-    : _isolate = isolate ?? const ComputeIsolateRunner(),
-      _dio =
-          dio ?? Dio(BaseOptions(baseUrl: DartEnvs().baseUrl))
-            ..addLoggerInterceptor();
+  PowerbillApiClient({
+    Dio? dio,
+    IsolateRunner? isolate,
+    AppSigner? signer,
+    DateTime Function()? clock,
+  }) : _isolate = isolate ?? const ComputeIsolateRunner(),
+       _signer =
+           signer ??
+           Ed25519AppSigner.fromBase64(DartEnvs().appPrivateKey) ??
+           const UnsignedAppSigner(),
+       _clock = clock ?? DateTime.now,
+       _dio =
+           dio ?? Dio(BaseOptions(baseUrl: DartEnvs().baseUrl))
+             ..addLoggerInterceptor();
 
   /// The [Dio] instance used to make HTTP requests.
   final Dio _dio;
@@ -15,6 +24,38 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   /// Decides whether turning a response into models is worth an isolate.
   /// See [ComputeIsolateRunner] for the measurements behind its threshold.
   final IsolateRunner _isolate;
+
+  /// Proves to the API that the request came from a build of this app.
+  final AppSigner _signer;
+
+  final DateTime Function() _clock;
+  int _lastSignatureTimestamp = 0;
+
+  /// A strictly increasing unix-second for signatures.
+  ///
+  /// Two identical requests inside one wall-clock second would sign the same
+  /// canonical string and produce the same signature, which the server cannot
+  /// tell from a replay — so it rejects the second one. Bumping past the last
+  /// value keeps a rapid retry distinguishable.
+  int _nextSignatureTimestamp() {
+    final now = _clock().millisecondsSinceEpoch ~/ 1000;
+    final bumped = _lastSignatureTimestamp + 1;
+    return _lastSignatureTimestamp = now > bumped ? now : bumped;
+  }
+
+  /// Signature headers for a GET of [url].
+  ///
+  /// [url] is already `path?query` in wire order, which is what the server
+  /// rebuilds. Every request here is a GET, so the body is empty — and empty
+  /// still hashes, because the server hashes empty too.
+  Options _signed(String url) => Options(
+    headers: _signer.headersFor(
+      method: 'GET',
+      requestUri: url,
+      body: Uint8List(0),
+      timestamp: _nextSignatureTimestamp(),
+    ),
+  );
 
   @override
   Future<(ApiError?, ApiEnvelope<List<Powerbill>>?)> fetchPowerbills({
@@ -219,7 +260,7 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
     ApiEnvelope<List<T>>? Function(Object? body) decode,
   ) async {
     try {
-      final result = await _dio.get<Object>(url);
+      final result = await _dio.get<Object>(url, options: _signed(url));
       final envelope = await _isolate.run(
         decode,
         result.data,
@@ -241,7 +282,7 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
     T Function(Map<String, dynamic>) itemBuilder,
   ) async {
     try {
-      final result = await _dio.get<Object>(url);
+      final result = await _dio.get<Object>(url, options: _signed(url));
       return _unwrapObject(result.data, itemBuilder);
     } on DioException catch (e) {
       return (ApiError.fromDioException(e), null);

@@ -57,25 +57,55 @@ struct PriceProvider: TimelineProvider {
     }
 
     func getSnapshot(in context: Context, completion: @escaping (PriceEntry) -> Void) {
-        completion(entries(from: Date()).first ?? .empty(at: Date(), saying: ""))
+        // Snapshots render the gallery preview and must be quick, so this
+        // shows what is stored rather than going to the network.
+        let now = Date()
+        let stored = TariffDay.load(appGroupId: appGroupId, key: payloadKey)
+        completion(entries(from: now, in: stored).first ?? .empty(at: now, saying: ""))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<PriceEntry>) -> Void) {
-        let now = Date()
-        let day = TariffDay.load(appGroupId: appGroupId, key: payloadKey)
+        Task {
+            let now = Date()
+            let day = await currentDay(at: now)
 
-        // Retry in an hour when there is nothing to show: the extension cannot
-        // fetch, so it waits for the app to publish. Never asking again would
-        // leave the widget blank until something else opened the app.
-        let reloadAt = day?.endsAt.map { max($0, now.addingTimeInterval(60)) }
-            ?? now.addingTimeInterval(3600)
+            // An hour when there is nothing: either the fetch failed or the
+            // app has never run, and the widget has to ask again eventually
+            // rather than stay blank until something opens the app.
+            let reloadAt = day?.endsAt.map { max($0, now.addingTimeInterval(60)) }
+                ?? now.addingTimeInterval(3600)
 
-        completion(Timeline(entries: entries(from: now), policy: .after(reloadAt)))
+            completion(
+                Timeline(entries: entries(from: now, in: day), policy: .after(reloadAt))
+            )
+        }
     }
 
-    private func entries(from now: Date) -> [PriceEntry] {
-        guard let day = TariffDay.load(appGroupId: appGroupId, key: payloadKey)
-        else { return [.empty(at: now, saying: "")] }
+    /// The stored day, or a freshly fetched one once the stored day runs out.
+    ///
+    /// The fetch happens here, in the timeline provider, because this is the
+    /// only place iOS reliably gives an extension time to work. Android can
+    /// wake Dart in a background isolate and reuse the real client; iOS
+    /// cannot, so it does the one GET it needs and nothing more.
+    private func currentDay(at now: Date) async -> TariffDay? {
+        let stored = TariffDay.load(appGroupId: appGroupId, key: payloadKey)
+
+        // Still covering now: nothing to do, and no budget to spend.
+        if let stored, stored.slot(at: now) != nil { return stored }
+
+        // Nothing stored at all means the app has never published, so there is
+        // no backend address, no unit and no translated words to render with.
+        guard let stored, let api = stored.api, !api.isEmpty else { return stored }
+
+        guard let fetched = await TariffDayFetcher.fetch(baseUrl: api, day: stored)
+        else { return stored }
+
+        fetched.save(appGroupId: appGroupId, key: payloadKey)
+        return fetched
+    }
+
+    private func entries(from now: Date, in day: TariffDay?) -> [PriceEntry] {
+        guard let day else { return [.empty(at: now, saying: "")] }
 
         let upcoming = day.slots.indices.filter { day.slots[$0].endsAt > now }
         guard !upcoming.isEmpty else {

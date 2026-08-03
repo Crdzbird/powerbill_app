@@ -5,7 +5,7 @@ import Foundation
 /// Decoded from one JSON string in the shared App Group container. The keys
 /// are single characters because the same string is re-read on every timeline
 /// build; see `WidgetSlot.toJson` on the Dart side, which must stay in step.
-struct TariffDay: Decodable {
+struct TariffDay: Codable {
     let day: String
     let unit: String
     let slots: [Slot]
@@ -14,8 +14,11 @@ struct TariffDay: Decodable {
     let labels: [String: String]
     /// What to say when there is nothing to show, already translated.
     let empty: String
+    /// Where to fetch a new day from. Published by the app, which is the only
+    /// side that knows which backend this build talks to.
+    let api: String?
 
-    struct Slot: Decodable {
+    struct Slot: Codable {
         /// Start and end as milliseconds since epoch, UTC.
         let s: Int
         let e: Int
@@ -40,6 +43,20 @@ struct TariffDay: Decodable {
 
     /// When this day stops applying — the moment the last slot ends.
     var endsAt: Date? { slots.last?.endsAt }
+
+    /// Writes this day back where the app and later renders will find it.
+    ///
+    /// A fetched day is stored, not merely rendered: the next timeline build
+    /// happens in a fresh process minutes or hours later, and re-fetching what
+    /// was already known would spend the extension's budget on nothing.
+    func save(appGroupId: String, key: String) {
+        guard
+            let defaults = UserDefaults(suiteName: appGroupId),
+            let encoded = try? JSONEncoder().encode(self),
+            let text = String(data: encoded, encoding: .utf8)
+        else { return }
+        defaults.set(text, forKey: key)
+    }
 
     /// Reads the payload out of the shared container.
     ///

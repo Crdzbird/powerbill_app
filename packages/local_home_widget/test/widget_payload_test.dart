@@ -179,7 +179,7 @@ void main() {
     });
 
     test('survive storage', () {
-      final restored = WidgetPayload.tryParse(build(['0.05']).encode())!;
+      final restored = parseWidgetPayload(build(['0.05']).encode())!;
       expect(restored.bandLabels['top'], 'Punta');
       expect(restored.emptyLabel, 'Aún sin precios');
     });
@@ -199,7 +199,7 @@ void main() {
   group('surviving storage', () {
     test('round-trips', () {
       final original = build(['0.05', '0.12', '0.25']);
-      final restored = WidgetPayload.tryParse(original.encode())!;
+      final restored = parseWidgetPayload(original.encode())!;
 
       expect(restored.tariffDay, original.tariffDay);
       expect(restored.unit, original.unit);
@@ -217,9 +217,9 @@ void main() {
       // This string outlives app versions. A widget that threw on an old one
       // would be permanently blank with no way for the user to clear it.
       for (final broken in ['', 'not json', '{}', '[]', '{"day":1}']) {
-        expect(WidgetPayload.tryParse(broken), isNull, reason: broken);
+        expect(parseWidgetPayload(broken), isNull, reason: broken);
       }
-      expect(WidgetPayload.tryParse(null), isNull);
+      expect(parseWidgetPayload(null), isNull);
     });
   });
 }

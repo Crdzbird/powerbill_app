@@ -1,4 +1,5 @@
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
+import 'package:dart_envs/dart_envs.dart';
 import 'package:local_home_widget/local_home_widget.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
@@ -55,6 +56,8 @@ extension PublishDayExtension on WidgetPublisher {
             PriceBand.top.name: l10n.bandTop,
           },
           emptyLabel: l10n.widgetNoData,
+          // So the iOS extension can fetch the next day itself.
+          baseUrl: DartEnvs().baseUrl,
         ),
       );
     } on Object {

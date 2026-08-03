@@ -33,6 +33,7 @@ abstract final class WidgetPayloadBuilder {
     required DateTime updatedAt,
     Map<String, String> bandLabels = const {},
     String emptyLabel = '',
+    String baseUrl = '',
   }) {
     final ordered = [...intervals]
       ..sort((a, b) => a.startsAt.compareTo(b.startsAt));
@@ -46,6 +47,7 @@ abstract final class WidgetPayloadBuilder {
       updatedAt: updatedAt.millisecondsSinceEpoch,
       bandLabels: bandLabels,
       emptyLabel: emptyLabel,
+      baseUrl: baseUrl,
       slots: [
         for (final interval in ordered)
           WidgetSlot(

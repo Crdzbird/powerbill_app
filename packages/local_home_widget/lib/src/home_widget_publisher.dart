@@ -1,5 +1,6 @@
 import 'package:home_widget/home_widget.dart';
 import 'package:local_home_widget/src/widget_payload.dart';
+import 'package:local_home_widget/src/widget_payload_codec.dart';
 
 /// The App Group the app and the iOS widget extension share.
 ///
@@ -68,7 +69,7 @@ final class HomeWidgetPublisher implements WidgetPublisher {
   @override
   Future<WidgetPayload?> published() async {
     await HomeWidget.setAppGroupId(iOSAppGroupId);
-    return WidgetPayload.tryParse(
+    return parseWidgetPayload(
       await HomeWidget.getWidgetData<String>(payloadKey),
     );
   }

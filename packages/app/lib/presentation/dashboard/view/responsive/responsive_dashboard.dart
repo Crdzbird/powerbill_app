@@ -1,6 +1,5 @@
 import 'package:app/models/enums/lottie_enum.dart';
 import 'package:app/models/extensions/build_context_extension.dart';
-import 'package:app/presentation/dashboard/widget_builder/google_ad/ad_builder.dart';
 import 'package:app/presentation/dashboard/widget_builder/text_amount_no_tax_builder.dart';
 import 'package:app/presentation/dashboard/widget_builder/text_amount_tax_builder.dart';
 import 'package:app/presentation/dashboard/widget_builder/time_period_builder.dart';
@@ -64,7 +63,6 @@ class _PortraitLayout extends StatelessWidget {
         ),
         const TimePeriodBuilder(),
         const Spacer(),
-        const AdBuilder(),
       ],
     );
   }
@@ -99,7 +97,6 @@ class _LandscapeLayout extends StatelessWidget {
               TextAmountTaxBuilder(),
               TimePeriodBuilder(),
               Spacer(),
-              AdBuilder(),
             ],
           ),
         ),

@@ -10,7 +10,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_ads/google_ads.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 import '../helpers/repository_harness.dart';
@@ -152,9 +151,6 @@ class GoRouterHarness {
     await tester.pumpWidget(
       MultiRepositoryProvider(
         providers: [
-          RepositoryProvider<GoogleAdsDatasource>.value(
-            value: GoogleAds(mobileAds: MobileAds.instance),
-          ),
           RepositoryProvider<LocalTimerDatasource>.value(value: LocalTimer()),
         ],
         child: BlocProvider.value(

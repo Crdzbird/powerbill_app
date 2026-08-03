@@ -6,7 +6,6 @@ import 'package:app/presentation/dashboard/timer/local_timer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_ads/google_ads.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 
@@ -38,9 +37,6 @@ void main() {
         providers: [
           RepositoryProvider<PowerbillRepository>.value(
             value: harness.repository,
-          ),
-          RepositoryProvider<GoogleAdsDatasource>.value(
-            value: GoogleAds(mobileAds: MobileAds.instance),
           ),
           RepositoryProvider<LocalTimerDatasource>.value(value: LocalTimer()),
         ],

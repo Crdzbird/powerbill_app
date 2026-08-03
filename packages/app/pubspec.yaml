@@ -22,8 +22,6 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   go_router: ^17.3.0
-  google_ads: ^0.1.0
-  google_adsense: ^0.1.2
   intl: ^0.20.2
   local_firebase: ^0.1.0
   local_font: ^0.1.0

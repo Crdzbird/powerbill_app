@@ -7,7 +7,6 @@ import 'package:app/presentation/widgets/marquee_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_ads/google_ads.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 import '../helpers/repository_harness.dart';
@@ -57,16 +56,11 @@ void main() {
           GlobalCupertinoLocalizations.delegate,
         ],
         supportedLocales: AppLocalizations.supportedLocales,
-        home: RepositoryProvider<GoogleAdsDatasource>.value(
-          value: GoogleAds(mobileAds: MobileAds.instance),
-          child: BlocProvider.value(
-            value: cubit,
-            child: MediaQuery(
-              data: MediaQueryData(
-                textScaler: TextScaler.linear(textScale),
-              ),
-              child: const Scaffold(body: ResponsiveDashboard()),
-            ),
+        home: BlocProvider.value(
+          value: cubit,
+          child: MediaQuery(
+            data: MediaQueryData(textScaler: TextScaler.linear(textScale)),
+            child: const Scaffold(body: ResponsiveDashboard()),
           ),
         ),
       ),

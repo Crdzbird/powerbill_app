@@ -8,7 +8,9 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
     IsolateRunner? isolate,
     AppSigner? signer,
     DateTime Function()? clock,
+    AttestStore? attestStore,
   }) : _isolate = isolate ?? const ComputeIsolateRunner(),
+       attestStore = attestStore ?? AttestStore(),
        _signer =
            signer ??
            Ed25519AppSigner.fromBase64(DartEnvs().appPrivateKey) ??
@@ -16,7 +18,13 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
        _clock = clock ?? DateTime.now,
        _dio =
            dio ?? Dio(BaseOptions(baseUrl: DartEnvs().baseUrl))
-             ..addLoggerInterceptor();
+             ..addLoggerInterceptor() {
+    // Attaches X-Attest-Token when one has been obtained, and drops it when
+    // the server rejects it. Installed here rather than left to callers: an
+    // interceptor nobody adds is an interceptor that never runs, which is
+    // exactly what happened to this one before.
+    _dio.interceptors.add(DioInterceptor(store: this.attestStore));
+  }
 
   /// The [Dio] instance used to make HTTP requests.
   final Dio _dio;
@@ -27,6 +35,10 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
 
   /// Proves to the API that the request came from a build of this app.
   final AppSigner _signer;
+
+  /// Where the attestation token lives. Shared with `AttestService`, which
+  /// fills it; this client only reads it.
+  final AttestStore attestStore;
 
   final DateTime Function() _clock;
   int _lastSignatureTimestamp = 0;
@@ -46,8 +58,8 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   /// Signature headers for a GET of [url].
   ///
   /// [url] is already `path?query` in wire order, which is what the server
-  /// rebuilds. Every request here is a GET, so the body is empty — and empty
-  /// still hashes, because the server hashes empty too.
+  /// rebuilds. A GET has no body, and empty still hashes — the server hashes
+  /// empty too, so the field is the digest of no bytes rather than absent.
   Options _signed(String url) => Options(
     headers: _signer.headersFor(
       method: 'GET',
@@ -56,6 +68,32 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
       timestamp: _nextSignatureTimestamp(),
     ),
   );
+
+  /// Signature headers for a POST, plus the exact bytes they cover.
+  ///
+  /// The body is encoded here rather than handed to Dio as a map, because the
+  /// signature is over the bytes on the wire: if Dio re-encoded the map with
+  /// different key order or spacing, the digest would describe a body the
+  /// server never received and every POST would fail as a forgery. Encoding
+  /// once and sending that string removes the question.
+  ({Options options, String body}) _signedPost(
+    String url,
+    Map<String, dynamic> payload,
+  ) {
+    final body = jsonEncode(payload);
+    return (
+      options: Options(
+        contentType: Headers.jsonContentType,
+        headers: _signer.headersFor(
+          method: 'POST',
+          requestUri: url,
+          body: Uint8List.fromList(utf8.encode(body)),
+          timestamp: _nextSignatureTimestamp(),
+        ),
+      ),
+      body: body,
+    );
+  }
 
   @override
   Future<(ApiError?, ApiEnvelope<List<Powerbill>>?)> fetchPowerbills({
@@ -100,6 +138,52 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
       source: source,
       resolution: resolution,
     );
+  }
+
+  @override
+  Future<(ApiError?, ApiEnvelope<AttestChallenge>?)> attestChallenge() async {
+    try {
+      final url = EndpointsEnum.attestChallenge.path;
+      final signed = _signedPost(url, const {});
+      final result = await _dio.post<Object>(
+        url,
+        data: signed.body,
+        options: signed.options,
+      );
+      return _unwrapObject(result.data, AttestChallenge.fromMap);
+    } on DioException catch (e) {
+      return (ApiError.fromDioException(e), null);
+    }
+  }
+
+  @override
+  Future<(ApiError?, ApiEnvelope<AttestToken>?)> attestVerify({
+    required String platform,
+    required String challengeId,
+    String? keyId,
+    String? assertion,
+    String? integrityToken,
+  }) async {
+    try {
+      final url = EndpointsEnum.attestVerify.path;
+      final signed = _signedPost(url, {
+        'platform': platform,
+        'challenge_id': challengeId,
+        // Only the proving platform's fields go on the wire; the other
+        // platform's stay absent rather than null.
+        'key_id': ?keyId,
+        'assertion': ?assertion,
+        'integrity_token': ?integrityToken,
+      });
+      final result = await _dio.post<Object>(
+        url,
+        data: signed.body,
+        options: signed.options,
+      );
+      return _unwrapObject(result.data, AttestToken.fromMap);
+    } on DioException catch (e) {
+      return (ApiError.fromDioException(e), null);
+    }
   }
 
   @override
@@ -198,7 +282,9 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   Future<(ApiError?, bool?)> refresh() async {
     try {
       // POST, not GET — this changed with the backend rewrite.
-      await _dio.post<Object>(EndpointsEnum.refresh.path);
+      final url = EndpointsEnum.refresh.path;
+      final signed = _signedPost(url, const {});
+      await _dio.post<Object>(url, data: signed.body, options: signed.options);
       return (null, true);
     } on DioException catch (e) {
       return (ApiError.fromDioException(e), null);
@@ -211,11 +297,17 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
     required Set<SubscriptionTopic> topics,
   }) async {
     try {
+      final url = EndpointsEnum.subscriptions.path;
+      // The full desired state every time. Anything omitted is unsubscribed,
+      // which is what makes this idempotent.
+      final signed = _signedPost(
+        url,
+        Subscription(deviceToken: deviceToken, topics: topics).toMap,
+      );
       final result = await _dio.post<Object>(
-        EndpointsEnum.subscriptions.path,
-        // The full desired state every time. Anything omitted is
-        // unsubscribed, which is what makes this idempotent.
-        data: Subscription(deviceToken: deviceToken, topics: topics).toMap,
+        url,
+        data: signed.body,
+        options: signed.options,
       );
       return _unwrapObject(result.data, Subscription.fromMap);
     } on DioException catch (e) {

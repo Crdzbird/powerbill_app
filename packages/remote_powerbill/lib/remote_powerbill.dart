@@ -1,6 +1,9 @@
 /// remote_powerbill library.
 library;
 
+export 'src/client/attest/attest_service.dart';
+export 'src/client/attest/attest_store.dart';
+export 'src/client/attest/device_attestor.dart';
 export 'src/client/datasource/powerbill_api_client_datasource.dart';
 export 'src/client/interceptors/dio_interceptor.dart';
 export 'src/client/signing/app_signer.dart';
@@ -10,6 +13,8 @@ export 'src/enums/endpoints_enum.dart';
 export 'src/enums/price_resolution_enum.dart';
 export 'src/models/api_envelope.dart';
 export 'src/models/api_error.dart';
+export 'src/models/attest_challenge.dart';
+export 'src/models/attest_token.dart';
 export 'src/models/powerbill.dart';
 export 'src/models/price_source.dart';
 export 'src/models/price_stats.dart';

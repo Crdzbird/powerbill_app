@@ -17,6 +17,12 @@ enum EndpointsEnum {
   /// one that takes a moment to load.
   legalPrivacy('/api/legal/privacy'),
 
+  /// Starts an attestation. Returns a challenge to bind a platform proof to.
+  attestChallenge('/api/attest/challenge'),
+
+  /// Exchanges a platform proof for a short-lived attestation token.
+  attestVerify('/api/attest/verify'),
+
   sources('/api/sources'),
 
   /// A single series by code. `404` when the code is unknown.

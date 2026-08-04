@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:dart_envs/dart_envs.dart';
@@ -58,6 +59,25 @@ sealed class PowerbillApiClientDatasource {
 
   /// Fetches one interval by id. Errors with [ApiErrorCode.notFound] when the
   /// id is unknown.
+  /// Starts an attestation.
+  ///
+  /// Returns `503` until attestation is configured server-side, which is a
+  /// normal state rather than an error to surface: the app works unattested.
+  Future<(ApiError? error, ApiEnvelope<AttestChallenge>? success)>
+  attestChallenge();
+
+  /// Exchanges a platform proof for an attestation token.
+  ///
+  /// [keyId] and [assertion] carry Apple's App Attest pair; [integrityToken]
+  /// carries Play Integrity's. Exactly one platform's fields are populated.
+  Future<(ApiError? error, ApiEnvelope<AttestToken>? success)> attestVerify({
+    required String platform,
+    required String challengeId,
+    String? keyId,
+    String? assertion,
+    String? integrityToken,
+  });
+
   /// Fetches the privacy policy for [language], falling back server-side to
   /// a language it does have.
   ///

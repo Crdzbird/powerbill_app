@@ -286,7 +286,9 @@ void main() {
       );
 
       expect(error, isNull);
-      final body = setup.adapter.lastRequest!.data as Map<String, dynamic>;
+      final body =
+          jsonDecode(setup.adapter.lastRequest!.data as String)
+              as Map<String, dynamic>;
       expect(body['device_token'], 'abc');
       expect(
         body['topics'],
@@ -309,7 +311,9 @@ void main() {
         topics: {SubscriptionTopic.lowestFare},
       );
 
-      final body = setup.adapter.lastRequest!.data as Map<String, dynamic>;
+      final body =
+          jsonDecode(setup.adapter.lastRequest!.data as String)
+              as Map<String, dynamic>;
       expect(body['topics'], <String>['lowest_fare']);
       expect(envelope!.data.has(SubscriptionTopic.lowestFare), isTrue);
       expect(envelope.data.has(SubscriptionTopic.aboveAvg), isFalse);

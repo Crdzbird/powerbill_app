@@ -50,10 +50,6 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
-	<key>NSLocationUsageDescription</key>
-	<string>PowerBill uses location just for location metrics</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>PowerBill uses location just for location metrics</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>
@@ -61,8 +57,6 @@
 		<string>fetch</string>
 		<!-- <string>processing</string> -->
 	</array>
-	<key>NSUserNotificationsUsageDescription</key>
-	<string>PowerBill request permission to send high/low tariff notifications</string>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>

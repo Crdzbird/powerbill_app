@@ -21,7 +21,6 @@ workspace:
   - packages/local_font
   - packages/daltonism
   - packages/local_notification
-  - packages/google_ads
   - packages/local_gdpr
   - packages/local_firebase
   - packages/local_home_widget

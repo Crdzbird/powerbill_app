@@ -1,0 +1,110 @@
+import 'package:dart_envs/dart_envs.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// Staging accepts the development AAGUID that production refuses, so it
+/// trusts a class of build that production does not. A release build pointed
+/// at it would attest against a server accepting proofs from builds nobody
+/// installs — and nothing would look broken, which is why this is a test and
+/// not a checklist item.
+void main() {
+  String url({
+    required bool isRelease,
+    required String requested,
+    String localUrl = '',
+  }) => resolveBaseUrl(
+    isRelease: isRelease,
+    requested: requested,
+    localUrl: localUrl,
+  );
+
+  group('release', () {
+    test('resolves to production whatever it was asked for', () {
+      // The release path must not read the value at all. Exhaustive over
+      // every spelling anyone could plausibly pass, including the one that
+      // works in debug.
+      for (final requested in [
+        'staging',
+        'STAGING',
+        ' staging ',
+        'local',
+        'production',
+        'prod',
+        'dev',
+        'stagin',
+        '',
+      ]) {
+        expect(
+          url(isRelease: true, requested: requested),
+          productionBaseUrl,
+          reason: 'release must ignore POWERBILL_ENV=$requested',
+        );
+      }
+    });
+
+    test('cannot reach staging even with a local URL supplied', () {
+      expect(
+        url(
+          isRelease: true,
+          requested: 'local',
+          localUrl: stagingBaseUrl,
+        ),
+        productionBaseUrl,
+      );
+    });
+
+    test('the environment itself is production', () {
+      expect(
+        resolveEnvironment(isRelease: true, requested: 'staging'),
+        PowerbillEnvironment.production,
+      );
+    });
+  });
+
+  group('debug', () {
+    test('staging actually reaches staging', () {
+      // Without this the whole mechanism could silently degrade to "always
+      // production" and every other test here would still pass.
+      expect(url(isRelease: false, requested: 'staging'), stagingBaseUrl);
+    });
+
+    test('matching is case-insensitive and trimmed', () {
+      // Deliberate: case sensitivity would turn STAGING into a silent trip to
+      // production, which is safe but is exactly the confusion this mechanism
+      // exists to prevent. It cannot weaken the release guarantee, which never
+      // reads the value.
+      for (final requested in ['STAGING', 'Staging', ' staging', 'staging ']) {
+        expect(
+          url(isRelease: false, requested: requested),
+          stagingBaseUrl,
+          reason: requested,
+        );
+      }
+    });
+
+    test('anything unrecognised is production, and does not throw', () {
+      for (final requested in ['', 'stagin', 'prod', 'dev', 'nonsense', '  ']) {
+        expect(
+          url(isRelease: false, requested: requested),
+          productionBaseUrl,
+          reason: requested,
+        );
+      }
+    });
+
+    test('local uses the URL it was given', () {
+      expect(
+        url(
+          isRelease: false,
+          requested: 'local',
+          localUrl: 'http://127.0.0.1:8080',
+        ),
+        'http://127.0.0.1:8080',
+      );
+    });
+
+    test('local without a URL falls back rather than pointing at nothing', () {
+      // An empty base URL fails in a way nobody can read.
+      expect(url(isRelease: false, requested: 'local'), productionBaseUrl);
+    });
+  });
+}

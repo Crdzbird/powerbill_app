@@ -1,5 +1,6 @@
 import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/settings/widgets/appearance_section.dart';
+import 'package:app/presentation/settings/widgets/environment_tile.dart';
 import 'package:app/presentation/settings/widgets/gdpr/gdpr_builder.dart';
 import 'package:app/presentation/settings/widgets/license_tile.dart';
 import 'package:app/presentation/settings/widgets/notifications_section.dart';
@@ -49,6 +50,8 @@ class SettingsScreen extends StatelessWidget {
               child: SettingsSection(
                 title: context.l10n.sectionAbout,
                 children: const [
+                  // Debug and profile only; compiled out of release.
+                  EnvironmentTile(),
                   PrivacyPolicyTile(),
                   LicenseTile(),
                   VersionTileBuilder(),

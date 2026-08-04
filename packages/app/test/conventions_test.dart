@@ -174,4 +174,32 @@ void main() {
           'These files no longer need an exemption:\n${fixed.join('\n')}',
     );
   });
+
+  test('only one file knows either backend URL', () {
+    // A second copy is how a build ends up pointed somewhere nobody intended.
+    // The release guarantee is enforced in one function; a literal pasted at a
+    // call site walks straight past it.
+    const owner = 'powerbill_environment.dart';
+    // Assembled rather than written out, so this file does not match its own
+    // search and need excluding from it.
+    final needle = ['run', 'app'].join('.');
+    final root = workspaceRoot();
+    final offenders = <String>[];
+
+    for (final entity
+        in Directory('${root.path}/packages').listSync(recursive: true)) {
+      if (entity is! File) continue;
+      final path = entity.path;
+      if (!path.endsWith('.dart') && !path.endsWith('.json')) continue;
+      if (path.contains('/build/') || path.contains('/.dart_tool/')) continue;
+      if (path.endsWith(owner)) continue;
+      if (entity.readAsStringSync().contains(needle)) offenders.add(path);
+    }
+
+    expect(
+      offenders,
+      isEmpty,
+      reason: 'a backend URL appears outside $owner',
+    );
+  });
 }

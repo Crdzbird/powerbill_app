@@ -1,25 +1,16 @@
+import 'package:dart_envs/src/environment_envs.dart';
 import 'package:dart_envs/src/firebase_envs.dart';
 
 /// Dart environment variables.
 ///
 /// This library provides access to environment variables defined in the Dart
-final class DartEnvs with FirebaseEnvs {
+final class DartEnvs with EnvironmentEnvs, FirebaseEnvs {
   /// Singleton instance of [DartEnvs].
   factory DartEnvs() => _self;
 
   DartEnvs._internal();
 
   static final DartEnvs _self = DartEnvs._internal();
-
-  /// The base URL for the application.
-  String get baseUrl => const String.fromEnvironment('baseUrl');
-
-  /// The app's Ed25519 signing key, base64, for the API's appauth check.
-  ///
-  /// Empty when the build was not given one, which is supported rather than
-  /// broken: the client then sends no signature headers. Never committed —
-  /// the private half belongs to whoever runs the API.
-  String get appPrivateKey => const String.fromEnvironment('appPrivateKey');
 
   /// The database name for the application.
   String get databaseName => const String.fromEnvironment(

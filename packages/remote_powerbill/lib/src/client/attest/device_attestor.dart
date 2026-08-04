@@ -12,6 +12,7 @@ class DeviceProof {
     this.keyId,
     this.assertion,
     this.integrityToken,
+    this.isAttestation = false,
   });
 
   /// `ios` or `android`, as the server names them.
@@ -25,6 +26,16 @@ class DeviceProof {
 
   /// Play Integrity token.
   final String? integrityToken;
+
+  /// Whether [assertion] holds an App Attest *attestation* rather than an
+  /// assertion.
+  ///
+  /// They are different objects and the server cannot treat them alike: an
+  /// attestation registers a key and proves it came from genuine hardware; an
+  /// assertion only proves possession of a key the server already has. The
+  /// first proof for a key is an attestation and every later one is an
+  /// assertion, so this says which arrived.
+  final bool isAttestation;
 }
 
 /// Produces a [DeviceProof] bound to a server challenge.

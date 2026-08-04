@@ -1,5 +1,5 @@
-import 'dart:io';
 
+import 'dart:io';
 import 'package:app/bootstrap.dart';
 import 'package:app/models/adapters/preferences_storage_adapter.dart';
 import 'package:app/presentation/app/screen/app_screen.dart';
@@ -10,6 +10,7 @@ import 'package:app/presentation/settings/cubit/gdpr/gdpr_cubit.dart';
 import 'package:app/presentation/settings/cubit/language/language_cubit.dart';
 import 'package:app/presentation/settings/cubit/onesignal/onesignal_cubit.dart';
 import 'package:app/presentation/settings/cubit/theme/theme_cubit.dart';
+import 'package:app/start_attestation.dart';
 import 'package:daltonism/daltonism.dart';
 import 'package:dart_envs/dart_envs.dart';
 import 'package:flutter/widgets.dart';
@@ -43,6 +44,7 @@ Future<void> main() async {
   final devicePermissionDatasource = DevicePermission();
   final onesignalNotify = OnesignalNotify();
   final powerbillApiClient = PowerbillApiClient();
+  startAttestation(powerbillApiClient);
   final localPackageInfo = LocalPackageInfo(result[0] as PackageInfo);
   final powerbillUsecase = PowerbillUsecase(
     powerbillApiClient: powerbillApiClient,

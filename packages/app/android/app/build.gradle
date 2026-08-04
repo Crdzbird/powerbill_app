@@ -54,9 +54,17 @@ android {
         main.java.srcDirs += 'src/main/kotlin'
     }
 
+    buildFeatures {
+        buildConfig true
+    }
+
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId "ni.devotion.powerbill"
+        // Zero means "not configured", which the bridge treats as a device
+        // that cannot prove itself rather than as an error.
+        buildConfigField "long", "PLAY_INTEGRITY_PROJECT_NUMBER",
+            (project.findProperty("playIntegrityProjectNumber") ?: "0") + "L"
         // You can update the following values to match your application needs.
         // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
         minSdk flutter.minSdkVersion
@@ -135,5 +143,6 @@ flutter {
 dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib:2.4.10"
     implementation "com.onesignal:OneSignal:5.9.8"
+    implementation "com.google.android.play:integrity:1.4.0"
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
 }

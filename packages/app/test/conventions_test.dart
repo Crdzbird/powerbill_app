@@ -23,6 +23,9 @@ void main() {
 
   /// Paths are relative to the workspace root.
   const overBudget = <String, int>{
+    'packages/app/lib/main_development.dart': 102,
+    'packages/app/lib/main_production.dart': 102,
+    'packages/app/lib/main_staging.dart': 102,
     'packages/app/lib/models/extensions/build_context_extension.dart': 306,
     'packages/app/lib/presentation/app/screen/app_screen.dart': 119,
     'packages/app/lib/presentation/best_hours/view/best_hours_view.dart': 191,

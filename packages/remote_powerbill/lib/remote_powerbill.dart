@@ -4,6 +4,7 @@ library;
 export 'src/client/attest/attest_service.dart';
 export 'src/client/attest/attest_store.dart';
 export 'src/client/attest/device_attestor.dart';
+export 'src/client/attest/platform_attestor.dart';
 export 'src/client/datasource/powerbill_api_client_datasource.dart';
 export 'src/client/interceptors/dio_interceptor.dart';
 export 'src/client/signing/app_signer.dart';

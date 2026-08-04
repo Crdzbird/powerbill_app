@@ -1,3 +1,4 @@
+import 'package:app/presentation/legal/privacy_policy_screen.dart';
 import 'package:app/presentation/router/constants_router.dart';
 import 'package:app/presentation/router/powerbill_routes.dart';
 import 'package:app/presentation/router/tabs/powerbill_tab_route.dart';
@@ -25,6 +26,12 @@ class PowerbillRouter {
       PowerbillRoutes.settings.go(
         parentNavigatorKey: ConstantsRouter.rootNavigatorKey,
         builder: (_, _) => const SettingsScreen(),
+        routes: [
+          PowerbillRoutes.privacy.go(
+            parentNavigatorKey: ConstantsRouter.rootNavigatorKey,
+            builder: (_, _) => const PrivacyPolicyScreen(),
+          ),
+        ],
       ),
       PowerbillTabRoute.powerbillTabRoute,
     ],

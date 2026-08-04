@@ -58,6 +58,15 @@ sealed class PowerbillApiClientDatasource {
 
   /// Fetches one interval by id. Errors with [ApiErrorCode.notFound] when the
   /// id is unknown.
+  /// Fetches the privacy policy for [language], falling back server-side to
+  /// a language it does have.
+  ///
+  /// Returned as a raw map rather than a typed model: the shape belongs to
+  /// `LegalDocument`, which lives in the UI package and parses tolerantly, and
+  /// this layer has nothing useful to add to it.
+  Future<(ApiError? error, ApiEnvelope<Map<String, dynamic>>? success)>
+  fetchPrivacyPolicy({String? language});
+
   Future<(ApiError? error, ApiEnvelope<Powerbill>? success)> fetchPowerbillById(
     int id,
   );

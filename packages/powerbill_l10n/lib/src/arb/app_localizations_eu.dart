@@ -650,6 +650,13 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get nowLabel => 'Orain';
+
+  @override
+  String get privacyPolicy => 'Pribatutasun-politika';
+
+  @override
+  String get privacyPolicyUnavailable =>
+      'Ezin izan da pribatutasun-politika kargatu. Egiaztatu konexioa eta saiatu berriro.';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -1298,4 +1305,11 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get nowLabel => 'Orain';
+
+  @override
+  String get privacyPolicy => 'Pribatutasun-politika';
+
+  @override
+  String get privacyPolicyUnavailable =>
+      'Ezin izan da pribatutasun-politika kargatu. Egiaztatu konexioa eta saiatu berriro.';
 }

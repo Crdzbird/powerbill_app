@@ -301,5 +301,7 @@
     "sectionAbout": "Über",
     "materialStandard": "Standard",
     "sectionMaterial": "Material",
-    "nowLabel": "Jetzt"
+    "nowLabel": "Jetzt",
+    "privacyPolicy": "Datenschutzerklärung",
+    "privacyPolicyUnavailable": "Die Datenschutzerklärung konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut."
 }

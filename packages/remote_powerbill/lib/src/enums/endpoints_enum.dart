@@ -10,6 +10,13 @@ enum EndpointsEnum {
   powerbillById('/api/powerbills/{id}'),
 
   /// The available price series.
+  /// The privacy policy, as structured sections.
+  ///
+  /// Served by the API rather than bundled so it can be corrected without
+  /// shipping a release — a policy that is wrong in the store is worse than
+  /// one that takes a moment to load.
+  legalPrivacy('/api/legal/privacy'),
+
   sources('/api/sources'),
 
   /// A single series by code. `404` when the code is unknown.

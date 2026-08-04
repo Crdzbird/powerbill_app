@@ -301,5 +301,7 @@
     "sectionAbout": "О приложении",
     "materialStandard": "Обычный",
     "sectionMaterial": "Материал",
-    "nowLabel": "Сейчас"
+    "nowLabel": "Сейчас",
+    "privacyPolicy": "Политика конфиденциальности",
+    "privacyPolicyUnavailable": "Не удалось загрузить политику конфиденциальности. Проверьте соединение и попробуйте снова."
 }

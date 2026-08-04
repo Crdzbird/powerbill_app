@@ -3,6 +3,7 @@ import 'package:app/presentation/settings/widgets/appearance_section.dart';
 import 'package:app/presentation/settings/widgets/gdpr/gdpr_builder.dart';
 import 'package:app/presentation/settings/widgets/license_tile.dart';
 import 'package:app/presentation/settings/widgets/notifications_section.dart';
+import 'package:app/presentation/settings/widgets/privacy_policy_tile.dart';
 import 'package:app/presentation/settings/widgets/settings_section.dart';
 import 'package:app/presentation/settings/widgets/version_tile/builder/version_tile_builder.dart';
 import 'package:app/presentation/widgets/platform_sliver_appbar.dart';
@@ -47,7 +48,11 @@ class SettingsScreen extends StatelessWidget {
             SliverToBoxAdapter(
               child: SettingsSection(
                 title: context.l10n.sectionAbout,
-                children: const [LicenseTile(), VersionTileBuilder()],
+                children: const [
+                  PrivacyPolicyTile(),
+                  LicenseTile(),
+                  VersionTileBuilder(),
+                ],
               ),
             ),
             const SliverToBoxAdapter(

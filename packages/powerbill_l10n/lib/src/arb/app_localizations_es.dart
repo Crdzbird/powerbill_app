@@ -654,6 +654,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get nowLabel => 'Ahora';
+
+  @override
+  String get privacyPolicy => 'Política de privacidad';
+
+  @override
+  String get privacyPolicyUnavailable =>
+      'No se ha podido cargar la política de privacidad. Comprueba tu conexión e inténtalo de nuevo.';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -1306,6 +1313,13 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get nowLabel => 'Ahora';
+
+  @override
+  String get privacyPolicy => 'Política de privacidad';
+
+  @override
+  String get privacyPolicyUnavailable =>
+      'No se ha podido cargar la política de privacidad. Comprueba tu conexión e inténtalo de nuevo.';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -1958,4 +1972,11 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get nowLabel => 'Ahora';
+
+  @override
+  String get privacyPolicy => 'Política de privacidad';
+
+  @override
+  String get privacyPolicyUnavailable =>
+      'No se ha podido cargar la política de privacidad. Comprueba tu conexión e inténtalo de nuevo.';
 }

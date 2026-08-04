@@ -652,6 +652,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get nowLabel => 'Jetzt';
+
+  @override
+  String get privacyPolicy => 'Datenschutzerklärung';
+
+  @override
+  String get privacyPolicyUnavailable =>
+      'Die Datenschutzerklärung konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -1302,4 +1309,11 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get nowLabel => 'Jetzt';
+
+  @override
+  String get privacyPolicy => 'Datenschutzerklärung';
+
+  @override
+  String get privacyPolicyUnavailable =>
+      'Die Datenschutzerklärung konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.';
 }

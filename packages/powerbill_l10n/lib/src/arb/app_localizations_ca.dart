@@ -651,6 +651,13 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get nowLabel => 'Ara';
+
+  @override
+  String get privacyPolicy => 'Política de privacitat';
+
+  @override
+  String get privacyPolicyUnavailable =>
+      'No s\'ha pogut carregar la política de privacitat. Comprova la connexió i torna-ho a provar.';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -1300,6 +1307,13 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get nowLabel => 'Ara';
+
+  @override
+  String get privacyPolicy => 'Política de privacitat';
+
+  @override
+  String get privacyPolicyUnavailable =>
+      'No s\'ha pogut carregar la política de privacitat. Comprova la connexió i torna-ho a provar.';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -1952,4 +1966,11 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get nowLabel => 'Ara';
+
+  @override
+  String get privacyPolicy => 'Política de privacitat';
+
+  @override
+  String get privacyPolicyUnavailable =>
+      'No s\'ha pogut carregar la política de privacitat. Comprova la connexió i torna-ho a provar.';
 }

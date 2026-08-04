@@ -301,5 +301,7 @@
     "sectionAbout": "Quant a",
     "materialStandard": "Estàndard",
     "sectionMaterial": "Material",
-    "nowLabel": "Ara"
+    "nowLabel": "Ara",
+    "privacyPolicy": "Política de privacitat",
+    "privacyPolicyUnavailable": "No s'ha pogut carregar la política de privacitat. Comprova la connexió i torna-ho a provar."
 }

@@ -649,6 +649,13 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get nowLabel => 'Зараз';
+
+  @override
+  String get privacyPolicy => 'Політика конфіденційності';
+
+  @override
+  String get privacyPolicyUnavailable =>
+      'Не вдалося завантажити політику конфіденційності. Перевірте зʼєднання та спробуйте ще раз.';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -1296,4 +1303,11 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get nowLabel => 'Зараз';
+
+  @override
+  String get privacyPolicy => 'Політика конфіденційності';
+
+  @override
+  String get privacyPolicyUnavailable =>
+      'Не вдалося завантажити політику конфіденційності. Перевірте зʼєднання та спробуйте ще раз.';
 }

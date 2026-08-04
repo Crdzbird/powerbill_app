@@ -35,6 +35,12 @@ abstract final class PowerbillRoutes {
     segment: '/settings',
   );
 
+  /// Sits under settings, which is where it is opened from.
+  static final PowerbillRoute privacy = settings.child(
+    name: 'privacy',
+    segment: 'privacy',
+  );
+
   static final PowerbillRoute dayTrend = dashboard.child(
     name: 'dayTrend',
     segment: 'day_trend',
@@ -52,6 +58,7 @@ abstract final class PowerbillRoutes {
     bestHours,
     compare,
     settings,
+    privacy,
     dayTrend,
     history,
   ];

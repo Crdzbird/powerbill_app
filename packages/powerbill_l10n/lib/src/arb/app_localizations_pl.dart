@@ -547,7 +547,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Taryfa regulowana (PVPC) to cena płacona przez większość gospodarstw domowych. Rynek hurtowy to cena otrzymywana przez wytwórców — waha się mocniej i może spaść poniżej zera przy dużej produkcji słonecznej.';
 
   @override
-  String get retry => 'Ponów';
+  String get retry => 'Spróbuj ponownie';
 
   @override
   String get badRequest => 'To żądanie było nieprawidłowe.';
@@ -648,6 +648,13 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get nowLabel => 'Teraz';
+
+  @override
+  String get privacyPolicy => 'Polityka prywatności';
+
+  @override
+  String get privacyPolicyUnavailable =>
+      'Nie udało się wczytać polityki prywatności. Sprawdź połączenie i spróbuj ponownie.';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -1193,7 +1200,7 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
       'Taryfa regulowana (PVPC) to cena płacona przez większość gospodarstw domowych. Rynek hurtowy to cena otrzymywana przez wytwórców — waha się mocniej i może spaść poniżej zera przy dużej produkcji słonecznej.';
 
   @override
-  String get retry => 'Ponów';
+  String get retry => 'Spróbuj ponownie';
 
   @override
   String get badRequest => 'To żądanie było nieprawidłowe.';
@@ -1294,4 +1301,11 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get nowLabel => 'Teraz';
+
+  @override
+  String get privacyPolicy => 'Polityka prywatności';
+
+  @override
+  String get privacyPolicyUnavailable =>
+      'Nie udało się wczytać polityki prywatności. Sprawdź połączenie i spróbuj ponownie.';
 }

@@ -550,7 +550,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'The regulated tariff (PVPC) is what most homes pay. The wholesale market is what generators are paid — it moves further, and can go below zero when solar output is high.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Try again';
 
   @override
   String get badRequest => 'That request was not valid.';
@@ -651,6 +651,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nowLabel => 'Now';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get privacyPolicyUnavailable =>
+      'The privacy policy could not be loaded. Check your connection and try again.';
 }
 
 /// The translations for English (`en_EN`).
@@ -1199,7 +1206,7 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
       'The regulated tariff (PVPC) is what most homes pay. The wholesale market is what generators are paid — it moves further, and can go below zero when solar output is high.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Try again';
 
   @override
   String get badRequest => 'That request was not valid.';
@@ -1300,6 +1307,13 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get nowLabel => 'Now';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get privacyPolicyUnavailable =>
+      'The privacy policy could not be loaded. Check your connection and try again.';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -1848,7 +1862,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
       'The regulated tariff (PVPC) is what most homes pay. The wholesale market is what generators are paid — it moves further, and can go below zero when solar output is high.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Try again';
 
   @override
   String get badRequest => 'That request was not valid.';
@@ -1949,4 +1963,11 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get nowLabel => 'Now';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get privacyPolicyUnavailable =>
+      'The privacy policy could not be loaded. Check your connection and try again.';
 }

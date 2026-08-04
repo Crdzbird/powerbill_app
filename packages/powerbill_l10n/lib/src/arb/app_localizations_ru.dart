@@ -649,6 +649,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get nowLabel => 'Сейчас';
+
+  @override
+  String get privacyPolicy => 'Политика конфиденциальности';
+
+  @override
+  String get privacyPolicyUnavailable =>
+      'Не удалось загрузить политику конфиденциальности. Проверьте соединение и попробуйте снова.';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -1296,4 +1303,11 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get nowLabel => 'Сейчас';
+
+  @override
+  String get privacyPolicy => 'Политика конфиденциальности';
+
+  @override
+  String get privacyPolicyUnavailable =>
+      'Не удалось загрузить политику конфиденциальности. Проверьте соединение и попробуйте снова.';
 }

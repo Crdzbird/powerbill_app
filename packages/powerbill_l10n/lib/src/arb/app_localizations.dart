@@ -1088,7 +1088,7 @@ abstract class AppLocalizations {
   /// No description provided for @retry.
   ///
   /// In en_EN, this message translates to:
-  /// **'Retry'**
+  /// **'Try again'**
   String get retry;
 
   /// No description provided for @badRequest.
@@ -1258,6 +1258,18 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Now'**
   String get nowLabel;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @privacyPolicyUnavailable.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'The privacy policy could not be loaded. Check your connection and try again.'**
+  String get privacyPolicyUnavailable;
 }
 
 class _AppLocalizationsDelegate

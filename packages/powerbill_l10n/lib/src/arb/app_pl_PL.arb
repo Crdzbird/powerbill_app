@@ -277,7 +277,7 @@
     "defaultSourceBadge": "Domyślne",
     "noDataPublished": "Brak danych opublikowanych dla tego dnia",
     "compareExplainer": "Taryfa regulowana (PVPC) to cena płacona przez większość gospodarstw domowych. Rynek hurtowy to cena otrzymywana przez wytwórców — waha się mocniej i może spaść poniżej zera przy dużej produkcji słonecznej.",
-    "retry": "Ponów",
+    "retry": "Spróbuj ponownie",
     "badRequest": "To żądanie było nieprawidłowe.",
     "somethingWentWrong": "Nie udało się połączyć z usługą cen.",
     "liquidGlass": "Płynne szkło",
@@ -301,5 +301,7 @@
     "sectionAbout": "Informacje",
     "materialStandard": "Standardowy",
     "sectionMaterial": "Materiał",
-    "nowLabel": "Teraz"
+    "nowLabel": "Teraz",
+    "privacyPolicy": "Polityka prywatności",
+    "privacyPolicyUnavailable": "Nie udało się wczytać polityki prywatności. Sprawdź połączenie i spróbuj ponownie."
 }

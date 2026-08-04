@@ -301,5 +301,7 @@
     "sectionAbout": "Про застосунок",
     "materialStandard": "Звичайний",
     "sectionMaterial": "Матеріал",
-    "nowLabel": "Зараз"
+    "nowLabel": "Зараз",
+    "privacyPolicy": "Політика конфіденційності",
+    "privacyPolicyUnavailable": "Не вдалося завантажити політику конфіденційності. Перевірте зʼєднання та спробуйте ще раз."
 }

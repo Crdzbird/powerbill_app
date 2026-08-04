@@ -301,5 +301,7 @@
     "sectionAbout": "Acerca de",
     "materialStandard": "Estándar",
     "sectionMaterial": "Material",
-    "nowLabel": "Ahora"
+    "nowLabel": "Ahora",
+    "privacyPolicy": "Política de privacidad",
+    "privacyPolicyUnavailable": "No se ha podido cargar la política de privacidad. Comprueba tu conexión e inténtalo de nuevo."
 }

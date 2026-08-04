@@ -317,7 +317,7 @@
     "defaultSourceBadge": "Default",
     "noDataPublished": "Nothing published for this day",
     "compareExplainer": "The regulated tariff (PVPC) is what most homes pay. The wholesale market is what generators are paid — it moves further, and can go below zero when solar output is high.",
-    "retry": "Retry",
+    "retry": "Try again",
     "badRequest": "That request was not valid.",
     "somethingWentWrong": "Could not reach the price service.",
     "cost": "{cost}",
@@ -360,5 +360,7 @@
     "sectionAbout": "About",
     "materialStandard": "Standard",
     "sectionMaterial": "Material",
-    "nowLabel": "Now"
+    "nowLabel": "Now",
+    "privacyPolicy": "Privacy Policy",
+    "privacyPolicyUnavailable": "The privacy policy could not be loaded. Check your connection and try again."
 }

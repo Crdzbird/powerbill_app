@@ -301,5 +301,7 @@
     "sectionAbout": "Honi buruz",
     "materialStandard": "Estandarra",
     "sectionMaterial": "Materiala",
-    "nowLabel": "Orain"
+    "nowLabel": "Orain",
+    "privacyPolicy": "Pribatutasun-politika",
+    "privacyPolicyUnavailable": "Ezin izan da pribatutasun-politika kargatu. Egiaztatu konexioa eta saiatu berriro."
 }

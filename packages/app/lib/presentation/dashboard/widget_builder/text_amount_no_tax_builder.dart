@@ -17,6 +17,7 @@ class TextAmountNoTaxBuilder extends StatelessWidget {
           // now; the shimmer says "unknown" rather than inventing a price.
           PowerbillLoaded(currentPowerbill: null) => TextAmountNoTax.shimmer(),
           PowerbillLoaded(:final currentPowerbill) => TextAmountNoTax.amount(
+            label: currentPowerbill?.amountLabel ?? '',
             amount: currentPowerbill!.value,
           ),
         };

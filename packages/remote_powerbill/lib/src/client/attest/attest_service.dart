@@ -1,4 +1,3 @@
-
 import 'dart:async';
 import 'package:remote_powerbill/src/client/attest/attest_store.dart';
 import 'package:remote_powerbill/src/client/attest/device_attestor.dart';

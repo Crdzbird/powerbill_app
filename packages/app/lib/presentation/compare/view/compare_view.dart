@@ -1,9 +1,8 @@
 import 'package:app/models/extensions/build_context_extension.dart';
-import 'package:app/models/extensions/price_extension.dart';
 import 'package:app/presentation/compare/cubit/compare_cubit.dart';
+import 'package:app/presentation/compare/widgets/source_metric.dart';
 import 'package:app/presentation/widgets/adaptive_scroll_view.dart';
 import 'package:app/presentation/widgets/glass_app_bar.dart';
-import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
@@ -133,9 +132,16 @@ class _SourceCard extends StatelessWidget {
               spacing: 8,
               children: [
                 Text(
-                  comparison.isWholesale
-                      ? context.l10n.wholesaleMarket
-                      : context.l10n.regulatedTariff,
+                  // The server's translation when it has one. The local pair
+                  // stays as the fallback rather than being deleted: the
+                  // catalogue is a separate request that can fail, and a row
+                  // saying nothing about which series it is would be worse
+                  // than one saying it in a slightly older vocabulary.
+                  comparison.kindLabel.isNotEmpty
+                      ? comparison.kindLabel
+                      : (comparison.isWholesale
+                            ? context.l10n.wholesaleMarket
+                            : context.l10n.regulatedTariff),
                   style: context.textTheme.labelMedium?.copyWith(
                     color: context.colorScheme.onSurfaceVariant,
                   ),
@@ -175,24 +181,27 @@ class _SourceCard extends StatelessWidget {
                   // claiming their intrinsic size and overflowing a 390pt
                   // phone.
                   Expanded(
-                    child: _Metric(
+                    child: SourceMetric(
                       label: context.l10n.cheapestLabel,
                       value: stats.min,
+                      valueLabel: stats.minLabel,
                       unit: comparison.unit,
                     ),
                   ),
                   Expanded(
-                    child: _Metric(
+                    child: SourceMetric(
                       label: context.l10n.averagePriceLabel,
                       value: stats.average,
+                      valueLabel: stats.averageLabel,
                       unit: comparison.unit,
                       emphasised: true,
                     ),
                   ),
                   Expanded(
-                    child: _Metric(
+                    child: SourceMetric(
                       label: context.l10n.dearestLabel,
                       value: stats.max,
+                      valueLabel: stats.maxLabel,
                       unit: comparison.unit,
                     ),
                   ),
@@ -201,58 +210,6 @@ class _SourceCard extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _Metric extends StatelessWidget {
-  const _Metric({
-    required this.label,
-    required this.value,
-    required this.unit,
-    this.emphasised = false,
-  });
-
-  final String label;
-  final Decimal? value;
-  final String unit;
-  final bool emphasised;
-
-  @override
-  Widget build(BuildContext context) {
-    final isNegative = value != null && value! < Decimal.zero;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 2,
-      children: [
-        Text(
-          label,
-          style: context.textTheme.labelSmall?.copyWith(
-            color: context.colorScheme.onSurfaceVariant,
-          ),
-        ),
-        Text(
-          // An em dash for "not published", never 0.00000.
-          value.asPriceOr('—'),
-          style:
-              (emphasised
-                      ? context.textTheme.titleMedium
-                      : context.textTheme.bodyMedium)
-                  ?.copyWith(
-                    fontWeight: emphasised ? FontWeight.w700 : FontWeight.w500,
-                    // Negative wholesale prices are real information, so they
-                    // are called out rather than clamped away.
-                    color: isNegative ? context.colorScheme.tertiary : null,
-                  ),
-        ),
-        Text(
-          unit,
-          style: context.textTheme.labelSmall?.copyWith(
-            color: context.colorScheme.onSurfaceVariant,
-          ),
-        ),
-      ],
     );
   }
 }

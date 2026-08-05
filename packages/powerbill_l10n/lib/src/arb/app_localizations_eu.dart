@@ -815,6 +815,16 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get saudiArabia => 'Saudi Arabia';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (BEZa barne)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (BEZa gabe)';
+  }
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -1628,4 +1638,14 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get saudiArabia => 'Saudi Arabia';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (BEZa barne)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (BEZa gabe)';
+  }
 }

@@ -9,6 +9,7 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
     AppSigner? signer,
     DateTime Function()? clock,
     AttestStore? attestStore,
+    String? Function()? language,
   }) : _isolate = isolate ?? const ComputeIsolateRunner(),
        attestStore = attestStore ?? AttestStore(),
        _signer =
@@ -19,11 +20,10 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
        _dio =
            dio ?? Dio(BaseOptions(baseUrl: DartEnvs().baseUrl))
              ..addLoggerInterceptor() {
-    // Attaches X-Attest-Token when one has been obtained, and drops it when
-    // the server rejects it. Installed here rather than left to callers: an
-    // interceptor nobody adds is an interceptor that never runs, which is
-    // exactly what happened to this one before.
-    _dio.interceptors.add(DioInterceptor(store: this.attestStore));
+    // Installed here, not left to callers: one nobody adds never runs.
+    _dio.interceptors
+      ..add(DioInterceptor(store: this.attestStore))
+      ..add(LanguageInterceptor(tag: language));
   }
 
   /// The [Dio] instance used to make HTTP requests.

@@ -1561,6 +1561,18 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Saudi Arabia'**
   String get saudiArabia;
+
+  /// A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'{price} (incl. tax)'**
+  String costRenderedWithTax(String price);
+
+  /// A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'{price} (excl. tax)'**
+  String costRenderedNoTax(String price);
 }
 
 class _AppLocalizationsDelegate

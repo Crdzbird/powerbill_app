@@ -821,6 +821,16 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get saudiArabia => 'Arabia Saudita';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (IVA incl.)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (IVA escl.)';
+  }
 }
 
 /// The translations for Italian, as used in Italy (`it_IT`).
@@ -1640,4 +1650,14 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
 
   @override
   String get saudiArabia => 'Arabia Saudita';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (IVA incl.)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (IVA escl.)';
+  }
 }

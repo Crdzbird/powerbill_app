@@ -1,5 +1,6 @@
 import 'package:app/background/evening_prefetch_gate.dart';
 import 'package:app/models/extensions/build_context_extension.dart';
+import 'package:app/presentation/app/utils/api_language_sync.dart';
 import 'package:app/presentation/app/utils/locale_resolution.dart';
 import 'package:app/presentation/app/utils/platform_scroll_behavior.dart';
 import 'package:app/presentation/router/powerbill_router.dart';
@@ -39,11 +40,13 @@ class AppView extends StatelessWidget {
         locale: context.select<LanguageCubit, Locale>((cubit) => cubit.state),
         scrollBehavior: const PlatformScrollBehavior(),
         routerConfig: pbRouter,
-        // Inside MaterialApp, so the scope can read the theme it
-        // needs to know which platform this is.
-        builder: (bContext, child) => GlassScope(
-          enabled: bContext.select<GlassCubit, bool>((c) => c.state),
-          child: child ?? const SizedBox.shrink(),
+        // Both need to be inside MaterialApp: the scope reads the theme to
+        // know the platform, the sync reads the resolved Localizations.
+        builder: (bContext, child) => ApiLanguageSync(
+          child: GlassScope(
+            enabled: bContext.select<GlassCubit, bool>((c) => c.state),
+            child: child ?? const SizedBox.shrink(),
+          ),
         ),
       ),
     );

@@ -7,7 +7,6 @@ import 'package:local_isolate/local_isolate.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
 
-
 /// Serves canned JSON per request path, and records what was asked for.
 ///
 /// `PowerbillRepository` and `PowerbillApiClientDatasource` are both sealed, so
@@ -27,6 +26,10 @@ class FakeAdapter implements HttpClientAdapter {
   /// Full URIs requested, for asserting on query parameters.
   final List<Uri> requestedUris = [];
 
+  /// Headers each request went out with, for asserting on the ones the
+  /// interceptors attach.
+  final List<Map<String, dynamic>> sentHeaders = [];
+
   @override
   Future<ResponseBody> fetch(
     RequestOptions options,
@@ -35,6 +38,7 @@ class FakeAdapter implements HttpClientAdapter {
   ) async {
     requested.add(options.uri.path);
     requestedUris.add(options.uri);
+    sentHeaders.add(Map<String, dynamic>.from(options.headers));
     final match = responses.entries
         .where((entry) => options.uri.path.endsWith(entry.key))
         .firstOrNull;
@@ -93,6 +97,7 @@ List<PowerbillEntity> intervalsFrom(
   Duration each = const Duration(hours: 1),
   String sourceCode = 'ree_pvpc',
   int firstLabelMinute = 0,
+  String amountLabel = '',
 }) {
   final start = from.toUtc();
   return [
@@ -103,6 +108,7 @@ List<PowerbillEntity> intervalsFrom(
         startsAt: start.add(each * i),
         endsAt: start.add(each * (i + 1)),
         amount: prices[i],
+        amountLabel: amountLabel,
         localDate: localDate,
         localStartTime: _clock(firstLabelMinute + each.inMinutes * i),
         localEndTime: _clock(firstLabelMinute + each.inMinutes * (i + 1)),

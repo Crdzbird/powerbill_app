@@ -529,5 +529,23 @@
     "saudiArabia": "Arabie saoudite",
     "@saudiArabia": {
         "description": "Country name for the Arabic locale"
+    },
+    "costRenderedWithTax": "{price} (TTC)",
+    "@costRenderedWithTax": {
+        "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
+        "placeholders": {
+            "price": {
+                "type": "String"
+            }
+        }
+    },
+    "costRenderedNoTax": "{price} (HT)",
+    "@costRenderedNoTax": {
+        "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
+        "placeholders": {
+            "price": {
+                "type": "String"
+            }
+        }
     }
 }

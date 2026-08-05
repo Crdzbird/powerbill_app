@@ -817,6 +817,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get saudiArabia => 'Saudi-Arabien';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (inkl. MwSt.)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (exkl. MwSt.)';
+  }
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -1632,4 +1642,14 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get saudiArabia => 'Saudi-Arabien';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (inkl. MwSt.)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (exkl. MwSt.)';
+  }
 }

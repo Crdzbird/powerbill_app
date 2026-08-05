@@ -819,6 +819,16 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get saudiArabia => 'Saudiarabien';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (inkl. moms)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (exkl. moms)';
+  }
 }
 
 /// The translations for Swedish, as used in Sweden (`sv_SE`).
@@ -1636,4 +1646,14 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String get saudiArabia => 'Saudiarabien';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (inkl. moms)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (exkl. moms)';
+  }
 }

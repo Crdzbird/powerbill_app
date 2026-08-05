@@ -814,6 +814,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get saudiArabia => 'Саудовская Аравия';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (с НДС)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (без НДС)';
+  }
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -1626,4 +1636,14 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get saudiArabia => 'Саудовская Аравия';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (с НДС)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (без НДС)';
+  }
 }

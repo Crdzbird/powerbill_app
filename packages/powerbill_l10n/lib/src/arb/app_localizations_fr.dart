@@ -819,6 +819,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get saudiArabia => 'Arabie saoudite';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (TTC)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (HT)';
+  }
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -1636,4 +1646,14 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get saudiArabia => 'Arabie saoudite';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (TTC)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (HT)';
+  }
 }

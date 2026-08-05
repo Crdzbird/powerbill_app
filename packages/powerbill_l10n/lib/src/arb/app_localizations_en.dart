@@ -816,6 +816,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saudiArabia => 'Saudi Arabia';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (incl. tax)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (excl. tax)';
+  }
 }
 
 /// The translations for English (`en_EN`).
@@ -1630,6 +1640,16 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get saudiArabia => 'Saudi Arabia';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (incl. tax)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (excl. tax)';
+  }
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -2444,4 +2464,14 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get saudiArabia => 'Saudi Arabia';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (incl. VAT)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (excl. VAT)';
+  }
 }

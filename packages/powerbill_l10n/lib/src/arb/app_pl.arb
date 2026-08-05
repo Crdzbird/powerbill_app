@@ -470,5 +470,23 @@
     "saudiArabia": "Arabia Saudyjska",
     "@saudiArabia": {
         "description": "Country name for the Arabic locale"
+    },
+    "costRenderedWithTax": "{price} (z VAT)",
+    "@costRenderedWithTax": {
+        "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
+        "placeholders": {
+            "price": {
+                "type": "String"
+            }
+        }
+    },
+    "costRenderedNoTax": "{price} (bez VAT)",
+    "@costRenderedNoTax": {
+        "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
+        "placeholders": {
+            "price": {
+                "type": "String"
+            }
+        }
     }
 }

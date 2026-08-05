@@ -21,6 +21,7 @@ void main() {
     required int id,
     required String amount,
     required DateTime startsAt,
+    String amountLabel = '',
     String sourceCode = 'ree_pvpc',
     String localDate = '2026-08-02',
     Duration span = const Duration(hours: 1),
@@ -34,6 +35,7 @@ void main() {
     startsAt: startsAt,
     endsAt: startsAt.add(span),
     amount: amount,
+    amountLabel: '',
     localDate: localDate,
     localStartTime: localStart,
     localEndTime: localEnd,
@@ -46,6 +48,7 @@ void main() {
       final original = bill(
         id: 1,
         amount: '0.20669',
+        amountLabel: '0,20669 €/kWh',
         startsAt: DateTime.utc(2026, 8, 2, 10),
         localStart: '12:00',
         localEnd: '13:00',

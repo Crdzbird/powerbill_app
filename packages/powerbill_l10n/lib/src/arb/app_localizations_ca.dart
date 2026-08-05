@@ -816,6 +816,16 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get saudiArabia => 'Aràbia Saudita';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (amb IVA)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (sense IVA)';
+  }
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -1630,6 +1640,16 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get saudiArabia => 'Aràbia Saudita';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (amb IVA)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (sense IVA)';
+  }
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -2447,4 +2467,14 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get saudiArabia => 'Aràbia Saudita';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (incl. impostos)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (excl. impostos)';
+  }
 }

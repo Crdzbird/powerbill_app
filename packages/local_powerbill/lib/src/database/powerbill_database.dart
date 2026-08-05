@@ -43,11 +43,18 @@ class PowerbillDatabase extends _$PowerbillDatabase {
   PowerbillDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
+    onUpgrade: (m, from, to) async {
+      // 2 added the server-rendered price label. Added rather than backfilled:
+      // the text is language-dependent and this migration has no idea which
+      // language the rows were fetched in, so existing rows keep an empty
+      // label and fall back to client formatting until they are refetched.
+      if (from < 2) await m.addColumn(powerbills, powerbills.amountLabel);
+    },
     beforeOpen: (details) async {
       // Off by default in SQLite, and the whole point of the schema. Without
       // it a powerbill could name a source that does not exist and the

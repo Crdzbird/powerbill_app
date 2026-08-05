@@ -52,6 +52,20 @@ class Powerbills extends Table {
   /// the fifth decimal away.
   TextColumn get amount => text()();
 
+  /// The price already rendered for a language, e.g. `"0,23052 €/kWh"`.
+  ///
+  /// Stored for the same reason [localStartTime] and [hourLabel] are: the
+  /// offline read path can only render identically to the online one if the
+  /// server's rendering is kept. The client cannot re-derive this — it does
+  /// not know the language's separators, the currency symbol or the unit.
+  ///
+  /// Unlike the other display fields this one is **language-dependent**, so a
+  /// row cached in Catalan still says Catalan after the user switches to
+  /// German, until the next fetch replaces it. Empty on rows cached before
+  /// this column existed, which is why every read site falls back to
+  /// formatting [amount] rather than showing a blank.
+  TextColumn get amountLabel => text().withDefault(const Constant(''))();
+
   /// The tariff day, e.g. `"2026-08-02"`. A date, not a moment.
   ///
   /// The lookup key for every by-day query: a plain string comparison with no

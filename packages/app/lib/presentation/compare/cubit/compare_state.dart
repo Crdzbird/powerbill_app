@@ -18,27 +18,28 @@ final class SourceComparison extends Equatable {
   /// The series' catalogue entry, when the catalogue call succeeded.
   final PriceSource? source;
 
-  /// The day's aggregates. `min`/`max`/`average` may be null, which means the
-  /// series published nothing — not that it was free.
+  /// The day's aggregates; null values mean nothing was published.
   final PriceStats stats;
 
-  /// The series code, from the catalogue or from the stats row itself.
+  /// The series code, from the catalogue or the stats row.
   String get code => source?.code ?? stats.source;
 
-  /// The display name, falling back to the code.
+  /// The display name, or the code. Never translated: it is a proper noun.
   String get name =>
       (source?.name.isNotEmpty ?? false) ? source!.name : stats.source;
 
-  /// The unit to print.
-  ///
-  /// Comes from the catalogue, never from the row-level `currency`, which is
-  /// `"eur"` for the API-backed sources and `"€/kWh"` for the scraped one.
+  /// The unit to print. From the catalogue, never the row-level `currency`
+  /// — `"eur"` for API sources and `"€/kWh"` for the scraped one.
   String get unit => source?.unit ?? 'EUR/kWh';
 
-  /// Whether this is the wholesale market rather than a regulated tariff.
+  /// Whether this is wholesale. From `kind`, never [kindLabel] — that text
+  /// moves with the language, so it would match in exactly one of them.
   bool get isWholesale => source?.isWholesale ?? false;
 
-  /// Whether omitting `?source=` selects this series.
+  /// `kind` translated; empty until the catalogue loads.
+  String get kindLabel => source?.kindLabel ?? '';
+
+  /// Whether omitting `?source=` picks this series.
   bool get isDefault => source?.isDefault ?? false;
 
   @override
@@ -63,9 +64,8 @@ final class CompareLoaded extends CompareState {
 
   /// The series worth showing, joined to their catalogue entries.
   ///
-  /// `tarifaluzhora_pvpc` is filtered out: it is the legacy scraped feed kept
-  /// only as a cross-check against `ree_pvpc`, rounded to four decimals, and
-  /// must not appear as a user-facing option.
+  /// `tarifaluzhora_pvpc` is filtered out: the legacy scraped feed, kept only
+  /// as a cross-check against `ree_pvpc` and rounded to four decimals.
   List<SourceComparison> get comparisons {
     final byCode = {for (final source in sources) source.code: source};
     final rows = <SourceComparison>[];

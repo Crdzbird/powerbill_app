@@ -14,9 +14,11 @@ class TextAmountNoTax extends StatelessWidget {
     super.key,
     Decimal? amount,
     String currency = defaultUnit,
+    String label = '',
     bool shimmer = false,
     TextStyle? style,
   }) : _amount = amount,
+       _label = label,
        _shimmer = shimmer,
        _currency = currency,
        _style = style;
@@ -26,8 +28,14 @@ class TextAmountNoTax extends StatelessWidget {
   factory TextAmountNoTax.amount({
     required Decimal amount,
     String currency = defaultUnit,
+    String label = '',
     TextStyle? style,
-  }) => TextAmountNoTax(amount: amount, currency: currency, style: style);
+  }) => TextAmountNoTax(
+    amount: amount,
+    currency: currency,
+    label: label,
+    style: style,
+  );
 
   /// The unit shown next to a price.
   ///
@@ -38,6 +46,18 @@ class TextAmountNoTax extends StatelessWidget {
   static const defaultUnit = '€/kWh';
 
   final Decimal? _amount;
+
+  /// The API's `amount_label` — this price already rendered for the language
+  /// the app asked for, currency symbol and unit included.
+  ///
+  /// Preferred over formatting [_amount] here, because the server renders the
+  /// same value elsewhere and two formatters drift: it prints `0,23052 €/kWh`
+  /// and a client rounding to two decimals prints `0,23 €` beside it, which
+  /// reads as a bug in the data rather than a difference in code.
+  ///
+  /// Empty on a row cached before the field existed, and on a null price. The
+  /// first falls back to formatting; the second shows nothing at all.
+  final String _label;
   final String _currency;
   final bool _shimmer;
   final TextStyle? _style;
@@ -64,7 +84,9 @@ class TextAmountNoTax extends StatelessWidget {
     }
     return MarqueeText(
       child: Text(
-        context.l10n.costWithTaxExempt(_amount.asPriceOr('—'), _currency),
+        _label.isNotEmpty
+            ? context.l10n.costRenderedNoTax(_label)
+            : context.l10n.costWithTaxExempt(_amount.asPriceOr('—'), _currency),
         style: style,
         textAlign: TextAlign.center,
       ),

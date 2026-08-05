@@ -819,6 +819,16 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get saudiArabia => 'Arabia Saudită';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (cu TVA)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (fără TVA)';
+  }
 }
 
 /// The translations for Romanian Moldavian Moldovan, as used in Romania (`ro_RO`).
@@ -1636,4 +1646,14 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String get saudiArabia => 'Arabia Saudită';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (cu TVA)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (fără TVA)';
+  }
 }

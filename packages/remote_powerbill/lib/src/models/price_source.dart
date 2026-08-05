@@ -16,6 +16,7 @@ final class PriceSource extends Equatable {
     this.code = '',
     this.name = '',
     this.kind = '',
+    this.kindLabel = '',
     this.unit = 'EUR/kWh',
     this.isDefault = false,
   });
@@ -27,6 +28,7 @@ final class PriceSource extends Equatable {
       code: json['code'] as String? ?? '',
       name: json['name'] as String? ?? '',
       kind: json['kind'] as String? ?? '',
+      kindLabel: json['kind_label'] as String? ?? '',
       unit: json['unit'] as String? ?? 'EUR/kWh',
       isDefault: json['is_default'] as bool? ?? false,
     );
@@ -40,6 +42,12 @@ final class PriceSource extends Equatable {
 
   /// `regulated` or `wholesale`.
   final String kind;
+
+  /// [kind] translated for display, e.g. `Regulada`.
+  ///
+  /// Show this and switch on [kind]. Never the other way round: the label's
+  /// text changes with the language, so branching on it works in exactly one.
+  final String kindLabel;
 
   /// The display unit, consistently `"EUR/kWh"`.
   ///
@@ -68,5 +76,5 @@ final class PriceSource extends Equatable {
   bool get stringify => true;
 
   @override
-  List<Object?> get props => [code, name, kind, unit, isDefault];
+  List<Object?> get props => [code, name, kind, kindLabel, unit, isDefault];
 }

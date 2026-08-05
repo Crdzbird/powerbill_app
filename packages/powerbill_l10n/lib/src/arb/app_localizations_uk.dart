@@ -814,6 +814,16 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get saudiArabia => 'Саудівська Аравія';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (з ПДВ)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (без ПДВ)';
+  }
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -1626,4 +1636,14 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get saudiArabia => 'Саудівська Аравія';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (з ПДВ)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (без ПДВ)';
+  }
 }

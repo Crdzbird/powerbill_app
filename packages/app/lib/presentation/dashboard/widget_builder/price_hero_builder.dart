@@ -30,6 +30,7 @@ class PriceHeroBuilder extends StatelessWidget {
         final value = current.value.toDouble();
         return PriceHero(
           amount: current.value,
+          amountLabel: current.amountLabel,
           period: current.displayRange,
           band: PriceBand.of(
             value,

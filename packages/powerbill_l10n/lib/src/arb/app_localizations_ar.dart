@@ -817,6 +817,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get saudiArabia => 'السعودية';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (شامل الضريبة)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (بدون ضريبة)';
+  }
 }
 
 /// The translations for Arabic, as used in Saudi Arabia (`ar_SA`).
@@ -1632,4 +1642,14 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
 
   @override
   String get saudiArabia => 'السعودية';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (شامل الضريبة)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (بدون ضريبة)';
+  }
 }

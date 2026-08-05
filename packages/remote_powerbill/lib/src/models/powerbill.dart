@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:decimal/decimal.dart';
 import 'package:equatable/equatable.dart';
+import 'package:remote_powerbill/src/models/powerbill_fields.dart';
 
 /// {@template Powerbill}
 /// One priced interval of the day, as served by `GET /api/powerbills`.
@@ -45,6 +46,7 @@ final class Powerbill extends Equatable {
     required this.endsAt,
     this.id = 0,
     this.amount = '0',
+    this.amountLabel = '',
     this.localDate = '',
     this.localStartTime = '',
     this.localEndTime = '',
@@ -58,15 +60,13 @@ final class Powerbill extends Equatable {
     if (json == null) return Powerbill.empty();
     return Powerbill(
       id: json['id'] as int? ?? 0,
-      // `starts_at`/`ends_at` carry a real UTC offset ("+02:00"), so
-      // DateTime.parse yields the correct absolute instant. `.toUtc()` only
-      // changes the representation, never the instant — it makes the "this is
-      // an absolute instant, not a wall clock" invariant explicit.
-      startsAt: _instant(json['starts_at']),
-      endsAt: _instant(json['ends_at']),
-      // Kept as the exact decimal string the API sent. Parsing to double here
-      // would silently lose precision at the 5th decimal place.
-      amount: _amount(json['amount']),
+      startsAt: powerbillInstant(json['starts_at']),
+      endsAt: powerbillInstant(json['ends_at']),
+      amount: powerbillAmount(json['amount']),
+      // Rendered by the server for the language in X-Language, symbol and
+      // unit included. Never parsed and never re-formatted — its separators
+      // are whatever the language uses.
+      amountLabel: json['amount_label'] as String? ?? '',
       localDate: json['local_date'] as String? ?? '',
       localStartTime: json['local_start_time'] as String? ?? '',
       localEndTime: json['local_end_time'] as String? ?? '',
@@ -120,6 +120,13 @@ final class Powerbill extends Equatable {
   /// Prices can be negative — the wholesale series regularly goes below zero
   /// when Spanish solar output is high.
   final String amount;
+
+  /// The same price rendered for the requested language, e.g. `0,23052 €/kWh`.
+  ///
+  /// Display only. Empty when the server had no value to render, and empty on
+  /// anything cached before this field existed — a caller has to fall back
+  /// rather than show a blank price.
+  final String amountLabel;
 
   /// The tariff day as a plain date string, e.g. `"2026-08-02"`.
   ///
@@ -189,30 +196,13 @@ final class Powerbill extends Equatable {
     return <Powerbill>[];
   }
 
-  static DateTime _instant(dynamic raw) {
-    final parsed = DateTime.tryParse(raw as String? ?? '');
-    if (parsed == null) {
-      return DateTime.fromMillisecondsSinceEpoch(0, isUtc: true);
-    }
-    return parsed.toUtc();
-  }
-
-  /// Reads `amount` without ever going through a [double].
-  ///
-  /// The API sends a JSON string; a number is tolerated only so a stray
-  /// backend regression degrades instead of crashing.
-  static String _amount(dynamic raw) {
-    if (raw is String && raw.isNotEmpty) return raw;
-    if (raw is num) return raw.toString();
-    return '0';
-  }
-
   /// Replicate this [Powerbill] with some changes.
   Powerbill copyWith({
     int? id,
     DateTime? startsAt,
     DateTime? endsAt,
     String? amount,
+    String? amountLabel,
     String? localDate,
     String? localStartTime,
     String? localEndTime,
@@ -225,6 +215,7 @@ final class Powerbill extends Equatable {
       startsAt: startsAt ?? this.startsAt,
       endsAt: endsAt ?? this.endsAt,
       amount: amount ?? this.amount,
+      amountLabel: amountLabel ?? this.amountLabel,
       localDate: localDate ?? this.localDate,
       localStartTime: localStartTime ?? this.localStartTime,
       localEndTime: localEndTime ?? this.localEndTime,
@@ -240,6 +231,7 @@ final class Powerbill extends Equatable {
     'starts_at': startsAt.toIso8601String(),
     'ends_at': endsAt.toIso8601String(),
     'amount': amount,
+    'amount_label': amountLabel,
     'local_date': localDate,
     'local_start_time': localStartTime,
     'local_end_time': localEndTime,
@@ -260,6 +252,7 @@ final class Powerbill extends Equatable {
     startsAt,
     endsAt,
     amount,
+    amountLabel,
     localDate,
     localStartTime,
     localEndTime,

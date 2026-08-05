@@ -12,20 +12,22 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 /// What power costs right now, and whether that is good.
 ///
 /// The dashboard used to answer only the first half: two prices at the same
-/// weight and a lightbulb, leaving the question anyone opens the app with —
-/// *should I put the washing on* — to be worked out from twenty-four rows one
-/// screen away. It already knew the answer; it just was not saying it.
+/// weight and a lightbulb, leaving *should I put the washing on* to be worked
+/// out from twenty-four rows one screen away.
 class PriceHero extends StatelessWidget {
   const PriceHero({
     required this.amount,
+    required this.amountLabel,
     required this.period,
     required this.band,
     required this.position,
     super.key,
   });
 
-  /// The pre-tax price. Tax is applied exactly by [TextAmountTax].
+  /// The pre-tax price, and the API's rendering of it. Tax is applied to the
+  /// first by [TextAmountTax]; the second is shown verbatim, or empty.
   final Decimal amount;
+  final String amountLabel;
 
   /// The publisher's own label for the interval, rendered verbatim.
   final String period;
@@ -39,14 +41,12 @@ class PriceHero extends StatelessWidget {
     final colour = PricePositioning.of(context)(band);
 
     return Semantics(
-      // One announcement, not four stops for one fact — see [spokenPrice].
       label: spokenPrice(context, amount, band),
       hint: context.l10n.bandHapticHint,
       excludeSemantics: true,
       onLongPress: () => _feel(context),
       child: GestureDetector(
-        // Long press, not tap: a buzzing tap target would fire every time
-        // someone touched the screen to scroll.
+        // Long press: a buzzing tap target would fire on every scroll touch.
         onLongPress: () => _feel(context),
         child: Padding(
           padding: const EdgeInsets.symmetric(
@@ -63,10 +63,9 @@ class PriceHero extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: PowerbillSpacing.space2),
-              // The string carries its own unit and "(incl. tax)", so at
-              // display size it runs off a narrow phone in wordier locales.
-              // Scaled rather than clipped: a price missing its last digits
-              // is worse than a smaller one.
+              // The string carries its own unit and "(incl. tax)", so it runs
+              // off a narrow phone in wordier locales. Scaled, not clipped:
+              // a price missing digits is worse than a smaller one.
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: TextAmountTax.amount(
@@ -79,6 +78,7 @@ class PriceHero extends StatelessWidget {
               ),
               TextAmountNoTax.amount(
                 amount: amount,
+                label: amountLabel,
                 style: context.textTheme.labelMedium?.copyWith(
                   color: context.colorScheme.onSurfaceVariant,
                 ),

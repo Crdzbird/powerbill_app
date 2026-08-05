@@ -813,6 +813,16 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get saudiArabia => 'Arabia Saudyjska';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (z VAT)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (bez VAT)';
+  }
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -1624,4 +1634,14 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get saudiArabia => 'Arabia Saudyjska';
+
+  @override
+  String costRenderedWithTax(String price) {
+    return '$price (z VAT)';
+  }
+
+  @override
+  String costRenderedNoTax(String price) {
+    return '$price (bez VAT)';
+  }
 }

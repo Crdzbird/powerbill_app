@@ -66,6 +66,7 @@ class TrendRowTile extends StatelessWidget {
             ),
           ),
           TextAmountNoTax.amount(
+            label: bill.amountLabel,
             amount: bill.value,
             style: context.textTheme.labelSmall?.copyWith(
               color: context.colorScheme.onSurfaceVariant,

@@ -33,6 +33,12 @@ const String widgetRefreshHost = 'refresh-tariff-day';
 Future<void> refreshWidgetInBackground(Uri? uri) async {
   if (uri != null && uri.host != widgetRefreshHost) return;
 
+  // Before the first request, not after it: there is no widget tree out here
+  // so ApiLanguageSync never runs, and the fetch below would otherwise go out
+  // with no language and come back rendered in Spanish.
+  final language = await _languageTag();
+  ApiLanguage.tag = language;
+
   final database = PowerbillDatabase();
   try {
     final repository = PowerbillUsecase(
@@ -51,7 +57,7 @@ Future<void> refreshWidgetInBackground(Uri? uri) async {
 
     await const HomeWidgetPublisher(
       iOSAppGroupId: powerbillAppGroupId,
-    ).publishDay(day, stored, l10n: await _localizations());
+    ).publishDay(day, stored, l10n: await _localizations(language));
   } on Object {
     // Swallowed on purpose: see the class doc. The widget keeps showing its
     // empty state and the alarm will try again.
@@ -61,11 +67,20 @@ Future<void> refreshWidgetInBackground(Uri? uri) async {
   }
 }
 
-/// The strings for the language the user picked, loaded without a widget tree.
+/// The strings for [tag], loaded without a widget tree.
 ///
-/// Falls back to the platform locale, then to English — a widget in the wrong
-/// language is a smaller failure than a widget with no prices.
-Future<AppLocalizations> _localizations() async {
+/// Falls back to English — a widget in the wrong language is a smaller failure
+/// than a widget with no prices.
+Future<AppLocalizations> _localizations(String tag) async {
+  final locale = Locale(tag.split(RegExp('[_-]')).first);
+  if (!AppLocalizations.delegate.isSupported(locale)) {
+    return AppLocalizations.delegate.load(const Locale('en'));
+  }
+  return AppLocalizations.delegate.load(locale);
+}
+
+/// The language the user picked, or the platform's.
+Future<String> _languageTag() async {
   String? stored;
   try {
     final preferences = Preferences(
@@ -79,13 +94,7 @@ Future<AppLocalizations> _localizations() async {
     stored = null;
   }
 
-  final tag = (stored != null && stored.isNotEmpty)
+  return (stored != null && stored.isNotEmpty)
       ? stored
       : PlatformDispatcher.instance.locale.languageCode;
-  final locale = Locale(tag.split(RegExp('[_-]')).first);
-
-  if (!AppLocalizations.delegate.isSupported(locale)) {
-    return AppLocalizations.delegate.load(const Locale('en'));
-  }
-  return AppLocalizations.delegate.load(locale);
 }

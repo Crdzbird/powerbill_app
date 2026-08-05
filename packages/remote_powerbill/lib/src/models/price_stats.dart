@@ -3,17 +3,12 @@ import 'package:equatable/equatable.dart';
 
 /// Aggregates for one source over one day, from `GET /api/prices/stats`.
 ///
-/// ```json
-/// {"source":"ree_pvpc","date":"2026-08-02","count":24,
-///  "min":"0.009","max":"0.25224","average":"0.13208","currency":"eur"}
-/// ```
-///
 /// ## `min` / `max` / `average` are nullable, and null is not zero
 ///
 /// When a source published nothing for the day the API sends `null` for all
-/// three. **Do not coalesce those to `0`** — a chart showing 0 EUR/kWh for a
-/// missing day is a lie. Branch on [hasData] instead and render an explicit
-/// "no data" state.
+/// three, and the `*_label` twins arrive empty. **Do not coalesce either to
+/// `0`** — a chart showing 0 EUR/kWh for a missing day is a lie. Branch on
+/// [hasData] and render an explicit "no data" state.
 final class PriceStats extends Equatable {
   const PriceStats({
     this.source = '',
@@ -22,6 +17,9 @@ final class PriceStats extends Equatable {
     this.min,
     this.max,
     this.average,
+    this.minLabel = '',
+    this.maxLabel = '',
+    this.averageLabel = '',
   });
 
   /// Builds [PriceStats] from the envelope's `data` object.
@@ -31,11 +29,14 @@ final class PriceStats extends Equatable {
       source: json['source'] as String? ?? '',
       date: json['date'] as String? ?? '',
       count: json['count'] as int? ?? 0,
-      // Preserved as exact strings; null is passed through untouched so
-      // "no data" stays distinguishable from a genuine 0.00000.
+      // Exact strings; null passes through so "no data" stays
+      // distinguishable from a genuine 0.00000.
       min: _decimalOrNull(json['min']),
       max: _decimalOrNull(json['max']),
       average: _decimalOrNull(json['average']),
+      minLabel: json['min_label'] as String? ?? '',
+      maxLabel: json['max_label'] as String? ?? '',
+      averageLabel: json['average_label'] as String? ?? '',
     );
   }
 
@@ -62,6 +63,13 @@ final class PriceStats extends Equatable {
   /// Time-weighted matters: a 15-minute series averaged row-by-row would give
   /// the wrong number for a partially published day.
   final Decimal? average;
+
+  /// [min], [max] and [average] rendered for the requested language, symbol
+  /// and unit included. Display only, never parsed. Empty when the value
+  /// beside them is null — show nothing there, not a zero.
+  final String minLabel;
+  final String maxLabel;
+  final String averageLabel;
 
   /// Whether the source actually published anything for [date].
   ///

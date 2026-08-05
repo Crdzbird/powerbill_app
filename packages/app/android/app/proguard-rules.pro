@@ -229,3 +229,18 @@
 #---------------------------------------------------------------------------------
 
 -keep class **.BuildConfig { *; }
+#---------------------------------------------------------------------------------
+# Play Integrity
+#---------------------------------------------------------------------------------
+# The API is reached through Play Services, which resolves the provider and the
+# response types reflectively. R8 cannot see those edges, so the classes look
+# unused and get stripped — and the failure only shows at runtime, on a device,
+# as an attestation that always returns null.
+-keep class com.google.android.play.core.integrity.** { *; }
+-keep interface com.google.android.play.core.integrity.** { *; }
+-dontwarn com.google.android.play.core.integrity.**
+
+# The bridge is reached from Dart over a method channel, never from Kotlin, so
+# nothing in the app references it and R8 would remove it outright.
+-keep class ni.devotion.powerbill.PlayIntegrityBridge { *; }
+-keep class ni.devotion.powerbill.MainActivity { *; }

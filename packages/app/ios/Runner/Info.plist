@@ -2,6 +2,13 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<!-- Export compliance. The app's only cryptography is HTTPS, Apple's own
+	     App Attest, and an Ed25519 signature over each request used purely to
+	     authenticate the caller — all of which fall under the standard
+	     exemptions, so App Store Connect stops asking on every upload.
+	     This is a legal declaration: confirm it before the first submission. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<!-- Analytics starts off. Firebase defaults it on, which would collect
 	     from first launch — before anyone has been asked — and asking
 	     afterwards does not cure that. The consent sheet turns it on. -->

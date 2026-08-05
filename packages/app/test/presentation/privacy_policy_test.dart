@@ -75,4 +75,20 @@ void main() {
     expect(document.sections.single.title, 'Real');
     expect(document.sections.single.paragraphs, ['ok']);
   });
+
+  test("the server's snake_case caption is read", () async {
+    // The live endpoint sends last_updated_label; this client was reading
+    // lastUpdatedLabel, its own invention, so the caption never rendered.
+    final document = LegalDocument.fromJson(const {
+      'title': 'Privacidad',
+      'last_updated_label': 'Actualizado el 5 de agosto de 2026',
+      'sections': [
+        {'number': '1', 'title': 'Quien trata tus datos', 'paragraphs': ['x']},
+      ],
+    });
+
+    expect(document.lastUpdatedLabel, 'Actualizado el 5 de agosto de 2026');
+    expect(document.title, 'Privacidad');
+    expect(document.sections.single.number, '1');
+  });
 }

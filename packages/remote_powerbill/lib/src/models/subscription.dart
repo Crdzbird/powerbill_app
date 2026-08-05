@@ -38,7 +38,7 @@ enum SubscriptionTopic {
   }
 }
 
-/// A device's push subscription, as returned by `GET /api/subscriptions/{token}`.
+/// A device's push subscription, as returned by `GET /api/subscriptions`.
 ///
 /// ## `topics` is the complete desired state, not a delta
 ///

@@ -20,15 +20,22 @@ class LegalDocument {
     this.intro,
     this.footer,
     this.lastUpdatedLabel,
+    this.title,
   }) : sections = List.unmodifiable(sections);
 
   /// Parses the canonical shape, skipping anything malformed.
   factory LegalDocument.fromJson(Map<Object?, Object?> json) {
     final raw = json['sections'];
     return LegalDocument(
+      title: legalString(json['title']),
       intro: legalString(json['intro']),
       footer: legalString(json['footer']),
-      lastUpdatedLabel: legalString(json['lastUpdatedLabel']),
+      // snake_case is what the server sends, everywhere in this API. The
+      // camelCase spelling was this client's invention, and reading only that
+      // meant the caption silently never rendered against the real endpoint.
+      lastUpdatedLabel:
+          legalString(json['last_updated_label']) ??
+          legalString(json['lastUpdatedLabel']),
       sections: [
         if (raw is List)
           for (final entry in raw)
@@ -48,6 +55,9 @@ class LegalDocument {
     }
     return decoded is Map ? LegalDocument.fromJson(decoded) : LegalDocument();
   }
+
+  /// The document's own title, when it carries one.
+  final String? title;
 
   /// Lead paragraph above the first section.
   final String? intro;

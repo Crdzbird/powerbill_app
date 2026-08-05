@@ -12,6 +12,7 @@ export 'src/client/signing/ed25519_app_signer.dart';
 export 'src/client/signing/unsigned_app_signer.dart';
 export 'src/enums/endpoints_enum.dart';
 export 'src/enums/price_resolution_enum.dart';
+export 'src/extension/dio_extension.dart';
 export 'src/models/api_envelope.dart';
 export 'src/models/api_error.dart';
 export 'src/models/attest_challenge.dart';

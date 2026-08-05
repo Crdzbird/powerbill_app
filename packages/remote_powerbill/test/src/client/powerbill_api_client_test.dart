@@ -319,7 +319,9 @@ void main() {
       expect(envelope.data.has(SubscriptionTopic.aboveAvg), isFalse);
     });
 
-    test('unsubscribe DELETEs the token', () async {
+    test('unsubscribe sends the id as a header, not in the path', () async {
+      // It used to be a path segment, which put a bearer credential into
+      // Cloud Run's request log.
       final setup = _clientWith(204, null);
 
       final (error, ok) = await setup.client.unsubscribe('abc');
@@ -327,7 +329,8 @@ void main() {
       expect(error, isNull);
       expect(ok, isTrue);
       expect(setup.adapter.lastRequest!.method, 'DELETE');
-      expect(setup.adapter.lastRequest!.uri.path, '/api/subscriptions/abc');
+      expect(setup.adapter.lastRequest!.uri.path, '/api/subscriptions');
+      expect(setup.adapter.lastRequest!.headers['X-Device-Token'], 'abc');
     });
 
     test('an unknown topic from the server is ignored, not fatal', () async {

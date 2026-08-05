@@ -36,6 +36,12 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   /// Proves to the API that the request came from a build of this app.
   final AppSigner _signer;
 
+  /// Carries the OneSignal user id on the two routes that need it.
+  ///
+  /// Attached per call rather than by an interceptor. An interceptor would put
+  /// it on every request to every route, which is the opposite of the point.
+  static const String _deviceTokenHeader = 'X-Device-Token';
+
   /// Where the attestation token lives. Shared with `AttestService`, which
   /// fills it; this client only reads it.
   final AttestStore attestStore;
@@ -55,18 +61,25 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
     return _lastSignatureTimestamp = now > bumped ? now : bumped;
   }
 
-  /// Signature headers for a GET of [url].
+  /// Signature headers for a bodiless request of [method] to [url].
   ///
   /// [url] is already `path?query` in wire order, which is what the server
   /// rebuilds. A GET has no body, and empty still hashes — the server hashes
   /// empty too, so the field is the digest of no bytes rather than absent.
-  Options _signed(String url) => Options(
-    headers: _signer.headersFor(
-      method: 'GET',
-      requestUri: url,
-      body: Uint8List(0),
-      timestamp: _nextSignatureTimestamp(),
-    ),
+  Options _signed(
+    String url, {
+    String method = 'GET',
+    Map<String, String> extraHeaders = const {},
+  }) => Options(
+    headers: {
+      ..._signer.headersFor(
+        method: method,
+        requestUri: url,
+        body: Uint8List(0),
+        timestamp: _nextSignatureTimestamp(),
+      ),
+      ...extraHeaders,
+    },
   );
 
   /// Signature headers for a POST, plus the exact bytes they cover.
@@ -330,21 +343,32 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   @override
   Future<(ApiError?, ApiEnvelope<Subscription>?)> fetchSubscription(
     String deviceToken,
-  ) {
-    return _getObject(
-      EndpointsEnum.subscriptionByToken.path.buildUrl(
-        pathParams: {'token': deviceToken},
-      ),
-      Subscription.fromMap,
-    );
+  ) async {
+    try {
+      const url = EndpointsEnum.subscriptions;
+      final result = await _dio.get<Object>(
+        url.path,
+        options: _signed(
+          url.path,
+          extraHeaders: {_deviceTokenHeader: deviceToken},
+        ),
+      );
+      return _unwrapObject(result.data, Subscription.fromMap);
+    } on DioException catch (e) {
+      return (ApiError.fromDioException(e), null);
+    }
   }
 
   @override
   Future<(ApiError?, bool?)> unsubscribe(String deviceToken) async {
     try {
+      const url = EndpointsEnum.subscriptions;
       await _dio.delete<Object>(
-        EndpointsEnum.subscriptionByToken.path.buildUrl(
-          pathParams: {'token': deviceToken},
+        url.path,
+        options: _signed(
+          url.path,
+          method: 'DELETE',
+          extraHeaders: {_deviceTokenHeader: deviceToken},
         ),
       );
       return (null, true);

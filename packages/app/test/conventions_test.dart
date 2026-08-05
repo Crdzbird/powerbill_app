@@ -70,7 +70,7 @@ void main() {
     'packages/local_powerbill/lib/src/planner/price_window.dart': 164,
     'packages/powerbill_repository/lib/src/powerbill_repository.dart': 118,
     'packages/powerbill_repository/lib/src/powerbill_usecase.dart': 249,
-    'packages/remote_powerbill/lib/src/client/datasource/powerbill_api_client.dart': 440,
+    'packages/remote_powerbill/lib/src/client/datasource/powerbill_api_client.dart': 464,
     'packages/remote_powerbill/lib/src/client/datasource/powerbill_api_client_datasource.dart': 153,
     'packages/remote_powerbill/lib/src/models/api_error.dart': 154,
     'packages/remote_powerbill/lib/src/models/powerbill.dart': 270,

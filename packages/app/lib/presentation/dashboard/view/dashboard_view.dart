@@ -3,6 +3,7 @@ import 'package:app/presentation/dashboard/view/responsive/responsive_dashboard.
 import 'package:app/presentation/dashboard/widget_builder/date_builder.dart';
 import 'package:app/presentation/dashboard/widgets/date_timer.dart';
 import 'package:app/presentation/router/powerbill_routes.dart';
+import 'package:app/presentation/widgets/glass_app_bar.dart';
 import 'package:app/presentation/widgets/platform_icon_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -15,7 +16,7 @@ class DashboardView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
+      appBar: GlassAppBar(
         leading: PlatformIconButton(
           tooltip: context.l10n.a11yRefresh,
           child: const Icon(Icons.refresh),
@@ -23,14 +24,20 @@ class DashboardView extends StatelessWidget {
               context.read<PowerbillCubit>().fetchPowerbills(refresh: true),
         ),
         centerTitle: true,
-        flexibleSpace: Align(
-          alignment: AlignmentDirectional.bottomCenter,
-          child: DateTimer(
-            onTick: (current) =>
-                context.read<PowerbillCubit>().checkCurrentTariff(current),
-          ),
+        // The clock used to be bottom-aligned in `flexibleSpace`, which put it
+        // against the bar's lower edge. Inside a rounded pane that edge is a
+        // curve, so it now sits under the date as a second title line and the
+        // pair centres together.
+        title: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const DateBuilder(),
+            DateTimer(
+              onTick: (current) =>
+                  context.read<PowerbillCubit>().checkCurrentTariff(current),
+            ),
+          ],
         ),
-        title: const DateBuilder(),
         actions: [
           PlatformIconButton(
             tooltip: context.l10n.history,

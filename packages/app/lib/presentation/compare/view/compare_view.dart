@@ -15,6 +15,9 @@ class CompareView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // Nothing to refract otherwise: the body would stop at the pane's
+      // lower edge and the glass would frost a blank strip.
+      extendBodyBehindAppBar: GlassScope.isActiveIn(context),
       appBar: GlassAppBar(
         centerTitle: true,
         title: Text(
@@ -277,8 +280,7 @@ class _ErrorBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SystemState(
-      // Branch on the code, never the message: a 400 is the caller's fault
-      // and must read as a user error, not as a crash.
+      // A 400 is the caller's fault: branch on the code, never the message.
       message: state.isUserError
           ? context.l10n.badRequest
           : context.l10n.somethingWentWrong,

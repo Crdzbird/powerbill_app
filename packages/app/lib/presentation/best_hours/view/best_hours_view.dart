@@ -20,6 +20,8 @@ class BestHoursView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // Or the body stops at the pane and the glass frosts a blank strip.
+      extendBodyBehindAppBar: GlassScope.isActiveIn(context),
       appBar: GlassAppBar(
         centerTitle: true,
         title: Text(
@@ -155,8 +157,7 @@ class _AlternativeTile extends StatelessWidget {
 class _EmptyBody extends StatelessWidget {
   const _EmptyBody({required this.hasIntervals});
 
-  /// Distinguishes "the day is too short for this load" from "we have no
-  /// prices at all" — different problems, different advice.
+  /// Distinguishes "day too short for this load" from "no prices at all".
   final bool hasIntervals;
 
   @override
@@ -179,8 +180,7 @@ class _ErrorBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SystemState(
-      // Branch on the code, never the message: a 400 is the caller's fault
-      // and must read as a user error, not as a crash.
+      // A 400 is the caller's fault: branch on the code, never the message.
       message: state.isUserError
           ? context.l10n.badRequest
           : context.l10n.somethingWentWrong,

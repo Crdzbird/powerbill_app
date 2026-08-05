@@ -2,9 +2,11 @@ import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/models/extensions/price_extension.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:app/presentation/history/cubit/history_cubit.dart';
+import 'package:app/presentation/history/widgets/history_legend.dart';
 import 'package:app/presentation/history/widgets/month_grid.dart';
 import 'package:app/presentation/router/powerbill_routes.dart';
 import 'package:app/presentation/widgets/adaptive_scroll_view.dart';
+import 'package:app/presentation/widgets/glass_app_bar.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -20,7 +22,7 @@ class HistoryView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
+      appBar: GlassAppBar(
         centerTitle: true,
         title: Text(
           context.l10n.history,
@@ -76,7 +78,7 @@ class _LoadedBody extends StatelessWidget {
               extra: {'localDate': localDate},
             ),
           ),
-          const SliverToBoxAdapter(child: _Legend()),
+          const SliverToBoxAdapter(child: HistoryLegend()),
         ],
         const SliverToBoxAdapter(child: SizedBox(height: 24)),
       ],
@@ -91,8 +93,8 @@ class _MonthHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Month and year in the active locale; a calendar month has no timezone.
-    // `dir` stays untyped — intl exports a colliding TextDirection.
+    // Month and year in the active locale, which has no timezone. `dir` stays
+    // untyped — intl exports a colliding TextDirection.
     final dir = Directionality.of(context);
     final label = DateFormat.yMMMM(
       context.locale.toLanguageTag(),
@@ -143,7 +145,7 @@ class _MonthSummary extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             // Expanded so the metrics share the width rather than claiming
-            // their intrinsic size and overflowing a 390pt phone.
+            // intrinsic size and overflowing a 390pt phone.
             Expanded(
               child: _SummaryMetric(
                 label: context.l10n.monthAverage,
@@ -220,48 +222,6 @@ class _SummaryMetric extends StatelessWidget {
   }
 }
 
-class _Legend extends StatelessWidget {
-  const _Legend();
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-      child: Row(
-        spacing: 8,
-        children: [
-          Text(
-            context.l10n.cheaperLegend,
-            style: context.textTheme.labelSmall?.copyWith(
-              color: context.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          Expanded(
-            child: Container(
-              height: 8,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(4),
-                gradient: LinearGradient(
-                  colors: [
-                    context.colorScheme.primary.withValues(alpha: 0.12),
-                    context.colorScheme.primary.withValues(alpha: 0.67),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          Text(
-            context.l10n.dearerLegend,
-            style: context.textTheme.labelSmall?.copyWith(
-              color: context.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _EmptyBody extends StatelessWidget {
   const _EmptyBody({required this.message});
 
@@ -285,7 +245,7 @@ class _ErrorBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SystemState(
-      // A 400 is the caller's fault: branch on the code, never the message.
+      // A 400 is the caller's fault — branch on the code, not the message.
       message: state.isUserError
           ? context.l10n.badRequest
           : context.l10n.somethingWentWrong,

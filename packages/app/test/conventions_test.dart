@@ -36,7 +36,7 @@ void main() {
     'packages/app/lib/presentation/day_trend/widgets/trend_chart.dart': 192,
     'packages/app/lib/presentation/day_trend/widgets/trend_grid.dart': 104,
     'packages/app/lib/presentation/history/cubit/history_state.dart': 115,
-    'packages/app/lib/presentation/history/view/history_view.dart': 299,
+    'packages/app/lib/presentation/history/view/history_view.dart': 259,
     'packages/app/lib/presentation/history/widgets/month_grid.dart': 208,
     'packages/app/lib/presentation/settings/cubit/onesignal/onesignal_cubit.dart': 174,
     'packages/app/lib/presentation/widgets/fading_edge_scrollview.dart': 314,

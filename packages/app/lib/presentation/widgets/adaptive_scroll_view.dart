@@ -35,18 +35,19 @@ class AdaptiveScrollView extends StatelessWidget {
   Widget build(BuildContext context) {
     final maxWidth =
         _maxContentWidth ?? context.layout.contentMaxWidth ?? double.infinity;
-    // Whatever is covering the bottom of the body, so the last row is not
-    // stranded underneath it. A Scaffold never insets its own body, and it
-    // reports this as zero whenever a bar already reserves its own strip —
-    // so on every screen as it stands today this adds nothing.
+    // Whatever is covering the ends of the body, so the first and last rows
+    // are not stranded under a bar. A Scaffold never insets its own body, and
+    // it reports these as zero whenever a bar already reserves its own strip.
     //
-    // It stops being zero when the shell extends its body behind the frosted
-    // tab bar: Scaffold then hands the bar's height down as exactly this
-    // padding. That is the whole reason content can scroll *under* the glass
-    // without the end of the list being unreachable, and why no screen here
-    // has to know the effect exists.
+    // They stop being zero when the body extends behind a frosted bar:
+    // Scaffold then hands that bar's height down as exactly this padding.
+    // That is the whole reason content can scroll *under* the glass without
+    // either end of the list being unreachable, and why no screen here has to
+    // know the effect exists.
+    final inset = MediaQuery.paddingOf(context);
     final padding = _padding.copyWith(
-      bottom: _padding.bottom + MediaQuery.paddingOf(context).bottom,
+      top: _padding.top + inset.top,
+      bottom: _padding.bottom + inset.bottom,
     );
     return Align(
       alignment: Alignment.topCenter,

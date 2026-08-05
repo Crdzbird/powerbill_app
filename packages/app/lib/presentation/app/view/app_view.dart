@@ -1,3 +1,4 @@
+import 'package:app/background/evening_prefetch_gate.dart';
 import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/app/utils/locale_resolution.dart';
 import 'package:app/presentation/app/utils/platform_scroll_behavior.dart';
@@ -19,24 +20,31 @@ class AppView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      onGenerateTitle: (titleContext) => titleContext.l10n.powerbill,
-      // showPerformanceOverlay: DartEnvs().debug,
-      theme: context.themeModes.$1,
-      darkTheme: context.themeModes.$2,
-      debugShowCheckedModeBanner: DartEnvs().debug,
-      themeMode: context.select<ThemeCubit, ThemeMode>((cubit) => cubit.state),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      localeListResolutionCallback: localeResolution,
-      locale: context.select<LanguageCubit, Locale>((cubit) => cubit.state),
-      scrollBehavior: const PlatformScrollBehavior(),
-      routerConfig: pbRouter,
-      // Inside MaterialApp, so the scope can read the theme it
-      // needs to know which platform this is.
-      builder: (bContext, child) => GlassScope(
-        enabled: bContext.select<GlassCubit, bool>((c) => c.state),
-        child: child ?? const SizedBox.shrink(),
+    // Above the router rather than inside it, so the app keeps one prefetch
+    // timer for its whole life instead of one per screen — and below the
+    // providers, which is what lets it read the repository.
+    return EveningPrefetchGate(
+      child: MaterialApp.router(
+        onGenerateTitle: (titleContext) => titleContext.l10n.powerbill,
+        // showPerformanceOverlay: DartEnvs().debug,
+        theme: context.themeModes.$1,
+        darkTheme: context.themeModes.$2,
+        debugShowCheckedModeBanner: DartEnvs().debug,
+        themeMode: context.select<ThemeCubit, ThemeMode>(
+          (cubit) => cubit.state,
+        ),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        localeListResolutionCallback: localeResolution,
+        locale: context.select<LanguageCubit, Locale>((cubit) => cubit.state),
+        scrollBehavior: const PlatformScrollBehavior(),
+        routerConfig: pbRouter,
+        // Inside MaterialApp, so the scope can read the theme it
+        // needs to know which platform this is.
+        builder: (bContext, child) => GlassScope(
+          enabled: bContext.select<GlassCubit, bool>((c) => c.state),
+          child: child ?? const SizedBox.shrink(),
+        ),
       ),
     );
   }

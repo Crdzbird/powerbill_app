@@ -680,6 +680,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get termsOfService => 'Условия использования';
+
+  @override
+  String get addWidget => 'Виджет на экране «Домой»';
+
+  @override
+  String get addWidgetAction => 'Добавить';
+
+  @override
+  String get addWidgetIosSteps =>
+      'iOS не позволяет приложению добавить свой виджет. Нажмите и удерживайте экран «Домой», коснитесь «Править», затем «Добавить виджет» и выберите PowerBill.';
+
+  @override
+  String get gotIt => 'Понятно';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -1358,4 +1371,17 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get termsOfService => 'Условия использования';
+
+  @override
+  String get addWidget => 'Виджет на экране «Домой»';
+
+  @override
+  String get addWidgetAction => 'Добавить';
+
+  @override
+  String get addWidgetIosSteps =>
+      'iOS не позволяет приложению добавить свой виджет. Нажмите и удерживайте экран «Домой», коснитесь «Править», затем «Добавить виджет» и выберите PowerBill.';
+
+  @override
+  String get gotIt => 'Понятно';
 }

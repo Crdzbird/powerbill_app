@@ -310,5 +310,9 @@
     "analyticsWhy": "Aplikazioaren zein zati hobetzea merezi duen esaten digu. Ez da ezer partekatzen edo saltzen, eta Ezarpenetan iritzia alda dezakezu.",
     "analyticsAllow": "Baimendu",
     "analyticsDecline": "Ez, eskerrik asko",
-    "termsOfService": "Zerbitzu-baldintzak"
+    "termsOfService": "Zerbitzu-baldintzak",
+    "addWidget": "Hasierako pantailako widgeta",
+    "addWidgetAction": "Gehitu",
+    "addWidgetIosSteps": "iOSek ez du uzten aplikazio batek bere widgeta gehitzen. Eutsi sakatuta hasierako pantailari, sakatu Editatu, gero Gehitu widgeta, eta aukeratu PowerBill.",
+    "gotIt": "Ados"
 }

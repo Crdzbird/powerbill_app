@@ -310,5 +310,9 @@
     "analyticsWhy": "Das zeigt uns, welche Teile der App sich zu verbessern lohnen. Nichts davon wird geteilt oder verkauft, und du kannst es jederzeit in den Einstellungen ändern.",
     "analyticsAllow": "Erlauben",
     "analyticsDecline": "Nein, danke",
-    "termsOfService": "Nutzungsbedingungen"
+    "termsOfService": "Nutzungsbedingungen",
+    "addWidget": "Home-Bildschirm-Widget",
+    "addWidgetAction": "Hinzufügen",
+    "addWidgetIosSteps": "iOS erlaubt einer App nicht, ihr eigenes Widget hinzuzufügen. Halte den Home-Bildschirm gedrückt, tippe auf Bearbeiten, dann auf Widget hinzufügen, und wähle PowerBill.",
+    "gotIt": "Verstanden"
 }

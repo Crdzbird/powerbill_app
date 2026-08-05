@@ -369,5 +369,9 @@
     "analyticsWhy": "It tells us which parts of the app are worth improving. Nothing you do here is shared or sold, and you can change your mind in Settings at any time.",
     "analyticsAllow": "Allow",
     "analyticsDecline": "No thanks",
-    "termsOfService": "Terms of Service"
+    "termsOfService": "Terms of Service",
+    "addWidget": "Home screen widget",
+    "addWidgetAction": "Add",
+    "addWidgetIosSteps": "iOS does not let an app add its own widget. Touch and hold the home screen, tap Edit, then Add Widget, and choose PowerBill.",
+    "gotIt": "Got it"
 }

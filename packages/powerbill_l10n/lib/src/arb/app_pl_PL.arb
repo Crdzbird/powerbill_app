@@ -310,5 +310,9 @@
     "analyticsWhy": "To mówi nam, które części aplikacji warto ulepszyć. Nic z tego nie jest udostępniane ani sprzedawane, a zdanie możesz zmienić w Ustawieniach.",
     "analyticsAllow": "Zezwól",
     "analyticsDecline": "Nie, dziękuję",
-    "termsOfService": "Warunki korzystania"
+    "termsOfService": "Warunki korzystania",
+    "addWidget": "Widżet na ekranie głównym",
+    "addWidgetAction": "Dodaj",
+    "addWidgetIosSteps": "iOS nie pozwala aplikacji dodać własnego widżetu. Naciśnij i przytrzymaj ekran główny, dotknij Edytuj, potem Dodaj widżet i wybierz PowerBill.",
+    "gotIt": "Rozumiem"
 }

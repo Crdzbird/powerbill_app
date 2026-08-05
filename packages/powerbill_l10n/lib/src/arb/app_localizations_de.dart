@@ -683,6 +683,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get termsOfService => 'Nutzungsbedingungen';
+
+  @override
+  String get addWidget => 'Home-Bildschirm-Widget';
+
+  @override
+  String get addWidgetAction => 'Hinzufügen';
+
+  @override
+  String get addWidgetIosSteps =>
+      'iOS erlaubt einer App nicht, ihr eigenes Widget hinzuzufügen. Halte den Home-Bildschirm gedrückt, tippe auf Bearbeiten, dann auf Widget hinzufügen, und wähle PowerBill.';
+
+  @override
+  String get gotIt => 'Verstanden';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -1364,4 +1377,17 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get termsOfService => 'Nutzungsbedingungen';
+
+  @override
+  String get addWidget => 'Home-Bildschirm-Widget';
+
+  @override
+  String get addWidgetAction => 'Hinzufügen';
+
+  @override
+  String get addWidgetIosSteps =>
+      'iOS erlaubt einer App nicht, ihr eigenes Widget hinzuzufügen. Halte den Home-Bildschirm gedrückt, tippe auf Bearbeiten, dann auf Widget hinzufügen, und wähle PowerBill.';
+
+  @override
+  String get gotIt => 'Verstanden';
 }

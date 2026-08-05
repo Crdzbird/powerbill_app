@@ -682,6 +682,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get termsOfService => 'Terms of Service';
+
+  @override
+  String get addWidget => 'Home screen widget';
+
+  @override
+  String get addWidgetAction => 'Add';
+
+  @override
+  String get addWidgetIosSteps =>
+      'iOS does not let an app add its own widget. Touch and hold the home screen, tap Edit, then Add Widget, and choose PowerBill.';
+
+  @override
+  String get gotIt => 'Got it';
 }
 
 /// The translations for English (`en_EN`).
@@ -1362,6 +1375,19 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get termsOfService => 'Terms of Service';
+
+  @override
+  String get addWidget => 'Home screen widget';
+
+  @override
+  String get addWidgetAction => 'Add';
+
+  @override
+  String get addWidgetIosSteps =>
+      'iOS does not let an app add its own widget. Touch and hold the home screen, tap Edit, then Add Widget, and choose PowerBill.';
+
+  @override
+  String get gotIt => 'Got it';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -2042,4 +2068,17 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get termsOfService => 'Terms of Service';
+
+  @override
+  String get addWidget => 'Home screen widget';
+
+  @override
+  String get addWidgetAction => 'Add';
+
+  @override
+  String get addWidgetIosSteps =>
+      'iOS does not let an app add its own widget. Touch and hold the home screen, tap Edit, then Add Widget, and choose PowerBill.';
+
+  @override
+  String get gotIt => 'Got it';
 }

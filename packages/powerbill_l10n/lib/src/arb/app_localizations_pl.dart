@@ -679,6 +679,19 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get termsOfService => 'Warunki korzystania';
+
+  @override
+  String get addWidget => 'Widżet na ekranie głównym';
+
+  @override
+  String get addWidgetAction => 'Dodaj';
+
+  @override
+  String get addWidgetIosSteps =>
+      'iOS nie pozwala aplikacji dodać własnego widżetu. Naciśnij i przytrzymaj ekran główny, dotknij Edytuj, potem Dodaj widżet i wybierz PowerBill.';
+
+  @override
+  String get gotIt => 'Rozumiem';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -1356,4 +1369,17 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get termsOfService => 'Warunki korzystania';
+
+  @override
+  String get addWidget => 'Widżet na ekranie głównym';
+
+  @override
+  String get addWidgetAction => 'Dodaj';
+
+  @override
+  String get addWidgetIosSteps =>
+      'iOS nie pozwala aplikacji dodać własnego widżetu. Naciśnij i przytrzymaj ekran główny, dotknij Edytuj, potem Dodaj widżet i wybierz PowerBill.';
+
+  @override
+  String get gotIt => 'Rozumiem';
 }

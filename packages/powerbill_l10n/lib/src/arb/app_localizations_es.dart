@@ -685,6 +685,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get termsOfService => 'Términos del servicio';
+
+  @override
+  String get addWidget => 'Widget en la pantalla de inicio';
+
+  @override
+  String get addWidgetAction => 'Añadir';
+
+  @override
+  String get addWidgetIosSteps =>
+      'iOS no permite que una app añada su propio widget. Mantén pulsada la pantalla de inicio, toca Editar, luego Añadir widget y elige PowerBill.';
+
+  @override
+  String get gotIt => 'Entendido';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -1368,6 +1381,19 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get termsOfService => 'Términos del servicio';
+
+  @override
+  String get addWidget => 'Widget en la pantalla de inicio';
+
+  @override
+  String get addWidgetAction => 'Añadir';
+
+  @override
+  String get addWidgetIosSteps =>
+      'iOS no permite que una app añada su propio widget. Mantén pulsada la pantalla de inicio, toca Editar, luego Añadir widget y elige PowerBill.';
+
+  @override
+  String get gotIt => 'Entendido';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -2051,4 +2077,17 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get termsOfService => 'Términos del servicio';
+
+  @override
+  String get addWidget => 'Widget en la pantalla de inicio';
+
+  @override
+  String get addWidgetAction => 'Añadir';
+
+  @override
+  String get addWidgetIosSteps =>
+      'iOS no permite que una app añada su propio widget. Mantén pulsada la pantalla de inicio, toca Editar, luego Añadir widget y elige PowerBill.';
+
+  @override
+  String get gotIt => 'Entendido';
 }

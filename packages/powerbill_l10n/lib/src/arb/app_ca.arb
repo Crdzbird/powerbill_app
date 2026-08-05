@@ -310,5 +310,9 @@
     "analyticsWhy": "Ens diu quines parts de l'app val la pena millorar. Res d'això es comparteix ni es ven, i pots canviar d'opinió a Configuració quan vulguis.",
     "analyticsAllow": "Permet",
     "analyticsDecline": "No, gràcies",
-    "termsOfService": "Termes del servei"
+    "termsOfService": "Termes del servei",
+    "addWidget": "Widget a la pantalla d'inici",
+    "addWidgetAction": "Afegeix",
+    "addWidgetIosSteps": "iOS no permet que una app afegeixi el seu propi widget. Mantén premuda la pantalla d'inici, toca Edita, després Afegeix widget i tria PowerBill.",
+    "gotIt": "Entesos"
 }

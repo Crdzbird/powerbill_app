@@ -4,6 +4,7 @@ import 'package:app/presentation/settings/cubit/daltonism/widget/daltonism_botto
 import 'package:app/presentation/settings/cubit/daltonism/widget/daltonism_chip.dart';
 import 'package:app/presentation/settings/cubit/font/widget/font_bottomsheet.dart';
 import 'package:app/presentation/settings/cubit/font/widget/font_chip.dart';
+import 'package:app/presentation/settings/widgets/add_widget_tile.dart';
 import 'package:app/presentation/settings/widgets/glass/glass_tile.dart';
 import 'package:app/presentation/settings/widgets/language/language_bottomsheet.dart';
 import 'package:app/presentation/settings/widgets/language/language_chip.dart';
@@ -62,6 +63,7 @@ class AppearanceSection extends StatelessWidget {
         ),
         // Absent off iOS, so it must not leave a gap when it is not there.
         const GlassTile(),
+        const AddWidgetTile(),
       ],
     );
   }

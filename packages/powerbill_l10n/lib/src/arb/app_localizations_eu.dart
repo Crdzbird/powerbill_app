@@ -681,6 +681,19 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get termsOfService => 'Zerbitzu-baldintzak';
+
+  @override
+  String get addWidget => 'Hasierako pantailako widgeta';
+
+  @override
+  String get addWidgetAction => 'Gehitu';
+
+  @override
+  String get addWidgetIosSteps =>
+      'iOSek ez du uzten aplikazio batek bere widgeta gehitzen. Eutsi sakatuta hasierako pantailari, sakatu Editatu, gero Gehitu widgeta, eta aukeratu PowerBill.';
+
+  @override
+  String get gotIt => 'Ados';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -1360,4 +1373,17 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get termsOfService => 'Zerbitzu-baldintzak';
+
+  @override
+  String get addWidget => 'Hasierako pantailako widgeta';
+
+  @override
+  String get addWidgetAction => 'Gehitu';
+
+  @override
+  String get addWidgetIosSteps =>
+      'iOSek ez du uzten aplikazio batek bere widgeta gehitzen. Eutsi sakatuta hasierako pantailari, sakatu Editatu, gero Gehitu widgeta, eta aukeratu PowerBill.';
+
+  @override
+  String get gotIt => 'Ados';
 }

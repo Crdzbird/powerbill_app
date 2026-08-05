@@ -680,6 +680,19 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get termsOfService => 'Умови користування';
+
+  @override
+  String get addWidget => 'Віджет на екрані «Домівка»';
+
+  @override
+  String get addWidgetAction => 'Додати';
+
+  @override
+  String get addWidgetIosSteps =>
+      'iOS не дозволяє застосунку додати власний віджет. Натисніть і утримуйте екран «Домівка», торкніться «Змінити», потім «Додати віджет» і виберіть PowerBill.';
+
+  @override
+  String get gotIt => 'Зрозуміло';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -1358,4 +1371,17 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get termsOfService => 'Умови користування';
+
+  @override
+  String get addWidget => 'Віджет на екрані «Домівка»';
+
+  @override
+  String get addWidgetAction => 'Додати';
+
+  @override
+  String get addWidgetIosSteps =>
+      'iOS не дозволяє застосунку додати власний віджет. Натисніть і утримуйте екран «Домівка», торкніться «Змінити», потім «Додати віджет» і виберіть PowerBill.';
+
+  @override
+  String get gotIt => 'Зрозуміло';
 }

@@ -682,6 +682,19 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get termsOfService => 'Termes del servei';
+
+  @override
+  String get addWidget => 'Widget a la pantalla d\'inici';
+
+  @override
+  String get addWidgetAction => 'Afegeix';
+
+  @override
+  String get addWidgetIosSteps =>
+      'iOS no permet que una app afegeixi el seu propi widget. Mantén premuda la pantalla d\'inici, toca Edita, després Afegeix widget i tria PowerBill.';
+
+  @override
+  String get gotIt => 'Entesos';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -1362,6 +1375,19 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get termsOfService => 'Termes del servei';
+
+  @override
+  String get addWidget => 'Widget a la pantalla d\'inici';
+
+  @override
+  String get addWidgetAction => 'Afegeix';
+
+  @override
+  String get addWidgetIosSteps =>
+      'iOS no permet que una app afegeixi el seu propi widget. Mantén premuda la pantalla d\'inici, toca Edita, després Afegeix widget i tria PowerBill.';
+
+  @override
+  String get gotIt => 'Entesos';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -2045,4 +2071,17 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get termsOfService => 'Termes del servei';
+
+  @override
+  String get addWidget => 'Widget a la pantalla d\'inici';
+
+  @override
+  String get addWidgetAction => 'Afegeix';
+
+  @override
+  String get addWidgetIosSteps =>
+      'iOS no permet que una app afegeixi el seu propi widget. Mantén premuda la pantalla d\'inici, toca Edita, després Afegeix widget i tria PowerBill.';
+
+  @override
+  String get gotIt => 'Entesos';
 }

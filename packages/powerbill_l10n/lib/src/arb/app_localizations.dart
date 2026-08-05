@@ -1312,6 +1312,30 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Terms of Service'**
   String get termsOfService;
+
+  /// No description provided for @addWidget.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Home screen widget'**
+  String get addWidget;
+
+  /// No description provided for @addWidgetAction.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Add'**
+  String get addWidgetAction;
+
+  /// No description provided for @addWidgetIosSteps.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'iOS does not let an app add its own widget. Touch and hold the home screen, tap Edit, then Add Widget, and choose PowerBill.'**
+  String get addWidgetIosSteps;
+
+  /// No description provided for @gotIt.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Got it'**
+  String get gotIt;
 }
 
 class _AppLocalizationsDelegate

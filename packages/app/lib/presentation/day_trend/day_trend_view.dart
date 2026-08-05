@@ -50,19 +50,29 @@ class DayTrendView extends StatelessWidget {
                   flexibleSpace: glassFlexibleSpace(context),
                 ),
                 SliverToBoxAdapter(
-                  child: BlocBuilder<PowerbillCubit, PowerbillState>(
-                    builder: (bContext, state) {
-                      final height = _chartHeight(bContext);
-                      return switch (state) {
-                        PowerbillLoading() ||
-                        PowerbillError() => TrendChart.shimmer(height: height),
-                        PowerbillLoaded() => TrendChart(
-                          height: height,
-                          width: bContext.width,
-                          powerbills: state.powerbills,
-                        ),
-                      };
-                    },
+                  // fl_chart emits no semantics of its own, so to a screen
+                  // reader the chart is a silent gap between the bar and the
+                  // list. Labelled as one image that points at the list
+                  // below, which carries the same numbers in a form that can
+                  // actually be read out hour by hour.
+                  child: Semantics(
+                    label: context.l10n.a11yChart,
+                    image: true,
+                    excludeSemantics: true,
+                    child: BlocBuilder<PowerbillCubit, PowerbillState>(
+                      builder: (bContext, state) {
+                        final height = _chartHeight(bContext);
+                        return switch (state) {
+                          PowerbillLoading() || PowerbillError() =>
+                            TrendChart.shimmer(height: height),
+                          PowerbillLoaded() => TrendChart(
+                            height: height,
+                            width: bContext.width,
+                            powerbills: state.powerbills,
+                          ),
+                        };
+                      },
+                    ),
                   ),
                 ),
               ],

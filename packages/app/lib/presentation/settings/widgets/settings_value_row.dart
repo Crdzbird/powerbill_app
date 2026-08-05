@@ -46,7 +46,7 @@ class SettingsValueRow extends StatelessWidget {
             // than pushing the chevron off the row.
             Flexible(
               child: Align(
-                alignment: Alignment.centerRight,
+                alignment: AlignmentDirectional.centerEnd,
                 child: DefaultTextStyle.merge(
                   style: context.textTheme.bodyMedium?.copyWith(
                     color: context.colorScheme.onSurfaceVariant,
@@ -59,9 +59,15 @@ class SettingsValueRow extends StatelessWidget {
             ),
             if (onTap != null)
               Padding(
-                padding: const EdgeInsets.only(left: PowerbillSpacing.space1),
+                padding: const EdgeInsetsDirectional.only(
+                  start: PowerbillSpacing.space1,
+                ),
+                // Directional, and the glyph too: in Arabic the row reads
+                // right to left, so a chevron pointing right points back the
+                // way the user came.
                 child: Icon(
                   Icons.chevron_right,
+                  textDirection: Directionality.of(context),
                   size: 20,
                   color: context.colorScheme.onSurfaceVariant,
                 ),

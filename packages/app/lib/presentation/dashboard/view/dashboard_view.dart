@@ -17,7 +17,7 @@ class DashboardView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         leading: PlatformIconButton(
-          tooltip: context.l10n.update,
+          tooltip: context.l10n.a11yRefresh,
           child: const Icon(Icons.refresh),
           onPressed: () =>
               context.read<PowerbillCubit>().fetchPowerbills(refresh: true),

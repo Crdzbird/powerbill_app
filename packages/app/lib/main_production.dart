@@ -1,4 +1,3 @@
-
 import 'dart:io';
 import 'package:app/bootstrap.dart';
 import 'package:app/models/adapters/preferences_storage_adapter.dart';

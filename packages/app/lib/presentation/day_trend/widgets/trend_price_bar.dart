@@ -40,9 +40,9 @@ class TrendPriceBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(
-        left: PowerbillSpacing.space6,
-        right: PowerbillSpacing.space4,
+      padding: const EdgeInsetsDirectional.only(
+        start: PowerbillSpacing.space6,
+        end: PowerbillSpacing.space4,
         bottom: PowerbillSpacing.space2,
       ),
       child: ClipRRect(
@@ -65,7 +65,7 @@ class TrendPriceBar extends StatelessWidget {
                 ),
               ),
               FractionallySizedBox(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 // A floor of a few percent, or the cheapest hour of every day
                 // renders as nothing at all.
                 widthFactor: 0.04 + _safeFraction * 0.96,

@@ -43,7 +43,7 @@ class SettingsScreen extends StatelessWidget {
             ),
             SliverToBoxAdapter(
               child: SettingsSection(
-                title: context.l10n.discoverTitle,
+                title: context.l10n.powerbill,
                 children: const [DiscoverTile()],
               ),
             ),

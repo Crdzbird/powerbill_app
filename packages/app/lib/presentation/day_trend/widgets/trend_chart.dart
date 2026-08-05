@@ -74,7 +74,7 @@ class TrendChart extends StatelessWidget {
     return Container(
       width: _width ?? context.width,
       height: _height ?? context.height,
-      margin: const EdgeInsets.fromLTRB(8, 8, 16, 8),
+      margin: const EdgeInsetsDirectional.fromSTEB(8, 8, 16, 8),
       child: _shimmer
           ? LineChart(
               LineChartData(minX: 0, maxX: 1, minY: 0, maxY: 1),

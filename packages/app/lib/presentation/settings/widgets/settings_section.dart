@@ -34,8 +34,8 @@ class SettingsSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.only(
-              left: PowerbillSpacing.space3,
+            padding: const EdgeInsetsDirectional.only(
+              start: PowerbillSpacing.space3,
               bottom: PowerbillSpacing.space2,
             ),
             child: Text(

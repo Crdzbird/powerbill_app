@@ -91,7 +91,9 @@ class _MonthHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Month and year in the active locale. A calendar month has no timezone.
+    // Month and year in the active locale; a calendar month has no timezone.
+    // `dir` stays untyped — intl exports a colliding TextDirection.
+    final dir = Directionality.of(context);
     final label = DateFormat.yMMMM(
       context.locale.toLanguageTag(),
     ).format(DateTime.utc(state.year, state.month));
@@ -103,7 +105,7 @@ class _MonthHeader extends StatelessWidget {
         children: [
           IconButton(
             tooltip: context.l10n.previousMonth,
-            icon: const Icon(Icons.chevron_left),
+            icon: Icon(Icons.chevron_left, textDirection: dir),
             onPressed: context.read<HistoryCubit>().previousMonth,
           ),
           Text(
@@ -114,7 +116,7 @@ class _MonthHeader extends StatelessWidget {
           ),
           IconButton(
             tooltip: context.l10n.nextMonth,
-            icon: const Icon(Icons.chevron_right),
+            icon: Icon(Icons.chevron_right, textDirection: dir),
             onPressed: context.read<HistoryCubit>().nextMonth,
           ),
         ],
@@ -140,8 +142,8 @@ class _MonthSummary extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            // Expanded so the three metrics share the width instead of
-            // claiming their intrinsic size and overflowing a 390pt phone.
+            // Expanded so the metrics share the width rather than claiming
+            // their intrinsic size and overflowing a 390pt phone.
             Expanded(
               child: _SummaryMetric(
                 label: context.l10n.monthAverage,
@@ -179,7 +181,6 @@ class _SummaryMetric extends StatelessWidget {
 
   /// The day this metric refers to, when it names one.
   final String? day;
-
   @override
   Widget build(BuildContext context) {
     final date = day?.asCalendarDate;
@@ -284,8 +285,7 @@ class _ErrorBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SystemState(
-      // Branch on the code, never the message: a 400 is the caller's fault
-      // and must read as a user error, not as a crash.
+      // A 400 is the caller's fault: branch on the code, never the message.
       message: state.isUserError
           ? context.l10n.badRequest
           : context.l10n.somethingWentWrong,

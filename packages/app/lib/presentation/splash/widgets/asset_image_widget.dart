@@ -42,8 +42,8 @@ class AssetImageWidget extends StatelessWidget {
           fit: _fit,
           semanticLabel: _semanticsLabel,
           bundle: DefaultAssetBundle.of(context),
-          errorBuilder:
-              (context, error, stackTrace) => const Icon(Icons.error_outline),
+          errorBuilder: (context, error, stackTrace) =>
+              const Icon(Icons.error_outline),
         ).gradient(gradient: _gradient),
       );
     }
@@ -57,8 +57,8 @@ class AssetImageWidget extends StatelessWidget {
         fit: _fit,
         semanticLabel: _semanticsLabel,
         bundle: context.assetBundle,
-        errorBuilder:
-            (context, error, stackTrace) => const Icon(Icons.error_outline),
+        errorBuilder: (context, error, stackTrace) =>
+            const Icon(Icons.error_outline),
       ),
     );
   }

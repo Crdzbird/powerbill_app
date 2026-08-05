@@ -52,25 +52,25 @@ double verticalInterval() => _hoursBetweenLabels;
 /// widest price so nothing is cut off.
 AxisTitles priceAxis(BuildContext context, double min, double max) =>
     AxisTitles(
-  sideTitles: SideTitles(
-    showTitles: true,
-    reservedSize: 56,
-    // The same step the gridlines use, so every line carries a label and
-    // every label sits on a line.
-    interval: horizontalInterval(min, max),
-    minIncluded: false,
-    maxIncluded: false,
-    getTitlesWidget: (value, meta) => SideTitleWidget(
-      meta: meta,
-      child: Text(
-        context.l10n.cost(value),
-        style: context.textTheme.labelSmall?.copyWith(
-          color: context.colorScheme.onSurfaceVariant,
+      sideTitles: SideTitles(
+        showTitles: true,
+        reservedSize: 56,
+        // The same step the gridlines use, so every line carries a label and
+        // every label sits on a line.
+        interval: horizontalInterval(min, max),
+        minIncluded: false,
+        maxIncluded: false,
+        getTitlesWidget: (value, meta) => SideTitleWidget(
+          meta: meta,
+          child: Text(
+            context.l10n.cost(value),
+            style: context.textTheme.labelSmall?.copyWith(
+              color: context.colorScheme.onSurfaceVariant,
+            ),
+          ),
         ),
       ),
-    ),
-  ),
-);
+    );
 
 /// Times along the bottom.
 AxisTitles timeAxis(BuildContext context) => AxisTitles(

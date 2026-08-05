@@ -14,11 +14,11 @@ class FontChip extends StatelessWidget {
       (cubit) => cubit.state,
     );
     return Text(
-        fontEnum.toIntl(context),
-        style: context.textTheme.bodyMedium?.copyWith(
-          fontWeight: FontWeight.w700,
-          fontFamily: fontEnum.font,
-        ),
-      );
+      fontEnum.toIntl(context),
+      style: context.textTheme.bodyMedium?.copyWith(
+        fontWeight: FontWeight.w700,
+        fontFamily: fontEnum.font,
+      ),
+    );
   }
 }

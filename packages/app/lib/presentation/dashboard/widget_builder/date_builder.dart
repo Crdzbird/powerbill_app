@@ -23,8 +23,7 @@ class DateBuilder extends StatelessWidget {
             // The day the rows themselves declare, not "now" — those differ
             // whenever the user is browsing another day.
             localDate: state.localDate ?? '',
-            onTextTap: () =>
-                bContext.push(PowerbillRoutes.history.path),
+            onTextTap: () => bContext.push(PowerbillRoutes.history.path),
           ),
         };
       },

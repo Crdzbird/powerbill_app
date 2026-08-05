@@ -1,3 +1,4 @@
+import 'package:app/presentation/discover/discover_screen.dart';
 import 'package:app/presentation/legal/privacy_policy_screen.dart';
 import 'package:app/presentation/router/constants_router.dart';
 import 'package:app/presentation/router/powerbill_routes.dart';
@@ -34,6 +35,10 @@ class PowerbillRouter {
           PowerbillRoutes.terms.go(
             parentNavigatorKey: ConstantsRouter.rootNavigatorKey,
             builder: (_, _) => const PrivacyPolicyScreen.terms(),
+          ),
+          PowerbillRoutes.discover.go(
+            parentNavigatorKey: ConstantsRouter.rootNavigatorKey,
+            builder: (_, _) => const DiscoverScreen(),
           ),
         ],
       ),

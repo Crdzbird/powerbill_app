@@ -11,8 +11,7 @@ import 'package:powerbill_repository/powerbill_repository.dart';
 /// `localDate` is a plain `yyyy-MM-dd` string — a calendar day, not an
 /// instant.
 class DayTrendScreen extends StatelessWidget {
-  const DayTrendScreen({super.key, String? localDate})
-    : _localDate = localDate;
+  const DayTrendScreen({super.key, String? localDate}) : _localDate = localDate;
 
   final String? _localDate;
 

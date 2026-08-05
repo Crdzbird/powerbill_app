@@ -1,11 +1,14 @@
 import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/settings/widgets/appearance_section.dart';
+import 'package:app/presentation/settings/widgets/discover_tile.dart';
 import 'package:app/presentation/settings/widgets/environment_tile.dart';
 import 'package:app/presentation/settings/widgets/gdpr/gdpr_builder.dart';
 import 'package:app/presentation/settings/widgets/license_tile.dart';
 import 'package:app/presentation/settings/widgets/notifications_section.dart';
 import 'package:app/presentation/settings/widgets/privacy_policy_tile.dart';
 import 'package:app/presentation/settings/widgets/settings_section.dart';
+import 'package:app/presentation/settings/widgets/support/rate_tile.dart';
+import 'package:app/presentation/settings/widgets/support/report_tile.dart';
 import 'package:app/presentation/settings/widgets/version_tile/builder/version_tile_builder.dart';
 import 'package:app/presentation/widgets/platform_sliver_appbar.dart';
 import 'package:flutter/material.dart';
@@ -38,12 +41,24 @@ class SettingsScreen extends StatelessWidget {
               centerTitle: true,
               stretch: true,
             ),
+            SliverToBoxAdapter(
+              child: SettingsSection(
+                title: context.l10n.discoverTitle,
+                children: const [DiscoverTile()],
+              ),
+            ),
             const SliverToBoxAdapter(child: AppearanceSection()),
             const SliverToBoxAdapter(child: NotificationsSection()),
             SliverToBoxAdapter(
               child: SettingsSection(
                 title: context.l10n.sectionPrivacy,
                 children: const [GdprBuilder()],
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: SettingsSection(
+                title: context.l10n.sectionSupport,
+                children: const [RateTile(), ReportTile()],
               ),
             ),
             SliverToBoxAdapter(

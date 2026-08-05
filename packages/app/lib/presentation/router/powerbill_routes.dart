@@ -47,6 +47,12 @@ abstract final class PowerbillRoutes {
     segment: 'terms',
   );
 
+  /// The tour of what the app can do, opened from Settings.
+  static final PowerbillRoute discover = settings.child(
+    name: 'discover',
+    segment: 'discover',
+  );
+
   static final PowerbillRoute dayTrend = dashboard.child(
     name: 'dayTrend',
     segment: 'day_trend',
@@ -66,6 +72,7 @@ abstract final class PowerbillRoutes {
     settings,
     privacy,
     terms,
+    discover,
     dayTrend,
     history,
   ];

@@ -314,5 +314,153 @@
     "addWidget": "Widget a la pantalla d'inici",
     "addWidgetAction": "Afegeix",
     "addWidgetIosSteps": "iOS no permet que una app afegeixi el seu propi widget. Mantén premuda la pantalla d'inici, toca Edita, després Afegeix widget i tria PowerBill.",
-    "gotIt": "Entesos"
+    "gotIt": "Entesos",
+    "sectionSupport": "Support",
+    "@sectionSupport": {
+        "description": "Heading for the help-and-feedback group in Settings"
+    },
+    "rateApp": "Rate PowerBill",
+    "@rateApp": {
+        "description": "Opens the store review prompt"
+    },
+    "reportProblem": "Report a problem",
+    "@reportProblem": {
+        "description": "Opens an email to the developer"
+    },
+    "reportEmailSubject": "PowerBill — problem report",
+    "@reportEmailSubject": {
+        "description": "Subject line of the report email"
+    },
+    "reportEmailBody": "Describe what happened, and what you expected instead.\n\n———\nThe lines below help identify the build. Please keep them.\n",
+    "@reportEmailBody": {
+        "description": "Body the report email is prefilled with, above the diagnostics"
+    },
+    "reportEmailUnavailable": "No email app is set up on this device.",
+    "@reportEmailUnavailable": {
+        "description": "Shown when no mail client can be opened"
+    },
+    "discoverTitle": "What PowerBill does",
+    "@discoverTitle": {
+        "description": "Title of the feature tour screen"
+    },
+    "discoverSubtitle": "Everything the app can do, in one place.",
+    "@discoverSubtitle": {
+        "description": "Subtitle of the feature tour screen"
+    },
+    "discoverEntry": "Features",
+    "@discoverEntry": {
+        "description": "Settings row that opens the feature tour"
+    },
+    "discoverNowDetail": "The price right now, and whether that is cheap, average or dear for today.",
+    "@discoverNowDetail": {
+        "description": "Feature tour: dashboard"
+    },
+    "discoverForecastDetail": "Every hour of the day as a chart, with the full list underneath.",
+    "@discoverForecastDetail": {
+        "description": "Feature tour: day trend"
+    },
+    "discoverBestHoursDetail": "The cheapest window to run a washing machine, dishwasher or dryer, and what it saves.",
+    "@discoverBestHoursDetail": {
+        "description": "Feature tour: best hours"
+    },
+    "discoverCompareDetail": "The regulated tariff against the wholesale market, side by side.",
+    "@discoverCompareDetail": {
+        "description": "Feature tour: compare"
+    },
+    "discoverHistoryDetail": "Past days and months, so you can see how today compares.",
+    "@discoverHistoryDetail": {
+        "description": "Feature tour: history"
+    },
+    "discoverNotificationsDetail": "Get told when the cheapest hour starts, or when the price climbs above average.",
+    "@discoverNotificationsDetail": {
+        "description": "Feature tour: notifications"
+    },
+    "discoverWidgetDetail": "Today's price on your home screen, without opening the app.",
+    "@discoverWidgetDetail": {
+        "description": "Feature tour: home-screen widget"
+    },
+    "discoverColorVisionDetail": "Recolours the price bands for eight kinds of colour vision, and never uses colour alone.",
+    "@discoverColorVisionDetail": {
+        "description": "Feature tour: colour vision"
+    },
+    "discoverGlassDetail": "Frosted bars that let the prices show through, on iOS.",
+    "@discoverGlassDetail": {
+        "description": "Feature tour: liquid glass"
+    },
+    "discoverHapticsDetail": "Press and hold the price to feel today's band tapped out in Morse.",
+    "@discoverHapticsDetail": {
+        "description": "Feature tour: haptic band cue"
+    },
+    "bandHapticHint": "Hold to feel the band",
+    "@bandHapticHint": {
+        "description": "Accessibility hint on the dashboard price"
+    },
+    "bandHapticMorse": "{band} is {morse} in Morse",
+    "@bandHapticMorse": {
+        "description": "Shown when the device cannot vibrate a custom pattern",
+        "placeholders": {
+            "band": {
+                "type": "String"
+            },
+            "morse": {
+                "type": "String"
+            }
+        }
+    },
+    "bandCheapLetter": "C",
+    "@bandCheapLetter": {
+        "description": "Single letter tapped out for a cheap hour. Use a letter that exists in Morse."
+    },
+    "bandAverageLetter": "A",
+    "@bandAverageLetter": {
+        "description": "Single letter tapped out for an average hour. Use a letter that exists in Morse."
+    },
+    "bandAboveLetter": "H",
+    "@bandAboveLetter": {
+        "description": "Single letter tapped out for an expensive hour. Use a letter that exists in Morse."
+    },
+    "a11yPriceNow": "Current price {price}, {band} for today",
+    "@a11yPriceNow": {
+        "description": "Screen-reader label for the dashboard price",
+        "placeholders": {
+            "price": {
+                "type": "String"
+            },
+            "band": {
+                "type": "String"
+            }
+        }
+    },
+    "a11yBandCheap": "cheap",
+    "@a11yBandCheap": {
+        "description": "Price band, spoken"
+    },
+    "a11yBandAverage": "average",
+    "@a11yBandAverage": {
+        "description": "Price band, spoken"
+    },
+    "a11yBandAbove": "above average",
+    "@a11yBandAbove": {
+        "description": "Price band, spoken"
+    },
+    "a11yChart": "Chart of today's prices by hour. Swipe through the list below for each hour.",
+    "@a11yChart": {
+        "description": "Screen-reader label for the forecast chart"
+    },
+    "a11yRefresh": "Reload today's prices",
+    "@a11yRefresh": {
+        "description": "Screen-reader label for the refresh button"
+    },
+    "bandHapticTitle": "Feel the price",
+    "@bandHapticTitle": {
+        "description": "Name of the haptic band cue in the feature tour"
+    },
+    "bandTopLetter": "T",
+    "@bandTopLetter": {
+        "description": "Single letter tapped out for the dearest hours. Use a letter that exists in Morse."
+    },
+    "a11yBandTop": "the dearest of the day",
+    "@a11yBandTop": {
+        "description": "Price band, spoken"
+    }
 }

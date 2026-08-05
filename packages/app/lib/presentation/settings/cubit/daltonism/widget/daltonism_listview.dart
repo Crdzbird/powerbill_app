@@ -41,10 +41,9 @@ class _DaltonismListViewState extends State<DaltonismListView> {
             widget._daltonismEnum[index].type,
             style: context.textTheme.titleMedium,
           ),
-          trailing:
-              selectedIndex == index
-                  ? const Icon(Icons.check)
-                  : const SizedBox.shrink(),
+          trailing: selectedIndex == index
+              ? const Icon(Icons.check)
+              : const SizedBox.shrink(),
           onTap: () {
             setState(() => selectedIndex = index);
             widget._onBlindnessSelected?.call(widget._daltonismEnum[index]);

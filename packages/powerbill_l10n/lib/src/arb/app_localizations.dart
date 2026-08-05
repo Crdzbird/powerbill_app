@@ -1336,6 +1336,204 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Got it'**
   String get gotIt;
+
+  /// Heading for the help-and-feedback group in Settings
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Support'**
+  String get sectionSupport;
+
+  /// Opens the store review prompt
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Rate PowerBill'**
+  String get rateApp;
+
+  /// Opens an email to the developer
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Report a problem'**
+  String get reportProblem;
+
+  /// Subject line of the report email
+  ///
+  /// In en_EN, this message translates to:
+  /// **'PowerBill — problem report'**
+  String get reportEmailSubject;
+
+  /// Body the report email is prefilled with, above the diagnostics
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Describe what happened, and what you expected instead.\n\n———\nThe lines below help identify the build. Please keep them.\n'**
+  String get reportEmailBody;
+
+  /// Shown when no mail client can be opened
+  ///
+  /// In en_EN, this message translates to:
+  /// **'No email app is set up on this device.'**
+  String get reportEmailUnavailable;
+
+  /// Title of the feature tour screen
+  ///
+  /// In en_EN, this message translates to:
+  /// **'What PowerBill does'**
+  String get discoverTitle;
+
+  /// Subtitle of the feature tour screen
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Everything the app can do, in one place.'**
+  String get discoverSubtitle;
+
+  /// Settings row that opens the feature tour
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Features'**
+  String get discoverEntry;
+
+  /// Feature tour: dashboard
+  ///
+  /// In en_EN, this message translates to:
+  /// **'The price right now, and whether that is cheap, average or dear for today.'**
+  String get discoverNowDetail;
+
+  /// Feature tour: day trend
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Every hour of the day as a chart, with the full list underneath.'**
+  String get discoverForecastDetail;
+
+  /// Feature tour: best hours
+  ///
+  /// In en_EN, this message translates to:
+  /// **'The cheapest window to run a washing machine, dishwasher or dryer, and what it saves.'**
+  String get discoverBestHoursDetail;
+
+  /// Feature tour: compare
+  ///
+  /// In en_EN, this message translates to:
+  /// **'The regulated tariff against the wholesale market, side by side.'**
+  String get discoverCompareDetail;
+
+  /// Feature tour: history
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Past days and months, so you can see how today compares.'**
+  String get discoverHistoryDetail;
+
+  /// Feature tour: notifications
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Get told when the cheapest hour starts, or when the price climbs above average.'**
+  String get discoverNotificationsDetail;
+
+  /// Feature tour: home-screen widget
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Today\'s price on your home screen, without opening the app.'**
+  String get discoverWidgetDetail;
+
+  /// Feature tour: colour vision
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Recolours the price bands for eight kinds of colour vision, and never uses colour alone.'**
+  String get discoverColorVisionDetail;
+
+  /// Feature tour: liquid glass
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Frosted bars that let the prices show through, on iOS.'**
+  String get discoverGlassDetail;
+
+  /// Feature tour: haptic band cue
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Press and hold the price to feel today\'s band tapped out in Morse.'**
+  String get discoverHapticsDetail;
+
+  /// Accessibility hint on the dashboard price
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Hold to feel the band'**
+  String get bandHapticHint;
+
+  /// Shown when the device cannot vibrate a custom pattern
+  ///
+  /// In en_EN, this message translates to:
+  /// **'{band} is {morse} in Morse'**
+  String bandHapticMorse(String band, String morse);
+
+  /// Single letter tapped out for a cheap hour. Use a letter that exists in Morse.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'C'**
+  String get bandCheapLetter;
+
+  /// Single letter tapped out for an average hour. Use a letter that exists in Morse.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'A'**
+  String get bandAverageLetter;
+
+  /// Single letter tapped out for an expensive hour. Use a letter that exists in Morse.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'H'**
+  String get bandAboveLetter;
+
+  /// Screen-reader label for the dashboard price
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Current price {price}, {band} for today'**
+  String a11yPriceNow(String price, String band);
+
+  /// Price band, spoken
+  ///
+  /// In en_EN, this message translates to:
+  /// **'cheap'**
+  String get a11yBandCheap;
+
+  /// Price band, spoken
+  ///
+  /// In en_EN, this message translates to:
+  /// **'average'**
+  String get a11yBandAverage;
+
+  /// Price band, spoken
+  ///
+  /// In en_EN, this message translates to:
+  /// **'above average'**
+  String get a11yBandAbove;
+
+  /// Screen-reader label for the forecast chart
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Chart of today\'s prices by hour. Swipe through the list below for each hour.'**
+  String get a11yChart;
+
+  /// Screen-reader label for the refresh button
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Reload today\'s prices'**
+  String get a11yRefresh;
+
+  /// Name of the haptic band cue in the feature tour
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Feel the price'**
+  String get bandHapticTitle;
+
+  /// Single letter tapped out for the dearest hours. Use a letter that exists in Morse.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'T'**
+  String get bandTopLetter;
+
+  /// Price band, spoken
+  ///
+  /// In en_EN, this message translates to:
+  /// **'the dearest of the day'**
+  String get a11yBandTop;
 }
 
 class _AppLocalizationsDelegate

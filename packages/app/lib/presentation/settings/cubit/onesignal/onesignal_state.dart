@@ -34,7 +34,6 @@ final class OnesignalState extends Equatable {
   /// Whether [topic] is on.
   bool isOn(SubscriptionTopic topic) => topics.contains(topic);
 
-
   /// Whether any topic is on.
   bool get isSubscribed => topics.isNotEmpty;
 

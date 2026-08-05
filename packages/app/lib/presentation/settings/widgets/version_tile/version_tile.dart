@@ -21,29 +21,28 @@ class VersionTile extends StatelessWidget {
         context.l10n.appNameAndVersion(device.version),
         style: context.textTheme.bodyMedium,
       ),
-      onTap:
-          () => showAdaptiveAboutDialog(
-            context: context,
-            applicationName: context.l10n.powerbill,
-            applicationVersion: device.version,
-            applicationIcon: AssetImageWidget(
-              ImageEnum.powerbill,
-              width: context.width * .1,
-              semanticsLabel: context.l10n.powerbill,
-            ),
-            applicationLegalese: context.l10n.authors,
-            children: <Widget>[
-              Text(
-                context.l10n.appNameAndVersion(device.version),
-                style: context.textTheme.labelLarge,
-              ),
-              const SizedBox(height: 20),
-              Text(
-                context.l10n.detailBrief,
-                style: context.textTheme.labelMedium,
-              ),
-            ],
+      onTap: () => showAdaptiveAboutDialog(
+        context: context,
+        applicationName: context.l10n.powerbill,
+        applicationVersion: device.version,
+        applicationIcon: AssetImageWidget(
+          ImageEnum.powerbill,
+          width: context.width * .1,
+          semanticsLabel: context.l10n.powerbill,
+        ),
+        applicationLegalese: context.l10n.authors,
+        children: <Widget>[
+          Text(
+            context.l10n.appNameAndVersion(device.version),
+            style: context.textTheme.labelLarge,
           ),
+          const SizedBox(height: 20),
+          Text(
+            context.l10n.detailBrief,
+            style: context.textTheme.labelMedium,
+          ),
+        ],
+      ),
     );
   }
 }

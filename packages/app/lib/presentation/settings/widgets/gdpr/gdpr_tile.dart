@@ -12,23 +12,20 @@ class GdprTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onLongPress:
-          () => context.showSheet(
-            isScrollControlled: false,
-            KeyEnum.gdprKey.key,
-            child: GdprScreen(gdprCubit: context.read<GdprCubit>()),
-          ),
+      onLongPress: () => context.showSheet(
+        isScrollControlled: false,
+        KeyEnum.gdprKey.key,
+        child: GdprScreen(gdprCubit: context.read<GdprCubit>()),
+      ),
       child: SwitchListTile.adaptive(
         title: Text(context.l10n.gdpr, style: context.textTheme.bodyMedium),
         subtitle: Text(
           context.l10n.dataCollection,
           style: context.textTheme.labelMedium,
         ),
-        onChanged:
-            (value) =>
-                value
-                    ? context.read<GdprCubit>().enableGdpr()
-                    : context.read<GdprCubit>().disableGdpr(),
+        onChanged: (value) => value
+            ? context.read<GdprCubit>().enableGdpr()
+            : context.read<GdprCubit>().disableGdpr(),
         value: context.select<GdprCubit, bool>((cubit) => cubit.state),
         applyCupertinoTheme: context.isApple,
       ),

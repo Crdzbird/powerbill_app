@@ -1,4 +1,6 @@
 import 'package:app/models/extensions/build_context_extension.dart';
+import 'package:app/presentation/dashboard/widgets/band_haptics.dart';
+import 'package:app/presentation/dashboard/widgets/price_spoken.dart';
 import 'package:app/presentation/dashboard/widgets/price_verdict.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_tax.dart';
@@ -9,13 +11,10 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 
 /// What power costs right now, and whether that is good.
 ///
-/// The dashboard used to answer only the first half. It showed two prices at
-/// the same weight and a lightbulb, which left the one question anyone opens
-/// the app with — *should I put the washing on* — for the user to work out by
-/// tapping through to the forecast and reading twenty-four rows.
-///
-/// The app already knew the answer. The band, the day's range and the position
-/// within it were all being computed one screen away.
+/// The dashboard used to answer only the first half: two prices at the same
+/// weight and a lightbulb, leaving the question anyone opens the app with —
+/// *should I put the washing on* — to be worked out from twenty-four rows one
+/// screen away. It already knew the answer; it just was not saying it.
 class PriceHero extends StatelessWidget {
   const PriceHero({
     required this.amount,
@@ -31,56 +30,71 @@ class PriceHero extends StatelessWidget {
   /// The publisher's own label for the interval, rendered verbatim.
   final String period;
 
-  /// Where this hour sits within its day.
+  /// Where this hour sits within its day, and the same as 0 to 1 for the bar.
   final PriceBand band;
-
-  /// The same, as 0 to 1, for the bar.
   final double position;
 
   @override
   Widget build(BuildContext context) {
     final colour = PricePositioning.of(context)(band);
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: PowerbillSpacing.space6,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            '${context.l10n.nowLabel} · $period',
-            style: context.textTheme.labelMedium?.copyWith(
-              color: context.colorScheme.onSurfaceVariant,
-              letterSpacing: 0.6,
-            ),
+    return Semantics(
+      // One announcement, not four stops for one fact — see [spokenPrice].
+      label: spokenPrice(context, amount, band),
+      hint: context.l10n.bandHapticHint,
+      excludeSemantics: true,
+      onLongPress: () => _feel(context),
+      child: GestureDetector(
+        // Long press, not tap: a buzzing tap target would fire every time
+        // someone touched the screen to scroll.
+        onLongPress: () => _feel(context),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: PowerbillSpacing.space6,
           ),
-          const SizedBox(height: PowerbillSpacing.space2),
-          // What you are billed, at the size of the thing the screen is for.
-          // The string carries its own unit and "(incl. tax)", so at display
-          // size it runs past the edge on a narrow phone and in the wordier
-          // locales. Scaled down to fit rather than clipped: a price with its
-          // last digits missing is worse than a slightly smaller one.
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: TextAmountTax.amount(
-              amount: amount,
-              style: context.textTheme.displaySmall?.copyWith(
-                color: colour,
-                fontWeight: FontWeight.w700,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '${context.l10n.nowLabel} · $period',
+                style: context.textTheme.labelMedium?.copyWith(
+                  color: context.colorScheme.onSurfaceVariant,
+                  letterSpacing: 0.6,
+                ),
               ),
-            ),
+              const SizedBox(height: PowerbillSpacing.space2),
+              // The string carries its own unit and "(incl. tax)", so at
+              // display size it runs off a narrow phone in wordier locales.
+              // Scaled rather than clipped: a price missing its last digits
+              // is worse than a smaller one.
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: TextAmountTax.amount(
+                  amount: amount,
+                  style: context.textTheme.displaySmall?.copyWith(
+                    color: colour,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              TextAmountNoTax.amount(
+                amount: amount,
+                style: context.textTheme.labelMedium?.copyWith(
+                  color: context.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: PowerbillSpacing.space4),
+              PriceVerdict(band: band, colour: colour, position: position),
+            ],
           ),
-          TextAmountNoTax.amount(
-            amount: amount,
-            style: context.textTheme.labelMedium?.copyWith(
-              color: context.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: PowerbillSpacing.space4),
-          PriceVerdict(band: band, colour: colour, position: position),
-        ],
+        ),
       ),
     );
   }
+
+  Future<void> _feel(BuildContext context) => BandHaptics.play(
+    band: band,
+    l10n: context.l10n,
+    messenger: ScaffoldMessenger.maybeOf(context),
+  );
 }

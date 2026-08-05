@@ -35,8 +35,7 @@ class DashboardView extends StatelessWidget {
           PlatformIconButton(
             tooltip: context.l10n.history,
             child: const Icon(Icons.calendar_month),
-            onPressed: () =>
-                context.push(PowerbillRoutes.history.path),
+            onPressed: () => context.push(PowerbillRoutes.history.path),
           ),
           PlatformIconButton(
             tooltip: context.l10n.settings,
@@ -44,8 +43,7 @@ class DashboardView extends StatelessWidget {
             // push, not go: settings is a top-level route, so `go` would
             // replace the stack with a single entry and Android's back
             // gesture would exit the app instead of returning here.
-            onPressed: () =>
-                context.push(PowerbillRoutes.settings.path),
+            onPressed: () => context.push(PowerbillRoutes.settings.path),
           ),
         ],
       ),

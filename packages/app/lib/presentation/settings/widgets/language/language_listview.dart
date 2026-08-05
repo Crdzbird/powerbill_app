@@ -50,10 +50,9 @@ class _LanguageListViewWidgetState extends State<LanguageListViewWidget> {
               fontWeight: FontWeight.w700,
             ),
           ),
-          trailing:
-              selectedIndex == index
-                  ? const Icon(Icons.check)
-                  : const SizedBox.shrink(),
+          trailing: selectedIndex == index
+              ? const Icon(Icons.check)
+              : const SizedBox.shrink(),
           onTap: () {
             setState(() => selectedIndex = index);
             widget._onLanguageSelected?.call(widget._languages[index]);

@@ -237,9 +237,7 @@ class _Metric extends StatelessWidget {
                       ? context.textTheme.titleMedium
                       : context.textTheme.bodyMedium)
                   ?.copyWith(
-                    fontWeight: emphasised
-                        ? FontWeight.w700
-                        : FontWeight.w500,
+                    fontWeight: emphasised ? FontWeight.w700 : FontWeight.w500,
                     // Negative wholesale prices are real information, so they
                     // are called out rather than clamped away.
                     color: isNegative ? context.colorScheme.tertiary : null,

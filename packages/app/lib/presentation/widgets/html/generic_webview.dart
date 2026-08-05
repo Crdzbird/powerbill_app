@@ -100,15 +100,15 @@ class _PmcWebViewState extends State<GenericWebView> {
   Widget build(BuildContext context) => SafeArea(
     child: WebViewWidget(
       controller: _controller,
-      gestureRecognizers:
-          <Factory<OneSequenceGestureRecognizer>>{}..add(
-            Factory<VerticalDragGestureRecognizer>(
-              () =>
-                  VerticalDragGestureRecognizer()
-                    ..onDown = (dragDownDetails) =>
-                        unawaited(_reloadIfAtTop(dragDownDetails)),
-            ),
+      gestureRecognizers: <Factory<OneSequenceGestureRecognizer>>{}
+        ..add(
+          Factory<VerticalDragGestureRecognizer>(
+            () =>
+                VerticalDragGestureRecognizer()
+                  ..onDown = (dragDownDetails) =>
+                      unawaited(_reloadIfAtTop(dragDownDetails)),
           ),
+        ),
     ),
   );
 }

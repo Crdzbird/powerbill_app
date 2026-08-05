@@ -20,8 +20,7 @@ class AppView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      onGenerateTitle: (titleContext) =>
-          titleContext.l10n.powerbill,
+      onGenerateTitle: (titleContext) => titleContext.l10n.powerbill,
       // showPerformanceOverlay: DartEnvs().debug,
       theme: context.themeModes.$1,
       darkTheme: context.themeModes.$2,

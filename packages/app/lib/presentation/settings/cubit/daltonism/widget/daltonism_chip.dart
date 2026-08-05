@@ -14,10 +14,10 @@ class DaltonismChip extends StatelessWidget {
       (cubit) => cubit.state,
     );
     return Text(
-        type.toIntl(context),
-        style: context.textTheme.bodyMedium?.copyWith(
-          fontWeight: FontWeight.w600,
-        ),
-      );
+      type.toIntl(context),
+      style: context.textTheme.bodyMedium?.copyWith(
+        fontWeight: FontWeight.w600,
+      ),
+    );
   }
 }

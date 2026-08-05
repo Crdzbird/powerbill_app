@@ -35,8 +35,7 @@ class TrendPriceBar extends StatelessWidget {
   /// `clamp` passes NaN straight through, and a NaN width lays out to nothing
   /// without raising anything — a silently missing bar rather than a crash,
   /// which is the harder kind to notice.
-  double get _safeFraction =>
-      fraction.isNaN ? 0 : fraction.clamp(0.0, 1.0);
+  double get _safeFraction => fraction.isNaN ? 0 : fraction.clamp(0.0, 1.0);
 
   @override
   Widget build(BuildContext context) {

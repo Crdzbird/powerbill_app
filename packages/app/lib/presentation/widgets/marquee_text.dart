@@ -84,10 +84,9 @@ class _MarqueeTextState extends State<MarqueeText> {
   Timer? _pauseTimer;
   Completer<void>? _pauseCompleter;
 
-  double get maxScrollExtent =>
-      _scrollController.hasClients
-          ? _scrollController.position.maxScrollExtent
-          : 0;
+  double get maxScrollExtent => _scrollController.hasClients
+      ? _scrollController.position.maxScrollExtent
+      : 0;
 
   Duration get scrollDuration =>
       Duration(milliseconds: ((maxScrollExtent / widget.speed) * 1000).toInt());

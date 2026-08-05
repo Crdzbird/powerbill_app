@@ -695,6 +695,121 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gotIt => 'Got it';
+
+  @override
+  String get sectionSupport => 'Support';
+
+  @override
+  String get rateApp => 'Rate PowerBill';
+
+  @override
+  String get reportProblem => 'Report a problem';
+
+  @override
+  String get reportEmailSubject => 'PowerBill — problem report';
+
+  @override
+  String get reportEmailBody =>
+      'Describe what happened, and what you expected instead.\n\n———\nThe lines below help identify the build. Please keep them.\n';
+
+  @override
+  String get reportEmailUnavailable => 'No email app is set up on this device.';
+
+  @override
+  String get discoverTitle => 'What PowerBill does';
+
+  @override
+  String get discoverSubtitle => 'Everything the app can do, in one place.';
+
+  @override
+  String get discoverEntry => 'Features';
+
+  @override
+  String get discoverNowDetail =>
+      'The price right now, and whether that is cheap, average or dear for today.';
+
+  @override
+  String get discoverForecastDetail =>
+      'Every hour of the day as a chart, with the full list underneath.';
+
+  @override
+  String get discoverBestHoursDetail =>
+      'The cheapest window to run a washing machine, dishwasher or dryer, and what it saves.';
+
+  @override
+  String get discoverCompareDetail =>
+      'The regulated tariff against the wholesale market, side by side.';
+
+  @override
+  String get discoverHistoryDetail =>
+      'Past days and months, so you can see how today compares.';
+
+  @override
+  String get discoverNotificationsDetail =>
+      'Get told when the cheapest hour starts, or when the price climbs above average.';
+
+  @override
+  String get discoverWidgetDetail =>
+      'Today\'s price on your home screen, without opening the app.';
+
+  @override
+  String get discoverColorVisionDetail =>
+      'Recolours the price bands for eight kinds of colour vision, and never uses colour alone.';
+
+  @override
+  String get discoverGlassDetail =>
+      'Frosted bars that let the prices show through, on iOS.';
+
+  @override
+  String get discoverHapticsDetail =>
+      'Press and hold the price to feel today\'s band tapped out in Morse.';
+
+  @override
+  String get bandHapticHint => 'Hold to feel the band';
+
+  @override
+  String bandHapticMorse(String band, String morse) {
+    return '$band is $morse in Morse';
+  }
+
+  @override
+  String get bandCheapLetter => 'C';
+
+  @override
+  String get bandAverageLetter => 'A';
+
+  @override
+  String get bandAboveLetter => 'H';
+
+  @override
+  String a11yPriceNow(String price, String band) {
+    return 'Current price $price, $band for today';
+  }
+
+  @override
+  String get a11yBandCheap => 'cheap';
+
+  @override
+  String get a11yBandAverage => 'average';
+
+  @override
+  String get a11yBandAbove => 'above average';
+
+  @override
+  String get a11yChart =>
+      'Chart of today\'s prices by hour. Swipe through the list below for each hour.';
+
+  @override
+  String get a11yRefresh => 'Reload today\'s prices';
+
+  @override
+  String get bandHapticTitle => 'Feel the price';
+
+  @override
+  String get bandTopLetter => 'T';
+
+  @override
+  String get a11yBandTop => 'the dearest of the day';
 }
 
 /// The translations for English (`en_EN`).
@@ -1388,6 +1503,121 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get gotIt => 'Got it';
+
+  @override
+  String get sectionSupport => 'Support';
+
+  @override
+  String get rateApp => 'Rate PowerBill';
+
+  @override
+  String get reportProblem => 'Report a problem';
+
+  @override
+  String get reportEmailSubject => 'PowerBill — problem report';
+
+  @override
+  String get reportEmailBody =>
+      'Describe what happened, and what you expected instead.\n\n———\nThe lines below help identify the build. Please keep them.\n';
+
+  @override
+  String get reportEmailUnavailable => 'No email app is set up on this device.';
+
+  @override
+  String get discoverTitle => 'What PowerBill does';
+
+  @override
+  String get discoverSubtitle => 'Everything the app can do, in one place.';
+
+  @override
+  String get discoverEntry => 'Features';
+
+  @override
+  String get discoverNowDetail =>
+      'The price right now, and whether that is cheap, average or dear for today.';
+
+  @override
+  String get discoverForecastDetail =>
+      'Every hour of the day as a chart, with the full list underneath.';
+
+  @override
+  String get discoverBestHoursDetail =>
+      'The cheapest window to run a washing machine, dishwasher or dryer, and what it saves.';
+
+  @override
+  String get discoverCompareDetail =>
+      'The regulated tariff against the wholesale market, side by side.';
+
+  @override
+  String get discoverHistoryDetail =>
+      'Past days and months, so you can see how today compares.';
+
+  @override
+  String get discoverNotificationsDetail =>
+      'Get told when the cheapest hour starts, or when the price climbs above average.';
+
+  @override
+  String get discoverWidgetDetail =>
+      'Today\'s price on your home screen, without opening the app.';
+
+  @override
+  String get discoverColorVisionDetail =>
+      'Recolours the price bands for eight kinds of colour vision, and never uses colour alone.';
+
+  @override
+  String get discoverGlassDetail =>
+      'Frosted bars that let the prices show through, on iOS.';
+
+  @override
+  String get discoverHapticsDetail =>
+      'Press and hold the price to feel today\'s band tapped out in Morse.';
+
+  @override
+  String get bandHapticHint => 'Hold to feel the band';
+
+  @override
+  String bandHapticMorse(String band, String morse) {
+    return '$band is $morse in Morse';
+  }
+
+  @override
+  String get bandCheapLetter => 'C';
+
+  @override
+  String get bandAverageLetter => 'A';
+
+  @override
+  String get bandAboveLetter => 'H';
+
+  @override
+  String a11yPriceNow(String price, String band) {
+    return 'Current price $price, $band for today';
+  }
+
+  @override
+  String get a11yBandCheap => 'cheap';
+
+  @override
+  String get a11yBandAverage => 'average';
+
+  @override
+  String get a11yBandAbove => 'above average';
+
+  @override
+  String get a11yChart =>
+      'Chart of today\'s prices by hour. Swipe through the list below for each hour.';
+
+  @override
+  String get a11yRefresh => 'Reload today\'s prices';
+
+  @override
+  String get bandHapticTitle => 'Feel the price';
+
+  @override
+  String get bandTopLetter => 'T';
+
+  @override
+  String get a11yBandTop => 'the dearest of the day';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -2081,4 +2311,119 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get gotIt => 'Got it';
+
+  @override
+  String get sectionSupport => 'Support';
+
+  @override
+  String get rateApp => 'Rate PowerBill';
+
+  @override
+  String get reportProblem => 'Report a problem';
+
+  @override
+  String get reportEmailSubject => 'PowerBill — problem report';
+
+  @override
+  String get reportEmailBody =>
+      'Describe what happened, and what you expected instead.\n\n———\nThe lines below help identify the build. Please keep them.\n';
+
+  @override
+  String get reportEmailUnavailable => 'No email app is set up on this device.';
+
+  @override
+  String get discoverTitle => 'What PowerBill does';
+
+  @override
+  String get discoverSubtitle => 'Everything the app can do, in one place.';
+
+  @override
+  String get discoverEntry => 'Features';
+
+  @override
+  String get discoverNowDetail =>
+      'The price right now, and whether that is cheap, average or dear for today.';
+
+  @override
+  String get discoverForecastDetail =>
+      'Every hour of the day as a chart, with the full list underneath.';
+
+  @override
+  String get discoverBestHoursDetail =>
+      'The cheapest window to run a washing machine, dishwasher or dryer, and what it saves.';
+
+  @override
+  String get discoverCompareDetail =>
+      'The regulated tariff against the wholesale market, side by side.';
+
+  @override
+  String get discoverHistoryDetail =>
+      'Past days and months, so you can see how today compares.';
+
+  @override
+  String get discoverNotificationsDetail =>
+      'Get told when the cheapest hour starts, or when the price climbs above average.';
+
+  @override
+  String get discoverWidgetDetail =>
+      'Today\'s price on your home screen, without opening the app.';
+
+  @override
+  String get discoverColorVisionDetail =>
+      'Recolours the price bands for eight kinds of colour vision, and never uses colour alone.';
+
+  @override
+  String get discoverGlassDetail =>
+      'Frosted bars that let the prices show through, on iOS.';
+
+  @override
+  String get discoverHapticsDetail =>
+      'Press and hold the price to feel today\'s band tapped out in Morse.';
+
+  @override
+  String get bandHapticHint => 'Hold to feel the band';
+
+  @override
+  String bandHapticMorse(String band, String morse) {
+    return '$band is $morse in Morse';
+  }
+
+  @override
+  String get bandCheapLetter => 'C';
+
+  @override
+  String get bandAverageLetter => 'A';
+
+  @override
+  String get bandAboveLetter => 'H';
+
+  @override
+  String a11yPriceNow(String price, String band) {
+    return 'Current price $price, $band for today';
+  }
+
+  @override
+  String get a11yBandCheap => 'cheap';
+
+  @override
+  String get a11yBandAverage => 'average';
+
+  @override
+  String get a11yBandAbove => 'above average';
+
+  @override
+  String get a11yChart =>
+      'Chart of today\'s prices by hour. Swipe through the list below for each hour.';
+
+  @override
+  String get a11yRefresh => 'Reload today\'s prices';
+
+  @override
+  String get bandHapticTitle => 'Feel the price';
+
+  @override
+  String get bandTopLetter => 'T';
+
+  @override
+  String get a11yBandTop => 'the dearest of the day';
 }

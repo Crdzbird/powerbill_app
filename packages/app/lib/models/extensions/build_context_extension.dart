@@ -63,9 +63,9 @@ extension BuildContextExtension on BuildContext {
 
   AssetBundle get assetBundle => DefaultAssetBundle.of(this);
 
-  bool get isApple =>
-      defaultTargetPlatform == TargetPlatform.iOS ||
-      defaultTargetPlatform == TargetPlatform.macOS;
+  /// Whether this subtree renders Cupertino controls. [AdaptiveDesign] says
+  /// why this reads the theme, and why macOS is no longer included.
+  bool get isApple => AdaptiveDesign.isCupertinoIn(this);
 
   (ThemeData dayMode, ThemeData darkMode) get themeModes => (
     ThemeData(

@@ -3,6 +3,7 @@
 /// that more than one screen needs.
 library;
 
+export 'src/adaptive/adaptive_design.dart';
 export 'src/glass/glass.dart';
 export 'src/glass/glass_blur.dart';
 export 'src/glass/glass_runtime.dart';

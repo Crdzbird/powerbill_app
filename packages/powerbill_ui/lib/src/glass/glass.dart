@@ -1,12 +1,12 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:powerbill_ui/src/glass/glass_blur.dart';
 import 'package:powerbill_ui/src/glass/glass_scope.dart';
 import 'package:powerbill_ui/src/tokens/powerbill_radius.dart';
 
 part 'glass_solid.dart';
 part 'glass_surface.dart';
+part 'glass_tuning.dart';
 
 /// A chrome surface that frosts what is behind it, or renders solid.
 ///
@@ -19,18 +19,20 @@ part 'glass_surface.dart';
 ///
 /// ## What this is and is not
 ///
-/// A backdrop blur with a tint, a sheen and a rim: the look, not Apple's
-/// actual material. There is no refraction and no specular response to
-/// device motion. It is close enough to feel at home on iOS and honest
-/// enough not to pretend otherwise.
+/// Refraction through the edge, a Fresnel rim, a specular highlight and a
+/// little chromatic aberration — the material's behaviour, not just its
+/// colour. What it still is not is Apple's own implementation: there is no
+/// specular response to device motion, because nothing here reads the
+/// gyroscope.
 ///
 /// ## Cost
 ///
-/// `BackdropFilter` is one of the more expensive things to put over scrolling
-/// content, so each surface sits in its own `RepaintBoundary` and the
-/// guidance is at most two on screen at once. When [GlassScope] says no —
-/// wrong platform, not opted in, reduce transparency, high contrast — this
-/// builds a plain surface and no filter is created at all.
+/// This is a fragment shader over whatever is scrolling behind it, which is
+/// among the more expensive things you can put on a screen. Each surface sits
+/// in its own `RepaintBoundary` and the guidance is at most two on screen at
+/// once. When [GlassScope] says no — wrong platform, not opted in, reduce
+/// transparency, high contrast — this builds a plain surface and no shader is
+/// created at all.
 final class Glass extends StatelessWidget {
   const Glass({
     required this.child,
@@ -58,12 +60,16 @@ final class Glass extends StatelessWidget {
   /// Inner padding.
   final EdgeInsetsGeometry? padding;
 
+  /// Renders [GlassSurface] when [GlassScope] allows it and [GlassSolid]
+  /// otherwise. Both are public so a test can assert which material came out
+  /// without naming the renderer behind it — the whole point of this class is
+  /// that the renderer is free to change.
   @override
   Widget build(BuildContext context) {
     if (!GlassScope.isActiveIn(context)) {
-      return _GlassSolid(radius: radius, padding: padding, child: child);
+      return GlassSolid(radius: radius, padding: padding, child: child);
     }
-    return _GlassSurface(
+    return GlassSurface(
       blur: blur,
       brandTint: brandTint,
       radius: radius,

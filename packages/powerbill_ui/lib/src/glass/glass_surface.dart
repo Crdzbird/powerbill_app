@@ -1,27 +1,34 @@
 part of 'glass.dart';
 
-/// The frosted recipe: shadow, clip, blur the backdrop, tint it, then a lit
-/// top edge and a diagonal sheen over the content, with a hairline rim.
+/// The frosted recipe, rendered by `liquid_glass_widgets`.
 ///
-/// The tint comes from the [ColorScheme] rather than a fixed palette. The
-/// app's scheme is corrected for the user's colour vision before it reaches
-/// any widget, and a hardcoded tint would be the one surface on screen
-/// ignoring that.
+/// ## Why a shader and not a BackdropFilter
 ///
-/// The highlight and the sheen are white on purpose: they are light rather
-/// than colour, and a specular reflection has no hue of its own. Neutrals also
-/// happen to be what the colour-vision transforms leave alone — every row of
-/// every simulation matrix sums to one — so white survives the correction.
+/// This used to be a hand-built stack: blur the backdrop, tint it, lay a lit
+/// top edge and a diagonal sheen over the content. It was a decent frosted
+/// pane and it was honest about being one — no refraction, no specular
+/// response, nothing that behaves like a lens. Which is the part that makes
+/// the real material read as glass rather than as a translucent rectangle.
 ///
-/// They go in `foregroundDecoration`, over the content rather than behind it —
-/// a reflection on a pane of glass, not a wash tinting what sits on it.
-final class _GlassSurface extends StatelessWidget {
-  const _GlassSurface({
+/// [GlassContainer] renders the whole pipeline: refraction through a
+/// superellipse edge, a Fresnel rim that brightens at grazing angles, a
+/// specular highlight, and chromatic aberration at the edge where the
+/// backdrop bends. The sheen and rim are no longer drawn by hand because they
+/// fall out of the lighting model.
+///
+/// ## The tint still comes from the scheme
+///
+/// The app's [ColorScheme] is corrected for the user's colour vision before it
+/// reaches any widget, and a hardcoded glass colour would be the one surface
+/// on screen ignoring that.
+final class GlassSurface extends StatelessWidget {
+  const GlassSurface({
     required this.blur,
     required this.brandTint,
     required this.radius,
     required this.padding,
     required this.child,
+    super.key,
   });
 
   final GlassBlur blur;
@@ -33,67 +40,52 @@ final class _GlassSurface extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final corners = BorderRadius.circular(radius);
     final isDark = scheme.brightness == Brightness.dark;
 
-    // Enough tint to keep labels readable over a busy backdrop. Dark themes
-    // need more, because a blurred bright backdrop stays bright and would
-    // otherwise swallow light text.
+    // Enough tint to keep labels readable over a busy backdrop, and no more.
+    //
+    // These were nearly twice as strong when this was a BackdropFilter, where
+    // the tint was the only thing separating a label from whatever was behind
+    // it. The shader refracts and blurs before the tint is applied, so the
+    // same alpha now buys legibility that was already paid for and spends the
+    // transparency the material exists for — the bar went opaque and you could
+    // no longer see the list pass underneath.
     final tint = brandTint
-        ? scheme.primary.withValues(alpha: isDark ? 0.32 : 0.28)
-        : scheme.surface.withValues(alpha: isDark ? 0.62 : 0.55);
+        ? scheme.primary.withValues(alpha: isDark ? 0.20 : 0.16)
+        : scheme.surface.withValues(alpha: isDark ? 0.30 : 0.22);
 
     return RepaintBoundary(
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: corners,
-          // Glass is floating chrome, and something floating casts a shadow.
-          // Without one it reads as a smudge on the content behind it.
-          boxShadow: [
-            BoxShadow(
-              color: scheme.shadow.withValues(alpha: isDark ? 0.32 : 0.12),
-              blurRadius: 12,
-              offset: const Offset(0, 2),
-            ),
-          ],
+      child: GlassContainer(
+        padding: padding,
+        // Premium captures what is behind the surface into a texture and
+        // refracts *that*. Standard approximates it with a shader and no
+        // capture, which on a bar over a scrolling list renders a convincing
+        // pane of glass with nothing behind it — the effect looked opaque, and
+        // the whole point is watching the prices pass underneath.
+        //
+        // Not a performance gamble: widget-level quality means "premium if the
+        // device can take it", and the adaptive scope in [GlassRuntime.wrap]
+        // caps it on hardware that cannot. It is also what the package itself
+        // defaults a bottom bar to, for the same reason — chrome is static, so
+        // the capture is not being redone every frame of a scroll.
+        quality: GlassQuality.premium,
+        // Premium refracts through a captured layer, and it asserts if it
+        // cannot find one. Each surface provisions its own rather than sharing
+        // an ancestor's, which is right for what this widget is: chrome bars
+        // are independent panes over the page, not a group of shapes meant to
+        // blend into one another.
+        useOwnLayer: true,
+        // A superellipse, not a rounded rectangle: it is the curve iOS uses
+        // for its own chrome, and at a bar's radius of zero the two are the
+        // same shape anyway.
+        shape: LiquidRoundedSuperellipse(borderRadius: radius),
+        settings: _tuningFor(
+          blur: blur,
+          tint: tint,
+          shadow: scheme.shadow,
+          isDark: isDark,
         ),
-        child: ClipRRect(
-          borderRadius: corners,
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: blur.sigma, sigmaY: blur.sigma),
-            child: Container(
-              padding: padding,
-              decoration: BoxDecoration(
-                borderRadius: corners,
-                color: tint,
-                border: Border.all(
-                  color: scheme.outlineVariant.withValues(alpha: 0.4),
-                  width: 0.5,
-                ),
-              ),
-              foregroundDecoration: BoxDecoration(
-                borderRadius: corners,
-                border: Border(
-                  top: BorderSide(
-                    color: Colors.white.withValues(
-                      alpha: isDark ? 0.18 : 0.38,
-                    ),
-                  ),
-                ),
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    Colors.white.withValues(alpha: isDark ? 0.14 : 0.30),
-                    const Color(0x00FFFFFF),
-                  ],
-                  stops: const [0, 0.6],
-                ),
-              ),
-              child: child,
-            ),
-          ),
-        ),
+        child: child,
       ),
     );
   }

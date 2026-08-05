@@ -12,6 +12,7 @@ resolution: workspace
 dependencies:
   flutter:
     sdk: flutter
+  liquid_glass_widgets: ^0.29.2
 
 dev_dependencies:
   # Test-only: the WCAG module verifies the price colours stay legible

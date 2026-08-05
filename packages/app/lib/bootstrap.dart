@@ -6,6 +6,7 @@ import 'package:bloc/bloc.dart';
 import 'package:dart_envs/dart_envs.dart';
 import 'package:flutter/widgets.dart';
 import 'package:local_home_widget/local_home_widget.dart';
+import 'package:powerbill_ui/powerbill_ui.dart';
 
 class AppBlocObserver extends BlocObserver {
   const AppBlocObserver();
@@ -39,5 +40,9 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
   // later, when the home-screen widget's day has run out and there is no app
   // running to ask.
   await registerWidgetCallback(refreshWidgetInBackground);
-  runApp(await builder());
+  // Before the first frame, because the alternative is a white flash the
+  // first time a glass bar appears while its shaders compile. Never throws —
+  // a device that cannot compile them loses the effect, not the app.
+  await GlassRuntime.initialize();
+  runApp(GlassRuntime.wrap(child: await builder()));
 }

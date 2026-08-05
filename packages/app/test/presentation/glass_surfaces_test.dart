@@ -66,7 +66,7 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.byType(BackdropFilter), findsOneWidget);
+    expect(find.byType(GlassSurface), findsOneWidget);
   });
 
   testWidgets('and drops it when the material is off', (tester) async {
@@ -75,7 +75,7 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.byType(BackdropFilter), findsNothing);
+    expect(find.byType(GlassSurface), findsNothing);
   });
 
   testWidgets('a bar clears its own background so glass shows', (
@@ -101,7 +101,7 @@ void main() {
     final bar = tester.widget<AppBar>(find.byType(AppBar));
     expect(bar.backgroundColor, Colors.transparent);
     expect(bar.surfaceTintColor, Colors.transparent);
-    expect(find.byType(BackdropFilter), findsOneWidget);
+    expect(find.byType(GlassSurface), findsOneWidget);
   });
 
   testWidgets('and keeps it when the material is off', (tester) async {
@@ -126,7 +126,7 @@ void main() {
     final bar = tester.widget<AppBar>(find.byType(AppBar));
     expect(bar.backgroundColor, isNull);
     expect(bar.surfaceTintColor, isNull);
-    expect(find.byType(BackdropFilter), findsNothing);
+    expect(find.byType(GlassSurface), findsNothing);
   });
 
   // AppBar derives the status-bar icon colour from its own background, and a

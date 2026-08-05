@@ -5,6 +5,7 @@ library;
 
 export 'src/glass/glass.dart';
 export 'src/glass/glass_blur.dart';
+export 'src/glass/glass_runtime.dart';
 export 'src/glass/glass_scope.dart';
 export 'src/layout/powerbill_breakpoint.dart';
 export 'src/layout/powerbill_layout.dart';

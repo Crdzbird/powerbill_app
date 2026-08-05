@@ -4,11 +4,12 @@ part of 'glass.dart';
 ///
 /// Deliberately the same shape and padding as the glass one, so turning the
 /// setting off changes the material and nothing about the layout.
-final class _GlassSolid extends StatelessWidget {
-  const _GlassSolid({
+final class GlassSolid extends StatelessWidget {
+  const GlassSolid({
     required this.radius,
     required this.padding,
     required this.child,
+    super.key,
   });
 
   final double radius;

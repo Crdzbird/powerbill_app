@@ -4,7 +4,6 @@ library;
 import 'package:app/presentation/powerbill_tabholder/widget/powerbill_nav_bar.dart';
 import 'package:app/presentation/settings/cubit/glass/glass_cubit.dart';
 import 'package:app/presentation/settings/widgets/glass/glass_tile.dart';
-import 'package:app/presentation/settings/widgets/settings_segmented.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -71,7 +70,7 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.byType(BackdropFilter), findsOneWidget);
+      expect(find.byType(Glass), findsOneWidget);
       final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
       expect(
         bar.backgroundColor,
@@ -89,7 +88,6 @@ void main() {
         );
         await tester.pump();
 
-        expect(find.byType(BackdropFilter), findsNothing);
         expect(find.byType(Glass), findsNothing);
         final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
         expect(bar.backgroundColor, isNull, reason: 'glassOn: $glassOn');
@@ -118,12 +116,11 @@ void main() {
       await tester.pumpWidget(tileHost(platform: TargetPlatform.iOS));
       await tester.pump();
 
-      expect(find.byType(SettingsSegmented), findsOneWidget);
-      // Both materials are named. The old switch said "Translucent bars" and
-      // left the alternative unnamed, which is fine for on/off and wrong for
-      // a choice between two things.
-      expect(find.text('Standard'), findsOneWidget);
+      expect(find.byType(SwitchListTile), findsOneWidget);
       expect(find.text('Liquid Glass'), findsOneWidget);
+      // "Standard" was the other half of the segmented control this replaced.
+      // Naming the absence of the effect gave a plain iOS app a brand name.
+      expect(find.text('Standard'), findsNothing);
     });
 
     testWidgets('is absent everywhere else', (tester) async {
@@ -137,11 +134,7 @@ void main() {
         await tester.pumpWidget(tileHost(platform: platform));
         await tester.pump();
 
-        expect(
-          find.byType(SettingsSegmented),
-          findsNothing,
-          reason: '$platform',
-        );
+        expect(find.byType(SwitchListTile), findsNothing, reason: '$platform');
       }
     });
 
@@ -152,7 +145,7 @@ void main() {
       );
       await tester.pump();
 
-      await tester.tap(find.text('Liquid Glass'));
+      await tester.tap(find.byType(SwitchListTile));
       await tester.pumpAndSettle();
 
       expect(
@@ -160,9 +153,9 @@ void main() {
         isTrue,
       );
 
-      // And back, which a segmented control has to support explicitly — a
-      // switch got the return trip for free.
-      await tester.tap(find.text('Standard'));
+      // And back off again, which is the return trip a switch gets for free
+      // and a segmented control had to be wired for explicitly.
+      await tester.tap(find.byType(SwitchListTile));
       await tester.pumpAndSettle();
 
       expect(

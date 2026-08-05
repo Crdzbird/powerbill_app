@@ -813,6 +813,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get a11yBandTop => 'the dearest of the day';
+
+  @override
+  String get romania => 'Rumanía';
+
+  @override
+  String get saudiArabia => 'Arabia Saudí';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -1624,6 +1630,12 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get a11yBandTop => 'the dearest of the day';
+
+  @override
+  String get romania => 'Rumanía';
+
+  @override
+  String get saudiArabia => 'Arabia Saudí';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -2435,4 +2447,10 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get a11yBandTop => 'the dearest of the day';
+
+  @override
+  String get romania => 'Rumanía';
+
+  @override
+  String get saudiArabia => 'Arabia Saudí';
 }

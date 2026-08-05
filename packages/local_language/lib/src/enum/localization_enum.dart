@@ -49,7 +49,9 @@ enum LocalizationEnum {
   valencian(('ca_ES_valencia', '🇪🇸')),
   unitedKingdom(('en_GB', '🇬🇧')),
   polish(('pl_PL', '🇵🇱')),
-  ukrainian(('uk_UA', '🇺🇦'));
+  ukrainian(('uk_UA', '🇺🇦')),
+  romania(('ro_RO', '🇷🇴')),
+  saudiArabia(('ar_SA', '🇸🇦'));
 
   const LocalizationEnum(this.locale);
 

@@ -53,6 +53,8 @@ extension LocalizationEnumExtension on LocalizationEnum {
     LocalizationEnum.unitedKingdom => context.l10n.unitedKingdom,
     LocalizationEnum.polish => context.l10n.polish,
     LocalizationEnum.ukrainian => context.l10n.ukrainian,
+    LocalizationEnum.romania => context.l10n.romania,
+    LocalizationEnum.saudiArabia => context.l10n.saudiArabia,
   };
 
   (String flag, String locale) flagWithIntl(BuildContext context) => (

@@ -810,6 +810,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get a11yBandTop => 'the dearest of the day';
+
+  @override
+  String get romania => 'Romania';
+
+  @override
+  String get saudiArabia => 'Saudi Arabia';
 }
 
 /// The translations for English (`en_EN`).
@@ -1618,6 +1624,12 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get a11yBandTop => 'the dearest of the day';
+
+  @override
+  String get romania => 'Romania';
+
+  @override
+  String get saudiArabia => 'Saudi Arabia';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -2426,4 +2438,10 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get a11yBandTop => 'the dearest of the day';
+
+  @override
+  String get romania => 'Romania';
+
+  @override
+  String get saudiArabia => 'Saudi Arabia';
 }

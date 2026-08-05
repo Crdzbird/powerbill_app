@@ -811,6 +811,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get a11yBandTop => 'the dearest of the day';
+
+  @override
+  String get romania => 'Rumänien';
+
+  @override
+  String get saudiArabia => 'Saudi-Arabien';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -1620,4 +1626,10 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get a11yBandTop => 'the dearest of the day';
+
+  @override
+  String get romania => 'Rumänien';
+
+  @override
+  String get saudiArabia => 'Saudi-Arabien';
 }

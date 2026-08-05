@@ -807,6 +807,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get a11yBandTop => 'the dearest of the day';
+
+  @override
+  String get romania => 'Rumunia';
+
+  @override
+  String get saudiArabia => 'Arabia Saudyjska';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -1612,4 +1618,10 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get a11yBandTop => 'the dearest of the day';
+
+  @override
+  String get romania => 'Rumunia';
+
+  @override
+  String get saudiArabia => 'Arabia Saudyjska';
 }

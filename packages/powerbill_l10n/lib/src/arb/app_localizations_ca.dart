@@ -810,6 +810,12 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get a11yBandTop => 'the dearest of the day';
+
+  @override
+  String get romania => 'Romania';
+
+  @override
+  String get saudiArabia => 'Aràbia Saudita';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -1618,6 +1624,12 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get a11yBandTop => 'the dearest of the day';
+
+  @override
+  String get romania => 'Romania';
+
+  @override
+  String get saudiArabia => 'Aràbia Saudita';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -2429,4 +2441,10 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get a11yBandTop => 'the dearest of the day';
+
+  @override
+  String get romania => 'Romania';
+
+  @override
+  String get saudiArabia => 'Aràbia Saudita';
 }

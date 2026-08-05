@@ -521,5 +521,13 @@
     "a11yBandTop": "the dearest of the day",
     "@a11yBandTop": {
         "description": "Price band, spoken"
+    },
+    "romania": "Romania",
+    "@romania": {
+        "description": "Country name for the Romanian locale"
+    },
+    "saudiArabia": "Saudi Arabia",
+    "@saudiArabia": {
+        "description": "Country name for the Arabic locale"
     }
 }

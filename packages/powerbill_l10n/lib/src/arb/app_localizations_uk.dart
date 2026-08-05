@@ -808,6 +808,12 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get a11yBandTop => 'the dearest of the day';
+
+  @override
+  String get romania => 'Румунія';
+
+  @override
+  String get saudiArabia => 'Саудівська Аравія';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -1614,4 +1620,10 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get a11yBandTop => 'the dearest of the day';
+
+  @override
+  String get romania => 'Румунія';
+
+  @override
+  String get saudiArabia => 'Саудівська Аравія';
 }

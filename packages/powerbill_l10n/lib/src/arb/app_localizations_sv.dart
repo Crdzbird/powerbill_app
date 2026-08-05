@@ -1,0 +1,1639 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Swedish (`sv`).
+class AppLocalizationsSv extends AppLocalizations {
+  AppLocalizationsSv([String locale = 'sv']) : super(locale);
+
+  @override
+  String get powerbill => 'PowerBill';
+
+  @override
+  String today(DateTime today) {
+    final intl.DateFormat todayDateFormat = intl.DateFormat(
+      'd/MM/yyyy',
+      localeName,
+    );
+    final String todayString = todayDateFormat.format(today);
+
+    return '$todayString';
+  }
+
+  @override
+  String dayWithTime(DateTime today) {
+    final intl.DateFormat todayDateFormat = intl.DateFormat(
+      'h:mm:ss a',
+      localeName,
+    );
+    final String todayString = todayDateFormat.format(today);
+
+    return '$todayString';
+  }
+
+  @override
+  String costWithTax(String cost, String currency) {
+    return '$cost $currency (inkl. moms)';
+  }
+
+  @override
+  String costWithTaxExempt(String cost, String currency) {
+    return '$cost $currency (exkl. moms)';
+  }
+
+  @override
+  String from(DateTime from, DateTime to) {
+    final intl.DateFormat fromDateFormat = intl.DateFormat(
+      'h:mm a',
+      localeName,
+    );
+    final String fromString = fromDateFormat.format(from);
+    final intl.DateFormat toDateFormat = intl.DateFormat('h:mm a', localeName);
+    final String toString = toDateFormat.format(to);
+
+    return 'från $fromString till $toString';
+  }
+
+  @override
+  String zero(String currency) {
+    return '0,0000 $currency';
+  }
+
+  @override
+  String get settings => 'Inställningar';
+
+  @override
+  String get openSourceLicenses => 'Licenser för öppen källkod';
+
+  @override
+  String appNameAndVersion(String version) {
+    return 'PowerBill v$version';
+  }
+
+  @override
+  String get authors => '© 2025 PowerBill. Med ensamrätt.';
+
+  @override
+  String get detailBrief =>
+      'PowerBill är ett kraftfullt verktyg för att följa och analysera din elförbrukning. Det visar dina förbrukningsmönster i detalj och hjälper dig att fatta välgrundade beslut.';
+
+  @override
+  String get language => 'Språk';
+
+  @override
+  String get ukrainian => 'Ukraina';
+
+  @override
+  String get polish => 'Polen';
+
+  @override
+  String get unitedKingdom => 'Storbritannien';
+
+  @override
+  String get valencian => 'Valencianska';
+
+  @override
+  String get catalan => 'Katalanska';
+
+  @override
+  String get asturian => 'Asturiska';
+
+  @override
+  String get basque => 'Baskiska';
+
+  @override
+  String get galician => 'Galiciska';
+
+  @override
+  String get usa => 'USA';
+
+  @override
+  String get italy => 'Italien';
+
+  @override
+  String get spain => 'Spanien';
+
+  @override
+  String get germany => 'Tyskland';
+
+  @override
+  String get france => 'Frankrike';
+
+  @override
+  String get portugal => 'Portugal';
+
+  @override
+  String get russia => 'Ryssland';
+
+  @override
+  String get japan => 'Japan';
+
+  @override
+  String get china => 'Kina';
+
+  @override
+  String get korea => 'Korea';
+
+  @override
+  String get india => 'Indien';
+
+  @override
+  String get brazil => 'Brasilien';
+
+  @override
+  String get mexico => 'Mexiko';
+
+  @override
+  String get argentina => 'Argentina';
+
+  @override
+  String get chile => 'Chile';
+
+  @override
+  String get colombia => 'Colombia';
+
+  @override
+  String get peru => 'Peru';
+
+  @override
+  String get venezuela => 'Venezuela';
+
+  @override
+  String get ecuador => 'Ecuador';
+
+  @override
+  String get bolivia => 'Bolivia';
+
+  @override
+  String get paraguay => 'Paraguay';
+
+  @override
+  String get uruguay => 'Uruguay';
+
+  @override
+  String get costaRica => 'Costa Rica';
+
+  @override
+  String get panama => 'Panama';
+
+  @override
+  String get nicaragua => 'Nicaragua';
+
+  @override
+  String get honduras => 'Honduras';
+
+  @override
+  String get elSalvador => 'El Salvador';
+
+  @override
+  String get guatemala => 'Guatemala';
+
+  @override
+  String get belize => 'Belize';
+
+  @override
+  String get cuba => 'Kuba';
+
+  @override
+  String get dominicanRepublic => 'Dom. rep.';
+
+  @override
+  String get puertoRico => 'P. Rico';
+
+  @override
+  String get haiti => 'Haiti';
+
+  @override
+  String get jamaica => 'Jamaica';
+
+  @override
+  String get bahamas => 'Bahamas';
+
+  @override
+  String get barbados => 'Barbados';
+
+  @override
+  String get trinidadAndTobago => 'Tr. o. Tob.';
+
+  @override
+  String get guyana => 'Guyana';
+
+  @override
+  String get suriname => 'Surinam';
+
+  @override
+  String get sweden => 'Sverige';
+
+  @override
+  String get norway => 'Norge';
+
+  @override
+  String get denmark => 'Danmark';
+
+  @override
+  String get finland => 'Finland';
+
+  @override
+  String get iceland => 'Island';
+
+  @override
+  String get turkey => 'Turkiet';
+
+  @override
+  String get belgium => 'Belgien';
+
+  @override
+  String get switzerland => 'Schweiz';
+
+  @override
+  String get poland => 'Polen';
+
+  @override
+  String get canada => 'Kanada';
+
+  @override
+  String get thailand => 'Thailand';
+
+  @override
+  String get vietnam => 'Vietnam';
+
+  @override
+  String get southKorea => 'Sydkorea';
+
+  @override
+  String get taiwan => 'Taiwan';
+
+  @override
+  String get indonesia => 'Indonesien';
+
+  @override
+  String get netherlands => 'Nederländerna';
+
+  @override
+  String get changeLanguage => 'Byt språk';
+
+  @override
+  String get selectLanguage => 'Välj språk';
+
+  @override
+  String get theme => 'Tema';
+
+  @override
+  String get changeTheme => 'Byt tema';
+
+  @override
+  String get selectTheme => 'Välj tema';
+
+  @override
+  String get font => 'Typsnitt';
+
+  @override
+  String get changeFont => 'Byt typsnitt';
+
+  @override
+  String get selectFont => 'Välj typsnitt';
+
+  @override
+  String get colorBlindness => 'Färgseende';
+
+  @override
+  String get selectColorBlindness => 'Välj läge för färgblindhet';
+
+  @override
+  String get changeColorBlindness => 'Byt läge för färgblindhet';
+
+  @override
+  String get color => 'Färg';
+
+  @override
+  String get changeColor => 'Byt färg';
+
+  @override
+  String get selectColor => 'Välj färg';
+
+  @override
+  String get none => 'Ingen';
+
+  @override
+  String get protanopia => 'Protanopi';
+
+  @override
+  String get deuteranopia => 'Deuteranopi';
+
+  @override
+  String get tritanopia => 'Tritanopi';
+
+  @override
+  String get achromatopsia => 'Akromatopsi';
+
+  @override
+  String get achromatomaly => 'Akromatomali';
+
+  @override
+  String get tritanomaly => 'Tritanomali';
+
+  @override
+  String get deuteranomaly => 'Deuteranomali';
+
+  @override
+  String get protanomaly => 'Protanomali';
+
+  @override
+  String get kansas => 'Kansas';
+
+  @override
+  String get polar => 'Polar';
+
+  @override
+  String get segoeUI => 'Segoe UI';
+
+  @override
+  String get roboto => 'Roboto';
+
+  @override
+  String get dynamicNotification => 'Dynamiska aviseringar';
+
+  @override
+  String get descriptionDynamicNotification =>
+      'Slå på dynamiska aviseringar för att i realtid få veta när priset stiger eller sjunker. Håll dig uppdaterad och använd elen smartare.';
+
+  @override
+  String get lowestFareNotification => 'Billigaste timmen';
+
+  @override
+  String get descriptionLowestFareNotification =>
+      'När dygnets billigaste timme börjar.';
+
+  @override
+  String get aboveAvgNotification => 'Pris över snittet';
+
+  @override
+  String get descriptionAboveAvgNotification =>
+      'När priset stiger över dagens snitt.';
+
+  @override
+  String get notificationsUnavailable =>
+      'Det gick inte att nå aviseringsinställningarna. Vi försöker igen nästa gång du öppnar den här skärmen.';
+
+  @override
+  String get peakTime => 'Topptid';
+
+  @override
+  String get detailPeakTime => 'Priset är högre än snittet.';
+
+  @override
+  String get gdpr => 'GDPR';
+
+  @override
+  String get dataCollection => 'Insamling och användning av data';
+
+  @override
+  String get accept => 'Godkänn';
+
+  @override
+  String get decline => 'Avböj';
+
+  @override
+  String get update => 'Uppdatera';
+
+  @override
+  String chartTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat('H:mm', localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get energyConsumptionForecast => 'Prognos för elförbrukning';
+
+  @override
+  String get chronologicalPrice => 'Pris per timme';
+
+  @override
+  String get history => 'Historik';
+
+  @override
+  String get historySubtitle =>
+      'Bläddra bland tidigare dagar. Tryck på en för hela uppdelningen.';
+
+  @override
+  String get monthAverage => 'Månadssnitt';
+
+  @override
+  String get cheapestDay => 'Billigaste dagen';
+
+  @override
+  String get dearestDay => 'Dyraste dagen';
+
+  @override
+  String get noHistoryForMonth =>
+      'Inga priser publicerade för den här månaden.';
+
+  @override
+  String get previousMonth => 'Föregående månad';
+
+  @override
+  String get nextMonth => 'Nästa månad';
+
+  @override
+  String get todayBadge => 'I dag';
+
+  @override
+  String get cheaperLegend => 'Billigare';
+
+  @override
+  String get dearerLegend => 'Dyrare';
+
+  @override
+  String get bestHours => 'Bästa timmarna';
+
+  @override
+  String get bestHoursSubtitle => 'Billigaste tiden att köra den';
+
+  @override
+  String get compareSources => 'Jämför';
+
+  @override
+  String get compareSourcesSubtitle => 'Reglerat pris mot spotmarknaden';
+
+  @override
+  String get washingMachine => 'Tvättmaskin';
+
+  @override
+  String get dishwasher => 'Diskmaskin';
+
+  @override
+  String get tumbleDryer => 'Torktumlare';
+
+  @override
+  String get waterHeater => 'Varmvattenberedare';
+
+  @override
+  String get electricCar => 'Elbil';
+
+  @override
+  String recommendedSlot(String start) {
+    return 'Starta $start';
+  }
+
+  @override
+  String slotRange(String start, String end) {
+    return '$start till $end';
+  }
+
+  @override
+  String durationHours(String hours) {
+    return '$hours tim';
+  }
+
+  @override
+  String estimatedCost(String cost) {
+    return 'Cirka $cost EUR';
+  }
+
+  @override
+  String assumesPower(String watts) {
+    return 'Uppskattning, utifrån cirka $watts W';
+  }
+
+  @override
+  String savingVersusWorst(String amount) {
+    return 'Sparar cirka $amount EUR jämfört med det dyraste passet';
+  }
+
+  @override
+  String get otherGoodSlots => 'Andra bra tider';
+
+  @override
+  String get tomorrowBadge => 'I morgon';
+
+  @override
+  String get paidToUse => 'Priset går under noll i det här passet';
+
+  @override
+  String get noWindowAvailable =>
+      'Det finns inte tillräckligt många publicerade timmar kvar i dag för det här. Testa ett kortare program, eller återkom när morgondagens priser kommit.';
+
+  @override
+  String get noPricesYet =>
+      'Inga priser sparade än. Anslut igen och uppdatera.';
+
+  @override
+  String get averagePriceLabel => 'Snitt';
+
+  @override
+  String get cheapestLabel => 'Billigast';
+
+  @override
+  String get dearestLabel => 'Dyrast';
+
+  @override
+  String intervalsPublished(int count) {
+    return '$count intervall';
+  }
+
+  @override
+  String get regulatedTariff => 'Reglerat';
+
+  @override
+  String get wholesaleMarket => 'Spotmarknad';
+
+  @override
+  String get defaultSourceBadge => 'Standard';
+
+  @override
+  String get noDataPublished => 'Inget publicerat för den här dagen';
+
+  @override
+  String get compareExplainer =>
+      'Det reglerade priset (PVPC) är vad de flesta hushåll betalar. Spotmarknaden är vad producenterna får: den rör sig mer och kan gå under noll när solkraften producerar mycket.';
+
+  @override
+  String get retry => 'Försök igen';
+
+  @override
+  String get badRequest => 'Förfrågan var inte giltig.';
+
+  @override
+  String get somethingWentWrong => 'Kunde inte nå pristjänsten.';
+
+  @override
+  String cost(double cost) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.currency(
+      locale: localeName,
+      decimalDigits: 2,
+      name: 'EUR',
+      symbol: '€',
+      customPattern: '¤#0.00',
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return '$costString';
+  }
+
+  @override
+  String get light => 'Ljust';
+
+  @override
+  String get dark => 'Mörkt';
+
+  @override
+  String get system => 'System';
+
+  @override
+  String get liquidGlass => 'Liquid Glass';
+
+  @override
+  String get descriptionLiquidGlass =>
+      'Gör fält och paneler frostade så att det bakom skiner igenom. Blir solitt igen med Minska transparens eller Öka kontrast.';
+
+  @override
+  String get bandCheap => 'Lågt';
+
+  @override
+  String get bandAverage => 'Medel';
+
+  @override
+  String get bandAbove => 'Högt';
+
+  @override
+  String get bandTop => 'Topp';
+
+  @override
+  String get widgetNoData => 'Inga priser än';
+
+  @override
+  String get windowNotification => 'Billigaste passet';
+
+  @override
+  String get descriptionWindowNotification =>
+      'När det billigaste tretimmarspasset närmar sig.';
+
+  @override
+  String get freeNotification => 'Nästan gratis';
+
+  @override
+  String get descriptionFreeNotification =>
+      'När elen sjunker till en cent per kWh eller mindre.';
+
+  @override
+  String get unusualNotification => 'Ovanlig dag';
+
+  @override
+  String get descriptionUnusualNotification =>
+      'När dagen avviker tydligt från de senaste trettio.';
+
+  @override
+  String get spikeNotification => 'Priset är på väg upp';
+
+  @override
+  String get descriptionSpikeNotification =>
+      'När nästa timme kostar minst dubbelt så mycket som den här.';
+
+  @override
+  String get sectionAppearance => 'Utseende';
+
+  @override
+  String get sectionNotifications => 'Aviseringar';
+
+  @override
+  String get sectionPrivacy => 'Integritet';
+
+  @override
+  String get sectionAbout => 'Om';
+
+  @override
+  String get materialStandard => 'Standard';
+
+  @override
+  String get sectionMaterial => 'Material';
+
+  @override
+  String get nowLabel => 'Nu';
+
+  @override
+  String get privacyPolicy => 'Integritetspolicy';
+
+  @override
+  String get privacyPolicyUnavailable =>
+      'Integritetspolicyn kunde inte laddas. Kontrollera anslutningen och försök igen.';
+
+  @override
+  String get analyticsTitle => 'Vill du hjälpa till att förbättra PowerBill?';
+
+  @override
+  String get analyticsNoAccounts =>
+      'PowerBill har inga konton. Vi samlar aldrig in ditt namn, din e-postadress eller din plats.';
+
+  @override
+  String get analyticsWhat =>
+      'Om du tillåter det räknar vi vilka skärmar som öppnas och hur ofta, kopplat till en slumpmässig identifierare för den här installationen, aldrig till dig.';
+
+  @override
+  String get analyticsWhy =>
+      'Det visar oss vilka delar av appen som är värda att förbättra. Inget du gör här delas eller säljs, och du kan ändra dig i Inställningar när som helst.';
+
+  @override
+  String get analyticsAllow => 'Tillåt';
+
+  @override
+  String get analyticsDecline => 'Nej tack';
+
+  @override
+  String get termsOfService => 'Användarvillkor';
+
+  @override
+  String get addWidget => 'Widget på hemskärmen';
+
+  @override
+  String get addWidgetAction => 'Lägg till';
+
+  @override
+  String get addWidgetIosSteps =>
+      'iOS låter inte en app lägga till sin egen widget. Tryck och håll på hemskärmen, tryck på Redigera, sedan Lägg till widget, och välj PowerBill.';
+
+  @override
+  String get gotIt => 'Uppfattat';
+
+  @override
+  String get sectionSupport => 'Support';
+
+  @override
+  String get rateApp => 'Betygsätt PowerBill';
+
+  @override
+  String get reportProblem => 'Rapportera ett problem';
+
+  @override
+  String get reportEmailSubject => 'PowerBill — problemrapport';
+
+  @override
+  String get reportEmailBody =>
+      'Beskriv vad som hände, och vad du förväntade dig i stället.\n\n———\nRaderna nedan hjälper till att identifiera bygget. Behåll dem gärna.\n';
+
+  @override
+  String get reportEmailUnavailable =>
+      'Ingen e-postapp är konfigurerad på den här enheten.';
+
+  @override
+  String get discoverTitle => 'Det här gör PowerBill';
+
+  @override
+  String get discoverSubtitle => 'Allt appen kan, samlat på ett ställe.';
+
+  @override
+  String get discoverEntry => 'Funktioner';
+
+  @override
+  String get discoverNowDetail =>
+      'Priset just nu, och om det är lågt, normalt eller högt för i dag.';
+
+  @override
+  String get discoverForecastDetail =>
+      'Varje timme på dygnet som diagram, med hela listan under.';
+
+  @override
+  String get discoverBestHoursDetail =>
+      'Billigaste passet för tvättmaskin, diskmaskin eller torktumlare, och vad det sparar.';
+
+  @override
+  String get discoverCompareDetail =>
+      'Det reglerade priset mot spotmarknaden, sida vid sida.';
+
+  @override
+  String get discoverHistoryDetail =>
+      'Tidigare dagar och månader, så att du ser hur i dag står sig.';
+
+  @override
+  String get discoverNotificationsDetail =>
+      'Få veta när den billigaste timmen börjar, eller när priset stiger över snittet.';
+
+  @override
+  String get discoverWidgetDetail =>
+      'Dagens pris på hemskärmen, utan att öppna appen.';
+
+  @override
+  String get discoverColorVisionDetail =>
+      'Färgar om prisnivåerna för åtta sorters färgseende, och låter aldrig färgen ensam bära betydelsen.';
+
+  @override
+  String get discoverGlassDetail =>
+      'Frostade fält som låter priserna skina igenom, på iOS.';
+
+  @override
+  String get discoverHapticsDetail =>
+      'Håll in priset för att känna dagens nivå knackad i morse.';
+
+  @override
+  String get bandHapticHint => 'Håll in för att känna nivån';
+
+  @override
+  String bandHapticMorse(String band, String morse) {
+    return '$band är $morse i morse';
+  }
+
+  @override
+  String get bandCheapLetter => 'L';
+
+  @override
+  String get bandAverageLetter => 'M';
+
+  @override
+  String get bandAboveLetter => 'H';
+
+  @override
+  String a11yPriceNow(String price, String band) {
+    return 'Aktuellt pris $price, $band för i dag';
+  }
+
+  @override
+  String get a11yBandCheap => 'lågt';
+
+  @override
+  String get a11yBandAverage => 'normalt';
+
+  @override
+  String get a11yBandAbove => 'över snittet';
+
+  @override
+  String get a11yChart =>
+      'Diagram över dagens priser timme för timme. Svep genom listan nedanför för varje timme.';
+
+  @override
+  String get a11yRefresh => 'Ladda om dagens priser';
+
+  @override
+  String get bandHapticTitle => 'Känn priset';
+
+  @override
+  String get bandTopLetter => 'T';
+
+  @override
+  String get a11yBandTop => 'dygnets dyraste';
+
+  @override
+  String get romania => 'Rumänien';
+
+  @override
+  String get saudiArabia => 'Saudiarabien';
+}
+
+/// The translations for Swedish, as used in Sweden (`sv_SE`).
+class AppLocalizationsSvSe extends AppLocalizationsSv {
+  AppLocalizationsSvSe() : super('sv_SE');
+
+  @override
+  String get powerbill => 'PowerBill';
+
+  @override
+  String today(DateTime today) {
+    final intl.DateFormat todayDateFormat = intl.DateFormat(
+      'd/MM/yyyy',
+      localeName,
+    );
+    final String todayString = todayDateFormat.format(today);
+
+    return '$todayString';
+  }
+
+  @override
+  String dayWithTime(DateTime today) {
+    final intl.DateFormat todayDateFormat = intl.DateFormat(
+      'h:mm:ss a',
+      localeName,
+    );
+    final String todayString = todayDateFormat.format(today);
+
+    return '$todayString';
+  }
+
+  @override
+  String costWithTax(String cost, String currency) {
+    return '$cost $currency (inkl. moms)';
+  }
+
+  @override
+  String costWithTaxExempt(String cost, String currency) {
+    return '$cost $currency (exkl. moms)';
+  }
+
+  @override
+  String from(DateTime from, DateTime to) {
+    final intl.DateFormat fromDateFormat = intl.DateFormat(
+      'h:mm a',
+      localeName,
+    );
+    final String fromString = fromDateFormat.format(from);
+    final intl.DateFormat toDateFormat = intl.DateFormat('h:mm a', localeName);
+    final String toString = toDateFormat.format(to);
+
+    return 'från $fromString till $toString';
+  }
+
+  @override
+  String zero(String currency) {
+    return '0,0000 $currency';
+  }
+
+  @override
+  String get settings => 'Inställningar';
+
+  @override
+  String get openSourceLicenses => 'Licenser för öppen källkod';
+
+  @override
+  String appNameAndVersion(String version) {
+    return 'PowerBill v$version';
+  }
+
+  @override
+  String get authors => '© 2025 PowerBill. Med ensamrätt.';
+
+  @override
+  String get detailBrief =>
+      'PowerBill är ett kraftfullt verktyg för att följa och analysera din elförbrukning. Det visar dina förbrukningsmönster i detalj och hjälper dig att fatta välgrundade beslut.';
+
+  @override
+  String get language => 'Språk';
+
+  @override
+  String get ukrainian => 'Ukraina';
+
+  @override
+  String get polish => 'Polen';
+
+  @override
+  String get unitedKingdom => 'Storbritannien';
+
+  @override
+  String get valencian => 'Valencianska';
+
+  @override
+  String get catalan => 'Katalanska';
+
+  @override
+  String get asturian => 'Asturiska';
+
+  @override
+  String get basque => 'Baskiska';
+
+  @override
+  String get galician => 'Galiciska';
+
+  @override
+  String get usa => 'USA';
+
+  @override
+  String get italy => 'Italien';
+
+  @override
+  String get spain => 'Spanien';
+
+  @override
+  String get germany => 'Tyskland';
+
+  @override
+  String get france => 'Frankrike';
+
+  @override
+  String get portugal => 'Portugal';
+
+  @override
+  String get russia => 'Ryssland';
+
+  @override
+  String get japan => 'Japan';
+
+  @override
+  String get china => 'Kina';
+
+  @override
+  String get korea => 'Korea';
+
+  @override
+  String get india => 'Indien';
+
+  @override
+  String get brazil => 'Brasilien';
+
+  @override
+  String get mexico => 'Mexiko';
+
+  @override
+  String get argentina => 'Argentina';
+
+  @override
+  String get chile => 'Chile';
+
+  @override
+  String get colombia => 'Colombia';
+
+  @override
+  String get peru => 'Peru';
+
+  @override
+  String get venezuela => 'Venezuela';
+
+  @override
+  String get ecuador => 'Ecuador';
+
+  @override
+  String get bolivia => 'Bolivia';
+
+  @override
+  String get paraguay => 'Paraguay';
+
+  @override
+  String get uruguay => 'Uruguay';
+
+  @override
+  String get costaRica => 'Costa Rica';
+
+  @override
+  String get panama => 'Panama';
+
+  @override
+  String get nicaragua => 'Nicaragua';
+
+  @override
+  String get honduras => 'Honduras';
+
+  @override
+  String get elSalvador => 'El Salvador';
+
+  @override
+  String get guatemala => 'Guatemala';
+
+  @override
+  String get belize => 'Belize';
+
+  @override
+  String get cuba => 'Kuba';
+
+  @override
+  String get dominicanRepublic => 'Dom. rep.';
+
+  @override
+  String get puertoRico => 'P. Rico';
+
+  @override
+  String get haiti => 'Haiti';
+
+  @override
+  String get jamaica => 'Jamaica';
+
+  @override
+  String get bahamas => 'Bahamas';
+
+  @override
+  String get barbados => 'Barbados';
+
+  @override
+  String get trinidadAndTobago => 'Tr. o. Tob.';
+
+  @override
+  String get guyana => 'Guyana';
+
+  @override
+  String get suriname => 'Surinam';
+
+  @override
+  String get sweden => 'Sverige';
+
+  @override
+  String get norway => 'Norge';
+
+  @override
+  String get denmark => 'Danmark';
+
+  @override
+  String get finland => 'Finland';
+
+  @override
+  String get iceland => 'Island';
+
+  @override
+  String get turkey => 'Turkiet';
+
+  @override
+  String get belgium => 'Belgien';
+
+  @override
+  String get switzerland => 'Schweiz';
+
+  @override
+  String get poland => 'Polen';
+
+  @override
+  String get canada => 'Kanada';
+
+  @override
+  String get thailand => 'Thailand';
+
+  @override
+  String get vietnam => 'Vietnam';
+
+  @override
+  String get southKorea => 'Sydkorea';
+
+  @override
+  String get taiwan => 'Taiwan';
+
+  @override
+  String get indonesia => 'Indonesien';
+
+  @override
+  String get netherlands => 'Nederländerna';
+
+  @override
+  String get changeLanguage => 'Byt språk';
+
+  @override
+  String get selectLanguage => 'Välj språk';
+
+  @override
+  String get theme => 'Tema';
+
+  @override
+  String get changeTheme => 'Byt tema';
+
+  @override
+  String get selectTheme => 'Välj tema';
+
+  @override
+  String get font => 'Typsnitt';
+
+  @override
+  String get changeFont => 'Byt typsnitt';
+
+  @override
+  String get selectFont => 'Välj typsnitt';
+
+  @override
+  String get colorBlindness => 'Färgseende';
+
+  @override
+  String get selectColorBlindness => 'Välj läge för färgblindhet';
+
+  @override
+  String get changeColorBlindness => 'Byt läge för färgblindhet';
+
+  @override
+  String get color => 'Färg';
+
+  @override
+  String get changeColor => 'Byt färg';
+
+  @override
+  String get selectColor => 'Välj färg';
+
+  @override
+  String get none => 'Ingen';
+
+  @override
+  String get protanopia => 'Protanopi';
+
+  @override
+  String get deuteranopia => 'Deuteranopi';
+
+  @override
+  String get tritanopia => 'Tritanopi';
+
+  @override
+  String get achromatopsia => 'Akromatopsi';
+
+  @override
+  String get achromatomaly => 'Akromatomali';
+
+  @override
+  String get tritanomaly => 'Tritanomali';
+
+  @override
+  String get deuteranomaly => 'Deuteranomali';
+
+  @override
+  String get protanomaly => 'Protanomali';
+
+  @override
+  String get kansas => 'Kansas';
+
+  @override
+  String get polar => 'Polar';
+
+  @override
+  String get segoeUI => 'Segoe UI';
+
+  @override
+  String get roboto => 'Roboto';
+
+  @override
+  String get dynamicNotification => 'Dynamiska aviseringar';
+
+  @override
+  String get descriptionDynamicNotification =>
+      'Slå på dynamiska aviseringar för att i realtid få veta när priset stiger eller sjunker. Håll dig uppdaterad och använd elen smartare.';
+
+  @override
+  String get lowestFareNotification => 'Billigaste timmen';
+
+  @override
+  String get descriptionLowestFareNotification =>
+      'När dygnets billigaste timme börjar.';
+
+  @override
+  String get aboveAvgNotification => 'Pris över snittet';
+
+  @override
+  String get descriptionAboveAvgNotification =>
+      'När priset stiger över dagens snitt.';
+
+  @override
+  String get notificationsUnavailable =>
+      'Det gick inte att nå aviseringsinställningarna. Vi försöker igen nästa gång du öppnar den här skärmen.';
+
+  @override
+  String get peakTime => 'Topptid';
+
+  @override
+  String get detailPeakTime => 'Priset är högre än snittet.';
+
+  @override
+  String get gdpr => 'GDPR';
+
+  @override
+  String get dataCollection => 'Insamling och användning av data';
+
+  @override
+  String get accept => 'Godkänn';
+
+  @override
+  String get decline => 'Avböj';
+
+  @override
+  String get update => 'Uppdatera';
+
+  @override
+  String chartTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat('H:mm', localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get energyConsumptionForecast => 'Prognos för elförbrukning';
+
+  @override
+  String get chronologicalPrice => 'Pris per timme';
+
+  @override
+  String get history => 'Historik';
+
+  @override
+  String get historySubtitle =>
+      'Bläddra bland tidigare dagar. Tryck på en för hela uppdelningen.';
+
+  @override
+  String get monthAverage => 'Månadssnitt';
+
+  @override
+  String get cheapestDay => 'Billigaste dagen';
+
+  @override
+  String get dearestDay => 'Dyraste dagen';
+
+  @override
+  String get noHistoryForMonth =>
+      'Inga priser publicerade för den här månaden.';
+
+  @override
+  String get previousMonth => 'Föregående månad';
+
+  @override
+  String get nextMonth => 'Nästa månad';
+
+  @override
+  String get todayBadge => 'I dag';
+
+  @override
+  String get cheaperLegend => 'Billigare';
+
+  @override
+  String get dearerLegend => 'Dyrare';
+
+  @override
+  String get bestHours => 'Bästa timmarna';
+
+  @override
+  String get bestHoursSubtitle => 'Billigaste tiden att köra den';
+
+  @override
+  String get compareSources => 'Jämför';
+
+  @override
+  String get compareSourcesSubtitle => 'Reglerat pris mot spotmarknaden';
+
+  @override
+  String get washingMachine => 'Tvättmaskin';
+
+  @override
+  String get dishwasher => 'Diskmaskin';
+
+  @override
+  String get tumbleDryer => 'Torktumlare';
+
+  @override
+  String get waterHeater => 'Varmvattenberedare';
+
+  @override
+  String get electricCar => 'Elbil';
+
+  @override
+  String recommendedSlot(String start) {
+    return 'Starta $start';
+  }
+
+  @override
+  String slotRange(String start, String end) {
+    return '$start till $end';
+  }
+
+  @override
+  String durationHours(String hours) {
+    return '$hours tim';
+  }
+
+  @override
+  String estimatedCost(String cost) {
+    return 'Cirka $cost EUR';
+  }
+
+  @override
+  String assumesPower(String watts) {
+    return 'Uppskattning, utifrån cirka $watts W';
+  }
+
+  @override
+  String savingVersusWorst(String amount) {
+    return 'Sparar cirka $amount EUR jämfört med det dyraste passet';
+  }
+
+  @override
+  String get otherGoodSlots => 'Andra bra tider';
+
+  @override
+  String get tomorrowBadge => 'I morgon';
+
+  @override
+  String get paidToUse => 'Priset går under noll i det här passet';
+
+  @override
+  String get noWindowAvailable =>
+      'Det finns inte tillräckligt många publicerade timmar kvar i dag för det här. Testa ett kortare program, eller återkom när morgondagens priser kommit.';
+
+  @override
+  String get noPricesYet =>
+      'Inga priser sparade än. Anslut igen och uppdatera.';
+
+  @override
+  String get averagePriceLabel => 'Snitt';
+
+  @override
+  String get cheapestLabel => 'Billigast';
+
+  @override
+  String get dearestLabel => 'Dyrast';
+
+  @override
+  String intervalsPublished(int count) {
+    return '$count intervall';
+  }
+
+  @override
+  String get regulatedTariff => 'Reglerat';
+
+  @override
+  String get wholesaleMarket => 'Spotmarknad';
+
+  @override
+  String get defaultSourceBadge => 'Standard';
+
+  @override
+  String get noDataPublished => 'Inget publicerat för den här dagen';
+
+  @override
+  String get compareExplainer =>
+      'Det reglerade priset (PVPC) är vad de flesta hushåll betalar. Spotmarknaden är vad producenterna får: den rör sig mer och kan gå under noll när solkraften producerar mycket.';
+
+  @override
+  String get retry => 'Försök igen';
+
+  @override
+  String get badRequest => 'Förfrågan var inte giltig.';
+
+  @override
+  String get somethingWentWrong => 'Kunde inte nå pristjänsten.';
+
+  @override
+  String cost(double cost) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.currency(
+      locale: localeName,
+      decimalDigits: 2,
+      name: 'EUR',
+      symbol: '€',
+      customPattern: '¤#0.00',
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return '$costString';
+  }
+
+  @override
+  String get light => 'Ljust';
+
+  @override
+  String get dark => 'Mörkt';
+
+  @override
+  String get system => 'System';
+
+  @override
+  String get liquidGlass => 'Liquid Glass';
+
+  @override
+  String get descriptionLiquidGlass =>
+      'Gör fält och paneler frostade så att det bakom skiner igenom. Blir solitt igen med Minska transparens eller Öka kontrast.';
+
+  @override
+  String get bandCheap => 'Lågt';
+
+  @override
+  String get bandAverage => 'Medel';
+
+  @override
+  String get bandAbove => 'Högt';
+
+  @override
+  String get bandTop => 'Topp';
+
+  @override
+  String get widgetNoData => 'Inga priser än';
+
+  @override
+  String get windowNotification => 'Billigaste passet';
+
+  @override
+  String get descriptionWindowNotification =>
+      'När det billigaste tretimmarspasset närmar sig.';
+
+  @override
+  String get freeNotification => 'Nästan gratis';
+
+  @override
+  String get descriptionFreeNotification =>
+      'När elen sjunker till en cent per kWh eller mindre.';
+
+  @override
+  String get unusualNotification => 'Ovanlig dag';
+
+  @override
+  String get descriptionUnusualNotification =>
+      'När dagen avviker tydligt från de senaste trettio.';
+
+  @override
+  String get spikeNotification => 'Priset är på väg upp';
+
+  @override
+  String get descriptionSpikeNotification =>
+      'När nästa timme kostar minst dubbelt så mycket som den här.';
+
+  @override
+  String get sectionAppearance => 'Utseende';
+
+  @override
+  String get sectionNotifications => 'Aviseringar';
+
+  @override
+  String get sectionPrivacy => 'Integritet';
+
+  @override
+  String get sectionAbout => 'Om';
+
+  @override
+  String get materialStandard => 'Standard';
+
+  @override
+  String get sectionMaterial => 'Material';
+
+  @override
+  String get nowLabel => 'Nu';
+
+  @override
+  String get privacyPolicy => 'Integritetspolicy';
+
+  @override
+  String get privacyPolicyUnavailable =>
+      'Integritetspolicyn kunde inte laddas. Kontrollera anslutningen och försök igen.';
+
+  @override
+  String get analyticsTitle => 'Vill du hjälpa till att förbättra PowerBill?';
+
+  @override
+  String get analyticsNoAccounts =>
+      'PowerBill har inga konton. Vi samlar aldrig in ditt namn, din e-postadress eller din plats.';
+
+  @override
+  String get analyticsWhat =>
+      'Om du tillåter det räknar vi vilka skärmar som öppnas och hur ofta, kopplat till en slumpmässig identifierare för den här installationen, aldrig till dig.';
+
+  @override
+  String get analyticsWhy =>
+      'Det visar oss vilka delar av appen som är värda att förbättra. Inget du gör här delas eller säljs, och du kan ändra dig i Inställningar när som helst.';
+
+  @override
+  String get analyticsAllow => 'Tillåt';
+
+  @override
+  String get analyticsDecline => 'Nej tack';
+
+  @override
+  String get termsOfService => 'Användarvillkor';
+
+  @override
+  String get addWidget => 'Widget på hemskärmen';
+
+  @override
+  String get addWidgetAction => 'Lägg till';
+
+  @override
+  String get addWidgetIosSteps =>
+      'iOS låter inte en app lägga till sin egen widget. Tryck och håll på hemskärmen, tryck på Redigera, sedan Lägg till widget, och välj PowerBill.';
+
+  @override
+  String get gotIt => 'Uppfattat';
+
+  @override
+  String get sectionSupport => 'Support';
+
+  @override
+  String get rateApp => 'Betygsätt PowerBill';
+
+  @override
+  String get reportProblem => 'Rapportera ett problem';
+
+  @override
+  String get reportEmailSubject => 'PowerBill — problemrapport';
+
+  @override
+  String get reportEmailBody =>
+      'Beskriv vad som hände, och vad du förväntade dig i stället.\n\n———\nRaderna nedan hjälper till att identifiera bygget. Behåll dem gärna.\n';
+
+  @override
+  String get reportEmailUnavailable =>
+      'Ingen e-postapp är konfigurerad på den här enheten.';
+
+  @override
+  String get discoverTitle => 'Det här gör PowerBill';
+
+  @override
+  String get discoverSubtitle => 'Allt appen kan, samlat på ett ställe.';
+
+  @override
+  String get discoverEntry => 'Funktioner';
+
+  @override
+  String get discoverNowDetail =>
+      'Priset just nu, och om det är lågt, normalt eller högt för i dag.';
+
+  @override
+  String get discoverForecastDetail =>
+      'Varje timme på dygnet som diagram, med hela listan under.';
+
+  @override
+  String get discoverBestHoursDetail =>
+      'Billigaste passet för tvättmaskin, diskmaskin eller torktumlare, och vad det sparar.';
+
+  @override
+  String get discoverCompareDetail =>
+      'Det reglerade priset mot spotmarknaden, sida vid sida.';
+
+  @override
+  String get discoverHistoryDetail =>
+      'Tidigare dagar och månader, så att du ser hur i dag står sig.';
+
+  @override
+  String get discoverNotificationsDetail =>
+      'Få veta när den billigaste timmen börjar, eller när priset stiger över snittet.';
+
+  @override
+  String get discoverWidgetDetail =>
+      'Dagens pris på hemskärmen, utan att öppna appen.';
+
+  @override
+  String get discoverColorVisionDetail =>
+      'Färgar om prisnivåerna för åtta sorters färgseende, och låter aldrig färgen ensam bära betydelsen.';
+
+  @override
+  String get discoverGlassDetail =>
+      'Frostade fält som låter priserna skina igenom, på iOS.';
+
+  @override
+  String get discoverHapticsDetail =>
+      'Håll in priset för att känna dagens nivå knackad i morse.';
+
+  @override
+  String get bandHapticHint => 'Håll in för att känna nivån';
+
+  @override
+  String bandHapticMorse(String band, String morse) {
+    return '$band är $morse i morse';
+  }
+
+  @override
+  String get bandCheapLetter => 'L';
+
+  @override
+  String get bandAverageLetter => 'M';
+
+  @override
+  String get bandAboveLetter => 'H';
+
+  @override
+  String a11yPriceNow(String price, String band) {
+    return 'Aktuellt pris $price, $band för i dag';
+  }
+
+  @override
+  String get a11yBandCheap => 'lågt';
+
+  @override
+  String get a11yBandAverage => 'normalt';
+
+  @override
+  String get a11yBandAbove => 'över snittet';
+
+  @override
+  String get a11yChart =>
+      'Diagram över dagens priser timme för timme. Svep genom listan nedanför för varje timme.';
+
+  @override
+  String get a11yRefresh => 'Ladda om dagens priser';
+
+  @override
+  String get bandHapticTitle => 'Känn priset';
+
+  @override
+  String get bandTopLetter => 'T';
+
+  @override
+  String get a11yBandTop => 'dygnets dyraste';
+
+  @override
+  String get romania => 'Rumänien';
+
+  @override
+  String get saudiArabia => 'Saudiarabien';
+}

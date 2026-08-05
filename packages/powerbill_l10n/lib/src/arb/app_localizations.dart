@@ -5,13 +5,18 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_ar.dart';
 import 'app_localizations_ca.dart';
 import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
 import 'app_localizations_eu.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_it.dart';
 import 'app_localizations_pl.dart';
+import 'app_localizations_ro.dart';
 import 'app_localizations_ru.dart';
+import 'app_localizations_sv.dart';
 import 'app_localizations_uk.dart';
 
 // ignore_for_file: type=lint
@@ -101,6 +106,8 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
+    Locale('ar'),
+    Locale('ar', 'SA'),
     Locale('ca'),
     Locale('ca', 'ES'),
     Locale.fromSubtags(
@@ -117,10 +124,18 @@ abstract class AppLocalizations {
     Locale('es', 'NI'),
     Locale('eu'),
     Locale('eu', 'ES'),
+    Locale('fr'),
+    Locale('fr', 'FR'),
+    Locale('it'),
+    Locale('it', 'IT'),
     Locale('pl'),
     Locale('pl', 'PL'),
+    Locale('ro'),
+    Locale('ro', 'RO'),
     Locale('ru'),
     Locale('ru', 'RU'),
+    Locale('sv'),
+    Locale('sv', 'SE'),
     Locale('uk'),
     Locale('uk', 'UA'),
   ];
@@ -1534,6 +1549,18 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'the dearest of the day'**
   String get a11yBandTop;
+
+  /// Country name for the Romanian locale
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Romania'**
+  String get romania;
+
+  /// Country name for the Arabic locale
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Saudi Arabia'**
+  String get saudiArabia;
 }
 
 class _AppLocalizationsDelegate
@@ -1547,13 +1574,18 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) => <String>[
+    'ar',
     'ca',
     'de',
     'en',
     'es',
     'eu',
+    'fr',
+    'it',
     'pl',
+    'ro',
     'ru',
+    'sv',
     'uk',
   ].contains(locale.languageCode);
 
@@ -1570,6 +1602,14 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
 
   // Lookup logic when language+country codes are specified.
   switch (locale.languageCode) {
+    case 'ar':
+      {
+        switch (locale.countryCode) {
+          case 'SA':
+            return AppLocalizationsArSa();
+        }
+        break;
+      }
     case 'ca':
       {
         switch (locale.countryCode) {
@@ -1614,6 +1654,22 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
         }
         break;
       }
+    case 'fr':
+      {
+        switch (locale.countryCode) {
+          case 'FR':
+            return AppLocalizationsFrFr();
+        }
+        break;
+      }
+    case 'it':
+      {
+        switch (locale.countryCode) {
+          case 'IT':
+            return AppLocalizationsItIt();
+        }
+        break;
+      }
     case 'pl':
       {
         switch (locale.countryCode) {
@@ -1622,11 +1678,27 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
         }
         break;
       }
+    case 'ro':
+      {
+        switch (locale.countryCode) {
+          case 'RO':
+            return AppLocalizationsRoRo();
+        }
+        break;
+      }
     case 'ru':
       {
         switch (locale.countryCode) {
           case 'RU':
             return AppLocalizationsRuRu();
+        }
+        break;
+      }
+    case 'sv':
+      {
+        switch (locale.countryCode) {
+          case 'SE':
+            return AppLocalizationsSvSe();
         }
         break;
       }
@@ -1642,6 +1714,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
 
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
     case 'ca':
       return AppLocalizationsCa();
     case 'de':
@@ -1652,10 +1726,18 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsEs();
     case 'eu':
       return AppLocalizationsEu();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'it':
+      return AppLocalizationsIt();
     case 'pl':
       return AppLocalizationsPl();
+    case 'ro':
+      return AppLocalizationsRo();
     case 'ru':
       return AppLocalizationsRu();
+    case 'sv':
+      return AppLocalizationsSv();
     case 'uk':
       return AppLocalizationsUk();
   }

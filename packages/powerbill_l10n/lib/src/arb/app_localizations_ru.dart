@@ -808,6 +808,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get a11yBandTop => 'the dearest of the day';
+
+  @override
+  String get romania => 'Румыния';
+
+  @override
+  String get saudiArabia => 'Саудовская Аравия';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -1614,4 +1620,10 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get a11yBandTop => 'the dearest of the day';
+
+  @override
+  String get romania => 'Румыния';
+
+  @override
+  String get saudiArabia => 'Саудовская Аравия';
 }

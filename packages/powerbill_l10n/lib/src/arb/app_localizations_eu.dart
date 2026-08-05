@@ -809,6 +809,12 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get a11yBandTop => 'the dearest of the day';
+
+  @override
+  String get romania => 'Errumania';
+
+  @override
+  String get saudiArabia => 'Saudi Arabia';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -1616,4 +1622,10 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get a11yBandTop => 'the dearest of the day';
+
+  @override
+  String get romania => 'Errumania';
+
+  @override
+  String get saudiArabia => 'Saudi Arabia';
 }

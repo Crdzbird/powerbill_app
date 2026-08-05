@@ -2,6 +2,7 @@
 library;
 
 import 'package:app/presentation/legal/privacy_policy_cubit.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
@@ -13,7 +14,8 @@ void main() {
   /// A fetch that always answers the same way.
   PrivacyPolicyFetch always(
     (ApiError?, ApiEnvelope<Map<String, dynamic>>?) response,
-  ) => ({language}) async => response;
+  ) =>
+      ({language}) async => response;
 
   test('a policy with sections loads', () async {
     final cubit = PrivacyPolicyCubit(
@@ -83,12 +85,65 @@ void main() {
       'title': 'Privacidad',
       'last_updated_label': 'Actualizado el 5 de agosto de 2026',
       'sections': [
-        {'number': '1', 'title': 'Quien trata tus datos', 'paragraphs': ['x']},
+        {
+          'number': '1',
+          'title': 'Quien trata tus datos',
+          'paragraphs': ['x'],
+        },
       ],
     });
 
     expect(document.lastUpdatedLabel, 'Actualizado el 5 de agosto de 2026');
     expect(document.title, 'Privacidad');
     expect(document.sections.single.number, '1');
+  });
+
+  testWidgets('renders a section with bullets beside one without', (
+    tester,
+  ) async {
+    final document = LegalDocument.fromJson(const {
+      'title': 'Termes del servei',
+      'last_updated_label': "Última actualització: 5 d'agost de 2026",
+      'intro': 'Aquest servei…',
+      'sections': [
+        {
+          'number': 1,
+          'title': 'Que recollim',
+          'paragraphs': ['Res que et pugui identificar.'],
+          'bullets': ['Pantalles obertes', 'Quantes vegades'],
+        },
+        // `bullets` is absent, not empty — the server omits the key.
+        {
+          'number': 2,
+          'title': 'Contacte',
+          'paragraphs': ['Escriu-nos.'],
+        },
+      ],
+      'footer': 'Gracies.',
+    });
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: CustomScrollView(
+            slivers: [LegalDocumentSlivers(document: document)],
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Every field is plain text: whatever arrives is what is shown, with no
+    // markup interpreted and none stripped.
+    expect(find.text('Que recollim'), findsOneWidget);
+    expect(find.text('Pantalles obertes'), findsOneWidget);
+    expect(find.text('Contacte'), findsOneWidget);
+    expect(find.text('Escriu-nos.'), findsOneWidget);
+
+    // `number` arrived as an int and is rendered as the section number; the
+    // title deliberately does not contain it.
+    expect(document.sections.first.number, '1');
+    expect(document.sections.last.number, '2');
+    expect(document.sections.last.bullets, isEmpty);
   });
 }

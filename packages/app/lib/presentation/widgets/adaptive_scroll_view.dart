@@ -35,6 +35,19 @@ class AdaptiveScrollView extends StatelessWidget {
   Widget build(BuildContext context) {
     final maxWidth =
         _maxContentWidth ?? context.layout.contentMaxWidth ?? double.infinity;
+    // Whatever is covering the bottom of the body, so the last row is not
+    // stranded underneath it. A Scaffold never insets its own body, and it
+    // reports this as zero whenever a bar already reserves its own strip —
+    // so on every screen as it stands today this adds nothing.
+    //
+    // It stops being zero when the shell extends its body behind the frosted
+    // tab bar: Scaffold then hands the bar's height down as exactly this
+    // padding. That is the whole reason content can scroll *under* the glass
+    // without the end of the list being unreachable, and why no screen here
+    // has to know the effect exists.
+    final padding = _padding.copyWith(
+      bottom: _padding.bottom + MediaQuery.paddingOf(context).bottom,
+    );
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
@@ -45,11 +58,11 @@ class AdaptiveScrollView extends StatelessWidget {
           // landscape screen where the content happens to fit.
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
-            if (_padding == EdgeInsets.zero)
+            if (padding == EdgeInsets.zero)
               ..._slivers
             else
               SliverPadding(
-                padding: _padding,
+                padding: padding,
                 sliver: SliverMainAxisGroup(slivers: _slivers),
               ),
           ],

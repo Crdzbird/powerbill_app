@@ -1,9 +1,8 @@
 import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/day_trend/widgets/trend_chart.dart';
-import 'package:app/presentation/day_trend/widgets/trend_grid.dart';
+import 'package:app/presentation/day_trend/widgets/trend_sheet.dart';
 import 'package:app/presentation/widgets/glass_app_bar.dart';
-import 'package:app/presentation/widgets/platform_draggable_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
@@ -55,8 +54,8 @@ class DayTrendView extends StatelessWidget {
                     builder: (bContext, state) {
                       final height = _chartHeight(bContext);
                       return switch (state) {
-                        PowerbillLoading() || PowerbillError() =>
-                          TrendChart.shimmer(height: height),
+                        PowerbillLoading() ||
+                        PowerbillError() => TrendChart.shimmer(height: height),
                         PowerbillLoaded() => TrendChart(
                           height: height,
                           width: bContext.width,
@@ -69,28 +68,7 @@ class DayTrendView extends StatelessWidget {
               ],
             ),
           ),
-          PlatformDraggableSheet(
-            initialChildSize: .15,
-            minChildSize: .15,
-            // Landscape has far less height to give away, so the expanded
-            // sheet takes a larger share of it to stay usable.
-            maxChildSize: context.isPortrait ? .35 : .6,
-            builder: (pBContext, scrollController) {
-              return BlocBuilder<PowerbillCubit, PowerbillState>(
-                builder: (bContext, state) {
-                  return switch (state) {
-                    PowerbillLoading() || PowerbillError() => TrendGrid.shimmer(
-                      scrollController: scrollController,
-                    ),
-                    PowerbillLoaded() => TrendGrid(
-                      powerbills: state.powerbills,
-                      scrollController: scrollController,
-                    ),
-                  };
-                },
-              );
-            },
-          ),
+          const TrendSheet(),
         ],
       ),
     );

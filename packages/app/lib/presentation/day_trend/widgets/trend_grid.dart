@@ -24,6 +24,29 @@ class TrendGrid extends StatelessWidget {
   final ScrollController? _scrollController;
   final bool _shimmer;
 
+  /// Clears the frosted bar the sheet runs beneath, which would otherwise
+  /// leave the day's last hour out of reach. Zero when nothing overlaps.
+  Widget _bottomInset(BuildContext context) => SliverToBoxAdapter(
+    child: SizedBox(height: MediaQuery.paddingOf(context).bottom),
+  );
+
+  /// The list's title; the shimmer was all the two sliver lists disagreed on.
+  Widget _header(BuildContext context) {
+    final title = Text(
+      context.l10n.chronologicalPrice,
+      style: context.textTheme.titleMedium?.copyWith(
+        fontWeight: FontWeight.w700,
+      ),
+      textAlign: TextAlign.center,
+    );
+    return SliverPadding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      sliver: SliverToBoxAdapter(
+        child: _shimmer ? title.shimmer(context) : title,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final shape = dayShapeOf(_powerbills);
@@ -37,18 +60,7 @@ class TrendGrid extends StatelessWidget {
         semanticChildCount: _shimmer ? 5 : _powerbills.length,
         slivers: _shimmer
             ? [
-                SliverPadding(
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  sliver: SliverToBoxAdapter(
-                    child: Text(
-                      context.l10n.chronologicalPrice,
-                      style: context.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                      textAlign: TextAlign.center,
-                    ).shimmer(context),
-                  ),
-                ),
+                _header(context),
                 SliverList.separated(
                   itemCount: 5,
                   separatorBuilder: (_, _) => Divider(
@@ -56,23 +68,12 @@ class TrendGrid extends StatelessWidget {
                     endIndent: context.width * .05,
                     indent: context.width * .05,
                   ),
-
                   itemBuilder: (_, _) => const TrendRow.shimmer(),
                 ),
+                _bottomInset(context),
               ]
             : [
-                SliverPadding(
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  sliver: SliverToBoxAdapter(
-                    child: Text(
-                      context.l10n.chronologicalPrice,
-                      style: context.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                ),
+                _header(context),
                 // No separators any more. Every row carries a bar, and a bar
                 // every few pixels already gives the list its rhythm — a rule
                 // between each pair on top of that was one line too many.
@@ -91,12 +92,11 @@ class TrendGrid extends StatelessWidget {
                               max: shape.max,
                               average: shape.average,
                             ),
-                      fraction: shape == null
-                          ? 0.5
-                          : positionIn(shape, value),
+                      fraction: shape == null ? 0.5 : positionIn(shape, value),
                     );
                   },
                 ),
+                _bottomInset(context),
               ],
       ),
     );

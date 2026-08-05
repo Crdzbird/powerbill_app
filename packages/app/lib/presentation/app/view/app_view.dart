@@ -31,7 +31,7 @@ class AppView extends StatelessWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       localeListResolutionCallback: localeResolution,
       locale: context.select<LanguageCubit, Locale>((cubit) => cubit.state),
-      scrollBehavior: PlatformScrollBehavior(),
+      scrollBehavior: const PlatformScrollBehavior(),
       routerConfig: pbRouter,
       // Inside MaterialApp, so the scope can read the theme it
       // needs to know which platform this is.

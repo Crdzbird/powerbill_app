@@ -42,17 +42,7 @@ final class GlassSurface extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final isDark = scheme.brightness == Brightness.dark;
 
-    // Enough tint to keep labels readable over a busy backdrop, and no more.
-    //
-    // These were nearly twice as strong when this was a BackdropFilter, where
-    // the tint was the only thing separating a label from whatever was behind
-    // it. The shader refracts and blurs before the tint is applied, so the
-    // same alpha now buys legibility that was already paid for and spends the
-    // transparency the material exists for — the bar went opaque and you could
-    // no longer see the list pass underneath.
-    final tint = brandTint
-        ? scheme.primary.withValues(alpha: isDark ? 0.20 : 0.16)
-        : scheme.surface.withValues(alpha: isDark ? 0.30 : 0.22);
+    final tint = _tintFor(scheme, isDark: isDark, brand: brandTint);
 
     return RepaintBoundary(
       child: GlassContainer(

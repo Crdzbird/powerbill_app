@@ -1,5 +1,34 @@
 part of 'glass.dart';
 
+/// What colour the pane is washed with.
+///
+/// Light tints with `surface`, dark with `onSurface`. That is not a typo: over
+/// a dark page the glass has to *lift*, and every surface role in a dark
+/// scheme is near-black, so tinting one over another separated nothing — the
+/// fill vanished and the pane rendered as a bare outline with the rim carrying
+/// it alone. `onSurface` is the scheme's own light tone, so the pane rises the
+/// way an elevated surface does while still being a colour the colour-vision
+/// correction has been through.
+///
+/// Dark also wants far less alpha, because it works against the page rather
+/// than with it: a sixth of a light tone reads clearly on near-black, and a
+/// half looks like frosted plastic.
+///
+/// Both are well under half what they were when this was a BackdropFilter,
+/// where the tint was the only thing separating a label from the backdrop. The
+/// shader refracts and blurs first, so the old alphas bought contrast twice
+/// and spent the transparency the material exists for.
+Color _tintFor(
+  ColorScheme scheme, {
+  required bool isDark,
+  required bool brand,
+}) {
+  if (brand) return scheme.primary.withValues(alpha: isDark ? 0.20 : 0.16);
+  return isDark
+      ? scheme.onSurface.withValues(alpha: 0.18)
+      : scheme.surface.withValues(alpha: 0.22);
+}
+
 /// How the material is tuned, and why each number is not the default.
 ///
 /// The package tunes its defaults for what it is usually used to build:
@@ -26,7 +55,11 @@ LiquidGlassSettings _tuningFor({
   // draw and the direction iOS lights its own chrome.
   lightAngle: -0.785,
   lightIntensity: isDark ? 0.6 : 1,
-  ambientStrength: isDark ? 0.18 : 0.3,
+  // Ambient is what fills the pane's interior, and dark needs at least as
+  // much of it as light rather than less: over a bright page the backdrop
+  // brings its own luminance through the blur, over a dark one there is none
+  // to bring. Held back here and the pane reads as an outline round a hole.
+  ambientStrength: 0.3,
   // Below the default: a bar has to sit under a price all day without drawing
   // the eye to itself.
   glowIntensity: 0.2,

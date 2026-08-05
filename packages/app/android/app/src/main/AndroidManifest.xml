@@ -62,5 +62,10 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
-    </application>
+            <!-- Analytics starts off; the consent sheet turns it on. Firebase
+             defaults it on, which would collect before anyone was asked. -->
+        <meta-data
+            android:name="firebase_analytics_collection_enabled"
+            android:value="false" />
+</application>
 </manifest>

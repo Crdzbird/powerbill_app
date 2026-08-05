@@ -53,6 +53,7 @@ class SettingsScreen extends StatelessWidget {
                   // Debug and profile only; compiled out of release.
                   EnvironmentTile(),
                   PrivacyPolicyTile(),
+                  PrivacyPolicyTile.terms(),
                   LicenseTile(),
                   VersionTileBuilder(),
                 ],

@@ -303,5 +303,12 @@
     "sectionMaterial": "Material",
     "nowLabel": "Ahora",
     "privacyPolicy": "Política de privacidad",
-    "privacyPolicyUnavailable": "No se ha podido cargar la política de privacidad. Comprueba tu conexión e inténtalo de nuevo."
+    "privacyPolicyUnavailable": "No se ha podido cargar la política de privacidad. Comprueba tu conexión e inténtalo de nuevo.",
+    "analyticsTitle": "¿Nos ayudas a mejorar PowerBill?",
+    "analyticsNoAccounts": "PowerBill no tiene cuentas. Nunca recogemos tu nombre, tu correo ni tu ubicación.",
+    "analyticsWhat": "Si lo permites, contamos qué pantallas se abren y con qué frecuencia, asociado a un identificador aleatorio de esta instalación, nunca a ti.",
+    "analyticsWhy": "Nos dice qué partes de la app merece la pena mejorar. Nada de esto se comparte ni se vende, y puedes cambiar de opinión en Ajustes cuando quieras.",
+    "analyticsAllow": "Permitir",
+    "analyticsDecline": "No, gracias",
+    "termsOfService": "Términos del servicio"
 }

@@ -659,6 +659,30 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get privacyPolicyUnavailable =>
       'Die Datenschutzerklärung konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.';
+
+  @override
+  String get analyticsTitle => 'PowerBill verbessern helfen?';
+
+  @override
+  String get analyticsNoAccounts =>
+      'PowerBill hat keine Konten. Wir erfassen niemals deinen Namen, deine E-Mail-Adresse oder deinen Standort.';
+
+  @override
+  String get analyticsWhat =>
+      'Wenn du zustimmst, zählen wir, welche Bildschirme geöffnet werden und wie oft — verknüpft mit einer zufälligen Kennung dieser Installation, nie mit dir.';
+
+  @override
+  String get analyticsWhy =>
+      'Das zeigt uns, welche Teile der App sich zu verbessern lohnen. Nichts davon wird geteilt oder verkauft, und du kannst es jederzeit in den Einstellungen ändern.';
+
+  @override
+  String get analyticsAllow => 'Erlauben';
+
+  @override
+  String get analyticsDecline => 'Nein, danke';
+
+  @override
+  String get termsOfService => 'Nutzungsbedingungen';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -1316,4 +1340,28 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
   @override
   String get privacyPolicyUnavailable =>
       'Die Datenschutzerklärung konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.';
+
+  @override
+  String get analyticsTitle => 'PowerBill verbessern helfen?';
+
+  @override
+  String get analyticsNoAccounts =>
+      'PowerBill hat keine Konten. Wir erfassen niemals deinen Namen, deine E-Mail-Adresse oder deinen Standort.';
+
+  @override
+  String get analyticsWhat =>
+      'Wenn du zustimmst, zählen wir, welche Bildschirme geöffnet werden und wie oft — verknüpft mit einer zufälligen Kennung dieser Installation, nie mit dir.';
+
+  @override
+  String get analyticsWhy =>
+      'Das zeigt uns, welche Teile der App sich zu verbessern lohnen. Nichts davon wird geteilt oder verkauft, und du kannst es jederzeit in den Einstellungen ändern.';
+
+  @override
+  String get analyticsAllow => 'Erlauben';
+
+  @override
+  String get analyticsDecline => 'Nein, danke';
+
+  @override
+  String get termsOfService => 'Nutzungsbedingungen';
 }

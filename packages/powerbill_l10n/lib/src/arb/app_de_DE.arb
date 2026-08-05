@@ -303,5 +303,12 @@
     "sectionMaterial": "Material",
     "nowLabel": "Jetzt",
     "privacyPolicy": "Datenschutzerklärung",
-    "privacyPolicyUnavailable": "Die Datenschutzerklärung konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut."
+    "privacyPolicyUnavailable": "Die Datenschutzerklärung konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
+    "analyticsTitle": "PowerBill verbessern helfen?",
+    "analyticsNoAccounts": "PowerBill hat keine Konten. Wir erfassen niemals deinen Namen, deine E-Mail-Adresse oder deinen Standort.",
+    "analyticsWhat": "Wenn du zustimmst, zählen wir, welche Bildschirme geöffnet werden und wie oft — verknüpft mit einer zufälligen Kennung dieser Installation, nie mit dir.",
+    "analyticsWhy": "Das zeigt uns, welche Teile der App sich zu verbessern lohnen. Nichts davon wird geteilt oder verkauft, und du kannst es jederzeit in den Einstellungen ändern.",
+    "analyticsAllow": "Erlauben",
+    "analyticsDecline": "Nein, danke",
+    "termsOfService": "Nutzungsbedingungen"
 }

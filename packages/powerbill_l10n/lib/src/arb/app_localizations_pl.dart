@@ -655,6 +655,30 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get privacyPolicyUnavailable =>
       'Nie udało się wczytać polityki prywatności. Sprawdź połączenie i spróbuj ponownie.';
+
+  @override
+  String get analyticsTitle => 'Pomożesz ulepszyć PowerBill?';
+
+  @override
+  String get analyticsNoAccounts =>
+      'PowerBill nie ma kont. Nigdy nie zbieramy Twojego imienia, adresu e-mail ani lokalizacji.';
+
+  @override
+  String get analyticsWhat =>
+      'Jeśli się zgodzisz, liczymy, które ekrany są otwierane i jak często — powiązane z losowym identyfikatorem tej instalacji, nigdy z Tobą.';
+
+  @override
+  String get analyticsWhy =>
+      'To mówi nam, które części aplikacji warto ulepszyć. Nic z tego nie jest udostępniane ani sprzedawane, a zdanie możesz zmienić w Ustawieniach.';
+
+  @override
+  String get analyticsAllow => 'Zezwól';
+
+  @override
+  String get analyticsDecline => 'Nie, dziękuję';
+
+  @override
+  String get termsOfService => 'Warunki korzystania';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -1308,4 +1332,28 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
   @override
   String get privacyPolicyUnavailable =>
       'Nie udało się wczytać polityki prywatności. Sprawdź połączenie i spróbuj ponownie.';
+
+  @override
+  String get analyticsTitle => 'Pomożesz ulepszyć PowerBill?';
+
+  @override
+  String get analyticsNoAccounts =>
+      'PowerBill nie ma kont. Nigdy nie zbieramy Twojego imienia, adresu e-mail ani lokalizacji.';
+
+  @override
+  String get analyticsWhat =>
+      'Jeśli się zgodzisz, liczymy, które ekrany są otwierane i jak często — powiązane z losowym identyfikatorem tej instalacji, nigdy z Tobą.';
+
+  @override
+  String get analyticsWhy =>
+      'To mówi nam, które części aplikacji warto ulepszyć. Nic z tego nie jest udostępniane ani sprzedawane, a zdanie możesz zmienić w Ustawieniach.';
+
+  @override
+  String get analyticsAllow => 'Zezwól';
+
+  @override
+  String get analyticsDecline => 'Nie, dziękuję';
+
+  @override
+  String get termsOfService => 'Warunki korzystania';
 }

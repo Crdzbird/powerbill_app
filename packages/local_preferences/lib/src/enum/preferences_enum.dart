@@ -5,7 +5,11 @@ enum PreferencesEnum {
   color('color'),
   dynamicNotification('dynamicNotification'),
   colorBlindness('colorBlindness'),
-  liquidGlass('liquidGlass');
+  liquidGlass('liquidGlass'),
+
+  /// Whether the analytics question has been put to this install yet.
+  /// Distinct from the answer: 'not asked' and 'said no' are different.
+  analyticsAsked('analyticsAsked');
 
   const PreferencesEnum(this.cachedName);
 

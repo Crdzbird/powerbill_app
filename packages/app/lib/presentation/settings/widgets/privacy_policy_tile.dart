@@ -11,15 +11,22 @@ import 'package:powerbill_l10n/powerbill_l10n.dart';
 /// what it does with their data. `push` rather than `go`, so back returns to
 /// Settings instead of unwinding to the dashboard.
 class PrivacyPolicyTile extends StatelessWidget {
-  /// Creates the row.
-  const PrivacyPolicyTile({super.key});
+  /// The privacy policy row.
+  const PrivacyPolicyTile({super.key}) : _terms = false;
+
+  /// The terms of service row.
+  const PrivacyPolicyTile.terms({super.key}) : _terms = true;
+
+  final bool _terms;
 
   @override
   Widget build(BuildContext context) {
     return SettingsValueRow(
-      label: context.l10n.privacyPolicy,
+      label: _terms ? context.l10n.termsOfService : context.l10n.privacyPolicy,
       value: const SizedBox.shrink(),
-      onTap: () => context.push(PowerbillRoutes.privacy.path),
+      onTap: () => context.push(
+        _terms ? PowerbillRoutes.terms.path : PowerbillRoutes.privacy.path,
+      ),
     );
   }
 }

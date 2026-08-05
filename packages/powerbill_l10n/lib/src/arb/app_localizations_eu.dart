@@ -657,6 +657,30 @@ class AppLocalizationsEu extends AppLocalizations {
   @override
   String get privacyPolicyUnavailable =>
       'Ezin izan da pribatutasun-politika kargatu. Egiaztatu konexioa eta saiatu berriro.';
+
+  @override
+  String get analyticsTitle => 'PowerBill hobetzen lagundu nahi duzu?';
+
+  @override
+  String get analyticsNoAccounts =>
+      'PowerBillek ez du konturik. Ez dugu inoiz zure izena, helbide elektronikoa edo kokapena biltzen.';
+
+  @override
+  String get analyticsWhat =>
+      'Baimentzen baduzu, zein pantaila irekitzen diren eta zenbatetan zenbatzen dugu, instalazio honen ausazko identifikatzaile bati lotuta, inoiz ez zuri.';
+
+  @override
+  String get analyticsWhy =>
+      'Aplikazioaren zein zati hobetzea merezi duen esaten digu. Ez da ezer partekatzen edo saltzen, eta Ezarpenetan iritzia alda dezakezu.';
+
+  @override
+  String get analyticsAllow => 'Baimendu';
+
+  @override
+  String get analyticsDecline => 'Ez, eskerrik asko';
+
+  @override
+  String get termsOfService => 'Zerbitzu-baldintzak';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -1312,4 +1336,28 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
   @override
   String get privacyPolicyUnavailable =>
       'Ezin izan da pribatutasun-politika kargatu. Egiaztatu konexioa eta saiatu berriro.';
+
+  @override
+  String get analyticsTitle => 'PowerBill hobetzen lagundu nahi duzu?';
+
+  @override
+  String get analyticsNoAccounts =>
+      'PowerBillek ez du konturik. Ez dugu inoiz zure izena, helbide elektronikoa edo kokapena biltzen.';
+
+  @override
+  String get analyticsWhat =>
+      'Baimentzen baduzu, zein pantaila irekitzen diren eta zenbatetan zenbatzen dugu, instalazio honen ausazko identifikatzaile bati lotuta, inoiz ez zuri.';
+
+  @override
+  String get analyticsWhy =>
+      'Aplikazioaren zein zati hobetzea merezi duen esaten digu. Ez da ezer partekatzen edo saltzen, eta Ezarpenetan iritzia alda dezakezu.';
+
+  @override
+  String get analyticsAllow => 'Baimendu';
+
+  @override
+  String get analyticsDecline => 'Ez, eskerrik asko';
+
+  @override
+  String get termsOfService => 'Zerbitzu-baldintzak';
 }

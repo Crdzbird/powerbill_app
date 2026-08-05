@@ -10,7 +10,7 @@ import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
 
-/// The privacy policy, fetched rather than bundled.
+/// A legal document, fetched rather than bundled.
 ///
 /// Served by the API so a correction does not need a store release. The cost
 /// is that it can fail to load, which is why the error state is a real state
@@ -18,26 +18,34 @@ import 'package:remote_powerbill/remote_powerbill.dart';
 /// specifically to find out what happens to their data, and silence is the
 /// wrong answer to that question.
 class PrivacyPolicyScreen extends StatelessWidget {
-  /// Creates the screen.
-  const PrivacyPolicyScreen({super.key});
+  /// The privacy policy.
+  const PrivacyPolicyScreen({super.key}) : _terms = false;
+
+  /// The terms of service. Same shape, same reader, different document.
+  const PrivacyPolicyScreen.terms({super.key}) : _terms = true;
+
+  final bool _terms;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) {
+        final client = PowerbillApiClient();
         final cubit = PrivacyPolicyCubit(
-          PowerbillApiClient().fetchPrivacyPolicy,
+          _terms ? client.fetchTermsOfService : client.fetchPrivacyPolicy,
         );
         unawaited(cubit.load(context.l10n.localeName));
         return cubit;
       },
-      child: const _PrivacyPolicyView(),
+      child: _PrivacyPolicyView(isTerms: _terms),
     );
   }
 }
 
 class _PrivacyPolicyView extends StatelessWidget {
-  const _PrivacyPolicyView();
+  const _PrivacyPolicyView({required this.isTerms});
+
+  final bool isTerms;
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +53,7 @@ class _PrivacyPolicyView extends StatelessWidget {
       appBar: GlassAppBar(
         centerTitle: true,
         title: Text(
-          context.l10n.privacyPolicy,
+          isTerms ? context.l10n.termsOfService : context.l10n.privacyPolicy,
           style: context.textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.w700,
           ),

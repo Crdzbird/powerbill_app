@@ -17,6 +17,9 @@ enum EndpointsEnum {
   /// one that takes a moment to load.
   legalPrivacy('/api/legal/privacy'),
 
+  /// The terms of service, same shape as the privacy policy.
+  legalTerms('/api/legal/terms'),
+
   /// Starts an attestation. Returns a challenge to bind a platform proof to.
   attestChallenge('/api/attest/challenge'),
 

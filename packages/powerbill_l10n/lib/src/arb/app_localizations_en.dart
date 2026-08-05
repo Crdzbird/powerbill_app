@@ -658,6 +658,30 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get privacyPolicyUnavailable =>
       'The privacy policy could not be loaded. Check your connection and try again.';
+
+  @override
+  String get analyticsTitle => 'Help improve PowerBill?';
+
+  @override
+  String get analyticsNoAccounts =>
+      'PowerBill has no accounts. We never collect your name, email address or location.';
+
+  @override
+  String get analyticsWhat =>
+      'If you allow it, we count which screens get opened and how often — tied to a random identifier for this install, never to you.';
+
+  @override
+  String get analyticsWhy =>
+      'It tells us which parts of the app are worth improving. Nothing you do here is shared or sold, and you can change your mind in Settings at any time.';
+
+  @override
+  String get analyticsAllow => 'Allow';
+
+  @override
+  String get analyticsDecline => 'No thanks';
+
+  @override
+  String get termsOfService => 'Terms of Service';
 }
 
 /// The translations for English (`en_EN`).
@@ -1314,6 +1338,30 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
   @override
   String get privacyPolicyUnavailable =>
       'The privacy policy could not be loaded. Check your connection and try again.';
+
+  @override
+  String get analyticsTitle => 'Help improve PowerBill?';
+
+  @override
+  String get analyticsNoAccounts =>
+      'PowerBill has no accounts. We never collect your name, email address or location.';
+
+  @override
+  String get analyticsWhat =>
+      'If you allow it, we count which screens get opened and how often — tied to a random identifier for this install, never to you.';
+
+  @override
+  String get analyticsWhy =>
+      'It tells us which parts of the app are worth improving. Nothing you do here is shared or sold, and you can change your mind in Settings at any time.';
+
+  @override
+  String get analyticsAllow => 'Allow';
+
+  @override
+  String get analyticsDecline => 'No thanks';
+
+  @override
+  String get termsOfService => 'Terms of Service';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -1970,4 +2018,28 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   @override
   String get privacyPolicyUnavailable =>
       'The privacy policy could not be loaded. Check your connection and try again.';
+
+  @override
+  String get analyticsTitle => 'Help improve PowerBill?';
+
+  @override
+  String get analyticsNoAccounts =>
+      'PowerBill has no accounts. We never collect your name, email address or location.';
+
+  @override
+  String get analyticsWhat =>
+      'If you allow it, we count which screens get opened and how often — tied to a random identifier for this install, never to you.';
+
+  @override
+  String get analyticsWhy =>
+      'It tells us which parts of the app are worth improving. Nothing you do here is shared or sold, and you can change your mind in Settings at any time.';
+
+  @override
+  String get analyticsAllow => 'Allow';
+
+  @override
+  String get analyticsDecline => 'No thanks';
+
+  @override
+  String get termsOfService => 'Terms of Service';
 }

@@ -658,6 +658,30 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get privacyPolicyUnavailable =>
       'No s\'ha pogut carregar la política de privacitat. Comprova la connexió i torna-ho a provar.';
+
+  @override
+  String get analyticsTitle => 'Ens ajudes a millorar PowerBill?';
+
+  @override
+  String get analyticsNoAccounts =>
+      'PowerBill no té comptes. Mai no recollim el teu nom, el teu correu ni la teva ubicació.';
+
+  @override
+  String get analyticsWhat =>
+      'Si ho permets, comptem quines pantalles s\'obren i amb quina freqüència, associat a un identificador aleatori d\'aquesta instal·lació, mai a tu.';
+
+  @override
+  String get analyticsWhy =>
+      'Ens diu quines parts de l\'app val la pena millorar. Res d\'això es comparteix ni es ven, i pots canviar d\'opinió a Configuració quan vulguis.';
+
+  @override
+  String get analyticsAllow => 'Permet';
+
+  @override
+  String get analyticsDecline => 'No, gràcies';
+
+  @override
+  String get termsOfService => 'Termes del servei';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -1314,6 +1338,30 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
   @override
   String get privacyPolicyUnavailable =>
       'No s\'ha pogut carregar la política de privacitat. Comprova la connexió i torna-ho a provar.';
+
+  @override
+  String get analyticsTitle => 'Ens ajudes a millorar PowerBill?';
+
+  @override
+  String get analyticsNoAccounts =>
+      'PowerBill no té comptes. Mai no recollim el teu nom, el teu correu ni la teva ubicació.';
+
+  @override
+  String get analyticsWhat =>
+      'Si ho permets, comptem quines pantalles s\'obren i amb quina freqüència, associat a un identificador aleatori d\'aquesta instal·lació, mai a tu.';
+
+  @override
+  String get analyticsWhy =>
+      'Ens diu quines parts de l\'app val la pena millorar. Res d\'això es comparteix ni es ven, i pots canviar d\'opinió a Configuració quan vulguis.';
+
+  @override
+  String get analyticsAllow => 'Permet';
+
+  @override
+  String get analyticsDecline => 'No, gràcies';
+
+  @override
+  String get termsOfService => 'Termes del servei';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -1973,4 +2021,28 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
   @override
   String get privacyPolicyUnavailable =>
       'No s\'ha pogut carregar la política de privacitat. Comprova la connexió i torna-ho a provar.';
+
+  @override
+  String get analyticsTitle => 'Ens ajudes a millorar PowerBill?';
+
+  @override
+  String get analyticsNoAccounts =>
+      'PowerBill no té comptes. Mai no recollim el teu nom, el teu correu ni la teva ubicació.';
+
+  @override
+  String get analyticsWhat =>
+      'Si ho permets, comptem quines pantalles s\'obren i amb quina freqüència, associat a un identificador aleatori d\'aquesta instal·lació, mai a tu.';
+
+  @override
+  String get analyticsWhy =>
+      'Ens diu quines parts de l\'app val la pena millorar. Res d\'això es comparteix ni es ven, i pots canviar d\'opinió a Configuració quan vulguis.';
+
+  @override
+  String get analyticsAllow => 'Permet';
+
+  @override
+  String get analyticsDecline => 'No, gràcies';
+
+  @override
+  String get termsOfService => 'Termes del servei';
 }

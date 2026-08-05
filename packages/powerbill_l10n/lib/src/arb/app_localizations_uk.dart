@@ -656,6 +656,30 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get privacyPolicyUnavailable =>
       'Не вдалося завантажити політику конфіденційності. Перевірте зʼєднання та спробуйте ще раз.';
+
+  @override
+  String get analyticsTitle => 'Допоможете покращити PowerBill?';
+
+  @override
+  String get analyticsNoAccounts =>
+      'У PowerBill немає облікових записів. Ми ніколи не збираємо ваше імʼя, електронну адресу чи місцеперебування.';
+
+  @override
+  String get analyticsWhat =>
+      'Якщо ви дозволите, ми рахуємо, які екрани відкриваються та як часто, — повʼязано з випадковим ідентифікатором цієї інсталяції, а не з вами.';
+
+  @override
+  String get analyticsWhy =>
+      'Це показує, які частини застосунку варто покращувати. Нічого з цього не передається й не продається, і ви можете передумати в налаштуваннях.';
+
+  @override
+  String get analyticsAllow => 'Дозволити';
+
+  @override
+  String get analyticsDecline => 'Ні, дякую';
+
+  @override
+  String get termsOfService => 'Умови користування';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -1310,4 +1334,28 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
   @override
   String get privacyPolicyUnavailable =>
       'Не вдалося завантажити політику конфіденційності. Перевірте зʼєднання та спробуйте ще раз.';
+
+  @override
+  String get analyticsTitle => 'Допоможете покращити PowerBill?';
+
+  @override
+  String get analyticsNoAccounts =>
+      'У PowerBill немає облікових записів. Ми ніколи не збираємо ваше імʼя, електронну адресу чи місцеперебування.';
+
+  @override
+  String get analyticsWhat =>
+      'Якщо ви дозволите, ми рахуємо, які екрани відкриваються та як часто, — повʼязано з випадковим ідентифікатором цієї інсталяції, а не з вами.';
+
+  @override
+  String get analyticsWhy =>
+      'Це показує, які частини застосунку варто покращувати. Нічого з цього не передається й не продається, і ви можете передумати в налаштуваннях.';
+
+  @override
+  String get analyticsAllow => 'Дозволити';
+
+  @override
+  String get analyticsDecline => 'Ні, дякую';
+
+  @override
+  String get termsOfService => 'Умови користування';
 }

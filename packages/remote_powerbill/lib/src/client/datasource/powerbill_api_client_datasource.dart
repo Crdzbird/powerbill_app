@@ -87,6 +87,10 @@ sealed class PowerbillApiClientDatasource {
   Future<(ApiError? error, ApiEnvelope<Map<String, dynamic>>? success)>
   fetchPrivacyPolicy({String? language});
 
+  /// Fetches the terms of service for [language].
+  Future<(ApiError? error, ApiEnvelope<Map<String, dynamic>>? success)>
+  fetchTermsOfService({String? language});
+
   Future<(ApiError? error, ApiEnvelope<Powerbill>? success)> fetchPowerbillById(
     int id,
   );

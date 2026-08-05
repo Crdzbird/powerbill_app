@@ -661,6 +661,30 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get privacyPolicyUnavailable =>
       'No se ha podido cargar la política de privacidad. Comprueba tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get analyticsTitle => '¿Nos ayudas a mejorar PowerBill?';
+
+  @override
+  String get analyticsNoAccounts =>
+      'PowerBill no tiene cuentas. Nunca recogemos tu nombre, tu correo ni tu ubicación.';
+
+  @override
+  String get analyticsWhat =>
+      'Si lo permites, contamos qué pantallas se abren y con qué frecuencia, asociado a un identificador aleatorio de esta instalación, nunca a ti.';
+
+  @override
+  String get analyticsWhy =>
+      'Nos dice qué partes de la app merece la pena mejorar. Nada de esto se comparte ni se vende, y puedes cambiar de opinión en Ajustes cuando quieras.';
+
+  @override
+  String get analyticsAllow => 'Permitir';
+
+  @override
+  String get analyticsDecline => 'No, gracias';
+
+  @override
+  String get termsOfService => 'Términos del servicio';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -1320,6 +1344,30 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   @override
   String get privacyPolicyUnavailable =>
       'No se ha podido cargar la política de privacidad. Comprueba tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get analyticsTitle => '¿Nos ayudas a mejorar PowerBill?';
+
+  @override
+  String get analyticsNoAccounts =>
+      'PowerBill no tiene cuentas. Nunca recogemos tu nombre, tu correo ni tu ubicación.';
+
+  @override
+  String get analyticsWhat =>
+      'Si lo permites, contamos qué pantallas se abren y con qué frecuencia, asociado a un identificador aleatorio de esta instalación, nunca a ti.';
+
+  @override
+  String get analyticsWhy =>
+      'Nos dice qué partes de la app merece la pena mejorar. Nada de esto se comparte ni se vende, y puedes cambiar de opinión en Ajustes cuando quieras.';
+
+  @override
+  String get analyticsAllow => 'Permitir';
+
+  @override
+  String get analyticsDecline => 'No, gracias';
+
+  @override
+  String get termsOfService => 'Términos del servicio';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -1979,4 +2027,28 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
   @override
   String get privacyPolicyUnavailable =>
       'No se ha podido cargar la política de privacidad. Comprueba tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get analyticsTitle => '¿Nos ayudas a mejorar PowerBill?';
+
+  @override
+  String get analyticsNoAccounts =>
+      'PowerBill no tiene cuentas. Nunca recogemos tu nombre, tu correo ni tu ubicación.';
+
+  @override
+  String get analyticsWhat =>
+      'Si lo permites, contamos qué pantallas se abren y con qué frecuencia, asociado a un identificador aleatorio de esta instalación, nunca a ti.';
+
+  @override
+  String get analyticsWhy =>
+      'Nos dice qué partes de la app merece la pena mejorar. Nada de esto se comparte ni se vende, y puedes cambiar de opinión en Ajustes cuando quieras.';
+
+  @override
+  String get analyticsAllow => 'Permitir';
+
+  @override
+  String get analyticsDecline => 'No, gracias';
+
+  @override
+  String get termsOfService => 'Términos del servicio';
 }

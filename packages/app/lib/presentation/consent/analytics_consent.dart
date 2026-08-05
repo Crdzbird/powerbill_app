@@ -1,0 +1,52 @@
+import 'package:app/models/enums/key_enum.dart';
+import 'package:app/models/extensions/build_context_extension.dart';
+import 'package:app/presentation/consent/analytics_consent_sheet.dart';
+import 'package:app/presentation/settings/cubit/gdpr/gdpr_cubit.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:local_preferences/local_preferences.dart';
+
+/// Puts the analytics question once, on the first run that reaches the app.
+///
+/// Whether it has been asked is stored separately from the answer, because
+/// "not asked yet" and "asked and declined" are different states and only the
+/// first should reopen the sheet. Reading the analytics flag alone cannot tell
+/// them apart — both are off.
+///
+/// Dismissing without choosing counts as declining, and as having been asked.
+/// Analytics stays off either way, and re-opening the sheet on every launch
+/// until someone picks a button is nagging, not consent.
+Future<void> askAboutAnalyticsOnce(
+  BuildContext context, {
+  required PreferencesDataSource preferences,
+}) async {
+  if (preferences.read<bool>(PreferencesEnum.analyticsAsked.cachedName) ??
+      false) {
+    return;
+  }
+
+  final gdpr = context.read<GdprCubit>();
+  var allowed = false;
+
+  await context.showSheet(
+    KeyEnum.analyticsConsentKey.key,
+    isScrollControlled: false,
+    child: Builder(
+      builder: (sheetContext) => AnalyticsConsentSheet(
+        onAllow: () {
+          allowed = true;
+          Navigator.of(sheetContext).pop();
+        },
+        onDecline: () => Navigator.of(sheetContext).pop(),
+      ),
+    ),
+  );
+
+  await preferences.write<bool>(
+    PreferencesEnum.analyticsAsked.cachedName,
+    value: true,
+  );
+  // Only ever turns collection on. It starts off at process level, so
+  // declining needs no action beyond recording that we asked.
+  if (allowed) await gdpr.enableGdpr();
+}

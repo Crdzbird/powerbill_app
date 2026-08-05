@@ -303,5 +303,12 @@
     "sectionMaterial": "Material",
     "nowLabel": "Ara",
     "privacyPolicy": "Política de privacitat",
-    "privacyPolicyUnavailable": "No s'ha pogut carregar la política de privacitat. Comprova la connexió i torna-ho a provar."
+    "privacyPolicyUnavailable": "No s'ha pogut carregar la política de privacitat. Comprova la connexió i torna-ho a provar.",
+    "analyticsTitle": "Ens ajudes a millorar PowerBill?",
+    "analyticsNoAccounts": "PowerBill no té comptes. Mai no recollim el teu nom, el teu correu ni la teva ubicació.",
+    "analyticsWhat": "Si ho permets, comptem quines pantalles s'obren i amb quina freqüència, associat a un identificador aleatori d'aquesta instal·lació, mai a tu.",
+    "analyticsWhy": "Ens diu quines parts de l'app val la pena millorar. Res d'això es comparteix ni es ven, i pots canviar d'opinió a Configuració quan vulguis.",
+    "analyticsAllow": "Permet",
+    "analyticsDecline": "No, gràcies",
+    "termsOfService": "Termes del servei"
 }

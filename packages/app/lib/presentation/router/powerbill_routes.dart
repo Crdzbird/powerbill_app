@@ -41,6 +41,12 @@ abstract final class PowerbillRoutes {
     segment: 'privacy',
   );
 
+  /// Sits under settings alongside the privacy policy.
+  static final PowerbillRoute terms = settings.child(
+    name: 'terms',
+    segment: 'terms',
+  );
+
   static final PowerbillRoute dayTrend = dashboard.child(
     name: 'dayTrend',
     segment: 'day_trend',
@@ -59,6 +65,7 @@ abstract final class PowerbillRoutes {
     compare,
     settings,
     privacy,
+    terms,
     dayTrend,
     history,
   ];

@@ -31,6 +31,10 @@ class PowerbillRouter {
             parentNavigatorKey: ConstantsRouter.rootNavigatorKey,
             builder: (_, _) => const PrivacyPolicyScreen(),
           ),
+          PowerbillRoutes.terms.go(
+            parentNavigatorKey: ConstantsRouter.rootNavigatorKey,
+            builder: (_, _) => const PrivacyPolicyScreen.terms(),
+          ),
         ],
       ),
       PowerbillTabRoute.powerbillTabRoute,

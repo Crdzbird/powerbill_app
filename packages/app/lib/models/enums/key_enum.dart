@@ -7,7 +7,8 @@ enum KeyEnum {
   fontKey(Key('font')),
   colorKey(Key('color')),
   gdprKey(Key('gdpr')),
-  datePickerKey(Key('datePicker'));
+  datePickerKey(Key('datePicker')),
+  analyticsConsentKey(Key('analyticsConsent'));
 
   const KeyEnum(this.key);
   final Key key;

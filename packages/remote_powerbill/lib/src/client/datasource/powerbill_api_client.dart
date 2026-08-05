@@ -187,6 +187,18 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   }
 
   @override
+  Future<(ApiError?, ApiEnvelope<Map<String, dynamic>>?)> fetchTermsOfService({
+    String? language,
+  }) {
+    return _getObject(
+      EndpointsEnum.legalTerms.path.buildUrl(
+        queryParams: _query({'lang': language}),
+      ),
+      (json) => json,
+    );
+  }
+
+  @override
   Future<(ApiError?, ApiEnvelope<Map<String, dynamic>>?)> fetchPrivacyPolicy({
     String? language,
   }) {

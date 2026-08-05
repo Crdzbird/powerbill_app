@@ -656,6 +656,30 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get privacyPolicyUnavailable =>
       'Не удалось загрузить политику конфиденциальности. Проверьте соединение и попробуйте снова.';
+
+  @override
+  String get analyticsTitle => 'Помочь улучшить PowerBill?';
+
+  @override
+  String get analyticsNoAccounts =>
+      'В PowerBill нет учётных записей. Мы никогда не собираем ваше имя, адрес электронной почты или местоположение.';
+
+  @override
+  String get analyticsWhat =>
+      'Если вы разрешите, мы считаем, какие экраны открываются и как часто, — привязано к случайному идентификатору этой установки, а не к вам.';
+
+  @override
+  String get analyticsWhy =>
+      'Это показывает, какие части приложения стоит улучшать. Ничего из этого не передаётся и не продаётся, и вы можете передумать в настройках.';
+
+  @override
+  String get analyticsAllow => 'Разрешить';
+
+  @override
+  String get analyticsDecline => 'Нет, спасибо';
+
+  @override
+  String get termsOfService => 'Условия использования';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -1310,4 +1334,28 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
   @override
   String get privacyPolicyUnavailable =>
       'Не удалось загрузить политику конфиденциальности. Проверьте соединение и попробуйте снова.';
+
+  @override
+  String get analyticsTitle => 'Помочь улучшить PowerBill?';
+
+  @override
+  String get analyticsNoAccounts =>
+      'В PowerBill нет учётных записей. Мы никогда не собираем ваше имя, адрес электронной почты или местоположение.';
+
+  @override
+  String get analyticsWhat =>
+      'Если вы разрешите, мы считаем, какие экраны открываются и как часто, — привязано к случайному идентификатору этой установки, а не к вам.';
+
+  @override
+  String get analyticsWhy =>
+      'Это показывает, какие части приложения стоит улучшать. Ничего из этого не передаётся и не продаётся, и вы можете передумать в настройках.';
+
+  @override
+  String get analyticsAllow => 'Разрешить';
+
+  @override
+  String get analyticsDecline => 'Нет, спасибо';
+
+  @override
+  String get termsOfService => 'Условия использования';
 }

@@ -1270,6 +1270,48 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'The privacy policy could not be loaded. Check your connection and try again.'**
   String get privacyPolicyUnavailable;
+
+  /// No description provided for @analyticsTitle.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Help improve PowerBill?'**
+  String get analyticsTitle;
+
+  /// No description provided for @analyticsNoAccounts.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'PowerBill has no accounts. We never collect your name, email address or location.'**
+  String get analyticsNoAccounts;
+
+  /// No description provided for @analyticsWhat.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'If you allow it, we count which screens get opened and how often — tied to a random identifier for this install, never to you.'**
+  String get analyticsWhat;
+
+  /// No description provided for @analyticsWhy.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'It tells us which parts of the app are worth improving. Nothing you do here is shared or sold, and you can change your mind in Settings at any time.'**
+  String get analyticsWhy;
+
+  /// No description provided for @analyticsAllow.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Allow'**
+  String get analyticsAllow;
+
+  /// No description provided for @analyticsDecline.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'No thanks'**
+  String get analyticsDecline;
+
+  /// No description provided for @termsOfService.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Terms of Service'**
+  String get termsOfService;
 }
 
 class _AppLocalizationsDelegate

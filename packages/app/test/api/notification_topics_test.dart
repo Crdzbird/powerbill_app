@@ -1,6 +1,7 @@
 @TestOn('vm')
 library;
 
+import 'package:app/presentation/settings/cubit/onesignal/suppressed_topics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
 
@@ -125,6 +126,21 @@ void main() {
       // Verbatim matters: `window` was this app's own spelling and the server
       // accepts `cheapest_window`. Nothing may translate between them.
       expect(subscription.toMap['topics'], ['cheapest_window']);
+    });
+  });
+
+  group('suppressed topics', () {
+    test('are the two the backend advertises but never sends', () {
+      // A denylist, not an allowlist: anything the backend adds still
+      // reaches the switches on its own.
+      expect(suppressedTopics, {'cheapest_window', 'price_spike'});
+      expect(suppressedTopics, isNot(contains('lowest_fare')));
+    });
+
+    test('leave an unknown new topic alone', () {
+      // The property the denylist exists to preserve — an allowlist would
+      // have frozen the list again.
+      expect(suppressedTopics.contains('solar_surplus'), isFalse);
     });
   });
 }

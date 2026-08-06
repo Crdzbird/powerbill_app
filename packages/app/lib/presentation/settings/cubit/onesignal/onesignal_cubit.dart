@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:app/presentation/settings/cubit/onesignal/notification_permission.dart';
+import 'package:app/presentation/settings/cubit/onesignal/suppressed_topics.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onesignal_notify/onesignal_notify.dart';
@@ -57,24 +58,22 @@ final class OnesignalCubit extends Cubit<OnesignalState> {
     }
   }
 
-  /// Loads the catalogue of topics the backend offers.
-  ///
-  /// Separate from [load]: the catalogue is public and says what *can* be
-  /// subscribed to, while the subscription needs a device token and says what
-  /// is. The screen is useful with the first even without the second.
+  /// The topics the backend offers, minus the suppressed ones. Separate from
+  /// [load]: this says what *can* be subscribed to and needs no device token,
+  /// where that says what is and does.
   Future<void> loadCatalogue() async {
     final (error, topics) = await _powerbillRepository.topics();
     if (error != null) {
       emit(state.copyWith(error: error));
       return;
     }
-    emit(state.copyWith(catalogue: topics ?? const [], clearError: true));
+    emit(
+      state.copyWith(catalogue: withoutSuppressed(topics), clearError: true),
+    );
   }
 
-  /// Loads the subscription the backend currently holds for this device.
-  ///
-  /// A `404` means the backend has never seen this token, which is simply "no
-  /// subscriptions" — not an error worth showing.
+  /// The subscription the backend holds for this device. A `404` means it has
+  /// never seen this token — "no subscriptions", not an error worth showing.
   Future<void> load() async {
     final token = await _oneSignalNotifyDatasource.deviceToken();
     if (token == null || token.isEmpty) return;
@@ -91,7 +90,7 @@ final class OnesignalCubit extends Cubit<OnesignalState> {
     }
     emit(
       state.copyWith(
-        topics: result.$2?.topics ?? const {},
+        topics: withoutSuppressedNames(result.$2?.topics),
         clearError: true,
       ),
     );

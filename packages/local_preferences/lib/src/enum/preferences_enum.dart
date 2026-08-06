@@ -18,13 +18,17 @@ enum PreferencesEnum {
   /// [analyticsAsked], and for the same reason.
   hapticCuesAsked('hapticCuesAsked'),
 
-  /// Whether this install has been through the analytics consent repair.
+  /// The answer to the analytics question, and the only record of it.
   ///
-  /// Set once, by the migration that corrects installs answered while
-  /// declining did not actually switch collection off. Separate from
-  /// [analyticsAsked] because the repair has to run for installs that were
-  /// already asked, which is exactly the set that flag excludes.
-  analyticsConsentRepaired('analyticsConsentRepaired');
+  /// Distinct from [analyticsAsked]: that says the question was put, this says
+  /// what came back. Absent means no — an install that was never asked, or was
+  /// asked before this was recorded, has given no agreement, and no agreement
+  /// is not agreement.
+  ///
+  /// Firebase is written from this on every launch and never read back into
+  /// it. Its own flags default to enabled, so reading them once reported
+  /// consent from someone who had never been asked.
+  analyticsAllowed('analyticsAllowed');
 
   const PreferencesEnum(this.cachedName);
 

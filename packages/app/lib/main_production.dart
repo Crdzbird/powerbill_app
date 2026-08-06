@@ -73,7 +73,8 @@ Future<void> main() async {
   )..init(DartEnvs().onesignalApiKey, isDebug: DartEnvs().debug);
   final languageCubit = LanguageCubit(languageLocalizationDatasource)
     ..initLanguage(Platform.localeName.split('_')[0]);
-  final gdprCubit = GdprCubit(gdprLocalDatasource);
+  final gdprCubit = GdprCubit(gdprLocalDatasource, preferencesDatasource);
+  await gdprCubit.applyStored();
   final localTimer = LocalTimer();
   await bootstrap(
     () => AppScreen(

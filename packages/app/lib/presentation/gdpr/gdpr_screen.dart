@@ -3,6 +3,7 @@ import 'package:app/presentation/settings/cubit/gdpr/gdpr_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_gdpr/local_gdpr.dart';
+import 'package:local_preferences/local_preferences.dart';
 
 class GdprScreen extends StatelessWidget {
   const GdprScreen({super.key, this._gdprCubit}) : super();
@@ -12,7 +13,10 @@ class GdprScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider.value(
-      value: _gdprCubit ?? GdprCubit(context.read<GdprLocalDatasource>()),
+      value: _gdprCubit ?? GdprCubit(
+        context.read<GdprLocalDatasource>(),
+        context.read<PreferencesDataSource>(),
+      ),
       child: const GdprView(),
     );
   }

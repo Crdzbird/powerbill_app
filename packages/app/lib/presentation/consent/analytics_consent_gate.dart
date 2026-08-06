@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:app/presentation/consent/analytics_consent.dart';
-import 'package:app/presentation/consent/analytics_consent_migration.dart';
 import 'package:app/presentation/consent/haptic_cue_prompt.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -51,10 +50,6 @@ class _AnalyticsConsentGateState extends State<AnalyticsConsentGate> {
   /// keeps.
   Future<void> _askOnce() async {
     final preferences = context.read<PreferencesDataSource>();
-    // Before the question, not after: an install that already answered is
-    // never asked again, so the repair is the only thing that reaches it.
-    await repairAnalyticsConsentOnce(context, preferences: preferences);
-    if (!mounted) return;
     await askAboutAnalyticsOnce(context, preferences: preferences);
     if (!mounted) return;
     await offerHapticCueOnce(context, preferences: preferences);

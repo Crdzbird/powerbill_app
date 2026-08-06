@@ -92,4 +92,8 @@ extension PowerbillContext on BuildContext {
   /// Whether this subtree renders Cupertino controls. [AdaptiveDesign] says
   /// why this reads the theme, and why macOS is no longer included.
   bool get isApple => AdaptiveDesign.isCupertinoIn(this);
+
+  /// The platform this subtree is rendering as. [AdaptiveDesign] says why this
+  /// reads the theme, and why macOS is no longer included.
+  TargetPlatform get platform => Theme.of(this).platform;
 }

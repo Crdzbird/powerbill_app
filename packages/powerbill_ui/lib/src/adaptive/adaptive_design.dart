@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:powerbill_ui/src/glass/glass_scope.dart';
+import 'package:powerbill_ui/powerbill_ui.dart';
 
 /// Which design language a subtree should render in.
 ///
@@ -28,11 +28,10 @@ enum AdaptiveDesign {
   material;
 
   /// What [context] should render as.
-  static AdaptiveDesign of(BuildContext context) =>
-      switch (Theme.of(context).platform) {
-        TargetPlatform.iOS => AdaptiveDesign.cupertino,
-        _ => AdaptiveDesign.material,
-      };
+  static AdaptiveDesign of(BuildContext context) => switch (context.platform) {
+    TargetPlatform.iOS => AdaptiveDesign.cupertino,
+    _ => AdaptiveDesign.material,
+  };
 
   /// Whether [context] renders Cupertino controls.
   static bool isCupertinoIn(BuildContext context) =>

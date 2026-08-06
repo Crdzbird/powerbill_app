@@ -783,6 +783,26 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pricesExcludeTax => 'Les prix affichés sont hors taxes.';
+
+  @override
+  String get hapticTitle => 'Sentir le prix ?';
+
+  @override
+  String get hapticWhat =>
+      'Maintenez le prix sur l\'écran principal et PowerBill tape le niveau du jour en morse : une seule lettre, moins d\'une seconde.';
+
+  @override
+  String get hapticWhy =>
+      'Le niveau est sinon porté par une couleur, un mot et une barre — tout cela demande les yeux. Voici la même information par le toucher, vérifiable en passant la porte.';
+
+  @override
+  String get hapticEnable => 'Activer';
+
+  @override
+  String get hapticSkip => 'Pas maintenant';
+
+  @override
+  String get hapticSetting => 'Repère haptique du prix';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -1564,4 +1584,24 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get pricesExcludeTax => 'Les prix affichés sont hors taxes.';
+
+  @override
+  String get hapticTitle => 'Sentir le prix ?';
+
+  @override
+  String get hapticWhat =>
+      'Maintenez le prix sur l\'écran principal et PowerBill tape le niveau du jour en morse : une seule lettre, moins d\'une seconde.';
+
+  @override
+  String get hapticWhy =>
+      'Le niveau est sinon porté par une couleur, un mot et une barre — tout cela demande les yeux. Voici la même information par le toucher, vérifiable en passant la porte.';
+
+  @override
+  String get hapticEnable => 'Activer';
+
+  @override
+  String get hapticSkip => 'Pas maintenant';
+
+  @override
+  String get hapticSetting => 'Repère haptique du prix';
 }

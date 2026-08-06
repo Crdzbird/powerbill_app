@@ -1495,6 +1495,42 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Prices shown exclude tax.'**
   String get pricesExcludeTax;
+
+  /// Title of the first-run haptic cue sheet
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Feel the price?'**
+  String get hapticTitle;
+
+  /// What the haptic cue does
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Hold the price on the dashboard and PowerBill taps out today\'s level in Morse — one short letter, under a second.'**
+  String get hapticWhat;
+
+  /// Why it helps
+  ///
+  /// In en_EN, this message translates to:
+  /// **'The level is otherwise carried by a colour, a word and a bar — all of which want eyes. This is the same fact through touch, so you can check on the way out of the door.'**
+  String get hapticWhy;
+
+  /// Enables the haptic cue
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Turn it on'**
+  String get hapticEnable;
+
+  /// Leaves it off
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Not now'**
+  String get hapticSkip;
+
+  /// Settings row label for the haptic cue
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Haptic price cue'**
+  String get hapticSetting;
 }
 
 class _AppLocalizationsDelegate

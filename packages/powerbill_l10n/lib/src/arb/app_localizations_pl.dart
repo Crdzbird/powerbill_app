@@ -777,6 +777,26 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get pricesExcludeTax => 'Podane ceny nie zawierają podatku.';
+
+  @override
+  String get hapticTitle => 'Poczuć cenę?';
+
+  @override
+  String get hapticWhat =>
+      'Przytrzymaj cenę na ekranie głównym, a PowerBill wystuka dzisiejszy poziom alfabetem Morse’a — jedna litera, poniżej sekundy.';
+
+  @override
+  String get hapticWhy =>
+      'Poziom niosą inaczej kolor, słowo i pasek — wszystko wymaga wzroku. To ta sama informacja dotykiem, do sprawdzenia już w drzwiach.';
+
+  @override
+  String get hapticEnable => 'Włącz';
+
+  @override
+  String get hapticSkip => 'Nie teraz';
+
+  @override
+  String get hapticSetting => 'Sygnał dotykowy ceny';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -1552,4 +1572,24 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get pricesExcludeTax => 'Podane ceny nie zawierają podatku.';
+
+  @override
+  String get hapticTitle => 'Poczuć cenę?';
+
+  @override
+  String get hapticWhat =>
+      'Przytrzymaj cenę na ekranie głównym, a PowerBill wystuka dzisiejszy poziom alfabetem Morse’a — jedna litera, poniżej sekundy.';
+
+  @override
+  String get hapticWhy =>
+      'Poziom niosą inaczej kolor, słowo i pasek — wszystko wymaga wzroku. To ta sama informacja dotykiem, do sprawdzenia już w drzwiach.';
+
+  @override
+  String get hapticEnable => 'Włącz';
+
+  @override
+  String get hapticSkip => 'Nie teraz';
+
+  @override
+  String get hapticSetting => 'Sygnał dotykowy ceny';
 }

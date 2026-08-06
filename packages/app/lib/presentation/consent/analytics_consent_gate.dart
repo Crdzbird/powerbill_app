@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:app/presentation/consent/analytics_consent.dart';
+import 'package:app/presentation/consent/haptic_cue_prompt.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_preferences/local_preferences.dart';
@@ -34,13 +35,24 @@ class _AnalyticsConsentGateState extends State<AnalyticsConsentGate> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_asked || !mounted) return;
       _asked = true;
-      unawaited(
-        askAboutAnalyticsOnce(
-          context,
-          preferences: context.read<PreferencesDataSource>(),
-        ),
-      );
+      unawaited(_askOnce());
     });
+  }
+
+  /// Both questions, in order and never at once.
+  ///
+  /// Awaited rather than fired together: two sheets racing for the same
+  /// Navigator on first launch means one lands on top of the other, and the
+  /// one underneath is answered by a tap meant for the one above.
+  ///
+  /// Analytics first because it is about consent and has to be put before
+  /// anything is collected; the haptic offer is an accessibility feature and
+  /// keeps.
+  Future<void> _askOnce() async {
+    final preferences = context.read<PreferencesDataSource>();
+    await askAboutAnalyticsOnce(context, preferences: preferences);
+    if (!mounted) return;
+    await offerHapticCueOnce(context, preferences: preferences);
   }
 
   @override

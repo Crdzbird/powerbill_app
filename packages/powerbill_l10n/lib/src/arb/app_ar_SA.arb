@@ -537,5 +537,29 @@
     "pricesExcludeTax": "الأسعار المعروضة بدون ضريبة.",
     "@pricesExcludeTax": {
         "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
+    },
+    "hapticTitle": "هل تريد الشعور بالسعر؟",
+    "@hapticTitle": {
+        "description": "Title of the first-run haptic cue sheet"
+    },
+    "hapticWhat": "اضغط مطولًا على السعر في الشاشة الرئيسية وسيطرق PowerBill مستوى اليوم بشيفرة مورس: حرف واحد، في أقل من ثانية.",
+    "@hapticWhat": {
+        "description": "What the haptic cue does"
+    },
+    "hapticWhy": "المستوى تحمله عادةً ألوان وكلمة وشريط، وكلها تحتاج النظر. هذه المعلومة نفسها عبر اللمس، يمكنك التحقق منها وأنت خارج من الباب.",
+    "@hapticWhy": {
+        "description": "Why it helps"
+    },
+    "hapticEnable": "تفعيل",
+    "@hapticEnable": {
+        "description": "Enables the haptic cue"
+    },
+    "hapticSkip": "ليس الآن",
+    "@hapticSkip": {
+        "description": "Leaves it off"
+    },
+    "hapticSetting": "تنبيه لمسي للسعر",
+    "@hapticSetting": {
+        "description": "Settings row label for the haptic cue"
     }
 }

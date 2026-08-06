@@ -478,5 +478,29 @@
     "pricesExcludeTax": "Наведені ціни без податку.",
     "@pricesExcludeTax": {
         "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
+    },
+    "hapticTitle": "Відчувати ціну?",
+    "@hapticTitle": {
+        "description": "Title of the first-run haptic cue sheet"
+    },
+    "hapticWhat": "Утримуйте ціну на головному екрані, і PowerBill відстукає сьогоднішній рівень азбукою Морзе — одна літера, менше секунди.",
+    "@hapticWhat": {
+        "description": "What the haptic cue does"
+    },
+    "hapticWhy": "Інакше рівень несуть колір, слово і смуга — усе це потребує очей. Це те саме на дотик, можна перевірити вже у дверях.",
+    "@hapticWhy": {
+        "description": "Why it helps"
+    },
+    "hapticEnable": "Увімкнути",
+    "@hapticEnable": {
+        "description": "Enables the haptic cue"
+    },
+    "hapticSkip": "Не зараз",
+    "@hapticSkip": {
+        "description": "Leaves it off"
+    },
+    "hapticSetting": "Тактильний сигнал ціни",
+    "@hapticSetting": {
+        "description": "Settings row label for the haptic cue"
     }
 }

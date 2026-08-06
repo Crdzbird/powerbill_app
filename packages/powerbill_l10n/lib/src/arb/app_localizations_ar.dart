@@ -781,6 +781,26 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pricesExcludeTax => 'الأسعار المعروضة بدون ضريبة.';
+
+  @override
+  String get hapticTitle => 'هل تريد الشعور بالسعر؟';
+
+  @override
+  String get hapticWhat =>
+      'اضغط مطولًا على السعر في الشاشة الرئيسية وسيطرق PowerBill مستوى اليوم بشيفرة مورس: حرف واحد، في أقل من ثانية.';
+
+  @override
+  String get hapticWhy =>
+      'المستوى تحمله عادةً ألوان وكلمة وشريط، وكلها تحتاج النظر. هذه المعلومة نفسها عبر اللمس، يمكنك التحقق منها وأنت خارج من الباب.';
+
+  @override
+  String get hapticEnable => 'تفعيل';
+
+  @override
+  String get hapticSkip => 'ليس الآن';
+
+  @override
+  String get hapticSetting => 'تنبيه لمسي للسعر';
 }
 
 /// The translations for Arabic, as used in Saudi Arabia (`ar_SA`).
@@ -1560,4 +1580,24 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
 
   @override
   String get pricesExcludeTax => 'الأسعار المعروضة بدون ضريبة.';
+
+  @override
+  String get hapticTitle => 'هل تريد الشعور بالسعر؟';
+
+  @override
+  String get hapticWhat =>
+      'اضغط مطولًا على السعر في الشاشة الرئيسية وسيطرق PowerBill مستوى اليوم بشيفرة مورس: حرف واحد، في أقل من ثانية.';
+
+  @override
+  String get hapticWhy =>
+      'المستوى تحمله عادةً ألوان وكلمة وشريط، وكلها تحتاج النظر. هذه المعلومة نفسها عبر اللمس، يمكنك التحقق منها وأنت خارج من الباب.';
+
+  @override
+  String get hapticEnable => 'تفعيل';
+
+  @override
+  String get hapticSkip => 'ليس الآن';
+
+  @override
+  String get hapticSetting => 'تنبيه لمسي للسعر';
 }

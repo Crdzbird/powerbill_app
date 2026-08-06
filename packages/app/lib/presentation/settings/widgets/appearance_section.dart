@@ -6,6 +6,7 @@ import 'package:app/presentation/settings/cubit/font/widget/font_bottomsheet.dar
 import 'package:app/presentation/settings/cubit/font/widget/font_chip.dart';
 import 'package:app/presentation/settings/widgets/add_widget_tile.dart';
 import 'package:app/presentation/settings/widgets/glass/glass_tile.dart';
+import 'package:app/presentation/settings/widgets/haptic/haptic_cue_tile.dart';
 import 'package:app/presentation/settings/widgets/language/language_bottomsheet.dart';
 import 'package:app/presentation/settings/widgets/language/language_chip.dart';
 import 'package:app/presentation/settings/widgets/settings_section.dart';
@@ -63,6 +64,7 @@ class AppearanceSection extends StatelessWidget {
         ),
         // Absent off iOS, so it must not leave a gap when it is not there.
         const GlassTile(),
+        const HapticCueTile(),
         const AddWidgetTile(),
       ],
     );

@@ -780,6 +780,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pricesExcludeTax => 'Prices shown exclude tax.';
+
+  @override
+  String get hapticTitle => 'Feel the price?';
+
+  @override
+  String get hapticWhat =>
+      'Hold the price on the dashboard and PowerBill taps out today\'s level in Morse — one short letter, under a second.';
+
+  @override
+  String get hapticWhy =>
+      'The level is otherwise carried by a colour, a word and a bar — all of which want eyes. This is the same fact through touch, so you can check on the way out of the door.';
+
+  @override
+  String get hapticEnable => 'Turn it on';
+
+  @override
+  String get hapticSkip => 'Not now';
+
+  @override
+  String get hapticSetting => 'Haptic price cue';
 }
 
 /// The translations for English (`en_EN`).
@@ -1558,6 +1578,26 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get pricesExcludeTax => 'Prices shown exclude tax.';
+
+  @override
+  String get hapticTitle => 'Feel the price?';
+
+  @override
+  String get hapticWhat =>
+      'Hold the price on the dashboard and PowerBill taps out today\'s level in Morse — one short letter, under a second.';
+
+  @override
+  String get hapticWhy =>
+      'The level is otherwise carried by a colour, a word and a bar — all of which want eyes. This is the same fact through touch, so you can check on the way out of the door.';
+
+  @override
+  String get hapticEnable => 'Turn it on';
+
+  @override
+  String get hapticSkip => 'Not now';
+
+  @override
+  String get hapticSetting => 'Haptic price cue';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -2336,4 +2376,24 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get pricesExcludeTax => 'Prices shown exclude tax.';
+
+  @override
+  String get hapticTitle => 'Feel the price?';
+
+  @override
+  String get hapticWhat =>
+      'Hold the price on the dashboard and PowerBill taps out today\'s level in Morse — one short letter, under a second.';
+
+  @override
+  String get hapticWhy =>
+      'The level is otherwise carried by a colour, a word and a bar — all of which want eyes. This is the same fact through touch, so you can check on the way out of the door.';
+
+  @override
+  String get hapticEnable => 'Turn it on';
+
+  @override
+  String get hapticSkip => 'Not now';
+
+  @override
+  String get hapticSetting => 'Haptic price cue';
 }

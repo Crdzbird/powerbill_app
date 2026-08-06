@@ -786,6 +786,26 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get pricesExcludeTax =>
       'I prezzi mostrati sono al netto delle imposte.';
+
+  @override
+  String get hapticTitle => 'Sentire il prezzo?';
+
+  @override
+  String get hapticWhat =>
+      'Tieni premuto il prezzo nella schermata principale e PowerBill batte il livello di oggi in codice Morse: una sola lettera, meno di un secondo.';
+
+  @override
+  String get hapticWhy =>
+      'Il livello è altrimenti affidato a un colore, una parola e una barra: tutto richiede gli occhi. Questa è la stessa informazione al tatto, verificabile sulla porta di casa.';
+
+  @override
+  String get hapticEnable => 'Attiva';
+
+  @override
+  String get hapticSkip => 'Non ora';
+
+  @override
+  String get hapticSetting => 'Segnale aptico del prezzo';
 }
 
 /// The translations for Italian, as used in Italy (`it_IT`).
@@ -1570,4 +1590,24 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
   @override
   String get pricesExcludeTax =>
       'I prezzi mostrati sono al netto delle imposte.';
+
+  @override
+  String get hapticTitle => 'Sentire il prezzo?';
+
+  @override
+  String get hapticWhat =>
+      'Tieni premuto il prezzo nella schermata principale e PowerBill batte il livello di oggi in codice Morse: una sola lettera, meno di un secondo.';
+
+  @override
+  String get hapticWhy =>
+      'Il livello è altrimenti affidato a un colore, una parola e una barra: tutto richiede gli occhi. Questa è la stessa informazione al tatto, verificabile sulla porta di casa.';
+
+  @override
+  String get hapticEnable => 'Attiva';
+
+  @override
+  String get hapticSkip => 'Non ora';
+
+  @override
+  String get hapticSetting => 'Segnale aptico del prezzo';
 }

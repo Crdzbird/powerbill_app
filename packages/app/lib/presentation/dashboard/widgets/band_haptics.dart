@@ -1,4 +1,6 @@
+import 'package:app/presentation/settings/cubit/haptic/haptic_cues_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:haptic_morse/haptic_morse.dart';
 import 'package:haptic_morse/haptic_morse_vibration.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
@@ -29,6 +31,19 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 /// than a silent failure.
 abstract final class BandHaptics {
   static const _haptics = HapticVibration();
+
+  /// Plays [band] only if the user asked for the cue.
+  ///
+  /// Silent otherwise: a phone that buzzes at a touch nobody expected is worse
+  /// than a feature nobody found, and hardest on the people this is for.
+  static Future<void> playIfEnabled(BuildContext context, PriceBand band) {
+    if (!context.read<HapticCuesCubit>().state) return Future<void>.value();
+    return play(
+      band: band,
+      l10n: AppLocalizations.of(context),
+      messenger: ScaffoldMessenger.maybeOf(context),
+    );
+  }
 
   /// Plays [band] as Morse, or shows it when the motor cannot keep time.
   ///

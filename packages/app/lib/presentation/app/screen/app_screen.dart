@@ -4,6 +4,7 @@ import 'package:app/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
 import 'package:app/presentation/settings/cubit/font/font_cubit.dart';
 import 'package:app/presentation/settings/cubit/gdpr/gdpr_cubit.dart';
 import 'package:app/presentation/settings/cubit/glass/glass_cubit.dart';
+import 'package:app/presentation/settings/cubit/haptic/haptic_cues_cubit.dart';
 import 'package:app/presentation/settings/cubit/language/language_cubit.dart';
 import 'package:app/presentation/settings/cubit/onesignal/onesignal_cubit.dart';
 import 'package:app/presentation/settings/cubit/theme/theme_cubit.dart';
@@ -109,8 +110,9 @@ class AppScreen extends StatelessWidget {
           BlocProvider.value(value: _daltonismCubit),
           BlocProvider.value(value: _onesignalCubit),
           BlocProvider.value(value: _gdprCubit),
-          // Built here rather than threaded through all three entrypoints.
+          // Built here, not threaded through the entrypoints.
           BlocProvider(create: (_) => GlassCubit(_preferencesDatasource)),
+          BlocProvider(create: (_) => HapticCuesCubit(_preferencesDatasource)),
         ],
         child: AppView(),
       ),

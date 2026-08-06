@@ -783,6 +783,26 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get pricesExcludeTax => 'Los precios mostrados no incluyen impuestos.';
+
+  @override
+  String get hapticTitle => '¿Sentir el precio?';
+
+  @override
+  String get hapticWhat =>
+      'Mantén pulsado el precio en la pantalla principal y PowerBill marca el nivel de hoy en Morse: una sola letra, menos de un segundo.';
+
+  @override
+  String get hapticWhy =>
+      'El nivel se muestra con un color, una palabra y una barra: todo requiere mirar. Esto es lo mismo a través del tacto, para comprobarlo al salir por la puerta.';
+
+  @override
+  String get hapticEnable => 'Activar';
+
+  @override
+  String get hapticSkip => 'Ahora no';
+
+  @override
+  String get hapticSetting => 'Aviso háptico del precio';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -1564,6 +1584,26 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get pricesExcludeTax => 'Los precios mostrados no incluyen impuestos.';
+
+  @override
+  String get hapticTitle => '¿Sentir el precio?';
+
+  @override
+  String get hapticWhat =>
+      'Mantén pulsado el precio en la pantalla principal y PowerBill marca el nivel de hoy en Morse: una sola letra, menos de un segundo.';
+
+  @override
+  String get hapticWhy =>
+      'El nivel se muestra con un color, una palabra y una barra: todo requiere mirar. Esto es lo mismo a través del tacto, para comprobarlo al salir por la puerta.';
+
+  @override
+  String get hapticEnable => 'Activar';
+
+  @override
+  String get hapticSkip => 'Ahora no';
+
+  @override
+  String get hapticSetting => 'Aviso háptico del precio';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -2345,4 +2385,24 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get pricesExcludeTax => 'Los precios mostrados no incluyen impuestos.';
+
+  @override
+  String get hapticTitle => '¿Sentir el precio?';
+
+  @override
+  String get hapticWhat =>
+      'Mantén pulsado el precio en la pantalla principal y PowerBill marca el nivel de hoy en Morse: una sola letra, menos de un segundo.';
+
+  @override
+  String get hapticWhy =>
+      'El nivel se muestra con un color, una palabra y una barra: todo requiere mirar. Esto es lo mismo a través del tacto, para comprobarlo al salir por la puerta.';
+
+  @override
+  String get hapticEnable => 'Activar';
+
+  @override
+  String get hapticSkip => 'Ahora no';
+
+  @override
+  String get hapticSetting => 'Aviso háptico del precio';
 }

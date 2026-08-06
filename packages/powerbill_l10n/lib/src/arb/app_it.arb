@@ -537,5 +537,29 @@
     "pricesExcludeTax": "I prezzi mostrati sono al netto delle imposte.",
     "@pricesExcludeTax": {
         "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
+    },
+    "hapticTitle": "Sentire il prezzo?",
+    "@hapticTitle": {
+        "description": "Title of the first-run haptic cue sheet"
+    },
+    "hapticWhat": "Tieni premuto il prezzo nella schermata principale e PowerBill batte il livello di oggi in codice Morse: una sola lettera, meno di un secondo.",
+    "@hapticWhat": {
+        "description": "What the haptic cue does"
+    },
+    "hapticWhy": "Il livello è altrimenti affidato a un colore, una parola e una barra: tutto richiede gli occhi. Questa è la stessa informazione al tatto, verificabile sulla porta di casa.",
+    "@hapticWhy": {
+        "description": "Why it helps"
+    },
+    "hapticEnable": "Attiva",
+    "@hapticEnable": {
+        "description": "Enables the haptic cue"
+    },
+    "hapticSkip": "Non ora",
+    "@hapticSkip": {
+        "description": "Leaves it off"
+    },
+    "hapticSetting": "Segnale aptico del prezzo",
+    "@hapticSetting": {
+        "description": "Settings row label for the haptic cue"
     }
 }

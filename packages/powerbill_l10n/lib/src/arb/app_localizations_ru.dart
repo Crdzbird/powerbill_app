@@ -778,6 +778,26 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get pricesExcludeTax => 'Указанные цены без налога.';
+
+  @override
+  String get hapticTitle => 'Чувствовать цену?';
+
+  @override
+  String get hapticWhat =>
+      'Удерживайте цену на главном экране, и PowerBill отстучит сегодняшний уровень азбукой Морзе — одна буква, меньше секунды.';
+
+  @override
+  String get hapticWhy =>
+      'Иначе уровень передают цвет, слово и полоса — всё это требует глаз. Здесь то же самое на ощупь, можно проверить уже в дверях.';
+
+  @override
+  String get hapticEnable => 'Включить';
+
+  @override
+  String get hapticSkip => 'Не сейчас';
+
+  @override
+  String get hapticSetting => 'Тактильный сигнал цены';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -1554,4 +1574,24 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get pricesExcludeTax => 'Указанные цены без налога.';
+
+  @override
+  String get hapticTitle => 'Чувствовать цену?';
+
+  @override
+  String get hapticWhat =>
+      'Удерживайте цену на главном экране, и PowerBill отстучит сегодняшний уровень азбукой Морзе — одна буква, меньше секунды.';
+
+  @override
+  String get hapticWhy =>
+      'Иначе уровень передают цвет, слово и полоса — всё это требует глаз. Здесь то же самое на ощупь, можно проверить уже в дверях.';
+
+  @override
+  String get hapticEnable => 'Включить';
+
+  @override
+  String get hapticSkip => 'Не сейчас';
+
+  @override
+  String get hapticSetting => 'Тактильный сигнал цены';
 }

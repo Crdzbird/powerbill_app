@@ -9,6 +9,7 @@ enum KeyEnum {
   gdprKey(Key('gdpr')),
   datePickerKey(Key('datePicker')),
   analyticsConsentKey(Key('analyticsConsent')),
+  hapticCueKey(Key('hapticCue')),
   addWidgetKey(Key('addWidget'));
 
   const KeyEnum(this.key);

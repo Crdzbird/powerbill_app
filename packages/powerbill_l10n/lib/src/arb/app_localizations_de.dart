@@ -782,6 +782,26 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get pricesExcludeTax =>
       'Die angezeigten Preise verstehen sich ohne Steuern.';
+
+  @override
+  String get hapticTitle => 'Den Preis fühlen?';
+
+  @override
+  String get hapticWhat =>
+      'Halte den Preis auf der Startseite gedrückt, und PowerBill klopft das heutige Niveau in Morsezeichen — ein kurzer Buchstabe, unter einer Sekunde.';
+
+  @override
+  String get hapticWhy =>
+      'Das Niveau steht sonst in einer Farbe, einem Wort und einem Balken — alles fürs Auge. Dies ist dieselbe Information über den Tastsinn, prüfbar noch an der Tür.';
+
+  @override
+  String get hapticEnable => 'Einschalten';
+
+  @override
+  String get hapticSkip => 'Jetzt nicht';
+
+  @override
+  String get hapticSetting => 'Haptischer Preishinweis';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -1562,4 +1582,24 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
   @override
   String get pricesExcludeTax =>
       'Die angezeigten Preise verstehen sich ohne Steuern.';
+
+  @override
+  String get hapticTitle => 'Den Preis fühlen?';
+
+  @override
+  String get hapticWhat =>
+      'Halte den Preis auf der Startseite gedrückt, und PowerBill klopft das heutige Niveau in Morsezeichen — ein kurzer Buchstabe, unter einer Sekunde.';
+
+  @override
+  String get hapticWhy =>
+      'Das Niveau steht sonst in einer Farbe, einem Wort und einem Balken — alles fürs Auge. Dies ist dieselbe Information über den Tastsinn, prüfbar noch an der Tür.';
+
+  @override
+  String get hapticEnable => 'Einschalten';
+
+  @override
+  String get hapticSkip => 'Jetzt nicht';
+
+  @override
+  String get hapticSetting => 'Haptischer Preishinweis';
 }

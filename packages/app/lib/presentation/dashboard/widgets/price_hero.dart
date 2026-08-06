@@ -92,9 +92,6 @@ class PriceHero extends StatelessWidget {
     );
   }
 
-  Future<void> _feel(BuildContext context) => BandHaptics.play(
-    band: band,
-    l10n: context.l10n,
-    messenger: ScaffoldMessenger.maybeOf(context),
-  );
+  Future<void> _feel(BuildContext context) =>
+      BandHaptics.playIfEnabled(context, band);
 }

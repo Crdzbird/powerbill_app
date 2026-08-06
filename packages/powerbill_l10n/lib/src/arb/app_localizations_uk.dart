@@ -778,6 +778,26 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get pricesExcludeTax => 'Наведені ціни без податку.';
+
+  @override
+  String get hapticTitle => 'Відчувати ціну?';
+
+  @override
+  String get hapticWhat =>
+      'Утримуйте ціну на головному екрані, і PowerBill відстукає сьогоднішній рівень азбукою Морзе — одна літера, менше секунди.';
+
+  @override
+  String get hapticWhy =>
+      'Інакше рівень несуть колір, слово і смуга — усе це потребує очей. Це те саме на дотик, можна перевірити вже у дверях.';
+
+  @override
+  String get hapticEnable => 'Увімкнути';
+
+  @override
+  String get hapticSkip => 'Не зараз';
+
+  @override
+  String get hapticSetting => 'Тактильний сигнал ціни';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -1554,4 +1574,24 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get pricesExcludeTax => 'Наведені ціни без податку.';
+
+  @override
+  String get hapticTitle => 'Відчувати ціну?';
+
+  @override
+  String get hapticWhat =>
+      'Утримуйте ціну на головному екрані, і PowerBill відстукає сьогоднішній рівень азбукою Морзе — одна літера, менше секунди.';
+
+  @override
+  String get hapticWhy =>
+      'Інакше рівень несуть колір, слово і смуга — усе це потребує очей. Це те саме на дотик, можна перевірити вже у дверях.';
+
+  @override
+  String get hapticEnable => 'Увімкнути';
+
+  @override
+  String get hapticSkip => 'Не зараз';
+
+  @override
+  String get hapticSetting => 'Тактильний сигнал ціни';
 }

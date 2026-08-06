@@ -537,5 +537,29 @@
     "pricesExcludeTax": "Prețurile afișate nu includ taxele.",
     "@pricesExcludeTax": {
         "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
+    },
+    "hapticTitle": "Simți prețul?",
+    "@hapticTitle": {
+        "description": "Title of the first-run haptic cue sheet"
+    },
+    "hapticWhat": "Ține apăsat pe preț în ecranul principal și PowerBill bate nivelul de azi în cod Morse: o singură literă, sub o secundă.",
+    "@hapticWhat": {
+        "description": "What the haptic cue does"
+    },
+    "hapticWhy": "Nivelul e purtat altfel de o culoare, un cuvânt și o bară — toate cer ochii. Aceasta e aceeași informație prin atingere, de verificat chiar în ușă.",
+    "@hapticWhy": {
+        "description": "Why it helps"
+    },
+    "hapticEnable": "Activează",
+    "@hapticEnable": {
+        "description": "Enables the haptic cue"
+    },
+    "hapticSkip": "Nu acum",
+    "@hapticSkip": {
+        "description": "Leaves it off"
+    },
+    "hapticSetting": "Semnal haptic pentru preț",
+    "@hapticSetting": {
+        "description": "Settings row label for the haptic cue"
     }
 }

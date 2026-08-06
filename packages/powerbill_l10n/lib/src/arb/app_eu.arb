@@ -478,5 +478,29 @@
     "pricesExcludeTax": "Erakutsitako prezioek ez dituzte zergak barne.",
     "@pricesExcludeTax": {
         "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
+    },
+    "hapticTitle": "Prezioa sentitu nahi duzu?",
+    "@hapticTitle": {
+        "description": "Title of the first-run haptic cue sheet"
+    },
+    "hapticWhat": "Eutsi sakatuta prezioari pantaila nagusian eta PowerBill-ek gaurko maila Morse kodean joko du: letra bakarra, segundo bat baino gutxiago.",
+    "@hapticWhat": {
+        "description": "What the haptic cue does"
+    },
+    "hapticWhy": "Maila kolore batek, hitz batek eta barra batek adierazten dute: hirurek begiak behar dituzte. Hau gauza bera da ukimenaren bidez.",
+    "@hapticWhy": {
+        "description": "Why it helps"
+    },
+    "hapticEnable": "Aktibatu",
+    "@hapticEnable": {
+        "description": "Enables the haptic cue"
+    },
+    "hapticSkip": "Orain ez",
+    "@hapticSkip": {
+        "description": "Leaves it off"
+    },
+    "hapticSetting": "Prezioaren ukimen-abisua",
+    "@hapticSetting": {
+        "description": "Settings row label for the haptic cue"
     }
 }

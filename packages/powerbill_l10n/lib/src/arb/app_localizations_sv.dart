@@ -783,6 +783,26 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get pricesExcludeTax => 'Priserna visas exklusive moms.';
+
+  @override
+  String get hapticTitle => 'Känna priset?';
+
+  @override
+  String get hapticWhat =>
+      'Håll in priset på startskärmen så knackar PowerBill ut dagens nivå i morse — en enda bokstav, under en sekund.';
+
+  @override
+  String get hapticWhy =>
+      'Nivån bärs annars av en färg, ett ord och en stapel — allt kräver ögon. Det här är samma sak genom känseln, att kolla i dörren.';
+
+  @override
+  String get hapticEnable => 'Slå på';
+
+  @override
+  String get hapticSkip => 'Inte nu';
+
+  @override
+  String get hapticSetting => 'Haptisk prissignal';
 }
 
 /// The translations for Swedish, as used in Sweden (`sv_SE`).
@@ -1564,4 +1584,24 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String get pricesExcludeTax => 'Priserna visas exklusive moms.';
+
+  @override
+  String get hapticTitle => 'Känna priset?';
+
+  @override
+  String get hapticWhat =>
+      'Håll in priset på startskärmen så knackar PowerBill ut dagens nivå i morse — en enda bokstav, under en sekund.';
+
+  @override
+  String get hapticWhy =>
+      'Nivån bärs annars av en färg, ett ord och en stapel — allt kräver ögon. Det här är samma sak genom känseln, att kolla i dörren.';
+
+  @override
+  String get hapticEnable => 'Slå på';
+
+  @override
+  String get hapticSkip => 'Inte nu';
+
+  @override
+  String get hapticSetting => 'Haptisk prissignal';
 }

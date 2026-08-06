@@ -780,6 +780,26 @@ class AppLocalizationsEu extends AppLocalizations {
   @override
   String get pricesExcludeTax =>
       'Erakutsitako prezioek ez dituzte zergak barne.';
+
+  @override
+  String get hapticTitle => 'Prezioa sentitu nahi duzu?';
+
+  @override
+  String get hapticWhat =>
+      'Eutsi sakatuta prezioari pantaila nagusian eta PowerBill-ek gaurko maila Morse kodean joko du: letra bakarra, segundo bat baino gutxiago.';
+
+  @override
+  String get hapticWhy =>
+      'Maila kolore batek, hitz batek eta barra batek adierazten dute: hirurek begiak behar dituzte. Hau gauza bera da ukimenaren bidez.';
+
+  @override
+  String get hapticEnable => 'Aktibatu';
+
+  @override
+  String get hapticSkip => 'Orain ez';
+
+  @override
+  String get hapticSetting => 'Prezioaren ukimen-abisua';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -1558,4 +1578,24 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
   @override
   String get pricesExcludeTax =>
       'Erakutsitako prezioek ez dituzte zergak barne.';
+
+  @override
+  String get hapticTitle => 'Prezioa sentitu nahi duzu?';
+
+  @override
+  String get hapticWhat =>
+      'Eutsi sakatuta prezioari pantaila nagusian eta PowerBill-ek gaurko maila Morse kodean joko du: letra bakarra, segundo bat baino gutxiago.';
+
+  @override
+  String get hapticWhy =>
+      'Maila kolore batek, hitz batek eta barra batek adierazten dute: hirurek begiak behar dituzte. Hau gauza bera da ukimenaren bidez.';
+
+  @override
+  String get hapticEnable => 'Aktibatu';
+
+  @override
+  String get hapticSkip => 'Orain ez';
+
+  @override
+  String get hapticSetting => 'Prezioaren ukimen-abisua';
 }

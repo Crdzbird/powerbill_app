@@ -537,5 +537,29 @@
     "pricesExcludeTax": "Priserna visas exklusive moms.",
     "@pricesExcludeTax": {
         "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
+    },
+    "hapticTitle": "Känna priset?",
+    "@hapticTitle": {
+        "description": "Title of the first-run haptic cue sheet"
+    },
+    "hapticWhat": "Håll in priset på startskärmen så knackar PowerBill ut dagens nivå i morse — en enda bokstav, under en sekund.",
+    "@hapticWhat": {
+        "description": "What the haptic cue does"
+    },
+    "hapticWhy": "Nivån bärs annars av en färg, ett ord och en stapel — allt kräver ögon. Det här är samma sak genom känseln, att kolla i dörren.",
+    "@hapticWhy": {
+        "description": "Why it helps"
+    },
+    "hapticEnable": "Slå på",
+    "@hapticEnable": {
+        "description": "Enables the haptic cue"
+    },
+    "hapticSkip": "Inte nu",
+    "@hapticSkip": {
+        "description": "Leaves it off"
+    },
+    "hapticSetting": "Haptisk prissignal",
+    "@hapticSetting": {
+        "description": "Settings row label for the haptic cue"
     }
 }

@@ -9,7 +9,14 @@ enum PreferencesEnum {
 
   /// Whether the analytics question has been put to this install yet.
   /// Distinct from the answer: 'not asked' and 'said no' are different.
-  analyticsAsked('analyticsAsked');
+  analyticsAsked('analyticsAsked'),
+
+  /// Whether the price band is also tapped out on the motor.
+  hapticCues('hapticCues'),
+
+  /// Whether the haptics question has been put yet — same split as
+  /// [analyticsAsked], and for the same reason.
+  hapticCuesAsked('hapticCuesAsked');
 
   const PreferencesEnum(this.cachedName);
 

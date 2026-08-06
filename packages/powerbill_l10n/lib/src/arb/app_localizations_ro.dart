@@ -783,6 +783,26 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get pricesExcludeTax => 'Prețurile afișate nu includ taxele.';
+
+  @override
+  String get hapticTitle => 'Simți prețul?';
+
+  @override
+  String get hapticWhat =>
+      'Ține apăsat pe preț în ecranul principal și PowerBill bate nivelul de azi în cod Morse: o singură literă, sub o secundă.';
+
+  @override
+  String get hapticWhy =>
+      'Nivelul e purtat altfel de o culoare, un cuvânt și o bară — toate cer ochii. Aceasta e aceeași informație prin atingere, de verificat chiar în ușă.';
+
+  @override
+  String get hapticEnable => 'Activează';
+
+  @override
+  String get hapticSkip => 'Nu acum';
+
+  @override
+  String get hapticSetting => 'Semnal haptic pentru preț';
 }
 
 /// The translations for Romanian Moldavian Moldovan, as used in Romania (`ro_RO`).
@@ -1564,4 +1584,24 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String get pricesExcludeTax => 'Prețurile afișate nu includ taxele.';
+
+  @override
+  String get hapticTitle => 'Simți prețul?';
+
+  @override
+  String get hapticWhat =>
+      'Ține apăsat pe preț în ecranul principal și PowerBill bate nivelul de azi în cod Morse: o singură literă, sub o secundă.';
+
+  @override
+  String get hapticWhy =>
+      'Nivelul e purtat altfel de o culoare, un cuvânt și o bară — toate cer ochii. Aceasta e aceeași informație prin atingere, de verificat chiar în ușă.';
+
+  @override
+  String get hapticEnable => 'Activează';
+
+  @override
+  String get hapticSkip => 'Nu acum';
+
+  @override
+  String get hapticSetting => 'Semnal haptic pentru preț';
 }

@@ -780,6 +780,26 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get pricesExcludeTax => 'Els preus mostrats no inclouen impostos.';
+
+  @override
+  String get hapticTitle => 'Vols sentir el preu?';
+
+  @override
+  String get hapticWhat =>
+      'Mantén premut el preu a la pantalla principal i PowerBill marca el nivell d\'avui en Morse: una sola lletra, menys d\'un segon.';
+
+  @override
+  String get hapticWhy =>
+      'El nivell es mostra amb un color, una paraula i una barra: tot demana mirar. Això és el mateix pel tacte, per comprovar-ho tot sortint per la porta.';
+
+  @override
+  String get hapticEnable => 'Activa-ho';
+
+  @override
+  String get hapticSkip => 'Ara no';
+
+  @override
+  String get hapticSetting => 'Avís hàptic del preu';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -1558,6 +1578,26 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get pricesExcludeTax => 'Els preus mostrats no inclouen impostos.';
+
+  @override
+  String get hapticTitle => 'Vols sentir el preu?';
+
+  @override
+  String get hapticWhat =>
+      'Mantén premut el preu a la pantalla principal i PowerBill marca el nivell d\'avui en Morse: una sola lletra, menys d\'un segon.';
+
+  @override
+  String get hapticWhy =>
+      'El nivell es mostra amb un color, una paraula i una barra: tot demana mirar. Això és el mateix pel tacte, per comprovar-ho tot sortint per la porta.';
+
+  @override
+  String get hapticEnable => 'Activa-ho';
+
+  @override
+  String get hapticSkip => 'Ara no';
+
+  @override
+  String get hapticSetting => 'Avís hàptic del preu';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -2339,4 +2379,24 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get pricesExcludeTax => 'Els preus mostrats no inclouen impostos.';
+
+  @override
+  String get hapticTitle => 'Vols sentir el preu?';
+
+  @override
+  String get hapticWhat =>
+      'Mantén premut el preu a la pantalla principal i PowerBill marca el nivell d\'avui en Morse: una sola lletra, menys d\'un segon.';
+
+  @override
+  String get hapticWhy =>
+      'El nivell es mostra amb un color, una paraula i una barra: tot demana mirar. Això és el mateix pel tacte, per comprovar-ho tot sortint per la porta.';
+
+  @override
+  String get hapticEnable => 'Activa-ho';
+
+  @override
+  String get hapticSkip => 'Ara no';
+
+  @override
+  String get hapticSetting => 'Avís hàptic del preu';
 }

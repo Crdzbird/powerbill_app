@@ -9,11 +9,15 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 /// off-screen. Inset and rounded, it reads as a pane over the content rather
 /// than as the background of the top strip.
 ///
-/// The pane starts *below* the status bar, so the clock sits on the page and
-/// not on the glass — which is what iOS does, and what stops the pane looking
-/// like a lid jammed against the top edge. `primary: false` is how the inner
-/// [AppBar] is talked out of reserving that strip again, the [SafeArea]
-/// outside having already spent it.
+/// The pane reaches the *top edge* and carries the status bar on it. It used to
+/// start below the status bar, so the clock sat on the page rather than on the
+/// glass. That held only while nothing could pass underneath. On the screens
+/// that extend their body behind the bar — which they must, or the glass has
+/// nothing to refract — the page scrolled up through that strip and ran into
+/// the clock and the battery with nothing in between.
+///
+/// So the margins are on three sides, not four: still a pane rather than the
+/// background of the top strip, and what iOS does with its own bars.
 ///
 /// Not wrapped at all when the material is off, rather than wrapped in the
 /// solid fallback: a bar that never had glass must render exactly as before.
@@ -57,9 +61,9 @@ class GlassAppBar extends StatelessWidget implements PreferredSizeWidget {
       actions: actions,
       leading: leading,
       centerTitle: centerTitle,
-      // The pane takes the status-bar strip as margin, so the bar inside must
-      // not reserve it again.
-      primary: !frosted,
+      // No `primary: false` any more: the pane covers the status bar, so the
+      // bar inside reserves it exactly as an ordinary AppBar does, which is
+      // the default.
       backgroundColor: frosted ? Colors.transparent : null,
       surfaceTintColor: frosted ? Colors.transparent : null,
       elevation: frosted ? 0 : null,
@@ -75,26 +79,17 @@ class GlassAppBar extends StatelessWidget implements PreferredSizeWidget {
 
     if (!frosted) return bar;
 
-    return SafeArea(
-      bottom: false,
-      child: Padding(
-        padding: const EdgeInsets.all(_margin),
-        child: Glass(radius: PowerbillRadius.xl, child: bar),
+    // The vertical margin all goes below the pane, so the glass box is exactly
+    // the height `primary: true` needs — status bar plus toolbar. Splitting it
+    // top and bottom would leave the pane that much shorter than the bar
+    // inside it.
+    return Padding(
+      padding: const EdgeInsets.only(
+        left: _margin,
+        right: _margin,
+        bottom: _margin * 2,
       ),
+      child: Glass(radius: PowerbillRadius.xl, child: bar),
     );
   }
-}
-
-/// The same material behind a [SliverAppBar].
-///
-/// A sliver cannot be wrapped, so the glass goes in `flexibleSpace` — behind
-/// the bar's content, filling the same box, inset so it floats like every
-/// other pane. Null when the material is off, which is what `flexibleSpace`
-/// expects for "nothing here".
-Widget? glassFlexibleSpace(BuildContext context) {
-  if (!GlassScope.isActiveIn(context)) return null;
-  return const Padding(
-    padding: EdgeInsets.all(PowerbillSpacing.space2),
-    child: Glass(radius: PowerbillRadius.xl, child: SizedBox.expand()),
-  );
 }

@@ -25,6 +25,7 @@ export 'src/tokens/powerbill_spacing.dart';
 export 'src/widgets/adaptive_scroll_view.dart';
 export 'src/widgets/fading_edge_scrollview.dart';
 export 'src/widgets/glass_app_bar.dart';
+export 'src/widgets/glass_flexible_space.dart';
 export 'src/widgets/glass_snack_bar.dart';
 export 'src/widgets/marquee_text.dart';
 export 'src/widgets/platform_draggable_sheet.dart';

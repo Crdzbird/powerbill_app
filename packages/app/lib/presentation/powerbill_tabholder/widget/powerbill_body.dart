@@ -50,7 +50,12 @@ class PowerbillBody extends StatelessWidget {
       onDestinationSelected: _onTap,
       labelType: NavigationRailLabelType.all,
       backgroundColor: frosted ? Colors.transparent : null,
-      elevation: frosted ? 0 : null,
+      // Deliberately not `elevation: 0`. NavigationRail asserts
+      // `elevation == null || elevation > 0`, unlike NavigationBar, which takes
+      // zero happily — so the line copied across from the bottom bar crashed
+      // the app the moment a device was wide enough to show the rail. Null is
+      // the default and already draws nothing; the transparent background is
+      // what stops the surface painting over the glass.
       destinations: [
         for (final destination in PowerbillDestination.values)
           NavigationRailDestination(

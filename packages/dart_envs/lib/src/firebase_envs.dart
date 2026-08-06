@@ -20,21 +20,21 @@ mixin FirebaseEnvs {
   String get bundleIdIosMac => const String.fromEnvironment('bundleIdIosMac');
 
   String get messagingSenderId =>
-  const String.fromEnvironment('messagingSenderId');
+      const String.fromEnvironment('messagingSenderId');
 
   String get storageBucket => const String.fromEnvironment('storageBucket');
 
   String get apiKeyFirebaseWindowWeb =>
-  const String.fromEnvironment('apiKeyFirebaseWindowWeb');
+      const String.fromEnvironment('apiKeyFirebaseWindowWeb');
 
   String get apiKeyFirebaseAndroid =>
-  const String.fromEnvironment('apiKeyFirebaseAndroid');
+      const String.fromEnvironment('apiKeyFirebaseAndroid');
 
   String get apiKeyFirebaseIosMac =>
-  const String.fromEnvironment('apiKeyFirebaseIosMac');
+      const String.fromEnvironment('apiKeyFirebaseIosMac');
 
   String get authDomainWebWindows =>
-  const String.fromEnvironment('authDomainWebWindows');
+      const String.fromEnvironment('authDomainWebWindows');
 
   String get appIdAndroid => const String.fromEnvironment('appIdAndroid');
 

@@ -32,6 +32,14 @@ final class DartEnvs with EnvironmentEnvs, FirebaseEnvs {
   /// The API key for onesignal.
   String get onesignalApiKey => const String.fromEnvironment('onesignalApiKey');
 
+  /// The numeric App Store id, for the "Rate PowerBill" fallback.
+  ///
+  /// Empty until the app has a listing, and empty is a meaningful value: with
+  /// no id, iOS has nowhere to send someone, so the fallback is skipped rather
+  /// than opening the store's "not found" page. Android never needs it — it
+  /// resolves the listing from the package name.
+  String get appStoreId => const String.fromEnvironment('appStoreId');
+
   /// Where "Report a problem" sends its mail.
   ///
   /// A define rather than a literal in the widget: it is a real person's
@@ -42,20 +50,6 @@ final class DartEnvs with EnvironmentEnvs, FirebaseEnvs {
   /// Debug mode flag for the application.
   String get _debug =>
       const String.fromEnvironment('debug', defaultValue: 'false');
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
   /// Firebase app ID for Windows.
   String get appIdWindows => const String.fromEnvironment('appIdWindows');

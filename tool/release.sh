@@ -27,6 +27,10 @@ cd "$ROOT/packages/app"
 DEFINES=(
   --dart-define POWERBILL_PRODUCTION_URL="$POWERBILL_PRODUCTION_URL"
   --dart-define supportEmail="$POWERBILL_SUPPORT_EMAIL"
+  # Optional, unlike the two above: there is no id until the app has a
+  # listing, and an absent one simply disables the store fallback rather than
+  # sending anyone to a "not found" page. Set it once the listing exists.
+  --dart-define appStoreId="${POWERBILL_APP_STORE_ID:-}"
   --dart-define databaseName=powerbill.db
   --dart-define onesignalApiKey=8db8f333-48b7-4346-a7b6-f3af1ec88239
   --dart-define notificationChannel=PowerBillNotifier

@@ -15,4 +15,13 @@ void main() {
     expect(DartEnvs().environment, PowerbillEnvironment.production);
     expect(DartEnvs().baseUrl, isEmpty);
   });
+
+  group('the App Store id', () {
+    test('is empty when the build did not supply one', () {
+      // Empty is meaningful rather than a mistake: with no listing there is
+      // nowhere to send anyone, and RateTile skips the store fallback instead
+      // of opening the store's "not found" page.
+      expect(DartEnvs().appStoreId, isEmpty);
+    });
+  });
 }

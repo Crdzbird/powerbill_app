@@ -83,17 +83,16 @@ String resolveBaseUrl({
       'when building; see tool/release.sh.',
     );
   }
-  return switch (
-    resolveEnvironment(isRelease: isRelease, requested: requested)
-  ) {
+  return switch (resolveEnvironment(
+    isRelease: isRelease,
+    requested: requested,
+  )) {
     PowerbillEnvironment.production => production,
     // Falls back rather than throwing: a build that asked for staging without
     // being given one should reach the safe service, not fail to launch.
-    PowerbillEnvironment.staging => stagingUrl.trim().isEmpty
-        ? production
-        : stagingUrl.trim(),
-    PowerbillEnvironment.local => localUrl.trim().isEmpty
-        ? production
-        : localUrl.trim(),
+    PowerbillEnvironment.staging =>
+      stagingUrl.trim().isEmpty ? production : stagingUrl.trim(),
+    PowerbillEnvironment.local =>
+      localUrl.trim().isEmpty ? production : localUrl.trim(),
   };
 }

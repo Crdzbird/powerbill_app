@@ -1,4 +1,5 @@
 import 'package:app/models/extensions/build_context_extension.dart';
+import 'package:app/models/extensions/ltr_isolate.dart';
 import 'package:app/models/extensions/price_extension.dart';
 import 'package:app/models/extensions/widget_extension.dart';
 import 'package:app/presentation/widgets/marquee_text.dart';
@@ -48,15 +49,12 @@ class TextAmountNoTax extends StatelessWidget {
   final Decimal? _amount;
 
   /// The API's `amount_label` — this price already rendered for the language
-  /// the app asked for, currency symbol and unit included.
+  /// the app asked for, symbol and unit included.
   ///
-  /// Preferred over formatting [_amount] here, because the server renders the
-  /// same value elsewhere and two formatters drift: it prints `0,23052 €/kWh`
-  /// and a client rounding to two decimals prints `0,23 €` beside it, which
-  /// reads as a bug in the data rather than a difference in code.
-  ///
-  /// Empty on a row cached before the field existed, and on a null price. The
-  /// first falls back to formatting; the second shows nothing at all.
+  /// Preferred over formatting [_amount] here: the server renders the same
+  /// value elsewhere and two formatters drift, which reads as a bug in the
+  /// data rather than a difference in code. Empty on a row cached before the
+  /// field existed, and on a null price — the first falls back to formatting.
   final String _label;
   final String _currency;
   final bool _shimmer;
@@ -84,9 +82,14 @@ class TextAmountNoTax extends StatelessWidget {
     }
     return MarqueeText(
       child: Text(
-        _label.isNotEmpty
-            ? context.l10n.costRenderedNoTax(_label)
-            : context.l10n.costWithTaxExempt(_amount.asPriceOr('—'), _currency),
+        // One run either way: the server's label already carries its unit,
+        // and the fallback has the unit appended before fencing. Two separate
+        // runs get reordered by an Arabic paragraph.
+        context.l10n.costRenderedNoTax(
+          _label.isNotEmpty
+              ? _label.ltrIsolated
+              : "${_amount.asPriceOr('—')} $_currency".ltrIsolated,
+        ),
         style: style,
         textAlign: TextAlign.center,
       ),

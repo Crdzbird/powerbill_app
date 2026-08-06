@@ -47,6 +47,9 @@ class SourceMetric extends StatelessWidget {
           // The server's rendering when there is one. An em dash for "not
           // published", never 0.00000 and never a bare "€/kWh".
           valueLabel.isNotEmpty ? valueLabel : value.asPriceOr('—'),
+          // The whole string is a number and a unit, so the run is fenced at
+          // the widget rather than inside a sentence.
+          textDirection: TextDirection.ltr,
           style:
               (emphasised
                       ? context.textTheme.titleMedium

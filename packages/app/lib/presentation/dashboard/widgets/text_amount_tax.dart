@@ -1,4 +1,5 @@
 import 'package:app/models/extensions/build_context_extension.dart';
+import 'package:app/models/extensions/ltr_isolate.dart';
 import 'package:app/models/extensions/price_extension.dart';
 import 'package:app/models/extensions/widget_extension.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
@@ -59,9 +60,11 @@ class TextAmountTax extends StatelessWidget {
     }
     return MarqueeText(
       child: Text(
-        context.l10n.costWithTax(
-          _amount?.withIva.asPrice ?? '—',
-          _currency,
+        // Number and unit fenced as one run. Isolating only the number left
+        // the unit a separate run, which bidi then ordered against the Arabic
+        // paragraph — `€/kWh` rendered as `kWh/€`.
+        context.l10n.costRenderedWithTax(
+          '${_amount?.withIva.asPrice ?? '—'} $_currency'.ltrIsolated,
         ),
         style: style,
         textAlign: TextAlign.center,

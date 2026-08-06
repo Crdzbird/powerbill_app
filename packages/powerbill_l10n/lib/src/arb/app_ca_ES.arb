@@ -285,8 +285,6 @@
     "sectionNotifications": "Notificacions",
     "sectionPrivacy": "Privacitat",
     "sectionAbout": "Quant a",
-    "materialStandard": "Estàndard",
-    "sectionMaterial": "Material",
     "nowLabel": "Ara",
     "privacyPolicy": "Política de privacitat",
     "privacyPolicyUnavailable": "No s'ha pogut carregar la política de privacitat. Comprova la connexió i torna-ho a provar.",
@@ -301,87 +299,87 @@
     "addWidgetAction": "Afegeix",
     "addWidgetIosSteps": "iOS no permet que una app afegeixi el seu propi widget. Mantén premuda la pantalla d'inici, toca Edita, després Afegeix widget i tria PowerBill.",
     "gotIt": "Entesos",
-    "sectionSupport": "Support",
+    "sectionSupport": "Assistència",
     "@sectionSupport": {
         "description": "Heading for the help-and-feedback group in Settings"
     },
-    "rateApp": "Rate PowerBill",
+    "rateApp": "Valora PowerBill",
     "@rateApp": {
         "description": "Opens the store review prompt"
     },
-    "reportProblem": "Report a problem",
+    "reportProblem": "Informa d'un problema",
     "@reportProblem": {
         "description": "Opens an email to the developer"
     },
-    "reportEmailSubject": "PowerBill — problem report",
+    "reportEmailSubject": "PowerBill — informe de problema",
     "@reportEmailSubject": {
         "description": "Subject line of the report email"
     },
-    "reportEmailBody": "Describe what happened, and what you expected instead.\n\n———\nThe lines below help identify the build. Please keep them.\n",
+    "reportEmailBody": "Descriu què ha passat i què esperaves que passés.\n\n———\nLes línies de sota ajuden a identificar la versió. Si us plau, no les esborris.\n",
     "@reportEmailBody": {
         "description": "Body the report email is prefilled with, above the diagnostics"
     },
-    "reportEmailUnavailable": "No email app is set up on this device.",
+    "reportEmailUnavailable": "En aquest dispositiu no hi ha cap aplicació de correu configurada.",
     "@reportEmailUnavailable": {
         "description": "Shown when no mail client can be opened"
     },
-    "discoverTitle": "What PowerBill does",
+    "discoverTitle": "Què fa PowerBill",
     "@discoverTitle": {
         "description": "Title of the feature tour screen"
     },
-    "discoverSubtitle": "Everything the app can do, in one place.",
+    "discoverSubtitle": "Tot el que sap fer l'aplicació, en un sol lloc.",
     "@discoverSubtitle": {
         "description": "Subtitle of the feature tour screen"
     },
-    "discoverEntry": "Features",
+    "discoverEntry": "Funcions",
     "@discoverEntry": {
         "description": "Settings row that opens the feature tour"
     },
-    "discoverNowDetail": "The price right now, and whether that is cheap, average or dear for today.",
+    "discoverNowDetail": "El preu ara mateix, i si per avui és baix, mitjà o alt.",
     "@discoverNowDetail": {
         "description": "Feature tour: dashboard"
     },
-    "discoverForecastDetail": "Every hour of the day as a chart, with the full list underneath.",
+    "discoverForecastDetail": "Cada hora del dia en un gràfic, amb la llista completa a sota.",
     "@discoverForecastDetail": {
         "description": "Feature tour: day trend"
     },
-    "discoverBestHoursDetail": "The cheapest window to run a washing machine, dishwasher or dryer, and what it saves.",
+    "discoverBestHoursDetail": "La franja més barata per a la rentadora, el rentaplats o l'assecadora, i quant estalvies.",
     "@discoverBestHoursDetail": {
         "description": "Feature tour: best hours"
     },
-    "discoverCompareDetail": "The regulated tariff against the wholesale market, side by side.",
+    "discoverCompareDetail": "La tarifa regulada i el mercat majorista, l'una al costat de l'altre.",
     "@discoverCompareDetail": {
         "description": "Feature tour: compare"
     },
-    "discoverHistoryDetail": "Past days and months, so you can see how today compares.",
+    "discoverHistoryDetail": "Dies i mesos passats, per veure com se situa el d'avui.",
     "@discoverHistoryDetail": {
         "description": "Feature tour: history"
     },
-    "discoverNotificationsDetail": "Get told when the cheapest hour starts, or when the price climbs above average.",
+    "discoverNotificationsDetail": "Assabenta't quan comença l'hora més barata o quan el preu supera la mitjana.",
     "@discoverNotificationsDetail": {
         "description": "Feature tour: notifications"
     },
-    "discoverWidgetDetail": "Today's price on your home screen, without opening the app.",
+    "discoverWidgetDetail": "El preu d'avui a la pantalla d'inici, sense obrir l'aplicació.",
     "@discoverWidgetDetail": {
         "description": "Feature tour: home-screen widget"
     },
-    "discoverColorVisionDetail": "Recolours the price bands for eight kinds of colour vision, and never uses colour alone.",
+    "discoverColorVisionDetail": "Recolora les franges de preu per a vuit tipus de visió del color, i mai deixa que el color sol porti el significat.",
     "@discoverColorVisionDetail": {
         "description": "Feature tour: colour vision"
     },
-    "discoverGlassDetail": "Frosted bars that let the prices show through, on iOS.",
+    "discoverGlassDetail": "Barres translúcides que deixen veure els preus, a iOS.",
     "@discoverGlassDetail": {
         "description": "Feature tour: liquid glass"
     },
-    "discoverHapticsDetail": "Press and hold the price to feel today's band tapped out in Morse.",
+    "discoverHapticsDetail": "Mantén premut el preu per sentir la franja d'avui picada en codi Morse.",
     "@discoverHapticsDetail": {
         "description": "Feature tour: haptic band cue"
     },
-    "bandHapticHint": "Hold to feel the band",
+    "bandHapticHint": "Mantén premut per sentir la franja",
     "@bandHapticHint": {
         "description": "Accessibility hint on the dashboard price"
     },
-    "bandHapticMorse": "{band} is {morse} in Morse",
+    "bandHapticMorse": "{band} és {morse} en Morse",
     "@bandHapticMorse": {
         "description": "Shown when the device cannot vibrate a custom pattern",
         "placeholders": {
@@ -405,7 +403,7 @@
     "@bandAboveLetter": {
         "description": "Single letter tapped out for an expensive hour. Use a letter that exists in Morse."
     },
-    "a11yPriceNow": "Current price {price}, {band} for today",
+    "a11yPriceNow": "Preu actual {price}, {band} per avui",
     "@a11yPriceNow": {
         "description": "Screen-reader label for the dashboard price",
         "placeholders": {
@@ -421,23 +419,23 @@
     "@a11yBandCheap": {
         "description": "Price band, spoken"
     },
-    "a11yBandAverage": "average",
+    "a11yBandAverage": "a la mitjana",
     "@a11yBandAverage": {
         "description": "Price band, spoken"
     },
-    "a11yBandAbove": "above average",
+    "a11yBandAbove": "per sobre de la mitjana",
     "@a11yBandAbove": {
         "description": "Price band, spoken"
     },
-    "a11yChart": "Chart of today's prices by hour. Swipe through the list below for each hour.",
+    "a11yChart": "Gràfic dels preus d'avui hora per hora. Recorre la llista de sota per a cada hora.",
     "@a11yChart": {
         "description": "Screen-reader label for the forecast chart"
     },
-    "a11yRefresh": "Reload today's prices",
+    "a11yRefresh": "Torna a carregar els preus d'avui",
     "@a11yRefresh": {
         "description": "Screen-reader label for the refresh button"
     },
-    "bandHapticTitle": "Feel the price",
+    "bandHapticTitle": "Sent el preu",
     "@bandHapticTitle": {
         "description": "Name of the haptic band cue in the feature tour"
     },
@@ -445,7 +443,7 @@
     "@bandTopLetter": {
         "description": "Single letter tapped out for the dearest hours. Use a letter that exists in Morse."
     },
-    "a11yBandTop": "the dearest of the day",
+    "a11yBandTop": "el més car del dia",
     "@a11yBandTop": {
         "description": "Price band, spoken"
     },

@@ -596,12 +596,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sectionAbout => 'À propos';
 
   @override
-  String get materialStandard => 'Standard';
-
-  @override
-  String get sectionMaterial => 'Matériau';
-
-  @override
   String get nowLabel => 'Maintenant';
 
   @override
@@ -1395,12 +1389,6 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get sectionAbout => 'À propos';
-
-  @override
-  String get materialStandard => 'Standard';
-
-  @override
-  String get sectionMaterial => 'Matériau';
 
   @override
   String get nowLabel => 'Maintenant';

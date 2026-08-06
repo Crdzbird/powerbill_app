@@ -593,12 +593,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sectionAbout => 'О приложении';
 
   @override
-  String get materialStandard => 'Обычный';
-
-  @override
-  String get sectionMaterial => 'Материал';
-
-  @override
   String get nowLabel => 'Сейчас';
 
   @override
@@ -646,79 +640,80 @@ class AppLocalizationsRu extends AppLocalizations {
   String get gotIt => 'Понятно';
 
   @override
-  String get sectionSupport => 'Support';
+  String get sectionSupport => 'Поддержка';
 
   @override
-  String get rateApp => 'Rate PowerBill';
+  String get rateApp => 'Оценить PowerBill';
 
   @override
-  String get reportProblem => 'Report a problem';
+  String get reportProblem => 'Сообщить о проблеме';
 
   @override
-  String get reportEmailSubject => 'PowerBill — problem report';
+  String get reportEmailSubject => 'PowerBill — сообщение о проблеме';
 
   @override
   String get reportEmailBody =>
-      'Describe what happened, and what you expected instead.\n\n———\nThe lines below help identify the build. Please keep them.\n';
+      'Опишите, что произошло и чего вы ожидали вместо этого.\n\n———\nСтроки ниже помогают определить сборку. Пожалуйста, не удаляйте их.\n';
 
   @override
-  String get reportEmailUnavailable => 'No email app is set up on this device.';
+  String get reportEmailUnavailable =>
+      'На этом устройстве не настроено ни одно почтовое приложение.';
 
   @override
-  String get discoverTitle => 'What PowerBill does';
+  String get discoverTitle => 'Что умеет PowerBill';
 
   @override
-  String get discoverSubtitle => 'Everything the app can do, in one place.';
+  String get discoverSubtitle => 'Всё, что умеет приложение, в одном месте.';
 
   @override
-  String get discoverEntry => 'Features';
+  String get discoverEntry => 'Возможности';
 
   @override
   String get discoverNowDetail =>
-      'The price right now, and whether that is cheap, average or dear for today.';
+      'Цена прямо сейчас и то, низкая она, средняя или высокая для сегодняшнего дня.';
 
   @override
   String get discoverForecastDetail =>
-      'Every hour of the day as a chart, with the full list underneath.';
+      'Каждый час суток на графике, а под ним — полный список.';
 
   @override
   String get discoverBestHoursDetail =>
-      'The cheapest window to run a washing machine, dishwasher or dryer, and what it saves.';
+      'Самое дешёвое окно для стиральной или посудомоечной машины либо сушилки — и сколько это экономит.';
 
   @override
   String get discoverCompareDetail =>
-      'The regulated tariff against the wholesale market, side by side.';
+      'Регулируемый тариф рядом с оптовым рынком.';
 
   @override
   String get discoverHistoryDetail =>
-      'Past days and months, so you can see how today compares.';
+      'Прошедшие дни и месяцы, чтобы увидеть, каким выходит сегодняшний.';
 
   @override
   String get discoverNotificationsDetail =>
-      'Get told when the cheapest hour starts, or when the price climbs above average.';
+      'Узнавайте, когда начинается самый дешёвый час или цена поднимается выше средней.';
 
   @override
   String get discoverWidgetDetail =>
-      'Today\'s price on your home screen, without opening the app.';
+      'Сегодняшняя цена на главном экране, без открытия приложения.';
 
   @override
   String get discoverColorVisionDetail =>
-      'Recolours the price bands for eight kinds of colour vision, and never uses colour alone.';
+      'Перекрашивает ценовые уровни под восемь видов цветового зрения и никогда не оставляет смысл одному лишь цвету.';
 
   @override
   String get discoverGlassDetail =>
-      'Frosted bars that let the prices show through, on iOS.';
+      'Матовые панели, сквозь которые видны цены, — на iOS.';
 
   @override
   String get discoverHapticsDetail =>
-      'Press and hold the price to feel today\'s band tapped out in Morse.';
+      'Удерживайте цену, чтобы почувствовать сегодняшний уровень, отстуканный азбукой Морзе.';
 
   @override
-  String get bandHapticHint => 'Hold to feel the band';
+  String get bandHapticHint => 'Удерживайте, чтобы почувствовать уровень';
 
   @override
   String bandHapticMorse(String band, String morse) {
-    return '$band is $morse in Morse';
+    return '$band — это $morse по Морзе';
   }
 
   @override
@@ -732,33 +727,33 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String a11yPriceNow(String price, String band) {
-    return 'Current price $price, $band for today';
+    return 'Текущая цена $price, $band для сегодняшнего дня';
   }
 
   @override
   String get a11yBandCheap => 'cheap';
 
   @override
-  String get a11yBandAverage => 'average';
+  String get a11yBandAverage => 'на уровне средней';
 
   @override
-  String get a11yBandAbove => 'above average';
+  String get a11yBandAbove => 'выше средней';
 
   @override
   String get a11yChart =>
-      'Chart of today\'s prices by hour. Swipe through the list below for each hour.';
+      'График сегодняшних цен по часам. Пролистайте список ниже для каждого часа.';
 
   @override
-  String get a11yRefresh => 'Reload today\'s prices';
+  String get a11yRefresh => 'Обновить сегодняшние цены';
 
   @override
-  String get bandHapticTitle => 'Feel the price';
+  String get bandHapticTitle => 'Почувствовать цену';
 
   @override
   String get bandTopLetter => 'T';
 
   @override
-  String get a11yBandTop => 'the dearest of the day';
+  String get a11yBandTop => 'самая дорогая за день';
 
   @override
   String get romania => 'Румыния';
@@ -1389,12 +1384,6 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
   String get sectionAbout => 'О приложении';
 
   @override
-  String get materialStandard => 'Обычный';
-
-  @override
-  String get sectionMaterial => 'Материал';
-
-  @override
   String get nowLabel => 'Сейчас';
 
   @override
@@ -1442,79 +1431,80 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
   String get gotIt => 'Понятно';
 
   @override
-  String get sectionSupport => 'Support';
+  String get sectionSupport => 'Поддержка';
 
   @override
-  String get rateApp => 'Rate PowerBill';
+  String get rateApp => 'Оценить PowerBill';
 
   @override
-  String get reportProblem => 'Report a problem';
+  String get reportProblem => 'Сообщить о проблеме';
 
   @override
-  String get reportEmailSubject => 'PowerBill — problem report';
+  String get reportEmailSubject => 'PowerBill — сообщение о проблеме';
 
   @override
   String get reportEmailBody =>
-      'Describe what happened, and what you expected instead.\n\n———\nThe lines below help identify the build. Please keep them.\n';
+      'Опишите, что произошло и чего вы ожидали вместо этого.\n\n———\nСтроки ниже помогают определить сборку. Пожалуйста, не удаляйте их.\n';
 
   @override
-  String get reportEmailUnavailable => 'No email app is set up on this device.';
+  String get reportEmailUnavailable =>
+      'На этом устройстве не настроено ни одно почтовое приложение.';
 
   @override
-  String get discoverTitle => 'What PowerBill does';
+  String get discoverTitle => 'Что умеет PowerBill';
 
   @override
-  String get discoverSubtitle => 'Everything the app can do, in one place.';
+  String get discoverSubtitle => 'Всё, что умеет приложение, в одном месте.';
 
   @override
-  String get discoverEntry => 'Features';
+  String get discoverEntry => 'Возможности';
 
   @override
   String get discoverNowDetail =>
-      'The price right now, and whether that is cheap, average or dear for today.';
+      'Цена прямо сейчас и то, низкая она, средняя или высокая для сегодняшнего дня.';
 
   @override
   String get discoverForecastDetail =>
-      'Every hour of the day as a chart, with the full list underneath.';
+      'Каждый час суток на графике, а под ним — полный список.';
 
   @override
   String get discoverBestHoursDetail =>
-      'The cheapest window to run a washing machine, dishwasher or dryer, and what it saves.';
+      'Самое дешёвое окно для стиральной или посудомоечной машины либо сушилки — и сколько это экономит.';
 
   @override
   String get discoverCompareDetail =>
-      'The regulated tariff against the wholesale market, side by side.';
+      'Регулируемый тариф рядом с оптовым рынком.';
 
   @override
   String get discoverHistoryDetail =>
-      'Past days and months, so you can see how today compares.';
+      'Прошедшие дни и месяцы, чтобы увидеть, каким выходит сегодняшний.';
 
   @override
   String get discoverNotificationsDetail =>
-      'Get told when the cheapest hour starts, or when the price climbs above average.';
+      'Узнавайте, когда начинается самый дешёвый час или цена поднимается выше средней.';
 
   @override
   String get discoverWidgetDetail =>
-      'Today\'s price on your home screen, without opening the app.';
+      'Сегодняшняя цена на главном экране, без открытия приложения.';
 
   @override
   String get discoverColorVisionDetail =>
-      'Recolours the price bands for eight kinds of colour vision, and never uses colour alone.';
+      'Перекрашивает ценовые уровни под восемь видов цветового зрения и никогда не оставляет смысл одному лишь цвету.';
 
   @override
   String get discoverGlassDetail =>
-      'Frosted bars that let the prices show through, on iOS.';
+      'Матовые панели, сквозь которые видны цены, — на iOS.';
 
   @override
   String get discoverHapticsDetail =>
-      'Press and hold the price to feel today\'s band tapped out in Morse.';
+      'Удерживайте цену, чтобы почувствовать сегодняшний уровень, отстуканный азбукой Морзе.';
 
   @override
-  String get bandHapticHint => 'Hold to feel the band';
+  String get bandHapticHint => 'Удерживайте, чтобы почувствовать уровень';
 
   @override
   String bandHapticMorse(String band, String morse) {
-    return '$band is $morse in Morse';
+    return '$band — это $morse по Морзе';
   }
 
   @override
@@ -1528,33 +1518,33 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String a11yPriceNow(String price, String band) {
-    return 'Current price $price, $band for today';
+    return 'Текущая цена $price, $band для сегодняшнего дня';
   }
 
   @override
   String get a11yBandCheap => 'cheap';
 
   @override
-  String get a11yBandAverage => 'average';
+  String get a11yBandAverage => 'на уровне средней';
 
   @override
-  String get a11yBandAbove => 'above average';
+  String get a11yBandAbove => 'выше средней';
 
   @override
   String get a11yChart =>
-      'Chart of today\'s prices by hour. Swipe through the list below for each hour.';
+      'График сегодняшних цен по часам. Пролистайте список ниже для каждого часа.';
 
   @override
-  String get a11yRefresh => 'Reload today\'s prices';
+  String get a11yRefresh => 'Обновить сегодняшние цены';
 
   @override
-  String get bandHapticTitle => 'Feel the price';
+  String get bandHapticTitle => 'Почувствовать цену';
 
   @override
   String get bandTopLetter => 'T';
 
   @override
-  String get a11yBandTop => 'the dearest of the day';
+  String get a11yBandTop => 'самая дорогая за день';
 
   @override
   String get romania => 'Румыния';

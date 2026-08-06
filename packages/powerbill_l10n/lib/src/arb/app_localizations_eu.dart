@@ -594,12 +594,6 @@ class AppLocalizationsEu extends AppLocalizations {
   String get sectionAbout => 'Honi buruz';
 
   @override
-  String get materialStandard => 'Estandarra';
-
-  @override
-  String get sectionMaterial => 'Materiala';
-
-  @override
   String get nowLabel => 'Orain';
 
   @override
@@ -647,79 +641,81 @@ class AppLocalizationsEu extends AppLocalizations {
   String get gotIt => 'Ados';
 
   @override
-  String get sectionSupport => 'Support';
+  String get sectionSupport => 'Laguntza';
 
   @override
-  String get rateApp => 'Rate PowerBill';
+  String get rateApp => 'Baloratu PowerBill';
 
   @override
-  String get reportProblem => 'Report a problem';
+  String get reportProblem => 'Eman arazo baten berri';
 
   @override
-  String get reportEmailSubject => 'PowerBill — problem report';
+  String get reportEmailSubject => 'PowerBill — arazoaren berri';
 
   @override
   String get reportEmailBody =>
-      'Describe what happened, and what you expected instead.\n\n———\nThe lines below help identify the build. Please keep them.\n';
+      'Azaldu zer gertatu den eta zer espero zenuen.\n\n———\nBeheko lerroek bertsioa identifikatzen laguntzen dute. Mesedez, ez ezabatu.\n';
 
   @override
-  String get reportEmailUnavailable => 'No email app is set up on this device.';
+  String get reportEmailUnavailable =>
+      'Gailu honetan ez dago posta-aplikaziorik konfiguratuta.';
 
   @override
-  String get discoverTitle => 'What PowerBill does';
+  String get discoverTitle => 'Zer egiten du PowerBill-ek';
 
   @override
-  String get discoverSubtitle => 'Everything the app can do, in one place.';
+  String get discoverSubtitle =>
+      'Aplikazioak egin dezakeen guztia, leku bakarrean.';
 
   @override
-  String get discoverEntry => 'Features';
+  String get discoverEntry => 'Funtzioak';
 
   @override
   String get discoverNowDetail =>
-      'The price right now, and whether that is cheap, average or dear for today.';
+      'Oraingo prezioa, eta gaurkorako baxua, ertaina ala altua den.';
 
   @override
   String get discoverForecastDetail =>
-      'Every hour of the day as a chart, with the full list underneath.';
+      'Eguneko ordu bakoitza grafiko batean, zerrenda osoa azpian duela.';
 
   @override
   String get discoverBestHoursDetail =>
-      'The cheapest window to run a washing machine, dishwasher or dryer, and what it saves.';
+      'Garbigailua, ontzi-garbigailua edo lehorgailua pizteko tarterik merkeena, eta zenbat aurrezten duzun.';
 
   @override
   String get discoverCompareDetail =>
-      'The regulated tariff against the wholesale market, side by side.';
+      'Tarifa arautua eta handizkako merkatua, bata bestearen ondoan.';
 
   @override
   String get discoverHistoryDetail =>
-      'Past days and months, so you can see how today compares.';
+      'Igarotako egunak eta hilabeteak, gaurkoa non dagoen ikusteko.';
 
   @override
   String get discoverNotificationsDetail =>
-      'Get told when the cheapest hour starts, or when the price climbs above average.';
+      'Jakin ezazu ordurik merkeena noiz hasten den, edo prezioa batez bestekoaren gainetik noiz igotzen den.';
 
   @override
   String get discoverWidgetDetail =>
-      'Today\'s price on your home screen, without opening the app.';
+      'Gaurko prezioa hasierako pantailan, aplikazioa ireki gabe.';
 
   @override
   String get discoverColorVisionDetail =>
-      'Recolours the price bands for eight kinds of colour vision, and never uses colour alone.';
+      'Prezio-mailak birkoloreztatzen ditu koloreen ikusmen mota zortzitarako, eta ez du inoiz kolorea bakarrik esanahiaren euskarri uzten.';
 
   @override
   String get discoverGlassDetail =>
-      'Frosted bars that let the prices show through, on iOS.';
+      'Barra zurbilak, prezioak atzetik ikusten uzten dutenak, iOS-en.';
 
   @override
   String get discoverHapticsDetail =>
-      'Press and hold the price to feel today\'s band tapped out in Morse.';
+      'Eutsi sakatuta prezioari gaurko maila Morse kodean jotzen sentitzeko.';
 
   @override
-  String get bandHapticHint => 'Hold to feel the band';
+  String get bandHapticHint => 'Eutsi sakatuta maila sentitzeko';
 
   @override
   String bandHapticMorse(String band, String morse) {
-    return '$band is $morse in Morse';
+    return '$band $morse da Morse kodean';
   }
 
   @override
@@ -733,33 +729,33 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String a11yPriceNow(String price, String band) {
-    return 'Current price $price, $band for today';
+    return 'Uneko prezioa $price, gaurkorako $band';
   }
 
   @override
   String get a11yBandCheap => 'cheap';
 
   @override
-  String get a11yBandAverage => 'average';
+  String get a11yBandAverage => 'batez bestekoan';
 
   @override
-  String get a11yBandAbove => 'above average';
+  String get a11yBandAbove => 'batez bestekoaren gainetik';
 
   @override
   String get a11yChart =>
-      'Chart of today\'s prices by hour. Swipe through the list below for each hour.';
+      'Gaurko prezioen grafikoa, orduz ordu. Ibili beheko zerrendan ordu bakoitzerako.';
 
   @override
-  String get a11yRefresh => 'Reload today\'s prices';
+  String get a11yRefresh => 'Berriz kargatu gaurko prezioak';
 
   @override
-  String get bandHapticTitle => 'Feel the price';
+  String get bandHapticTitle => 'Sentitu prezioa';
 
   @override
   String get bandTopLetter => 'T';
 
   @override
-  String get a11yBandTop => 'the dearest of the day';
+  String get a11yBandTop => 'eguneko garestiena';
 
   @override
   String get romania => 'Errumania';
@@ -1392,12 +1388,6 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
   String get sectionAbout => 'Honi buruz';
 
   @override
-  String get materialStandard => 'Estandarra';
-
-  @override
-  String get sectionMaterial => 'Materiala';
-
-  @override
   String get nowLabel => 'Orain';
 
   @override
@@ -1445,79 +1435,81 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
   String get gotIt => 'Ados';
 
   @override
-  String get sectionSupport => 'Support';
+  String get sectionSupport => 'Laguntza';
 
   @override
-  String get rateApp => 'Rate PowerBill';
+  String get rateApp => 'Baloratu PowerBill';
 
   @override
-  String get reportProblem => 'Report a problem';
+  String get reportProblem => 'Eman arazo baten berri';
 
   @override
-  String get reportEmailSubject => 'PowerBill — problem report';
+  String get reportEmailSubject => 'PowerBill — arazoaren berri';
 
   @override
   String get reportEmailBody =>
-      'Describe what happened, and what you expected instead.\n\n———\nThe lines below help identify the build. Please keep them.\n';
+      'Azaldu zer gertatu den eta zer espero zenuen.\n\n———\nBeheko lerroek bertsioa identifikatzen laguntzen dute. Mesedez, ez ezabatu.\n';
 
   @override
-  String get reportEmailUnavailable => 'No email app is set up on this device.';
+  String get reportEmailUnavailable =>
+      'Gailu honetan ez dago posta-aplikaziorik konfiguratuta.';
 
   @override
-  String get discoverTitle => 'What PowerBill does';
+  String get discoverTitle => 'Zer egiten du PowerBill-ek';
 
   @override
-  String get discoverSubtitle => 'Everything the app can do, in one place.';
+  String get discoverSubtitle =>
+      'Aplikazioak egin dezakeen guztia, leku bakarrean.';
 
   @override
-  String get discoverEntry => 'Features';
+  String get discoverEntry => 'Funtzioak';
 
   @override
   String get discoverNowDetail =>
-      'The price right now, and whether that is cheap, average or dear for today.';
+      'Oraingo prezioa, eta gaurkorako baxua, ertaina ala altua den.';
 
   @override
   String get discoverForecastDetail =>
-      'Every hour of the day as a chart, with the full list underneath.';
+      'Eguneko ordu bakoitza grafiko batean, zerrenda osoa azpian duela.';
 
   @override
   String get discoverBestHoursDetail =>
-      'The cheapest window to run a washing machine, dishwasher or dryer, and what it saves.';
+      'Garbigailua, ontzi-garbigailua edo lehorgailua pizteko tarterik merkeena, eta zenbat aurrezten duzun.';
 
   @override
   String get discoverCompareDetail =>
-      'The regulated tariff against the wholesale market, side by side.';
+      'Tarifa arautua eta handizkako merkatua, bata bestearen ondoan.';
 
   @override
   String get discoverHistoryDetail =>
-      'Past days and months, so you can see how today compares.';
+      'Igarotako egunak eta hilabeteak, gaurkoa non dagoen ikusteko.';
 
   @override
   String get discoverNotificationsDetail =>
-      'Get told when the cheapest hour starts, or when the price climbs above average.';
+      'Jakin ezazu ordurik merkeena noiz hasten den, edo prezioa batez bestekoaren gainetik noiz igotzen den.';
 
   @override
   String get discoverWidgetDetail =>
-      'Today\'s price on your home screen, without opening the app.';
+      'Gaurko prezioa hasierako pantailan, aplikazioa ireki gabe.';
 
   @override
   String get discoverColorVisionDetail =>
-      'Recolours the price bands for eight kinds of colour vision, and never uses colour alone.';
+      'Prezio-mailak birkoloreztatzen ditu koloreen ikusmen mota zortzitarako, eta ez du inoiz kolorea bakarrik esanahiaren euskarri uzten.';
 
   @override
   String get discoverGlassDetail =>
-      'Frosted bars that let the prices show through, on iOS.';
+      'Barra zurbilak, prezioak atzetik ikusten uzten dutenak, iOS-en.';
 
   @override
   String get discoverHapticsDetail =>
-      'Press and hold the price to feel today\'s band tapped out in Morse.';
+      'Eutsi sakatuta prezioari gaurko maila Morse kodean jotzen sentitzeko.';
 
   @override
-  String get bandHapticHint => 'Hold to feel the band';
+  String get bandHapticHint => 'Eutsi sakatuta maila sentitzeko';
 
   @override
   String bandHapticMorse(String band, String morse) {
-    return '$band is $morse in Morse';
+    return '$band $morse da Morse kodean';
   }
 
   @override
@@ -1531,33 +1523,33 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String a11yPriceNow(String price, String band) {
-    return 'Current price $price, $band for today';
+    return 'Uneko prezioa $price, gaurkorako $band';
   }
 
   @override
   String get a11yBandCheap => 'cheap';
 
   @override
-  String get a11yBandAverage => 'average';
+  String get a11yBandAverage => 'batez bestekoan';
 
   @override
-  String get a11yBandAbove => 'above average';
+  String get a11yBandAbove => 'batez bestekoaren gainetik';
 
   @override
   String get a11yChart =>
-      'Chart of today\'s prices by hour. Swipe through the list below for each hour.';
+      'Gaurko prezioen grafikoa, orduz ordu. Ibili beheko zerrendan ordu bakoitzerako.';
 
   @override
-  String get a11yRefresh => 'Reload today\'s prices';
+  String get a11yRefresh => 'Berriz kargatu gaurko prezioak';
 
   @override
-  String get bandHapticTitle => 'Feel the price';
+  String get bandHapticTitle => 'Sentitu prezioa';
 
   @override
   String get bandTopLetter => 'T';
 
   @override
-  String get a11yBandTop => 'the dearest of the day';
+  String get a11yBandTop => 'eguneko garestiena';
 
   @override
   String get romania => 'Errumania';

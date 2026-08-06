@@ -1172,18 +1172,6 @@ abstract class AppLocalizations {
   /// **'About'**
   String get sectionAbout;
 
-  /// No description provided for @materialStandard.
-  ///
-  /// In en_EN, this message translates to:
-  /// **'Standard'**
-  String get materialStandard;
-
-  /// No description provided for @sectionMaterial.
-  ///
-  /// In en_EN, this message translates to:
-  /// **'Material'**
-  String get sectionMaterial;
-
   /// No description provided for @nowLabel.
   ///
   /// In en_EN, this message translates to:

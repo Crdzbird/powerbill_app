@@ -597,12 +597,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sectionAbout => 'Om';
 
   @override
-  String get materialStandard => 'Standard';
-
-  @override
-  String get sectionMaterial => 'Material';
-
-  @override
   String get nowLabel => 'Nu';
 
   @override
@@ -1396,12 +1390,6 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String get sectionAbout => 'Om';
-
-  @override
-  String get materialStandard => 'Standard';
-
-  @override
-  String get sectionMaterial => 'Material';
 
   @override
   String get nowLabel => 'Nu';

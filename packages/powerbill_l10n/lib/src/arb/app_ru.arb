@@ -285,8 +285,6 @@
     "sectionNotifications": "Уведомления",
     "sectionPrivacy": "Конфиденциальность",
     "sectionAbout": "О приложении",
-    "materialStandard": "Обычный",
-    "sectionMaterial": "Материал",
     "nowLabel": "Сейчас",
     "privacyPolicy": "Политика конфиденциальности",
     "privacyPolicyUnavailable": "Не удалось загрузить политику конфиденциальности. Проверьте соединение и попробуйте снова.",
@@ -301,87 +299,87 @@
     "addWidgetAction": "Добавить",
     "addWidgetIosSteps": "iOS не позволяет приложению добавить свой виджет. Нажмите и удерживайте экран «Домой», коснитесь «Править», затем «Добавить виджет» и выберите PowerBill.",
     "gotIt": "Понятно",
-    "sectionSupport": "Support",
+    "sectionSupport": "Поддержка",
     "@sectionSupport": {
         "description": "Heading for the help-and-feedback group in Settings"
     },
-    "rateApp": "Rate PowerBill",
+    "rateApp": "Оценить PowerBill",
     "@rateApp": {
         "description": "Opens the store review prompt"
     },
-    "reportProblem": "Report a problem",
+    "reportProblem": "Сообщить о проблеме",
     "@reportProblem": {
         "description": "Opens an email to the developer"
     },
-    "reportEmailSubject": "PowerBill — problem report",
+    "reportEmailSubject": "PowerBill — сообщение о проблеме",
     "@reportEmailSubject": {
         "description": "Subject line of the report email"
     },
-    "reportEmailBody": "Describe what happened, and what you expected instead.\n\n———\nThe lines below help identify the build. Please keep them.\n",
+    "reportEmailBody": "Опишите, что произошло и чего вы ожидали вместо этого.\n\n———\nСтроки ниже помогают определить сборку. Пожалуйста, не удаляйте их.\n",
     "@reportEmailBody": {
         "description": "Body the report email is prefilled with, above the diagnostics"
     },
-    "reportEmailUnavailable": "No email app is set up on this device.",
+    "reportEmailUnavailable": "На этом устройстве не настроено ни одно почтовое приложение.",
     "@reportEmailUnavailable": {
         "description": "Shown when no mail client can be opened"
     },
-    "discoverTitle": "What PowerBill does",
+    "discoverTitle": "Что умеет PowerBill",
     "@discoverTitle": {
         "description": "Title of the feature tour screen"
     },
-    "discoverSubtitle": "Everything the app can do, in one place.",
+    "discoverSubtitle": "Всё, что умеет приложение, в одном месте.",
     "@discoverSubtitle": {
         "description": "Subtitle of the feature tour screen"
     },
-    "discoverEntry": "Features",
+    "discoverEntry": "Возможности",
     "@discoverEntry": {
         "description": "Settings row that opens the feature tour"
     },
-    "discoverNowDetail": "The price right now, and whether that is cheap, average or dear for today.",
+    "discoverNowDetail": "Цена прямо сейчас и то, низкая она, средняя или высокая для сегодняшнего дня.",
     "@discoverNowDetail": {
         "description": "Feature tour: dashboard"
     },
-    "discoverForecastDetail": "Every hour of the day as a chart, with the full list underneath.",
+    "discoverForecastDetail": "Каждый час суток на графике, а под ним — полный список.",
     "@discoverForecastDetail": {
         "description": "Feature tour: day trend"
     },
-    "discoverBestHoursDetail": "The cheapest window to run a washing machine, dishwasher or dryer, and what it saves.",
+    "discoverBestHoursDetail": "Самое дешёвое окно для стиральной или посудомоечной машины либо сушилки — и сколько это экономит.",
     "@discoverBestHoursDetail": {
         "description": "Feature tour: best hours"
     },
-    "discoverCompareDetail": "The regulated tariff against the wholesale market, side by side.",
+    "discoverCompareDetail": "Регулируемый тариф рядом с оптовым рынком.",
     "@discoverCompareDetail": {
         "description": "Feature tour: compare"
     },
-    "discoverHistoryDetail": "Past days and months, so you can see how today compares.",
+    "discoverHistoryDetail": "Прошедшие дни и месяцы, чтобы увидеть, каким выходит сегодняшний.",
     "@discoverHistoryDetail": {
         "description": "Feature tour: history"
     },
-    "discoverNotificationsDetail": "Get told when the cheapest hour starts, or when the price climbs above average.",
+    "discoverNotificationsDetail": "Узнавайте, когда начинается самый дешёвый час или цена поднимается выше средней.",
     "@discoverNotificationsDetail": {
         "description": "Feature tour: notifications"
     },
-    "discoverWidgetDetail": "Today's price on your home screen, without opening the app.",
+    "discoverWidgetDetail": "Сегодняшняя цена на главном экране, без открытия приложения.",
     "@discoverWidgetDetail": {
         "description": "Feature tour: home-screen widget"
     },
-    "discoverColorVisionDetail": "Recolours the price bands for eight kinds of colour vision, and never uses colour alone.",
+    "discoverColorVisionDetail": "Перекрашивает ценовые уровни под восемь видов цветового зрения и никогда не оставляет смысл одному лишь цвету.",
     "@discoverColorVisionDetail": {
         "description": "Feature tour: colour vision"
     },
-    "discoverGlassDetail": "Frosted bars that let the prices show through, on iOS.",
+    "discoverGlassDetail": "Матовые панели, сквозь которые видны цены, — на iOS.",
     "@discoverGlassDetail": {
         "description": "Feature tour: liquid glass"
     },
-    "discoverHapticsDetail": "Press and hold the price to feel today's band tapped out in Morse.",
+    "discoverHapticsDetail": "Удерживайте цену, чтобы почувствовать сегодняшний уровень, отстуканный азбукой Морзе.",
     "@discoverHapticsDetail": {
         "description": "Feature tour: haptic band cue"
     },
-    "bandHapticHint": "Hold to feel the band",
+    "bandHapticHint": "Удерживайте, чтобы почувствовать уровень",
     "@bandHapticHint": {
         "description": "Accessibility hint on the dashboard price"
     },
-    "bandHapticMorse": "{band} is {morse} in Morse",
+    "bandHapticMorse": "{band} — это {morse} по Морзе",
     "@bandHapticMorse": {
         "description": "Shown when the device cannot vibrate a custom pattern",
         "placeholders": {
@@ -405,7 +403,7 @@
     "@bandAboveLetter": {
         "description": "Single letter tapped out for an expensive hour. Use a letter that exists in Morse."
     },
-    "a11yPriceNow": "Current price {price}, {band} for today",
+    "a11yPriceNow": "Текущая цена {price}, {band} для сегодняшнего дня",
     "@a11yPriceNow": {
         "description": "Screen-reader label for the dashboard price",
         "placeholders": {
@@ -421,23 +419,23 @@
     "@a11yBandCheap": {
         "description": "Price band, spoken"
     },
-    "a11yBandAverage": "average",
+    "a11yBandAverage": "на уровне средней",
     "@a11yBandAverage": {
         "description": "Price band, spoken"
     },
-    "a11yBandAbove": "above average",
+    "a11yBandAbove": "выше средней",
     "@a11yBandAbove": {
         "description": "Price band, spoken"
     },
-    "a11yChart": "Chart of today's prices by hour. Swipe through the list below for each hour.",
+    "a11yChart": "График сегодняшних цен по часам. Пролистайте список ниже для каждого часа.",
     "@a11yChart": {
         "description": "Screen-reader label for the forecast chart"
     },
-    "a11yRefresh": "Reload today's prices",
+    "a11yRefresh": "Обновить сегодняшние цены",
     "@a11yRefresh": {
         "description": "Screen-reader label for the refresh button"
     },
-    "bandHapticTitle": "Feel the price",
+    "bandHapticTitle": "Почувствовать цену",
     "@bandHapticTitle": {
         "description": "Name of the haptic band cue in the feature tour"
     },
@@ -445,7 +443,7 @@
     "@bandTopLetter": {
         "description": "Single letter tapped out for the dearest hours. Use a letter that exists in Morse."
     },
-    "a11yBandTop": "the dearest of the day",
+    "a11yBandTop": "самая дорогая за день",
     "@a11yBandTop": {
         "description": "Price band, spoken"
     },

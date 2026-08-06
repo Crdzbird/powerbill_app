@@ -1,0 +1,47 @@
+{
+  "language": "ca",
+  "available_languages": [
+    "ar",
+    "ca",
+    "de",
+    "en",
+    "es",
+    "eu",
+    "fr",
+    "it",
+    "pl",
+    "ro",
+    "ru",
+    "sv",
+    "uk"
+  ],
+  "title": "Política de privacitat",
+  "last_updated": "2026-08-05",
+  "last_updated_label": "Última actualització: 5 d'agost de 2026",
+  "intro": "PowerBill mostra el preu de la llum a Espanya i avisa quan l'electricitat és més barata. Aquesta política explica quines dades tracta l'aplicació, per a què i durant quant de temps. Està escrita per llegir-se sencera: si una cosa no hi apareix, és que no la fem.",
+  "footer": "Si alguna cosa d'aquesta política no queda clara, escriu-nos abans de suposar el pitjor. Preferim explicar-ho.",
+  "sections": [
+    {
+      "number": 2,
+      "title": "Dades que tractem",
+      "paragraphs": [
+        "PowerBill no té comptes d'usuari. No demanem el teu nom, el teu correu, la teva adreça, el teu número de contracte ni la teva factura de la llum, i no hi ha cap lloc a l'aplicació on puguis introduir-los.",
+        "Les úniques dades que surten del teu dispositiu són aquestes:"
+      ],
+      "bullets": [
+        "Un identificador de notificacions que genera OneSignal quan actives els avisos. Identifica un dispositiu, no una persona.",
+        "Els temes d'avís que tries, per exemple l'hora més barata del dia.",
+        "L'idioma que sol·licita l'aplicació, per respondre't en aquest idioma.",
+        "Un resultat de comprovació d'integritat emès per Google Play Integrity o Apple App Attest, que confirma que la petició ve de l'aplicació oficial sense modificar."
+      ]
+    },
+    {
+      "number": 1,
+      "title": "Qui tracta les teves dades",
+      "paragraphs": [
+        "El responsable del tractament és el desenvolupador de PowerBill, amb qui pots contactar a luisalfonsocb83@gmail.com.",
+        "PowerBill és una aplicació independent. No està afiliada a Red Eléctrica de España, a OMIE, ni a cap comercialitzadora elèctrica."
+      ]
+    }
+  ]
+}

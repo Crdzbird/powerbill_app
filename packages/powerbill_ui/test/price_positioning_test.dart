@@ -163,8 +163,8 @@ void main() {
   /// Rough perceptual distance, enough to catch two bands collapsing together.
   double distance(Color a, Color b) =>
       ((a.r - b.r).abs() * 0.3 +
-              (a.g - b.g).abs() * 0.59 +
-              (a.b - b.b).abs() * 0.11) +
+          (a.g - b.g).abs() * 0.59 +
+          (a.b - b.b).abs() * 0.11) +
       ((a.r - b.r).abs() + (a.g - b.g).abs() + (a.b - b.b).abs()) / 3;
 
   for (final brightness in Brightness.values) {

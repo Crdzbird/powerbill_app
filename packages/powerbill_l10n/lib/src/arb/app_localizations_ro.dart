@@ -597,12 +597,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get sectionAbout => 'Despre';
 
   @override
-  String get materialStandard => 'Standard';
-
-  @override
-  String get sectionMaterial => 'Material';
-
-  @override
   String get nowLabel => 'Acum';
 
   @override
@@ -1396,12 +1390,6 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String get sectionAbout => 'Despre';
-
-  @override
-  String get materialStandard => 'Standard';
-
-  @override
-  String get sectionMaterial => 'Material';
 
   @override
   String get nowLabel => 'Acum';

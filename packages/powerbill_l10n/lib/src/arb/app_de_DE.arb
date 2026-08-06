@@ -285,8 +285,6 @@
     "sectionNotifications": "Benachrichtigungen",
     "sectionPrivacy": "Datenschutz",
     "sectionAbout": "Über",
-    "materialStandard": "Standard",
-    "sectionMaterial": "Material",
     "nowLabel": "Jetzt",
     "privacyPolicy": "Datenschutzerklärung",
     "privacyPolicyUnavailable": "Die Datenschutzerklärung konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
@@ -305,83 +303,83 @@
     "@sectionSupport": {
         "description": "Heading for the help-and-feedback group in Settings"
     },
-    "rateApp": "Rate PowerBill",
+    "rateApp": "PowerBill bewerten",
     "@rateApp": {
         "description": "Opens the store review prompt"
     },
-    "reportProblem": "Report a problem",
+    "reportProblem": "Problem melden",
     "@reportProblem": {
         "description": "Opens an email to the developer"
     },
-    "reportEmailSubject": "PowerBill — problem report",
+    "reportEmailSubject": "PowerBill — Problemmeldung",
     "@reportEmailSubject": {
         "description": "Subject line of the report email"
     },
-    "reportEmailBody": "Describe what happened, and what you expected instead.\n\n———\nThe lines below help identify the build. Please keep them.\n",
+    "reportEmailBody": "Beschreibe, was passiert ist und was du stattdessen erwartet hast.\n\n———\nDie Zeilen unten helfen, den Build zu identifizieren. Bitte lass sie stehen.\n",
     "@reportEmailBody": {
         "description": "Body the report email is prefilled with, above the diagnostics"
     },
-    "reportEmailUnavailable": "No email app is set up on this device.",
+    "reportEmailUnavailable": "Auf diesem Gerät ist keine E-Mail-App eingerichtet.",
     "@reportEmailUnavailable": {
         "description": "Shown when no mail client can be opened"
     },
-    "discoverTitle": "What PowerBill does",
+    "discoverTitle": "Was PowerBill kann",
     "@discoverTitle": {
         "description": "Title of the feature tour screen"
     },
-    "discoverSubtitle": "Everything the app can do, in one place.",
+    "discoverSubtitle": "Alles, was die App kann, an einer Stelle.",
     "@discoverSubtitle": {
         "description": "Subtitle of the feature tour screen"
     },
-    "discoverEntry": "Features",
+    "discoverEntry": "Funktionen",
     "@discoverEntry": {
         "description": "Settings row that opens the feature tour"
     },
-    "discoverNowDetail": "The price right now, and whether that is cheap, average or dear for today.",
+    "discoverNowDetail": "Der Preis gerade jetzt, und ob er für heute niedrig, mittel oder hoch ist.",
     "@discoverNowDetail": {
         "description": "Feature tour: dashboard"
     },
-    "discoverForecastDetail": "Every hour of the day as a chart, with the full list underneath.",
+    "discoverForecastDetail": "Jede Stunde des Tages als Diagramm, mit der vollständigen Liste darunter.",
     "@discoverForecastDetail": {
         "description": "Feature tour: day trend"
     },
-    "discoverBestHoursDetail": "The cheapest window to run a washing machine, dishwasher or dryer, and what it saves.",
+    "discoverBestHoursDetail": "Das günstigste Zeitfenster für Waschmaschine, Spülmaschine oder Trockner — und was es spart.",
     "@discoverBestHoursDetail": {
         "description": "Feature tour: best hours"
     },
-    "discoverCompareDetail": "The regulated tariff against the wholesale market, side by side.",
+    "discoverCompareDetail": "Der regulierte Tarif dem Großhandelsmarkt gegenübergestellt.",
     "@discoverCompareDetail": {
         "description": "Feature tour: compare"
     },
-    "discoverHistoryDetail": "Past days and months, so you can see how today compares.",
+    "discoverHistoryDetail": "Vergangene Tage und Monate, damit du siehst, wo heute steht.",
     "@discoverHistoryDetail": {
         "description": "Feature tour: history"
     },
-    "discoverNotificationsDetail": "Get told when the cheapest hour starts, or when the price climbs above average.",
+    "discoverNotificationsDetail": "Lass dir sagen, wann die günstigste Stunde beginnt oder der Preis über den Schnitt steigt.",
     "@discoverNotificationsDetail": {
         "description": "Feature tour: notifications"
     },
-    "discoverWidgetDetail": "Today's price on your home screen, without opening the app.",
+    "discoverWidgetDetail": "Der heutige Preis auf dem Home-Bildschirm, ohne die App zu öffnen.",
     "@discoverWidgetDetail": {
         "description": "Feature tour: home-screen widget"
     },
-    "discoverColorVisionDetail": "Recolours the price bands for eight kinds of colour vision, and never uses colour alone.",
+    "discoverColorVisionDetail": "Färbt die Preisstufen für acht Arten des Farbsehens um und überlässt der Farbe nie allein die Bedeutung.",
     "@discoverColorVisionDetail": {
         "description": "Feature tour: colour vision"
     },
-    "discoverGlassDetail": "Frosted bars that let the prices show through, on iOS.",
+    "discoverGlassDetail": "Milchige Leisten, durch die die Preise scheinen — unter iOS.",
     "@discoverGlassDetail": {
         "description": "Feature tour: liquid glass"
     },
-    "discoverHapticsDetail": "Press and hold the price to feel today's band tapped out in Morse.",
+    "discoverHapticsDetail": "Halte den Preis gedrückt, um die heutige Stufe in Morsezeichen zu spüren.",
     "@discoverHapticsDetail": {
         "description": "Feature tour: haptic band cue"
     },
-    "bandHapticHint": "Hold to feel the band",
+    "bandHapticHint": "Gedrückt halten, um die Stufe zu spüren",
     "@bandHapticHint": {
         "description": "Accessibility hint on the dashboard price"
     },
-    "bandHapticMorse": "{band} is {morse} in Morse",
+    "bandHapticMorse": "{band} ist {morse} im Morsecode",
     "@bandHapticMorse": {
         "description": "Shown when the device cannot vibrate a custom pattern",
         "placeholders": {
@@ -405,7 +403,7 @@
     "@bandAboveLetter": {
         "description": "Single letter tapped out for an expensive hour. Use a letter that exists in Morse."
     },
-    "a11yPriceNow": "Current price {price}, {band} for today",
+    "a11yPriceNow": "Aktueller Preis {price}, {band} für heute",
     "@a11yPriceNow": {
         "description": "Screen-reader label for the dashboard price",
         "placeholders": {
@@ -421,23 +419,23 @@
     "@a11yBandCheap": {
         "description": "Price band, spoken"
     },
-    "a11yBandAverage": "average",
+    "a11yBandAverage": "im Schnitt",
     "@a11yBandAverage": {
         "description": "Price band, spoken"
     },
-    "a11yBandAbove": "above average",
+    "a11yBandAbove": "über dem Schnitt",
     "@a11yBandAbove": {
         "description": "Price band, spoken"
     },
-    "a11yChart": "Chart of today's prices by hour. Swipe through the list below for each hour.",
+    "a11yChart": "Diagramm der heutigen Preise Stunde für Stunde. Geh die Liste darunter für jede Stunde durch.",
     "@a11yChart": {
         "description": "Screen-reader label for the forecast chart"
     },
-    "a11yRefresh": "Reload today's prices",
+    "a11yRefresh": "Heutige Preise neu laden",
     "@a11yRefresh": {
         "description": "Screen-reader label for the refresh button"
     },
-    "bandHapticTitle": "Feel the price",
+    "bandHapticTitle": "Den Preis fühlen",
     "@bandHapticTitle": {
         "description": "Name of the haptic band cue in the feature tour"
     },
@@ -445,7 +443,7 @@
     "@bandTopLetter": {
         "description": "Single letter tapped out for the dearest hours. Use a letter that exists in Morse."
     },
-    "a11yBandTop": "the dearest of the day",
+    "a11yBandTop": "der teuerste des Tages",
     "@a11yBandTop": {
         "description": "Price band, spoken"
     },

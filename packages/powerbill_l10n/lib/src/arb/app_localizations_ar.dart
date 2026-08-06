@@ -595,12 +595,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sectionAbout => 'حول';
 
   @override
-  String get materialStandard => 'عادي';
-
-  @override
-  String get sectionMaterial => 'الخامة';
-
-  @override
   String get nowLabel => 'الآن';
 
   @override
@@ -1392,12 +1386,6 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
 
   @override
   String get sectionAbout => 'حول';
-
-  @override
-  String get materialStandard => 'عادي';
-
-  @override
-  String get sectionMaterial => 'الخامة';
 
   @override
   String get nowLabel => 'الآن';

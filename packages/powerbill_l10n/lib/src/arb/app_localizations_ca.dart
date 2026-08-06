@@ -595,12 +595,6 @@ class AppLocalizationsCa extends AppLocalizations {
   String get sectionAbout => 'Quant a';
 
   @override
-  String get materialStandard => 'Estàndard';
-
-  @override
-  String get sectionMaterial => 'Material';
-
-  @override
   String get nowLabel => 'Ara';
 
   @override
@@ -648,79 +642,81 @@ class AppLocalizationsCa extends AppLocalizations {
   String get gotIt => 'Entesos';
 
   @override
-  String get sectionSupport => 'Support';
+  String get sectionSupport => 'Assistència';
 
   @override
-  String get rateApp => 'Rate PowerBill';
+  String get rateApp => 'Valora PowerBill';
 
   @override
-  String get reportProblem => 'Report a problem';
+  String get reportProblem => 'Informa d\'un problema';
 
   @override
-  String get reportEmailSubject => 'PowerBill — problem report';
+  String get reportEmailSubject => 'PowerBill — informe de problema';
 
   @override
   String get reportEmailBody =>
-      'Describe what happened, and what you expected instead.\n\n———\nThe lines below help identify the build. Please keep them.\n';
+      'Descriu què ha passat i què esperaves que passés.\n\n———\nLes línies de sota ajuden a identificar la versió. Si us plau, no les esborris.\n';
 
   @override
-  String get reportEmailUnavailable => 'No email app is set up on this device.';
+  String get reportEmailUnavailable =>
+      'En aquest dispositiu no hi ha cap aplicació de correu configurada.';
 
   @override
-  String get discoverTitle => 'What PowerBill does';
+  String get discoverTitle => 'Què fa PowerBill';
 
   @override
-  String get discoverSubtitle => 'Everything the app can do, in one place.';
+  String get discoverSubtitle =>
+      'Tot el que sap fer l\'aplicació, en un sol lloc.';
 
   @override
-  String get discoverEntry => 'Features';
+  String get discoverEntry => 'Funcions';
 
   @override
   String get discoverNowDetail =>
-      'The price right now, and whether that is cheap, average or dear for today.';
+      'El preu ara mateix, i si per avui és baix, mitjà o alt.';
 
   @override
   String get discoverForecastDetail =>
-      'Every hour of the day as a chart, with the full list underneath.';
+      'Cada hora del dia en un gràfic, amb la llista completa a sota.';
 
   @override
   String get discoverBestHoursDetail =>
-      'The cheapest window to run a washing machine, dishwasher or dryer, and what it saves.';
+      'La franja més barata per a la rentadora, el rentaplats o l\'assecadora, i quant estalvies.';
 
   @override
   String get discoverCompareDetail =>
-      'The regulated tariff against the wholesale market, side by side.';
+      'La tarifa regulada i el mercat majorista, l\'una al costat de l\'altre.';
 
   @override
   String get discoverHistoryDetail =>
-      'Past days and months, so you can see how today compares.';
+      'Dies i mesos passats, per veure com se situa el d\'avui.';
 
   @override
   String get discoverNotificationsDetail =>
-      'Get told when the cheapest hour starts, or when the price climbs above average.';
+      'Assabenta\'t quan comença l\'hora més barata o quan el preu supera la mitjana.';
 
   @override
   String get discoverWidgetDetail =>
-      'Today\'s price on your home screen, without opening the app.';
+      'El preu d\'avui a la pantalla d\'inici, sense obrir l\'aplicació.';
 
   @override
   String get discoverColorVisionDetail =>
-      'Recolours the price bands for eight kinds of colour vision, and never uses colour alone.';
+      'Recolora les franges de preu per a vuit tipus de visió del color, i mai deixa que el color sol porti el significat.';
 
   @override
   String get discoverGlassDetail =>
-      'Frosted bars that let the prices show through, on iOS.';
+      'Barres translúcides que deixen veure els preus, a iOS.';
 
   @override
   String get discoverHapticsDetail =>
-      'Press and hold the price to feel today\'s band tapped out in Morse.';
+      'Mantén premut el preu per sentir la franja d\'avui picada en codi Morse.';
 
   @override
-  String get bandHapticHint => 'Hold to feel the band';
+  String get bandHapticHint => 'Mantén premut per sentir la franja';
 
   @override
   String bandHapticMorse(String band, String morse) {
-    return '$band is $morse in Morse';
+    return '$band és $morse en Morse';
   }
 
   @override
@@ -734,33 +730,33 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String a11yPriceNow(String price, String band) {
-    return 'Current price $price, $band for today';
+    return 'Preu actual $price, $band per avui';
   }
 
   @override
   String get a11yBandCheap => 'cheap';
 
   @override
-  String get a11yBandAverage => 'average';
+  String get a11yBandAverage => 'a la mitjana';
 
   @override
-  String get a11yBandAbove => 'above average';
+  String get a11yBandAbove => 'per sobre de la mitjana';
 
   @override
   String get a11yChart =>
-      'Chart of today\'s prices by hour. Swipe through the list below for each hour.';
+      'Gràfic dels preus d\'avui hora per hora. Recorre la llista de sota per a cada hora.';
 
   @override
-  String get a11yRefresh => 'Reload today\'s prices';
+  String get a11yRefresh => 'Torna a carregar els preus d\'avui';
 
   @override
-  String get bandHapticTitle => 'Feel the price';
+  String get bandHapticTitle => 'Sent el preu';
 
   @override
   String get bandTopLetter => 'T';
 
   @override
-  String get a11yBandTop => 'the dearest of the day';
+  String get a11yBandTop => 'el més car del dia';
 
   @override
   String get romania => 'Romania';
@@ -1393,12 +1389,6 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
   String get sectionAbout => 'Quant a';
 
   @override
-  String get materialStandard => 'Estàndard';
-
-  @override
-  String get sectionMaterial => 'Material';
-
-  @override
   String get nowLabel => 'Ara';
 
   @override
@@ -1446,79 +1436,81 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
   String get gotIt => 'Entesos';
 
   @override
-  String get sectionSupport => 'Support';
+  String get sectionSupport => 'Assistència';
 
   @override
-  String get rateApp => 'Rate PowerBill';
+  String get rateApp => 'Valora PowerBill';
 
   @override
-  String get reportProblem => 'Report a problem';
+  String get reportProblem => 'Informa d\'un problema';
 
   @override
-  String get reportEmailSubject => 'PowerBill — problem report';
+  String get reportEmailSubject => 'PowerBill — informe de problema';
 
   @override
   String get reportEmailBody =>
-      'Describe what happened, and what you expected instead.\n\n———\nThe lines below help identify the build. Please keep them.\n';
+      'Descriu què ha passat i què esperaves que passés.\n\n———\nLes línies de sota ajuden a identificar la versió. Si us plau, no les esborris.\n';
 
   @override
-  String get reportEmailUnavailable => 'No email app is set up on this device.';
+  String get reportEmailUnavailable =>
+      'En aquest dispositiu no hi ha cap aplicació de correu configurada.';
 
   @override
-  String get discoverTitle => 'What PowerBill does';
+  String get discoverTitle => 'Què fa PowerBill';
 
   @override
-  String get discoverSubtitle => 'Everything the app can do, in one place.';
+  String get discoverSubtitle =>
+      'Tot el que sap fer l\'aplicació, en un sol lloc.';
 
   @override
-  String get discoverEntry => 'Features';
+  String get discoverEntry => 'Funcions';
 
   @override
   String get discoverNowDetail =>
-      'The price right now, and whether that is cheap, average or dear for today.';
+      'El preu ara mateix, i si per avui és baix, mitjà o alt.';
 
   @override
   String get discoverForecastDetail =>
-      'Every hour of the day as a chart, with the full list underneath.';
+      'Cada hora del dia en un gràfic, amb la llista completa a sota.';
 
   @override
   String get discoverBestHoursDetail =>
-      'The cheapest window to run a washing machine, dishwasher or dryer, and what it saves.';
+      'La franja més barata per a la rentadora, el rentaplats o l\'assecadora, i quant estalvies.';
 
   @override
   String get discoverCompareDetail =>
-      'The regulated tariff against the wholesale market, side by side.';
+      'La tarifa regulada i el mercat majorista, l\'una al costat de l\'altre.';
 
   @override
   String get discoverHistoryDetail =>
-      'Past days and months, so you can see how today compares.';
+      'Dies i mesos passats, per veure com se situa el d\'avui.';
 
   @override
   String get discoverNotificationsDetail =>
-      'Get told when the cheapest hour starts, or when the price climbs above average.';
+      'Assabenta\'t quan comença l\'hora més barata o quan el preu supera la mitjana.';
 
   @override
   String get discoverWidgetDetail =>
-      'Today\'s price on your home screen, without opening the app.';
+      'El preu d\'avui a la pantalla d\'inici, sense obrir l\'aplicació.';
 
   @override
   String get discoverColorVisionDetail =>
-      'Recolours the price bands for eight kinds of colour vision, and never uses colour alone.';
+      'Recolora les franges de preu per a vuit tipus de visió del color, i mai deixa que el color sol porti el significat.';
 
   @override
   String get discoverGlassDetail =>
-      'Frosted bars that let the prices show through, on iOS.';
+      'Barres translúcides que deixen veure els preus, a iOS.';
 
   @override
   String get discoverHapticsDetail =>
-      'Press and hold the price to feel today\'s band tapped out in Morse.';
+      'Mantén premut el preu per sentir la franja d\'avui picada en codi Morse.';
 
   @override
-  String get bandHapticHint => 'Hold to feel the band';
+  String get bandHapticHint => 'Mantén premut per sentir la franja';
 
   @override
   String bandHapticMorse(String band, String morse) {
-    return '$band is $morse in Morse';
+    return '$band és $morse en Morse';
   }
 
   @override
@@ -1532,33 +1524,33 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String a11yPriceNow(String price, String band) {
-    return 'Current price $price, $band for today';
+    return 'Preu actual $price, $band per avui';
   }
 
   @override
   String get a11yBandCheap => 'cheap';
 
   @override
-  String get a11yBandAverage => 'average';
+  String get a11yBandAverage => 'a la mitjana';
 
   @override
-  String get a11yBandAbove => 'above average';
+  String get a11yBandAbove => 'per sobre de la mitjana';
 
   @override
   String get a11yChart =>
-      'Chart of today\'s prices by hour. Swipe through the list below for each hour.';
+      'Gràfic dels preus d\'avui hora per hora. Recorre la llista de sota per a cada hora.';
 
   @override
-  String get a11yRefresh => 'Reload today\'s prices';
+  String get a11yRefresh => 'Torna a carregar els preus d\'avui';
 
   @override
-  String get bandHapticTitle => 'Feel the price';
+  String get bandHapticTitle => 'Sent el preu';
 
   @override
   String get bandTopLetter => 'T';
 
   @override
-  String get a11yBandTop => 'the dearest of the day';
+  String get a11yBandTop => 'el més car del dia';
 
   @override
   String get romania => 'Romania';
@@ -2194,12 +2186,6 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
   String get sectionAbout => 'Quant a';
 
   @override
-  String get materialStandard => 'Estàndard';
-
-  @override
-  String get sectionMaterial => 'Material';
-
-  @override
   String get nowLabel => 'Ara';
 
   @override
@@ -2247,79 +2233,81 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
   String get gotIt => 'Entesos';
 
   @override
-  String get sectionSupport => 'Support';
+  String get sectionSupport => 'Assistència';
 
   @override
-  String get rateApp => 'Rate PowerBill';
+  String get rateApp => 'Valora PowerBill';
 
   @override
-  String get reportProblem => 'Report a problem';
+  String get reportProblem => 'Informa d\'un problema';
 
   @override
-  String get reportEmailSubject => 'PowerBill — problem report';
+  String get reportEmailSubject => 'PowerBill — informe de problema';
 
   @override
   String get reportEmailBody =>
-      'Describe what happened, and what you expected instead.\n\n———\nThe lines below help identify the build. Please keep them.\n';
+      'Descriu què ha passat i què esperaves que passés.\n\n———\nLes línies de sota ajuden a identificar la versió. Si us plau, no les esborris.\n';
 
   @override
-  String get reportEmailUnavailable => 'No email app is set up on this device.';
+  String get reportEmailUnavailable =>
+      'En aquest dispositiu no hi ha cap aplicació de correu configurada.';
 
   @override
-  String get discoverTitle => 'What PowerBill does';
+  String get discoverTitle => 'Què fa PowerBill';
 
   @override
-  String get discoverSubtitle => 'Everything the app can do, in one place.';
+  String get discoverSubtitle =>
+      'Tot el que sap fer l\'aplicació, en un sol lloc.';
 
   @override
-  String get discoverEntry => 'Features';
+  String get discoverEntry => 'Funcions';
 
   @override
   String get discoverNowDetail =>
-      'The price right now, and whether that is cheap, average or dear for today.';
+      'El preu ara mateix, i si per avui és baix, mitjà o alt.';
 
   @override
   String get discoverForecastDetail =>
-      'Every hour of the day as a chart, with the full list underneath.';
+      'Cada hora del dia en un gràfic, amb la llista completa a sota.';
 
   @override
   String get discoverBestHoursDetail =>
-      'The cheapest window to run a washing machine, dishwasher or dryer, and what it saves.';
+      'La franja més barata per a la rentadora, el rentaplats o l\'assecadora, i quant estalvies.';
 
   @override
   String get discoverCompareDetail =>
-      'The regulated tariff against the wholesale market, side by side.';
+      'La tarifa regulada i el mercat majorista, l\'una al costat de l\'altre.';
 
   @override
   String get discoverHistoryDetail =>
-      'Past days and months, so you can see how today compares.';
+      'Dies i mesos passats, per veure com se situa el d\'avui.';
 
   @override
   String get discoverNotificationsDetail =>
-      'Get told when the cheapest hour starts, or when the price climbs above average.';
+      'Assabenta\'t quan comença l\'hora més barata o quan el preu supera la mitjana.';
 
   @override
   String get discoverWidgetDetail =>
-      'Today\'s price on your home screen, without opening the app.';
+      'El preu d\'avui a la pantalla d\'inici, sense obrir l\'aplicació.';
 
   @override
   String get discoverColorVisionDetail =>
-      'Recolours the price bands for eight kinds of colour vision, and never uses colour alone.';
+      'Recolora les franges de preu per a vuit tipus de visió del color, i mai deixa que el color sol porti el significat.';
 
   @override
   String get discoverGlassDetail =>
-      'Frosted bars that let the prices show through, on iOS.';
+      'Barres translúcides que deixen veure els preus, a iOS.';
 
   @override
   String get discoverHapticsDetail =>
-      'Press and hold the price to feel today\'s band tapped out in Morse.';
+      'Mantén premut el preu per sentir la franja d\'avui picada en codi Morse.';
 
   @override
-  String get bandHapticHint => 'Hold to feel the band';
+  String get bandHapticHint => 'Mantén premut per sentir la franja';
 
   @override
   String bandHapticMorse(String band, String morse) {
-    return '$band is $morse in Morse';
+    return '$band és $morse en Morse';
   }
 
   @override
@@ -2333,33 +2321,33 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String a11yPriceNow(String price, String band) {
-    return 'Current price $price, $band for today';
+    return 'Preu actual $price, $band per avui';
   }
 
   @override
   String get a11yBandCheap => 'cheap';
 
   @override
-  String get a11yBandAverage => 'average';
+  String get a11yBandAverage => 'a la mitjana';
 
   @override
-  String get a11yBandAbove => 'above average';
+  String get a11yBandAbove => 'per sobre de la mitjana';
 
   @override
   String get a11yChart =>
-      'Chart of today\'s prices by hour. Swipe through the list below for each hour.';
+      'Gràfic dels preus d\'avui hora per hora. Recorre la llista de sota per a cada hora.';
 
   @override
-  String get a11yRefresh => 'Reload today\'s prices';
+  String get a11yRefresh => 'Torna a carregar els preus d\'avui';
 
   @override
-  String get bandHapticTitle => 'Feel the price';
+  String get bandHapticTitle => 'Sent el preu';
 
   @override
   String get bandTopLetter => 'T';
 
   @override
-  String get a11yBandTop => 'the dearest of the day';
+  String get a11yBandTop => 'el més car del dia';
 
   @override
   String get romania => 'Romania';

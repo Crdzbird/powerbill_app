@@ -19,13 +19,6 @@ abstract interface class WidgetPublisher {
   /// Stores [payload] and asks both platforms to redraw.
   Future<void> publish(WidgetPayload payload);
 
-  /// Tells the widget whether the user asked for the glass material.
-  ///
-  /// Its own key rather than a field on the payload: a payload written by an
-  /// older build has no such field, so folding it in would make every cached
-  /// day fail to decode. The two also change at different times.
-  Future<void> publishGlass({required bool enabled});
-
   /// What was last published, or null if nothing was.
   Future<WidgetPayload?> published();
 }
@@ -41,9 +34,6 @@ final class HomeWidgetPublisher implements WidgetPublisher {
 
   /// The key the payload is stored under. Both platforms read this name.
   static const String payloadKey = 'powerbill_tariff_day';
-
-  /// Must match the widget extension's `glassKey`.
-  static const String glassKey = 'powerbill_glass';
 
   /// The Android receiver, fully qualified because the widget lives in the
   /// app's own package rather than the plugin's.
@@ -70,16 +60,6 @@ final class HomeWidgetPublisher implements WidgetPublisher {
   Future<void> publish(WidgetPayload payload) async {
     await HomeWidget.setAppGroupId(iOSAppGroupId);
     await HomeWidget.saveWidgetData<String>(payloadKey, payload.encode());
-    await HomeWidget.updateWidget(
-      qualifiedAndroidName: androidProvider,
-      iOSName: iOSWidgetName,
-    );
-  }
-
-  @override
-  Future<void> publishGlass({required bool enabled}) async {
-    await HomeWidget.setAppGroupId(iOSAppGroupId);
-    await HomeWidget.saveWidgetData<bool>(glassKey, enabled);
     await HomeWidget.updateWidget(
       qualifiedAndroidName: androidProvider,
       iOSName: iOSWidgetName,

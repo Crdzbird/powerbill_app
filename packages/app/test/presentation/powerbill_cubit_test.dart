@@ -18,11 +18,18 @@ Map<String, Object?> dayPayload(String localDate, {String amount = '0.20669'}) {
     for (var hour = 0; hour < 24; hour++)
       {
         'id': Object.hash(localDate, hour),
-        'starts_at': DateTime.utc(date.year, date.month, date.day, hour)
-            .toIso8601String(),
-        'ends_at': DateTime.utc(date.year, date.month, date.day, hour)
-            .add(const Duration(hours: 1))
-            .toIso8601String(),
+        'starts_at': DateTime.utc(
+          date.year,
+          date.month,
+          date.day,
+          hour,
+        ).toIso8601String(),
+        'ends_at': DateTime.utc(
+          date.year,
+          date.month,
+          date.day,
+          hour,
+        ).add(const Duration(hours: 1)).toIso8601String(),
         'amount': amount,
         'source': 'ree_pvpc',
         'local_date': localDate,
@@ -197,6 +204,7 @@ void main() {
       expect((cubit.state as PowerbillLoaded).powerbills, hasLength(1));
     });
   });
+
   /// The home-screen widget renders whatever it was last given and has no way
   /// to notice a new day on its own, so every load has to hand it the day —
   /// including the ones served from cache.
@@ -277,7 +285,6 @@ void main() {
       expect(cubit.state, isA<PowerbillLoaded>());
     });
   });
-
 
   /// `currentTariffDay` stores the one interval covering now, so it can answer
   /// "which day is it" without the network next time. That single row used to
@@ -363,16 +370,11 @@ void main() {
       expect((cubit.state as PowerbillLoaded).powerbills, hasLength(3));
     });
   });
-
 }
 
 final class _BrokenPublisher implements WidgetPublisher {
   @override
   Future<void> publish(WidgetPayload payload) async =>
-      throw StateError('no launcher');
-
-  @override
-  Future<void> publishGlass({required bool enabled}) async =>
       throw StateError('no launcher');
 
   @override

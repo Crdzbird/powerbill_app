@@ -98,8 +98,7 @@ void main() {
       expect(rows.map((r) => r.code), ['ree_pvpc']);
     });
 
-    test('keeps null aggregates null rather than coalescing to zero',
-        () async {
+    test('keeps null aggregates null rather than coalescing to zero', () async {
       harness = RepositoryHarness({
         '/api/sources': (200, _catalogue),
         '/api/prices/compare': (
@@ -155,9 +154,12 @@ void main() {
 
     test('degrades to codes when the catalogue call fails', () async {
       harness = RepositoryHarness({
-        '/api/sources': (503, {
-          'error': {'code': 'upstream_unavailable', 'message': 'down'},
-        }),
+        '/api/sources': (
+          503,
+          {
+            'error': {'code': 'upstream_unavailable', 'message': 'down'},
+          },
+        ),
         '/api/prices/compare': (
           200,
           envelope([
@@ -179,9 +181,12 @@ void main() {
     test('a failed comparison is fatal to the screen', () async {
       harness = RepositoryHarness({
         '/api/sources': (200, _catalogue),
-        '/api/prices/compare': (400, {
-          'error': {'code': 'invalid_request', 'message': 'bad date'},
-        }),
+        '/api/prices/compare': (
+          400,
+          {
+            'error': {'code': 'invalid_request', 'message': 'bad date'},
+          },
+        ),
       });
 
       final cubit = CompareCubit(harness.repository);

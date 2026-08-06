@@ -10,12 +10,6 @@ final class MemoryWidgetPublisher implements WidgetPublisher {
   @override
   Future<void> publish(WidgetPayload payload) async => writes.add(payload);
 
-  /// The last value passed to [publishGlass], or null if never called.
-  bool? glass;
-
-  @override
-  Future<void> publishGlass({required bool enabled}) async => glass = enabled;
-
   @override
   Future<WidgetPayload?> published() async =>
       writes.isEmpty ? null : writes.last;

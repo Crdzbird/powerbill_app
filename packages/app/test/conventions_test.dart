@@ -42,16 +42,19 @@ void main() {
     'packages/app/lib/models/extensions/build_context_extension.dart': 306,
     'packages/app/lib/presentation/app/screen/app_screen.dart': 121,
     'packages/app/lib/presentation/best_hours/view/best_hours_view.dart': 191,
-    'packages/app/lib/presentation/best_hours/widgets/best_window_card.dart': 159,
+    'packages/app/lib/presentation/best_hours/widgets/best_window_card.dart':
+        159,
     'packages/app/lib/presentation/compare/cubit/compare_state.dart': 103,
     'packages/app/lib/presentation/compare/view/compare_view.dart': 291,
-    'packages/app/lib/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart': 176,
+    'packages/app/lib/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart':
+        176,
     'packages/app/lib/presentation/day_trend/widgets/trend_chart.dart': 192,
     'packages/app/lib/presentation/day_trend/widgets/trend_grid.dart': 104,
     'packages/app/lib/presentation/history/cubit/history_state.dart': 115,
     'packages/app/lib/presentation/history/view/history_view.dart': 161,
     'packages/app/lib/presentation/history/widgets/month_grid.dart': 208,
-    'packages/app/lib/presentation/settings/cubit/onesignal/onesignal_cubit.dart': 172,
+    'packages/app/lib/presentation/settings/cubit/onesignal/onesignal_cubit.dart':
+        172,
     'packages/app/lib/presentation/widgets/fading_edge_scrollview.dart': 314,
     'packages/app/lib/presentation/widgets/html/generic_webview.dart': 114,
     'packages/app/lib/presentation/widgets/html/webview_builder.dart': 101,
@@ -74,16 +77,23 @@ void main() {
     'packages/daltonism/lib/src/utils/color_parsing.dart': 139,
     'packages/daltonism/lib/src/widgets/daltonism_animated_filter.dart': 102,
     'packages/daltonism/lib/src/widgets/daltonism_debug_overlay.dart': 233,
-    'packages/extensive_extensions/lib/src/extensions/string_extension.dart': 117,
-    'packages/local_notification/lib/src/local_notification/local_notification.dart': 123,
-    'packages/local_powerbill/lib/src/datasource/powerbill/powerbill_dao.dart': 344,
-    'packages/local_powerbill/lib/src/extension/powerbill_entity_extension.dart': 102,
-    'packages/local_powerbill/lib/src/extension/powerbill_list_entity_extension.dart': 129,
+    'packages/extensive_extensions/lib/src/extensions/string_extension.dart':
+        117,
+    'packages/local_notification/lib/src/local_notification/local_notification.dart':
+        123,
+    'packages/local_powerbill/lib/src/datasource/powerbill/powerbill_dao.dart':
+        344,
+    'packages/local_powerbill/lib/src/extension/powerbill_entity_extension.dart':
+        102,
+    'packages/local_powerbill/lib/src/extension/powerbill_list_entity_extension.dart':
+        129,
     'packages/local_powerbill/lib/src/planner/price_window.dart': 164,
     'packages/powerbill_repository/lib/src/powerbill_repository.dart': 121,
     'packages/powerbill_repository/lib/src/powerbill_usecase.dart': 255,
-    'packages/remote_powerbill/lib/src/client/datasource/powerbill_api_client.dart': 471,
-    'packages/remote_powerbill/lib/src/client/datasource/powerbill_api_client_datasource.dart': 157,
+    'packages/remote_powerbill/lib/src/client/datasource/powerbill_api_client.dart':
+        471,
+    'packages/remote_powerbill/lib/src/client/datasource/powerbill_api_client_datasource.dart':
+        157,
     'packages/remote_powerbill/lib/src/models/api_error.dart': 154,
     'packages/remote_powerbill/lib/src/models/powerbill.dart': 270,
   };
@@ -185,8 +195,7 @@ void main() {
     expect(
       fixed,
       isEmpty,
-      reason:
-          'These files no longer need an exemption:\n${fixed.join('\n')}',
+      reason: 'These files no longer need an exemption:\n${fixed.join('\n')}',
     );
   });
 
@@ -201,8 +210,9 @@ void main() {
     final root = workspaceRoot();
     final offenders = <String>[];
 
-    for (final entity
-        in Directory('${root.path}/packages').listSync(recursive: true)) {
+    for (final entity in Directory(
+      '${root.path}/packages',
+    ).listSync(recursive: true)) {
       if (entity is! File) continue;
       final path = entity.path;
       if (!path.endsWith('.dart') && !path.endsWith('.json')) continue;

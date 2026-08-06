@@ -88,8 +88,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
   }
 
-  Widget host(Widget body) =>
-      MaterialApp(home: Scaffold(body: body));
+  Widget host(Widget body) => MaterialApp(home: Scaffold(body: body));
 
   testWidgets('SelectionArea around a SliverFillRemaining viewport', (
     tester,

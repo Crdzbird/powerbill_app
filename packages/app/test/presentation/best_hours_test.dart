@@ -145,28 +145,30 @@ void main() {
       expect(state.intervals, isNotEmpty);
     });
 
-    test('surfaces an upstream failure by code when nothing is cached',
-        () async {
-      harness = RepositoryHarness({
-        '/api/powerbills': (
-          503,
-          {
-            'error': {
-              'code': 'upstream_unavailable',
-              'message': 'all sources down',
+    test(
+      'surfaces an upstream failure by code when nothing is cached',
+      () async {
+        harness = RepositoryHarness({
+          '/api/powerbills': (
+            503,
+            {
+              'error': {
+                'code': 'upstream_unavailable',
+                'message': 'all sources down',
+              },
             },
-          },
-        ),
-      });
+          ),
+        });
 
-      final cubit = BestHoursCubit(harness.repository);
-      await cubit.load(now: dayStart);
+        final cubit = BestHoursCubit(harness.repository);
+        await cubit.load(now: dayStart);
 
-      final state = cubit.state as BestHoursError;
-      expect(state.error.code, ApiErrorCode.upstreamUnavailable);
-      // 503 is transient, not the caller's fault.
-      expect(state.isUserError, isFalse);
-    });
+        final state = cubit.state as BestHoursError;
+        expect(state.error.code, ApiErrorCode.upstreamUnavailable);
+        // 503 is transient, not the caller's fault.
+        expect(state.isUserError, isFalse);
+      },
+    );
 
     test('a 400 is reported as a user error, not a crash', () async {
       harness = RepositoryHarness({

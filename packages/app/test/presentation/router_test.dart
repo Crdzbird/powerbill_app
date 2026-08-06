@@ -21,10 +21,8 @@ import 'package:go_router/go_router.dart';
 /// `/settings`.
 void main() {
   /// Whether [location] matches a route in [router]'s configuration.
-  bool resolves(GoRouter router, String location) => router.configuration
-      .findMatch(Uri.parse(location))
-      .routes
-      .isNotEmpty;
+  bool resolves(GoRouter router, String location) =>
+      router.configuration.findMatch(Uri.parse(location)).routes.isNotEmpty;
 
   group('every navigable location resolves', () {
     for (final screen in PowerbillRoutes.all) {

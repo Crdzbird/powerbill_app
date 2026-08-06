@@ -101,45 +101,17 @@ extension View {
     /// `containerBackground`, and renders it wrong without one. Earlier
     /// versions have no such API, so they get ordinary padding.
     ///
-    /// ## What "glass" can mean out here
-    ///
-    /// Not the app's shader. A widget is SwiftUI rendered out of process by
-    /// the system — no Flutter engine, no `liquid_glass_widgets`, no chance of
-    /// running the same fragment shader. What it can do is ask for the
-    /// system's own material, which is what Apple's widgets use and what the
-    /// home screen is already compositing against the wallpaper.
-    ///
-    /// So the setting does not port the effect; it asks for the platform's
-    /// nearest equivalent.
-    ///
-    /// ## Unverified, and deliberately the safe half of the guess
-    ///
-    /// Neither this nor `.containerBackground(.clear,)` changed the rendered
-    /// widget on an iOS 26.5 simulator. Both were tried, both screenshotted
-    /// against the same wallpaper with the flag on and off, and all four
-    /// images are identical — this is not a stale snapshot, the simulator was
-    /// rebooted between runs and the extension binary confirmed current.
-    ///
-    /// The likely cause is that a widget renders out of process into a
-    /// snapshot and never sees the wallpaper, so a `Material` has nothing to
-    /// blur and the home screen composites its own platter regardless.
-    /// Whether a real device differs is untested.
-    ///
-    /// `.ultraThinMaterial` is kept over `.clear` because the failure modes are
-    /// not symmetric: a material that cannot resolve degrades to a legible
-    /// light panel — exactly what ships today — whereas `.clear` that the
-    /// system declines to back would leave the price on bare wallpaper.
-    /// Unverified code should fail towards readable.
+    /// Deliberately not tied to the app's glass setting. That was tried and
+    /// removed: a widget renders out of process into a snapshot and never sees
+    /// the wallpaper, so a Material has nothing to blur and the home screen
+    /// composites its own platter regardless. Both `.ultraThinMaterial` and
+    /// `.containerBackground(.clear,)` were screenshotted with the setting on
+    /// and off, across a simulator reboot, and all four frames were identical.
+    /// The setting stays in the app, where the effect is real.
     @ViewBuilder
-    func widgetBackground(glass: Bool) -> some View {
+    func widgetBackground() -> some View {
         if #available(iOS 17.0, *) {
-            if glass {
-                containerBackground(for: .widget) {
-                    Rectangle().fill(.ultraThinMaterial)
-                }
-            } else {
-                containerBackground(for: .widget) { Color(.systemBackground) }
-            }
+            containerBackground(for: .widget) { Color(.systemBackground) }
         } else {
             padding()
         }

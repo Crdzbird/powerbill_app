@@ -1,4 +1,5 @@
 import 'package:app/presentation/settings/widgets/settings_value_row.dart';
+import 'package:dart_envs/dart_envs.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -20,7 +21,8 @@ import 'package:url_launcher/url_launcher.dart';
 class ReportTile extends StatelessWidget {
   const ReportTile({super.key});
 
-  static const _address = 'luisalfonsocb83@gmail.com';
+  /// From the build, not from here. See `DartEnvs.supportEmail`.
+  String get _address => DartEnvs().supportEmail;
 
   @override
   Widget build(BuildContext context) {
@@ -38,6 +40,15 @@ class ReportTile extends StatelessWidget {
     // inside the version row and does not exist this far up the tree.
     final device = context.read<LocalPackageInfoDatasource>().localDevice();
     final locale = Localizations.localeOf(context).toLanguageTag();
+
+    // A build with no address would otherwise open an empty compose window,
+    // which looks like the app working and loses the report.
+    if (_address.isEmpty) {
+      messenger?.showSnackBar(
+        SnackBar(content: Text(l10n.reportEmailUnavailable)),
+      );
+      return;
+    }
 
     final body =
         '${l10n.reportEmailBody}\n'

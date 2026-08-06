@@ -7,14 +7,24 @@ import 'package:flutter_test/flutter_test.dart';
 /// installs — and nothing would look broken, which is why this is a test and
 /// not a checklist item.
 void main() {
+  // Stand-ins, not the real hosts. The URLs are build inputs now, so a test
+  // asserting against production's actual hostname would be testing the
+  // release script rather than this function.
+  const productionBaseUrl = 'https://production.test';
+  const stagingBaseUrl = 'https://staging.test';
+
   String url({
     required bool isRelease,
     required String requested,
     String localUrl = '',
+    String productionUrl = productionBaseUrl,
+    String stagingUrl = stagingBaseUrl,
   }) => resolveBaseUrl(
     isRelease: isRelease,
     requested: requested,
     localUrl: localUrl,
+    productionUrl: productionUrl,
+    stagingUrl: stagingUrl,
   );
 
   group('release', () {
@@ -105,6 +115,37 @@ void main() {
     test('local without a URL falls back rather than pointing at nothing', () {
       // An empty base URL fails in a way nobody can read.
       expect(url(isRelease: false, requested: 'local'), productionBaseUrl);
+    });
+  });
+
+  group('a build with no production URL', () {
+    test('a release says so instead of pointing at nothing', () {
+      // The old code could only fail later, inside Dio, with an empty base.
+      expect(
+        () => url(isRelease: true, requested: '', productionUrl: ''),
+        throwsA(
+          isA<StateError>().having(
+            (e) => e.message,
+            'message',
+            contains('POWERBILL_PRODUCTION_URL'),
+          ),
+        ),
+      );
+    });
+
+    test('a debug build carries on', () {
+      // Tests and local builds run with no defines at all, and a throw there
+      // turns a config gap into a crash in whatever happens to ask for a URL.
+      expect(url(isRelease: false, requested: '', productionUrl: ''), isEmpty);
+    });
+
+    test('falls back to production when only staging is missing', () {
+      // A debug build that asked for staging without being given one should
+      // reach the safe service, not refuse to launch.
+      expect(
+        url(isRelease: false, requested: 'staging', stagingUrl: ''),
+        productionBaseUrl,
+      );
     });
   });
 }

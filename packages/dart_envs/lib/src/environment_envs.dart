@@ -25,6 +25,21 @@ mixin EnvironmentEnvs {
     'POWERBILL_LOCAL_URL',
   );
 
+  /// The service this build talks to. No default: a hostname baked into
+  /// source is one that ships in every binary whether that build wanted it or
+  /// not, and a missing one should be a loud build-configuration error rather
+  /// than a silent wrong host.
+  static const String _productionBaseUrl = String.fromEnvironment(
+    'POWERBILL_PRODUCTION_URL',
+  );
+
+  /// The staging service. Deliberately not passed to release builds at all —
+  /// [resolveEnvironment] already refuses to select it, and leaving the define
+  /// off keeps the host out of the shipped binary as well.
+  static const String _stagingBaseUrl = String.fromEnvironment(
+    'POWERBILL_STAGING_URL',
+  );
+
   /// Which backend this build talks to.
   PowerbillEnvironment get environment => resolveEnvironment(
     isRelease: isRelease,
@@ -33,13 +48,16 @@ mixin EnvironmentEnvs {
 
   /// The base URL for the application.
   ///
-  /// Not a `--dart-define` of the URL itself any more. That let any build be
-  /// pointed anywhere, which is the hole this closes: a release build now
-  /// resolves to production no matter what defines it was given.
+  /// The URLs come from defines, but *which* one is used does not: a release
+  /// build resolves to production no matter what it was given. Defining the
+  /// hosts and choosing between them are separate powers, and only the first
+  /// belongs to the build.
   String get baseUrl => resolveBaseUrl(
     isRelease: isRelease,
     requested: _requestedEnvironment,
     localUrl: _localBaseUrl,
+    productionUrl: _productionBaseUrl,
+    stagingUrl: _stagingBaseUrl,
   );
 
   /// The app's Ed25519 signing key, base64, for the API's appauth check.

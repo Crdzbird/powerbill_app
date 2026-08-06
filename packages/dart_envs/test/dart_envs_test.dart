@@ -8,11 +8,11 @@ void main() {
     expect(instance1, same(instance2));
   });
 
-  test('baseUrl defaults to production, never to nothing', () {
-    // It used to be the raw --dart-define of a URL, so an undefined build got
-    // the empty string and any build could be pointed anywhere. Both of those
-    // are gone: with no defines at all this is production.
-    expect(DartEnvs().baseUrl, productionBaseUrl);
+  test('a debug build given no URLs resolves to production, emptily', () {
+    // The suite runs with no --dart-define at all. That is a config gap, not
+    // a crash: release is where it is fatal, and tool/release.sh refuses to
+    // build without it.
     expect(DartEnvs().environment, PowerbillEnvironment.production);
+    expect(DartEnvs().baseUrl, isEmpty);
   });
 }

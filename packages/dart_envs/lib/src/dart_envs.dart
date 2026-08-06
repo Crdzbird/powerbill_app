@@ -32,6 +32,13 @@ final class DartEnvs with EnvironmentEnvs, FirebaseEnvs {
   /// The API key for onesignal.
   String get onesignalApiKey => const String.fromEnvironment('onesignalApiKey');
 
+  /// Where "Report a problem" sends its mail.
+  ///
+  /// A define rather than a literal in the widget: it is a real person's
+  /// address, it belongs to whoever runs the build, and a fork should not
+  /// inherit it silently.
+  String get supportEmail => const String.fromEnvironment('supportEmail');
+
   /// Debug mode flag for the application.
   String get _debug =>
       const String.fromEnvironment('debug', defaultValue: 'false');

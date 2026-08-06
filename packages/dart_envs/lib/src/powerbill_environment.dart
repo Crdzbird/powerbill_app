@@ -12,13 +12,6 @@ enum PowerbillEnvironment {
   local,
 }
 
-/// The production service. One of exactly two places a `run.app` host appears.
-const productionBaseUrl = 'https://powerbillnotifier-z7asbrd7oa-no.a.run.app';
-
-/// The staging service. The other one.
-const stagingBaseUrl =
-    'https://powerbillnotifier-staging-107188077452.europe-southwest1.run.app';
-
 /// Resolves the environment from the build mode and the requested name.
 ///
 /// Pure on purpose. `kReleaseMode` cannot be forced inside a test, so the
@@ -57,18 +50,50 @@ PowerbillEnvironment resolveEnvironment({
 
 /// The base URL for the resolved environment.
 ///
+/// Every URL is a parameter rather than a constant in this file. They used to
+/// be hardcoded here, which put two live hostnames in source control and in
+/// every binary regardless of which one that build was for — a release IPA
+/// carried the staging host it must never reach. Passing them in also makes
+/// this function wholly pure, so the tests stop asserting against the real
+/// production hostname.
+///
 /// [localUrl] is only consulted for [PowerbillEnvironment.local], which a
 /// release build can never resolve to. An empty one falls back to production:
 /// asking for local without saying where should not produce a client pointed
 /// at the empty string, which fails in a way nobody can read.
+///
+/// A **release** build with no [productionUrl] is misconfigured beyond
+/// rescue, and says so rather than shipping a client pointed at the empty
+/// string. Debug and test builds get the empty string instead: they are
+/// routinely run without any defines at all, and a throw there would turn a
+/// config gap into a crash in whatever unrelated code happened to ask.
+/// `tool/release.sh` refuses to build without it, which is where the
+/// guarantee belongs.
 String resolveBaseUrl({
   required bool isRelease,
   required String requested,
   required String localUrl,
-}) => switch (resolveEnvironment(isRelease: isRelease, requested: requested)) {
-  PowerbillEnvironment.production => productionBaseUrl,
-  PowerbillEnvironment.staging => stagingBaseUrl,
-  PowerbillEnvironment.local => localUrl.trim().isEmpty
-      ? productionBaseUrl
-      : localUrl.trim(),
-};
+  required String productionUrl,
+  required String stagingUrl,
+}) {
+  final production = productionUrl.trim();
+  if (production.isEmpty && isRelease) {
+    throw StateError(
+      'No production base URL. Pass --dart-define POWERBILL_PRODUCTION_URL '
+      'when building; see tool/release.sh.',
+    );
+  }
+  return switch (
+    resolveEnvironment(isRelease: isRelease, requested: requested)
+  ) {
+    PowerbillEnvironment.production => production,
+    // Falls back rather than throwing: a build that asked for staging without
+    // being given one should reach the safe service, not fail to launch.
+    PowerbillEnvironment.staging => stagingUrl.trim().isEmpty
+        ? production
+        : stagingUrl.trim(),
+    PowerbillEnvironment.local => localUrl.trim().isEmpty
+        ? production
+        : localUrl.trim(),
+  };
+}

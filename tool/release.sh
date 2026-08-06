@@ -16,9 +16,17 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SYMBOLS="$ROOT/build/symbols/$VERSION"
 cd "$ROOT/packages/app"
 
-# The URL is not passed here. POWERBILL_ENV is ignored in release builds, which
-# always resolve to production — see packages/dart_envs.
+# Everything the build should not carry in source comes from the environment.
+# A missing one fails here rather than shipping a binary pointed nowhere.
+: "${POWERBILL_PRODUCTION_URL:?set POWERBILL_PRODUCTION_URL before releasing}"
+: "${POWERBILL_SUPPORT_EMAIL:?set POWERBILL_SUPPORT_EMAIL before releasing}"
+
+# POWERBILL_STAGING_URL is deliberately absent. A release build resolves to
+# production whatever it is told, so passing the staging host would only bake
+# an unreachable hostname into the shipped binary — see packages/dart_envs.
 DEFINES=(
+  --dart-define POWERBILL_PRODUCTION_URL="$POWERBILL_PRODUCTION_URL"
+  --dart-define supportEmail="$POWERBILL_SUPPORT_EMAIL"
   --dart-define databaseName=powerbill.db
   --dart-define onesignalApiKey=8db8f333-48b7-4346-a7b6-f3af1ec88239
   --dart-define notificationChannel=PowerBillNotifier

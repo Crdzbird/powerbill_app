@@ -24,14 +24,11 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 class TrendChart extends StatelessWidget {
   const TrendChart({
     super.key,
-    List<PowerbillEntity> powerbills = const [],
-    double? width,
-    double? height,
-    bool shimmer = false,
-  }) : _powerbills = powerbills,
-       _width = width,
-       _height = height,
-       _shimmer = shimmer;
+    this._powerbills = const [],
+    this._width,
+    this._height,
+    this._shimmer = false,
+  });
 
   factory TrendChart.shimmer({double? width, double? height}) =>
       TrendChart(shimmer: true, width: width, height: height);

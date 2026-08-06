@@ -19,15 +19,12 @@ String formatSpan(BuildContext context, Duration span) {
 /// The headline recommendation.
 class BestWindowCard extends StatelessWidget {
   const BestWindowCard({
-    required PriceWindow window,
-    required AppliancePreset preset,
-    required Decimal? saving,
-    required bool showTomorrowBadge,
+    required this._window,
+    required this._preset,
+    required this._saving,
+    required this._showTomorrowBadge,
     super.key,
-  }) : _window = window,
-       _preset = preset,
-       _saving = saving,
-       _showTomorrowBadge = showTomorrowBadge;
+  });
 
   final PriceWindow _window;
   final AppliancePreset _preset;

@@ -10,12 +10,10 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 class TrendGrid extends StatelessWidget {
   const TrendGrid({
     super.key,
-    List<PowerbillEntity> powerbills = const [],
-    ScrollController? scrollController,
-    bool shimmer = false,
-  }) : _scrollController = scrollController,
-       _powerbills = powerbills,
-       _shimmer = shimmer;
+    this._powerbills = const [],
+    this._scrollController,
+    this._shimmer = false,
+  });
 
   factory TrendGrid.shimmer({ScrollController? scrollController}) =>
       TrendGrid(shimmer: true, scrollController: scrollController);

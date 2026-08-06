@@ -7,12 +7,10 @@ import 'package:local_language/local_language.dart';
 class LanguageListViewWidget extends StatefulWidget {
   const LanguageListViewWidget({
     super.key,
-    List<LocalizationEnum> languages = const [],
-    LocalizationEnum? selectedLanguage,
-    ValueSetter<LocalizationEnum>? onLanguageSelected,
-  }) : _languages = languages,
-       _selectedLanguage = selectedLanguage,
-       _onLanguageSelected = onLanguageSelected;
+    this._languages = const [],
+    this._selectedLanguage,
+    this._onLanguageSelected,
+  });
   final List<LocalizationEnum> _languages;
   final LocalizationEnum? _selectedLanguage;
   final ValueSetter<LocalizationEnum>? _onLanguageSelected;

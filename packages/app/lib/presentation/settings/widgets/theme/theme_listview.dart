@@ -7,12 +7,10 @@ import 'package:local_theme/local_theme.dart';
 class ThemeListView extends StatefulWidget {
   const ThemeListView({
     super.key,
-    List<ThemeEnum> themes = const [],
-    ThemeEnum? selectedTheme,
-    ValueSetter<ThemeEnum>? onThemeSelected,
-  }) : _themes = themes,
-       _selectedTheme = selectedTheme,
-       _onThemeSelected = onThemeSelected;
+    this._themes = const [],
+    this._selectedTheme,
+    this._onThemeSelected,
+  });
   final List<ThemeEnum> _themes;
   final ThemeEnum? _selectedTheme;
   final ValueSetter<ThemeEnum>? _onThemeSelected;

@@ -57,7 +57,6 @@ void main() {
         172,
     'packages/app/lib/presentation/widgets/fading_edge_scrollview.dart': 314,
     'packages/app/lib/presentation/widgets/html/generic_webview.dart': 114,
-    'packages/app/lib/presentation/widgets/html/webview_builder.dart': 101,
     'packages/app/lib/presentation/widgets/marquee_text.dart': 271,
     'packages/app/lib/presentation/widgets/platform_elevated_button.dart': 287,
     'packages/app/lib/presentation/widgets/platform_outline_button.dart': 291,

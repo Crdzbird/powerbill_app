@@ -4,9 +4,9 @@ import 'package:go_router/go_router.dart';
 
 class PowerbillScreen extends StatelessWidget {
   const PowerbillScreen({
-    required StatefulNavigationShell navigationShell,
+    required this._navigationShell,
     super.key,
-  }) : _navigationShell = navigationShell;
+  });
   final StatefulNavigationShell _navigationShell;
 
   @override

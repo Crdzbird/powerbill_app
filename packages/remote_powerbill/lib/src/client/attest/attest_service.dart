@@ -16,22 +16,11 @@ import 'package:remote_powerbill/src/models/attest_token.dart';
 class AttestService {
   /// Creates the service.
   AttestService({
-    required Future<(ApiError?, ApiEnvelope<AttestChallenge>?)> Function()
-    requestChallenge,
-    required Future<(ApiError?, ApiEnvelope<AttestToken>?)> Function({
-      required String platform,
-      required String challengeId,
-      String? keyId,
-      String? assertion,
-      String? integrityToken,
-    })
-    verify,
-    required DeviceAttestor attestor,
+    required this._requestChallenge,
+    required this._verify,
+    required this._attestor,
     AttestStore? store,
-  }) : _requestChallenge = requestChallenge,
-       _verify = verify,
-       _attestor = attestor,
-       store = store ?? AttestStore();
+  }) : store = store ?? AttestStore();
 
   final Future<(ApiError?, ApiEnvelope<AttestChallenge>?)> Function()
   _requestChallenge;

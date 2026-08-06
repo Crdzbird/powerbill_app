@@ -7,18 +7,13 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 class PlatformSliverAppbar extends StatelessWidget {
   const PlatformSliverAppbar({
     super.key,
-    List<Widget>? actions,
-    bool? centerTitle,
-    Widget? title,
-    Widget? leading,
-    bool stretch = false,
-    bool floating = false,
-  }) : _actions = actions,
-       _centerTitle = centerTitle,
-       _title = title,
-       _leading = leading,
-       _stretch = stretch,
-       _floating = floating;
+    this._actions,
+    this._centerTitle,
+    this._title,
+    this._leading,
+    this._stretch = false,
+    this._floating = false,
+  });
 
   final List<Widget>? _actions;
   final Widget? _title;

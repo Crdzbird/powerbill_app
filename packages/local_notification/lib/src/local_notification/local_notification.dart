@@ -4,24 +4,15 @@ final class LocalNotification extends LocalNotificationDatasource {
   LocalNotification(
     PreferencesDataSource preferencesDatasource,
     FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin, {
-    AndroidInitializationSettings? android,
-    DarwinInitializationSettings? iOS,
-    DarwinInitializationSettings? macOS,
-    LinuxInitializationSettings? linux,
-    WindowsInitializationSettings? windows,
-    void Function(NotificationResponse)? onDidReceiveNotificationResponse,
-    void Function(NotificationResponse)?
-    onDidReceiveBackgroundNotificationResponse,
+    this._android,
+    this._iOS,
+    this._macOS,
+    this._linux,
+    this._windows,
+    this._onDidReceiveNotificationResponse,
+    this._onDidReceiveBackgroundNotificationResponse,
   }) : _preferencesDatasource = preferencesDatasource,
-       _flutterLocalNotificationsPlugin = flutterLocalNotificationsPlugin,
-       _android = android,
-       _iOS = iOS,
-       _macOS = macOS,
-       _linux = linux,
-       _windows = windows,
-       _onDidReceiveNotificationResponse = onDidReceiveNotificationResponse,
-       _onDidReceiveBackgroundNotificationResponse =
-           onDidReceiveBackgroundNotificationResponse;
+       _flutterLocalNotificationsPlugin = flutterLocalNotificationsPlugin;
 
   final PreferencesDataSource _preferencesDatasource;
   final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin;

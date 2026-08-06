@@ -5,13 +5,11 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 
 class PowerbillBody extends StatelessWidget {
   const PowerbillBody({
-    required int index,
-    required Widget child,
+    required this._index,
+    required this._child,
     super.key,
-    ValueChanged<int>? onTap,
-  }) : _index = index,
-       _child = child,
-       _onTap = onTap;
+    this._onTap,
+  });
 
   final int _index;
   final ValueChanged<int>? _onTap;

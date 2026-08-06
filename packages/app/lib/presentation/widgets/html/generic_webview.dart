@@ -7,21 +7,15 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 class GenericWebView extends StatefulWidget {
   const GenericWebView({
-    String url = '',
-    String html = '',
+    this._url = '',
+    this._html = '',
     super.key,
-    ValueSetter<HttpResponseError>? onHttpError,
-    ValueSetter<String>? onPageFinished,
-    ValueSetter<int>? onProgress,
-    ValueSetter<WebResourceError>? onWebResourceError,
-    ValueSetter<String>? onPageStarted,
-  }) : _url = url,
-       _html = html,
-       _onHttpError = onHttpError,
-       _onPageFinished = onPageFinished,
-       _onProgress = onProgress,
-       _onWebResourceError = onWebResourceError,
-       _onPageStarted = onPageStarted;
+    this._onHttpError,
+    this._onPageFinished,
+    this._onProgress,
+    this._onWebResourceError,
+    this._onPageStarted,
+  });
 
   factory GenericWebView.fromUrl({
     required String url,

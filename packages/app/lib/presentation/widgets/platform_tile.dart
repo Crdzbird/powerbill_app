@@ -7,22 +7,15 @@ import 'package:flutter/material.dart';
 class PlatformTile extends StatelessWidget {
   const PlatformTile({
     super.key,
-    Widget? leading,
-    Widget? title,
-    Widget? subtitle,
-    Widget? trailing,
-    Widget? additionalInfo,
-    FutureOr<void> Function()? onTap,
-    bool isEnabled = true,
-    bool isLoading = false,
-  }) : _leading = leading,
-       _title = title,
-       _subtitle = subtitle,
-       _trailing = trailing,
-       _additionalInfo = additionalInfo,
-       _onTap = onTap,
-       _isEnabled = isEnabled,
-       _isLoading = isLoading;
+    this._leading,
+    this._title,
+    this._subtitle,
+    this._trailing,
+    this._additionalInfo,
+    this._onTap,
+    this._isEnabled = true,
+    this._isLoading = false,
+  });
 
   factory PlatformTile.ios({
     required Widget title,

@@ -6,8 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 class DateTimer extends StatelessWidget {
-  const DateTimer({super.key, ValueSetter<DateTime>? onTick})
-    : _onTick = onTick;
+  const DateTimer({super.key, this._onTick});
   final ValueSetter<DateTime>? _onTick;
 
   @override

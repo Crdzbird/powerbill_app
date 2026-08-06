@@ -22,9 +22,7 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 /// Nothing about the floating shape makes sense without the material, and a
 /// platform that never had glass must not inherit its layout.
 class PowerbillNavBar extends StatelessWidget {
-  const PowerbillNavBar({super.key, int index = 0, ValueChanged<int>? onTap})
-    : _index = index,
-      _onTap = onTap;
+  const PowerbillNavBar({super.key, this._index = 0, this._onTap});
 
   final int _index;
   final ValueChanged<int>? _onTap;

@@ -6,10 +6,9 @@ part of 'powerbill_repository.dart';
 /// reads and writes the cache.
 class PowerbillUsecase extends PowerbillRepository {
   PowerbillUsecase({
-    required PowerbillApiClientDatasource powerbillApiClient,
-    required PowerbillDao powerbillDao,
-  }) : _powerbillApiClient = powerbillApiClient,
-       _powerbillDao = powerbillDao;
+    required this._powerbillApiClient,
+    required this._powerbillDao,
+  });
 
   final PowerbillApiClientDatasource _powerbillApiClient;
   final PowerbillDao _powerbillDao;

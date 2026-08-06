@@ -7,19 +7,13 @@ class AssetImageWidget extends StatelessWidget {
   const AssetImageWidget(
     ImageEnum imageEnum, {
     super.key,
-    double? height,
-    double? width,
-    BoxFit fit = BoxFit.contain,
-    double opacity = 1.0,
-    String? semanticsLabel,
-    Gradient? gradient,
-  }) : _imageEnum = imageEnum,
-       _height = height,
-       _width = width,
-       _fit = fit,
-       _opacity = opacity,
-       _semanticsLabel = semanticsLabel,
-       _gradient = gradient;
+    this._height,
+    this._width,
+    this._fit = BoxFit.contain,
+    this._opacity = 1.0,
+    this._semanticsLabel,
+    this._gradient,
+  }) : _imageEnum = imageEnum;
 
   final ImageEnum _imageEnum;
   final double? _height;

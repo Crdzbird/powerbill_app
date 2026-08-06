@@ -5,9 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_gdpr/local_gdpr.dart';
 
 class GdprBuilder extends StatelessWidget {
-  const GdprBuilder({super.key, GdprCubit? gdprCubit})
-    : _gdprCubit = gdprCubit,
-      super();
+  const GdprBuilder({super.key, this._gdprCubit}) : super();
 
   final GdprCubit? _gdprCubit;
 

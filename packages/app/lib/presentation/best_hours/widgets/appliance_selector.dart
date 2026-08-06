@@ -34,11 +34,10 @@ extension AppliancePresetX on AppliancePreset {
 /// surrounding vertical viewport cannot express.
 class ApplianceSelector extends StatelessWidget {
   const ApplianceSelector({
-    required AppliancePreset selected,
-    required ValueChanged<AppliancePreset> onSelected,
+    required this._selected,
+    required this._onSelected,
     super.key,
-  }) : _selected = selected,
-       _onSelected = onSelected;
+  });
 
   final AppliancePreset _selected;
   final ValueChanged<AppliancePreset> _onSelected;

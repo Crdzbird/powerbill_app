@@ -21,11 +21,10 @@ import 'package:powerbill_repository/powerbill_repository.dart';
 /// colour-blindness package, so undoing that here would be perverse.
 class MonthGrid extends StatelessWidget {
   const MonthGrid({
-    required HistoryLoaded state,
-    required ValueChanged<String> onDaySelected,
+    required this._state,
+    required this._onDaySelected,
     super.key,
-  }) : _state = state,
-       _onDaySelected = onDaySelected;
+  });
 
   final HistoryLoaded _state;
   final ValueChanged<String> _onDaySelected;

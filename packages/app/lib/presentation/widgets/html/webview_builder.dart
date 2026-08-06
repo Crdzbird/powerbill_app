@@ -5,24 +5,16 @@ import 'package:webview_flutter/webview_flutter.dart';
 class WebviewBuilder extends StatelessWidget {
   const WebviewBuilder({
     super.key,
-    String html = '',
-    String url = '',
-    double? height,
-    double? width,
-    ValueSetter<HttpResponseError>? onHttpError,
-    ValueSetter<String>? onPageFinished,
-    ValueSetter<int>? onProgress,
-    ValueSetter<WebResourceError>? onWebResourceError,
-    ValueSetter<String>? onPageStarted,
-  }) : _html = html,
-       _url = url,
-       _height = height,
-       _width = width,
-       _onHttpError = onHttpError,
-       _onPageFinished = onPageFinished,
-       _onProgress = onProgress,
-       _onWebResourceError = onWebResourceError,
-       _onPageStarted = onPageStarted;
+    this._html = '',
+    this._url = '',
+    this._height,
+    this._width,
+    this._onHttpError,
+    this._onPageFinished,
+    this._onProgress,
+    this._onWebResourceError,
+    this._onPageStarted,
+  });
 
   factory WebviewBuilder.fromUrl({
     required String url,

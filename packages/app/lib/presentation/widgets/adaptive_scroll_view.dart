@@ -13,15 +13,12 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 /// The cap only ever *removes* width, so nothing changes on a portrait phone.
 class AdaptiveScrollView extends StatelessWidget {
   const AdaptiveScrollView({
-    required List<Widget> slivers,
+    required this._slivers,
     super.key,
-    ScrollController? controller,
-    double? maxContentWidth,
-    EdgeInsets padding = EdgeInsets.zero,
-  }) : _slivers = slivers,
-       _controller = controller,
-       _maxContentWidth = maxContentWidth,
-       _padding = padding;
+    this._controller,
+    this._maxContentWidth,
+    this._padding = EdgeInsets.zero,
+  });
 
   final List<Widget> _slivers;
   final ScrollController? _controller;

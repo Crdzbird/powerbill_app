@@ -8,8 +8,8 @@ import 'package:remote_powerbill/src/client/attest/attest_store.dart';
 /// added here — it covers the exact URI and body, so the client computes it
 /// per request rather than in an interceptor that sees them after the fact.
 final class DioInterceptor extends Interceptor {
-  /// Creates the interceptor over an optional [store].
-  DioInterceptor({AttestStore? store}) : _store = store;
+  /// Creates the interceptor over an optional [_store].
+  DioInterceptor({this._store});
 
   final AttestStore? _store;
 

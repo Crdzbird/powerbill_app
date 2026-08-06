@@ -18,12 +18,10 @@ import 'package:flutter/material.dart';
 class TimePeriod extends StatelessWidget {
   const TimePeriod({
     super.key,
-    String label = '',
-    bool shimmer = false,
-    TextStyle? style,
-  }) : _label = label,
-       _shimmer = shimmer,
-       _style = style;
+    this._label = '',
+    this._shimmer = false,
+    this._style,
+  });
 
   factory TimePeriod.shimmer() => const TimePeriod(shimmer: true);
 

@@ -2,17 +2,13 @@ import 'package:flutter/material.dart';
 
 class PlatformDraggableSheet extends StatefulWidget {
   const PlatformDraggableSheet({
-    required ScrollableWidgetBuilder builder,
-    double initialChildSize = 0.5,
-    double maxChildSize = 1.0,
-    double minChildSize = 0.25,
-    bool snap = false,
+    required this._builder,
+    this._initialChildSize = 0.5,
+    this._maxChildSize = 1.0,
+    this._minChildSize = 0.25,
+    this._snap = false,
     super.key,
-  }) : _builder = builder,
-       _initialChildSize = initialChildSize,
-       _maxChildSize = maxChildSize,
-       _minChildSize = minChildSize,
-       _snap = snap;
+  });
 
   /// The builder for the content of the sheet.
   final ScrollableWidgetBuilder _builder;

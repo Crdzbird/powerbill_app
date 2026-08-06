@@ -6,12 +6,10 @@ import 'package:local_font/local_font.dart';
 class FontListView extends StatefulWidget {
   const FontListView({
     super.key,
-    List<FontEnum> fonts = const [],
-    FontEnum? selectedFont,
-    ValueSetter<FontEnum>? onFontSelected,
-  }) : _fonts = fonts,
-       _selectedFont = selectedFont,
-       _onFontSelected = onFontSelected;
+    this._fonts = const [],
+    this._selectedFont,
+    this._onFontSelected,
+  });
   final List<FontEnum> _fonts;
   final FontEnum? _selectedFont;
   final ValueSetter<FontEnum>? _onFontSelected;

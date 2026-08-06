@@ -7,9 +7,9 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 
 class PowerbillView extends StatelessWidget {
   const PowerbillView({
-    required StatefulNavigationShell navigationShell,
+    required this._navigationShell,
     super.key,
-  }) : _navigationShell = navigationShell;
+  });
   final StatefulNavigationShell _navigationShell;
 
   @override

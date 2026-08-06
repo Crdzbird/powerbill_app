@@ -15,14 +15,11 @@ import 'package:powerbill_l10n/powerbill_l10n.dart';
 class TextAmountTax extends StatelessWidget {
   const TextAmountTax({
     super.key,
-    Decimal? amount,
-    String currency = TextAmountNoTax.defaultUnit,
-    bool shimmer = false,
-    TextStyle? style,
-  }) : _amount = amount,
-       _shimmer = shimmer,
-       _currency = currency,
-       _style = style;
+    this._amount,
+    this._currency = TextAmountNoTax.defaultUnit,
+    this._shimmer = false,
+    this._style,
+  });
 
   factory TextAmountTax.shimmer() => const TextAmountTax(shimmer: true);
 

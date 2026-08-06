@@ -17,7 +17,7 @@ import 'package:powerbill_l10n/powerbill_l10n.dart';
 /// needs the App Store id on iOS and takes it from the build; Android resolves
 /// the listing from the package name and needs nothing.
 class RateTile extends StatelessWidget {
-  const RateTile({super.key, InAppReview? review}) : _review = review;
+  const RateTile({super.key, this._review});
 
   /// Injectable so a test does not reach for the platform channel.
   final InAppReview? _review;

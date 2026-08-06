@@ -8,21 +8,14 @@ class LoattieLoader extends StatelessWidget {
   const LoattieLoader(
     LottieEnum lottieEnum, {
     super.key,
-    double? height,
-    double? width,
-    BoxFit fit = BoxFit.contain,
-    bool loop = false,
-    bool animate = true,
-    VoidCallback? onPressed,
-    String? label,
-  }) : _lottieEnum = lottieEnum,
-       _height = height,
-       _width = width,
-       _fit = fit,
-       _loop = loop,
-       _animate = animate,
-       _onPressed = onPressed,
-       _label = label;
+    this._height,
+    this._width,
+    this._fit = BoxFit.contain,
+    this._loop = false,
+    this._animate = true,
+    this._onPressed,
+    this._label,
+  }) : _lottieEnum = lottieEnum;
 
   final LottieEnum _lottieEnum;
   final double? _height;

@@ -12,13 +12,11 @@ part 'powerbill_state.dart';
 final class PowerbillCubit extends Cubit<PowerbillState> {
   PowerbillCubit(
     PowerbillRepository powerbillRepository, {
-    WidgetPublisher? widgetPublisher,
-    AppLocalizations? localizations,
+    this._widgetPublisher,
+    this._localizations,
     DateTime Function()? clock,
   }) : _now = clock ?? DateTime.now,
        _powerbillRepository = powerbillRepository,
-       _widgetPublisher = widgetPublisher,
-       _localizations = localizations,
        super(PowerbillLoading());
 
   final PowerbillRepository _powerbillRepository;

@@ -6,12 +6,10 @@ import 'package:flutter/material.dart';
 class DaltonismListView extends StatefulWidget {
   const DaltonismListView({
     super.key,
-    List<DaltonismEnum> daltonismEnum = const [],
-    DaltonismEnum? current,
-    ValueSetter<DaltonismEnum>? onBlindnessSelected,
-  }) : _daltonismEnum = daltonismEnum,
-       _current = current,
-       _onBlindnessSelected = onBlindnessSelected;
+    this._daltonismEnum = const [],
+    this._current,
+    this._onBlindnessSelected,
+  });
   final List<DaltonismEnum> _daltonismEnum;
   final DaltonismEnum? _current;
   final ValueSetter<DaltonismEnum>? _onBlindnessSelected;

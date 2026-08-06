@@ -21,7 +21,7 @@ final class LanguageInterceptor extends Interceptor {
   /// Reads the tag afresh per request, rather than capturing one at
   /// construction: the client outlives any particular language choice, and
   /// the user can change it from Settings at any point.
-  const LanguageInterceptor({String? Function()? tag}) : _tag = tag;
+  const LanguageInterceptor({this._tag});
 
   final String? Function()? _tag;
 

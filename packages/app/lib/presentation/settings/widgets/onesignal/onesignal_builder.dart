@@ -13,8 +13,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 ///
 /// `oneSignalCubit` is an override for tests.
 class OnesignalBuilder extends StatefulWidget {
-  const OnesignalBuilder({super.key, OnesignalCubit? oneSignalCubit})
-    : _oneSignalCubit = oneSignalCubit;
+  const OnesignalBuilder({super.key, this._oneSignalCubit});
 
   final OnesignalCubit? _oneSignalCubit;
 

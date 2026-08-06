@@ -12,12 +12,10 @@ import 'package:powerbill_repository/powerbill_repository.dart';
 class CurrentTime extends StatelessWidget {
   const CurrentTime({
     super.key,
-    String localDate = '',
-    bool shimmer = false,
-    VoidCallback? onTextTap,
-  }) : _localDate = localDate,
-       _shimmer = shimmer,
-       _onTextTap = onTextTap;
+    this._localDate = '',
+    this._shimmer = false,
+    this._onTextTap,
+  });
 
   factory CurrentTime.shimmer() => const CurrentTime(shimmer: true);
 

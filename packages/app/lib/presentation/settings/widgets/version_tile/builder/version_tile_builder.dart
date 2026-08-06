@@ -5,9 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_package_info/local_package_info.dart';
 
 class VersionTileBuilder extends StatelessWidget {
-  const VersionTileBuilder({super.key, LocalPackageCubit? localPackageCubit})
-    : _localPackageCubit = localPackageCubit,
-      super();
+  const VersionTileBuilder({super.key, this._localPackageCubit}) : super();
 
   final LocalPackageCubit? _localPackageCubit;
 

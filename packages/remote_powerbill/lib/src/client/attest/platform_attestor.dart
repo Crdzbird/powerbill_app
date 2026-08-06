@@ -9,9 +9,8 @@ import 'package:remote_powerbill/src/client/attest/device_attestor.dart';
 /// them are errors to surface — the app works unattested and prices are public
 /// data.
 class PlatformAttestor implements DeviceAttestor {
-  /// Creates the attestor, optionally over a different [channel] for tests.
-  const PlatformAttestor({MethodChannel channel = _defaultChannel})
-    : _channel = channel;
+  /// Creates the attestor, optionally over a different [_channel] for tests.
+  const PlatformAttestor({this._channel = _defaultChannel});
 
   static const MethodChannel _defaultChannel = MethodChannel(
     'ni.devotion.powerbill/attest',

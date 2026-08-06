@@ -4,31 +4,20 @@ import 'package:flutter/material.dart';
 
 class PlatformIconButton extends StatelessWidget {
   const PlatformIconButton({
-    required Widget child,
-    VoidCallback? onPressed,
+    required this._child,
+    this._onPressed,
     super.key,
-    bool loading = false,
-    double? width,
-    double? height,
-    BoxConstraints? constraints,
-    bool enabled = true,
-    EdgeInsetsGeometry? padding,
-    String? tooltip,
-    double elevation = 0,
-    BorderRadius borderRadius = const BorderRadius.all(Radius.circular(10)),
-    Color? backgroundColor,
-  }) : _child = child,
-       _onPressed = onPressed,
-       _loading = loading,
-       _width = width,
-       _height = height,
-       _constraints = constraints,
-       _enabled = enabled,
-       _padding = padding,
-       _tooltip = tooltip,
-       _elevation = elevation,
-       _borderRadius = borderRadius,
-       _backgroundColor = backgroundColor;
+    this._loading = false,
+    this._width,
+    this._height,
+    this._constraints,
+    this._enabled = true,
+    this._padding,
+    this._tooltip,
+    double this._elevation = 0,
+    this._borderRadius = const BorderRadius.all(Radius.circular(10)),
+    this._backgroundColor,
+  });
   final Widget _child;
   final double? _width;
   final double? _height;

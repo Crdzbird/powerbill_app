@@ -16,7 +16,15 @@ enum PreferencesEnum {
 
   /// Whether the haptics question has been put yet — same split as
   /// [analyticsAsked], and for the same reason.
-  hapticCuesAsked('hapticCuesAsked');
+  hapticCuesAsked('hapticCuesAsked'),
+
+  /// Whether this install has been through the analytics consent repair.
+  ///
+  /// Set once, by the migration that corrects installs answered while
+  /// declining did not actually switch collection off. Separate from
+  /// [analyticsAsked] because the repair has to run for installs that were
+  /// already asked, which is exactly the set that flag excludes.
+  analyticsConsentRepaired('analyticsConsentRepaired');
 
   const PreferencesEnum(this.cachedName);
 

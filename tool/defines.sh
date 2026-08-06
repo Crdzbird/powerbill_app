@@ -42,6 +42,23 @@ if [[ -f "$POWERBILL_ENV_FILE" ]]; then
   done < "$POWERBILL_ENV_FILE"
 fi
 
+# ONESIGNAL_DISABLE_LOCATION is deliberately NOT set here.
+#
+# The onesignal_flutter package reads it in its Package.swift and drops
+# OneSignalLocation when it is true, which is exactly what ITMS-90683 wants,
+# and it does work: `swift package dump-package` returns the graph without
+# OneSignalLocation. It does not survive an Xcode build. Xcode evaluates
+# SwiftPM manifests in a sandbox that scrubs the environment, so
+# `Context.environment` never sees it however the build is launched.
+#
+# Verified rather than assumed: exported, with the project SPM cache, the
+# global SwiftPM manifest cache, Package.resolved and the whole output bundle
+# removed, OneSignalLocation.framework is still in the built app.
+#
+# So the purpose string in Info.plist is what answers the warning instead. If
+# OneSignal ever ships this as a package trait, or Xcode stops scrubbing, this
+# is the line that becomes worth adding back.
+
 # Everything the build should not carry in source comes from the environment.
 # A missing one fails here rather than producing a binary pointed nowhere.
 : "${POWERBILL_PRODUCTION_URL:?set it in .env (see .env.example) or export it}"

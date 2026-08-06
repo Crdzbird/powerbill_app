@@ -1,7 +1,7 @@
-import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/best_hours/models/appliance_preset.dart';
 import 'package:flutter/material.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
+import 'package:powerbill_ui/powerbill_ui.dart';
 
 /// Localised label and icon for each preset.
 extension AppliancePresetX on AppliancePreset {
@@ -32,7 +32,13 @@ extension AppliancePresetX on AppliancePreset {
 /// Stays a [ListView] rather than becoming a sliver: it scrolls on the cross
 /// axis inside a fixed-height box, which is the one case a sliver in the
 /// surrounding vertical viewport cannot express.
-class ApplianceSelector extends StatelessWidget {
+///
+/// The trailing edge fades. There are five presets and never room for five, so
+/// one chip is always cut by the right edge — correct for a scroller, but a
+/// chip sliced down the middle against a hard edge reads as a rendering fault
+/// rather than as an invitation to swipe. It was noticed on a store
+/// screenshot, which is the least useful place to find out.
+class ApplianceSelector extends StatefulWidget {
   const ApplianceSelector({
     required this._selected,
     required this._onSelected,
@@ -43,30 +49,50 @@ class ApplianceSelector extends StatelessWidget {
   final ValueChanged<AppliancePreset> _onSelected;
 
   @override
+  State<ApplianceSelector> createState() => _ApplianceSelectorState();
+}
+
+class _ApplianceSelectorState extends State<ApplianceSelector> {
+  // FadingEdgeScrollView watches the controller to know which edges still have
+  // something beyond them, so it has to be the same one the list uses.
+  final _controller = ScrollController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return SizedBox(
       height: 48,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: AppliancePreset.values.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 8),
-        itemBuilder: (chipContext, index) {
-          final preset = AppliancePreset.values[index];
-          final isSelected = preset == _selected;
-          return ChoiceChip(
-            avatar: Icon(
-              preset.icon,
-              size: 18,
-              color: isSelected
-                  ? chipContext.colorScheme.onSecondaryContainer
-                  : chipContext.colorScheme.onSurfaceVariant,
-            ),
-            label: Text(preset.label(chipContext)),
-            selected: isSelected,
-            onSelected: (_) => _onSelected(preset),
-          );
-        },
+      child: FadingEdgeScrollView.fromScrollView(
+        gradientFractionOnStart: 0.06,
+        gradientFractionOnEnd: 0.12,
+        child: ListView.separated(
+          controller: _controller,
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          itemCount: AppliancePreset.values.length,
+          separatorBuilder: (_, _) => const SizedBox(width: 8),
+          itemBuilder: (chipContext, index) {
+            final preset = AppliancePreset.values[index];
+            final isSelected = preset == widget._selected;
+            return ChoiceChip(
+              avatar: Icon(
+                preset.icon,
+                size: 18,
+                color: isSelected
+                    ? chipContext.colorScheme.onSecondaryContainer
+                    : chipContext.colorScheme.onSurfaceVariant,
+              ),
+              label: Text(preset.label(chipContext)),
+              selected: isSelected,
+              onSelected: (_) => widget._onSelected(preset),
+            );
+          },
+        ),
       ),
     );
   }

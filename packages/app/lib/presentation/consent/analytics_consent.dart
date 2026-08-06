@@ -49,7 +49,19 @@ Future<void> askAboutAnalyticsOnce(
     PreferencesEnum.analyticsAsked.cachedName,
     value: true,
   );
-  // Only ever turns collection on. It starts off at process level, so
-  // declining needs no action beyond recording that we asked.
-  if (allowed) await gdpr.enableGdpr();
+  // Says so either way, rather than trusting the process default.
+  //
+  // This used to only ever turn collection *on*, on the reasoning that it
+  // starts off and so declining needs no action. It did not start off: the
+  // plist and the manifest set Analytics' own flag, while the app-wide flag
+  // they never set defaults to enabled — and the app-wide one is what the
+  // Settings toggle reads. A fresh install therefore showed the switch on
+  // before the question had been answered, and declining left it on. Both
+  // defaults are set now, but the answer is applied here regardless, so a
+  // decline stays a decline without depending on two files on two platforms.
+  if (allowed) {
+    await gdpr.enableGdpr();
+  } else {
+    await gdpr.disableGdpr();
+  }
 }

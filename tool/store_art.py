@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""Builds App Store artwork from the raw simulator captures.
+
+Run it again whenever the screenshots are retaken — nothing here is hand-placed,
+so the set stays consistent instead of drifting the way hand-edited artwork does.
+
+    python3 tool/store_art.py
+
+Reads  store/screenshots/*.png   (1320x2868, the 6.9" size Apple asks for)
+Writes store/appstore/*.png      framed, captioned, same size
+       store/banners/*.png       wide art for a site or a press kit
+
+The headlines are the app's own words, taken from its Features screen. They are
+not marketing copy invented for the store, which would be a claim nobody had
+checked against what the app does.
+"""
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+ROOT = Path(__file__).resolve().parent.parent
+SHOTS = ROOT / "store/screenshots"
+FONTS = ROOT / "packages/app/assets/fonts/kansas"
+ICON = ROOT / "packages/app/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_512.png"
+
+# Sampled from the app itself rather than picked: the steel blue its controls
+# actually use, with a darker partner mixed from it for the gradient.
+INK = (26, 52, 72)
+BRAND = (48, 96, 128)
+LIFT = (74, 134, 172)
+PAPER = (248, 249, 255)
+
+W, H = 1320, 2868
+
+
+def font(weight: str, size: int) -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(str(FONTS / f"kansasnew_{weight}.ttf"), size)
+
+
+def gradient(size: tuple[int, int], top: tuple, bottom: tuple) -> Image.Image:
+    """A vertical ramp, drawn a row at a time and then eased."""
+    w, h = size
+    ramp = Image.new("RGB", (1, h))
+    px = ramp.load()
+    for y in range(h):
+        t = y / max(h - 1, 1)
+        # Smoothstep, so the middle does not read as a hard band.
+        t = t * t * (3 - 2 * t)
+        px[0, y] = tuple(round(a + (b - a) * t) for a, b in zip(top, bottom))
+    return ramp.resize((w, h), Image.BICUBIC)
+
+
+def rounded(image: Image.Image, radius: int) -> Image.Image:
+    mask = Image.new("L", image.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle(
+        [(0, 0), (image.width - 1, image.height - 1)], radius=radius, fill=255
+    )
+    out = image.convert("RGBA")
+    out.putalpha(mask)
+    return out
+
+
+def shadow(size: tuple[int, int], radius: int, blur: int, spread: int) -> Image.Image:
+    """A soft drop shadow shaped like the rounded card it sits behind."""
+    w, h = size
+    layer = Image.new("RGBA", (w + blur * 4, h + blur * 4), (0, 0, 0, 0))
+    ImageDraw.Draw(layer).rounded_rectangle(
+        [(blur * 2 - spread, blur * 2 - spread), (blur * 2 + w + spread, blur * 2 + h + spread)],
+        radius=radius + spread,
+        fill=(0, 0, 0, 110),
+    )
+    return layer.filter(ImageFilter.GaussianBlur(blur))
+
+
+def wrap(draw: ImageDraw.ImageDraw, text: str, f: ImageFont.FreeTypeFont, limit: int) -> list[str]:
+    lines, line = [], ""
+    for word in text.split():
+        trial = f"{line} {word}".strip()
+        if draw.textlength(trial, font=f) <= limit or not line:
+            line = trial
+        else:
+            lines.append(line)
+            line = word
+    if line:
+        lines.append(line)
+    return lines
+
+
+def caption(draw: ImageDraw.ImageDraw, head: str, sub: str, top: int) -> int:
+    """Headline and supporting line, centred. Returns the y it ended at."""
+    margin = 96
+    limit = W - margin * 2
+    y = top
+
+    # Largest size that neither runs to three lines nor leaves one word
+    # stranded on the last — "The cheapest time to run it" set at 82 put "it"
+    # on a line by itself. Chosen rather than hand-tuned per headline, so
+    # editing the copy cannot quietly reintroduce it.
+    def fits(lines: list[str]) -> bool:
+        return len(lines) <= 2 and not (len(lines) == 2 and len(lines[-1].split()) == 1)
+
+    for size in (82, 74, 66, 60):
+        f_head = font("black", size)
+        lines = wrap(draw, head, f_head, limit)
+        if fits(lines):
+            break
+    for line in lines:
+        w = draw.textlength(line, font=f_head)
+        draw.text(((W - w) / 2, y), line, font=f_head, fill=PAPER)
+        y += round(size * 1.17)
+    y += 18
+    f_sub = font("regular", 44)
+    for line in wrap(draw, sub, f_sub, limit - 60):
+        w = draw.textlength(line, font=f_sub)
+        draw.text(((W - w) / 2, y), line, font=f_sub, fill=(214, 228, 240))
+        y += 58
+    return y
+
+
+def framed(shot: Path, head: str, sub: str, out: Path) -> None:
+    """One store screenshot: caption above, the device bleeding off the bottom."""
+    canvas = gradient((W, H), BRAND, INK).convert("RGBA")
+    draw = ImageDraw.Draw(canvas)
+    y = caption(draw, head, sub, top=150)
+
+    phone_w = 1060
+    device = Image.open(shot).convert("RGB")
+    device = device.resize((phone_w, round(device.height * phone_w / device.width)), Image.LANCZOS)
+    device = rounded(device, 62)
+
+    # Directly under the caption rather than at a fixed line: a constant left a
+    # band of empty gradient under the one-line headlines and none under the
+    # two-line ones, so the set did not sit still from screen to screen.
+    x = (W - phone_w) // 2
+    y += 70
+    canvas.alpha_composite(shadow(device.size, 62, 44, 10), (x - 88, y - 78))
+    canvas.alpha_composite(device, (x, y))
+    canvas.convert("RGB").save(out, "PNG")
+    print(f"  {out.relative_to(ROOT)}")
+
+
+def banner(shots: list[Path], out: Path, size: tuple[int, int] = (2400, 1260)) -> None:
+    """Wide art: the mark, the name, a line about it, and three screens."""
+    bw, bh = size
+    canvas = gradient(size, BRAND, INK).convert("RGBA")
+    draw = ImageDraw.Draw(canvas)
+
+    icon = rounded(Image.open(ICON).convert("RGB").resize((150, 150), Image.LANCZOS), 34)
+    canvas.alpha_composite(shadow(icon.size, 34, 24, 6), (150 - 48, 168 - 42))
+    canvas.alpha_composite(icon, (150, 168))
+
+    draw.text((330, 186), "PowerBill", font=font("black", 96), fill=PAPER)
+    draw.text((334, 296), "Spanish electricity prices, hour by hour",
+              font=font("regular", 40), fill=(198, 218, 234))
+
+    # The text column stops short of the phones. It used to be given the full
+    # width and ran underneath them, so every line was cut off mid-word.
+    column = 1060
+    f = font("light", 38)
+    y = 470
+    for line in [
+        "The price right now — cheap, average or dear for today.",
+        "The cheapest window to run a washing machine, and what it saves.",
+        "The regulated tariff against the wholesale market.",
+    ]:
+        for j, part in enumerate(wrap(draw, line, f, column - 40)):
+            draw.text((152 if j == 0 else 186, y), f"·  {part}" if j == 0 else part,
+                      font=f, fill=(214, 228, 240))
+            y += 54
+        y += 14
+
+    # Staggered, largest in front, so the group reads as one object. Shifted
+    # right of the text column rather than overlapping it.
+    plan = [(1500, 300, 360), (1815, 235, 400), (2130, 300, 360)]
+    for shot, (cx, top, width) in zip(shots, plan):
+        device = Image.open(shot).convert("RGB")
+        device = device.resize((width, round(device.height * width / device.width)), Image.LANCZOS)
+        device = rounded(device, 30)
+        x = cx - width // 2
+        canvas.alpha_composite(shadow(device.size, 30, 30, 6), (x - 60, top - 54))
+        canvas.alpha_composite(device, (x, top))
+
+    canvas.convert("RGB").crop((0, 0, bw, bh)).save(out, "PNG")
+    print(f"  {out.relative_to(ROOT)}")
+
+
+# Headlines are the app's own Features copy, trimmed to fit.
+PAGES = [
+    ("01-dashboard.png", "Know what power costs, right now",
+     "The price this hour, and whether that is cheap, average or dear for today."),
+    ("02-best-hours.png", "The cheapest time to run it",
+     "The best window for a washing machine, dishwasher or dryer — and what it saves."),
+    ("04-day-trend.png", "Every hour of the day",
+     "The whole day as a chart, with the full list underneath."),
+    ("03-compare.png", "Tariff against the market",
+     "The regulated tariff and the wholesale market, side by side."),
+    ("08-features.png", "Everything it does",
+     "No accounts, no sign-up. Fourteen languages, and built to be read by everyone."),
+    ("06-dashboard-glass.png", "Your app, your way",
+     "Liquid Glass, colour-vision modes, eight fonts, and a home screen widget."),
+]
+
+
+def main() -> None:
+    out_shots = ROOT / "store/appstore"
+    out_banners = ROOT / "store/banners"
+    out_shots.mkdir(parents=True, exist_ok=True)
+    out_banners.mkdir(parents=True, exist_ok=True)
+
+    print("App Store screenshots (1320x2868)")
+    for i, (name, head, sub) in enumerate(PAGES, start=1):
+        source = SHOTS / name
+        if not source.exists():
+            print(f"  skipped {name}: not captured")
+            continue
+        framed(source, head, sub, out_shots / f"{i:02d}-{source.stem.split('-', 1)[1]}.png")
+
+    print("Banners")
+    trio = [SHOTS / n for n in ("02-best-hours.png", "01-dashboard.png", "04-day-trend.png")]
+    if all(p.exists() for p in trio):
+        banner(trio, out_banners / "powerbill-wide.png")
+        banner(trio, out_banners / "powerbill-github.png", size=(1280, 640))
+
+
+if __name__ == "__main__":
+    main()

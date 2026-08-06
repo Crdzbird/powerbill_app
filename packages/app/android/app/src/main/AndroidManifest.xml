@@ -67,5 +67,12 @@
         <meta-data
             android:name="firebase_analytics_collection_enabled"
             android:value="false" />
+            <!-- The app-wide default, which is a different switch from the one
+             above and was never set. Firebase defaults it on, so a fresh
+             install showed the Settings toggle already enabled — the toggle
+             reads this flag — before the consent sheet had been answered. -->
+        <meta-data
+            android:name="firebase_data_collection_default_enabled"
+            android:value="false" />
 </application>
 </manifest>

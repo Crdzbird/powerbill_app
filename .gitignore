@@ -110,3 +110,7 @@ app.*.map.json
 !.idea/codeStyles/
 !.idea/dictionaries/
 !.idea/runConfigurations/
+
+# Local build settings. See .env.example for what belongs in it.
+.env
+!.env.example

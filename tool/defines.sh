@@ -20,10 +20,32 @@
   exit 1
 }
 
+# A `.env` beside the repo, if there is one, so the values are set once rather
+# than exported into every shell that ever builds. Git ignores it; `.env.example`
+# is the copy that is checked in and says what belongs in it.
+#
+# Read rather than sourced. Sourcing runs whatever is in the file, and a build
+# script quietly executing an untracked file in the working directory is a
+# larger promise than "reads some settings". Only NAME=value lines are taken.
+#
+# The real environment wins, so CI setting a variable is not overridden by a
+# stale file someone forgot on their machine.
+POWERBILL_ENV_FILE="${POWERBILL_ENV_FILE:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/.env}"
+if [[ -f "$POWERBILL_ENV_FILE" ]]; then
+  while IFS='=' read -r key value; do
+    [[ "$key" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || continue
+    [[ -n "${!key:-}" ]] && continue
+    # Strip one layer of surrounding quotes, which people write out of habit.
+    value="${value%$'\r'}"
+    [[ "$value" == \"*\" || "$value" == \'*\' ]] && value="${value:1:${#value}-2}"
+    export "$key=$value"
+  done < "$POWERBILL_ENV_FILE"
+fi
+
 # Everything the build should not carry in source comes from the environment.
 # A missing one fails here rather than producing a binary pointed nowhere.
-: "${POWERBILL_PRODUCTION_URL:?set POWERBILL_PRODUCTION_URL before building}"
-: "${POWERBILL_SUPPORT_EMAIL:?set POWERBILL_SUPPORT_EMAIL before building}"
+: "${POWERBILL_PRODUCTION_URL:?set it in .env (see .env.example) or export it}"
+: "${POWERBILL_SUPPORT_EMAIL:?set it in .env (see .env.example) or export it}"
 
 # POWERBILL_STAGING_URL is deliberately absent. A release build resolves to
 # production whatever it is told, so passing the staging host would only bake

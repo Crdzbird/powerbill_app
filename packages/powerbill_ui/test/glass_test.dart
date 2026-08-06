@@ -28,7 +28,11 @@ Future<bool> pumpGlass(
     ),
   );
   await tester.pump();
-  return find.byType(BackdropFilter).evaluate().isNotEmpty;
+  // The material, not the renderer behind it. This was `BackdropFilter` until
+  // the shader swap, which is exactly the coupling naming the branches was
+  // meant to remove — the app's own glass tests were re-anchored then and this
+  // one was missed.
+  return find.byType(GlassSurface).evaluate().isNotEmpty;
 }
 
 void main() {

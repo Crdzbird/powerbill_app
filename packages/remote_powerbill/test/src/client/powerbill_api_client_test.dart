@@ -290,9 +290,11 @@ void main() {
           jsonDecode(setup.adapter.lastRequest!.data as String)
               as Map<String, dynamic>;
       expect(body['device_token'], 'abc');
+      // What went out, not what came back: the point of the test is that the
+      // POST carries the full desired set rather than a delta.
       expect(
         body['topics'],
-        unorderedEquals(<String>['lowest_fare', 'above_avg']),
+        unorderedEquals(<String>['lowest_fare', 'cheapest_window']),
       );
       expect(envelope!.data.topics, hasLength(2));
     });
@@ -333,7 +335,12 @@ void main() {
       expect(setup.adapter.lastRequest!.headers['X-Device-Token'], 'abc');
     });
 
-    test('an unknown topic from the server is ignored, not fatal', () async {
+    test('a topic this build has never heard of is kept', () async {
+      // This assertion used to be the other way round, and the old behaviour
+      // was the bug: topics were an enum, an unknown wire name mapped to null,
+      // and a device subscribed to something newer than the app silently
+      // loaded as not subscribed to it — then the next write unsubscribed it.
+      // Names are plain strings now precisely so that cannot happen.
       final setup = _clientWith(200, {
         'data': {
           'device_token': 'abc',
@@ -345,7 +352,10 @@ void main() {
       final (error, envelope) = await setup.client.fetchSubscription('abc');
 
       expect(error, isNull);
-      expect(envelope!.data.topics, {'lowest_fare'});
+      expect(envelope!.data.topics, {
+        'lowest_fare',
+        'a_topic_this_build_does_not_know',
+      });
     });
   });
 
@@ -435,7 +445,11 @@ void _offThreadDecoding() {
         'data': [
           for (var i = 0; i < 30; i++) row(i, '0.2066$i'),
         ],
-        'meta': {'count': 30, 'timezone': 'Europe/Madrid', 'source': 'ree_pvpc'},
+        'meta': {
+          'count': 30,
+          'timezone': 'Europe/Madrid',
+          'source': 'ree_pvpc',
+        },
       };
 
       // threshold: 1 forces the hop regardless of how small the stub is.

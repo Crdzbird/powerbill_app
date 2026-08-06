@@ -122,7 +122,6 @@ void main() {
   });
 }
 
-
 /// Answers every request with an empty envelope; the assertions are about what
 /// was signed on the way out, not what came back.
 final class _StubAdapter implements HttpClientAdapter {

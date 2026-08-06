@@ -86,23 +86,25 @@ void main() {
     expect(attestor.challenges.single, bytes);
   });
 
-  test('an unconfigured server leaves the app unattested, not broken',
-      () async {
-    // 503 until attestation is switched on. Expected, not an error.
-    final subject = service(
-      challenge: (
-        const ApiError.malformed('attestation is not configured'),
-        null,
-      ),
-      attestor: _FakeAttestor(
-        const DeviceProof(platform: 'ios', keyId: 'k', assertion: 'a'),
-      ),
-    );
+  test(
+    'an unconfigured server leaves the app unattested, not broken',
+    () async {
+      // 503 until attestation is switched on. Expected, not an error.
+      final subject = service(
+        challenge: (
+          const ApiError.malformed('attestation is not configured'),
+          null,
+        ),
+        attestor: _FakeAttestor(
+          const DeviceProof(platform: 'ios', keyId: 'k', assertion: 'a'),
+        ),
+      );
 
-    await subject.ensure();
+      await subject.ensure();
 
-    expect(subject.store.token, isNull);
-  });
+      expect(subject.store.token, isNull);
+    },
+  );
 
   test('a device that cannot prove itself is not an error', () async {
     // Simulator, old OS, sideloaded build. Prices are public data.

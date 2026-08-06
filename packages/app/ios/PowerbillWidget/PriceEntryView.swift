@@ -109,9 +109,27 @@ extension View {
     /// system's own material, which is what Apple's widgets use and what the
     /// home screen is already compositing against the wallpaper.
     ///
-    /// So the setting does not port the effect; it picks the platform's
-    /// equivalent. `.ultraThinMaterial` lets the wallpaper through and stays
-    /// legible over any of it, which an opaque `systemBackground` cannot.
+    /// So the setting does not port the effect; it asks for the platform's
+    /// nearest equivalent.
+    ///
+    /// ## Unverified, and deliberately the safe half of the guess
+    ///
+    /// Neither this nor `.containerBackground(.clear,)` changed the rendered
+    /// widget on an iOS 26.5 simulator. Both were tried, both screenshotted
+    /// against the same wallpaper with the flag on and off, and all four
+    /// images are identical — this is not a stale snapshot, the simulator was
+    /// rebooted between runs and the extension binary confirmed current.
+    ///
+    /// The likely cause is that a widget renders out of process into a
+    /// snapshot and never sees the wallpaper, so a `Material` has nothing to
+    /// blur and the home screen composites its own platter regardless.
+    /// Whether a real device differs is untested.
+    ///
+    /// `.ultraThinMaterial` is kept over `.clear` because the failure modes are
+    /// not symmetric: a material that cannot resolve degrades to a legible
+    /// light panel — exactly what ships today — whereas `.clear` that the
+    /// system declines to back would leave the price on bare wallpaper.
+    /// Unverified code should fail towards readable.
     @ViewBuilder
     func widgetBackground(glass: Bool) -> some View {
         if #available(iOS 17.0, *) {

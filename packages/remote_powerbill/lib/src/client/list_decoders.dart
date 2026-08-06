@@ -11,6 +11,7 @@
 library;
 
 import 'package:remote_powerbill/src/models/api_envelope.dart';
+import 'package:remote_powerbill/src/models/notification_topic.dart';
 import 'package:remote_powerbill/src/models/powerbill.dart';
 import 'package:remote_powerbill/src/models/price_source.dart';
 import 'package:remote_powerbill/src/models/price_stats.dart';
@@ -26,3 +27,7 @@ ApiEnvelope<List<PriceStats>>? decodePriceStats(Object? body) =>
 /// Decodes an envelope of price sources.
 ApiEnvelope<List<PriceSource>>? decodePriceSources(Object? body) =>
     ApiEnvelopeDecoder.decodeList(body, PriceSource.fromMap);
+
+/// Top-level so it can cross an isolate boundary — a closure cannot.
+ApiEnvelope<List<NotificationTopic>>? decodeNotificationTopics(Object? body) =>
+    ApiEnvelopeDecoder.decodeList(body, NotificationTopic.fromMap);

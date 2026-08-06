@@ -294,6 +294,13 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   }
 
   @override
+  Future<(ApiError?, ApiEnvelope<List<NotificationTopic>>?)> fetchTopics() =>
+      _getList(
+        EndpointsEnum.subscriptionTopics.path,
+        decodeNotificationTopics,
+      );
+
+  @override
   Future<(ApiError?, ApiEnvelope<PriceSource>?)> fetchSourceByCode(
     String code,
   ) {
@@ -319,7 +326,7 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   @override
   Future<(ApiError?, ApiEnvelope<Subscription>?)> subscribe({
     required String deviceToken,
-    required Set<SubscriptionTopic> topics,
+    required Set<String> topics,
   }) async {
     try {
       final url = EndpointsEnum.subscriptions.path;

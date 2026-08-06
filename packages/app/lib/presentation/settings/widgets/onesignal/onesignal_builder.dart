@@ -29,8 +29,11 @@ class _OnesignalBuilderState extends State<OnesignalBuilder> {
   @override
   void initState() {
     super.initState();
-    // Re-read the backend each time the screen opens, so the switches show
-    // what is actually stored rather than whatever this process last saw.
+    // Both, each time the screen opens: the catalogue says which switches
+    // exist and the subscription says where they sit. The catalogue first so
+    // a slow subscription read does not leave the section empty, and neither
+    // awaits the other — they are independent calls.
+    unawaited(_cubit.loadCatalogue());
     unawaited(_cubit.load());
   }
 

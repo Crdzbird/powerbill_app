@@ -123,6 +123,11 @@ sealed class PowerbillApiClientDatasource {
   Future<(ApiError? error, ApiEnvelope<List<PriceSource>>? success)>
   fetchSources();
 
+  /// Every topic `POST /api/subscriptions` accepts. See [NotificationTopic]
+  /// for why this is enumerated rather than hard-coded.
+  Future<(ApiError? error, ApiEnvelope<List<NotificationTopic>>? success)>
+  fetchTopics();
+
   /// Fetches one series by code.
   Future<(ApiError? error, ApiEnvelope<PriceSource>? success)>
   fetchSourceByCode(String code);
@@ -137,7 +142,7 @@ sealed class PowerbillApiClientDatasource {
   /// idempotent and a retry is never a toggle.
   Future<(ApiError? error, ApiEnvelope<Subscription>? success)> subscribe({
     required String deviceToken,
-    required Set<SubscriptionTopic> topics,
+    required Set<String> topics,
   });
 
   /// Reads this device's push subscription.

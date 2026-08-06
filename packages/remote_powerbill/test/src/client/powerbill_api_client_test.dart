@@ -282,7 +282,7 @@ void main() {
 
       final (error, envelope) = await setup.client.subscribe(
         deviceToken: 'abc',
-        topics: {SubscriptionTopic.lowestFare, SubscriptionTopic.aboveAvg},
+        topics: {'lowest_fare', 'cheapest_window'},
       );
 
       expect(error, isNull);
@@ -308,15 +308,15 @@ void main() {
 
       final (_, envelope) = await setup.client.subscribe(
         deviceToken: 'abc',
-        topics: {SubscriptionTopic.lowestFare},
+        topics: {'lowest_fare'},
       );
 
       final body =
           jsonDecode(setup.adapter.lastRequest!.data as String)
               as Map<String, dynamic>;
       expect(body['topics'], <String>['lowest_fare']);
-      expect(envelope!.data.has(SubscriptionTopic.lowestFare), isTrue);
-      expect(envelope.data.has(SubscriptionTopic.aboveAvg), isFalse);
+      expect(envelope!.data.has('lowest_fare'), isTrue);
+      expect(envelope.data.has('cheapest_window'), isFalse);
     });
 
     test('unsubscribe sends the id as a header, not in the path', () async {
@@ -345,7 +345,7 @@ void main() {
       final (error, envelope) = await setup.client.fetchSubscription('abc');
 
       expect(error, isNull);
-      expect(envelope!.data.topics, {SubscriptionTopic.lowestFare});
+      expect(envelope!.data.topics, {'lowest_fare'});
     });
   });
 

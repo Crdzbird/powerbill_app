@@ -353,27 +353,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get roboto => 'Roboto';
 
   @override
-  String get dynamicNotification => 'Notificaciones dinámicas';
-
-  @override
-  String get descriptionDynamicNotification =>
-      'Las notificaciones dinámicas son una forma de recibir actualizaciones en tiempo real sobre eventos importantes relacionados con su factura de energía. Estas notificaciones pueden incluir alertas sobre cambios en las tarifas y otra información relevante que le ayude a administrar su consumo de energía de manera más efectiva.';
-
-  @override
-  String get lowestFareNotification => 'Hora más barata';
-
-  @override
-  String get descriptionLowestFareNotification =>
-      'Cuando empieza la hora más barata del día.';
-
-  @override
-  String get aboveAvgNotification => 'Precio por encima de la media';
-
-  @override
-  String get descriptionAboveAvgNotification =>
-      'Cuando el precio supera la media del día.';
-
-  @override
   String get notificationsUnavailable =>
       'No se ha podido acceder a los ajustes de notificaciones. Se reintentará la próxima vez que abra esta pantalla.';
 
@@ -605,34 +584,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get widgetNoData => 'Aún sin precios';
-
-  @override
-  String get windowNotification => 'Franja más barata';
-
-  @override
-  String get descriptionWindowNotification =>
-      'Cuando se acerca el bloque de tres horas más barato.';
-
-  @override
-  String get freeNotification => 'Casi gratis';
-
-  @override
-  String get descriptionFreeNotification =>
-      'Cuando la luz baja a un céntimo por kWh o menos.';
-
-  @override
-  String get unusualNotification => 'Día atípico';
-
-  @override
-  String get descriptionUnusualNotification =>
-      'Cuando el día se aparta mucho de los últimos treinta.';
-
-  @override
-  String get spikeNotification => 'El precio va a subir';
-
-  @override
-  String get descriptionSpikeNotification =>
-      'Cuando la hora siguiente cuesta el doble que esta.';
 
   @override
   String get sectionAppearance => 'Apariencia';
@@ -1180,27 +1131,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String get roboto => 'Roboto';
 
   @override
-  String get dynamicNotification => 'Notificaciones dinámicas';
-
-  @override
-  String get descriptionDynamicNotification =>
-      'Las notificaciones dinámicas son una forma de recibir actualizaciones en tiempo real sobre eventos importantes relacionados con su factura de energía. Estas notificaciones pueden incluir alertas sobre cambios en las tarifas y otra información relevante que le ayude a administrar su consumo de energía de manera más efectiva.';
-
-  @override
-  String get lowestFareNotification => 'Hora más barata';
-
-  @override
-  String get descriptionLowestFareNotification =>
-      'Cuando empieza la hora más barata del día.';
-
-  @override
-  String get aboveAvgNotification => 'Precio por encima de la media';
-
-  @override
-  String get descriptionAboveAvgNotification =>
-      'Cuando el precio supera la media del día.';
-
-  @override
   String get notificationsUnavailable =>
       'No se ha podido acceder a los ajustes de notificaciones. Se reintentará la próxima vez que abra esta pantalla.';
 
@@ -1432,34 +1362,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get widgetNoData => 'Aún sin precios';
-
-  @override
-  String get windowNotification => 'Franja más barata';
-
-  @override
-  String get descriptionWindowNotification =>
-      'Cuando se acerca el bloque de tres horas más barato.';
-
-  @override
-  String get freeNotification => 'Casi gratis';
-
-  @override
-  String get descriptionFreeNotification =>
-      'Cuando la luz baja a un céntimo por kWh o menos.';
-
-  @override
-  String get unusualNotification => 'Día atípico';
-
-  @override
-  String get descriptionUnusualNotification =>
-      'Cuando el día se aparta mucho de los últimos treinta.';
-
-  @override
-  String get spikeNotification => 'El precio va a subir';
-
-  @override
-  String get descriptionSpikeNotification =>
-      'Cuando la hora siguiente cuesta el doble que esta.';
 
   @override
   String get sectionAppearance => 'Apariencia';
@@ -2007,27 +1909,6 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
   String get roboto => 'Roboto';
 
   @override
-  String get dynamicNotification => 'Notificaciones dinámicas';
-
-  @override
-  String get descriptionDynamicNotification =>
-      'Las notificaciones dinámicas son una forma de recibir actualizaciones en tiempo real sobre eventos importantes relacionados con su factura de energía. Estas notificaciones pueden incluir alertas sobre cambios en las tarifas y otra información relevante que le ayude a administrar su consumo de energía de manera más efectiva.';
-
-  @override
-  String get lowestFareNotification => 'Hora más barata';
-
-  @override
-  String get descriptionLowestFareNotification =>
-      'Cuando empieza la hora más barata del día.';
-
-  @override
-  String get aboveAvgNotification => 'Precio por encima de la media';
-
-  @override
-  String get descriptionAboveAvgNotification =>
-      'Cuando el precio supera la media del día.';
-
-  @override
   String get notificationsUnavailable =>
       'No se ha podido acceder a los ajustes de notificaciones. Se reintentará la próxima vez que abra esta pantalla.';
 
@@ -2259,34 +2140,6 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get widgetNoData => 'Aún sin precios';
-
-  @override
-  String get windowNotification => 'Franja más barata';
-
-  @override
-  String get descriptionWindowNotification =>
-      'Cuando se acerca el bloque de tres horas más barato.';
-
-  @override
-  String get freeNotification => 'Casi gratis';
-
-  @override
-  String get descriptionFreeNotification =>
-      'Cuando la luz baja a un céntimo por kWh o menos.';
-
-  @override
-  String get unusualNotification => 'Día atípico';
-
-  @override
-  String get descriptionUnusualNotification =>
-      'Cuando el día se aparta mucho de los últimos treinta.';
-
-  @override
-  String get spikeNotification => 'El precio va a subir';
-
-  @override
-  String get descriptionSpikeNotification =>
-      'Cuando la hora siguiente cuesta el doble que esta.';
 
   @override
   String get sectionAppearance => 'Apariencia';

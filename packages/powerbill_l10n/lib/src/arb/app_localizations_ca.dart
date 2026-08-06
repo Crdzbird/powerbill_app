@@ -350,27 +350,6 @@ class AppLocalizationsCa extends AppLocalizations {
   String get roboto => 'Roboto';
 
   @override
-  String get dynamicNotification => 'Notificacions dinàmiques';
-
-  @override
-  String get descriptionDynamicNotification =>
-      'Activa les notificacions dinàmiques per rebre actualitzacions en temps real sobre quan el cost és més alt/baix. Mantén-te informat i pren decisions més intel·ligents sobre el teu consum d\'energia.';
-
-  @override
-  String get lowestFareNotification => 'Hora més barata';
-
-  @override
-  String get descriptionLowestFareNotification =>
-      'Quan comença l\'hora més barata del dia.';
-
-  @override
-  String get aboveAvgNotification => 'Preu per damunt de la mitjana';
-
-  @override
-  String get descriptionAboveAvgNotification =>
-      'Quan el preu supera la mitjana del dia.';
-
-  @override
   String get notificationsUnavailable =>
       'No s\'ha pogut accedir a la configuració de notificacions. Es tornarà a intentar la propera vegada que obris aquesta pantalla.';
 
@@ -602,34 +581,6 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get widgetNoData => 'Encara sense preus';
-
-  @override
-  String get windowNotification => 'Franja més barata';
-
-  @override
-  String get descriptionWindowNotification =>
-      'Quan s\'acosta el bloc de tres hores més barat.';
-
-  @override
-  String get freeNotification => 'Gairebé gratis';
-
-  @override
-  String get descriptionFreeNotification =>
-      'Quan la llum baixa a un cèntim per kWh o menys.';
-
-  @override
-  String get unusualNotification => 'Dia atípic';
-
-  @override
-  String get descriptionUnusualNotification =>
-      'Quan el dia s\'aparta molt dels últims trenta.';
-
-  @override
-  String get spikeNotification => 'El preu pujarà';
-
-  @override
-  String get descriptionSpikeNotification =>
-      'Quan l\'hora següent costa el doble que aquesta.';
 
   @override
   String get sectionAppearance => 'Aparença';
@@ -1174,27 +1125,6 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
   String get roboto => 'Roboto';
 
   @override
-  String get dynamicNotification => 'Notificacions dinàmiques';
-
-  @override
-  String get descriptionDynamicNotification =>
-      'Activa les notificacions dinàmiques per rebre actualitzacions en temps real sobre quan el cost és més alt/baix. Mantén-te informat i pren decisions més intel·ligents sobre el teu consum d\'energia.';
-
-  @override
-  String get lowestFareNotification => 'Hora més barata';
-
-  @override
-  String get descriptionLowestFareNotification =>
-      'Quan comença l\'hora més barata del dia.';
-
-  @override
-  String get aboveAvgNotification => 'Preu per damunt de la mitjana';
-
-  @override
-  String get descriptionAboveAvgNotification =>
-      'Quan el preu supera la mitjana del dia.';
-
-  @override
   String get notificationsUnavailable =>
       'No s\'ha pogut accedir a la configuració de notificacions. Es tornarà a intentar la propera vegada que obris aquesta pantalla.';
 
@@ -1426,34 +1356,6 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get widgetNoData => 'Encara sense preus';
-
-  @override
-  String get windowNotification => 'Franja més barata';
-
-  @override
-  String get descriptionWindowNotification =>
-      'Quan s\'acosta el bloc de tres hores més barat.';
-
-  @override
-  String get freeNotification => 'Gairebé gratis';
-
-  @override
-  String get descriptionFreeNotification =>
-      'Quan la llum baixa a un cèntim per kWh o menys.';
-
-  @override
-  String get unusualNotification => 'Dia atípic';
-
-  @override
-  String get descriptionUnusualNotification =>
-      'Quan el dia s\'aparta molt dels últims trenta.';
-
-  @override
-  String get spikeNotification => 'El preu pujarà';
-
-  @override
-  String get descriptionSpikeNotification =>
-      'Quan l\'hora següent costa el doble que aquesta.';
 
   @override
   String get sectionAppearance => 'Aparença';
@@ -2001,27 +1903,6 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
   String get roboto => 'Roboto';
 
   @override
-  String get dynamicNotification => 'Notificacions dinàmiques';
-
-  @override
-  String get descriptionDynamicNotification =>
-      'Activa les notificacions dinàmiques per a rebre actualitzacions en temps real sobre quan el cost és més alt o més baix. Mantén-te informat i pren decisions intel·ligents sobre el teu consum d\'energia.';
-
-  @override
-  String get lowestFareNotification => 'Hora més barata';
-
-  @override
-  String get descriptionLowestFareNotification =>
-      'Quan comença l\'hora més barata del dia.';
-
-  @override
-  String get aboveAvgNotification => 'Preu per damunt de la mitjana';
-
-  @override
-  String get descriptionAboveAvgNotification =>
-      'Quan el preu supera la mitjana del dia.';
-
-  @override
   String get notificationsUnavailable =>
       'No s\'ha pogut accedir a la configuració de notificacions. Es tornarà a intentar la propera vegada que obris esta pantalla.';
 
@@ -2253,34 +2134,6 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get widgetNoData => 'Encara sense preus';
-
-  @override
-  String get windowNotification => 'Franja més barata';
-
-  @override
-  String get descriptionWindowNotification =>
-      'Quan s\'acosta el bloc de tres hores més barat.';
-
-  @override
-  String get freeNotification => 'Gairebé gratis';
-
-  @override
-  String get descriptionFreeNotification =>
-      'Quan la llum baixa a un cèntim per kWh o menys.';
-
-  @override
-  String get unusualNotification => 'Dia atípic';
-
-  @override
-  String get descriptionUnusualNotification =>
-      'Quan el dia s\'aparta molt dels últims trenta.';
-
-  @override
-  String get spikeNotification => 'El preu pujarà';
-
-  @override
-  String get descriptionSpikeNotification =>
-      'Quan l\'hora següent costa el doble que aquesta.';
 
   @override
   String get sectionAppearance => 'Aparença';

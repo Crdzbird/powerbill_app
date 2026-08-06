@@ -1,42 +1,5 @@
 import 'package:equatable/equatable.dart';
-
-/// The push notification topics a device can subscribe to.
-///
-/// Stored server-side as OneSignal tags and managed through
-/// `/api/subscriptions`.
-enum SubscriptionTopic {
-  /// The cheapest hour of the day.
-  lowestFare('lowest_fare'),
-
-  /// The price rising above today's average.
-  aboveAvg('above_avg'),
-
-  /// The cheapest three-hour block still ahead, for planning a long load.
-  window('window'),
-
-  /// Power at or near nothing — a price at or below one cent.
-  free('free'),
-
-  /// A day well off its own thirty-day baseline, cheap or dear.
-  unusual('unusual'),
-
-  /// The next interval costing at least twice the current one.
-  spike('spike');
-
-  const SubscriptionTopic(this.wire);
-
-  /// The literal string the API expects in the `topics` array.
-  final String wire;
-
-  /// Maps a wire string onto a topic, or null when the API adds one this
-  /// build does not know about.
-  static SubscriptionTopic? fromWire(String? wire) {
-    for (final topic in values) {
-      if (topic.wire == wire) return topic;
-    }
-    return null;
-  }
-}
+import 'package:remote_powerbill/src/models/notification_topic.dart';
 
 /// A device's push subscription, as returned by `GET /api/subscriptions`.
 ///
@@ -50,33 +13,45 @@ final class Subscription extends Equatable {
   const Subscription({this.deviceToken = '', this.topics = const {}});
 
   /// Builds a [Subscription] from the envelope's `data` object.
+  ///
+  /// `topics` arrives in two shapes and both are read here, because this one
+  /// model is used for the request and the response. The request sends an
+  /// array of names; the response sends an object keyed by name whose values
+  /// say whether each is on — and reading only the array, as this did, meant
+  /// a subscribed device always loaded as subscribed to nothing.
   factory Subscription.fromMap(Map<String, dynamic>? json) {
     if (json == null) return const Subscription();
     final raw = json['topics'];
     return Subscription(
       deviceToken: json['device_token'] as String? ?? '',
-      topics: raw is List
-          ? raw
-                .map((topic) => SubscriptionTopic.fromWire(topic as String?))
-                .nonNulls
-                .toSet()
-          : const {},
+      topics: switch (raw) {
+        final Map<String, dynamic> map => {
+          for (final entry in map.entries)
+            if (entry.value == true) entry.key,
+        },
+        final List<dynamic> list => list.whereType<String>().toSet(),
+        _ => const {},
+      },
     );
   }
 
   /// The OneSignal id identifying this device.
   final String deviceToken;
 
-  /// The topics this device is currently subscribed to.
-  final Set<SubscriptionTopic> topics;
+  /// The topics this device is currently subscribed to, by wire name.
+  ///
+  /// Plain strings, not an enum: the catalogue is server-owned and a build
+  /// that turns an unknown name into `null` drops a topic the user is
+  /// actually subscribed to. See [NotificationTopic].
+  final Set<String> topics;
 
   /// Whether [topic] is currently active.
-  bool has(SubscriptionTopic topic) => topics.contains(topic);
+  bool has(String topic) => topics.contains(topic);
 
   /// The request body for `POST /api/subscriptions`.
   Map<String, dynamic> get toMap => {
     'device_token': deviceToken,
-    'topics': topics.map((topic) => topic.wire).toList(),
+    'topics': topics.toList(),
   };
 
   @override

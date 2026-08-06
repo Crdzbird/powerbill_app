@@ -212,12 +212,18 @@ class PowerbillUsecase extends PowerbillRepository {
   }
 
   @override
+  Future<(ApiError?, List<NotificationTopic>?)> topics() async {
+    final result = await _powerbillApiClient.fetchTopics();
+    return (result.$1, result.$2?.data.where((t) => t.isValid).toList());
+  }
+
+  @override
   Future<(ApiError?, bool?)> refresh() => _powerbillApiClient.refresh();
 
   @override
   Future<(ApiError?, Subscription?)> setSubscription({
     required String deviceToken,
-    required Set<SubscriptionTopic> topics,
+    required Set<String> topics,
   }) async {
     final result = await _powerbillApiClient.subscribe(
       deviceToken: deviceToken,

@@ -350,27 +350,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get roboto => 'Roboto';
 
   @override
-  String get dynamicNotification => 'Dynamische Benachrichtigungen';
-
-  @override
-  String get descriptionDynamicNotification =>
-      'Aktivieren Sie dynamische Benachrichtigungen, um Echtzeit-Updates darüber zu erhalten, wann die Kosten höher/niedriger sind. Bleiben Sie informiert und treffen Sie klügere Entscheidungen bezüglich Ihres Energieverbrauchs.';
-
-  @override
-  String get lowestFareNotification => 'Günstigste Stunde';
-
-  @override
-  String get descriptionLowestFareNotification =>
-      'Wenn die günstigste Stunde des Tages beginnt.';
-
-  @override
-  String get aboveAvgNotification => 'Preis über dem Durchschnitt';
-
-  @override
-  String get descriptionAboveAvgNotification =>
-      'Wenn der Preis über den Tagesdurchschnitt steigt.';
-
-  @override
   String get notificationsUnavailable =>
       'Die Benachrichtigungseinstellungen konnten nicht erreicht werden. Sie werden beim nächsten Öffnen dieses Bildschirms erneut versucht.';
 
@@ -603,34 +582,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get widgetNoData => 'Noch keine Preise';
-
-  @override
-  String get windowNotification => 'Günstigstes Zeitfenster';
-
-  @override
-  String get descriptionWindowNotification =>
-      'Wenn der günstigste Dreistundenblock bevorsteht.';
-
-  @override
-  String get freeNotification => 'Fast umsonst';
-
-  @override
-  String get descriptionFreeNotification =>
-      'Wenn der Strom auf einen Cent je kWh oder weniger fällt.';
-
-  @override
-  String get unusualNotification => 'Ungewöhnlicher Tag';
-
-  @override
-  String get descriptionUnusualNotification =>
-      'Wenn der Tag stark von den letzten dreißig abweicht.';
-
-  @override
-  String get spikeNotification => 'Preis steigt gleich';
-
-  @override
-  String get descriptionSpikeNotification =>
-      'Wenn die nächste Stunde doppelt so viel kostet.';
 
   @override
   String get sectionAppearance => 'Darstellung';
@@ -1175,27 +1126,6 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
   String get roboto => 'Roboto';
 
   @override
-  String get dynamicNotification => 'Dynamische Benachrichtigungen';
-
-  @override
-  String get descriptionDynamicNotification =>
-      'Aktivieren Sie dynamische Benachrichtigungen, um Echtzeit-Updates darüber zu erhalten, wann die Kosten höher/niedriger sind. Bleiben Sie informiert und treffen Sie klügere Entscheidungen bezüglich Ihres Energieverbrauchs.';
-
-  @override
-  String get lowestFareNotification => 'Günstigste Stunde';
-
-  @override
-  String get descriptionLowestFareNotification =>
-      'Wenn die günstigste Stunde des Tages beginnt.';
-
-  @override
-  String get aboveAvgNotification => 'Preis über dem Durchschnitt';
-
-  @override
-  String get descriptionAboveAvgNotification =>
-      'Wenn der Preis über den Tagesdurchschnitt steigt.';
-
-  @override
   String get notificationsUnavailable =>
       'Die Benachrichtigungseinstellungen konnten nicht erreicht werden. Sie werden beim nächsten Öffnen dieses Bildschirms erneut versucht.';
 
@@ -1428,34 +1358,6 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get widgetNoData => 'Noch keine Preise';
-
-  @override
-  String get windowNotification => 'Günstigstes Zeitfenster';
-
-  @override
-  String get descriptionWindowNotification =>
-      'Wenn der günstigste Dreistundenblock bevorsteht.';
-
-  @override
-  String get freeNotification => 'Fast umsonst';
-
-  @override
-  String get descriptionFreeNotification =>
-      'Wenn der Strom auf einen Cent je kWh oder weniger fällt.';
-
-  @override
-  String get unusualNotification => 'Ungewöhnlicher Tag';
-
-  @override
-  String get descriptionUnusualNotification =>
-      'Wenn der Tag stark von den letzten dreißig abweicht.';
-
-  @override
-  String get spikeNotification => 'Preis steigt gleich';
-
-  @override
-  String get descriptionSpikeNotification =>
-      'Wenn die nächste Stunde doppelt so viel kostet.';
 
   @override
   String get sectionAppearance => 'Darstellung';

@@ -1,32 +1,32 @@
 import 'dart:async';
-
+import 'package:app/presentation/settings/cubit/onesignal/notification_permission.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onesignal_notify/onesignal_notify.dart';
 import 'package:permission_request/permission_request.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
+import 'package:remote_powerbill/remote_powerbill.dart';
 
 part 'onesignal_state.dart';
 
-/// Owns push notification permission and topic subscriptions.
+/// Owns topic subscriptions; permission is [NotificationPermission]'s.
 ///
-/// ## Subscriptions live on the backend now
+/// The app used to add and remove OneSignal tags itself. The backend owns them
+/// behind `/api/subscriptions` now, so this sends the desired state and treats
+/// the API's answer as the truth — including which topics exist at all.
 ///
-/// The app used to add and remove OneSignal tags itself. The backend now owns
-/// them behind `/api/subscriptions`, so this cubit sends the desired state and
-/// treats the API's answer as the truth.
-///
-/// ## `topics` is the complete desired state, not a delta
-///
-/// Every write sends the full set. Anything omitted is unsubscribed, which is
-/// what makes the call idempotent: a retry re-asserts the same state instead
-/// of toggling it, so a flaky network cannot silently flip a switch.
+/// Every write sends the **full** set: anything omitted is unsubscribed, which
+/// is what makes the call idempotent, so a retry re-asserts the same state
+/// rather than toggling it and a flaky network cannot flip a switch.
 final class OnesignalCubit extends Cubit<OnesignalState> {
   OnesignalCubit(
     OneSignalNotifyDatasource oneSignalNotifyDatasource,
     DevicePermissionDatasource devicePermissionDatasource,
     PowerbillRepository powerbillRepository,
-  ) : _devicePermissionDatasource = devicePermissionDatasource,
+  ) : _permission = NotificationPermission(
+        devicePermissionDatasource,
+        oneSignalNotifyDatasource,
+      ),
       _oneSignalNotifyDatasource = oneSignalNotifyDatasource,
       _powerbillRepository = powerbillRepository,
       super(
@@ -36,7 +36,7 @@ final class OnesignalCubit extends Cubit<OnesignalState> {
       );
 
   final OneSignalNotifyDatasource _oneSignalNotifyDatasource;
-  final DevicePermissionDatasource _devicePermissionDatasource;
+  final NotificationPermission _permission;
   final PowerbillRepository _powerbillRepository;
 
   void init(String appId, {bool isDebug = false}) {
@@ -55,6 +55,20 @@ final class OnesignalCubit extends Cubit<OnesignalState> {
     } on Exception catch (_) {
       emit(state.copyWith(hasPermission: false));
     }
+  }
+
+  /// Loads the catalogue of topics the backend offers.
+  ///
+  /// Separate from [load]: the catalogue is public and says what *can* be
+  /// subscribed to, while the subscription needs a device token and says what
+  /// is. The screen is useful with the first even without the second.
+  Future<void> loadCatalogue() async {
+    final (error, topics) = await _powerbillRepository.topics();
+    if (error != null) {
+      emit(state.copyWith(error: error));
+      return;
+    }
+    emit(state.copyWith(catalogue: topics ?? const [], clearError: true));
   }
 
   /// Loads the subscription the backend currently holds for this device.
@@ -87,7 +101,7 @@ final class OnesignalCubit extends Cubit<OnesignalState> {
   ///
   /// Both switches funnel through here, and each call sends both current
   /// values as one `POST`.
-  Future<void> setTopic(SubscriptionTopic topic, {required bool enabled}) {
+  Future<void> setTopic(String topic, {required bool enabled}) {
     final desired = {...state.topics};
     if (enabled) {
       desired.add(topic);
@@ -97,17 +111,19 @@ final class OnesignalCubit extends Cubit<OnesignalState> {
     return _apply(desired);
   }
 
-  /// Subscribes to every topic, or unsubscribes from all of them.
-  Future<void> setAll({required bool enabled}) =>
-      _apply(enabled ? SubscriptionTopic.values.toSet() : const {});
+  /// Subscribes to every topic in the loaded catalogue, or to none — so this
+  /// can only ever ask for topics the server accepts.
+  Future<void> setAll({required bool enabled}) => _apply(
+    enabled ? {for (final topic in state.catalogue) topic.name} : const {},
+  );
 
   /// Pushes [desired] to the backend as the complete state.
-  Future<void> _apply(Set<SubscriptionTopic> desired) async {
+  Future<void> _apply(Set<String> desired) async {
     emit(state.copyWith(isBusy: true, clearError: true));
 
     // Asking for any topic implies asking for permission first — a
     // subscription the OS will never deliver is not worth recording.
-    if (desired.isNotEmpty && !await _ensurePermission()) {
+    if (desired.isNotEmpty && !await _permission.ensure()) {
       emit(state.copyWith(isBusy: false, hasPermission: false));
       return;
     }
@@ -152,23 +168,6 @@ final class OnesignalCubit extends Cubit<OnesignalState> {
     );
   }
 
-  Future<bool> _ensurePermission() async {
-    try {
-      final granted = await _devicePermissionDatasource.checkPermission(
-        Permission.notification,
-      );
-      if (granted) return true;
-      final status = await _devicePermissionDatasource.requestPermission(
-        Permission.notification,
-      );
-      if (!status.hasGranted) return false;
-      await _oneSignalNotifyDatasource.enableRequestPermission();
-      return true;
-    } on Exception catch (_) {
-      return false;
-    }
-  }
-
   /// Whether the OS currently grants notification permission.
-  Future<bool> hasPermission() => _ensurePermission();
+  Future<bool> hasPermission() => _permission.ensure();
 }

@@ -758,42 +758,6 @@ abstract class AppLocalizations {
   /// **'Roboto'**
   String get roboto;
 
-  /// No description provided for @dynamicNotification.
-  ///
-  /// In en_EN, this message translates to:
-  /// **'Dynamic notifications'**
-  String get dynamicNotification;
-
-  /// No description provided for @descriptionDynamicNotification.
-  ///
-  /// In en_EN, this message translates to:
-  /// **'Enable dynamic notifications to receive real-time updates about what time the cost it\'s higger/lower. Stay informed and make smarter decisions about your energy usage.'**
-  String get descriptionDynamicNotification;
-
-  /// No description provided for @lowestFareNotification.
-  ///
-  /// In en_EN, this message translates to:
-  /// **'Cheapest hour'**
-  String get lowestFareNotification;
-
-  /// No description provided for @descriptionLowestFareNotification.
-  ///
-  /// In en_EN, this message translates to:
-  /// **'When the cheapest hour of the day begins.'**
-  String get descriptionLowestFareNotification;
-
-  /// No description provided for @aboveAvgNotification.
-  ///
-  /// In en_EN, this message translates to:
-  /// **'Above average price'**
-  String get aboveAvgNotification;
-
-  /// No description provided for @descriptionAboveAvgNotification.
-  ///
-  /// In en_EN, this message translates to:
-  /// **'When the price rises above today\'s average.'**
-  String get descriptionAboveAvgNotification;
-
   /// No description provided for @notificationsUnavailable.
   ///
   /// In en_EN, this message translates to:
@@ -1183,54 +1147,6 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'No prices yet'**
   String get widgetNoData;
-
-  /// No description provided for @windowNotification.
-  ///
-  /// In en_EN, this message translates to:
-  /// **'Cheapest window'**
-  String get windowNotification;
-
-  /// No description provided for @descriptionWindowNotification.
-  ///
-  /// In en_EN, this message translates to:
-  /// **'When the cheapest three-hour block is coming up.'**
-  String get descriptionWindowNotification;
-
-  /// No description provided for @freeNotification.
-  ///
-  /// In en_EN, this message translates to:
-  /// **'Almost free'**
-  String get freeNotification;
-
-  /// No description provided for @descriptionFreeNotification.
-  ///
-  /// In en_EN, this message translates to:
-  /// **'When power drops to a cent per kWh or less.'**
-  String get descriptionFreeNotification;
-
-  /// No description provided for @unusualNotification.
-  ///
-  /// In en_EN, this message translates to:
-  /// **'Unusual day'**
-  String get unusualNotification;
-
-  /// No description provided for @descriptionUnusualNotification.
-  ///
-  /// In en_EN, this message translates to:
-  /// **'When the day is well off the last thirty.'**
-  String get descriptionUnusualNotification;
-
-  /// No description provided for @spikeNotification.
-  ///
-  /// In en_EN, this message translates to:
-  /// **'Price about to jump'**
-  String get spikeNotification;
-
-  /// No description provided for @descriptionSpikeNotification.
-  ///
-  /// In en_EN, this message translates to:
-  /// **'When the next hour costs at least twice this one.'**
-  String get descriptionSpikeNotification;
 
   /// No description provided for @sectionAppearance.
   ///

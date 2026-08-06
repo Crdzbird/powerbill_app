@@ -350,27 +350,6 @@ class AppLocalizationsEu extends AppLocalizations {
   String get roboto => 'Roboto';
 
   @override
-  String get dynamicNotification => 'Jakinarazpen dinamikoak';
-
-  @override
-  String get descriptionDynamicNotification =>
-      'Aktibatu jakinarazpen dinamikoak denbora errealean kostua noiz den altuagoa/baxuagoa jakiteko. Egon informatuta eta hartu erabaki adimentsuagoak zure energia erabilerari buruz.';
-
-  @override
-  String get lowestFareNotification => 'Ordurik merkeena';
-
-  @override
-  String get descriptionLowestFareNotification =>
-      'Eguneko ordurik merkeena hasten denean.';
-
-  @override
-  String get aboveAvgNotification => 'Batez bestekoaren gaineko prezioa';
-
-  @override
-  String get descriptionAboveAvgNotification =>
-      'Prezioa eguneko batez bestekoa gainditzen duenean.';
-
-  @override
   String get notificationsUnavailable =>
       'Ezin izan da jakinarazpenen ezarpenetara sartu. Pantaila hau irekitzen duzun hurrengo aldian berriro saiatuko da.';
 
@@ -601,34 +580,6 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get widgetNoData => 'Preziorik ez oraindik';
-
-  @override
-  String get windowNotification => 'Tarterik merkeena';
-
-  @override
-  String get descriptionWindowNotification =>
-      'Hiru orduko tarterik merkeena hurbiltzen denean.';
-
-  @override
-  String get freeNotification => 'Ia doan';
-
-  @override
-  String get descriptionFreeNotification =>
-      'Argia kWh-ko zentimo batera edo gutxiagora jaisten denean.';
-
-  @override
-  String get unusualNotification => 'Ohiz kanpoko eguna';
-
-  @override
-  String get descriptionUnusualNotification =>
-      'Eguna azken hogeita hamarretatik urruntzen denean.';
-
-  @override
-  String get spikeNotification => 'Prezioa igotzear';
-
-  @override
-  String get descriptionSpikeNotification =>
-      'Hurrengo ordua honen bikoitza kostatzen denean.';
 
   @override
   String get sectionAppearance => 'Itxura';
@@ -1173,27 +1124,6 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
   String get roboto => 'Roboto';
 
   @override
-  String get dynamicNotification => 'Jakinarazpen dinamikoak';
-
-  @override
-  String get descriptionDynamicNotification =>
-      'Aktibatu jakinarazpen dinamikoak denbora errealean kostua noiz den altuagoa/baxuagoa jakiteko. Egon informatuta eta hartu erabaki adimentsuagoak zure energia erabilerari buruz.';
-
-  @override
-  String get lowestFareNotification => 'Ordurik merkeena';
-
-  @override
-  String get descriptionLowestFareNotification =>
-      'Eguneko ordurik merkeena hasten denean.';
-
-  @override
-  String get aboveAvgNotification => 'Batez bestekoaren gaineko prezioa';
-
-  @override
-  String get descriptionAboveAvgNotification =>
-      'Prezioa eguneko batez bestekoa gainditzen duenean.';
-
-  @override
   String get notificationsUnavailable =>
       'Ezin izan da jakinarazpenen ezarpenetara sartu. Pantaila hau irekitzen duzun hurrengo aldian berriro saiatuko da.';
 
@@ -1424,34 +1354,6 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get widgetNoData => 'Preziorik ez oraindik';
-
-  @override
-  String get windowNotification => 'Tarterik merkeena';
-
-  @override
-  String get descriptionWindowNotification =>
-      'Hiru orduko tarterik merkeena hurbiltzen denean.';
-
-  @override
-  String get freeNotification => 'Ia doan';
-
-  @override
-  String get descriptionFreeNotification =>
-      'Argia kWh-ko zentimo batera edo gutxiagora jaisten denean.';
-
-  @override
-  String get unusualNotification => 'Ohiz kanpoko eguna';
-
-  @override
-  String get descriptionUnusualNotification =>
-      'Eguna azken hogeita hamarretatik urruntzen denean.';
-
-  @override
-  String get spikeNotification => 'Prezioa igotzear';
-
-  @override
-  String get descriptionSpikeNotification =>
-      'Hurrengo ordua honen bikoitza kostatzen denean.';
 
   @override
   String get sectionAppearance => 'Itxura';

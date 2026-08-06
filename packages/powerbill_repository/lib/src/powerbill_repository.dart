@@ -97,7 +97,10 @@ sealed class PowerbillRepository {
   /// The price series the backend offers.
   Future<(ApiError? error, List<PriceSource>? data)> sources();
 
-  /// Triggers ingestion on the backend.
+  /// The push topics the backend accepts, described in the app's language.
+  Future<(ApiError? error, List<NotificationTopic>? data)> topics();
+
+  /// Kicks the backend into re-ingesting.
   Future<(ApiError? error, bool? data)> refresh();
 
   /// Replaces this device's push subscription with [topics].
@@ -105,7 +108,7 @@ sealed class PowerbillRepository {
   /// [topics] is the complete desired state, not a delta.
   Future<(ApiError? error, Subscription? data)> setSubscription({
     required String deviceToken,
-    required Set<SubscriptionTopic> topics,
+    required Set<String> topics,
   });
 
   /// Reads this device's push subscription.

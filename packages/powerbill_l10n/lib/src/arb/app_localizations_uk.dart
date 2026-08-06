@@ -350,27 +350,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get roboto => 'Roboto';
 
   @override
-  String get dynamicNotification => 'Динамічні сповіщення';
-
-  @override
-  String get descriptionDynamicNotification =>
-      'Увімкніть динамічні сповіщення, щоб отримувати оновлення в реальному часі про те, коли вартість вища/нижча. Будьте в курсі та приймайте розумніші рішення щодо використання енергії.';
-
-  @override
-  String get lowestFareNotification => 'Найдешевша година';
-
-  @override
-  String get descriptionLowestFareNotification =>
-      'Коли починається найдешевша година дня.';
-
-  @override
-  String get aboveAvgNotification => 'Ціна вище середньої';
-
-  @override
-  String get descriptionAboveAvgNotification =>
-      'Коли ціна піднімається вище середньої за день.';
-
-  @override
   String get notificationsUnavailable =>
       'Не вдалося отримати налаштування сповіщень. Спробу буде повторено під час наступного відкриття цього екрана.';
 
@@ -600,34 +579,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get widgetNoData => 'Цін поки немає';
-
-  @override
-  String get windowNotification => 'Найдешевше вікно';
-
-  @override
-  String get descriptionWindowNotification =>
-      'Коли наближається найдешевший тригодинний інтервал.';
-
-  @override
-  String get freeNotification => 'Майже безкоштовно';
-
-  @override
-  String get descriptionFreeNotification =>
-      'Коли ціна падає до цента за кВт·год або нижче.';
-
-  @override
-  String get unusualNotification => 'Незвичайний день';
-
-  @override
-  String get descriptionUnusualNotification =>
-      'Коли день суттєво відрізняється від останніх тридцяти.';
-
-  @override
-  String get spikeNotification => 'Ціна ось-ось зросте';
-
-  @override
-  String get descriptionSpikeNotification =>
-      'Коли наступна година коштує вдвічі дорожче.';
 
   @override
   String get sectionAppearance => 'Оформлення';
@@ -1172,27 +1123,6 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
   String get roboto => 'Roboto';
 
   @override
-  String get dynamicNotification => 'Динамічні сповіщення';
-
-  @override
-  String get descriptionDynamicNotification =>
-      'Увімкніть динамічні сповіщення, щоб отримувати оновлення в реальному часі про те, коли вартість вища/нижча. Будьте в курсі та приймайте розумніші рішення щодо використання енергії.';
-
-  @override
-  String get lowestFareNotification => 'Найдешевша година';
-
-  @override
-  String get descriptionLowestFareNotification =>
-      'Коли починається найдешевша година дня.';
-
-  @override
-  String get aboveAvgNotification => 'Ціна вище середньої';
-
-  @override
-  String get descriptionAboveAvgNotification =>
-      'Коли ціна піднімається вище середньої за день.';
-
-  @override
   String get notificationsUnavailable =>
       'Не вдалося отримати налаштування сповіщень. Спробу буде повторено під час наступного відкриття цього екрана.';
 
@@ -1422,34 +1352,6 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get widgetNoData => 'Цін поки немає';
-
-  @override
-  String get windowNotification => 'Найдешевше вікно';
-
-  @override
-  String get descriptionWindowNotification =>
-      'Коли наближається найдешевший тригодинний інтервал.';
-
-  @override
-  String get freeNotification => 'Майже безкоштовно';
-
-  @override
-  String get descriptionFreeNotification =>
-      'Коли ціна падає до цента за кВт·год або нижче.';
-
-  @override
-  String get unusualNotification => 'Незвичайний день';
-
-  @override
-  String get descriptionUnusualNotification =>
-      'Коли день суттєво відрізняється від останніх тридцяти.';
-
-  @override
-  String get spikeNotification => 'Ціна ось-ось зросте';
-
-  @override
-  String get descriptionSpikeNotification =>
-      'Коли наступна година коштує вдвічі дорожче.';
 
   @override
   String get sectionAppearance => 'Оформлення';

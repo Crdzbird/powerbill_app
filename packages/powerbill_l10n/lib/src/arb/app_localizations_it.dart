@@ -353,27 +353,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get roboto => 'Roboto';
 
   @override
-  String get dynamicNotification => 'Notifiche dinamiche';
-
-  @override
-  String get descriptionDynamicNotification =>
-      'Attiva le notifiche dinamiche per sapere in tempo reale quando il prezzo sale o scende. Resta informato e usa l\'energia con più criterio.';
-
-  @override
-  String get lowestFareNotification => 'Ora più economica';
-
-  @override
-  String get descriptionLowestFareNotification =>
-      'Quando inizia l\'ora più economica della giornata.';
-
-  @override
-  String get aboveAvgNotification => 'Prezzo sopra la media';
-
-  @override
-  String get descriptionAboveAvgNotification =>
-      'Quando il prezzo supera la media di oggi.';
-
-  @override
   String get notificationsUnavailable =>
       'Non è stato possibile raggiungere le impostazioni delle notifiche. Riproveremo la prossima volta che apri questa schermata.';
 
@@ -605,34 +584,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get widgetNoData => 'Ancora nessun prezzo';
-
-  @override
-  String get windowNotification => 'Fascia più economica';
-
-  @override
-  String get descriptionWindowNotification =>
-      'Quando sta per iniziare il blocco di tre ore più economico.';
-
-  @override
-  String get freeNotification => 'Quasi gratis';
-
-  @override
-  String get descriptionFreeNotification =>
-      'Quando l\'energia scende a un centesimo al kWh o meno.';
-
-  @override
-  String get unusualNotification => 'Giornata anomala';
-
-  @override
-  String get descriptionUnusualNotification =>
-      'Quando la giornata si discosta molto dalle ultime trenta.';
-
-  @override
-  String get spikeNotification => 'Il prezzo sta per salire';
-
-  @override
-  String get descriptionSpikeNotification =>
-      'Quando l\'ora successiva costa almeno il doppio di questa.';
 
   @override
   String get sectionAppearance => 'Aspetto';
@@ -1182,27 +1133,6 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
   String get roboto => 'Roboto';
 
   @override
-  String get dynamicNotification => 'Notifiche dinamiche';
-
-  @override
-  String get descriptionDynamicNotification =>
-      'Attiva le notifiche dinamiche per sapere in tempo reale quando il prezzo sale o scende. Resta informato e usa l\'energia con più criterio.';
-
-  @override
-  String get lowestFareNotification => 'Ora più economica';
-
-  @override
-  String get descriptionLowestFareNotification =>
-      'Quando inizia l\'ora più economica della giornata.';
-
-  @override
-  String get aboveAvgNotification => 'Prezzo sopra la media';
-
-  @override
-  String get descriptionAboveAvgNotification =>
-      'Quando il prezzo supera la media di oggi.';
-
-  @override
   String get notificationsUnavailable =>
       'Non è stato possibile raggiungere le impostazioni delle notifiche. Riproveremo la prossima volta che apri questa schermata.';
 
@@ -1434,34 +1364,6 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
 
   @override
   String get widgetNoData => 'Ancora nessun prezzo';
-
-  @override
-  String get windowNotification => 'Fascia più economica';
-
-  @override
-  String get descriptionWindowNotification =>
-      'Quando sta per iniziare il blocco di tre ore più economico.';
-
-  @override
-  String get freeNotification => 'Quasi gratis';
-
-  @override
-  String get descriptionFreeNotification =>
-      'Quando l\'energia scende a un centesimo al kWh o meno.';
-
-  @override
-  String get unusualNotification => 'Giornata anomala';
-
-  @override
-  String get descriptionUnusualNotification =>
-      'Quando la giornata si discosta molto dalle ultime trenta.';
-
-  @override
-  String get spikeNotification => 'Il prezzo sta per salire';
-
-  @override
-  String get descriptionSpikeNotification =>
-      'Quando l\'ora successiva costa almeno il doppio di questa.';
 
   @override
   String get sectionAppearance => 'Aspetto';

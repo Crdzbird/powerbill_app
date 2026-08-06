@@ -353,27 +353,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get roboto => 'Roboto';
 
   @override
-  String get dynamicNotification => 'Notificări dinamice';
-
-  @override
-  String get descriptionDynamicNotification =>
-      'Activează notificările dinamice ca să afli în timp real când prețul urcă sau coboară. Rămâi informat și folosește energia mai chibzuit.';
-
-  @override
-  String get lowestFareNotification => 'Cea mai ieftină oră';
-
-  @override
-  String get descriptionLowestFareNotification =>
-      'Când începe cea mai ieftină oră a zilei.';
-
-  @override
-  String get aboveAvgNotification => 'Preț peste medie';
-
-  @override
-  String get descriptionAboveAvgNotification =>
-      'Când prețul urcă peste media de azi.';
-
-  @override
   String get notificationsUnavailable =>
       'Setările de notificare nu au putut fi accesate. Vom încerca din nou data viitoare când deschizi acest ecran.';
 
@@ -604,34 +583,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get widgetNoData => 'Încă niciun preț';
-
-  @override
-  String get windowNotification => 'Cel mai ieftin interval';
-
-  @override
-  String get descriptionWindowNotification =>
-      'Când se apropie blocul de trei ore cel mai ieftin.';
-
-  @override
-  String get freeNotification => 'Aproape gratis';
-
-  @override
-  String get descriptionFreeNotification =>
-      'Când energia coboară la un cent pe kWh sau mai puțin.';
-
-  @override
-  String get unusualNotification => 'Zi neobișnuită';
-
-  @override
-  String get descriptionUnusualNotification =>
-      'Când ziua se abate mult de la ultimele treizeci.';
-
-  @override
-  String get spikeNotification => 'Prețul urcă în curând';
-
-  @override
-  String get descriptionSpikeNotification =>
-      'Când ora următoare costă cel puțin dublu față de aceasta.';
 
   @override
   String get sectionAppearance => 'Aspect';
@@ -1180,27 +1131,6 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
   String get roboto => 'Roboto';
 
   @override
-  String get dynamicNotification => 'Notificări dinamice';
-
-  @override
-  String get descriptionDynamicNotification =>
-      'Activează notificările dinamice ca să afli în timp real când prețul urcă sau coboară. Rămâi informat și folosește energia mai chibzuit.';
-
-  @override
-  String get lowestFareNotification => 'Cea mai ieftină oră';
-
-  @override
-  String get descriptionLowestFareNotification =>
-      'Când începe cea mai ieftină oră a zilei.';
-
-  @override
-  String get aboveAvgNotification => 'Preț peste medie';
-
-  @override
-  String get descriptionAboveAvgNotification =>
-      'Când prețul urcă peste media de azi.';
-
-  @override
   String get notificationsUnavailable =>
       'Setările de notificare nu au putut fi accesate. Vom încerca din nou data viitoare când deschizi acest ecran.';
 
@@ -1431,34 +1361,6 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String get widgetNoData => 'Încă niciun preț';
-
-  @override
-  String get windowNotification => 'Cel mai ieftin interval';
-
-  @override
-  String get descriptionWindowNotification =>
-      'Când se apropie blocul de trei ore cel mai ieftin.';
-
-  @override
-  String get freeNotification => 'Aproape gratis';
-
-  @override
-  String get descriptionFreeNotification =>
-      'Când energia coboară la un cent pe kWh sau mai puțin.';
-
-  @override
-  String get unusualNotification => 'Zi neobișnuită';
-
-  @override
-  String get descriptionUnusualNotification =>
-      'Când ziua se abate mult de la ultimele treizeci.';
-
-  @override
-  String get spikeNotification => 'Prețul urcă în curând';
-
-  @override
-  String get descriptionSpikeNotification =>
-      'Când ora următoare costă cel puțin dublu față de aceasta.';
 
   @override
   String get sectionAppearance => 'Aspect';

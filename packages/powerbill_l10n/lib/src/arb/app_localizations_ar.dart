@@ -353,27 +353,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get roboto => 'Roboto';
 
   @override
-  String get dynamicNotification => 'إشعارات فورية';
-
-  @override
-  String get descriptionDynamicNotification =>
-      'فعّل الإشعارات الفورية لتعرف لحظة ارتفاع السعر أو انخفاضه. ابقَ على اطلاع واستخدم الكهرباء بذكاء أكبر.';
-
-  @override
-  String get lowestFareNotification => 'أرخص ساعة';
-
-  @override
-  String get descriptionLowestFareNotification =>
-      'عند بداية أرخص ساعة في اليوم.';
-
-  @override
-  String get aboveAvgNotification => 'سعر أعلى من المتوسط';
-
-  @override
-  String get descriptionAboveAvgNotification =>
-      'عندما يتجاوز السعر متوسط اليوم.';
-
-  @override
   String get notificationsUnavailable =>
       'تعذّر الوصول إلى إعدادات الإشعارات. سنحاول مجددًا في المرة القادمة التي تفتح فيها هذه الشاشة.';
 
@@ -602,34 +581,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get widgetNoData => 'لا أسعار بعد';
-
-  @override
-  String get windowNotification => 'أرخص فترة';
-
-  @override
-  String get descriptionWindowNotification =>
-      'عند اقتراب أرخص فترة من ثلاث ساعات.';
-
-  @override
-  String get freeNotification => 'شبه مجاني';
-
-  @override
-  String get descriptionFreeNotification =>
-      'عندما تنزل الكهرباء إلى سنت واحد لكل كيلوواط ساعة أو أقل.';
-
-  @override
-  String get unusualNotification => 'يوم غير معتاد';
-
-  @override
-  String get descriptionUnusualNotification =>
-      'عندما يبتعد اليوم كثيرًا عن الثلاثين الماضية.';
-
-  @override
-  String get spikeNotification => 'السعر على وشك الارتفاع';
-
-  @override
-  String get descriptionSpikeNotification =>
-      'عندما تكلّف الساعة التالية ضعف هذه الساعة على الأقل.';
 
   @override
   String get sectionAppearance => 'المظهر';
@@ -1178,27 +1129,6 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
   String get roboto => 'Roboto';
 
   @override
-  String get dynamicNotification => 'إشعارات فورية';
-
-  @override
-  String get descriptionDynamicNotification =>
-      'فعّل الإشعارات الفورية لتعرف لحظة ارتفاع السعر أو انخفاضه. ابقَ على اطلاع واستخدم الكهرباء بذكاء أكبر.';
-
-  @override
-  String get lowestFareNotification => 'أرخص ساعة';
-
-  @override
-  String get descriptionLowestFareNotification =>
-      'عند بداية أرخص ساعة في اليوم.';
-
-  @override
-  String get aboveAvgNotification => 'سعر أعلى من المتوسط';
-
-  @override
-  String get descriptionAboveAvgNotification =>
-      'عندما يتجاوز السعر متوسط اليوم.';
-
-  @override
   String get notificationsUnavailable =>
       'تعذّر الوصول إلى إعدادات الإشعارات. سنحاول مجددًا في المرة القادمة التي تفتح فيها هذه الشاشة.';
 
@@ -1427,34 +1357,6 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
 
   @override
   String get widgetNoData => 'لا أسعار بعد';
-
-  @override
-  String get windowNotification => 'أرخص فترة';
-
-  @override
-  String get descriptionWindowNotification =>
-      'عند اقتراب أرخص فترة من ثلاث ساعات.';
-
-  @override
-  String get freeNotification => 'شبه مجاني';
-
-  @override
-  String get descriptionFreeNotification =>
-      'عندما تنزل الكهرباء إلى سنت واحد لكل كيلوواط ساعة أو أقل.';
-
-  @override
-  String get unusualNotification => 'يوم غير معتاد';
-
-  @override
-  String get descriptionUnusualNotification =>
-      'عندما يبتعد اليوم كثيرًا عن الثلاثين الماضية.';
-
-  @override
-  String get spikeNotification => 'السعر على وشك الارتفاع';
-
-  @override
-  String get descriptionSpikeNotification =>
-      'عندما تكلّف الساعة التالية ضعف هذه الساعة على الأقل.';
 
   @override
   String get sectionAppearance => 'المظهر';

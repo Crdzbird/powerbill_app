@@ -353,27 +353,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get roboto => 'Roboto';
 
   @override
-  String get dynamicNotification => 'Dynamiska aviseringar';
-
-  @override
-  String get descriptionDynamicNotification =>
-      'Slå på dynamiska aviseringar för att i realtid få veta när priset stiger eller sjunker. Håll dig uppdaterad och använd elen smartare.';
-
-  @override
-  String get lowestFareNotification => 'Billigaste timmen';
-
-  @override
-  String get descriptionLowestFareNotification =>
-      'När dygnets billigaste timme börjar.';
-
-  @override
-  String get aboveAvgNotification => 'Pris över snittet';
-
-  @override
-  String get descriptionAboveAvgNotification =>
-      'När priset stiger över dagens snitt.';
-
-  @override
   String get notificationsUnavailable =>
       'Det gick inte att nå aviseringsinställningarna. Vi försöker igen nästa gång du öppnar den här skärmen.';
 
@@ -604,34 +583,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get widgetNoData => 'Inga priser än';
-
-  @override
-  String get windowNotification => 'Billigaste passet';
-
-  @override
-  String get descriptionWindowNotification =>
-      'När det billigaste tretimmarspasset närmar sig.';
-
-  @override
-  String get freeNotification => 'Nästan gratis';
-
-  @override
-  String get descriptionFreeNotification =>
-      'När elen sjunker till en cent per kWh eller mindre.';
-
-  @override
-  String get unusualNotification => 'Ovanlig dag';
-
-  @override
-  String get descriptionUnusualNotification =>
-      'När dagen avviker tydligt från de senaste trettio.';
-
-  @override
-  String get spikeNotification => 'Priset är på väg upp';
-
-  @override
-  String get descriptionSpikeNotification =>
-      'När nästa timme kostar minst dubbelt så mycket som den här.';
 
   @override
   String get sectionAppearance => 'Utseende';
@@ -1180,27 +1131,6 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
   String get roboto => 'Roboto';
 
   @override
-  String get dynamicNotification => 'Dynamiska aviseringar';
-
-  @override
-  String get descriptionDynamicNotification =>
-      'Slå på dynamiska aviseringar för att i realtid få veta när priset stiger eller sjunker. Håll dig uppdaterad och använd elen smartare.';
-
-  @override
-  String get lowestFareNotification => 'Billigaste timmen';
-
-  @override
-  String get descriptionLowestFareNotification =>
-      'När dygnets billigaste timme börjar.';
-
-  @override
-  String get aboveAvgNotification => 'Pris över snittet';
-
-  @override
-  String get descriptionAboveAvgNotification =>
-      'När priset stiger över dagens snitt.';
-
-  @override
   String get notificationsUnavailable =>
       'Det gick inte att nå aviseringsinställningarna. Vi försöker igen nästa gång du öppnar den här skärmen.';
 
@@ -1431,34 +1361,6 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String get widgetNoData => 'Inga priser än';
-
-  @override
-  String get windowNotification => 'Billigaste passet';
-
-  @override
-  String get descriptionWindowNotification =>
-      'När det billigaste tretimmarspasset närmar sig.';
-
-  @override
-  String get freeNotification => 'Nästan gratis';
-
-  @override
-  String get descriptionFreeNotification =>
-      'När elen sjunker till en cent per kWh eller mindre.';
-
-  @override
-  String get unusualNotification => 'Ovanlig dag';
-
-  @override
-  String get descriptionUnusualNotification =>
-      'När dagen avviker tydligt från de senaste trettio.';
-
-  @override
-  String get spikeNotification => 'Priset är på väg upp';
-
-  @override
-  String get descriptionSpikeNotification =>
-      'När nästa timme kostar minst dubbelt så mycket som den här.';
 
   @override
   String get sectionAppearance => 'Utseende';

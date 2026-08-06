@@ -14,9 +14,9 @@
 MAKEFLAGS += --no-print-directory
 ROOT := ../..
 
-.PHONY: help analyze test coverage coverage-open release clean clean-coverage
+.PHONY: help analyze test coverage coverage-open release apk clean clean-coverage
 
-help analyze test coverage coverage-open release clean clean-coverage:
+help analyze test coverage coverage-open release apk clean clean-coverage:
 	@$(MAKE) -C $(ROOT) $@ $(if $(VERSION),VERSION=$(VERSION))
 
 %:

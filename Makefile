@@ -45,7 +45,7 @@ LCOV_INFO    := $(COVERAGE_DIR)/lcov.info
 EXCLUDED     := '*.g.dart' '*.drift.dart' '*.freezed.dart' '*app_localizations*'
 
 .DEFAULT_GOAL := help
-.PHONY: help analyze test coverage coverage-open release clean clean-coverage
+.PHONY: help analyze test coverage coverage-open release apk clean clean-coverage
 
 help: ## Show this help
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -81,6 +81,10 @@ coverage-open: coverage ## Measure, then open the report
 release: ## Build the app bundle and the IPA. Pass VERSION=x.y.z+n
 	@test -n "$(VERSION)" || { echo "usage: make release VERSION=1.0.1+2"; exit 1; }
 	tool/release.sh $(VERSION)
+
+apk: ## Build a sideloadable release APK. Pass VERSION=x.y.z+n
+	@test -n "$(VERSION)" || { echo "usage: make apk VERSION=1.0.1+2"; exit 1; }
+	tool/apk.sh $(VERSION)
 
 clean-coverage: ## Remove the coverage report
 	rm -rf $(COVERAGE_DIR)

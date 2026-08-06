@@ -654,11 +654,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportProblem => 'Segnala un problema';
 
   @override
-  String get reportEmailSubject => 'PowerBill — segnalazione di un problema';
+  String get reportEmailSubject => 'PowerBill: segnalazione di un problema';
 
   @override
   String get reportEmailBody =>
-      'Descrivi cosa è successo e cosa ti aspettavi invece.\n\n———\nLe righe qui sotto servono a identificare la build. Per favore non rimuoverle.\n';
+      'Descrivi cosa è successo e cosa ti aspettavi invece.\n\n---\nLe righe qui sotto servono a identificare la build. Per favore non rimuoverle.\n';
 
   @override
   String get reportEmailUnavailable =>
@@ -1452,11 +1452,11 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
   String get reportProblem => 'Segnala un problema';
 
   @override
-  String get reportEmailSubject => 'PowerBill — segnalazione di un problema';
+  String get reportEmailSubject => 'PowerBill: segnalazione di un problema';
 
   @override
   String get reportEmailBody =>
-      'Descrivi cosa è successo e cosa ti aspettavi invece.\n\n———\nLe righe qui sotto servono a identificare la build. Per favore non rimuoverle.\n';
+      'Descrivi cosa è successo e cosa ti aspettavi invece.\n\n---\nLe righe qui sotto servono a identificare la build. Per favore non rimuoverle.\n';
 
   @override
   String get reportEmailUnavailable =>

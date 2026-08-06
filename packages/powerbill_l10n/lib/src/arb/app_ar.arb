@@ -370,11 +370,11 @@
     "@reportProblem": {
         "description": "Opens an email to the developer"
     },
-    "reportEmailSubject": "PowerBill — بلاغ عن مشكلة",
+    "reportEmailSubject": "PowerBill: بلاغ عن مشكلة",
     "@reportEmailSubject": {
         "description": "Subject line of the report email"
     },
-    "reportEmailBody": "صف ما حدث، وما الذي كنت تتوقعه بدلًا منه.\n\n———\nالأسطر أدناه تساعد على تحديد الإصدار. من فضلك أبقِها كما هي.\n",
+    "reportEmailBody": "صف ما حدث، وما الذي كنت تتوقعه بدلًا منه.\n\n---\nالأسطر أدناه تساعد على تحديد الإصدار. من فضلك أبقِها كما هي.\n",
     "@reportEmailBody": {
         "description": "Body the report email is prefilled with, above the diagnostics"
     },

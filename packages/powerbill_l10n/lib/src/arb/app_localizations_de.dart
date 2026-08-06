@@ -527,7 +527,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get compareExplainer =>
-      'Der regulierte Tarif (PVPC) ist das, was die meisten Haushalte zahlen. Der Großhandelsmarkt ist das, was Erzeuger erhalten – er schwankt stärker und kann unter null fallen, wenn viel Solarstrom erzeugt wird.';
+      'Der regulierte Tarif (PVPC) ist das, was die meisten Haushalte zahlen. Der Großhandelsmarkt ist das, was Erzeuger erhalten. Er schwankt stärker und kann unter null fallen, wenn viel Solarstrom erzeugt wird.';
 
   @override
   String get retry => 'Erneut versuchen';
@@ -614,7 +614,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get analyticsWhat =>
-      'Wenn du zustimmst, zählen wir, welche Bildschirme geöffnet werden und wie oft — verknüpft mit einer zufälligen Kennung dieser Installation, nie mit dir.';
+      'Wenn du zustimmst, zählen wir, welche Bildschirme geöffnet werden und wie oft, verknüpft mit einer zufälligen Kennung dieser Installation, nie mit dir.';
 
   @override
   String get analyticsWhy =>
@@ -652,11 +652,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportProblem => 'Problem melden';
 
   @override
-  String get reportEmailSubject => 'PowerBill — Problemmeldung';
+  String get reportEmailSubject => 'PowerBill: Problemmeldung';
 
   @override
   String get reportEmailBody =>
-      'Beschreibe, was passiert ist und was du stattdessen erwartet hast.\n\n———\nDie Zeilen unten helfen, den Build zu identifizieren. Bitte lass sie stehen.\n';
+      'Beschreibe, was passiert ist und was du stattdessen erwartet hast.\n\n---\nDie Zeilen unten helfen, den Build zu identifizieren. Bitte lass sie stehen.\n';
 
   @override
   String get reportEmailUnavailable =>
@@ -681,7 +681,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get discoverBestHoursDetail =>
-      'Das günstigste Zeitfenster für Waschmaschine, Spülmaschine oder Trockner — und was es spart.';
+      'Das günstigste Zeitfenster für Waschmaschine, Spülmaschine oder Trockner, und was es spart.';
 
   @override
   String get discoverCompareDetail =>
@@ -705,7 +705,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get discoverGlassDetail =>
-      'Milchige Leisten, durch die die Preise scheinen — unter iOS.';
+      'Milchige Leisten, durch die die Preise scheinen, unter iOS.';
 
   @override
   String get discoverHapticsDetail =>
@@ -783,11 +783,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hapticWhat =>
-      'Halte den Preis auf der Startseite gedrückt, und PowerBill klopft das heutige Niveau in Morsezeichen — ein kurzer Buchstabe, unter einer Sekunde.';
+      'Halte den Preis auf der Startseite gedrückt, und PowerBill klopft das heutige Niveau in Morsezeichen, ein kurzer Buchstabe, unter einer Sekunde.';
 
   @override
   String get hapticWhy =>
-      'Das Niveau steht sonst in einer Farbe, einem Wort und einem Balken — alles fürs Auge. Dies ist dieselbe Information über den Tastsinn, prüfbar noch an der Tür.';
+      'Das Niveau steht sonst in einer Farbe, einem Wort und einem Balken, alles fürs Auge. Dies ist dieselbe Information über den Tastsinn, prüfbar noch an der Tür.';
 
   @override
   String get hapticEnable => 'Einschalten';
@@ -1322,7 +1322,7 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get compareExplainer =>
-      'Der regulierte Tarif (PVPC) ist das, was die meisten Haushalte zahlen. Der Großhandelsmarkt ist das, was Erzeuger erhalten – er schwankt stärker und kann unter null fallen, wenn viel Solarstrom erzeugt wird.';
+      'Der regulierte Tarif (PVPC) ist das, was die meisten Haushalte zahlen. Der Großhandelsmarkt ist das, was Erzeuger erhalten. Er schwankt stärker und kann unter null fallen, wenn viel Solarstrom erzeugt wird.';
 
   @override
   String get retry => 'Erneut versuchen';
@@ -1409,7 +1409,7 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get analyticsWhat =>
-      'Wenn du zustimmst, zählen wir, welche Bildschirme geöffnet werden und wie oft — verknüpft mit einer zufälligen Kennung dieser Installation, nie mit dir.';
+      'Wenn du zustimmst, zählen wir, welche Bildschirme geöffnet werden und wie oft, verknüpft mit einer zufälligen Kennung dieser Installation, nie mit dir.';
 
   @override
   String get analyticsWhy =>
@@ -1447,11 +1447,11 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
   String get reportProblem => 'Problem melden';
 
   @override
-  String get reportEmailSubject => 'PowerBill — Problemmeldung';
+  String get reportEmailSubject => 'PowerBill: Problemmeldung';
 
   @override
   String get reportEmailBody =>
-      'Beschreibe, was passiert ist und was du stattdessen erwartet hast.\n\n———\nDie Zeilen unten helfen, den Build zu identifizieren. Bitte lass sie stehen.\n';
+      'Beschreibe, was passiert ist und was du stattdessen erwartet hast.\n\n---\nDie Zeilen unten helfen, den Build zu identifizieren. Bitte lass sie stehen.\n';
 
   @override
   String get reportEmailUnavailable =>
@@ -1476,7 +1476,7 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get discoverBestHoursDetail =>
-      'Das günstigste Zeitfenster für Waschmaschine, Spülmaschine oder Trockner — und was es spart.';
+      'Das günstigste Zeitfenster für Waschmaschine, Spülmaschine oder Trockner, und was es spart.';
 
   @override
   String get discoverCompareDetail =>
@@ -1500,7 +1500,7 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get discoverGlassDetail =>
-      'Milchige Leisten, durch die die Preise scheinen — unter iOS.';
+      'Milchige Leisten, durch die die Preise scheinen, unter iOS.';
 
   @override
   String get discoverHapticsDetail =>
@@ -1578,11 +1578,11 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get hapticWhat =>
-      'Halte den Preis auf der Startseite gedrückt, und PowerBill klopft das heutige Niveau in Morsezeichen — ein kurzer Buchstabe, unter einer Sekunde.';
+      'Halte den Preis auf der Startseite gedrückt, und PowerBill klopft das heutige Niveau in Morsezeichen, ein kurzer Buchstabe, unter einer Sekunde.';
 
   @override
   String get hapticWhy =>
-      'Das Niveau steht sonst in einer Farbe, einem Wort und einem Balken — alles fürs Auge. Dies ist dieselbe Information über den Tastsinn, prüfbar noch an der Tür.';
+      'Das Niveau steht sonst in einer Farbe, einem Wort und einem Balken, alles fürs Auge. Dies ist dieselbe Information über den Tastsinn, prüfbar noch an der Tür.';
 
   @override
   String get hapticEnable => 'Einschalten';

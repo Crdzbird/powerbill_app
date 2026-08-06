@@ -370,11 +370,11 @@
     "@reportProblem": {
         "description": "Opens an email to the developer"
     },
-    "reportEmailSubject": "PowerBill — segnalazione di un problema",
+    "reportEmailSubject": "PowerBill: segnalazione di un problema",
     "@reportEmailSubject": {
         "description": "Subject line of the report email"
     },
-    "reportEmailBody": "Descrivi cosa è successo e cosa ti aspettavi invece.\n\n———\nLe righe qui sotto servono a identificare la build. Per favore non rimuoverle.\n",
+    "reportEmailBody": "Descrivi cosa è successo e cosa ti aspettavi invece.\n\n---\nLe righe qui sotto servono a identificare la build. Per favore non rimuoverle.\n",
     "@reportEmailBody": {
         "description": "Body the report email is prefilled with, above the diagnostics"
     },

@@ -260,7 +260,7 @@
     "otherGoodSlots": "Інші вдалі години",
     "tomorrowBadge": "Завтра",
     "paidToUse": "У цьому інтервалі ціна опускається нижче нуля",
-    "noWindowAvailable": "На сьогодні опубліковано недостатньо годин для цього. Спробуйте коротшу програму або поверніться, коли з’являться завтрашні ціни.",
+    "noWindowAvailable": "На сьогодні опубліковано недостатньо годин для цього. Спробуйте коротшу програму або поверніться, коли з'являться завтрашні ціни.",
     "noPricesYet": "Ціни ще не збережено. Підключіться та оновіть.",
     "averagePriceLabel": "Середнє",
     "cheapestLabel": "Мінімум",
@@ -270,10 +270,10 @@
     "wholesaleMarket": "Оптовий",
     "defaultSourceBadge": "За умовчанням",
     "noDataPublished": "За цей день нічого не опубліковано",
-    "compareExplainer": "Регульований тариф (PVPC) — це те, що сплачує більшість домогосподарств. Оптовий ринок — це те, що отримують виробники: він коливається сильніше і може опускатися нижче нуля за високої сонячної генерації.",
+    "compareExplainer": "Регульований тариф (PVPC). Це те, що сплачує більшість домогосподарств. Оптовий ринок. Це те, що отримують виробники: він коливається сильніше і може опускатися нижче нуля за високої сонячної генерації.",
     "retry": "Повторити",
     "badRequest": "Запит був некоректним.",
-    "somethingWentWrong": "Не вдалося зв’язатися зі службою цін.",
+    "somethingWentWrong": "Не вдалося зв'язатися зі службою цін.",
     "liquidGlass": "Рідке скло",
     "descriptionLiquidGlass": "Матує панелі й аркуші, щоб крізь них просвічувало тло. Повертається до суцільного за «Зменшення прозорості» або «Збільшення контрасту».",
     "bandCheap": "Дешево",
@@ -290,7 +290,7 @@
     "privacyPolicyUnavailable": "Не вдалося завантажити політику конфіденційності. Перевірте зʼєднання та спробуйте ще раз.",
     "analyticsTitle": "Допоможете покращити PowerBill?",
     "analyticsNoAccounts": "У PowerBill немає облікових записів. Ми ніколи не збираємо ваше імʼя, електронну адресу чи місцеперебування.",
-    "analyticsWhat": "Якщо ви дозволите, ми рахуємо, які екрани відкриваються та як часто, — повʼязано з випадковим ідентифікатором цієї інсталяції, а не з вами.",
+    "analyticsWhat": "Якщо ви дозволите, ми рахуємо, які екрани відкриваються та як часто,, повʼязано з випадковим ідентифікатором цієї інсталяції, а не з вами.",
     "analyticsWhy": "Це показує, які частини застосунку варто покращувати. Нічого з цього не передається й не продається, і ви можете передумати в налаштуваннях.",
     "analyticsAllow": "Дозволити",
     "analyticsDecline": "Ні, дякую",
@@ -311,11 +311,11 @@
     "@reportProblem": {
         "description": "Opens an email to the developer"
     },
-    "reportEmailSubject": "PowerBill — повідомлення про проблему",
+    "reportEmailSubject": "PowerBill: повідомлення про проблему",
     "@reportEmailSubject": {
         "description": "Subject line of the report email"
     },
-    "reportEmailBody": "Опишіть, що сталося і чого ви очікували натомість.\n\n———\nРядки нижче допомагають визначити збірку. Будь ласка, не видаляйте їх.\n",
+    "reportEmailBody": "Опишіть, що сталося і чого ви очікували натомість.\n\n---\nРядки нижче допомагають визначити збірку. Будь ласка, не видаляйте їх.\n",
     "@reportEmailBody": {
         "description": "Body the report email is prefilled with, above the diagnostics"
     },
@@ -339,11 +339,11 @@
     "@discoverNowDetail": {
         "description": "Feature tour: dashboard"
     },
-    "discoverForecastDetail": "Кожна година доби на графіку, а під ним — повний список.",
+    "discoverForecastDetail": "Кожна година доби на графіку, а під ним, повний список.",
     "@discoverForecastDetail": {
         "description": "Feature tour: day trend"
     },
-    "discoverBestHoursDetail": "Найдешевше вікно для пральної чи посудомийної машини або сушарки — і скільки це заощаджує.",
+    "discoverBestHoursDetail": "Найдешевше вікно для пральної чи посудомийної машини або сушарки, і скільки це заощаджує.",
     "@discoverBestHoursDetail": {
         "description": "Feature tour: best hours"
     },
@@ -367,7 +367,7 @@
     "@discoverColorVisionDetail": {
         "description": "Feature tour: colour vision"
     },
-    "discoverGlassDetail": "Матові панелі, крізь які видно ціни, — на iOS.",
+    "discoverGlassDetail": "Матові панелі, крізь які видно ціни,, на iOS.",
     "@discoverGlassDetail": {
         "description": "Feature tour: liquid glass"
     },
@@ -379,7 +379,7 @@
     "@bandHapticHint": {
         "description": "Accessibility hint on the dashboard price"
     },
-    "bandHapticMorse": "{band} — це {morse} за Морзе",
+    "bandHapticMorse": "{band}, це {morse} за Морзе",
     "@bandHapticMorse": {
         "description": "Shown when the device cannot vibrate a custom pattern",
         "placeholders": {
@@ -481,11 +481,11 @@
     "@hapticTitle": {
         "description": "Title of the first-run haptic cue sheet"
     },
-    "hapticWhat": "Утримуйте ціну на головному екрані, і PowerBill відстукає сьогоднішній рівень азбукою Морзе — одна літера, менше секунди.",
+    "hapticWhat": "Утримуйте ціну на головному екрані, і PowerBill відстукає сьогоднішній рівень азбукою Морзе, одна літера, менше секунди.",
     "@hapticWhat": {
         "description": "What the haptic cue does"
     },
-    "hapticWhy": "Інакше рівень несуть колір, слово і смуга — усе це потребує очей. Це те саме на дотик, можна перевірити вже у дверях.",
+    "hapticWhy": "Інакше рівень несуть колір, слово і смуга, усе це потребує очей. Це те саме на дотик, можна перевірити вже у дверях.",
     "@hapticWhy": {
         "description": "Why it helps"
     },

@@ -653,11 +653,11 @@ class AppLocalizationsRo extends AppLocalizations {
   String get reportProblem => 'Raportează o problemă';
 
   @override
-  String get reportEmailSubject => 'PowerBill — raportarea unei probleme';
+  String get reportEmailSubject => 'PowerBill: raportarea unei probleme';
 
   @override
   String get reportEmailBody =>
-      'Descrie ce s-a întâmplat și ce te așteptai să se întâmple.\n\n———\nRândurile de mai jos ajută la identificarea versiunii. Te rugăm să le păstrezi.\n';
+      'Descrie ce s-a întâmplat și ce te așteptai să se întâmple.\n\n---\nRândurile de mai jos ajută la identificarea versiunii. Te rugăm să le păstrezi.\n';
 
   @override
   String get reportEmailUnavailable =>
@@ -787,7 +787,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get hapticWhy =>
-      'Nivelul e purtat altfel de o culoare, un cuvânt și o bară — toate cer ochii. Aceasta e aceeași informație prin atingere, de verificat chiar în ușă.';
+      'Nivelul e purtat altfel de o culoare, un cuvânt și o bară, toate cer ochii. Aceasta e aceeași informație prin atingere, de verificat chiar în ușă.';
 
   @override
   String get hapticEnable => 'Activează';
@@ -1448,11 +1448,11 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
   String get reportProblem => 'Raportează o problemă';
 
   @override
-  String get reportEmailSubject => 'PowerBill — raportarea unei probleme';
+  String get reportEmailSubject => 'PowerBill: raportarea unei probleme';
 
   @override
   String get reportEmailBody =>
-      'Descrie ce s-a întâmplat și ce te așteptai să se întâmple.\n\n———\nRândurile de mai jos ajută la identificarea versiunii. Te rugăm să le păstrezi.\n';
+      'Descrie ce s-a întâmplat și ce te așteptai să se întâmple.\n\n---\nRândurile de mai jos ajută la identificarea versiunii. Te rugăm să le păstrezi.\n';
 
   @override
   String get reportEmailUnavailable =>
@@ -1582,7 +1582,7 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String get hapticWhy =>
-      'Nivelul e purtat altfel de o culoare, un cuvânt și o bară — toate cer ochii. Aceasta e aceeași informație prin atingere, de verificat chiar în ușă.';
+      'Nivelul e purtat altfel de o culoare, un cuvânt și o bară, toate cer ochii. Aceasta e aceeași informație prin atingere, de verificat chiar în ușă.';
 
   @override
   String get hapticEnable => 'Activează';

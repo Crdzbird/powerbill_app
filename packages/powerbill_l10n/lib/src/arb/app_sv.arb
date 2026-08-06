@@ -370,11 +370,11 @@
     "@reportProblem": {
         "description": "Opens an email to the developer"
     },
-    "reportEmailSubject": "PowerBill — problemrapport",
+    "reportEmailSubject": "PowerBill: problemrapport",
     "@reportEmailSubject": {
         "description": "Subject line of the report email"
     },
-    "reportEmailBody": "Beskriv vad som hände, och vad du förväntade dig i stället.\n\n———\nRaderna nedan hjälper till att identifiera bygget. Behåll dem gärna.\n",
+    "reportEmailBody": "Beskriv vad som hände, och vad du förväntade dig i stället.\n\n---\nRaderna nedan hjälper till att identifiera bygget. Behåll dem gärna.\n",
     "@reportEmailBody": {
         "description": "Body the report email is prefilled with, above the diagnostics"
     },
@@ -540,11 +540,11 @@
     "@hapticTitle": {
         "description": "Title of the first-run haptic cue sheet"
     },
-    "hapticWhat": "Håll in priset på startskärmen så knackar PowerBill ut dagens nivå i morse — en enda bokstav, under en sekund.",
+    "hapticWhat": "Håll in priset på startskärmen så knackar PowerBill ut dagens nivå i morse, en enda bokstav, under en sekund.",
     "@hapticWhat": {
         "description": "What the haptic cue does"
     },
-    "hapticWhy": "Nivån bärs annars av en färg, ett ord och en stapel — allt kräver ögon. Det här är samma sak genom känseln, att kolla i dörren.",
+    "hapticWhy": "Nivån bärs annars av en färg, ett ord och en stapel, allt kräver ögon. Det här är samma sak genom känseln, att kolla i dörren.",
     "@hapticWhy": {
         "description": "Why it helps"
     },

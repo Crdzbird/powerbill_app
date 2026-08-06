@@ -652,11 +652,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportProblem => 'Signaler un problème';
 
   @override
-  String get reportEmailSubject => 'PowerBill — signalement d\'un problème';
+  String get reportEmailSubject => 'PowerBill: signalement d\'un problème';
 
   @override
   String get reportEmailBody =>
-      'Décrivez ce qui s\'est passé, et ce que vous attendiez à la place.\n\n———\nLes lignes ci-dessous servent à identifier la version. Merci de les conserver.\n';
+      'Décrivez ce qui s\'est passé, et ce que vous attendiez à la place.\n\n---\nLes lignes ci-dessous servent à identifier la version. Merci de les conserver.\n';
 
   @override
   String get reportEmailUnavailable =>
@@ -787,7 +787,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hapticWhy =>
-      'Le niveau est sinon porté par une couleur, un mot et une barre — tout cela demande les yeux. Voici la même information par le toucher, vérifiable en passant la porte.';
+      'Le niveau est sinon porté par une couleur, un mot et une barre, tout cela demande les yeux. Voici la même information par le toucher, vérifiable en passant la porte.';
 
   @override
   String get hapticEnable => 'Activer';
@@ -1447,11 +1447,11 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   String get reportProblem => 'Signaler un problème';
 
   @override
-  String get reportEmailSubject => 'PowerBill — signalement d\'un problème';
+  String get reportEmailSubject => 'PowerBill: signalement d\'un problème';
 
   @override
   String get reportEmailBody =>
-      'Décrivez ce qui s\'est passé, et ce que vous attendiez à la place.\n\n———\nLes lignes ci-dessous servent à identifier la version. Merci de les conserver.\n';
+      'Décrivez ce qui s\'est passé, et ce que vous attendiez à la place.\n\n---\nLes lignes ci-dessous servent à identifier la version. Merci de les conserver.\n';
 
   @override
   String get reportEmailUnavailable =>
@@ -1582,7 +1582,7 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get hapticWhy =>
-      'Le niveau est sinon porté par une couleur, un mot et une barre — tout cela demande les yeux. Voici la même information par le toucher, vérifiable en passant la porte.';
+      'Le niveau est sinon porté par une couleur, un mot et une barre, tout cela demande les yeux. Voici la même information par le toucher, vérifiable en passant la porte.';
 
   @override
   String get hapticEnable => 'Activer';

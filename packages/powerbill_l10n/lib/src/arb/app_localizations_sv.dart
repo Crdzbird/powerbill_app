@@ -653,11 +653,11 @@ class AppLocalizationsSv extends AppLocalizations {
   String get reportProblem => 'Rapportera ett problem';
 
   @override
-  String get reportEmailSubject => 'PowerBill — problemrapport';
+  String get reportEmailSubject => 'PowerBill: problemrapport';
 
   @override
   String get reportEmailBody =>
-      'Beskriv vad som hände, och vad du förväntade dig i stället.\n\n———\nRaderna nedan hjälper till att identifiera bygget. Behåll dem gärna.\n';
+      'Beskriv vad som hände, och vad du förväntade dig i stället.\n\n---\nRaderna nedan hjälper till att identifiera bygget. Behåll dem gärna.\n';
 
   @override
   String get reportEmailUnavailable =>
@@ -783,11 +783,11 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get hapticWhat =>
-      'Håll in priset på startskärmen så knackar PowerBill ut dagens nivå i morse — en enda bokstav, under en sekund.';
+      'Håll in priset på startskärmen så knackar PowerBill ut dagens nivå i morse, en enda bokstav, under en sekund.';
 
   @override
   String get hapticWhy =>
-      'Nivån bärs annars av en färg, ett ord och en stapel — allt kräver ögon. Det här är samma sak genom känseln, att kolla i dörren.';
+      'Nivån bärs annars av en färg, ett ord och en stapel, allt kräver ögon. Det här är samma sak genom känseln, att kolla i dörren.';
 
   @override
   String get hapticEnable => 'Slå på';
@@ -1448,11 +1448,11 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
   String get reportProblem => 'Rapportera ett problem';
 
   @override
-  String get reportEmailSubject => 'PowerBill — problemrapport';
+  String get reportEmailSubject => 'PowerBill: problemrapport';
 
   @override
   String get reportEmailBody =>
-      'Beskriv vad som hände, och vad du förväntade dig i stället.\n\n———\nRaderna nedan hjälper till att identifiera bygget. Behåll dem gärna.\n';
+      'Beskriv vad som hände, och vad du förväntade dig i stället.\n\n---\nRaderna nedan hjälper till att identifiera bygget. Behåll dem gärna.\n';
 
   @override
   String get reportEmailUnavailable =>
@@ -1578,11 +1578,11 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String get hapticWhat =>
-      'Håll in priset på startskärmen så knackar PowerBill ut dagens nivå i morse — en enda bokstav, under en sekund.';
+      'Håll in priset på startskärmen så knackar PowerBill ut dagens nivå i morse, en enda bokstav, under en sekund.';
 
   @override
   String get hapticWhy =>
-      'Nivån bärs annars av en färg, ett ord och en stapel — allt kräver ögon. Det här är samma sak genom känseln, att kolla i dörren.';
+      'Nivån bärs annars av en färg, ett ord och en stapel, allt kräver ögon. Det här är samma sak genom känseln, att kolla i dörren.';
 
   @override
   String get hapticEnable => 'Slå på';

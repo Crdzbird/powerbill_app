@@ -523,7 +523,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get compareExplainer =>
-      'Taryfa regulowana (PVPC) to cena płacona przez większość gospodarstw domowych. Rynek hurtowy to cena otrzymywana przez wytwórców — waha się mocniej i może spaść poniżej zera przy dużej produkcji słonecznej.';
+      'Taryfa regulowana (PVPC) to cena płacona przez większość gospodarstw domowych. Rynek hurtowy to cena otrzymywana przez wytwórców. Waha się mocniej i może spaść poniżej zera przy dużej produkcji słonecznej.';
 
   @override
   String get retry => 'Spróbuj ponownie';
@@ -610,7 +610,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get analyticsWhat =>
-      'Jeśli się zgodzisz, liczymy, które ekrany są otwierane i jak często — powiązane z losowym identyfikatorem tej instalacji, nigdy z Tobą.';
+      'Jeśli się zgodzisz, liczymy, które ekrany są otwierane i jak często, powiązane z losowym identyfikatorem tej instalacji, nigdy z Tobą.';
 
   @override
   String get analyticsWhy =>
@@ -648,11 +648,11 @@ class AppLocalizationsPl extends AppLocalizations {
   String get reportProblem => 'Zgłoś problem';
 
   @override
-  String get reportEmailSubject => 'PowerBill — zgłoszenie problemu';
+  String get reportEmailSubject => 'PowerBill: zgłoszenie problemu';
 
   @override
   String get reportEmailBody =>
-      'Opisz, co się stało i czego oczekiwałeś zamiast tego.\n\n———\nPoniższe linie pomagają zidentyfikować wersję. Zostaw je, proszę.\n';
+      'Opisz, co się stało i czego oczekiwałeś zamiast tego.\n\n---\nPoniższe linie pomagają zidentyfikować wersję. Zostaw je, proszę.\n';
 
   @override
   String get reportEmailUnavailable =>
@@ -678,7 +678,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get discoverBestHoursDetail =>
-      'Najtańsze okno na pralkę, zmywarkę lub suszarkę — i ile oszczędza.';
+      'Najtańsze okno na pralkę, zmywarkę lub suszarkę, i ile oszczędza.';
 
   @override
   String get discoverCompareDetail =>
@@ -702,18 +702,18 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get discoverGlassDetail =>
-      'Mleczne paski, przez które prześwitują ceny — na iOS.';
+      'Mleczne paski, przez które prześwitują ceny, na iOS.';
 
   @override
   String get discoverHapticsDetail =>
-      'Przytrzymaj cenę, aby poczuć dzisiejszy poziom wystukany alfabetem Morse’a.';
+      'Przytrzymaj cenę, aby poczuć dzisiejszy poziom wystukany alfabetem Morse\'a.';
 
   @override
   String get bandHapticHint => 'Przytrzymaj, aby poczuć poziom';
 
   @override
   String bandHapticMorse(String band, String morse) {
-    return '$band to $morse alfabetem Morse’a';
+    return '$band to $morse alfabetem Morse\'a';
   }
 
   @override
@@ -779,11 +779,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get hapticWhat =>
-      'Przytrzymaj cenę na ekranie głównym, a PowerBill wystuka dzisiejszy poziom alfabetem Morse’a — jedna litera, poniżej sekundy.';
+      'Przytrzymaj cenę na ekranie głównym, a PowerBill wystuka dzisiejszy poziom alfabetem Morse\'a, jedna litera, poniżej sekundy.';
 
   @override
   String get hapticWhy =>
-      'Poziom niosą inaczej kolor, słowo i pasek — wszystko wymaga wzroku. To ta sama informacja dotykiem, do sprawdzenia już w drzwiach.';
+      'Poziom niosą inaczej kolor, słowo i pasek, wszystko wymaga wzroku. To ta sama informacja dotykiem, do sprawdzenia już w drzwiach.';
 
   @override
   String get hapticEnable => 'Włącz';
@@ -1314,7 +1314,7 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get compareExplainer =>
-      'Taryfa regulowana (PVPC) to cena płacona przez większość gospodarstw domowych. Rynek hurtowy to cena otrzymywana przez wytwórców — waha się mocniej i może spaść poniżej zera przy dużej produkcji słonecznej.';
+      'Taryfa regulowana (PVPC) to cena płacona przez większość gospodarstw domowych. Rynek hurtowy to cena otrzymywana przez wytwórców. Waha się mocniej i może spaść poniżej zera przy dużej produkcji słonecznej.';
 
   @override
   String get retry => 'Spróbuj ponownie';
@@ -1401,7 +1401,7 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get analyticsWhat =>
-      'Jeśli się zgodzisz, liczymy, które ekrany są otwierane i jak często — powiązane z losowym identyfikatorem tej instalacji, nigdy z Tobą.';
+      'Jeśli się zgodzisz, liczymy, które ekrany są otwierane i jak często, powiązane z losowym identyfikatorem tej instalacji, nigdy z Tobą.';
 
   @override
   String get analyticsWhy =>
@@ -1439,11 +1439,11 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
   String get reportProblem => 'Zgłoś problem';
 
   @override
-  String get reportEmailSubject => 'PowerBill — zgłoszenie problemu';
+  String get reportEmailSubject => 'PowerBill: zgłoszenie problemu';
 
   @override
   String get reportEmailBody =>
-      'Opisz, co się stało i czego oczekiwałeś zamiast tego.\n\n———\nPoniższe linie pomagają zidentyfikować wersję. Zostaw je, proszę.\n';
+      'Opisz, co się stało i czego oczekiwałeś zamiast tego.\n\n---\nPoniższe linie pomagają zidentyfikować wersję. Zostaw je, proszę.\n';
 
   @override
   String get reportEmailUnavailable =>
@@ -1469,7 +1469,7 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get discoverBestHoursDetail =>
-      'Najtańsze okno na pralkę, zmywarkę lub suszarkę — i ile oszczędza.';
+      'Najtańsze okno na pralkę, zmywarkę lub suszarkę, i ile oszczędza.';
 
   @override
   String get discoverCompareDetail =>
@@ -1493,18 +1493,18 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get discoverGlassDetail =>
-      'Mleczne paski, przez które prześwitują ceny — na iOS.';
+      'Mleczne paski, przez które prześwitują ceny, na iOS.';
 
   @override
   String get discoverHapticsDetail =>
-      'Przytrzymaj cenę, aby poczuć dzisiejszy poziom wystukany alfabetem Morse’a.';
+      'Przytrzymaj cenę, aby poczuć dzisiejszy poziom wystukany alfabetem Morse\'a.';
 
   @override
   String get bandHapticHint => 'Przytrzymaj, aby poczuć poziom';
 
   @override
   String bandHapticMorse(String band, String morse) {
-    return '$band to $morse alfabetem Morse’a';
+    return '$band to $morse alfabetem Morse\'a';
   }
 
   @override
@@ -1570,11 +1570,11 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get hapticWhat =>
-      'Przytrzymaj cenę na ekranie głównym, a PowerBill wystuka dzisiejszy poziom alfabetem Morse’a — jedna litera, poniżej sekundy.';
+      'Przytrzymaj cenę na ekranie głównym, a PowerBill wystuka dzisiejszy poziom alfabetem Morse\'a, jedna litera, poniżej sekundy.';
 
   @override
   String get hapticWhy =>
-      'Poziom niosą inaczej kolor, słowo i pasek — wszystko wymaga wzroku. To ta sama informacja dotykiem, do sprawdzenia już w drzwiach.';
+      'Poziom niosą inaczej kolor, słowo i pasek, wszystko wymaga wzroku. To ta sama informacja dotykiem, do sprawdzenia już w drzwiach.';
 
   @override
   String get hapticEnable => 'Włącz';

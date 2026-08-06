@@ -311,11 +311,11 @@
     "@reportProblem": {
         "description": "Opens an email to the developer"
     },
-    "reportEmailSubject": "PowerBill — arazoaren berri",
+    "reportEmailSubject": "PowerBill: arazoaren berri",
     "@reportEmailSubject": {
         "description": "Subject line of the report email"
     },
-    "reportEmailBody": "Azaldu zer gertatu den eta zer espero zenuen.\n\n———\nBeheko lerroek bertsioa identifikatzen laguntzen dute. Mesedez, ez ezabatu.\n",
+    "reportEmailBody": "Azaldu zer gertatu den eta zer espero zenuen.\n\n---\nBeheko lerroek bertsioa identifikatzen laguntzen dute. Mesedez, ez ezabatu.\n",
     "@reportEmailBody": {
         "description": "Body the report email is prefilled with, above the diagnostics"
     },

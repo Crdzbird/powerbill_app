@@ -260,7 +260,7 @@
     "otherGoodSlots": "Other good times",
     "tomorrowBadge": "Tomorrow",
     "paidToUse": "Price goes negative in this window",
-    "noWindowAvailable": "Not enough published hours left today for this one. Try a shorter load, or check back once tomorrow’s prices arrive.",
+    "noWindowAvailable": "Not enough published hours left today for this one. Try a shorter load, or check back once tomorrow's prices arrive.",
     "noPricesYet": "No prices cached yet. Reconnect and refresh.",
     "averagePriceLabel": "Average",
     "cheapestLabel": "Cheapest",
@@ -270,7 +270,7 @@
     "wholesaleMarket": "Wholesale",
     "defaultSourceBadge": "Default",
     "noDataPublished": "Nothing published for this day",
-    "compareExplainer": "The regulated tariff (PVPC) is what most homes pay. The wholesale market is what generators are paid — it moves further, and can go below zero when solar output is high.",
+    "compareExplainer": "The regulated tariff (PVPC) is what most homes pay. The wholesale market is what generators are paid. It moves further, and can go below zero when solar output is high.",
     "retry": "Try again",
     "badRequest": "That request was not valid.",
     "somethingWentWrong": "Could not reach the price service.",
@@ -290,7 +290,7 @@
     "privacyPolicyUnavailable": "The privacy policy could not be loaded. Check your connection and try again.",
     "analyticsTitle": "Help improve PowerBill?",
     "analyticsNoAccounts": "PowerBill has no accounts. We never collect your name, email address or location.",
-    "analyticsWhat": "If you allow it, we count which screens get opened and how often — tied to a random identifier for this install, never to you.",
+    "analyticsWhat": "If you allow it, we count which screens get opened and how often, tied to a random identifier for this install, never to you.",
     "analyticsWhy": "It tells us which parts of the app are worth improving. Nothing you do here is shared or sold, and you can change your mind in Settings at any time.",
     "analyticsAllow": "Allow",
     "analyticsDecline": "No thanks",
@@ -311,11 +311,11 @@
     "@reportProblem": {
         "description": "Opens an email to the developer"
     },
-    "reportEmailSubject": "PowerBill — problem report",
+    "reportEmailSubject": "PowerBill: problem report",
     "@reportEmailSubject": {
         "description": "Subject line of the report email"
     },
-    "reportEmailBody": "Describe what happened, and what you expected instead.\n\n———\nThe lines below help identify the build. Please keep them.\n",
+    "reportEmailBody": "Describe what happened, and what you expected instead.\n\n---\nThe lines below help identify the build. Please keep them.\n",
     "@reportEmailBody": {
         "description": "Body the report email is prefilled with, above the diagnostics"
     },
@@ -481,11 +481,11 @@
     "@hapticTitle": {
         "description": "Title of the first-run haptic cue sheet"
     },
-    "hapticWhat": "Hold the price on the dashboard and PowerBill taps out today's level in Morse — one short letter, under a second.",
+    "hapticWhat": "Hold the price on the dashboard and PowerBill taps out today's level in Morse, one short letter, under a second.",
     "@hapticWhat": {
         "description": "What the haptic cue does"
     },
-    "hapticWhy": "The level is otherwise carried by a colour, a word and a bar — all of which want eyes. This is the same fact through touch, so you can check on the way out of the door.",
+    "hapticWhy": "The level is otherwise carried by a colour, a word and a bar, all of which want eyes. This is the same fact through touch, so you can check on the way out of the door.",
     "@hapticWhy": {
         "description": "Why it helps"
     },

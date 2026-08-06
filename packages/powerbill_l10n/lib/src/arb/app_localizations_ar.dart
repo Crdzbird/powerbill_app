@@ -651,11 +651,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reportProblem => 'الإبلاغ عن مشكلة';
 
   @override
-  String get reportEmailSubject => 'PowerBill — بلاغ عن مشكلة';
+  String get reportEmailSubject => 'PowerBill: بلاغ عن مشكلة';
 
   @override
   String get reportEmailBody =>
-      'صف ما حدث، وما الذي كنت تتوقعه بدلًا منه.\n\n———\nالأسطر أدناه تساعد على تحديد الإصدار. من فضلك أبقِها كما هي.\n';
+      'صف ما حدث، وما الذي كنت تتوقعه بدلًا منه.\n\n---\nالأسطر أدناه تساعد على تحديد الإصدار. من فضلك أبقِها كما هي.\n';
 
   @override
   String get reportEmailUnavailable =>
@@ -1444,11 +1444,11 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
   String get reportProblem => 'الإبلاغ عن مشكلة';
 
   @override
-  String get reportEmailSubject => 'PowerBill — بلاغ عن مشكلة';
+  String get reportEmailSubject => 'PowerBill: بلاغ عن مشكلة';
 
   @override
   String get reportEmailBody =>
-      'صف ما حدث، وما الذي كنت تتوقعه بدلًا منه.\n\n———\nالأسطر أدناه تساعد على تحديد الإصدار. من فضلك أبقِها كما هي.\n';
+      'صف ما حدث، وما الذي كنت تتوقعه بدلًا منه.\n\n---\nالأسطر أدناه تساعد على تحديد الإصدار. من فضلك أبقِها كما هي.\n';
 
   @override
   String get reportEmailUnavailable =>

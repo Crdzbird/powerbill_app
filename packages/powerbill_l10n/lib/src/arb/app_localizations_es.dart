@@ -654,11 +654,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportProblem => 'Informar de un problema';
 
   @override
-  String get reportEmailSubject => 'PowerBill — informe de problema';
+  String get reportEmailSubject => 'PowerBill: informe de problema';
 
   @override
   String get reportEmailBody =>
-      'Describe qué ha pasado y qué esperabas que pasara.\n\n———\nLas líneas de abajo ayudan a identificar la versión. Por favor, no las borres.\n';
+      'Describe qué ha pasado y qué esperabas que pasara.\n\n---\nLas líneas de abajo ayudan a identificar la versión. Por favor, no las borres.\n';
 
   @override
   String get reportEmailUnavailable =>
@@ -1451,11 +1451,11 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String get reportProblem => 'Informar de un problema';
 
   @override
-  String get reportEmailSubject => 'PowerBill — informe de problema';
+  String get reportEmailSubject => 'PowerBill: informe de problema';
 
   @override
   String get reportEmailBody =>
-      'Describe qué ha pasado y qué esperabas que pasara.\n\n———\nLas líneas de abajo ayudan a identificar la versión. Por favor, no las borres.\n';
+      'Describe qué ha pasado y qué esperabas que pasara.\n\n---\nLas líneas de abajo ayudan a identificar la versión. Por favor, no las borres.\n';
 
   @override
   String get reportEmailUnavailable =>
@@ -2248,11 +2248,11 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
   String get reportProblem => 'Informar de un problema';
 
   @override
-  String get reportEmailSubject => 'PowerBill — informe de problema';
+  String get reportEmailSubject => 'PowerBill: informe de problema';
 
   @override
   String get reportEmailBody =>
-      'Describe qué ha pasado y qué esperabas que pasara.\n\n———\nLas líneas de abajo ayudan a identificar la versión. Por favor, no las borres.\n';
+      'Describe qué ha pasado y qué esperabas que pasara.\n\n---\nLas líneas de abajo ayudan a identificar la versión. Por favor, no las borres.\n';
 
   @override
   String get reportEmailUnavailable =>

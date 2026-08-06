@@ -74,7 +74,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get detailBrief =>
-      'PowerBill — это мощный инструмент для управления и анализа потребления энергии. Он предоставляет подробную информацию о ваших моделях потребления энергии, помогая принимать обоснованные решения о вашем энергопотреблении.';
+      'PowerBill, это мощный инструмент для управления и анализа потребления энергии. Он предоставляет подробную информацию о ваших моделях потребления энергии, помогая принимать обоснованные решения о вашем энергопотреблении.';
 
   @override
   String get language => 'Язык';
@@ -524,7 +524,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get compareExplainer =>
-      'Регулируемый тариф (PVPC) — это то, что платит большинство домохозяйств. Оптовый рынок — это то, что получают генерирующие компании: он колеблется сильнее и может опускаться ниже нуля при высокой выработке солнечной энергии.';
+      'Регулируемый тариф (PVPC). Это то, что платит большинство домохозяйств. Оптовый рынок. Это то, что получают генерирующие компании: он колеблется сильнее и может опускаться ниже нуля при высокой выработке солнечной энергии.';
 
   @override
   String get retry => 'Повторить';
@@ -611,7 +611,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get analyticsWhat =>
-      'Если вы разрешите, мы считаем, какие экраны открываются и как часто, — привязано к случайному идентификатору этой установки, а не к вам.';
+      'Если вы разрешите, мы считаем, какие экраны открываются и как часто,, привязано к случайному идентификатору этой установки, а не к вам.';
 
   @override
   String get analyticsWhy =>
@@ -649,11 +649,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get reportProblem => 'Сообщить о проблеме';
 
   @override
-  String get reportEmailSubject => 'PowerBill — сообщение о проблеме';
+  String get reportEmailSubject => 'PowerBill: сообщение о проблеме';
 
   @override
   String get reportEmailBody =>
-      'Опишите, что произошло и чего вы ожидали вместо этого.\n\n———\nСтроки ниже помогают определить сборку. Пожалуйста, не удаляйте их.\n';
+      'Опишите, что произошло и чего вы ожидали вместо этого.\n\n---\nСтроки ниже помогают определить сборку. Пожалуйста, не удаляйте их.\n';
 
   @override
   String get reportEmailUnavailable =>
@@ -674,11 +674,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get discoverForecastDetail =>
-      'Каждый час суток на графике, а под ним — полный список.';
+      'Каждый час суток на графике, а под ним, полный список.';
 
   @override
   String get discoverBestHoursDetail =>
-      'Самое дешёвое окно для стиральной или посудомоечной машины либо сушилки — и сколько это экономит.';
+      'Самое дешёвое окно для стиральной или посудомоечной машины либо сушилки, и сколько это экономит.';
 
   @override
   String get discoverCompareDetail =>
@@ -702,7 +702,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get discoverGlassDetail =>
-      'Матовые панели, сквозь которые видны цены, — на iOS.';
+      'Матовые панели, сквозь которые видны цены,, на iOS.';
 
   @override
   String get discoverHapticsDetail =>
@@ -713,7 +713,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String bandHapticMorse(String band, String morse) {
-    return '$band — это $morse по Морзе';
+    return '$band, это $morse по Морзе';
   }
 
   @override
@@ -779,11 +779,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get hapticWhat =>
-      'Удерживайте цену на главном экране, и PowerBill отстучит сегодняшний уровень азбукой Морзе — одна буква, меньше секунды.';
+      'Удерживайте цену на главном экране, и PowerBill отстучит сегодняшний уровень азбукой Морзе, одна буква, меньше секунды.';
 
   @override
   String get hapticWhy =>
-      'Иначе уровень передают цвет, слово и полоса — всё это требует глаз. Здесь то же самое на ощупь, можно проверить уже в дверях.';
+      'Иначе уровень передают цвет, слово и полоса, всё это требует глаз. Здесь то же самое на ощупь, можно проверить уже в дверях.';
 
   @override
   String get hapticEnable => 'Включить';
@@ -865,7 +865,7 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get detailBrief =>
-      'PowerBill — это мощный инструмент для управления и анализа потребления энергии. Он предоставляет подробную информацию о ваших моделях потребления энергии, помогая принимать обоснованные решения о вашем энергопотреблении.';
+      'PowerBill, это мощный инструмент для управления и анализа потребления энергии. Он предоставляет подробную информацию о ваших моделях потребления энергии, помогая принимать обоснованные решения о вашем энергопотреблении.';
 
   @override
   String get language => 'Язык';
@@ -1315,7 +1315,7 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get compareExplainer =>
-      'Регулируемый тариф (PVPC) — это то, что платит большинство домохозяйств. Оптовый рынок — это то, что получают генерирующие компании: он колеблется сильнее и может опускаться ниже нуля при высокой выработке солнечной энергии.';
+      'Регулируемый тариф (PVPC). Это то, что платит большинство домохозяйств. Оптовый рынок. Это то, что получают генерирующие компании: он колеблется сильнее и может опускаться ниже нуля при высокой выработке солнечной энергии.';
 
   @override
   String get retry => 'Повторить';
@@ -1402,7 +1402,7 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get analyticsWhat =>
-      'Если вы разрешите, мы считаем, какие экраны открываются и как часто, — привязано к случайному идентификатору этой установки, а не к вам.';
+      'Если вы разрешите, мы считаем, какие экраны открываются и как часто,, привязано к случайному идентификатору этой установки, а не к вам.';
 
   @override
   String get analyticsWhy =>
@@ -1440,11 +1440,11 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
   String get reportProblem => 'Сообщить о проблеме';
 
   @override
-  String get reportEmailSubject => 'PowerBill — сообщение о проблеме';
+  String get reportEmailSubject => 'PowerBill: сообщение о проблеме';
 
   @override
   String get reportEmailBody =>
-      'Опишите, что произошло и чего вы ожидали вместо этого.\n\n———\nСтроки ниже помогают определить сборку. Пожалуйста, не удаляйте их.\n';
+      'Опишите, что произошло и чего вы ожидали вместо этого.\n\n---\nСтроки ниже помогают определить сборку. Пожалуйста, не удаляйте их.\n';
 
   @override
   String get reportEmailUnavailable =>
@@ -1465,11 +1465,11 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get discoverForecastDetail =>
-      'Каждый час суток на графике, а под ним — полный список.';
+      'Каждый час суток на графике, а под ним, полный список.';
 
   @override
   String get discoverBestHoursDetail =>
-      'Самое дешёвое окно для стиральной или посудомоечной машины либо сушилки — и сколько это экономит.';
+      'Самое дешёвое окно для стиральной или посудомоечной машины либо сушилки, и сколько это экономит.';
 
   @override
   String get discoverCompareDetail =>
@@ -1493,7 +1493,7 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get discoverGlassDetail =>
-      'Матовые панели, сквозь которые видны цены, — на iOS.';
+      'Матовые панели, сквозь которые видны цены,, на iOS.';
 
   @override
   String get discoverHapticsDetail =>
@@ -1504,7 +1504,7 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String bandHapticMorse(String band, String morse) {
-    return '$band — это $morse по Морзе';
+    return '$band, это $morse по Морзе';
   }
 
   @override
@@ -1570,11 +1570,11 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get hapticWhat =>
-      'Удерживайте цену на главном экране, и PowerBill отстучит сегодняшний уровень азбукой Морзе — одна буква, меньше секунды.';
+      'Удерживайте цену на главном экране, и PowerBill отстучит сегодняшний уровень азбукой Морзе, одна буква, меньше секунды.';
 
   @override
   String get hapticWhy =>
-      'Иначе уровень передают цвет, слово и полоса — всё это требует глаз. Здесь то же самое на ощупь, можно проверить уже в дверях.';
+      'Иначе уровень передают цвет, слово и полоса, всё это требует глаз. Здесь то же самое на ощупь, можно проверить уже в дверях.';
 
   @override
   String get hapticEnable => 'Включить';

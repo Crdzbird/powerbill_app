@@ -493,7 +493,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noWindowAvailable =>
-      'Not enough published hours left today for this one. Try a shorter load, or check back once tomorrow’s prices arrive.';
+      'Not enough published hours left today for this one. Try a shorter load, or check back once tomorrow\'s prices arrive.';
 
   @override
   String get noPricesYet => 'No prices cached yet. Reconnect and refresh.';
@@ -526,7 +526,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get compareExplainer =>
-      'The regulated tariff (PVPC) is what most homes pay. The wholesale market is what generators are paid — it moves further, and can go below zero when solar output is high.';
+      'The regulated tariff (PVPC) is what most homes pay. The wholesale market is what generators are paid. It moves further, and can go below zero when solar output is high.';
 
   @override
   String get retry => 'Try again';
@@ -613,7 +613,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get analyticsWhat =>
-      'If you allow it, we count which screens get opened and how often — tied to a random identifier for this install, never to you.';
+      'If you allow it, we count which screens get opened and how often, tied to a random identifier for this install, never to you.';
 
   @override
   String get analyticsWhy =>
@@ -651,11 +651,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportProblem => 'Report a problem';
 
   @override
-  String get reportEmailSubject => 'PowerBill — problem report';
+  String get reportEmailSubject => 'PowerBill: problem report';
 
   @override
   String get reportEmailBody =>
-      'Describe what happened, and what you expected instead.\n\n———\nThe lines below help identify the build. Please keep them.\n';
+      'Describe what happened, and what you expected instead.\n\n---\nThe lines below help identify the build. Please keep them.\n';
 
   @override
   String get reportEmailUnavailable => 'No email app is set up on this device.';
@@ -780,11 +780,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hapticWhat =>
-      'Hold the price on the dashboard and PowerBill taps out today\'s level in Morse — one short letter, under a second.';
+      'Hold the price on the dashboard and PowerBill taps out today\'s level in Morse, one short letter, under a second.';
 
   @override
   String get hapticWhy =>
-      'The level is otherwise carried by a colour, a word and a bar — all of which want eyes. This is the same fact through touch, so you can check on the way out of the door.';
+      'The level is otherwise carried by a colour, a word and a bar, all of which want eyes. This is the same fact through touch, so you can check on the way out of the door.';
 
   @override
   String get hapticEnable => 'Turn it on';
@@ -1285,7 +1285,7 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get noWindowAvailable =>
-      'Not enough published hours left today for this one. Try a shorter load, or check back once tomorrow’s prices arrive.';
+      'Not enough published hours left today for this one. Try a shorter load, or check back once tomorrow\'s prices arrive.';
 
   @override
   String get noPricesYet => 'No prices cached yet. Reconnect and refresh.';
@@ -1318,7 +1318,7 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get compareExplainer =>
-      'The regulated tariff (PVPC) is what most homes pay. The wholesale market is what generators are paid — it moves further, and can go below zero when solar output is high.';
+      'The regulated tariff (PVPC) is what most homes pay. The wholesale market is what generators are paid. It moves further, and can go below zero when solar output is high.';
 
   @override
   String get retry => 'Try again';
@@ -1405,7 +1405,7 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get analyticsWhat =>
-      'If you allow it, we count which screens get opened and how often — tied to a random identifier for this install, never to you.';
+      'If you allow it, we count which screens get opened and how often, tied to a random identifier for this install, never to you.';
 
   @override
   String get analyticsWhy =>
@@ -1443,11 +1443,11 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
   String get reportProblem => 'Report a problem';
 
   @override
-  String get reportEmailSubject => 'PowerBill — problem report';
+  String get reportEmailSubject => 'PowerBill: problem report';
 
   @override
   String get reportEmailBody =>
-      'Describe what happened, and what you expected instead.\n\n———\nThe lines below help identify the build. Please keep them.\n';
+      'Describe what happened, and what you expected instead.\n\n---\nThe lines below help identify the build. Please keep them.\n';
 
   @override
   String get reportEmailUnavailable => 'No email app is set up on this device.';
@@ -1572,11 +1572,11 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get hapticWhat =>
-      'Hold the price on the dashboard and PowerBill taps out today\'s level in Morse — one short letter, under a second.';
+      'Hold the price on the dashboard and PowerBill taps out today\'s level in Morse, one short letter, under a second.';
 
   @override
   String get hapticWhy =>
-      'The level is otherwise carried by a colour, a word and a bar — all of which want eyes. This is the same fact through touch, so you can check on the way out of the door.';
+      'The level is otherwise carried by a colour, a word and a bar, all of which want eyes. This is the same fact through touch, so you can check on the way out of the door.';
 
   @override
   String get hapticEnable => 'Turn it on';
@@ -2077,7 +2077,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get noWindowAvailable =>
-      'Not enough published hours left today for this one. Try a shorter load, or check back once tomorrow’s prices arrive.';
+      'Not enough published hours left today for this one. Try a shorter load, or check back once tomorrow\'s prices arrive.';
 
   @override
   String get noPricesYet => 'No prices cached yet. Reconnect and refresh.';
@@ -2110,7 +2110,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get compareExplainer =>
-      'The regulated tariff (PVPC) is what most homes pay. The wholesale market is what generators are paid — it moves further, and can go below zero when solar output is high.';
+      'The regulated tariff (PVPC) is what most homes pay. The wholesale market is what generators are paid. It moves further, and can go below zero when solar output is high.';
 
   @override
   String get retry => 'Try again';
@@ -2197,7 +2197,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get analyticsWhat =>
-      'If you allow it, we count which screens get opened and how often — tied to a random identifier for this install, never to you.';
+      'If you allow it, we count which screens get opened and how often, tied to a random identifier for this install, never to you.';
 
   @override
   String get analyticsWhy =>
@@ -2235,11 +2235,11 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get reportProblem => 'Report a problem';
 
   @override
-  String get reportEmailSubject => 'PowerBill — problem report';
+  String get reportEmailSubject => 'PowerBill: problem report';
 
   @override
   String get reportEmailBody =>
-      'Describe what happened, and what you expected instead.\n\n———\nThe lines below help identify the build. Please keep them.\n';
+      'Describe what happened, and what you expected instead.\n\n---\nThe lines below help identify the build. Please keep them.\n';
 
   @override
   String get reportEmailUnavailable => 'No email app is set up on this device.';
@@ -2364,11 +2364,11 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get hapticWhat =>
-      'Hold the price on the dashboard and PowerBill taps out today\'s level in Morse — one short letter, under a second.';
+      'Hold the price on the dashboard and PowerBill taps out today\'s level in Morse, one short letter, under a second.';
 
   @override
   String get hapticWhy =>
-      'The level is otherwise carried by a colour, a word and a bar — all of which want eyes. This is the same fact through touch, so you can check on the way out of the door.';
+      'The level is otherwise carried by a colour, a word and a bar, all of which want eyes. This is the same fact through touch, so you can check on the way out of the door.';
 
   @override
   String get hapticEnable => 'Turn it on';

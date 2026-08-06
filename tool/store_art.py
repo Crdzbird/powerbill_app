@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds App Store artwork from the raw simulator captures.
 
-Run it again whenever the screenshots are retaken — nothing here is hand-placed,
+Run it again whenever the screenshots are retaken, nothing here is hand-placed,
 so the set stays consistent instead of drifting the way hand-edited artwork does.
 
     python3 tool/store_art.py
@@ -93,7 +93,7 @@ def caption(draw: ImageDraw.ImageDraw, head: str, sub: str, top: int) -> int:
     y = top
 
     # Largest size that neither runs to three lines nor leaves one word
-    # stranded on the last — "The cheapest time to run it" set at 82 put "it"
+    # stranded on the last, "The cheapest time to run it" set at 82 put "it"
     # on a line by itself. Chosen rather than hand-tuned per headline, so
     # editing the copy cannot quietly reintroduce it.
     def fits(lines: list[str]) -> bool:
@@ -159,7 +159,7 @@ def banner(shots: list[Path], out: Path, size: tuple[int, int] = (2400, 1260)) -
     f = font("light", 38)
     y = 470
     for line in [
-        "The price right now — cheap, average or dear for today.",
+        "The price right now, cheap, average or dear for today.",
         "The cheapest window to run a washing machine, and what it saves.",
         "The regulated tariff against the wholesale market.",
     ]:
@@ -189,7 +189,7 @@ PAGES = [
     ("01-dashboard.png", "Know what power costs, right now",
      "The price this hour, and whether that is cheap, average or dear for today."),
     ("02-best-hours.png", "The cheapest time to run it",
-     "The best window for a washing machine, dishwasher or dryer — and what it saves."),
+     "The best window for a washing machine, dishwasher or dryer, and what it saves."),
     ("04-day-trend.png", "Every hour of the day",
      "The whole day as a chart, with the full list underneath."),
     ("03-compare.png", "Tariff against the market",

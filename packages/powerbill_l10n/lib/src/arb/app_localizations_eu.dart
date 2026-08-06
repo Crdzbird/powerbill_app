@@ -650,11 +650,11 @@ class AppLocalizationsEu extends AppLocalizations {
   String get reportProblem => 'Eman arazo baten berri';
 
   @override
-  String get reportEmailSubject => 'PowerBill — arazoaren berri';
+  String get reportEmailSubject => 'PowerBill: arazoaren berri';
 
   @override
   String get reportEmailBody =>
-      'Azaldu zer gertatu den eta zer espero zenuen.\n\n———\nBeheko lerroek bertsioa identifikatzen laguntzen dute. Mesedez, ez ezabatu.\n';
+      'Azaldu zer gertatu den eta zer espero zenuen.\n\n---\nBeheko lerroek bertsioa identifikatzen laguntzen dute. Mesedez, ez ezabatu.\n';
 
   @override
   String get reportEmailUnavailable =>
@@ -1444,11 +1444,11 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
   String get reportProblem => 'Eman arazo baten berri';
 
   @override
-  String get reportEmailSubject => 'PowerBill — arazoaren berri';
+  String get reportEmailSubject => 'PowerBill: arazoaren berri';
 
   @override
   String get reportEmailBody =>
-      'Azaldu zer gertatu den eta zer espero zenuen.\n\n———\nBeheko lerroek bertsioa identifikatzen laguntzen dute. Mesedez, ez ezabatu.\n';
+      'Azaldu zer gertatu den eta zer espero zenuen.\n\n---\nBeheko lerroek bertsioa identifikatzen laguntzen dute. Mesedez, ez ezabatu.\n';
 
   @override
   String get reportEmailUnavailable =>

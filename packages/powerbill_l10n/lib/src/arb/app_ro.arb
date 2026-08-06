@@ -370,11 +370,11 @@
     "@reportProblem": {
         "description": "Opens an email to the developer"
     },
-    "reportEmailSubject": "PowerBill — raportarea unei probleme",
+    "reportEmailSubject": "PowerBill: raportarea unei probleme",
     "@reportEmailSubject": {
         "description": "Subject line of the report email"
     },
-    "reportEmailBody": "Descrie ce s-a întâmplat și ce te așteptai să se întâmple.\n\n———\nRândurile de mai jos ajută la identificarea versiunii. Te rugăm să le păstrezi.\n",
+    "reportEmailBody": "Descrie ce s-a întâmplat și ce te așteptai să se întâmple.\n\n---\nRândurile de mai jos ajută la identificarea versiunii. Te rugăm să le păstrezi.\n",
     "@reportEmailBody": {
         "description": "Body the report email is prefilled with, above the diagnostics"
     },
@@ -544,7 +544,7 @@
     "@hapticWhat": {
         "description": "What the haptic cue does"
     },
-    "hapticWhy": "Nivelul e purtat altfel de o culoare, un cuvânt și o bară — toate cer ochii. Aceasta e aceeași informație prin atingere, de verificat chiar în ușă.",
+    "hapticWhy": "Nivelul e purtat altfel de o culoare, un cuvânt și o bară, toate cer ochii. Aceasta e aceeași informație prin atingere, de verificat chiar în ușă.",
     "@hapticWhy": {
         "description": "Why it helps"
     },

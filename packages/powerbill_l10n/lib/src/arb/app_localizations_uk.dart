@@ -491,7 +491,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get noWindowAvailable =>
-      'На сьогодні опубліковано недостатньо годин для цього. Спробуйте коротшу програму або поверніться, коли з’являться завтрашні ціни.';
+      'На сьогодні опубліковано недостатньо годин для цього. Спробуйте коротшу програму або поверніться, коли з\'являться завтрашні ціни.';
 
   @override
   String get noPricesYet => 'Ціни ще не збережено. Підключіться та оновіть.';
@@ -524,7 +524,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get compareExplainer =>
-      'Регульований тариф (PVPC) — це те, що сплачує більшість домогосподарств. Оптовий ринок — це те, що отримують виробники: він коливається сильніше і може опускатися нижче нуля за високої сонячної генерації.';
+      'Регульований тариф (PVPC). Це те, що сплачує більшість домогосподарств. Оптовий ринок. Це те, що отримують виробники: він коливається сильніше і може опускатися нижче нуля за високої сонячної генерації.';
 
   @override
   String get retry => 'Повторити';
@@ -533,7 +533,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get badRequest => 'Запит був некоректним.';
 
   @override
-  String get somethingWentWrong => 'Не вдалося зв’язатися зі службою цін.';
+  String get somethingWentWrong => 'Не вдалося зв\'язатися зі службою цін.';
 
   @override
   String cost(double cost) {
@@ -611,7 +611,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get analyticsWhat =>
-      'Якщо ви дозволите, ми рахуємо, які екрани відкриваються та як часто, — повʼязано з випадковим ідентифікатором цієї інсталяції, а не з вами.';
+      'Якщо ви дозволите, ми рахуємо, які екрани відкриваються та як часто,, повʼязано з випадковим ідентифікатором цієї інсталяції, а не з вами.';
 
   @override
   String get analyticsWhy =>
@@ -649,11 +649,11 @@ class AppLocalizationsUk extends AppLocalizations {
   String get reportProblem => 'Повідомити про проблему';
 
   @override
-  String get reportEmailSubject => 'PowerBill — повідомлення про проблему';
+  String get reportEmailSubject => 'PowerBill: повідомлення про проблему';
 
   @override
   String get reportEmailBody =>
-      'Опишіть, що сталося і чого ви очікували натомість.\n\n———\nРядки нижче допомагають визначити збірку. Будь ласка, не видаляйте їх.\n';
+      'Опишіть, що сталося і чого ви очікували натомість.\n\n---\nРядки нижче допомагають визначити збірку. Будь ласка, не видаляйте їх.\n';
 
   @override
   String get reportEmailUnavailable =>
@@ -674,11 +674,11 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get discoverForecastDetail =>
-      'Кожна година доби на графіку, а під ним — повний список.';
+      'Кожна година доби на графіку, а під ним, повний список.';
 
   @override
   String get discoverBestHoursDetail =>
-      'Найдешевше вікно для пральної чи посудомийної машини або сушарки — і скільки це заощаджує.';
+      'Найдешевше вікно для пральної чи посудомийної машини або сушарки, і скільки це заощаджує.';
 
   @override
   String get discoverCompareDetail =>
@@ -702,7 +702,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get discoverGlassDetail =>
-      'Матові панелі, крізь які видно ціни, — на iOS.';
+      'Матові панелі, крізь які видно ціни,, на iOS.';
 
   @override
   String get discoverHapticsDetail =>
@@ -713,7 +713,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String bandHapticMorse(String band, String morse) {
-    return '$band — це $morse за Морзе';
+    return '$band, це $morse за Морзе';
   }
 
   @override
@@ -779,11 +779,11 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get hapticWhat =>
-      'Утримуйте ціну на головному екрані, і PowerBill відстукає сьогоднішній рівень азбукою Морзе — одна літера, менше секунди.';
+      'Утримуйте ціну на головному екрані, і PowerBill відстукає сьогоднішній рівень азбукою Морзе, одна літера, менше секунди.';
 
   @override
   String get hapticWhy =>
-      'Інакше рівень несуть колір, слово і смуга — усе це потребує очей. Це те саме на дотик, можна перевірити вже у дверях.';
+      'Інакше рівень несуть колір, слово і смуга, усе це потребує очей. Це те саме на дотик, можна перевірити вже у дверях.';
 
   @override
   String get hapticEnable => 'Увімкнути';
@@ -1282,7 +1282,7 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get noWindowAvailable =>
-      'На сьогодні опубліковано недостатньо годин для цього. Спробуйте коротшу програму або поверніться, коли з’являться завтрашні ціни.';
+      'На сьогодні опубліковано недостатньо годин для цього. Спробуйте коротшу програму або поверніться, коли з\'являться завтрашні ціни.';
 
   @override
   String get noPricesYet => 'Ціни ще не збережено. Підключіться та оновіть.';
@@ -1315,7 +1315,7 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get compareExplainer =>
-      'Регульований тариф (PVPC) — це те, що сплачує більшість домогосподарств. Оптовий ринок — це те, що отримують виробники: він коливається сильніше і може опускатися нижче нуля за високої сонячної генерації.';
+      'Регульований тариф (PVPC). Це те, що сплачує більшість домогосподарств. Оптовий ринок. Це те, що отримують виробники: він коливається сильніше і може опускатися нижче нуля за високої сонячної генерації.';
 
   @override
   String get retry => 'Повторити';
@@ -1324,7 +1324,7 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
   String get badRequest => 'Запит був некоректним.';
 
   @override
-  String get somethingWentWrong => 'Не вдалося зв’язатися зі службою цін.';
+  String get somethingWentWrong => 'Не вдалося зв\'язатися зі службою цін.';
 
   @override
   String cost(double cost) {
@@ -1402,7 +1402,7 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get analyticsWhat =>
-      'Якщо ви дозволите, ми рахуємо, які екрани відкриваються та як часто, — повʼязано з випадковим ідентифікатором цієї інсталяції, а не з вами.';
+      'Якщо ви дозволите, ми рахуємо, які екрани відкриваються та як часто,, повʼязано з випадковим ідентифікатором цієї інсталяції, а не з вами.';
 
   @override
   String get analyticsWhy =>
@@ -1440,11 +1440,11 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
   String get reportProblem => 'Повідомити про проблему';
 
   @override
-  String get reportEmailSubject => 'PowerBill — повідомлення про проблему';
+  String get reportEmailSubject => 'PowerBill: повідомлення про проблему';
 
   @override
   String get reportEmailBody =>
-      'Опишіть, що сталося і чого ви очікували натомість.\n\n———\nРядки нижче допомагають визначити збірку. Будь ласка, не видаляйте їх.\n';
+      'Опишіть, що сталося і чого ви очікували натомість.\n\n---\nРядки нижче допомагають визначити збірку. Будь ласка, не видаляйте їх.\n';
 
   @override
   String get reportEmailUnavailable =>
@@ -1465,11 +1465,11 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get discoverForecastDetail =>
-      'Кожна година доби на графіку, а під ним — повний список.';
+      'Кожна година доби на графіку, а під ним, повний список.';
 
   @override
   String get discoverBestHoursDetail =>
-      'Найдешевше вікно для пральної чи посудомийної машини або сушарки — і скільки це заощаджує.';
+      'Найдешевше вікно для пральної чи посудомийної машини або сушарки, і скільки це заощаджує.';
 
   @override
   String get discoverCompareDetail =>
@@ -1493,7 +1493,7 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get discoverGlassDetail =>
-      'Матові панелі, крізь які видно ціни, — на iOS.';
+      'Матові панелі, крізь які видно ціни,, на iOS.';
 
   @override
   String get discoverHapticsDetail =>
@@ -1504,7 +1504,7 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String bandHapticMorse(String band, String morse) {
-    return '$band — це $morse за Морзе';
+    return '$band, це $morse за Морзе';
   }
 
   @override
@@ -1570,11 +1570,11 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get hapticWhat =>
-      'Утримуйте ціну на головному екрані, і PowerBill відстукає сьогоднішній рівень азбукою Морзе — одна літера, менше секунди.';
+      'Утримуйте ціну на головному екрані, і PowerBill відстукає сьогоднішній рівень азбукою Морзе, одна літера, менше секунди.';
 
   @override
   String get hapticWhy =>
-      'Інакше рівень несуть колір, слово і смуга — усе це потребує очей. Це те саме на дотик, можна перевірити вже у дверях.';
+      'Інакше рівень несуть колір, слово і смуга, усе це потребує очей. Це те саме на дотик, можна перевірити вже у дверях.';
 
   @override
   String get hapticEnable => 'Увімкнути';

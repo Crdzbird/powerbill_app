@@ -1001,7 +1001,7 @@ abstract class AppLocalizations {
   /// No description provided for @noWindowAvailable.
   ///
   /// In en_EN, this message translates to:
-  /// **'Not enough published hours left today for this one. Try a shorter load, or check back once tomorrow’s prices arrive.'**
+  /// **'Not enough published hours left today for this one. Try a shorter load, or check back once tomorrow\'s prices arrive.'**
   String get noWindowAvailable;
 
   /// No description provided for @noPricesYet.
@@ -1061,7 +1061,7 @@ abstract class AppLocalizations {
   /// No description provided for @compareExplainer.
   ///
   /// In en_EN, this message translates to:
-  /// **'The regulated tariff (PVPC) is what most homes pay. The wholesale market is what generators are paid — it moves further, and can go below zero when solar output is high.'**
+  /// **'The regulated tariff (PVPC) is what most homes pay. The wholesale market is what generators are paid. It moves further, and can go below zero when solar output is high.'**
   String get compareExplainer;
 
   /// No description provided for @retry.
@@ -1205,7 +1205,7 @@ abstract class AppLocalizations {
   /// No description provided for @analyticsWhat.
   ///
   /// In en_EN, this message translates to:
-  /// **'If you allow it, we count which screens get opened and how often — tied to a random identifier for this install, never to you.'**
+  /// **'If you allow it, we count which screens get opened and how often, tied to a random identifier for this install, never to you.'**
   String get analyticsWhat;
 
   /// No description provided for @analyticsWhy.
@@ -1277,13 +1277,13 @@ abstract class AppLocalizations {
   /// Subject line of the report email
   ///
   /// In en_EN, this message translates to:
-  /// **'PowerBill — problem report'**
+  /// **'PowerBill: problem report'**
   String get reportEmailSubject;
 
   /// Body the report email is prefilled with, above the diagnostics
   ///
   /// In en_EN, this message translates to:
-  /// **'Describe what happened, and what you expected instead.\n\n———\nThe lines below help identify the build. Please keep them.\n'**
+  /// **'Describe what happened, and what you expected instead.\n\n---\nThe lines below help identify the build. Please keep them.\n'**
   String get reportEmailBody;
 
   /// Shown when no mail client can be opened
@@ -1493,13 +1493,13 @@ abstract class AppLocalizations {
   /// What the haptic cue does
   ///
   /// In en_EN, this message translates to:
-  /// **'Hold the price on the dashboard and PowerBill taps out today\'s level in Morse — one short letter, under a second.'**
+  /// **'Hold the price on the dashboard and PowerBill taps out today\'s level in Morse, one short letter, under a second.'**
   String get hapticWhat;
 
   /// Why it helps
   ///
   /// In en_EN, this message translates to:
-  /// **'The level is otherwise carried by a colour, a word and a bar — all of which want eyes. This is the same fact through touch, so you can check on the way out of the door.'**
+  /// **'The level is otherwise carried by a colour, a word and a bar, all of which want eyes. This is the same fact through touch, so you can check on the way out of the door.'**
   String get hapticWhy;
 
   /// Enables the haptic cue

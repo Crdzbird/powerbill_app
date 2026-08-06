@@ -94,7 +94,7 @@
         }
     },
     "authors": "© 2025 PowerBill. Все права защищены.",
-    "detailBrief": "PowerBill — это мощный инструмент для управления и анализа потребления энергии. Он предоставляет подробную информацию о ваших моделях потребления энергии, помогая принимать обоснованные решения о вашем энергопотреблении.",
+    "detailBrief": "PowerBill, это мощный инструмент для управления и анализа потребления энергии. Он предоставляет подробную информацию о ваших моделях потребления энергии, помогая принимать обоснованные решения о вашем энергопотреблении.",
     "language": "Язык",
     "@language": {
         "description": "The language message"
@@ -270,7 +270,7 @@
     "wholesaleMarket": "Оптовый",
     "defaultSourceBadge": "По умолчанию",
     "noDataPublished": "За этот день ничего не опубликовано",
-    "compareExplainer": "Регулируемый тариф (PVPC) — это то, что платит большинство домохозяйств. Оптовый рынок — это то, что получают генерирующие компании: он колеблется сильнее и может опускаться ниже нуля при высокой выработке солнечной энергии.",
+    "compareExplainer": "Регулируемый тариф (PVPC). Это то, что платит большинство домохозяйств. Оптовый рынок. Это то, что получают генерирующие компании: он колеблется сильнее и может опускаться ниже нуля при высокой выработке солнечной энергии.",
     "retry": "Повторить",
     "badRequest": "Запрос был некорректным.",
     "somethingWentWrong": "Не удалось связаться со службой цен.",
@@ -290,7 +290,7 @@
     "privacyPolicyUnavailable": "Не удалось загрузить политику конфиденциальности. Проверьте соединение и попробуйте снова.",
     "analyticsTitle": "Помочь улучшить PowerBill?",
     "analyticsNoAccounts": "В PowerBill нет учётных записей. Мы никогда не собираем ваше имя, адрес электронной почты или местоположение.",
-    "analyticsWhat": "Если вы разрешите, мы считаем, какие экраны открываются и как часто, — привязано к случайному идентификатору этой установки, а не к вам.",
+    "analyticsWhat": "Если вы разрешите, мы считаем, какие экраны открываются и как часто,, привязано к случайному идентификатору этой установки, а не к вам.",
     "analyticsWhy": "Это показывает, какие части приложения стоит улучшать. Ничего из этого не передаётся и не продаётся, и вы можете передумать в настройках.",
     "analyticsAllow": "Разрешить",
     "analyticsDecline": "Нет, спасибо",
@@ -311,11 +311,11 @@
     "@reportProblem": {
         "description": "Opens an email to the developer"
     },
-    "reportEmailSubject": "PowerBill — сообщение о проблеме",
+    "reportEmailSubject": "PowerBill: сообщение о проблеме",
     "@reportEmailSubject": {
         "description": "Subject line of the report email"
     },
-    "reportEmailBody": "Опишите, что произошло и чего вы ожидали вместо этого.\n\n———\nСтроки ниже помогают определить сборку. Пожалуйста, не удаляйте их.\n",
+    "reportEmailBody": "Опишите, что произошло и чего вы ожидали вместо этого.\n\n---\nСтроки ниже помогают определить сборку. Пожалуйста, не удаляйте их.\n",
     "@reportEmailBody": {
         "description": "Body the report email is prefilled with, above the diagnostics"
     },
@@ -339,11 +339,11 @@
     "@discoverNowDetail": {
         "description": "Feature tour: dashboard"
     },
-    "discoverForecastDetail": "Каждый час суток на графике, а под ним — полный список.",
+    "discoverForecastDetail": "Каждый час суток на графике, а под ним, полный список.",
     "@discoverForecastDetail": {
         "description": "Feature tour: day trend"
     },
-    "discoverBestHoursDetail": "Самое дешёвое окно для стиральной или посудомоечной машины либо сушилки — и сколько это экономит.",
+    "discoverBestHoursDetail": "Самое дешёвое окно для стиральной или посудомоечной машины либо сушилки, и сколько это экономит.",
     "@discoverBestHoursDetail": {
         "description": "Feature tour: best hours"
     },
@@ -367,7 +367,7 @@
     "@discoverColorVisionDetail": {
         "description": "Feature tour: colour vision"
     },
-    "discoverGlassDetail": "Матовые панели, сквозь которые видны цены, — на iOS.",
+    "discoverGlassDetail": "Матовые панели, сквозь которые видны цены,, на iOS.",
     "@discoverGlassDetail": {
         "description": "Feature tour: liquid glass"
     },
@@ -379,7 +379,7 @@
     "@bandHapticHint": {
         "description": "Accessibility hint on the dashboard price"
     },
-    "bandHapticMorse": "{band} — это {morse} по Морзе",
+    "bandHapticMorse": "{band}, это {morse} по Морзе",
     "@bandHapticMorse": {
         "description": "Shown when the device cannot vibrate a custom pattern",
         "placeholders": {
@@ -481,11 +481,11 @@
     "@hapticTitle": {
         "description": "Title of the first-run haptic cue sheet"
     },
-    "hapticWhat": "Удерживайте цену на главном экране, и PowerBill отстучит сегодняшний уровень азбукой Морзе — одна буква, меньше секунды.",
+    "hapticWhat": "Удерживайте цену на главном экране, и PowerBill отстучит сегодняшний уровень азбукой Морзе, одна буква, меньше секунды.",
     "@hapticWhat": {
         "description": "What the haptic cue does"
     },
-    "hapticWhy": "Иначе уровень передают цвет, слово и полоса — всё это требует глаз. Здесь то же самое на ощупь, можно проверить уже в дверях.",
+    "hapticWhy": "Иначе уровень передают цвет, слово и полоса, всё это требует глаз. Здесь то же самое на ощупь, можно проверить уже в дверях.",
     "@hapticWhy": {
         "description": "Why it helps"
     },

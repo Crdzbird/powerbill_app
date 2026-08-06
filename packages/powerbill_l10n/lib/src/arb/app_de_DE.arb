@@ -270,7 +270,7 @@
     "wholesaleMarket": "Großhandel",
     "defaultSourceBadge": "Standard",
     "noDataPublished": "Für diesen Tag wurde nichts veröffentlicht",
-    "compareExplainer": "Der regulierte Tarif (PVPC) ist das, was die meisten Haushalte zahlen. Der Großhandelsmarkt ist das, was Erzeuger erhalten – er schwankt stärker und kann unter null fallen, wenn viel Solarstrom erzeugt wird.",
+    "compareExplainer": "Der regulierte Tarif (PVPC) ist das, was die meisten Haushalte zahlen. Der Großhandelsmarkt ist das, was Erzeuger erhalten. Er schwankt stärker und kann unter null fallen, wenn viel Solarstrom erzeugt wird.",
     "retry": "Erneut versuchen",
     "badRequest": "Diese Anfrage war ungültig.",
     "somethingWentWrong": "Der Preisdienst war nicht erreichbar.",
@@ -290,7 +290,7 @@
     "privacyPolicyUnavailable": "Die Datenschutzerklärung konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
     "analyticsTitle": "PowerBill verbessern helfen?",
     "analyticsNoAccounts": "PowerBill hat keine Konten. Wir erfassen niemals deinen Namen, deine E-Mail-Adresse oder deinen Standort.",
-    "analyticsWhat": "Wenn du zustimmst, zählen wir, welche Bildschirme geöffnet werden und wie oft — verknüpft mit einer zufälligen Kennung dieser Installation, nie mit dir.",
+    "analyticsWhat": "Wenn du zustimmst, zählen wir, welche Bildschirme geöffnet werden und wie oft, verknüpft mit einer zufälligen Kennung dieser Installation, nie mit dir.",
     "analyticsWhy": "Das zeigt uns, welche Teile der App sich zu verbessern lohnen. Nichts davon wird geteilt oder verkauft, und du kannst es jederzeit in den Einstellungen ändern.",
     "analyticsAllow": "Erlauben",
     "analyticsDecline": "Nein, danke",
@@ -311,11 +311,11 @@
     "@reportProblem": {
         "description": "Opens an email to the developer"
     },
-    "reportEmailSubject": "PowerBill — Problemmeldung",
+    "reportEmailSubject": "PowerBill: Problemmeldung",
     "@reportEmailSubject": {
         "description": "Subject line of the report email"
     },
-    "reportEmailBody": "Beschreibe, was passiert ist und was du stattdessen erwartet hast.\n\n———\nDie Zeilen unten helfen, den Build zu identifizieren. Bitte lass sie stehen.\n",
+    "reportEmailBody": "Beschreibe, was passiert ist und was du stattdessen erwartet hast.\n\n---\nDie Zeilen unten helfen, den Build zu identifizieren. Bitte lass sie stehen.\n",
     "@reportEmailBody": {
         "description": "Body the report email is prefilled with, above the diagnostics"
     },
@@ -343,7 +343,7 @@
     "@discoverForecastDetail": {
         "description": "Feature tour: day trend"
     },
-    "discoverBestHoursDetail": "Das günstigste Zeitfenster für Waschmaschine, Spülmaschine oder Trockner — und was es spart.",
+    "discoverBestHoursDetail": "Das günstigste Zeitfenster für Waschmaschine, Spülmaschine oder Trockner, und was es spart.",
     "@discoverBestHoursDetail": {
         "description": "Feature tour: best hours"
     },
@@ -367,7 +367,7 @@
     "@discoverColorVisionDetail": {
         "description": "Feature tour: colour vision"
     },
-    "discoverGlassDetail": "Milchige Leisten, durch die die Preise scheinen — unter iOS.",
+    "discoverGlassDetail": "Milchige Leisten, durch die die Preise scheinen, unter iOS.",
     "@discoverGlassDetail": {
         "description": "Feature tour: liquid glass"
     },
@@ -481,11 +481,11 @@
     "@hapticTitle": {
         "description": "Title of the first-run haptic cue sheet"
     },
-    "hapticWhat": "Halte den Preis auf der Startseite gedrückt, und PowerBill klopft das heutige Niveau in Morsezeichen — ein kurzer Buchstabe, unter einer Sekunde.",
+    "hapticWhat": "Halte den Preis auf der Startseite gedrückt, und PowerBill klopft das heutige Niveau in Morsezeichen, ein kurzer Buchstabe, unter einer Sekunde.",
     "@hapticWhat": {
         "description": "What the haptic cue does"
     },
-    "hapticWhy": "Das Niveau steht sonst in einer Farbe, einem Wort und einem Balken — alles fürs Auge. Dies ist dieselbe Information über den Tastsinn, prüfbar noch an der Tür.",
+    "hapticWhy": "Das Niveau steht sonst in einer Farbe, einem Wort und einem Balken, alles fürs Auge. Dies ist dieselbe Information über den Tastsinn, prüfbar noch an der Tür.",
     "@hapticWhy": {
         "description": "Why it helps"
     },

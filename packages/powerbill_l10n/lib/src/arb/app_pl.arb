@@ -270,7 +270,7 @@
     "wholesaleMarket": "Hurtowy",
     "defaultSourceBadge": "Domyślne",
     "noDataPublished": "Brak danych opublikowanych dla tego dnia",
-    "compareExplainer": "Taryfa regulowana (PVPC) to cena płacona przez większość gospodarstw domowych. Rynek hurtowy to cena otrzymywana przez wytwórców — waha się mocniej i może spaść poniżej zera przy dużej produkcji słonecznej.",
+    "compareExplainer": "Taryfa regulowana (PVPC) to cena płacona przez większość gospodarstw domowych. Rynek hurtowy to cena otrzymywana przez wytwórców. Waha się mocniej i może spaść poniżej zera przy dużej produkcji słonecznej.",
     "retry": "Spróbuj ponownie",
     "badRequest": "To żądanie było nieprawidłowe.",
     "somethingWentWrong": "Nie udało się połączyć z usługą cen.",
@@ -290,7 +290,7 @@
     "privacyPolicyUnavailable": "Nie udało się wczytać polityki prywatności. Sprawdź połączenie i spróbuj ponownie.",
     "analyticsTitle": "Pomożesz ulepszyć PowerBill?",
     "analyticsNoAccounts": "PowerBill nie ma kont. Nigdy nie zbieramy Twojego imienia, adresu e-mail ani lokalizacji.",
-    "analyticsWhat": "Jeśli się zgodzisz, liczymy, które ekrany są otwierane i jak często — powiązane z losowym identyfikatorem tej instalacji, nigdy z Tobą.",
+    "analyticsWhat": "Jeśli się zgodzisz, liczymy, które ekrany są otwierane i jak często, powiązane z losowym identyfikatorem tej instalacji, nigdy z Tobą.",
     "analyticsWhy": "To mówi nam, które części aplikacji warto ulepszyć. Nic z tego nie jest udostępniane ani sprzedawane, a zdanie możesz zmienić w Ustawieniach.",
     "analyticsAllow": "Zezwól",
     "analyticsDecline": "Nie, dziękuję",
@@ -311,11 +311,11 @@
     "@reportProblem": {
         "description": "Opens an email to the developer"
     },
-    "reportEmailSubject": "PowerBill — zgłoszenie problemu",
+    "reportEmailSubject": "PowerBill: zgłoszenie problemu",
     "@reportEmailSubject": {
         "description": "Subject line of the report email"
     },
-    "reportEmailBody": "Opisz, co się stało i czego oczekiwałeś zamiast tego.\n\n———\nPoniższe linie pomagają zidentyfikować wersję. Zostaw je, proszę.\n",
+    "reportEmailBody": "Opisz, co się stało i czego oczekiwałeś zamiast tego.\n\n---\nPoniższe linie pomagają zidentyfikować wersję. Zostaw je, proszę.\n",
     "@reportEmailBody": {
         "description": "Body the report email is prefilled with, above the diagnostics"
     },
@@ -343,7 +343,7 @@
     "@discoverForecastDetail": {
         "description": "Feature tour: day trend"
     },
-    "discoverBestHoursDetail": "Najtańsze okno na pralkę, zmywarkę lub suszarkę — i ile oszczędza.",
+    "discoverBestHoursDetail": "Najtańsze okno na pralkę, zmywarkę lub suszarkę, i ile oszczędza.",
     "@discoverBestHoursDetail": {
         "description": "Feature tour: best hours"
     },
@@ -367,11 +367,11 @@
     "@discoverColorVisionDetail": {
         "description": "Feature tour: colour vision"
     },
-    "discoverGlassDetail": "Mleczne paski, przez które prześwitują ceny — na iOS.",
+    "discoverGlassDetail": "Mleczne paski, przez które prześwitują ceny, na iOS.",
     "@discoverGlassDetail": {
         "description": "Feature tour: liquid glass"
     },
-    "discoverHapticsDetail": "Przytrzymaj cenę, aby poczuć dzisiejszy poziom wystukany alfabetem Morse’a.",
+    "discoverHapticsDetail": "Przytrzymaj cenę, aby poczuć dzisiejszy poziom wystukany alfabetem Morse'a.",
     "@discoverHapticsDetail": {
         "description": "Feature tour: haptic band cue"
     },
@@ -379,7 +379,7 @@
     "@bandHapticHint": {
         "description": "Accessibility hint on the dashboard price"
     },
-    "bandHapticMorse": "{band} to {morse} alfabetem Morse’a",
+    "bandHapticMorse": "{band} to {morse} alfabetem Morse'a",
     "@bandHapticMorse": {
         "description": "Shown when the device cannot vibrate a custom pattern",
         "placeholders": {
@@ -481,11 +481,11 @@
     "@hapticTitle": {
         "description": "Title of the first-run haptic cue sheet"
     },
-    "hapticWhat": "Przytrzymaj cenę na ekranie głównym, a PowerBill wystuka dzisiejszy poziom alfabetem Morse’a — jedna litera, poniżej sekundy.",
+    "hapticWhat": "Przytrzymaj cenę na ekranie głównym, a PowerBill wystuka dzisiejszy poziom alfabetem Morse'a, jedna litera, poniżej sekundy.",
     "@hapticWhat": {
         "description": "What the haptic cue does"
     },
-    "hapticWhy": "Poziom niosą inaczej kolor, słowo i pasek — wszystko wymaga wzroku. To ta sama informacja dotykiem, do sprawdzenia już w drzwiach.",
+    "hapticWhy": "Poziom niosą inaczej kolor, słowo i pasek, wszystko wymaga wzroku. To ta sama informacja dotykiem, do sprawdzenia już w drzwiach.",
     "@hapticWhy": {
         "description": "Why it helps"
     },

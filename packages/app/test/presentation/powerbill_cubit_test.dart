@@ -372,5 +372,9 @@ final class _BrokenPublisher implements WidgetPublisher {
       throw StateError('no launcher');
 
   @override
+  Future<void> publishGlass({required bool enabled}) async =>
+      throw StateError('no launcher');
+
+  @override
   Future<WidgetPayload?> published() async => null;
 }

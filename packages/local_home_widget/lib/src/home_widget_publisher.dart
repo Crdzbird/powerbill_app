@@ -14,10 +14,17 @@ const String powerbillAppGroupId = 'group.ni.devotion.powerbill';
 ///
 /// The seam is here rather than a direct `HomeWidget` call at the call site
 /// so the repository can be tested without a platform channel — see
-/// [MemoryWidgetPublisher].
+/// `MemoryWidgetPublisher`, which lives beside this one.
 abstract interface class WidgetPublisher {
   /// Stores [payload] and asks both platforms to redraw.
   Future<void> publish(WidgetPayload payload);
+
+  /// Tells the widget whether the user asked for the glass material.
+  ///
+  /// Its own key rather than a field on the payload: a payload written by an
+  /// older build has no such field, so folding it in would make every cached
+  /// day fail to decode. The two also change at different times.
+  Future<void> publishGlass({required bool enabled});
 
   /// What was last published, or null if nothing was.
   Future<WidgetPayload?> published();
@@ -34,6 +41,9 @@ final class HomeWidgetPublisher implements WidgetPublisher {
 
   /// The key the payload is stored under. Both platforms read this name.
   static const String payloadKey = 'powerbill_tariff_day';
+
+  /// Must match the widget extension's `glassKey`.
+  static const String glassKey = 'powerbill_glass';
 
   /// The Android receiver, fully qualified because the widget lives in the
   /// app's own package rather than the plugin's.
@@ -67,24 +77,20 @@ final class HomeWidgetPublisher implements WidgetPublisher {
   }
 
   @override
+  Future<void> publishGlass({required bool enabled}) async {
+    await HomeWidget.setAppGroupId(iOSAppGroupId);
+    await HomeWidget.saveWidgetData<bool>(glassKey, enabled);
+    await HomeWidget.updateWidget(
+      qualifiedAndroidName: androidProvider,
+      iOSName: iOSWidgetName,
+    );
+  }
+
+  @override
   Future<WidgetPayload?> published() async {
     await HomeWidget.setAppGroupId(iOSAppGroupId);
     return parseWidgetPayload(
       await HomeWidget.getWidgetData<String>(payloadKey),
     );
   }
-}
-
-/// A publisher that keeps the payload in memory, for tests and previews.
-final class MemoryWidgetPublisher implements WidgetPublisher {
-  /// Every payload published, in order, so a test can assert that the widget
-  /// was refreshed once rather than on every rebuild.
-  final List<WidgetPayload> writes = [];
-
-  @override
-  Future<void> publish(WidgetPayload payload) async => writes.add(payload);
-
-  @override
-  Future<WidgetPayload?> published() async =>
-      writes.isEmpty ? null : writes.last;
 }

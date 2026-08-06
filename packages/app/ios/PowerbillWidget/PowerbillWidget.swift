@@ -10,6 +10,24 @@ private let appGroupId = "group.ni.devotion.powerbill"
 /// Must match `HomeWidgetPublisher.payloadKey`.
 private let payloadKey = "powerbill_tariff_day"
 
+/// Must match `HomeWidgetPublisher.glassKey`.
+///
+/// A key of its own rather than a field on the payload: the payload is decoded
+/// by `Codable` and one already written by an older build has no such field,
+/// so folding it in would make every cached day fail to decode. It also has a
+/// different lifetime — the setting changes when the user flips a switch, the
+/// prices when the day does.
+private let glassKey = "powerbill_glass"
+
+/// Whether the user asked for the glass material, read fresh each timeline.
+///
+/// `bool(forKey:)` answers false for a key that was never written, which is the
+/// right default: an install that has never opened Settings gets the solid
+/// widget, exactly as before this existed.
+private var glassEnabled: Bool {
+    UserDefaults(suiteName: appGroupId)?.bool(forKey: glassKey) ?? false
+}
+
 struct PriceEntry: TimelineEntry {
     let date: Date
     let label: String
@@ -138,7 +156,8 @@ struct PowerbillWidget: Widget {
 
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: PriceProvider()) { entry in
-            PowerbillWidgetView(entry: entry).widgetBackground()
+            PowerbillWidgetView(entry: entry)
+                .widgetBackground(glass: glassEnabled)
         }
         .configurationDisplayName("Electricity price")
         .description("What power costs this hour, and how that compares to the rest of the day.")

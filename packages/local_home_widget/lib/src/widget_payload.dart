@@ -59,7 +59,5 @@ class WidgetPayload {
   /// What "refresh at midnight" means here. Read from the data — the last
   /// slot's end — not the device clock, because the tariff day belongs to the
   /// publisher's zone. An empty day is always stale.
-  bool isStaleAt(int instant) =>
-      slots.isEmpty || instant >= slots.last.endsAt;
-
+  bool isStaleAt(int instant) => slots.isEmpty || instant >= slots.last.endsAt;
 }

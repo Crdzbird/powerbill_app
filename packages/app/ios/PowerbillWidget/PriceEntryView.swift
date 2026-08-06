@@ -100,10 +100,28 @@ extension View {
     /// iOS 17 requires a widget to declare its background through
     /// `containerBackground`, and renders it wrong without one. Earlier
     /// versions have no such API, so they get ordinary padding.
+    ///
+    /// ## What "glass" can mean out here
+    ///
+    /// Not the app's shader. A widget is SwiftUI rendered out of process by
+    /// the system — no Flutter engine, no `liquid_glass_widgets`, no chance of
+    /// running the same fragment shader. What it can do is ask for the
+    /// system's own material, which is what Apple's widgets use and what the
+    /// home screen is already compositing against the wallpaper.
+    ///
+    /// So the setting does not port the effect; it picks the platform's
+    /// equivalent. `.ultraThinMaterial` lets the wallpaper through and stays
+    /// legible over any of it, which an opaque `systemBackground` cannot.
     @ViewBuilder
-    func widgetBackground() -> some View {
+    func widgetBackground(glass: Bool) -> some View {
         if #available(iOS 17.0, *) {
-            containerBackground(for: .widget) { Color(.systemBackground) }
+            if glass {
+                containerBackground(for: .widget) {
+                    Rectangle().fill(.ultraThinMaterial)
+                }
+            } else {
+                containerBackground(for: .widget) { Color(.systemBackground) }
+            }
         } else {
             padding()
         }

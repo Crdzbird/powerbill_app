@@ -57,8 +57,8 @@ abstract final class WidgetPayloadBuilder {
             endsAt: interval.endsAt.toUtc().millisecondsSinceEpoch,
             label: interval.label,
             amount: interval.amount,
-            band: range?.bandFor(interval.value.toDouble()) ??
-                PriceBand.average,
+            band:
+                range?.bandFor(interval.value.toDouble()) ?? PriceBand.average,
             heightPercent:
                 range?.heightFor(interval.value.toDouble()) ??
                 DayRange.minimumBar,
@@ -66,5 +66,4 @@ abstract final class WidgetPayloadBuilder {
       ],
     );
   }
-
 }

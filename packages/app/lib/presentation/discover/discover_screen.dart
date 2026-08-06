@@ -1,8 +1,5 @@
-import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/discover/model/discover_entry.dart';
 import 'package:app/presentation/discover/widgets/discover_row.dart';
-import 'package:app/presentation/widgets/adaptive_scroll_view.dart';
-import 'package:app/presentation/widgets/platform_sliver_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';

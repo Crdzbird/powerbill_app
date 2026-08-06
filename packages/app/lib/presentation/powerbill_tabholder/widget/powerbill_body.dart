@@ -1,4 +1,3 @@
-import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/powerbill_tabholder/widget/powerbill_destinations.dart';
 import 'package:flutter/material.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
@@ -36,6 +35,13 @@ class PowerbillBody extends StatelessWidget {
   /// Same bargain as the bottom bar: it has to stop painting its own
   /// background or there is nothing for the blur to show through, and it is
   /// left entirely alone when the material is off.
+  ///
+  /// It floats, for the same reason the bottom bar does. This was a full-height
+  /// `radius: 0` pane pinned to the edge, which is the shape that made the
+  /// bottom bar look like nothing was happening: with no margin there is no
+  /// content beside the edge to refract, and with no corner there is no rim to
+  /// catch the light, so the two things that make the material legible as glass
+  /// were both absent. Tablets were the last place in the app still showing it.
   Widget _rail(BuildContext context) {
     final frosted = GlassScope.isActiveIn(context);
 
@@ -56,6 +62,26 @@ class PowerbillBody extends StatelessWidget {
     );
 
     if (!frosted) return rail;
-    return Glass(radius: 0, child: rail);
+
+    final safeLeft = MediaQuery.paddingOf(context).left;
+    return Padding(
+      // The cutout's strip becomes the pane's outer margin rather than padding
+      // inside it, so the glass clears the sensor housing in landscape instead
+      // of swallowing it — the rail's version of what the bottom bar does with
+      // the home indicator. A floor for the devices that have no inset.
+      padding: EdgeInsets.fromLTRB(
+        safeLeft > 0 ? safeLeft : PowerbillSpacing.space2,
+        PowerbillSpacing.space3,
+        0,
+        PowerbillSpacing.space3,
+      ),
+      // Removed inside, or the rail reserves the same strip a second time and
+      // the destinations sit off-centre in the pane.
+      child: MediaQuery.removePadding(
+        context: context,
+        removeLeft: true,
+        child: Glass(radius: PowerbillRadius.xl, child: rail),
+      ),
+    );
   }
 }

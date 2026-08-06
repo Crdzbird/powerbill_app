@@ -1,9 +1,8 @@
 import 'package:app/models/enums/image_enum.dart';
-import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/splash/widgets/asset_image_widget.dart';
-import 'package:app/presentation/widgets/platform_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
+import 'package:powerbill_ui/powerbill_ui.dart';
 
 class LicenseTile extends StatelessWidget {
   const LicenseTile({super.key});

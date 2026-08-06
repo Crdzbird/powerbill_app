@@ -31,6 +31,9 @@ Future<void> askAboutAnalyticsOnce(
   await context.showSheet(
     KeyEnum.analyticsConsentKey.key,
     isScrollControlled: false,
+    // Short prose over the dashboard, with no list behind it to bleed
+    // through — the case the sheet material is safe on.
+    glass: true,
     child: Builder(
       builder: (sheetContext) => AnalyticsConsentSheet(
         onAllow: () {

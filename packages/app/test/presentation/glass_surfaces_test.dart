@@ -4,7 +4,6 @@ library;
 import 'dart:async';
 
 import 'package:app/models/extensions/build_context_extension.dart';
-import 'package:app/presentation/widgets/glass_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
@@ -50,13 +49,52 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('a list you are meant to read'), findsOneWidget);
+    // The material, not the renderer. Every sheet is wrapped in `Glass` now
+    // that the material is opt-in per call site — what matters is that a
+    // caller who asked for nothing still gets the solid branch. Asserting on
+    // `Glass` itself would pass only until the wrapper moved, which is the
+    // coupling the shader swap already caught once.
     expect(
       find.descendant(
         of: find.byType(BottomSheet),
-        matching: find.byType(Glass),
+        matching: find.byType(GlassSurface),
       ),
       findsNothing,
-      reason: 'a sheet is a reading surface, not floating chrome',
+      reason: 'a sheet is a reading surface unless its caller says otherwise',
+    );
+  });
+
+  testWidgets('a sheet that asks for the material gets it', (tester) async {
+    late BuildContext ctx;
+    await tester.pumpWidget(
+      host(
+        glass: true,
+        child: Builder(
+          builder: (context) {
+            ctx = context;
+            return const SizedBox.shrink();
+          },
+        ),
+      ),
+    );
+
+    unawaited(
+      ctx.showSheet(
+        const ValueKey('sheet'),
+        // What the consent and cue prompts pass: short prose, nothing behind
+        // it to bleed through.
+        glass: true,
+        child: const Text('a sentence or two'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      find.descendant(
+        of: find.byType(BottomSheet),
+        matching: find.byType(GlassSurface),
+      ),
+      findsOneWidget,
     );
   });
 

@@ -35,6 +35,9 @@ Future<void> offerHapticCueOnce(
   await context.showSheet(
     KeyEnum.hapticCueKey.key,
     isScrollControlled: false,
+    // Short prose over the dashboard, with no list behind it to bleed
+    // through — the case the sheet material is safe on.
+    glass: true,
     child: Builder(
       builder: (sheetContext) => HapticCueSheet(
         onEnable: () {

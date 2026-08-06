@@ -1,8 +1,5 @@
-import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/compare/cubit/compare_cubit.dart';
 import 'package:app/presentation/compare/widgets/source_metric.dart';
-import 'package:app/presentation/widgets/adaptive_scroll_view.dart';
-import 'package:app/presentation/widgets/glass_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';

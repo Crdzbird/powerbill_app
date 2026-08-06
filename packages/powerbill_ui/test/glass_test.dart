@@ -13,6 +13,8 @@ Future<bool> pumpGlass(
   bool enabled = true,
   bool reduceTransparency = false,
   bool highContrast = false,
+  bool? glass,
+  bool glassByDefault = true,
 }) async {
   await tester.pumpWidget(
     MaterialApp(
@@ -22,7 +24,11 @@ Future<bool> pumpGlass(
         child: GlassScope(
           enabled: enabled,
           reduceTransparency: reduceTransparency,
-          child: const Glass(child: Text('chrome')),
+          child: Glass(
+            glass: glass,
+            glassByDefault: glassByDefault,
+            child: const Text('chrome'),
+          ),
         ),
       ),
     ),
@@ -141,6 +147,53 @@ void main() {
 
       expect(before.updateShouldNotify(same), isFalse);
       expect(before.updateShouldNotify(different), isTrue);
+    });
+  });
+
+  group('the call site opinion', () {
+    testWidgets('null follows the scope', (tester) async {
+      expect(await pumpGlass(tester), isTrue);
+      expect(await pumpGlass(tester, enabled: false), isFalse);
+    });
+
+    testWidgets('false vetoes a scope that says yes', (tester) async {
+      // The veto is the whole reason the parameter exists: the settings
+      // sheets need to stay solid while the rest of the app is frosted.
+      expect(await pumpGlass(tester, glass: false), isFalse);
+    });
+
+    testWidgets('a content surface stays solid until asked', (tester) async {
+      expect(await pumpGlass(tester, glassByDefault: false), isFalse);
+      expect(
+        await pumpGlass(tester, glass: true, glassByDefault: false),
+        isTrue,
+      );
+    });
+
+    testWidgets('true cannot force past the guards', (tester) async {
+      // Each of these is the point of the asymmetry. If any one of them ever
+      // returns true, a call site has been handed a way to switch off an
+      // accessibility guarantee by writing `glass: true`.
+      expect(
+        await pumpGlass(tester, glass: true, platform: TargetPlatform.android),
+        isFalse,
+        reason: 'the material is iOS-only',
+      );
+      expect(
+        await pumpGlass(tester, glass: true, enabled: false),
+        isFalse,
+        reason: 'the user never opted in',
+      );
+      expect(
+        await pumpGlass(tester, glass: true, reduceTransparency: true),
+        isFalse,
+        reason: 'reduce transparency is not a preference to argue with',
+      );
+      expect(
+        await pumpGlass(tester, glass: true, highContrast: true),
+        isFalse,
+        reason: 'nor is high contrast',
+      );
     });
   });
 }

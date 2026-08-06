@@ -1,10 +1,8 @@
 import 'dart:async';
-import 'dart:ui';
+
 import 'package:app/models/extensions/color_scheme_extension.dart';
 import 'package:app/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
 import 'package:app/presentation/settings/cubit/font/font_cubit.dart';
-import 'package:app/presentation/widgets/platform_outline_button.dart';
-import 'package:app/presentation/widgets/platform_text_button.dart';
 import 'package:daltonism/daltonism.dart';
 import 'package:extensive_extensions/extensive_extensions.dart';
 import 'package:flutter/cupertino.dart';
@@ -14,58 +12,22 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_font/local_font.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
+/// The context reads that are generic enough to belong to the design system.
+///
+/// Re-exported rather than moved-and-forgotten: `context.textTheme` and its
+/// neighbours are used in seventy-odd files here, and they should not each
+/// have to know which package the getter ended up in.
+export 'package:app/models/extensions/sheet_extension.dart';
+export 'package:powerbill_ui/powerbill_ui.dart' show PowerbillContext;
+
+/// The context reads that only the app can answer.
+///
+/// What is left here needs something the design system has no access to — the
+/// font and colour-blindness cubits, the app's own price ramp, the sheet and
+/// picker plumbing that keys off widget identity. The rest moved to
+/// [PowerbillContext] in `powerbill_ui`.
 extension BuildContextExtension on BuildContext {
   Map<String, Completer<Object?>> get _keys => <String, Completer<Object?>>{};
-
-  ThemeData get theme => Theme.of(this);
-
-  TextTheme get textTheme => Theme.of(this).textTheme;
-
-  ColorScheme get colorScheme => Theme.of(this).colorScheme;
-
-  Locale get locale => Localizations.localeOf(this);
-
-  double get width => MediaQuery.sizeOf(this).width;
-
-  double get height => MediaQuery.sizeOf(this).height;
-
-  Orientation get orientation => MediaQuery.orientationOf(this);
-
-  Brightness get brightness => Theme.of(this).brightness;
-
-  FlutterView get view => View.of(this);
-
-  MediaQueryData get mediaQuery => MediaQuery.of(this);
-
-  /// The width class this screen is being laid out at.
-  PowerbillBreakpoint get breakpoint =>
-      PowerbillBreakpoint.resolve(MediaQuery.sizeOf(this));
-
-  /// Spacing tokens for the current width class.
-  PowerbillLayout get layout => PowerbillLayout.of(breakpoint);
-
-  List<Locale> get deviceLocales => WidgetsBinding
-      .instance
-      .platformDispatcher
-      .locales
-      .where((locale) => locale.languageCode.isNotEmpty)
-      .toList();
-
-  TextSelectionControls get textSelectionControls => isApple
-      ? CupertinoTextSelectionControls()
-      : MaterialTextSelectionControls();
-
-  MaterialLocalizations get materialLocalizations =>
-      MaterialLocalizations.of(this);
-
-  bool get isPortrait => orientation == Orientation.portrait;
-  bool get isLandscape => orientation == Orientation.landscape;
-
-  AssetBundle get assetBundle => DefaultAssetBundle.of(this);
-
-  /// Whether this subtree renders Cupertino controls. [AdaptiveDesign] says
-  /// why this reads the theme, and why macOS is no longer included.
-  bool get isApple => AdaptiveDesign.isCupertinoIn(this);
 
   (ThemeData dayMode, ThemeData darkMode) get themeModes => (
     ThemeData(
@@ -256,51 +218,6 @@ extension BuildContextExtension on BuildContext {
       initialEntryMode: initialEntryMode,
       useRootNavigator: useRootNavigator,
       locale: locale,
-    );
-  }
-
-  Future<Object?> showSheet(
-    Key key, {
-    required Widget child,
-    bool canPop = true,
-    bool useNestedNavigation = false,
-    bool isScrollControlled = true,
-    bool useRootNavigator = true,
-    bool showDragHandle = false,
-    bool enableDrag = true,
-    bool useSafeArea = true,
-    double elevation = 0,
-    BoxConstraints? constraints,
-  }) {
-    if (_keys.containsKey('${key.hashCode}')) {
-      return _keys[key.toStringHashCode]!.future;
-    }
-    _keys[key.toStringHashCode] = Completer<Object?>();
-    return showModalBottomSheet<Object?>(
-      context: this,
-      useRootNavigator: useRootNavigator,
-      isScrollControlled: isScrollControlled,
-      isDismissible: canPop,
-      elevation: elevation,
-      showDragHandle: showDragHandle,
-      enableDrag: enableDrag,
-      useSafeArea: useSafeArea,
-      constraints: constraints,
-      barrierLabel: materialLocalizations.modalBarrierDismissLabel,
-      clipBehavior: Clip.antiAliasWithSaveLayer,
-      builder: (_) {
-        return PopScope(
-          onPopInvokedWithResult: (didPop, result) =>
-              _keys.remove(key.toStringHashCode),
-          canPop: canPop,
-          // Deliberately not glass. The material is for floating chrome, not
-          // for surfaces you read: with the sheet frosted, the settings list
-          // behind it showed through the language list in front of it and
-          // both became hard to read. Tinting hard enough to fix that just
-          // makes an opaque sheet with extra steps.
-          child: SafeArea(top: false, child: child),
-        );
-      },
     );
   }
 }

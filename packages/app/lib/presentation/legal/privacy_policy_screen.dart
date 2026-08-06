@@ -1,9 +1,7 @@
 import 'dart:async';
 
-import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/legal/policy_unavailable.dart';
 import 'package:app/presentation/legal/privacy_policy_cubit.dart';
-import 'package:app/presentation/widgets/glass_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';

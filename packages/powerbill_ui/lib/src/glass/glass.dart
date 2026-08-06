@@ -10,12 +10,22 @@ part 'glass_tuning.dart';
 
 /// A chrome surface that frosts what is behind it, or renders solid.
 ///
-/// ## Chrome only
+/// ## Where it belongs
 ///
-/// Put this behind a navigation bar, a rail, an app bar, a sheet handle —
-/// things that float over content. Never behind content the user is reading.
-/// A price is hard enough to read without the previous hour's price sliding
-/// around underneath it.
+/// Chrome first: a navigation bar, a rail, an app bar, a sheet handle —
+/// things that float over content rather than carry it.
+///
+/// It is also allowed on surfaces that do carry content — sheets, dialogs —
+/// but there it is opt-in per call site through [glass], and the default for
+/// such a surface is off. That is not squeamishness. A frosted settings sheet
+/// was tried and reverted: the list behind it showed through the list in
+/// front of it and both became hard to read, and tinting hard enough to fix
+/// it only produced an opaque sheet with extra steps. So the rule is not
+/// "never over content" but "over content only where someone looked at the
+/// result", and [GlassScope.resolve] is where a call site records that it did.
+///
+/// A price is still the case to be most careful with: it is hard enough to
+/// read without the previous hour's price sliding around underneath it.
 ///
 /// ## What this is and is not
 ///
@@ -41,6 +51,8 @@ final class Glass extends StatelessWidget {
     this.brandTint = false,
     this.radius = PowerbillRadius.lg,
     this.padding,
+    this.glass,
+    this.glassByDefault = true,
   });
 
   /// The chrome itself. Must stay legible over whatever passes behind it.
@@ -60,13 +72,21 @@ final class Glass extends StatelessWidget {
   /// Inner padding.
   final EdgeInsetsGeometry? padding;
 
+  /// This call site's opinion. Null follows the ambient scope, false vetoes,
+  /// true asks. [GlassScope.resolve] says why true cannot force.
+  final bool? glass;
+
+  /// What this surface does when [glass] is null. Chrome leaves it true;
+  /// surfaces carrying content pass false so each use has to ask.
+  final bool glassByDefault;
+
   /// Renders [GlassSurface] when [GlassScope] allows it and [GlassSolid]
   /// otherwise. Both are public so a test can assert which material came out
   /// without naming the renderer behind it — the whole point of this class is
   /// that the renderer is free to change.
   @override
   Widget build(BuildContext context) {
-    if (!GlassScope.isActiveIn(context)) {
+    if (!GlassScope.resolve(context, glass: glass, byDefault: glassByDefault)) {
       return GlassSolid(radius: radius, padding: padding, child: child);
     }
     return GlassSurface(

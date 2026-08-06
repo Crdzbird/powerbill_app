@@ -1,5 +1,4 @@
 import 'package:app/models/day_shape.dart';
-import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/models/extensions/widget_extension.dart';
 import 'package:app/presentation/day_trend/widgets/trend_row.dart';
 import 'package:flutter/material.dart';
@@ -48,11 +47,13 @@ class TrendGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final shape = dayShapeOf(_powerbills);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: context.colorScheme.surfaceContainer,
-        borderRadius: BorderRadius.circular(15),
-      ),
+    // Content rather than chrome, so it asks for the material explicitly
+    // instead of inheriting it — see `GlassScope.resolve`. Off, this is the
+    // same rounded `surfaceContainer` box it has always been; the 15 it used
+    // to hardcode is now the radius token nearest to it.
+    return Glass(
+      glass: true,
+      glassByDefault: false,
       child: CustomScrollView(
         controller: _scrollController,
         semanticChildCount: _shimmer ? 5 : _powerbills.length,

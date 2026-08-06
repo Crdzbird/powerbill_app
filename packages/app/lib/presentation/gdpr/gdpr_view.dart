@@ -1,14 +1,12 @@
 import 'dart:async';
 
-import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/settings/cubit/gdpr/gdpr_cubit.dart';
 import 'package:app/presentation/widgets/html/webview_builder.dart';
-import 'package:app/presentation/widgets/platform_elevated_button.dart';
-import 'package:app/presentation/widgets/platform_text_button.dart';
 import 'package:dart_envs/dart_envs.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
+import 'package:powerbill_ui/powerbill_ui.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
 
 class GdprView extends StatelessWidget {

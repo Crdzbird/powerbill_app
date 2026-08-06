@@ -1,9 +1,9 @@
 import 'dart:io';
 
-import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:powerbill_ui/src/adaptive/powerbill_context.dart';
 
 class PlatformOutlinedButton extends StatelessWidget {
   const PlatformOutlinedButton({

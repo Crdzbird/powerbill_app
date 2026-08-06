@@ -1,14 +1,12 @@
 import 'dart:async';
 
-import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
 import 'package:app/presentation/settings/cubit/daltonism/widget/daltonism_listview.dart';
-import 'package:app/presentation/widgets/platform_outline_button.dart';
-import 'package:app/presentation/widgets/platform_sliver_appbar.dart';
 import 'package:daltonism/daltonism.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
+import 'package:powerbill_ui/powerbill_ui.dart';
 
 class DaltonismBottomSheet extends StatefulWidget {
   const DaltonismBottomSheet({super.key});

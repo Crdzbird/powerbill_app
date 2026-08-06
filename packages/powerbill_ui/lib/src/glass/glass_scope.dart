@@ -62,6 +62,36 @@ final class GlassScope extends InheritedWidget {
     return !(MediaQuery.maybeOf(context)?.highContrast ?? false);
   }
 
+  /// Whether a surface that was asked for [glass] should render it.
+  ///
+  /// This is the one place the null-means-ambient rule lives, so no widget has
+  /// to reimplement it and none of them can drift.
+  ///
+  ///   * `null` — follow the scope, which is what almost every surface wants;
+  ///   * `false` — a veto. The call site knows something the scope cannot,
+  ///     and the surface stays solid however the app is configured;
+  ///   * `true` — a request, not a command.
+  ///
+  /// The asymmetry is the point. A veto is absolute because a call site can
+  /// only ever know more than the scope about its own content — the settings
+  /// sheets veto for exactly that reason, having been tried frosted and found
+  /// unreadable with a list showing through a list. A request is not absolute
+  /// because the things [isActiveIn] checks are not preferences to be talked
+  /// out of: the wrong platform, a user who never opted in, reduce
+  /// transparency, high contrast. Letting `glass: true` punch through those
+  /// would hand any call site a way to undo the accessibility guarantees, and
+  /// the surface that most wants to be beautiful is rarely the one that should
+  /// get to make that call.
+  ///
+  /// [byDefault] is the surface's own answer when the call site has no
+  /// opinion. Chrome passes true; anything that carries content the user reads
+  /// should pass false and make each call site ask for it deliberately.
+  static bool resolve(
+    BuildContext context, {
+    bool? glass,
+    bool byDefault = true,
+  }) => (glass ?? byDefault) && isActiveIn(context);
+
   @override
   bool updateShouldNotify(GlassScope oldWidget) =>
       enabled != oldWidget.enabled ||

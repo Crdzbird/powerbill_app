@@ -42,6 +42,9 @@ abstract final class BandHaptics {
       band: band,
       l10n: AppLocalizations.of(context),
       messenger: ScaffoldMessenger.maybeOf(context),
+      // Resolved here rather than where the bar is built: the scope is an
+      // inherited widget and the bar is built in the overlay above it.
+      glass: GlassScope.resolve(context),
     );
   }
 
@@ -53,6 +56,7 @@ abstract final class BandHaptics {
     required PriceBand band,
     required AppLocalizations l10n,
     required ScaffoldMessengerState? messenger,
+    bool glass = false,
   }) async {
     final letter = _letterFor(band, l10n);
     // Falls back on the letter itself if a translation ever supplies something
@@ -67,7 +71,10 @@ abstract final class BandHaptics {
     messenger
       ?..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(content: Text(l10n.bandHapticMorse(letter, morse))),
+        GlassSnackBar.resolved(
+          glass: glass,
+          content: Text(l10n.bandHapticMorse(letter, morse)),
+        ),
       );
   }
 

@@ -39,7 +39,7 @@ void main() {
     'packages/app/lib/main_development.dart': 102,
     'packages/app/lib/main_production.dart': 102,
     'packages/app/lib/main_staging.dart': 102,
-    'packages/app/lib/models/extensions/build_context_extension.dart': 306,
+    'packages/app/lib/models/extensions/build_context_extension.dart': 223,
     'packages/app/lib/presentation/app/screen/app_screen.dart': 121,
     'packages/app/lib/presentation/best_hours/view/best_hours_view.dart': 191,
     'packages/app/lib/presentation/best_hours/widgets/best_window_card.dart':
@@ -55,13 +55,7 @@ void main() {
     'packages/app/lib/presentation/history/widgets/month_grid.dart': 208,
     'packages/app/lib/presentation/settings/cubit/onesignal/onesignal_cubit.dart':
         172,
-    'packages/app/lib/presentation/widgets/fading_edge_scrollview.dart': 314,
     'packages/app/lib/presentation/widgets/html/generic_webview.dart': 114,
-    'packages/app/lib/presentation/widgets/marquee_text.dart': 271,
-    'packages/app/lib/presentation/widgets/platform_elevated_button.dart': 287,
-    'packages/app/lib/presentation/widgets/platform_outline_button.dart': 291,
-    'packages/app/lib/presentation/widgets/platform_text_button.dart': 215,
-    'packages/app/lib/presentation/widgets/platform_tile.dart': 113,
     'packages/daltonism/lib/src/adaptive/adaptive_color_scheme.dart': 124,
     'packages/daltonism/lib/src/color_transform/color_matrix.dart': 131,
     'packages/daltonism/lib/src/color_transform/color_transform.dart': 148,
@@ -89,6 +83,12 @@ void main() {
     'packages/local_powerbill/lib/src/planner/price_window.dart': 164,
     'packages/powerbill_repository/lib/src/powerbill_repository.dart': 121,
     'packages/powerbill_repository/lib/src/powerbill_usecase.dart': 255,
+    'packages/powerbill_ui/lib/src/widgets/fading_edge_scrollview.dart': 314,
+    'packages/powerbill_ui/lib/src/widgets/marquee_text.dart': 270,
+    'packages/powerbill_ui/lib/src/widgets/platform_elevated_button.dart': 287,
+    'packages/powerbill_ui/lib/src/widgets/platform_outline_button.dart': 291,
+    'packages/powerbill_ui/lib/src/widgets/platform_text_button.dart': 215,
+    'packages/powerbill_ui/lib/src/widgets/platform_tile.dart': 106,
     'packages/remote_powerbill/lib/src/client/datasource/powerbill_api_client.dart':
         471,
     'packages/remote_powerbill/lib/src/client/datasource/powerbill_api_client_datasource.dart':

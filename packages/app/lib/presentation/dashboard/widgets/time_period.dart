@@ -1,6 +1,5 @@
-import 'package:app/models/extensions/build_context_extension.dart';
-import 'package:app/presentation/widgets/marquee_text.dart';
 import 'package:flutter/material.dart';
+import 'package:powerbill_ui/powerbill_ui.dart';
 
 /// The wall-clock range of an interval, e.g. `12-13h`.
 ///

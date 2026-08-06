@@ -1,13 +1,9 @@
-import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/models/extensions/price_extension.dart';
 import 'package:app/presentation/best_hours/cubit/best_hours_cubit.dart';
 import 'package:app/presentation/best_hours/models/appliance_preset.dart';
 import 'package:app/presentation/best_hours/widgets/appliance_selector.dart';
 import 'package:app/presentation/best_hours/widgets/best_window_card.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
-import 'package:app/presentation/widgets/adaptive_scroll_view.dart';
-import 'package:app/presentation/widgets/glass_app_bar.dart';
-import 'package:app/presentation/widgets/platform_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';

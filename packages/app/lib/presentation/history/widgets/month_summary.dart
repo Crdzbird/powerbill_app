@@ -1,4 +1,3 @@
-import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/history/cubit/history_cubit.dart';
 import 'package:app/presentation/history/widgets/summary_metric.dart';
 import 'package:flutter/material.dart';

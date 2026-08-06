@@ -1,4 +1,3 @@
-import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/dashboard/widgets/band_haptics.dart';
 import 'package:app/presentation/dashboard/widgets/price_spoken.dart';
 import 'package:app/presentation/dashboard/widgets/price_verdict.dart';

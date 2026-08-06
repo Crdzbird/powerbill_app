@@ -1,6 +1,5 @@
-import 'dart:async';
-
 import 'package:app/models/extensions/color_scheme_extension.dart';
+import 'package:app/models/single_route.dart';
 import 'package:app/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
 import 'package:app/presentation/settings/cubit/font/font_cubit.dart';
 import 'package:daltonism/daltonism.dart';
@@ -27,8 +26,6 @@ export 'package:powerbill_ui/powerbill_ui.dart' show PowerbillContext;
 /// picker plumbing that keys off widget identity. The rest moved to
 /// [PowerbillContext] in `powerbill_ui`.
 extension BuildContextExtension on BuildContext {
-  Map<String, Completer<Object?>> get _keys => <String, Completer<Object?>>{};
-
   (ThemeData dayMode, ThemeData darkMode) get themeModes => (
     ThemeData(
       pageTransitionsTheme: const PageTransitionsTheme(
@@ -103,6 +100,7 @@ extension BuildContextExtension on BuildContext {
   PricePositioning _prices(Brightness brightness) =>
       PricePositioning.semantic(brightness);
 
+  /// Shows a date picker, at most one per [key] at a time.
   Future<Object?> showAdaptiveDatePicker(
     Key key, {
     ValueSetter<DateTime>? onDateTimeChanged,
@@ -118,106 +116,100 @@ extension BuildContextExtension on BuildContext {
     bool useRootNavigator = true,
     bool canPop = true,
   }) {
-    if (_keys.containsKey('${key.hashCode}')) {
-      return _keys[key.toStringHashCode]!.future;
-    }
-    _keys[key.toStringHashCode] = Completer<Object?>();
-    if (isApple) {
-      var selectedDate = initialDate ?? DateTime.now();
-      return showCupertinoModalPopup<Object?>(
-        context: this,
-        useRootNavigator: useRootNavigator,
-        barrierDismissible: canPop,
-        builder: (bContext) {
-          return PopScope(
-            onPopInvokedWithResult: (didPop, result) =>
-                _keys.remove(key.toStringHashCode),
-            canPop: canPop,
-            child: Container(
-              height: bContext.isPortrait
-                  ? bContext.height * .25
-                  : bContext.height * .4,
-              width: bContext.width,
-              decoration: BoxDecoration(
-                color: bContext.colorScheme.surface,
-                borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(bContext.width * .05),
+    return SingleRoute.guard(key.toStringHashCode, () {
+      if (isApple) {
+        var selectedDate = initialDate ?? DateTime.now();
+        return showCupertinoModalPopup<Object?>(
+          context: this,
+          useRootNavigator: useRootNavigator,
+          barrierDismissible: canPop,
+          builder: (bContext) {
+            return PopScope(
+              canPop: canPop,
+              child: Container(
+                height: bContext.isPortrait
+                    ? bContext.height * .25
+                    : bContext.height * .4,
+                width: bContext.width,
+                decoration: BoxDecoration(
+                  color: bContext.colorScheme.surface,
+                  borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(bContext.width * .05),
+                  ),
+                ),
+                child: StatefulBuilder(
+                  builder: (stateContext, setState) {
+                    return Column(
+                      spacing: 8,
+                      children: [
+                        Flexible(
+                          child: CupertinoDatePicker(
+                            backgroundColor: stateContext.colorScheme.surface,
+                            mode: mode,
+                            initialDateTime: initialDate ?? DateTime.now(),
+                            maximumDate: lastDate,
+                            minimumDate: firstDate,
+                            onDateTimeChanged: (value) {
+                              setState(() {
+                                selectedDate = value;
+                              });
+                              onDateTimeChanged?.call(value);
+                            },
+                          ),
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            const Spacer(),
+                            PlatformOutlinedButton(
+                              onPressed: selectedDate == DateTime.now()
+                                  ? null
+                                  : () {
+                                      Navigator.of(
+                                        stateContext,
+                                      ).pop(selectedDate);
+                                    },
+                              child: Text(materialLocalizations.okButtonLabel),
+                            ),
+                            PlatformTextButton(
+                              onPressed: Navigator.of(stateContext).pop,
+                              child: Text(
+                                materialLocalizations.cancelButtonLabel,
+                              ),
+                            ),
+                            const Spacer(),
+                          ],
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ),
-              child: StatefulBuilder(
-                builder: (stateContext, setState) {
-                  return Column(
-                    spacing: 8,
-                    children: [
-                      Flexible(
-                        child: CupertinoDatePicker(
-                          backgroundColor: stateContext.colorScheme.surface,
-                          mode: mode,
-                          initialDateTime: initialDate ?? DateTime.now(),
-                          maximumDate: lastDate,
-                          minimumDate: firstDate,
-                          onDateTimeChanged: (value) {
-                            setState(() {
-                              selectedDate = value;
-                            });
-                            onDateTimeChanged?.call(value);
-                          },
-                        ),
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          const Spacer(),
-                          PlatformOutlinedButton(
-                            onPressed: selectedDate == DateTime.now()
-                                ? null
-                                : () {
-                                    Navigator.of(
-                                      stateContext,
-                                    ).pop(selectedDate);
-                                  },
-                            child: Text(materialLocalizations.okButtonLabel),
-                          ),
-                          PlatformTextButton(
-                            onPressed: Navigator.of(stateContext).pop,
-                            child: Text(
-                              materialLocalizations.cancelButtonLabel,
-                            ),
-                          ),
-                          const Spacer(),
-                        ],
-                      ),
-                    ],
-                  );
-                },
-              ),
-            ),
+            );
+          },
+        );
+      }
+      return showDatePicker(
+        context: this,
+        initialDate: initialDate ?? DateTime.now(),
+        firstDate: firstDate ?? DateTime.now(),
+        lastDate: lastDate ?? DateTime.now(),
+        initialDatePickerMode: initialDatePickerMode,
+        onDatePickerModeChange: (value) {
+          onDatePickerModeChanged?.call(value);
+          Navigator.of(this).pop(value);
+        },
+        builder: (_, child) {
+          return PopScope(
+            canPop: canPop,
+            child: child ?? const SizedBox.shrink(),
           );
         },
+        currentDate: current ?? DateTime.now(),
+        initialEntryMode: initialEntryMode,
+        useRootNavigator: useRootNavigator,
+        locale: locale,
       );
-    }
-    return showDatePicker(
-      context: this,
-      initialDate: initialDate ?? DateTime.now(),
-      firstDate: firstDate ?? DateTime.now(),
-      lastDate: lastDate ?? DateTime.now(),
-      initialDatePickerMode: initialDatePickerMode,
-      onDatePickerModeChange: (value) {
-        onDatePickerModeChanged?.call(value);
-        Navigator.of(this).pop(value);
-      },
-      builder: (_, child) {
-        return PopScope(
-          onPopInvokedWithResult: (didPop, result) =>
-              _keys.remove(key.toStringHashCode),
-          canPop: canPop,
-          child: child ?? const SizedBox.shrink(),
-        );
-      },
-      currentDate: current ?? DateTime.now(),
-      initialEntryMode: initialEntryMode,
-      useRootNavigator: useRootNavigator,
-      locale: locale,
-    );
+    });
   }
 }

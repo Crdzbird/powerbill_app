@@ -4,6 +4,7 @@ library;
 import 'dart:async';
 
 import 'package:app/models/extensions/build_context_extension.dart';
+import 'package:app/models/single_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
@@ -15,6 +16,11 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 /// tuning problem — tinting hard enough to fix it just yields an opaque
 /// surface with a backdrop filter still being paid for.
 void main() {
+  // Both sheet tests use the same key, and the open-route registry is static
+  // and outlives a test — so without this the second one is handed the first
+  // one's sheet and asserts against a widget tree from the previous test.
+  setUp(SingleRoute.reset);
+
   // GlassScope gates on the platform as well as the setting, so the host has
   // to claim iOS or nothing renders glass and the tests pass for the wrong
   // reason.

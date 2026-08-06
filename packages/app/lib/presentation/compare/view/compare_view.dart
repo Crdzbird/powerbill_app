@@ -176,6 +176,10 @@ class _SourceCard extends StatelessWidget {
             else
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                // The labels carry their own unit now, so each value fills its
+                // third — without a gap the columns run together and
+                // `€/kWh0.34502` reads as one token.
+                spacing: PowerbillSpacing.space2,
                 children: [
                   // Expanded so three metrics share the width instead of
                   // claiming their intrinsic size and overflowing a 390pt
@@ -206,6 +210,18 @@ class _SourceCard extends StatelessWidget {
                     ),
                   ),
                 ],
+              ),
+            // Once under the row, not three times inside it: the qualifier is
+            // the same for all three and there is no width for it in a
+            // 390pt column. The API renders only the pre-tax figure, so
+            // saying nothing left the reader to guess which of the two the
+            // dashboard's pair these match.
+            if (stats.hasData)
+              Text(
+                context.l10n.pricesExcludeTax,
+                style: context.textTheme.labelSmall?.copyWith(
+                  color: context.colorScheme.onSurfaceVariant,
+                ),
               ),
           ],
         ),

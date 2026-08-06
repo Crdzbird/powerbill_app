@@ -774,6 +774,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String costRenderedNoTax(String price) {
     return '$price (bez VAT)';
   }
+
+  @override
+  String get pricesExcludeTax => 'Podane ceny nie zawierają podatku.';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -1546,4 +1549,7 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
   String costRenderedNoTax(String price) {
     return '$price (bez VAT)';
   }
+
+  @override
+  String get pricesExcludeTax => 'Podane ceny nie zawierają podatku.';
 }

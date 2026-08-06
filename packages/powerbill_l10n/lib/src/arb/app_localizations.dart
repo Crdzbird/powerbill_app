@@ -1489,6 +1489,12 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'{price} (excl. tax)'**
   String costRenderedNoTax(String price);
+
+  /// Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Prices shown exclude tax.'**
+  String get pricesExcludeTax;
 }
 
 class _AppLocalizationsDelegate

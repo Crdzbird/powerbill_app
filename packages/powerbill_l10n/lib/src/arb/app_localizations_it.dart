@@ -782,6 +782,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String costRenderedNoTax(String price) {
     return '$price (IVA escl.)';
   }
+
+  @override
+  String get pricesExcludeTax =>
+      'I prezzi mostrati sono al netto delle imposte.';
 }
 
 /// The translations for Italian, as used in Italy (`it_IT`).
@@ -1562,4 +1566,8 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
   String costRenderedNoTax(String price) {
     return '$price (IVA escl.)';
   }
+
+  @override
+  String get pricesExcludeTax =>
+      'I prezzi mostrati sono al netto delle imposte.';
 }

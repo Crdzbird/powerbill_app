@@ -780,6 +780,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String costRenderedNoTax(String price) {
     return '$price (HT)';
   }
+
+  @override
+  String get pricesExcludeTax => 'Les prix affichés sont hors taxes.';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -1558,4 +1561,7 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   String costRenderedNoTax(String price) {
     return '$price (HT)';
   }
+
+  @override
+  String get pricesExcludeTax => 'Les prix affichés sont hors taxes.';
 }

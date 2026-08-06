@@ -780,6 +780,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String costRenderedNoTax(String price) {
     return '$price (fără TVA)';
   }
+
+  @override
+  String get pricesExcludeTax => 'Prețurile afișate nu includ taxele.';
 }
 
 /// The translations for Romanian Moldavian Moldovan, as used in Romania (`ro_RO`).
@@ -1558,4 +1561,7 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
   String costRenderedNoTax(String price) {
     return '$price (fără TVA)';
   }
+
+  @override
+  String get pricesExcludeTax => 'Prețurile afișate nu includ taxele.';
 }

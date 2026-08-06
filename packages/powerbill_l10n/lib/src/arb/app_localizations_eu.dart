@@ -776,6 +776,10 @@ class AppLocalizationsEu extends AppLocalizations {
   String costRenderedNoTax(String price) {
     return '$price (BEZa gabe)';
   }
+
+  @override
+  String get pricesExcludeTax =>
+      'Erakutsitako prezioek ez dituzte zergak barne.';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -1550,4 +1554,8 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
   String costRenderedNoTax(String price) {
     return '$price (BEZa gabe)';
   }
+
+  @override
+  String get pricesExcludeTax =>
+      'Erakutsitako prezioek ez dituzte zergak barne.';
 }

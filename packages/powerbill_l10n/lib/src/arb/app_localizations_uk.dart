@@ -775,6 +775,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String costRenderedNoTax(String price) {
     return '$price (без ПДВ)';
   }
+
+  @override
+  String get pricesExcludeTax => 'Наведені ціни без податку.';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -1548,4 +1551,7 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
   String costRenderedNoTax(String price) {
     return '$price (без ПДВ)';
   }
+
+  @override
+  String get pricesExcludeTax => 'Наведені ціни без податку.';
 }

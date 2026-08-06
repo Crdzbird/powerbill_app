@@ -775,6 +775,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String costRenderedNoTax(String price) {
     return '$price (без НДС)';
   }
+
+  @override
+  String get pricesExcludeTax => 'Указанные цены без налога.';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -1548,4 +1551,7 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
   String costRenderedNoTax(String price) {
     return '$price (без НДС)';
   }
+
+  @override
+  String get pricesExcludeTax => 'Указанные цены без налога.';
 }

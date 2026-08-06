@@ -780,6 +780,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String costRenderedNoTax(String price) {
     return '$price (excl. impuesto)';
   }
+
+  @override
+  String get pricesExcludeTax => 'Los precios mostrados no incluyen impuestos.';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -1558,6 +1561,9 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String costRenderedNoTax(String price) {
     return '$price (excl. impuesto)';
   }
+
+  @override
+  String get pricesExcludeTax => 'Los precios mostrados no incluyen impuestos.';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -2336,4 +2342,7 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
   String costRenderedNoTax(String price) {
     return '$price (excl. impuesto)';
   }
+
+  @override
+  String get pricesExcludeTax => 'Los precios mostrados no incluyen impuestos.';
 }

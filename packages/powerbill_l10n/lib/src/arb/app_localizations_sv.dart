@@ -780,6 +780,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String costRenderedNoTax(String price) {
     return '$price (exkl. moms)';
   }
+
+  @override
+  String get pricesExcludeTax => 'Priserna visas exklusive moms.';
 }
 
 /// The translations for Swedish, as used in Sweden (`sv_SE`).
@@ -1558,4 +1561,7 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
   String costRenderedNoTax(String price) {
     return '$price (exkl. moms)';
   }
+
+  @override
+  String get pricesExcludeTax => 'Priserna visas exklusive moms.';
 }

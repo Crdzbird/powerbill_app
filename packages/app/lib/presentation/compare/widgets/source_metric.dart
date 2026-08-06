@@ -43,23 +43,33 @@ class SourceMetric extends StatelessWidget {
             color: context.colorScheme.onSurfaceVariant,
           ),
         ),
-        Text(
-          // The server's rendering when there is one. An em dash for "not
-          // published", never 0.00000 and never a bare "€/kWh".
-          valueLabel.isNotEmpty ? valueLabel : value.asPriceOr('—'),
-          // The whole string is a number and a unit, so the run is fenced at
-          // the widget rather than inside a sentence.
-          textDirection: TextDirection.ltr,
-          style:
-              (emphasised
-                      ? context.textTheme.titleMedium
-                      : context.textTheme.bodyMedium)
-                  ?.copyWith(
-                    fontWeight: emphasised ? FontWeight.w700 : FontWeight.w500,
-                    // Negative wholesale prices are real information, so they
-                    // are called out rather than clamped away.
-                    color: isNegative ? context.colorScheme.tertiary : null,
-                  ),
+        // Scaled to fit rather than wrapped. The label carries its own unit,
+        // so the emphasised metric is now wide enough to break across two
+        // lines in a third of a 390pt card — and `0.17569 €/` above `kWh`
+        // reads as a broken number rather than a long one.
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(
+            // The server's rendering when there is one. An em dash for "not
+            // published", never 0.00000 and never a bare "€/kWh".
+            valueLabel.isNotEmpty ? valueLabel : value.asPriceOr('—'),
+            // The whole string is a number and a unit, so the run is fenced at
+            // the widget rather than inside a sentence.
+            textDirection: TextDirection.ltr,
+            style:
+                (emphasised
+                        ? context.textTheme.titleMedium
+                        : context.textTheme.bodyMedium)
+                    ?.copyWith(
+                      fontWeight: emphasised
+                          ? FontWeight.w700
+                          : FontWeight.w500,
+                      // Negative wholesale prices are real information, so they
+                      // are called out rather than clamped away.
+                      color: isNegative ? context.colorScheme.tertiary : null,
+                    ),
+          ),
         ),
         if (valueLabel.isEmpty && value != null)
           Text(

@@ -777,6 +777,9 @@ class AppLocalizationsCa extends AppLocalizations {
   String costRenderedNoTax(String price) {
     return '$price (sense IVA)';
   }
+
+  @override
+  String get pricesExcludeTax => 'Els preus mostrats no inclouen impostos.';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -1552,6 +1555,9 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
   String costRenderedNoTax(String price) {
     return '$price (sense IVA)';
   }
+
+  @override
+  String get pricesExcludeTax => 'Els preus mostrats no inclouen impostos.';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -2330,4 +2336,7 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
   String costRenderedNoTax(String price) {
     return '$price (excl. impostos)';
   }
+
+  @override
+  String get pricesExcludeTax => 'Els preus mostrats no inclouen impostos.';
 }

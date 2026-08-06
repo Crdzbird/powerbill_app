@@ -474,5 +474,9 @@
                 "type": "String"
             }
         }
+    },
+    "pricesExcludeTax": "Els preus mostrats no inclouen impostos.",
+    "@pricesExcludeTax": {
+        "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
     }
 }

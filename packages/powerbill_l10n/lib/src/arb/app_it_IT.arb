@@ -533,5 +533,9 @@
                 "type": "String"
             }
         }
+    },
+    "pricesExcludeTax": "I prezzi mostrati sono al netto delle imposte.",
+    "@pricesExcludeTax": {
+        "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
     }
 }

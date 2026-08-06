@@ -777,6 +777,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String costRenderedNoTax(String price) {
     return '$price (excl. tax)';
   }
+
+  @override
+  String get pricesExcludeTax => 'Prices shown exclude tax.';
 }
 
 /// The translations for English (`en_EN`).
@@ -1552,6 +1555,9 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
   String costRenderedNoTax(String price) {
     return '$price (excl. tax)';
   }
+
+  @override
+  String get pricesExcludeTax => 'Prices shown exclude tax.';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -2327,4 +2333,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String costRenderedNoTax(String price) {
     return '$price (excl. VAT)';
   }
+
+  @override
+  String get pricesExcludeTax => 'Prices shown exclude tax.';
 }

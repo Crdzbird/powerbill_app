@@ -1,19 +1,16 @@
 import 'package:app/models/extensions/build_context_extension.dart';
-import 'package:app/models/extensions/price_extension.dart';
-import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:app/presentation/history/cubit/history_cubit.dart';
 import 'package:app/presentation/history/widgets/history_legend.dart';
 import 'package:app/presentation/history/widgets/month_grid.dart';
+import 'package:app/presentation/history/widgets/month_summary.dart';
 import 'package:app/presentation/router/powerbill_routes.dart';
 import 'package:app/presentation/widgets/adaptive_scroll_view.dart';
 import 'package:app/presentation/widgets/glass_app_bar.dart';
-import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
-import 'package:powerbill_repository/powerbill_repository.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
 class HistoryView extends StatelessWidget {
@@ -70,7 +67,7 @@ class _LoadedBody extends StatelessWidget {
             child: _EmptyBody(message: context.l10n.noHistoryForMonth),
           )
         else ...[
-          SliverToBoxAdapter(child: _MonthSummary(state: state)),
+          SliverToBoxAdapter(child: MonthSummary(state: state)),
           MonthGrid(
             state: state,
             onDaySelected: (localDate) => context.push(
@@ -123,101 +120,6 @@ class _MonthHeader extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _MonthSummary extends StatelessWidget {
-  const _MonthSummary({required this.state});
-
-  final HistoryLoaded state;
-
-  @override
-  Widget build(BuildContext context) {
-    final cheapest = state.cheapestDay;
-    final dearest = state.dearestDay;
-
-    return Card(
-      margin: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            // Expanded so the metrics share the width rather than claiming
-            // intrinsic size and overflowing a 390pt phone.
-            Expanded(
-              child: _SummaryMetric(
-                label: context.l10n.monthAverage,
-                value: state.monthlyAverage,
-              ),
-            ),
-            if (cheapest != null)
-              Expanded(
-                child: _SummaryMetric(
-                  label: context.l10n.cheapestDay,
-                  value: cheapest.average,
-                  day: cheapest.localDate,
-                ),
-              ),
-            if (dearest != null)
-              Expanded(
-                child: _SummaryMetric(
-                  label: context.l10n.dearestDay,
-                  value: dearest.average,
-                  day: dearest.localDate,
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _SummaryMetric extends StatelessWidget {
-  const _SummaryMetric({required this.label, required this.value, this.day});
-
-  final String label;
-  final Decimal? value;
-
-  /// The day this metric refers to, when it names one.
-  final String? day;
-  @override
-  Widget build(BuildContext context) {
-    final date = day?.asCalendarDate;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 2,
-      children: [
-        Text(
-          label,
-          style: context.textTheme.labelSmall?.copyWith(
-            color: context.colorScheme.onSurfaceVariant,
-          ),
-        ),
-        Text(
-          // Never 0.00000 for a month with no data — an em dash instead.
-          value.asPriceOr('—'),
-          style: context.textTheme.titleSmall?.copyWith(
-            fontWeight: FontWeight.w700,
-            color: value != null && value! < Decimal.zero
-                ? context.colorScheme.tertiary
-                : null,
-          ),
-        ),
-        Text(
-          date == null
-              ? TextAmountNoTax.defaultUnit
-              : DateFormat.MMMd(
-                  context.locale.toLanguageTag(),
-                ).format(date),
-          style: context.textTheme.labelSmall?.copyWith(
-            color: context.colorScheme.onSurfaceVariant,
-          ),
-        ),
-      ],
     );
   }
 }

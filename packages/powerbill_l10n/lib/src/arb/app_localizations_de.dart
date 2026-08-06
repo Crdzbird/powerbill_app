@@ -778,6 +778,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String costRenderedNoTax(String price) {
     return '$price (exkl. MwSt.)';
   }
+
+  @override
+  String get pricesExcludeTax =>
+      'Die angezeigten Preise verstehen sich ohne Steuern.';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -1554,4 +1558,8 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
   String costRenderedNoTax(String price) {
     return '$price (exkl. MwSt.)';
   }
+
+  @override
+  String get pricesExcludeTax =>
+      'Die angezeigten Preise verstehen sich ohne Steuern.';
 }

@@ -10,6 +10,7 @@
 		0C13916632FDDEBD8B8FD1FF /* TariffDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D307F238D1CFFD5DAA11DF3 /* TariffDay.swift */; };
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
 		1D1635E4320B9EDDBF8D8DB1 /* PowerbillWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57DEAE723626CBF364F0E061 /* PowerbillWidget.swift */; };
+		631E5C34461A490AA4720B30 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 43C18959D19F41A8AFDA91EE /* PrivacyInfo.xcprivacy */; };
 		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
 		36CB1D0466E23B32EA62F484 /* DayBanding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C4B7E1DC38F412DAAF8A448 /* DayBanding.swift */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
@@ -91,6 +92,7 @@
 		45BFF1A0EE8A7247F68E46C6 /* GoogleService-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "Runner/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		47451871944C54E0E4F041E5 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		57DEAE723626CBF364F0E061 /* PowerbillWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillWidget.swift; sourceTree = "<group>"; };
+		43C18959D19F41A8AFDA91EE /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		5DE0811984C019F060E70D3C /* DayChart.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DayChart.swift; sourceTree = "<group>"; };
 		5FAB61A6DE14A86D2F07C75E /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		6C4B7E1DC38F412DAAF8A448 /* DayBanding.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DayBanding.swift; sourceTree = "<group>"; };
@@ -197,6 +199,7 @@
 			isa = PBXGroup;
 			children = (
 				57DEAE723626CBF364F0E061 /* PowerbillWidget.swift */,
+				43C18959D19F41A8AFDA91EE /* PrivacyInfo.xcprivacy */,
 				9D307F238D1CFFD5DAA11DF3 /* TariffDay.swift */,
 				5FAB61A6DE14A86D2F07C75E /* Info.plist */,
 				FEE1054386AEA0409D77E774 /* PowerbillWidget.entitlements */,
@@ -436,6 +439,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				631E5C34461A490AA4720B30 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

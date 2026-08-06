@@ -62,12 +62,16 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<!-- remote-notification only, and only because OneSignal delivers silent
+	     pushes. `fetch` was declared here and nothing implemented it: no
+	     performFetchWithCompletionHandler, no BGTaskScheduler, no
+	     BGTaskSchedulerPermittedIdentifiers. Guideline 2.5.4 rejects an app
+	     that declares a background mode it does not use, and the evening
+	     prefetch is deliberately foreground-only. Add it back the day
+	     something actually schedules work. -->
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>
-		<!-- <string>audio</string> -->
-		<string>fetch</string>
-		<!-- <string>processing</string> -->
 	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>

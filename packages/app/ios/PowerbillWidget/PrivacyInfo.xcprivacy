@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- The widget extension is a separate binary from the app, and the
+	     privacy report App Store Connect builds is the union of the manifests
+	     it finds across the bundle. The app's own manifest does not speak for
+	     this target, so a required-reason API used here has to be declared
+	     here or the upload comes back with ITMS-91053. -->
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<!-- The widget collects nothing. It reads what the app already wrote. -->
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<!-- TariffDay reads UserDefaults(suiteName:) to pick up the day the app
+		     published into the shared App Group. CA92.1 is exactly that case:
+		     access limited to this app and its own group. -->
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>CA92.1</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

@@ -2,18 +2,6 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- Export compliance. The app's only cryptography is HTTPS, Apple's own
-	     App Attest, and an Ed25519 signature over each request used purely to
-	     authenticate the caller — all of which fall under the standard
-	     exemptions, so App Store Connect stops asking on every upload.
-	     This is a legal declaration: confirm it before the first submission. -->
-	<key>ITSAppUsesNonExemptEncryption</key>
-	<false/>
-	<!-- Analytics starts off. Firebase defaults it on, which would collect
-	     from first launch — before anyone has been asked — and asking
-	     afterwards does not cure that. The consent sheet turns it on. -->
-	<key>FIREBASE_ANALYTICS_COLLECTION_ENABLED</key>
-	<false/>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
@@ -58,17 +46,35 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>FIREBASE_ANALYTICS_COLLECTION_ENABLED</key>
+	<false/>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneClassName</key>
+					<string>UIWindowScene</string>
+					<key>UISceneConfigurationName</key>
+					<string>flutter</string>
+					<key>UISceneDelegateClassName</key>
+					<string>FlutterSceneDelegate</string>
+					<key>UISceneStoryboardFile</key>
+					<string>Main</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
-	<!-- remote-notification only, and only because OneSignal delivers silent
-	     pushes. `fetch` was declared here and nothing implemented it: no
-	     performFetchWithCompletionHandler, no BGTaskScheduler, no
-	     BGTaskSchedulerPermittedIdentifiers. Guideline 2.5.4 rejects an app
-	     that declares a background mode it does not use, and the evening
-	     prefetch is deliberately foreground-only. Add it back the day
-	     something actually schedules work. -->
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>
@@ -92,18 +98,18 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
-    <key>method</key>
-    <string>app-store</string>
-    <key>teamID</key>
-    <string>SJ4Z8QFZ44</string>
-    <key>provisioningProfiles</key>
-    <dict>
-        <key>ni.devotion.powerbill</key>
-        <string>PowerBilll Distribution Adhoc</string>
-    </dict>
-    <key>signingCertificate</key>
-    <string>Apple Distribution</string>
-    <key>signingStyle</key>
-    <string>automatic</string>
+	<key>method</key>
+	<string>app-store</string>
+	<key>provisioningProfiles</key>
+	<dict>
+		<key>ni.devotion.powerbill</key>
+		<string>PowerBilll Distribution Adhoc</string>
+	</dict>
+	<key>signingCertificate</key>
+	<string>Apple Distribution</string>
+	<key>signingStyle</key>
+	<string>automatic</string>
+	<key>teamID</key>
+	<string>SJ4Z8QFZ44</string>
 </dict>
 </plist>

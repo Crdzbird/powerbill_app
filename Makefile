@@ -21,9 +21,30 @@
 # root, where there is no application to build, so none of them had worked
 # since the repository became a workspace.
 #
-# So the list is not repeated here. `make release` calls the script, which
-# takes its version as an argument rather than as a constant — which is what
-# kept it from drifting the way these did.
+# So the list is not repeated here. `make release` calls the script, which owns
+# it.
+#
+# The version *is* back as a constant, below, because editing it here is the
+# point of having a Makefile. What made the old pair drift was not that the
+# number lived in a file — it was that it lived in three files with nothing to
+# show they disagreed. There is one now, and `make version` prints it beside
+# the pubspec's so a divergence is one command away rather than a surprise in
+# a store listing.
+
+# The version everything here builds. Edit these two lines to bump it.
+#
+# They are passed to the build as --build-name and --build-number, so they win
+# over `version:` in packages/app/pubspec.yaml for anything made through this
+# file. The pubspec still matters for a plain `flutter run`, which is where the
+# in-app version tile gets its value during development, so the two are kept
+# the same — but only one of them is what ships.
+#
+# Overridable for a one-off without editing anything:
+#   make apk BUILD_NUMBER=10
+#   make release VERSION=1.1.0+1
+VERSION_NAME ?= 1.0.31
+BUILD_NUMBER ?= 9
+VERSION      ?= $(VERSION_NAME)+$(BUILD_NUMBER)
 
 FLUTTER := flutter
 APP     := packages/app
@@ -45,13 +66,14 @@ LCOV_INFO    := $(COVERAGE_DIR)/lcov.info
 EXCLUDED     := '*.g.dart' '*.drift.dart' '*.freezed.dart' '*app_localizations*'
 
 .DEFAULT_GOAL := help
-.PHONY: help analyze test coverage coverage-open release apk clean clean-coverage
+.PHONY: help analyze test coverage coverage-open version release apk clean clean-coverage
 
 help: ## Show this help
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) \
 	  | awk 'BEGIN{FS=":.*?## "}{printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
 	@echo
-	@echo "  make release VERSION=1.0.1+2   (needs POWERBILL_* in the environment)"
+	@echo "  version $(VERSION) — edit VERSION_NAME and BUILD_NUMBER at the top"
+	@echo "  release and apk need POWERBILL_* in the environment"
 
 analyze: ## Analyse every package
 	$(FLUTTER) analyze
@@ -78,12 +100,14 @@ coverage: ## Measure the app's tests and write an HTML report
 coverage-open: coverage ## Measure, then open the report
 	open $(COVERAGE_DIR)/index.html
 
-release: ## Build the app bundle and the IPA. Pass VERSION=x.y.z+n
-	@test -n "$(VERSION)" || { echo "usage: make release VERSION=1.0.1+2"; exit 1; }
+version: ## Show the version that will be built
+	@echo "makefile  $(VERSION)"
+	@echo "pubspec   $$(awk '/^version:/{print $$2}' $(APP)/pubspec.yaml)"
+
+release: ## Build the app bundle and the IPA at $(VERSION)
 	tool/release.sh $(VERSION)
 
-apk: ## Build a sideloadable release APK. Pass VERSION=x.y.z+n
-	@test -n "$(VERSION)" || { echo "usage: make apk VERSION=1.0.1+2"; exit 1; }
+apk: ## Build a sideloadable release APK at $(VERSION)
 	tool/apk.sh $(VERSION)
 
 clean-coverage: ## Remove the coverage report

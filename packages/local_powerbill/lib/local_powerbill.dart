@@ -15,4 +15,6 @@ export 'src/extension/local_date_extension.dart';
 export 'src/extension/powerbill_entity_extension.dart';
 export 'src/extension/powerbill_list_entity_extension.dart';
 export 'src/planner/daily_summary.dart';
+export 'src/planner/price_alert.dart';
+export 'src/planner/price_alert_planner.dart';
 export 'src/planner/price_window.dart';

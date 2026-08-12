@@ -29,7 +29,7 @@ Nothing here is new functionality. It is closing the gap between what the app
 says it does and what it does, which is the cheapest credibility available and
 the part a reviewer will hit first.
 
-### 1.1 History is empty, and it should not be
+### 1.1 History is empty, and it should not be (DONE, ac5007d)
 
 The server has ten days of prices. The app asks for them in a way the server
 answers with nothing.
@@ -160,3 +160,75 @@ the guideline is deliberately broad. What can be said is that the app currently
 has a headline feature returning nothing, notifications that mostly do not
 fire, and no capability that a browser lacks. Those three are answerable, and
 they are the ones a reviewer would have hit.
+
+## Phase 1.2, what is left and in what order
+
+Four pieces of the local price alerts have landed: `scheduleAt` on the
+notification datasource, the planner in `local_powerbill`, `PriceAlertScheduler`
+and the Settings rows that replaced the push topics. The feature is not working
+yet. Three things remain, and the order matters.
+
+### 1. Reconcile instead of cancelling blind
+
+`PriceAlertScheduler.reschedule` cancels ids 9001 to 9003 unconditionally and
+then books whatever `alertsAfter` returns. That is destructive when the plan
+comes back empty, and the plan comes back empty whenever prices are not loaded.
+
+`price_alerts_tiles.dart` passes exactly that:
+
+    prices: state is PowerbillLoaded ? state.powerbills : const [],
+
+So toggling one switch while the dashboard is loading or errored cancels the
+other two's valid bookings and books nothing back. Someone turns on the spike
+alert and silently loses the cheapest-hour alert they had scheduled an hour
+before. Nothing tells them, and the switch still reads as on.
+
+Empty prices are not a decision to have no alerts. They are not knowing.
+
+The fix is to make the OS's own list self-describing rather than keeping a
+second copy in preferences, which would be a source of truth free to drift from
+reality after an eviction, a failed cancel or a reinstall.
+
+  * add `pending()` to `LocalNotificationDatasource`, over the plugin's
+    `pendingNotificationRequests()`. It returns id, title, body and payload,
+    but *not* the fire time, which is why the time has to go in the payload;
+  * write the identity into the payload when booking: kind, the exact instant,
+    and the `localDate` the plan was computed from. For example
+    `cheapestHour|2026-08-12T12:00:00Z|2026-08-12`;
+  * on reschedule, read what is pending, parse it, and compare against the new
+    plan. Keep anything whose kind and instant still match, rather than
+    cancelling and rebooking something identical, which is churn that can only
+    lose. Cancel only what moved or is no longer wanted. Book only what is new;
+  * and the guard that matters most: if the price list is empty, change
+    nothing at all.
+
+### 2. Reschedule when a day lands
+
+Nothing calls `reschedule` except a Settings toggle, so the alerts work only
+for the day they are switched on, and not even that if they are switched on
+after the moment has passed. `alertsAfter` drops what is already gone, so
+enabling the cheapest-hour alert at eight in the evening books nothing, ever.
+
+`PowerbillCubit` emits `PowerbillLoaded` in three places, which covers first
+load, refresh and resume. A widget listening for it can call `reschedule` with
+`context.l10n`, which is the reason to do it from the tree rather than from
+inside the cubit: a cubit has no context, and injecting a resolved
+`AppLocalizations` at construction goes stale the moment someone changes
+language. `AnalyticsConsentGate` already has a post-frame hook of this shape to
+follow.
+
+Do this *after* step 1. Wiring it first only multiplies how often the
+destructive path runs.
+
+### 3. Confirm iOS actually asked for permission
+
+`scheduleAt` delivers nothing on iOS until notification permission is granted,
+and it fails quietly. Whether anything in the app requests it has not been
+checked. Until it has, none of the above can be called working on a device.
+
+### And then delete the dead plumbing
+
+`suppressedTopics`, the topics fetch and `OnesignalBuilder` are unreachable
+once the section stops listing server topics. They are the record of two
+notifications that never fired, and keeping them implies the app still offers
+something it does not.

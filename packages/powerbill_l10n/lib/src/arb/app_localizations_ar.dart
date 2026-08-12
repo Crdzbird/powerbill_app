@@ -795,6 +795,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hapticSetting => 'تنبيه لمسي للسعر';
+
+  @override
+  String get alertCheapestHourTitle => 'أرخص ساعة';
+
+  @override
+  String get alertCheapestHourBody => 'تبدأ الآن أرخص ساعة في اليوم.';
+
+  @override
+  String get alertCheapestWindowTitle => 'أفضل فترة';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'تبدأ الآن أفضل فترة لتشغيل الغسالة أو المجفف.';
+
+  @override
+  String get alertPriceSpikeTitle => 'السعر سيرتفع';
+
+  @override
+  String get alertPriceSpikeBody => 'يرتفع السعر بشدة في الساعة القادمة.';
 }
 
 /// The translations for Arabic, as used in Saudi Arabia (`ar_SA`).
@@ -1588,4 +1607,23 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
 
   @override
   String get hapticSetting => 'تنبيه لمسي للسعر';
+
+  @override
+  String get alertCheapestHourTitle => 'أرخص ساعة';
+
+  @override
+  String get alertCheapestHourBody => 'تبدأ الآن أرخص ساعة في اليوم.';
+
+  @override
+  String get alertCheapestWindowTitle => 'أفضل فترة';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'تبدأ الآن أفضل فترة لتشغيل الغسالة أو المجفف.';
+
+  @override
+  String get alertPriceSpikeTitle => 'السعر سيرتفع';
+
+  @override
+  String get alertPriceSpikeBody => 'يرتفع السعر بشدة في الساعة القادمة.';
 }

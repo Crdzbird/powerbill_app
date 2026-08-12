@@ -1,563 +1,569 @@
 {
-    "@@locale": "sv_SE",
-    "powerbill": "PowerBill",
-    "today": "{today}",
-    "@today": {
-        "description": "Current day",
-        "placeholders": {
-            "today": {
-                "type": "DateTime",
-                "format": "d/MM/yyyy",
-                "example": "11/10/2021",
-                "description": "Based on the current date and time",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "dayWithTime": "{today}",
-    "@dayWithTime": {
-        "description": "Current day",
-        "placeholders": {
-            "today": {
-                "type": "DateTime",
-                "format": "h:mm:ss a",
-                "example": "11/10/2021",
-                "description": "Based on the current date and time",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "costWithTax": "{cost} {currency} (inkl. moms)",
-    "@costWithTax": {
-        "description": "Cost of the item including tax",
-        "placeholders": {
-            "cost": {
-                "type": "String",
-                "description": "The cost of the item in USD"
-            },
-            "currency": {
-                "type": "String",
-                "description": "Currency symbol"
-            }
-        }
-    },
-    "costWithTaxExempt": "{cost} {currency} (exkl. moms)",
-    "@costWithTaxExempt": {
-        "description": "Cost of the item excluding tax",
-        "placeholders": {
-            "cost": {
-                "type": "String",
-                "description": "The cost of the item in USD"
-            },
-            "currency": {
-                "type": "String",
-                "description": "Currency symbol"
-            }
-        }
-    },
-    "from": "från {from} till {to}",
-    "@from": {
-        "description": "Time range",
-        "placeholders": {
-            "from": {
-                "type": "DateTime",
-                "format": "h:mm a",
-                "isCustomDateFormat": "true"
-            },
-            "to": {
-                "type": "DateTime",
-                "format": "h:mm a",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "zero": "0,0000 {currency}",
-    "@zero": {
-        "description": "Zero value with currency",
-        "placeholders": {
-            "currency": {
-                "type": "String",
-                "description": "Currency symbol"
-            }
-        }
-    },
-    "settings": "Inställningar",
-    "openSourceLicenses": "Licenser för öppen källkod",
-    "appNameAndVersion": "PowerBill v{version}",
-    "@appNameAndVersion": {
-        "description": "App name and version",
-        "placeholders": {
-            "version": {
-                "type": "String",
-                "description": "App version"
-            }
-        }
-    },
-    "authors": "© 2025 PowerBill. Med ensamrätt.",
-    "detailBrief": "PowerBill är ett kraftfullt verktyg för att följa och analysera din elförbrukning. Det visar dina förbrukningsmönster i detalj och hjälper dig att fatta välgrundade beslut.",
-    "language": "Språk",
-    "@language": {
-        "description": "The language message"
-    },
-    "ukrainian": "Ukraina",
-    "polish": "Polen",
-    "unitedKingdom": "Storbritannien",
-    "valencian": "Valencianska",
-    "catalan": "Katalanska",
-    "asturian": "Asturiska",
-    "basque": "Baskiska",
-    "galician": "Galiciska",
-    "usa": "USA",
-    "italy": "Italien",
-    "spain": "Spanien",
-    "germany": "Tyskland",
-    "france": "Frankrike",
-    "portugal": "Portugal",
-    "russia": "Ryssland",
-    "japan": "Japan",
-    "china": "Kina",
-    "korea": "Korea",
-    "india": "Indien",
-    "brazil": "Brasilien",
-    "mexico": "Mexiko",
-    "argentina": "Argentina",
-    "chile": "Chile",
-    "colombia": "Colombia",
-    "peru": "Peru",
-    "venezuela": "Venezuela",
-    "ecuador": "Ecuador",
-    "bolivia": "Bolivia",
-    "paraguay": "Paraguay",
-    "uruguay": "Uruguay",
-    "costaRica": "Costa Rica",
-    "panama": "Panama",
-    "nicaragua": "Nicaragua",
-    "honduras": "Honduras",
-    "elSalvador": "El Salvador",
-    "guatemala": "Guatemala",
-    "belize": "Belize",
-    "cuba": "Kuba",
-    "dominicanRepublic": "Dom. rep.",
-    "puertoRico": "P. Rico",
-    "haiti": "Haiti",
-    "jamaica": "Jamaica",
-    "bahamas": "Bahamas",
-    "barbados": "Barbados",
-    "trinidadAndTobago": "Tr. o. Tob.",
-    "guyana": "Guyana",
-    "suriname": "Surinam",
-    "sweden": "Sverige",
-    "norway": "Norge",
-    "denmark": "Danmark",
-    "finland": "Finland",
-    "iceland": "Island",
-    "turkey": "Turkiet",
-    "belgium": "Belgien",
-    "switzerland": "Schweiz",
-    "poland": "Polen",
-    "canada": "Kanada",
-    "thailand": "Thailand",
-    "vietnam": "Vietnam",
-    "southKorea": "Sydkorea",
-    "taiwan": "Taiwan",
-    "indonesia": "Indonesien",
-    "netherlands": "Nederländerna",
-    "changeLanguage": "Byt språk",
-    "selectLanguage": "Välj språk",
-    "theme": "Tema",
-    "changeTheme": "Byt tema",
-    "selectTheme": "Välj tema",
-    "font": "Typsnitt",
-    "changeFont": "Byt typsnitt",
-    "selectFont": "Välj typsnitt",
-    "colorBlindness": "Färgseende",
-    "selectColorBlindness": "Välj läge för färgblindhet",
-    "changeColorBlindness": "Byt läge för färgblindhet",
-    "color": "Färg",
-    "changeColor": "Byt färg",
-    "selectColor": "Välj färg",
-    "none": "Ingen",
-    "protanopia": "Protanopi",
-    "deuteranopia": "Deuteranopi",
-    "tritanopia": "Tritanopi",
-    "achromatopsia": "Akromatopsi",
-    "achromatomaly": "Akromatomali",
-    "tritanomaly": "Tritanomali",
-    "deuteranomaly": "Deuteranomali",
-    "protanomaly": "Protanomali",
-    "kansas": "Kansas",
-    "polar": "Polar",
-    "segoeUI": "Segoe UI",
-    "roboto": "Roboto",
-    "notificationsUnavailable": "Det gick inte att nå aviseringsinställningarna. Vi försöker igen nästa gång du öppnar den här skärmen.",
-    "peakTime": "Topptid",
-    "detailPeakTime": "Priset är högre än snittet.",
-    "gdpr": "GDPR",
-    "dataCollection": "Insamling och användning av data",
-    "accept": "Godkänn",
-    "decline": "Avböj",
-    "update": "Uppdatera",
-    "chartTime": "{time}",
-    "@chartTime": {
-        "description": "Time in chart",
-        "placeholders": {
-            "time": {
-                "type": "DateTime",
-                "format": "H:mm",
-                "example": "18:00",
-                "description": "Based on the current date and time",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "energyConsumptionForecast": "Prognos för elförbrukning",
-    "chronologicalPrice": "Pris per timme",
-    "history": "Historik",
-    "historySubtitle": "Bläddra bland tidigare dagar. Tryck på en för hela uppdelningen.",
-    "monthAverage": "Månadssnitt",
-    "cheapestDay": "Billigaste dagen",
-    "dearestDay": "Dyraste dagen",
-    "noHistoryForMonth": "Inga priser publicerade för den här månaden.",
-    "previousMonth": "Föregående månad",
-    "nextMonth": "Nästa månad",
-    "todayBadge": "I dag",
-    "cheaperLegend": "Billigare",
-    "dearerLegend": "Dyrare",
-    "bestHours": "Bästa timmarna",
-    "bestHoursSubtitle": "Billigaste tiden att köra den",
-    "compareSources": "Jämför",
-    "compareSourcesSubtitle": "Reglerat pris mot spotmarknaden",
-    "washingMachine": "Tvättmaskin",
-    "dishwasher": "Diskmaskin",
-    "tumbleDryer": "Torktumlare",
-    "waterHeater": "Varmvattenberedare",
-    "electricCar": "Elbil",
-    "recommendedSlot": "Starta {start}",
-    "@recommendedSlot": {
-        "description": "Recommended window start",
-        "placeholders": {
-            "start": {
-                "type": "String"
-            }
-        }
-    },
-    "slotRange": "{start} till {end}",
-    "@slotRange": {
-        "description": "Window range",
-        "placeholders": {
-            "start": {
-                "type": "String"
-            },
-            "end": {
-                "type": "String"
-            }
-        }
-    },
-    "durationHours": "{hours} tim",
-    "@durationHours": {
-        "description": "Window length in hours",
-        "placeholders": {
-            "hours": {
-                "type": "String"
-            }
-        }
-    },
-    "estimatedCost": "Cirka {cost} EUR",
-    "@estimatedCost": {
-        "description": "Estimated run cost",
-        "placeholders": {
-            "cost": {
-                "type": "String"
-            }
-        }
-    },
-    "assumesPower": "Uppskattning, utifrån cirka {watts} W",
-    "@assumesPower": {
-        "description": "Power assumption behind the estimate",
-        "placeholders": {
-            "watts": {
-                "type": "String"
-            }
-        }
-    },
-    "savingVersusWorst": "Sparar cirka {amount} EUR jämfört med det dyraste passet",
-    "@savingVersusWorst": {
-        "description": "Saving against the worst window",
-        "placeholders": {
-            "amount": {
-                "type": "String"
-            }
-        }
-    },
-    "otherGoodSlots": "Andra bra tider",
-    "tomorrowBadge": "I morgon",
-    "paidToUse": "Priset går under noll i det här passet",
-    "noWindowAvailable": "Det finns inte tillräckligt många publicerade timmar kvar i dag för det här. Testa ett kortare program, eller återkom när morgondagens priser kommit.",
-    "noPricesYet": "Inga priser sparade än. Anslut igen och uppdatera.",
-    "averagePriceLabel": "Snitt",
-    "cheapestLabel": "Billigast",
-    "dearestLabel": "Dyrast",
-    "intervalsPublished": "{count} intervall",
-    "@intervalsPublished": {
-        "description": "How many intervals a source published",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "regulatedTariff": "Reglerat",
-    "wholesaleMarket": "Spotmarknad",
-    "defaultSourceBadge": "Standard",
-    "noDataPublished": "Inget publicerat för den här dagen",
-    "compareExplainer": "Det reglerade priset (PVPC) är vad de flesta hushåll betalar. Spotmarknaden är vad producenterna får: den rör sig mer och kan gå under noll när solkraften producerar mycket.",
-    "retry": "Försök igen",
-    "badRequest": "Förfrågan var inte giltig.",
-    "somethingWentWrong": "Kunde inte nå pristjänsten.",
-    "cost": "{cost}",
-    "@cost": {
-        "description": "Decimal value",
-        "placeholders": {
-            "cost": {
-                "type": "double",
-                "format": "currency",
-                "optionalParameters": {
-                    "decimalDigits": 2,
-                    "name": "EUR",
-                    "symbol": "€",
-                    "customPattern": "¤#0.00"
-                }
-            }
-        }
-    },
-    "light": "Ljust",
-    "dark": "Mörkt",
-    "system": "System",
-    "liquidGlass": "Liquid Glass",
-    "descriptionLiquidGlass": "Gör fält och paneler frostade så att det bakom skiner igenom. Blir solitt igen med Minska transparens eller Öka kontrast.",
-    "bandCheap": "Lågt",
-    "bandAverage": "Medel",
-    "bandAbove": "Högt",
-    "bandTop": "Topp",
-    "widgetNoData": "Inga priser än",
-    "sectionAppearance": "Utseende",
-    "sectionNotifications": "Aviseringar",
-    "sectionPrivacy": "Integritet",
-    "sectionAbout": "Om",
-    "nowLabel": "Nu",
-    "privacyPolicy": "Integritetspolicy",
-    "privacyPolicyUnavailable": "Integritetspolicyn kunde inte laddas. Kontrollera anslutningen och försök igen.",
-    "analyticsTitle": "Vill du hjälpa till att förbättra PowerBill?",
-    "analyticsNoAccounts": "PowerBill har inga konton. Vi samlar aldrig in ditt namn, din e-postadress eller din plats.",
-    "analyticsWhat": "Om du tillåter det räknar vi vilka skärmar som öppnas och hur ofta, kopplat till en slumpmässig identifierare för den här installationen, aldrig till dig.",
-    "analyticsWhy": "Det visar oss vilka delar av appen som är värda att förbättra. Inget du gör här delas eller säljs, och du kan ändra dig i Inställningar när som helst.",
-    "analyticsAllow": "Tillåt",
-    "analyticsDecline": "Nej tack",
-    "termsOfService": "Användarvillkor",
-    "addWidget": "Widget på hemskärmen",
-    "addWidgetAction": "Lägg till",
-    "addWidgetIosSteps": "iOS låter inte en app lägga till sin egen widget. Tryck och håll på hemskärmen, tryck på Redigera, sedan Lägg till widget, och välj PowerBill.",
-    "gotIt": "Uppfattat",
-    "sectionSupport": "Support",
-    "@sectionSupport": {
-        "description": "Heading for the help-and-feedback group in Settings"
-    },
-    "rateApp": "Betygsätt PowerBill",
-    "@rateApp": {
-        "description": "Opens the store review prompt"
-    },
-    "reportProblem": "Rapportera ett problem",
-    "@reportProblem": {
-        "description": "Opens an email to the developer"
-    },
-    "reportEmailSubject": "PowerBill: problemrapport",
-    "@reportEmailSubject": {
-        "description": "Subject line of the report email"
-    },
-    "reportEmailBody": "Beskriv vad som hände, och vad du förväntade dig i stället.\n\n---\nRaderna nedan hjälper till att identifiera bygget. Behåll dem gärna.\n",
-    "@reportEmailBody": {
-        "description": "Body the report email is prefilled with, above the diagnostics"
-    },
-    "reportEmailUnavailable": "Ingen e-postapp är konfigurerad på den här enheten.",
-    "@reportEmailUnavailable": {
-        "description": "Shown when no mail client can be opened"
-    },
-    "discoverTitle": "Det här gör PowerBill",
-    "@discoverTitle": {
-        "description": "Title of the feature tour screen"
-    },
-    "discoverSubtitle": "Allt appen kan, samlat på ett ställe.",
-    "@discoverSubtitle": {
-        "description": "Subtitle of the feature tour screen"
-    },
-    "discoverEntry": "Funktioner",
-    "@discoverEntry": {
-        "description": "Settings row that opens the feature tour"
-    },
-    "discoverNowDetail": "Priset just nu, och om det är lågt, normalt eller högt för i dag.",
-    "@discoverNowDetail": {
-        "description": "Feature tour: dashboard"
-    },
-    "discoverForecastDetail": "Varje timme på dygnet som diagram, med hela listan under.",
-    "@discoverForecastDetail": {
-        "description": "Feature tour: day trend"
-    },
-    "discoverBestHoursDetail": "Billigaste passet för tvättmaskin, diskmaskin eller torktumlare, och vad det sparar.",
-    "@discoverBestHoursDetail": {
-        "description": "Feature tour: best hours"
-    },
-    "discoverCompareDetail": "Det reglerade priset mot spotmarknaden, sida vid sida.",
-    "@discoverCompareDetail": {
-        "description": "Feature tour: compare"
-    },
-    "discoverHistoryDetail": "Tidigare dagar och månader, så att du ser hur i dag står sig.",
-    "@discoverHistoryDetail": {
-        "description": "Feature tour: history"
-    },
-    "discoverNotificationsDetail": "Få veta när den billigaste timmen börjar, eller när priset stiger över snittet.",
-    "@discoverNotificationsDetail": {
-        "description": "Feature tour: notifications"
-    },
-    "discoverWidgetDetail": "Dagens pris på hemskärmen, utan att öppna appen.",
-    "@discoverWidgetDetail": {
-        "description": "Feature tour: home-screen widget"
-    },
-    "discoverColorVisionDetail": "Färgar om prisnivåerna för åtta sorters färgseende, och låter aldrig färgen ensam bära betydelsen.",
-    "@discoverColorVisionDetail": {
-        "description": "Feature tour: colour vision"
-    },
-    "discoverGlassDetail": "Frostade fält som låter priserna skina igenom, på iOS.",
-    "@discoverGlassDetail": {
-        "description": "Feature tour: liquid glass"
-    },
-    "discoverHapticsDetail": "Håll in priset för att känna dagens nivå knackad i morse.",
-    "@discoverHapticsDetail": {
-        "description": "Feature tour: haptic band cue"
-    },
-    "bandHapticHint": "Håll in för att känna nivån",
-    "@bandHapticHint": {
-        "description": "Accessibility hint on the dashboard price"
-    },
-    "bandHapticMorse": "{band} är {morse} i morse",
-    "@bandHapticMorse": {
-        "description": "Shown when the device cannot vibrate a custom pattern",
-        "placeholders": {
-            "band": {
-                "type": "String"
-            },
-            "morse": {
-                "type": "String"
-            }
-        }
-    },
-    "bandCheapLetter": "L",
-    "@bandCheapLetter": {
-        "description": "Single letter tapped out for a cheap hour. Use a letter that exists in Morse."
-    },
-    "bandAverageLetter": "M",
-    "@bandAverageLetter": {
-        "description": "Single letter tapped out for an average hour. Use a letter that exists in Morse."
-    },
-    "bandAboveLetter": "H",
-    "@bandAboveLetter": {
-        "description": "Single letter tapped out for an expensive hour. Use a letter that exists in Morse."
-    },
-    "a11yPriceNow": "Aktuellt pris {price}, {band} för i dag",
-    "@a11yPriceNow": {
-        "description": "Screen-reader label for the dashboard price",
-        "placeholders": {
-            "price": {
-                "type": "String"
-            },
-            "band": {
-                "type": "String"
-            }
-        }
-    },
-    "a11yBandCheap": "lågt",
-    "@a11yBandCheap": {
-        "description": "Price band, spoken"
-    },
-    "a11yBandAverage": "normalt",
-    "@a11yBandAverage": {
-        "description": "Price band, spoken"
-    },
-    "a11yBandAbove": "över snittet",
-    "@a11yBandAbove": {
-        "description": "Price band, spoken"
-    },
-    "a11yChart": "Diagram över dagens priser timme för timme. Svep genom listan nedanför för varje timme.",
-    "@a11yChart": {
-        "description": "Screen-reader label for the forecast chart"
-    },
-    "a11yRefresh": "Ladda om dagens priser",
-    "@a11yRefresh": {
-        "description": "Screen-reader label for the refresh button"
-    },
-    "bandHapticTitle": "Känn priset",
-    "@bandHapticTitle": {
-        "description": "Name of the haptic band cue in the feature tour"
-    },
-    "bandTopLetter": "T",
-    "@bandTopLetter": {
-        "description": "Single letter tapped out for the dearest hours. Use a letter that exists in Morse."
-    },
-    "a11yBandTop": "dygnets dyraste",
-    "@a11yBandTop": {
-        "description": "Price band, spoken"
-    },
-    "romania": "Rumänien",
-    "@romania": {
-        "description": "Country name for the Romanian locale"
-    },
-    "saudiArabia": "Saudiarabien",
-    "@saudiArabia": {
-        "description": "Country name for the Arabic locale"
-    },
-    "costRenderedWithTax": "{price} (inkl. moms)",
-    "@costRenderedWithTax": {
-        "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
-        "placeholders": {
-            "price": {
-                "type": "String"
-            }
-        }
-    },
-    "costRenderedNoTax": "{price} (exkl. moms)",
-    "@costRenderedNoTax": {
-        "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
-        "placeholders": {
-            "price": {
-                "type": "String"
-            }
-        }
-    },
-    "pricesExcludeTax": "Priserna visas exklusive moms.",
-    "@pricesExcludeTax": {
-        "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
-    },
-    "hapticTitle": "Känna priset?",
-    "@hapticTitle": {
-        "description": "Title of the first-run haptic cue sheet"
-    },
-    "hapticWhat": "Håll in priset på startskärmen så knackar PowerBill ut dagens nivå i morse, en enda bokstav, under en sekund.",
-    "@hapticWhat": {
-        "description": "What the haptic cue does"
-    },
-    "hapticWhy": "Nivån bärs annars av en färg, ett ord och en stapel, allt kräver ögon. Det här är samma sak genom känseln, att kolla i dörren.",
-    "@hapticWhy": {
-        "description": "Why it helps"
-    },
-    "hapticEnable": "Slå på",
-    "@hapticEnable": {
-        "description": "Enables the haptic cue"
-    },
-    "hapticSkip": "Inte nu",
-    "@hapticSkip": {
-        "description": "Leaves it off"
-    },
-    "hapticSetting": "Haptisk prissignal",
-    "@hapticSetting": {
-        "description": "Settings row label for the haptic cue"
+  "@@locale": "sv_SE",
+  "powerbill": "PowerBill",
+  "today": "{today}",
+  "@today": {
+    "description": "Current day",
+    "placeholders": {
+      "today": {
+        "type": "DateTime",
+        "format": "d/MM/yyyy",
+        "example": "11/10/2021",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
     }
+  },
+  "dayWithTime": "{today}",
+  "@dayWithTime": {
+    "description": "Current day",
+    "placeholders": {
+      "today": {
+        "type": "DateTime",
+        "format": "h:mm:ss a",
+        "example": "11/10/2021",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "costWithTax": "{cost} {currency} (inkl. moms)",
+  "@costWithTax": {
+    "description": "Cost of the item including tax",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "description": "The cost of the item in USD"
+      },
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "costWithTaxExempt": "{cost} {currency} (exkl. moms)",
+  "@costWithTaxExempt": {
+    "description": "Cost of the item excluding tax",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "description": "The cost of the item in USD"
+      },
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "from": "från {from} till {to}",
+  "@from": {
+    "description": "Time range",
+    "placeholders": {
+      "from": {
+        "type": "DateTime",
+        "format": "h:mm a",
+        "isCustomDateFormat": "true"
+      },
+      "to": {
+        "type": "DateTime",
+        "format": "h:mm a",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "zero": "0,0000 {currency}",
+  "@zero": {
+    "description": "Zero value with currency",
+    "placeholders": {
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "settings": "Inställningar",
+  "openSourceLicenses": "Licenser för öppen källkod",
+  "appNameAndVersion": "PowerBill v{version}",
+  "@appNameAndVersion": {
+    "description": "App name and version",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "description": "App version"
+      }
+    }
+  },
+  "authors": "© 2025 PowerBill. Med ensamrätt.",
+  "detailBrief": "PowerBill är ett kraftfullt verktyg för att följa och analysera din elförbrukning. Det visar dina förbrukningsmönster i detalj och hjälper dig att fatta välgrundade beslut.",
+  "language": "Språk",
+  "@language": {
+    "description": "The language message"
+  },
+  "ukrainian": "Ukraina",
+  "polish": "Polen",
+  "unitedKingdom": "Storbritannien",
+  "valencian": "Valencianska",
+  "catalan": "Katalanska",
+  "asturian": "Asturiska",
+  "basque": "Baskiska",
+  "galician": "Galiciska",
+  "usa": "USA",
+  "italy": "Italien",
+  "spain": "Spanien",
+  "germany": "Tyskland",
+  "france": "Frankrike",
+  "portugal": "Portugal",
+  "russia": "Ryssland",
+  "japan": "Japan",
+  "china": "Kina",
+  "korea": "Korea",
+  "india": "Indien",
+  "brazil": "Brasilien",
+  "mexico": "Mexiko",
+  "argentina": "Argentina",
+  "chile": "Chile",
+  "colombia": "Colombia",
+  "peru": "Peru",
+  "venezuela": "Venezuela",
+  "ecuador": "Ecuador",
+  "bolivia": "Bolivia",
+  "paraguay": "Paraguay",
+  "uruguay": "Uruguay",
+  "costaRica": "Costa Rica",
+  "panama": "Panama",
+  "nicaragua": "Nicaragua",
+  "honduras": "Honduras",
+  "elSalvador": "El Salvador",
+  "guatemala": "Guatemala",
+  "belize": "Belize",
+  "cuba": "Kuba",
+  "dominicanRepublic": "Dom. rep.",
+  "puertoRico": "P. Rico",
+  "haiti": "Haiti",
+  "jamaica": "Jamaica",
+  "bahamas": "Bahamas",
+  "barbados": "Barbados",
+  "trinidadAndTobago": "Tr. o. Tob.",
+  "guyana": "Guyana",
+  "suriname": "Surinam",
+  "sweden": "Sverige",
+  "norway": "Norge",
+  "denmark": "Danmark",
+  "finland": "Finland",
+  "iceland": "Island",
+  "turkey": "Turkiet",
+  "belgium": "Belgien",
+  "switzerland": "Schweiz",
+  "poland": "Polen",
+  "canada": "Kanada",
+  "thailand": "Thailand",
+  "vietnam": "Vietnam",
+  "southKorea": "Sydkorea",
+  "taiwan": "Taiwan",
+  "indonesia": "Indonesien",
+  "netherlands": "Nederländerna",
+  "changeLanguage": "Byt språk",
+  "selectLanguage": "Välj språk",
+  "theme": "Tema",
+  "changeTheme": "Byt tema",
+  "selectTheme": "Välj tema",
+  "font": "Typsnitt",
+  "changeFont": "Byt typsnitt",
+  "selectFont": "Välj typsnitt",
+  "colorBlindness": "Färgseende",
+  "selectColorBlindness": "Välj läge för färgblindhet",
+  "changeColorBlindness": "Byt läge för färgblindhet",
+  "color": "Färg",
+  "changeColor": "Byt färg",
+  "selectColor": "Välj färg",
+  "none": "Ingen",
+  "protanopia": "Protanopi",
+  "deuteranopia": "Deuteranopi",
+  "tritanopia": "Tritanopi",
+  "achromatopsia": "Akromatopsi",
+  "achromatomaly": "Akromatomali",
+  "tritanomaly": "Tritanomali",
+  "deuteranomaly": "Deuteranomali",
+  "protanomaly": "Protanomali",
+  "kansas": "Kansas",
+  "polar": "Polar",
+  "segoeUI": "Segoe UI",
+  "roboto": "Roboto",
+  "notificationsUnavailable": "Det gick inte att nå aviseringsinställningarna. Vi försöker igen nästa gång du öppnar den här skärmen.",
+  "peakTime": "Topptid",
+  "detailPeakTime": "Priset är högre än snittet.",
+  "gdpr": "GDPR",
+  "dataCollection": "Insamling och användning av data",
+  "accept": "Godkänn",
+  "decline": "Avböj",
+  "update": "Uppdatera",
+  "chartTime": "{time}",
+  "@chartTime": {
+    "description": "Time in chart",
+    "placeholders": {
+      "time": {
+        "type": "DateTime",
+        "format": "H:mm",
+        "example": "18:00",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "energyConsumptionForecast": "Prognos för elförbrukning",
+  "chronologicalPrice": "Pris per timme",
+  "history": "Historik",
+  "historySubtitle": "Bläddra bland tidigare dagar. Tryck på en för hela uppdelningen.",
+  "monthAverage": "Månadssnitt",
+  "cheapestDay": "Billigaste dagen",
+  "dearestDay": "Dyraste dagen",
+  "noHistoryForMonth": "Inga priser publicerade för den här månaden.",
+  "previousMonth": "Föregående månad",
+  "nextMonth": "Nästa månad",
+  "todayBadge": "I dag",
+  "cheaperLegend": "Billigare",
+  "dearerLegend": "Dyrare",
+  "bestHours": "Bästa timmarna",
+  "bestHoursSubtitle": "Billigaste tiden att köra den",
+  "compareSources": "Jämför",
+  "compareSourcesSubtitle": "Reglerat pris mot spotmarknaden",
+  "washingMachine": "Tvättmaskin",
+  "dishwasher": "Diskmaskin",
+  "tumbleDryer": "Torktumlare",
+  "waterHeater": "Varmvattenberedare",
+  "electricCar": "Elbil",
+  "recommendedSlot": "Starta {start}",
+  "@recommendedSlot": {
+    "description": "Recommended window start",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      }
+    }
+  },
+  "slotRange": "{start} till {end}",
+  "@slotRange": {
+    "description": "Window range",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "durationHours": "{hours} tim",
+  "@durationHours": {
+    "description": "Window length in hours",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "estimatedCost": "Cirka {cost} EUR",
+  "@estimatedCost": {
+    "description": "Estimated run cost",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "assumesPower": "Uppskattning, utifrån cirka {watts} W",
+  "@assumesPower": {
+    "description": "Power assumption behind the estimate",
+    "placeholders": {
+      "watts": {
+        "type": "String"
+      }
+    }
+  },
+  "savingVersusWorst": "Sparar cirka {amount} EUR jämfört med det dyraste passet",
+  "@savingVersusWorst": {
+    "description": "Saving against the worst window",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "otherGoodSlots": "Andra bra tider",
+  "tomorrowBadge": "I morgon",
+  "paidToUse": "Priset går under noll i det här passet",
+  "noWindowAvailable": "Det finns inte tillräckligt många publicerade timmar kvar i dag för det här. Testa ett kortare program, eller återkom när morgondagens priser kommit.",
+  "noPricesYet": "Inga priser sparade än. Anslut igen och uppdatera.",
+  "averagePriceLabel": "Snitt",
+  "cheapestLabel": "Billigast",
+  "dearestLabel": "Dyrast",
+  "intervalsPublished": "{count} intervall",
+  "@intervalsPublished": {
+    "description": "How many intervals a source published",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "regulatedTariff": "Reglerat",
+  "wholesaleMarket": "Spotmarknad",
+  "defaultSourceBadge": "Standard",
+  "noDataPublished": "Inget publicerat för den här dagen",
+  "compareExplainer": "Det reglerade priset (PVPC) är vad de flesta hushåll betalar. Spotmarknaden är vad producenterna får: den rör sig mer och kan gå under noll när solkraften producerar mycket.",
+  "retry": "Försök igen",
+  "badRequest": "Förfrågan var inte giltig.",
+  "somethingWentWrong": "Kunde inte nå pristjänsten.",
+  "cost": "{cost}",
+  "@cost": {
+    "description": "Decimal value",
+    "placeholders": {
+      "cost": {
+        "type": "double",
+        "format": "currency",
+        "optionalParameters": {
+          "decimalDigits": 2,
+          "name": "EUR",
+          "symbol": "€",
+          "customPattern": "¤#0.00"
+        }
+      }
+    }
+  },
+  "light": "Ljust",
+  "dark": "Mörkt",
+  "system": "System",
+  "liquidGlass": "Liquid Glass",
+  "descriptionLiquidGlass": "Gör fält och paneler frostade så att det bakom skiner igenom. Blir solitt igen med Minska transparens eller Öka kontrast.",
+  "bandCheap": "Lågt",
+  "bandAverage": "Medel",
+  "bandAbove": "Högt",
+  "bandTop": "Topp",
+  "widgetNoData": "Inga priser än",
+  "sectionAppearance": "Utseende",
+  "sectionNotifications": "Aviseringar",
+  "sectionPrivacy": "Integritet",
+  "sectionAbout": "Om",
+  "nowLabel": "Nu",
+  "privacyPolicy": "Integritetspolicy",
+  "privacyPolicyUnavailable": "Integritetspolicyn kunde inte laddas. Kontrollera anslutningen och försök igen.",
+  "analyticsTitle": "Vill du hjälpa till att förbättra PowerBill?",
+  "analyticsNoAccounts": "PowerBill har inga konton. Vi samlar aldrig in ditt namn, din e-postadress eller din plats.",
+  "analyticsWhat": "Om du tillåter det räknar vi vilka skärmar som öppnas och hur ofta, kopplat till en slumpmässig identifierare för den här installationen, aldrig till dig.",
+  "analyticsWhy": "Det visar oss vilka delar av appen som är värda att förbättra. Inget du gör här delas eller säljs, och du kan ändra dig i Inställningar när som helst.",
+  "analyticsAllow": "Tillåt",
+  "analyticsDecline": "Nej tack",
+  "termsOfService": "Användarvillkor",
+  "addWidget": "Widget på hemskärmen",
+  "addWidgetAction": "Lägg till",
+  "addWidgetIosSteps": "iOS låter inte en app lägga till sin egen widget. Tryck och håll på hemskärmen, tryck på Redigera, sedan Lägg till widget, och välj PowerBill.",
+  "gotIt": "Uppfattat",
+  "sectionSupport": "Support",
+  "@sectionSupport": {
+    "description": "Heading for the help-and-feedback group in Settings"
+  },
+  "rateApp": "Betygsätt PowerBill",
+  "@rateApp": {
+    "description": "Opens the store review prompt"
+  },
+  "reportProblem": "Rapportera ett problem",
+  "@reportProblem": {
+    "description": "Opens an email to the developer"
+  },
+  "reportEmailSubject": "PowerBill: problemrapport",
+  "@reportEmailSubject": {
+    "description": "Subject line of the report email"
+  },
+  "reportEmailBody": "Beskriv vad som hände, och vad du förväntade dig i stället.\n\n---\nRaderna nedan hjälper till att identifiera bygget. Behåll dem gärna.\n",
+  "@reportEmailBody": {
+    "description": "Body the report email is prefilled with, above the diagnostics"
+  },
+  "reportEmailUnavailable": "Ingen e-postapp är konfigurerad på den här enheten.",
+  "@reportEmailUnavailable": {
+    "description": "Shown when no mail client can be opened"
+  },
+  "discoverTitle": "Det här gör PowerBill",
+  "@discoverTitle": {
+    "description": "Title of the feature tour screen"
+  },
+  "discoverSubtitle": "Allt appen kan, samlat på ett ställe.",
+  "@discoverSubtitle": {
+    "description": "Subtitle of the feature tour screen"
+  },
+  "discoverEntry": "Funktioner",
+  "@discoverEntry": {
+    "description": "Settings row that opens the feature tour"
+  },
+  "discoverNowDetail": "Priset just nu, och om det är lågt, normalt eller högt för i dag.",
+  "@discoverNowDetail": {
+    "description": "Feature tour: dashboard"
+  },
+  "discoverForecastDetail": "Varje timme på dygnet som diagram, med hela listan under.",
+  "@discoverForecastDetail": {
+    "description": "Feature tour: day trend"
+  },
+  "discoverBestHoursDetail": "Billigaste passet för tvättmaskin, diskmaskin eller torktumlare, och vad det sparar.",
+  "@discoverBestHoursDetail": {
+    "description": "Feature tour: best hours"
+  },
+  "discoverCompareDetail": "Det reglerade priset mot spotmarknaden, sida vid sida.",
+  "@discoverCompareDetail": {
+    "description": "Feature tour: compare"
+  },
+  "discoverHistoryDetail": "Tidigare dagar och månader, så att du ser hur i dag står sig.",
+  "@discoverHistoryDetail": {
+    "description": "Feature tour: history"
+  },
+  "discoverNotificationsDetail": "Få veta när den billigaste timmen börjar, eller när priset stiger över snittet.",
+  "@discoverNotificationsDetail": {
+    "description": "Feature tour: notifications"
+  },
+  "discoverWidgetDetail": "Dagens pris på hemskärmen, utan att öppna appen.",
+  "@discoverWidgetDetail": {
+    "description": "Feature tour: home-screen widget"
+  },
+  "discoverColorVisionDetail": "Färgar om prisnivåerna för åtta sorters färgseende, och låter aldrig färgen ensam bära betydelsen.",
+  "@discoverColorVisionDetail": {
+    "description": "Feature tour: colour vision"
+  },
+  "discoverGlassDetail": "Frostade fält som låter priserna skina igenom, på iOS.",
+  "@discoverGlassDetail": {
+    "description": "Feature tour: liquid glass"
+  },
+  "discoverHapticsDetail": "Håll in priset för att känna dagens nivå knackad i morse.",
+  "@discoverHapticsDetail": {
+    "description": "Feature tour: haptic band cue"
+  },
+  "bandHapticHint": "Håll in för att känna nivån",
+  "@bandHapticHint": {
+    "description": "Accessibility hint on the dashboard price"
+  },
+  "bandHapticMorse": "{band} är {morse} i morse",
+  "@bandHapticMorse": {
+    "description": "Shown when the device cannot vibrate a custom pattern",
+    "placeholders": {
+      "band": {
+        "type": "String"
+      },
+      "morse": {
+        "type": "String"
+      }
+    }
+  },
+  "bandCheapLetter": "L",
+  "@bandCheapLetter": {
+    "description": "Single letter tapped out for a cheap hour. Use a letter that exists in Morse."
+  },
+  "bandAverageLetter": "M",
+  "@bandAverageLetter": {
+    "description": "Single letter tapped out for an average hour. Use a letter that exists in Morse."
+  },
+  "bandAboveLetter": "H",
+  "@bandAboveLetter": {
+    "description": "Single letter tapped out for an expensive hour. Use a letter that exists in Morse."
+  },
+  "a11yPriceNow": "Aktuellt pris {price}, {band} för i dag",
+  "@a11yPriceNow": {
+    "description": "Screen-reader label for the dashboard price",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "band": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yBandCheap": "lågt",
+  "@a11yBandCheap": {
+    "description": "Price band, spoken"
+  },
+  "a11yBandAverage": "normalt",
+  "@a11yBandAverage": {
+    "description": "Price band, spoken"
+  },
+  "a11yBandAbove": "över snittet",
+  "@a11yBandAbove": {
+    "description": "Price band, spoken"
+  },
+  "a11yChart": "Diagram över dagens priser timme för timme. Svep genom listan nedanför för varje timme.",
+  "@a11yChart": {
+    "description": "Screen-reader label for the forecast chart"
+  },
+  "a11yRefresh": "Ladda om dagens priser",
+  "@a11yRefresh": {
+    "description": "Screen-reader label for the refresh button"
+  },
+  "bandHapticTitle": "Känn priset",
+  "@bandHapticTitle": {
+    "description": "Name of the haptic band cue in the feature tour"
+  },
+  "bandTopLetter": "T",
+  "@bandTopLetter": {
+    "description": "Single letter tapped out for the dearest hours. Use a letter that exists in Morse."
+  },
+  "a11yBandTop": "dygnets dyraste",
+  "@a11yBandTop": {
+    "description": "Price band, spoken"
+  },
+  "romania": "Rumänien",
+  "@romania": {
+    "description": "Country name for the Romanian locale"
+  },
+  "saudiArabia": "Saudiarabien",
+  "@saudiArabia": {
+    "description": "Country name for the Arabic locale"
+  },
+  "costRenderedWithTax": "{price} (inkl. moms)",
+  "@costRenderedWithTax": {
+    "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "costRenderedNoTax": "{price} (exkl. moms)",
+  "@costRenderedNoTax": {
+    "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pricesExcludeTax": "Priserna visas exklusive moms.",
+  "@pricesExcludeTax": {
+    "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
+  },
+  "hapticTitle": "Känna priset?",
+  "@hapticTitle": {
+    "description": "Title of the first-run haptic cue sheet"
+  },
+  "hapticWhat": "Håll in priset på startskärmen så knackar PowerBill ut dagens nivå i morse, en enda bokstav, under en sekund.",
+  "@hapticWhat": {
+    "description": "What the haptic cue does"
+  },
+  "hapticWhy": "Nivån bärs annars av en färg, ett ord och en stapel, allt kräver ögon. Det här är samma sak genom känseln, att kolla i dörren.",
+  "@hapticWhy": {
+    "description": "Why it helps"
+  },
+  "hapticEnable": "Slå på",
+  "@hapticEnable": {
+    "description": "Enables the haptic cue"
+  },
+  "hapticSkip": "Inte nu",
+  "@hapticSkip": {
+    "description": "Leaves it off"
+  },
+  "hapticSetting": "Haptisk prissignal",
+  "@hapticSetting": {
+    "description": "Settings row label for the haptic cue"
+  },
+  "alertCheapestHourTitle": "Billigaste timmen",
+  "alertCheapestHourBody": "Dygnets billigaste timme börjar nu.",
+  "alertCheapestWindowTitle": "Bästa passet",
+  "alertCheapestWindowBody": "Bästa tiden för tvätt eller torktumlare börjar nu.",
+  "alertPriceSpikeTitle": "Priset stiger snart",
+  "alertPriceSpikeBody": "Priset stiger kraftigt under nästa timme."
 }

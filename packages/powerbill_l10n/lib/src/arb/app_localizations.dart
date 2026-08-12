@@ -1519,6 +1519,42 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Haptic price cue'**
   String get hapticSetting;
+
+  /// Notification title when the cheapest hour begins
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Cheapest hour'**
+  String get alertCheapestHourTitle;
+
+  /// Notification body when the cheapest hour begins
+  ///
+  /// In en_EN, this message translates to:
+  /// **'The cheapest hour of the day starts now.'**
+  String get alertCheapestHourBody;
+
+  /// Notification title when the cheapest multi-hour block begins
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Cheapest stretch'**
+  String get alertCheapestWindowTitle;
+
+  /// Notification body when the cheapest multi-hour block begins
+  ///
+  /// In en_EN, this message translates to:
+  /// **'The best block for a washing machine or dryer starts now.'**
+  String get alertCheapestWindowBody;
+
+  /// Notification title warning of a sharp price rise
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Price about to rise'**
+  String get alertPriceSpikeTitle;
+
+  /// Notification body warning of a sharp price rise
+  ///
+  /// In en_EN, this message translates to:
+  /// **'The price climbs sharply in the next hour.'**
+  String get alertPriceSpikeBody;
 }
 
 class _AppLocalizationsDelegate

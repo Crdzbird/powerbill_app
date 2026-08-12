@@ -1,504 +1,510 @@
 {
-    "@@locale": "ca_ES",
-    "powerbill": "PowerBill",
-    "today": "{today}",
-    "@today": {
-        "description": "Current day",
-        "placeholders": {
-            "today": {
-                "type": "DateTime",
-                "format": "d/MM/yyyy",
-                "example": "11/10/2021",
-                "description": "Based on the current date and time",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "dayWithTime": "{today}",
-    "@dayWithTime": {
-        "description": "Current day",
-        "placeholders": {
-            "today": {
-                "type": "DateTime",
-                "format": "H:mm:ss",
-                "example": "11/10/2021",
-                "description": "Based on the current date and time",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "costWithTax": "{cost} {currency} (amb IVA)",
-    "@costWithTax": {
-        "description": "Cost of the item including tax",
-        "placeholders": {
-            "cost": {
-                "type": "String",
-                "description": "The cost of the item in EUR"
-            },
-            "currency": {
-                "type": "String",
-                "description": "Currency symbol"
-            }
-        }
-    },
-    "costWithTaxExempt": "{cost} {currency} (sense IVA)",
-    "@costWithTaxExempt": {
-        "description": "Cost of the item excluding tax",
-        "placeholders": {
-            "cost": {
-                "type": "String",
-                "description": "The cost of the item in EUR"
-            },
-            "currency": {
-                "type": "String",
-                "description": "Currency symbol"
-            }
-        }
-    },
-    "from": "de {from} a {to}",
-    "@from": {
-        "description": "Time range",
-        "placeholders": {
-            "from": {
-                "type": "DateTime",
-                "format": "H:mm",
-                "isCustomDateFormat": "true"
-            },
-            "to": {
-                "type": "DateTime",
-                "format": "H:mm",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "zero": "0,0000 {currency}",
-    "@zero": {
-        "description": "Zero value with currency",
-        "placeholders": {
-            "currency": {
-                "type": "String",
-                "description": "Currency symbol"
-            }
-        }
-    },
-    "settings": "Configuració",
-    "openSourceLicenses": "Llicències de codi obert",
-    "appNameAndVersion": "PowerBill v{version}",
-    "@appNameAndVersion": {
-        "description": "App name and version",
-        "placeholders": {
-            "version": {
-                "type": "String",
-                "description": "App version"
-            }
-        }
-    },
-    "authors": "© 2025 PowerBill. Tots els drets reservats.",
-    "detailBrief": "PowerBill és una eina potent per gestionar i analitzar el consum d'energia. Proporciona informació detallada sobre els patrons de consum d'energia, ajudant-te a prendre decisions informades sobre el teu consum energètic.",
-    "language": "Idioma",
-    "@language": {
-        "description": "The language message"
-    },
-    "ukrainian": "Ucraïnès",
-    "polish": "Polonès",
-    "unitedKingdom": "Regne Unit",
-    "valencian": "Valencià",
-    "catalan": "Català",
-    "asturian": "Asturià",
-    "basque": "Basc",
-    "galician": "Gallec",
-    "usa": "EUA",
-    "italy": "Itàlia",
-    "spain": "Espanya",
-    "germany": "Alemanya",
-    "france": "França",
-    "portugal": "Portugal",
-    "russia": "Rússia",
-    "japan": "Japó",
-    "china": "Xina",
-    "korea": "Corea",
-    "india": "Índia",
-    "brazil": "Brasil",
-    "mexico": "Mèxic",
-    "argentina": "Argentina",
-    "chile": "Xile",
-    "colombia": "Colòmbia",
-    "peru": "Perú",
-    "venezuela": "Veneçuela",
-    "ecuador": "Equador",
-    "bolivia": "Bolívia",
-    "paraguay": "Paraguai",
-    "uruguay": "Uruguai",
-    "costaRica": "Costa Rica",
-    "panama": "Panamà",
-    "nicaragua": "Nicaragua",
-    "honduras": "Hondures",
-    "elSalvador": "El Salvador",
-    "guatemala": "Guatemala",
-    "belize": "Belize",
-    "cuba": "Cuba",
-    "dominicanRepublic": "Rep. Dom.",
-    "puertoRico": "P. Rico",
-    "haiti": "Haití",
-    "jamaica": "Jamaica",
-    "bahamas": "Bahames",
-    "barbados": "Barbados",
-    "trinidadAndTobago": "Tr. i Tob.",
-    "guyana": "Guyana",
-    "suriname": "Surinam",
-    "sweden": "Suècia",
-    "norway": "Noruega",
-    "denmark": "Dinamarca",
-    "finland": "Finlàndia",
-    "iceland": "Islàndia",
-    "turkey": "Turquia",
-    "belgium": "Bèlgica",
-    "switzerland": "Suïssa",
-    "poland": "Polònia",
-    "canada": "Canadà",
-    "thailand": "Tailàndia",
-    "vietnam": "Vietnam",
-    "southKorea": "Corea del Sud",
-    "taiwan": "Taiwan",
-    "indonesia": "Indonèsia",
-    "netherlands": "Països Baixos",
-    "changeLanguage": "Canviar idioma",
-    "selectLanguage": "Seleccionar idioma",
-    "theme": "Tema",
-    "changeTheme": "Canviar tema",
-    "selectTheme": "Seleccionar tema",
-    "font": "Font",
-    "changeFont": "Canviar font",
-    "selectFont": "Seleccionar font",
-    "colorBlindness": "Visió del color",
-    "selectColorBlindness": "Seleccionar mode daltonisme",
-    "changeColorBlindness": "Canviar mode daltonisme",
-    "color": "Color",
-    "changeColor": "Canviar color",
-    "selectColor": "Seleccionar color",
-    "none": "Cap",
-    "protanopia": "Protanòpia",
-    "deuteranopia": "Deuteranòpia",
-    "tritanopia": "Tritanòpia",
-    "achromatopsia": "Acromatòpsia",
-    "achromatomaly": "Acromatòpsia parcial",
-    "tritanomaly": "Tritanomalia",
-    "deuteranomaly": "Deuteranomalia",
-    "protanomaly": "Protanomalia",
-    "kansas": "Kansas",
-    "polar": "Polar",
-    "segoeUI": "Segoe UI",
-    "roboto": "Roboto",
-    "peakTime": "Hora punta",
-    "detailPeakTime": "El cost és més alt que el cost mitjà.",
-    "gdpr": "GDPR",
-    "dataCollection": "Recollida de dades",
-    "accept": "Acceptar",
-    "decline": "Rebutjar",
-    "update": "Actualitzar",
-    "chartTime": "{time}",
-    "@chartTime": {
-        "description": "Time in chart",
-        "placeholders": {
-            "time": {
-                "type": "DateTime",
-                "format": "H:mm",
-                "example": "18:00",
-                "description": "Based on the current date and time",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "energyConsumptionForecast": "Previsió de consum energètic",
-    "chronologicalPrice": "Preu cronològic",
-    "cost": "{cost}",
-    "@cost": {
-        "description": "Decimal value",
-        "placeholders": {
-            "cost": {
-                "type": "double",
-                "format": "currency",
-                "optionalParameters": {
-                    "decimalDigits": 2,
-                    "name": "EUR",
-                    "symbol": "€",
-                    "customPattern": "¤#0.00"
-                }
-            }
-        }
-    },
-    "light": "Clar",
-    "dark": "Fosc",
-    "system": "Sistema",
-    "notificationsUnavailable": "No s'ha pogut accedir a la configuració de notificacions. Es tornarà a intentar la propera vegada que obris aquesta pantalla.",
-    "history": "Historial",
-    "historySubtitle": "Consulta dies anteriors. Toca'n un per veure el desglossament complet.",
-    "monthAverage": "Mitjana del mes",
-    "cheapestDay": "Dia més barat",
-    "dearestDay": "Dia més car",
-    "noHistoryForMonth": "No hi ha preus publicats per a aquest mes.",
-    "previousMonth": "Mes anterior",
-    "nextMonth": "Mes següent",
-    "todayBadge": "Avui",
-    "cheaperLegend": "Més barat",
-    "dearerLegend": "Més car",
-    "bestHours": "Millors hores",
-    "bestHoursSubtitle": "El moment més barat per posar-ho",
-    "compareSources": "Compara",
-    "compareSourcesSubtitle": "Tarifa regulada contra mercat majorista",
-    "washingMachine": "Rentadora",
-    "dishwasher": "Rentaplats",
-    "tumbleDryer": "Assecadora",
-    "waterHeater": "Escalfador d'aigua",
-    "electricCar": "Cotxe elèctric",
-    "recommendedSlot": "Comença a les {start}",
-    "slotRange": "de {start} a {end}",
-    "durationHours": "{hours} h",
-    "estimatedCost": "Uns {cost} EUR",
-    "assumesPower": "Estimació, suposant uns {watts} W",
-    "savingVersusWorst": "Estalvia uns {amount} EUR respecte al tram més car",
-    "otherGoodSlots": "Altres bones hores",
-    "tomorrowBadge": "Demà",
-    "paidToUse": "El preu baixa de zero en aquest tram",
-    "noWindowAvailable": "No queden prou hores publicades avui per a això. Prova un programa més curt o torna quan arribin els preus de demà.",
-    "noPricesYet": "Encara no hi ha preus desats. Connecta't i actualitza.",
-    "averagePriceLabel": "Mitjana",
-    "cheapestLabel": "Més barat",
-    "dearestLabel": "Més car",
-    "intervalsPublished": "{count} intervals",
-    "regulatedTariff": "Regulada",
-    "wholesaleMarket": "Majorista",
-    "defaultSourceBadge": "Predeterminada",
-    "noDataPublished": "No hi ha dades publicades per a aquest dia",
-    "compareExplainer": "La tarifa regulada (PVPC) és la que paga la majoria de les llars. El mercat majorista és el que es paga als generadors: es mou més i pot baixar de zero quan hi ha molta producció solar.",
-    "retry": "Torna-ho a provar",
-    "badRequest": "La sol·licitud no era vàlida.",
-    "somethingWentWrong": "No s'ha pogut contactar amb el servei de preus.",
-    "liquidGlass": "Vidre líquid",
-    "descriptionLiquidGlass": "Esmerila les barres i els fulls perquè es vegi què hi ha al darrere. Torna a sòlid amb Redueix la transparència o Augmenta el contrast.",
-    "bandCheap": "Barat",
-    "bandAverage": "Mitjà",
-    "bandAbove": "Car",
-    "bandTop": "Punta",
-    "widgetNoData": "Encara sense preus",
-    "sectionAppearance": "Aparença",
-    "sectionNotifications": "Notificacions",
-    "sectionPrivacy": "Privacitat",
-    "sectionAbout": "Quant a",
-    "nowLabel": "Ara",
-    "privacyPolicy": "Política de privacitat",
-    "privacyPolicyUnavailable": "No s'ha pogut carregar la política de privacitat. Comprova la connexió i torna-ho a provar.",
-    "analyticsTitle": "Ens ajudes a millorar PowerBill?",
-    "analyticsNoAccounts": "PowerBill no té comptes. Mai no recollim el teu nom, el teu correu ni la teva ubicació.",
-    "analyticsWhat": "Si ho permets, comptem quines pantalles s'obren i amb quina freqüència, associat a un identificador aleatori d'aquesta instal·lació, mai a tu.",
-    "analyticsWhy": "Ens diu quines parts de l'app val la pena millorar. Res d'això es comparteix ni es ven, i pots canviar d'opinió a Configuració quan vulguis.",
-    "analyticsAllow": "Permet",
-    "analyticsDecline": "No, gràcies",
-    "termsOfService": "Termes del servei",
-    "addWidget": "Widget a la pantalla d'inici",
-    "addWidgetAction": "Afegeix",
-    "addWidgetIosSteps": "iOS no permet que una app afegeixi el seu propi widget. Mantén premuda la pantalla d'inici, toca Edita, després Afegeix widget i tria PowerBill.",
-    "gotIt": "Entesos",
-    "sectionSupport": "Assistència",
-    "@sectionSupport": {
-        "description": "Heading for the help-and-feedback group in Settings"
-    },
-    "rateApp": "Valora PowerBill",
-    "@rateApp": {
-        "description": "Opens the store review prompt"
-    },
-    "reportProblem": "Informa d'un problema",
-    "@reportProblem": {
-        "description": "Opens an email to the developer"
-    },
-    "reportEmailSubject": "PowerBill: informe de problema",
-    "@reportEmailSubject": {
-        "description": "Subject line of the report email"
-    },
-    "reportEmailBody": "Descriu què ha passat i què esperaves que passés.\n\n---\nLes línies de sota ajuden a identificar la versió. Si us plau, no les esborris.\n",
-    "@reportEmailBody": {
-        "description": "Body the report email is prefilled with, above the diagnostics"
-    },
-    "reportEmailUnavailable": "En aquest dispositiu no hi ha cap aplicació de correu configurada.",
-    "@reportEmailUnavailable": {
-        "description": "Shown when no mail client can be opened"
-    },
-    "discoverTitle": "Què fa PowerBill",
-    "@discoverTitle": {
-        "description": "Title of the feature tour screen"
-    },
-    "discoverSubtitle": "Tot el que sap fer l'aplicació, en un sol lloc.",
-    "@discoverSubtitle": {
-        "description": "Subtitle of the feature tour screen"
-    },
-    "discoverEntry": "Funcions",
-    "@discoverEntry": {
-        "description": "Settings row that opens the feature tour"
-    },
-    "discoverNowDetail": "El preu ara mateix, i si per avui és baix, mitjà o alt.",
-    "@discoverNowDetail": {
-        "description": "Feature tour: dashboard"
-    },
-    "discoverForecastDetail": "Cada hora del dia en un gràfic, amb la llista completa a sota.",
-    "@discoverForecastDetail": {
-        "description": "Feature tour: day trend"
-    },
-    "discoverBestHoursDetail": "La franja més barata per a la rentadora, el rentaplats o l'assecadora, i quant estalvies.",
-    "@discoverBestHoursDetail": {
-        "description": "Feature tour: best hours"
-    },
-    "discoverCompareDetail": "La tarifa regulada i el mercat majorista, l'una al costat de l'altre.",
-    "@discoverCompareDetail": {
-        "description": "Feature tour: compare"
-    },
-    "discoverHistoryDetail": "Dies i mesos passats, per veure com se situa el d'avui.",
-    "@discoverHistoryDetail": {
-        "description": "Feature tour: history"
-    },
-    "discoverNotificationsDetail": "Assabenta't quan comença l'hora més barata o quan el preu supera la mitjana.",
-    "@discoverNotificationsDetail": {
-        "description": "Feature tour: notifications"
-    },
-    "discoverWidgetDetail": "El preu d'avui a la pantalla d'inici, sense obrir l'aplicació.",
-    "@discoverWidgetDetail": {
-        "description": "Feature tour: home-screen widget"
-    },
-    "discoverColorVisionDetail": "Recolora les franges de preu per a vuit tipus de visió del color, i mai deixa que el color sol porti el significat.",
-    "@discoverColorVisionDetail": {
-        "description": "Feature tour: colour vision"
-    },
-    "discoverGlassDetail": "Barres translúcides que deixen veure els preus, a iOS.",
-    "@discoverGlassDetail": {
-        "description": "Feature tour: liquid glass"
-    },
-    "discoverHapticsDetail": "Mantén premut el preu per sentir la franja d'avui picada en codi Morse.",
-    "@discoverHapticsDetail": {
-        "description": "Feature tour: haptic band cue"
-    },
-    "bandHapticHint": "Mantén premut per sentir la franja",
-    "@bandHapticHint": {
-        "description": "Accessibility hint on the dashboard price"
-    },
-    "bandHapticMorse": "{band} és {morse} en Morse",
-    "@bandHapticMorse": {
-        "description": "Shown when the device cannot vibrate a custom pattern",
-        "placeholders": {
-            "band": {
-                "type": "String"
-            },
-            "morse": {
-                "type": "String"
-            }
-        }
-    },
-    "bandCheapLetter": "C",
-    "@bandCheapLetter": {
-        "description": "Single letter tapped out for a cheap hour. Use a letter that exists in Morse."
-    },
-    "bandAverageLetter": "A",
-    "@bandAverageLetter": {
-        "description": "Single letter tapped out for an average hour. Use a letter that exists in Morse."
-    },
-    "bandAboveLetter": "H",
-    "@bandAboveLetter": {
-        "description": "Single letter tapped out for an expensive hour. Use a letter that exists in Morse."
-    },
-    "a11yPriceNow": "Preu actual {price}, {band} per avui",
-    "@a11yPriceNow": {
-        "description": "Screen-reader label for the dashboard price",
-        "placeholders": {
-            "price": {
-                "type": "String"
-            },
-            "band": {
-                "type": "String"
-            }
-        }
-    },
-    "a11yBandCheap": "cheap",
-    "@a11yBandCheap": {
-        "description": "Price band, spoken"
-    },
-    "a11yBandAverage": "a la mitjana",
-    "@a11yBandAverage": {
-        "description": "Price band, spoken"
-    },
-    "a11yBandAbove": "per sobre de la mitjana",
-    "@a11yBandAbove": {
-        "description": "Price band, spoken"
-    },
-    "a11yChart": "Gràfic dels preus d'avui hora per hora. Recorre la llista de sota per a cada hora.",
-    "@a11yChart": {
-        "description": "Screen-reader label for the forecast chart"
-    },
-    "a11yRefresh": "Torna a carregar els preus d'avui",
-    "@a11yRefresh": {
-        "description": "Screen-reader label for the refresh button"
-    },
-    "bandHapticTitle": "Sent el preu",
-    "@bandHapticTitle": {
-        "description": "Name of the haptic band cue in the feature tour"
-    },
-    "bandTopLetter": "T",
-    "@bandTopLetter": {
-        "description": "Single letter tapped out for the dearest hours. Use a letter that exists in Morse."
-    },
-    "a11yBandTop": "el més car del dia",
-    "@a11yBandTop": {
-        "description": "Price band, spoken"
-    },
-    "romania": "Romania",
-    "@romania": {
-        "description": "Country name for the Romanian locale"
-    },
-    "saudiArabia": "Aràbia Saudita",
-    "@saudiArabia": {
-        "description": "Country name for the Arabic locale"
-    },
-    "costRenderedWithTax": "{price} (amb IVA)",
-    "@costRenderedWithTax": {
-        "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
-        "placeholders": {
-            "price": {
-                "type": "String"
-            }
-        }
-    },
-    "costRenderedNoTax": "{price} (sense IVA)",
-    "@costRenderedNoTax": {
-        "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
-        "placeholders": {
-            "price": {
-                "type": "String"
-            }
-        }
-    },
-    "pricesExcludeTax": "Els preus mostrats no inclouen impostos.",
-    "@pricesExcludeTax": {
-        "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
-    },
-    "hapticTitle": "Vols sentir el preu?",
-    "@hapticTitle": {
-        "description": "Title of the first-run haptic cue sheet"
-    },
-    "hapticWhat": "Mantén premut el preu a la pantalla principal i PowerBill marca el nivell d'avui en Morse: una sola lletra, menys d'un segon.",
-    "@hapticWhat": {
-        "description": "What the haptic cue does"
-    },
-    "hapticWhy": "El nivell es mostra amb un color, una paraula i una barra: tot demana mirar. Això és el mateix pel tacte, per comprovar-ho tot sortint per la porta.",
-    "@hapticWhy": {
-        "description": "Why it helps"
-    },
-    "hapticEnable": "Activa-ho",
-    "@hapticEnable": {
-        "description": "Enables the haptic cue"
-    },
-    "hapticSkip": "Ara no",
-    "@hapticSkip": {
-        "description": "Leaves it off"
-    },
-    "hapticSetting": "Avís hàptic del preu",
-    "@hapticSetting": {
-        "description": "Settings row label for the haptic cue"
+  "@@locale": "ca_ES",
+  "powerbill": "PowerBill",
+  "today": "{today}",
+  "@today": {
+    "description": "Current day",
+    "placeholders": {
+      "today": {
+        "type": "DateTime",
+        "format": "d/MM/yyyy",
+        "example": "11/10/2021",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
     }
+  },
+  "dayWithTime": "{today}",
+  "@dayWithTime": {
+    "description": "Current day",
+    "placeholders": {
+      "today": {
+        "type": "DateTime",
+        "format": "H:mm:ss",
+        "example": "11/10/2021",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "costWithTax": "{cost} {currency} (amb IVA)",
+  "@costWithTax": {
+    "description": "Cost of the item including tax",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "description": "The cost of the item in EUR"
+      },
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "costWithTaxExempt": "{cost} {currency} (sense IVA)",
+  "@costWithTaxExempt": {
+    "description": "Cost of the item excluding tax",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "description": "The cost of the item in EUR"
+      },
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "from": "de {from} a {to}",
+  "@from": {
+    "description": "Time range",
+    "placeholders": {
+      "from": {
+        "type": "DateTime",
+        "format": "H:mm",
+        "isCustomDateFormat": "true"
+      },
+      "to": {
+        "type": "DateTime",
+        "format": "H:mm",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "zero": "0,0000 {currency}",
+  "@zero": {
+    "description": "Zero value with currency",
+    "placeholders": {
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "settings": "Configuració",
+  "openSourceLicenses": "Llicències de codi obert",
+  "appNameAndVersion": "PowerBill v{version}",
+  "@appNameAndVersion": {
+    "description": "App name and version",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "description": "App version"
+      }
+    }
+  },
+  "authors": "© 2025 PowerBill. Tots els drets reservats.",
+  "detailBrief": "PowerBill és una eina potent per gestionar i analitzar el consum d'energia. Proporciona informació detallada sobre els patrons de consum d'energia, ajudant-te a prendre decisions informades sobre el teu consum energètic.",
+  "language": "Idioma",
+  "@language": {
+    "description": "The language message"
+  },
+  "ukrainian": "Ucraïnès",
+  "polish": "Polonès",
+  "unitedKingdom": "Regne Unit",
+  "valencian": "Valencià",
+  "catalan": "Català",
+  "asturian": "Asturià",
+  "basque": "Basc",
+  "galician": "Gallec",
+  "usa": "EUA",
+  "italy": "Itàlia",
+  "spain": "Espanya",
+  "germany": "Alemanya",
+  "france": "França",
+  "portugal": "Portugal",
+  "russia": "Rússia",
+  "japan": "Japó",
+  "china": "Xina",
+  "korea": "Corea",
+  "india": "Índia",
+  "brazil": "Brasil",
+  "mexico": "Mèxic",
+  "argentina": "Argentina",
+  "chile": "Xile",
+  "colombia": "Colòmbia",
+  "peru": "Perú",
+  "venezuela": "Veneçuela",
+  "ecuador": "Equador",
+  "bolivia": "Bolívia",
+  "paraguay": "Paraguai",
+  "uruguay": "Uruguai",
+  "costaRica": "Costa Rica",
+  "panama": "Panamà",
+  "nicaragua": "Nicaragua",
+  "honduras": "Hondures",
+  "elSalvador": "El Salvador",
+  "guatemala": "Guatemala",
+  "belize": "Belize",
+  "cuba": "Cuba",
+  "dominicanRepublic": "Rep. Dom.",
+  "puertoRico": "P. Rico",
+  "haiti": "Haití",
+  "jamaica": "Jamaica",
+  "bahamas": "Bahames",
+  "barbados": "Barbados",
+  "trinidadAndTobago": "Tr. i Tob.",
+  "guyana": "Guyana",
+  "suriname": "Surinam",
+  "sweden": "Suècia",
+  "norway": "Noruega",
+  "denmark": "Dinamarca",
+  "finland": "Finlàndia",
+  "iceland": "Islàndia",
+  "turkey": "Turquia",
+  "belgium": "Bèlgica",
+  "switzerland": "Suïssa",
+  "poland": "Polònia",
+  "canada": "Canadà",
+  "thailand": "Tailàndia",
+  "vietnam": "Vietnam",
+  "southKorea": "Corea del Sud",
+  "taiwan": "Taiwan",
+  "indonesia": "Indonèsia",
+  "netherlands": "Països Baixos",
+  "changeLanguage": "Canviar idioma",
+  "selectLanguage": "Seleccionar idioma",
+  "theme": "Tema",
+  "changeTheme": "Canviar tema",
+  "selectTheme": "Seleccionar tema",
+  "font": "Font",
+  "changeFont": "Canviar font",
+  "selectFont": "Seleccionar font",
+  "colorBlindness": "Visió del color",
+  "selectColorBlindness": "Seleccionar mode daltonisme",
+  "changeColorBlindness": "Canviar mode daltonisme",
+  "color": "Color",
+  "changeColor": "Canviar color",
+  "selectColor": "Seleccionar color",
+  "none": "Cap",
+  "protanopia": "Protanòpia",
+  "deuteranopia": "Deuteranòpia",
+  "tritanopia": "Tritanòpia",
+  "achromatopsia": "Acromatòpsia",
+  "achromatomaly": "Acromatòpsia parcial",
+  "tritanomaly": "Tritanomalia",
+  "deuteranomaly": "Deuteranomalia",
+  "protanomaly": "Protanomalia",
+  "kansas": "Kansas",
+  "polar": "Polar",
+  "segoeUI": "Segoe UI",
+  "roboto": "Roboto",
+  "peakTime": "Hora punta",
+  "detailPeakTime": "El cost és més alt que el cost mitjà.",
+  "gdpr": "GDPR",
+  "dataCollection": "Recollida de dades",
+  "accept": "Acceptar",
+  "decline": "Rebutjar",
+  "update": "Actualitzar",
+  "chartTime": "{time}",
+  "@chartTime": {
+    "description": "Time in chart",
+    "placeholders": {
+      "time": {
+        "type": "DateTime",
+        "format": "H:mm",
+        "example": "18:00",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "energyConsumptionForecast": "Previsió de consum energètic",
+  "chronologicalPrice": "Preu cronològic",
+  "cost": "{cost}",
+  "@cost": {
+    "description": "Decimal value",
+    "placeholders": {
+      "cost": {
+        "type": "double",
+        "format": "currency",
+        "optionalParameters": {
+          "decimalDigits": 2,
+          "name": "EUR",
+          "symbol": "€",
+          "customPattern": "¤#0.00"
+        }
+      }
+    }
+  },
+  "light": "Clar",
+  "dark": "Fosc",
+  "system": "Sistema",
+  "notificationsUnavailable": "No s'ha pogut accedir a la configuració de notificacions. Es tornarà a intentar la propera vegada que obris aquesta pantalla.",
+  "history": "Historial",
+  "historySubtitle": "Consulta dies anteriors. Toca'n un per veure el desglossament complet.",
+  "monthAverage": "Mitjana del mes",
+  "cheapestDay": "Dia més barat",
+  "dearestDay": "Dia més car",
+  "noHistoryForMonth": "No hi ha preus publicats per a aquest mes.",
+  "previousMonth": "Mes anterior",
+  "nextMonth": "Mes següent",
+  "todayBadge": "Avui",
+  "cheaperLegend": "Més barat",
+  "dearerLegend": "Més car",
+  "bestHours": "Millors hores",
+  "bestHoursSubtitle": "El moment més barat per posar-ho",
+  "compareSources": "Compara",
+  "compareSourcesSubtitle": "Tarifa regulada contra mercat majorista",
+  "washingMachine": "Rentadora",
+  "dishwasher": "Rentaplats",
+  "tumbleDryer": "Assecadora",
+  "waterHeater": "Escalfador d'aigua",
+  "electricCar": "Cotxe elèctric",
+  "recommendedSlot": "Comença a les {start}",
+  "slotRange": "de {start} a {end}",
+  "durationHours": "{hours} h",
+  "estimatedCost": "Uns {cost} EUR",
+  "assumesPower": "Estimació, suposant uns {watts} W",
+  "savingVersusWorst": "Estalvia uns {amount} EUR respecte al tram més car",
+  "otherGoodSlots": "Altres bones hores",
+  "tomorrowBadge": "Demà",
+  "paidToUse": "El preu baixa de zero en aquest tram",
+  "noWindowAvailable": "No queden prou hores publicades avui per a això. Prova un programa més curt o torna quan arribin els preus de demà.",
+  "noPricesYet": "Encara no hi ha preus desats. Connecta't i actualitza.",
+  "averagePriceLabel": "Mitjana",
+  "cheapestLabel": "Més barat",
+  "dearestLabel": "Més car",
+  "intervalsPublished": "{count} intervals",
+  "regulatedTariff": "Regulada",
+  "wholesaleMarket": "Majorista",
+  "defaultSourceBadge": "Predeterminada",
+  "noDataPublished": "No hi ha dades publicades per a aquest dia",
+  "compareExplainer": "La tarifa regulada (PVPC) és la que paga la majoria de les llars. El mercat majorista és el que es paga als generadors: es mou més i pot baixar de zero quan hi ha molta producció solar.",
+  "retry": "Torna-ho a provar",
+  "badRequest": "La sol·licitud no era vàlida.",
+  "somethingWentWrong": "No s'ha pogut contactar amb el servei de preus.",
+  "liquidGlass": "Vidre líquid",
+  "descriptionLiquidGlass": "Esmerila les barres i els fulls perquè es vegi què hi ha al darrere. Torna a sòlid amb Redueix la transparència o Augmenta el contrast.",
+  "bandCheap": "Barat",
+  "bandAverage": "Mitjà",
+  "bandAbove": "Car",
+  "bandTop": "Punta",
+  "widgetNoData": "Encara sense preus",
+  "sectionAppearance": "Aparença",
+  "sectionNotifications": "Notificacions",
+  "sectionPrivacy": "Privacitat",
+  "sectionAbout": "Quant a",
+  "nowLabel": "Ara",
+  "privacyPolicy": "Política de privacitat",
+  "privacyPolicyUnavailable": "No s'ha pogut carregar la política de privacitat. Comprova la connexió i torna-ho a provar.",
+  "analyticsTitle": "Ens ajudes a millorar PowerBill?",
+  "analyticsNoAccounts": "PowerBill no té comptes. Mai no recollim el teu nom, el teu correu ni la teva ubicació.",
+  "analyticsWhat": "Si ho permets, comptem quines pantalles s'obren i amb quina freqüència, associat a un identificador aleatori d'aquesta instal·lació, mai a tu.",
+  "analyticsWhy": "Ens diu quines parts de l'app val la pena millorar. Res d'això es comparteix ni es ven, i pots canviar d'opinió a Configuració quan vulguis.",
+  "analyticsAllow": "Permet",
+  "analyticsDecline": "No, gràcies",
+  "termsOfService": "Termes del servei",
+  "addWidget": "Widget a la pantalla d'inici",
+  "addWidgetAction": "Afegeix",
+  "addWidgetIosSteps": "iOS no permet que una app afegeixi el seu propi widget. Mantén premuda la pantalla d'inici, toca Edita, després Afegeix widget i tria PowerBill.",
+  "gotIt": "Entesos",
+  "sectionSupport": "Assistència",
+  "@sectionSupport": {
+    "description": "Heading for the help-and-feedback group in Settings"
+  },
+  "rateApp": "Valora PowerBill",
+  "@rateApp": {
+    "description": "Opens the store review prompt"
+  },
+  "reportProblem": "Informa d'un problema",
+  "@reportProblem": {
+    "description": "Opens an email to the developer"
+  },
+  "reportEmailSubject": "PowerBill: informe de problema",
+  "@reportEmailSubject": {
+    "description": "Subject line of the report email"
+  },
+  "reportEmailBody": "Descriu què ha passat i què esperaves que passés.\n\n---\nLes línies de sota ajuden a identificar la versió. Si us plau, no les esborris.\n",
+  "@reportEmailBody": {
+    "description": "Body the report email is prefilled with, above the diagnostics"
+  },
+  "reportEmailUnavailable": "En aquest dispositiu no hi ha cap aplicació de correu configurada.",
+  "@reportEmailUnavailable": {
+    "description": "Shown when no mail client can be opened"
+  },
+  "discoverTitle": "Què fa PowerBill",
+  "@discoverTitle": {
+    "description": "Title of the feature tour screen"
+  },
+  "discoverSubtitle": "Tot el que sap fer l'aplicació, en un sol lloc.",
+  "@discoverSubtitle": {
+    "description": "Subtitle of the feature tour screen"
+  },
+  "discoverEntry": "Funcions",
+  "@discoverEntry": {
+    "description": "Settings row that opens the feature tour"
+  },
+  "discoverNowDetail": "El preu ara mateix, i si per avui és baix, mitjà o alt.",
+  "@discoverNowDetail": {
+    "description": "Feature tour: dashboard"
+  },
+  "discoverForecastDetail": "Cada hora del dia en un gràfic, amb la llista completa a sota.",
+  "@discoverForecastDetail": {
+    "description": "Feature tour: day trend"
+  },
+  "discoverBestHoursDetail": "La franja més barata per a la rentadora, el rentaplats o l'assecadora, i quant estalvies.",
+  "@discoverBestHoursDetail": {
+    "description": "Feature tour: best hours"
+  },
+  "discoverCompareDetail": "La tarifa regulada i el mercat majorista, l'una al costat de l'altre.",
+  "@discoverCompareDetail": {
+    "description": "Feature tour: compare"
+  },
+  "discoverHistoryDetail": "Dies i mesos passats, per veure com se situa el d'avui.",
+  "@discoverHistoryDetail": {
+    "description": "Feature tour: history"
+  },
+  "discoverNotificationsDetail": "Assabenta't quan comença l'hora més barata o quan el preu supera la mitjana.",
+  "@discoverNotificationsDetail": {
+    "description": "Feature tour: notifications"
+  },
+  "discoverWidgetDetail": "El preu d'avui a la pantalla d'inici, sense obrir l'aplicació.",
+  "@discoverWidgetDetail": {
+    "description": "Feature tour: home-screen widget"
+  },
+  "discoverColorVisionDetail": "Recolora les franges de preu per a vuit tipus de visió del color, i mai deixa que el color sol porti el significat.",
+  "@discoverColorVisionDetail": {
+    "description": "Feature tour: colour vision"
+  },
+  "discoverGlassDetail": "Barres translúcides que deixen veure els preus, a iOS.",
+  "@discoverGlassDetail": {
+    "description": "Feature tour: liquid glass"
+  },
+  "discoverHapticsDetail": "Mantén premut el preu per sentir la franja d'avui picada en codi Morse.",
+  "@discoverHapticsDetail": {
+    "description": "Feature tour: haptic band cue"
+  },
+  "bandHapticHint": "Mantén premut per sentir la franja",
+  "@bandHapticHint": {
+    "description": "Accessibility hint on the dashboard price"
+  },
+  "bandHapticMorse": "{band} és {morse} en Morse",
+  "@bandHapticMorse": {
+    "description": "Shown when the device cannot vibrate a custom pattern",
+    "placeholders": {
+      "band": {
+        "type": "String"
+      },
+      "morse": {
+        "type": "String"
+      }
+    }
+  },
+  "bandCheapLetter": "C",
+  "@bandCheapLetter": {
+    "description": "Single letter tapped out for a cheap hour. Use a letter that exists in Morse."
+  },
+  "bandAverageLetter": "A",
+  "@bandAverageLetter": {
+    "description": "Single letter tapped out for an average hour. Use a letter that exists in Morse."
+  },
+  "bandAboveLetter": "H",
+  "@bandAboveLetter": {
+    "description": "Single letter tapped out for an expensive hour. Use a letter that exists in Morse."
+  },
+  "a11yPriceNow": "Preu actual {price}, {band} per avui",
+  "@a11yPriceNow": {
+    "description": "Screen-reader label for the dashboard price",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "band": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yBandCheap": "cheap",
+  "@a11yBandCheap": {
+    "description": "Price band, spoken"
+  },
+  "a11yBandAverage": "a la mitjana",
+  "@a11yBandAverage": {
+    "description": "Price band, spoken"
+  },
+  "a11yBandAbove": "per sobre de la mitjana",
+  "@a11yBandAbove": {
+    "description": "Price band, spoken"
+  },
+  "a11yChart": "Gràfic dels preus d'avui hora per hora. Recorre la llista de sota per a cada hora.",
+  "@a11yChart": {
+    "description": "Screen-reader label for the forecast chart"
+  },
+  "a11yRefresh": "Torna a carregar els preus d'avui",
+  "@a11yRefresh": {
+    "description": "Screen-reader label for the refresh button"
+  },
+  "bandHapticTitle": "Sent el preu",
+  "@bandHapticTitle": {
+    "description": "Name of the haptic band cue in the feature tour"
+  },
+  "bandTopLetter": "T",
+  "@bandTopLetter": {
+    "description": "Single letter tapped out for the dearest hours. Use a letter that exists in Morse."
+  },
+  "a11yBandTop": "el més car del dia",
+  "@a11yBandTop": {
+    "description": "Price band, spoken"
+  },
+  "romania": "Romania",
+  "@romania": {
+    "description": "Country name for the Romanian locale"
+  },
+  "saudiArabia": "Aràbia Saudita",
+  "@saudiArabia": {
+    "description": "Country name for the Arabic locale"
+  },
+  "costRenderedWithTax": "{price} (amb IVA)",
+  "@costRenderedWithTax": {
+    "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "costRenderedNoTax": "{price} (sense IVA)",
+  "@costRenderedNoTax": {
+    "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pricesExcludeTax": "Els preus mostrats no inclouen impostos.",
+  "@pricesExcludeTax": {
+    "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
+  },
+  "hapticTitle": "Vols sentir el preu?",
+  "@hapticTitle": {
+    "description": "Title of the first-run haptic cue sheet"
+  },
+  "hapticWhat": "Mantén premut el preu a la pantalla principal i PowerBill marca el nivell d'avui en Morse: una sola lletra, menys d'un segon.",
+  "@hapticWhat": {
+    "description": "What the haptic cue does"
+  },
+  "hapticWhy": "El nivell es mostra amb un color, una paraula i una barra: tot demana mirar. Això és el mateix pel tacte, per comprovar-ho tot sortint per la porta.",
+  "@hapticWhy": {
+    "description": "Why it helps"
+  },
+  "hapticEnable": "Activa-ho",
+  "@hapticEnable": {
+    "description": "Enables the haptic cue"
+  },
+  "hapticSkip": "Ara no",
+  "@hapticSkip": {
+    "description": "Leaves it off"
+  },
+  "hapticSetting": "Avís hàptic del preu",
+  "@hapticSetting": {
+    "description": "Settings row label for the haptic cue"
+  },
+  "alertCheapestHourTitle": "Hora més barata",
+  "alertCheapestHourBody": "Ara comença l'hora més barata del dia.",
+  "alertCheapestWindowTitle": "Millor franja",
+  "alertCheapestWindowBody": "Ara comença la millor franja per a la rentadora o l'assecadora.",
+  "alertPriceSpikeTitle": "El preu pujarà",
+  "alertPriceSpikeBody": "El preu puja amb força durant la propera hora."
 }

@@ -793,6 +793,25 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get hapticSetting => 'Тактильный сигнал цены';
+
+  @override
+  String get alertCheapestHourTitle => 'Самый дешёвый час';
+
+  @override
+  String get alertCheapestHourBody => 'Начинается самый дешёвый час дня.';
+
+  @override
+  String get alertCheapestWindowTitle => 'Лучший интервал';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'Начинается лучшее время для стирки или сушки.';
+
+  @override
+  String get alertPriceSpikeTitle => 'Цена скоро вырастет';
+
+  @override
+  String get alertPriceSpikeBody => 'В следующий час цена резко вырастет.';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -1584,4 +1603,23 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get hapticSetting => 'Тактильный сигнал цены';
+
+  @override
+  String get alertCheapestHourTitle => 'Самый дешёвый час';
+
+  @override
+  String get alertCheapestHourBody => 'Начинается самый дешёвый час дня.';
+
+  @override
+  String get alertCheapestWindowTitle => 'Лучший интервал';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'Начинается лучшее время для стирки или сушки.';
+
+  @override
+  String get alertPriceSpikeTitle => 'Цена скоро вырастет';
+
+  @override
+  String get alertPriceSpikeBody => 'В следующий час цена резко вырастет.';
 }

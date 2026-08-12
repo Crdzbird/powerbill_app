@@ -797,6 +797,27 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hapticSetting => 'Haptischer Preishinweis';
+
+  @override
+  String get alertCheapestHourTitle => 'Günstigste Stunde';
+
+  @override
+  String get alertCheapestHourBody =>
+      'Die günstigste Stunde des Tages beginnt jetzt.';
+
+  @override
+  String get alertCheapestWindowTitle => 'Bester Zeitraum';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'Der beste Zeitraum für Waschmaschine oder Trockner beginnt jetzt.';
+
+  @override
+  String get alertPriceSpikeTitle => 'Preis steigt gleich';
+
+  @override
+  String get alertPriceSpikeBody =>
+      'Der Preis steigt in der nächsten Stunde stark an.';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -1592,4 +1613,25 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get hapticSetting => 'Haptischer Preishinweis';
+
+  @override
+  String get alertCheapestHourTitle => 'Günstigste Stunde';
+
+  @override
+  String get alertCheapestHourBody =>
+      'Die günstigste Stunde des Tages beginnt jetzt.';
+
+  @override
+  String get alertCheapestWindowTitle => 'Bester Zeitraum';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'Der beste Zeitraum für Waschmaschine oder Trockner beginnt jetzt.';
+
+  @override
+  String get alertPriceSpikeTitle => 'Preis steigt gleich';
+
+  @override
+  String get alertPriceSpikeBody =>
+      'Der Preis steigt in der nächsten Stunde stark an.';
 }

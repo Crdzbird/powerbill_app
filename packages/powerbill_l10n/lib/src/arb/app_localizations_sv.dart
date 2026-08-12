@@ -797,6 +797,25 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get hapticSetting => 'Haptisk prissignal';
+
+  @override
+  String get alertCheapestHourTitle => 'Billigaste timmen';
+
+  @override
+  String get alertCheapestHourBody => 'Dygnets billigaste timme börjar nu.';
+
+  @override
+  String get alertCheapestWindowTitle => 'Bästa passet';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'Bästa tiden för tvätt eller torktumlare börjar nu.';
+
+  @override
+  String get alertPriceSpikeTitle => 'Priset stiger snart';
+
+  @override
+  String get alertPriceSpikeBody => 'Priset stiger kraftigt under nästa timme.';
 }
 
 /// The translations for Swedish, as used in Sweden (`sv_SE`).
@@ -1592,4 +1611,23 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String get hapticSetting => 'Haptisk prissignal';
+
+  @override
+  String get alertCheapestHourTitle => 'Billigaste timmen';
+
+  @override
+  String get alertCheapestHourBody => 'Dygnets billigaste timme börjar nu.';
+
+  @override
+  String get alertCheapestWindowTitle => 'Bästa passet';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'Bästa tiden för tvätt eller torktumlare börjar nu.';
+
+  @override
+  String get alertPriceSpikeTitle => 'Priset stiger snart';
+
+  @override
+  String get alertPriceSpikeBody => 'Priset stiger kraftigt under nästa timme.';
 }

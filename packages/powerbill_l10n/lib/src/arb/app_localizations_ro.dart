@@ -797,6 +797,25 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get hapticSetting => 'Semnal haptic pentru preț';
+
+  @override
+  String get alertCheapestHourTitle => 'Cea mai ieftină oră';
+
+  @override
+  String get alertCheapestHourBody => 'Începe acum cea mai ieftină oră din zi.';
+
+  @override
+  String get alertCheapestWindowTitle => 'Cel mai bun interval';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'Începe acum cel mai bun interval pentru mașina de spălat sau uscător.';
+
+  @override
+  String get alertPriceSpikeTitle => 'Prețul urcă în curând';
+
+  @override
+  String get alertPriceSpikeBody => 'Prețul crește puternic în ora următoare.';
 }
 
 /// The translations for Romanian Moldavian Moldovan, as used in Romania (`ro_RO`).
@@ -1592,4 +1611,23 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String get hapticSetting => 'Semnal haptic pentru preț';
+
+  @override
+  String get alertCheapestHourTitle => 'Cea mai ieftină oră';
+
+  @override
+  String get alertCheapestHourBody => 'Începe acum cea mai ieftină oră din zi.';
+
+  @override
+  String get alertCheapestWindowTitle => 'Cel mai bun interval';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'Începe acum cel mai bun interval pentru mașina de spălat sau uscător.';
+
+  @override
+  String get alertPriceSpikeTitle => 'Prețul urcă în curând';
+
+  @override
+  String get alertPriceSpikeBody => 'Prețul crește puternic în ora următoare.';
 }

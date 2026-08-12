@@ -799,6 +799,27 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hapticSetting => 'Aviso háptico del precio';
+
+  @override
+  String get alertCheapestHourTitle => 'Hora más barata';
+
+  @override
+  String get alertCheapestHourBody =>
+      'Empieza ahora la hora más barata del día.';
+
+  @override
+  String get alertCheapestWindowTitle => 'Mejor franja';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'Empieza ahora la mejor franja para la lavadora o la secadora.';
+
+  @override
+  String get alertPriceSpikeTitle => 'La luz va a subir';
+
+  @override
+  String get alertPriceSpikeBody =>
+      'El precio sube con fuerza en la próxima hora.';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -1596,6 +1617,27 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get hapticSetting => 'Aviso háptico del precio';
+
+  @override
+  String get alertCheapestHourTitle => 'Hora más barata';
+
+  @override
+  String get alertCheapestHourBody =>
+      'Empieza ahora la hora más barata del día.';
+
+  @override
+  String get alertCheapestWindowTitle => 'Mejor franja';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'Empieza ahora la mejor franja para la lavadora o la secadora.';
+
+  @override
+  String get alertPriceSpikeTitle => 'La luz va a subir';
+
+  @override
+  String get alertPriceSpikeBody =>
+      'El precio sube con fuerza en la próxima hora.';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -2393,4 +2435,25 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get hapticSetting => 'Aviso háptico del precio';
+
+  @override
+  String get alertCheapestHourTitle => 'Hora más barata';
+
+  @override
+  String get alertCheapestHourBody =>
+      'Empieza ahora la hora más barata del día.';
+
+  @override
+  String get alertCheapestWindowTitle => 'Mejor franja';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'Empieza ahora la mejor franja para la lavadora o la secadora.';
+
+  @override
+  String get alertPriceSpikeTitle => 'La luz va a subir';
+
+  @override
+  String get alertPriceSpikeBody =>
+      'El precio sube con fuerza en la próxima hora.';
 }

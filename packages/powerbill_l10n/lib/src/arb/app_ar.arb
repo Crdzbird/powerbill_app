@@ -1,563 +1,569 @@
 {
-    "@@locale": "ar",
-    "powerbill": "PowerBill",
-    "today": "{today}",
-    "@today": {
-        "description": "Current day",
-        "placeholders": {
-            "today": {
-                "type": "DateTime",
-                "format": "d/MM/yyyy",
-                "example": "11/10/2021",
-                "description": "Based on the current date and time",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "dayWithTime": "{today}",
-    "@dayWithTime": {
-        "description": "Current day",
-        "placeholders": {
-            "today": {
-                "type": "DateTime",
-                "format": "h:mm:ss a",
-                "example": "11/10/2021",
-                "description": "Based on the current date and time",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "costWithTax": "{cost} {currency} (شامل الضريبة)",
-    "@costWithTax": {
-        "description": "Cost of the item including tax",
-        "placeholders": {
-            "cost": {
-                "type": "String",
-                "description": "The cost of the item in USD"
-            },
-            "currency": {
-                "type": "String",
-                "description": "Currency symbol"
-            }
-        }
-    },
-    "costWithTaxExempt": "{cost} {currency} (بدون ضريبة)",
-    "@costWithTaxExempt": {
-        "description": "Cost of the item excluding tax",
-        "placeholders": {
-            "cost": {
-                "type": "String",
-                "description": "The cost of the item in USD"
-            },
-            "currency": {
-                "type": "String",
-                "description": "Currency symbol"
-            }
-        }
-    },
-    "from": "من {from} إلى {to}",
-    "@from": {
-        "description": "Time range",
-        "placeholders": {
-            "from": {
-                "type": "DateTime",
-                "format": "h:mm a",
-                "isCustomDateFormat": "true"
-            },
-            "to": {
-                "type": "DateTime",
-                "format": "h:mm a",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "zero": "0.0000 {currency}",
-    "@zero": {
-        "description": "Zero value with currency",
-        "placeholders": {
-            "currency": {
-                "type": "String",
-                "description": "Currency symbol"
-            }
-        }
-    },
-    "settings": "الإعدادات",
-    "openSourceLicenses": "تراخيص المصادر المفتوحة",
-    "appNameAndVersion": "PowerBill الإصدار {version}",
-    "@appNameAndVersion": {
-        "description": "App name and version",
-        "placeholders": {
-            "version": {
-                "type": "String",
-                "description": "App version"
-            }
-        }
-    },
-    "authors": "© 2025 PowerBill. جميع الحقوق محفوظة.",
-    "detailBrief": "‏PowerBill أداة قوية لمتابعة استهلاكك للكهرباء وتحليله. يعرض أنماط استهلاكك بالتفصيل ويساعدك على اتخاذ قرارات مدروسة.",
-    "language": "اللغة",
-    "@language": {
-        "description": "The language message"
-    },
-    "ukrainian": "أوكرانيا",
-    "polish": "بولندا",
-    "unitedKingdom": "المملكة المتحدة",
-    "valencian": "البلنسية",
-    "catalan": "الكتالونية",
-    "asturian": "الأسترية",
-    "basque": "الباسكية",
-    "galician": "الغاليسية",
-    "usa": "الولايات المتحدة",
-    "italy": "إيطاليا",
-    "spain": "إسبانيا",
-    "germany": "ألمانيا",
-    "france": "فرنسا",
-    "portugal": "البرتغال",
-    "russia": "روسيا",
-    "japan": "اليابان",
-    "china": "الصين",
-    "korea": "كوريا",
-    "india": "الهند",
-    "brazil": "البرازيل",
-    "mexico": "المكسيك",
-    "argentina": "الأرجنتين",
-    "chile": "تشيلي",
-    "colombia": "كولومبيا",
-    "peru": "بيرو",
-    "venezuela": "فنزويلا",
-    "ecuador": "الإكوادور",
-    "bolivia": "بوليفيا",
-    "paraguay": "باراغواي",
-    "uruguay": "أوروغواي",
-    "costaRica": "كوستاريكا",
-    "panama": "بنما",
-    "nicaragua": "نيكاراغوا",
-    "honduras": "هندوراس",
-    "elSalvador": "السلفادور",
-    "guatemala": "غواتيمالا",
-    "belize": "بليز",
-    "cuba": "كوبا",
-    "dominicanRepublic": "الدومينيكان",
-    "puertoRico": "بورتوريكو",
-    "haiti": "هايتي",
-    "jamaica": "جامايكا",
-    "bahamas": "الباهاما",
-    "barbados": "بربادوس",
-    "trinidadAndTobago": "ترينيداد وتوباغو",
-    "guyana": "غيانا",
-    "suriname": "سورينام",
-    "sweden": "السويد",
-    "norway": "النرويج",
-    "denmark": "الدنمارك",
-    "finland": "فنلندا",
-    "iceland": "آيسلندا",
-    "turkey": "تركيا",
-    "belgium": "بلجيكا",
-    "switzerland": "سويسرا",
-    "poland": "بولندا",
-    "canada": "كندا",
-    "thailand": "تايلاند",
-    "vietnam": "فيتنام",
-    "southKorea": "كوريا الجنوبية",
-    "taiwan": "تايوان",
-    "indonesia": "إندونيسيا",
-    "netherlands": "هولندا",
-    "changeLanguage": "تغيير اللغة",
-    "selectLanguage": "اختر اللغة",
-    "theme": "المظهر",
-    "changeTheme": "تغيير المظهر",
-    "selectTheme": "اختر المظهر",
-    "font": "الخط",
-    "changeFont": "تغيير الخط",
-    "selectFont": "اختر الخط",
-    "colorBlindness": "رؤية الألوان",
-    "selectColorBlindness": "اختر وضع عمى الألوان",
-    "changeColorBlindness": "تغيير وضع عمى الألوان",
-    "color": "اللون",
-    "changeColor": "تغيير اللون",
-    "selectColor": "اختر اللون",
-    "none": "بدون",
-    "protanopia": "عمى الأحمر",
-    "deuteranopia": "عمى الأخضر",
-    "tritanopia": "عمى الأزرق",
-    "achromatopsia": "انعدام رؤية الألوان",
-    "achromatomaly": "ضعف رؤية الألوان",
-    "tritanomaly": "ضعف الأزرق",
-    "deuteranomaly": "ضعف الأخضر",
-    "protanomaly": "ضعف الأحمر",
-    "kansas": "Kansas",
-    "polar": "Polar",
-    "segoeUI": "Segoe UI",
-    "roboto": "Roboto",
-    "notificationsUnavailable": "تعذّر الوصول إلى إعدادات الإشعارات. سنحاول مجددًا في المرة القادمة التي تفتح فيها هذه الشاشة.",
-    "peakTime": "ساعة الذروة",
-    "detailPeakTime": "السعر أعلى من المتوسط.",
-    "gdpr": "اللائحة العامة لحماية البيانات",
-    "dataCollection": "جمع البيانات واستخدامها",
-    "accept": "موافق",
-    "decline": "رفض",
-    "update": "تحديث",
-    "chartTime": "{time}",
-    "@chartTime": {
-        "description": "Time in chart",
-        "placeholders": {
-            "time": {
-                "type": "DateTime",
-                "format": "H:mm",
-                "example": "18:00",
-                "description": "Based on the current date and time",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "energyConsumptionForecast": "توقعات استهلاك الطاقة",
-    "chronologicalPrice": "السعر بحسب الساعة",
-    "history": "السجل",
-    "historySubtitle": "تصفّح الأيام السابقة. اضغط على يوم لعرض التفاصيل كاملة.",
-    "monthAverage": "متوسط الشهر",
-    "cheapestDay": "أرخص يوم",
-    "dearestDay": "أغلى يوم",
-    "noHistoryForMonth": "لا توجد أسعار منشورة لهذا الشهر.",
-    "previousMonth": "الشهر السابق",
-    "nextMonth": "الشهر التالي",
-    "todayBadge": "اليوم",
-    "cheaperLegend": "أرخص",
-    "dearerLegend": "أغلى",
-    "bestHours": "أفضل الساعات",
-    "bestHoursSubtitle": "أرخص وقت لتشغيله",
-    "compareSources": "مقارنة",
-    "compareSourcesSubtitle": "التعرفة المنظّمة مقابل سوق الجملة",
-    "washingMachine": "غسالة الملابس",
-    "dishwasher": "غسالة الصحون",
-    "tumbleDryer": "مجفف الملابس",
-    "waterHeater": "سخان المياه",
-    "electricCar": "سيارة كهربائية",
-    "recommendedSlot": "ابدأ في {start}",
-    "@recommendedSlot": {
-        "description": "Recommended window start",
-        "placeholders": {
-            "start": {
-                "type": "String"
-            }
-        }
-    },
-    "slotRange": "من {start} إلى {end}",
-    "@slotRange": {
-        "description": "Window range",
-        "placeholders": {
-            "start": {
-                "type": "String"
-            },
-            "end": {
-                "type": "String"
-            }
-        }
-    },
-    "durationHours": "{hours} ساعة",
-    "@durationHours": {
-        "description": "Window length in hours",
-        "placeholders": {
-            "hours": {
-                "type": "String"
-            }
-        }
-    },
-    "estimatedCost": "نحو {cost} يورو",
-    "@estimatedCost": {
-        "description": "Estimated run cost",
-        "placeholders": {
-            "cost": {
-                "type": "String"
-            }
-        }
-    },
-    "assumesPower": "تقدير، بافتراض نحو {watts} واط",
-    "@assumesPower": {
-        "description": "Power assumption behind the estimate",
-        "placeholders": {
-            "watts": {
-                "type": "String"
-            }
-        }
-    },
-    "savingVersusWorst": "يوفّر نحو {amount} يورو مقارنة بأغلى فترة",
-    "@savingVersusWorst": {
-        "description": "Saving against the worst window",
-        "placeholders": {
-            "amount": {
-                "type": "String"
-            }
-        }
-    },
-    "otherGoodSlots": "فترات جيدة أخرى",
-    "tomorrowBadge": "غدًا",
-    "paidToUse": "ينزل السعر تحت الصفر في هذه الفترة",
-    "noWindowAvailable": "لم تعد هناك ساعات منشورة كافية اليوم لهذا البرنامج. جرّب دورة أقصر، أو عُد عند صدور أسعار الغد.",
-    "noPricesYet": "لا توجد أسعار محفوظة بعد. أعد الاتصال ثم حدّث.",
-    "averagePriceLabel": "المتوسط",
-    "cheapestLabel": "الأرخص",
-    "dearestLabel": "الأغلى",
-    "intervalsPublished": "{count} فترة",
-    "@intervalsPublished": {
-        "description": "How many intervals a source published",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "regulatedTariff": "منظّمة",
-    "wholesaleMarket": "الجملة",
-    "defaultSourceBadge": "الافتراضي",
-    "noDataPublished": "لا يوجد شيء منشور لهذا اليوم",
-    "compareExplainer": "التعرفة المنظّمة (PVPC) هي ما تدفعه معظم المنازل. أما سوق الجملة فهو ما يتقاضاه المنتجون: يتحرك أكثر وقد ينزل تحت الصفر عندما يرتفع إنتاج الطاقة الشمسية.",
-    "retry": "حاول مجددًا",
-    "badRequest": "الطلب غير صالح.",
-    "somethingWentWrong": "تعذّر الوصول إلى خدمة الأسعار.",
-    "cost": "{cost}",
-    "@cost": {
-        "description": "Decimal value",
-        "placeholders": {
-            "cost": {
-                "type": "double",
-                "format": "currency",
-                "optionalParameters": {
-                    "decimalDigits": 2,
-                    "name": "EUR",
-                    "symbol": "€",
-                    "customPattern": "¤#0.00"
-                }
-            }
-        }
-    },
-    "light": "فاتح",
-    "dark": "داكن",
-    "system": "النظام",
-    "liquidGlass": "Liquid Glass",
-    "descriptionLiquidGlass": "يجعل الأشرطة واللوحات ضبابية بحيث يظهر ما خلفها. يعود صلبًا مع تقليل الشفافية أو زيادة التباين.",
-    "bandCheap": "منخفض",
-    "bandAverage": "متوسط",
-    "bandAbove": "مرتفع",
-    "bandTop": "ذروة",
-    "widgetNoData": "لا أسعار بعد",
-    "sectionAppearance": "المظهر",
-    "sectionNotifications": "الإشعارات",
-    "sectionPrivacy": "الخصوصية",
-    "sectionAbout": "حول",
-    "nowLabel": "الآن",
-    "privacyPolicy": "سياسة الخصوصية",
-    "privacyPolicyUnavailable": "تعذّر تحميل سياسة الخصوصية. تحقّق من الاتصال ثم حاول مجددًا.",
-    "analyticsTitle": "هل تساعدنا في تحسين PowerBill؟",
-    "analyticsNoAccounts": "‏PowerBill بلا حسابات. لا نجمع أبدًا اسمك أو بريدك الإلكتروني أو موقعك.",
-    "analyticsWhat": "إذا سمحت بذلك، فإننا نحصي الشاشات التي تُفتح وعدد مرات فتحها، مرتبطة بمعرّف عشوائي لهذا التثبيت، ولا ترتبط بك أبدًا.",
-    "analyticsWhy": "هذا يوضح لنا أي أجزاء التطبيق تستحق التحسين. لا شيء مما تفعله هنا يُشارك أو يُباع، ويمكنك تغيير رأيك في الإعدادات في أي وقت.",
-    "analyticsAllow": "أسمح",
-    "analyticsDecline": "لا، شكرًا",
-    "termsOfService": "شروط الخدمة",
-    "addWidget": "أداة الشاشة الرئيسية",
-    "addWidgetAction": "إضافة",
-    "addWidgetIosSteps": "لا يسمح iOS للتطبيق بإضافة أداته بنفسه. اضغط مطولًا على الشاشة الرئيسية، ثم اضغط تحرير، ثم إضافة أداة، واختر PowerBill.",
-    "gotIt": "فهمت",
-    "sectionSupport": "الدعم",
-    "@sectionSupport": {
-        "description": "Heading for the help-and-feedback group in Settings"
-    },
-    "rateApp": "قيّم PowerBill",
-    "@rateApp": {
-        "description": "Opens the store review prompt"
-    },
-    "reportProblem": "الإبلاغ عن مشكلة",
-    "@reportProblem": {
-        "description": "Opens an email to the developer"
-    },
-    "reportEmailSubject": "PowerBill: بلاغ عن مشكلة",
-    "@reportEmailSubject": {
-        "description": "Subject line of the report email"
-    },
-    "reportEmailBody": "صف ما حدث، وما الذي كنت تتوقعه بدلًا منه.\n\n---\nالأسطر أدناه تساعد على تحديد الإصدار. من فضلك أبقِها كما هي.\n",
-    "@reportEmailBody": {
-        "description": "Body the report email is prefilled with, above the diagnostics"
-    },
-    "reportEmailUnavailable": "لا يوجد تطبيق بريد مُعد على هذا الجهاز.",
-    "@reportEmailUnavailable": {
-        "description": "Shown when no mail client can be opened"
-    },
-    "discoverTitle": "ماذا يفعل PowerBill",
-    "@discoverTitle": {
-        "description": "Title of the feature tour screen"
-    },
-    "discoverSubtitle": "كل ما يستطيع التطبيق فعله، في مكان واحد.",
-    "@discoverSubtitle": {
-        "description": "Subtitle of the feature tour screen"
-    },
-    "discoverEntry": "الميزات",
-    "@discoverEntry": {
-        "description": "Settings row that opens the feature tour"
-    },
-    "discoverNowDetail": "السعر في هذه اللحظة، وهل هو منخفض أم متوسط أم مرتفع بالنسبة لليوم.",
-    "@discoverNowDetail": {
-        "description": "Feature tour: dashboard"
-    },
-    "discoverForecastDetail": "كل ساعة من اليوم في رسم بياني، مع القائمة الكاملة أسفله.",
-    "@discoverForecastDetail": {
-        "description": "Feature tour: day trend"
-    },
-    "discoverBestHoursDetail": "أرخص فترة لتشغيل الغسالة أو غسالة الصحون أو المجفف، وكم توفّر.",
-    "@discoverBestHoursDetail": {
-        "description": "Feature tour: best hours"
-    },
-    "discoverCompareDetail": "التعرفة المنظّمة مقابل سوق الجملة، جنبًا إلى جنب.",
-    "@discoverCompareDetail": {
-        "description": "Feature tour: compare"
-    },
-    "discoverHistoryDetail": "الأيام والأشهر السابقة، لترى موقع اليوم منها.",
-    "@discoverHistoryDetail": {
-        "description": "Feature tour: history"
-    },
-    "discoverNotificationsDetail": "اعرف متى تبدأ أرخص ساعة، أو متى يتجاوز السعر المتوسط.",
-    "@discoverNotificationsDetail": {
-        "description": "Feature tour: notifications"
-    },
-    "discoverWidgetDetail": "سعر اليوم على شاشتك الرئيسية، دون فتح التطبيق.",
-    "@discoverWidgetDetail": {
-        "description": "Feature tour: home-screen widget"
-    },
-    "discoverColorVisionDetail": "يعيد تلوين مستويات السعر لثمانية أنواع من رؤية الألوان، ولا يترك اللون وحده يحمل المعنى أبدًا.",
-    "@discoverColorVisionDetail": {
-        "description": "Feature tour: colour vision"
-    },
-    "discoverGlassDetail": "أشرطة ضبابية تُظهر الأسعار من خلفها، على iOS.",
-    "@discoverGlassDetail": {
-        "description": "Feature tour: liquid glass"
-    },
-    "discoverHapticsDetail": "اضغط مطولًا على السعر لتشعر بمستوى اليوم مطروقًا بشيفرة مورس.",
-    "@discoverHapticsDetail": {
-        "description": "Feature tour: haptic band cue"
-    },
-    "bandHapticHint": "اضغط مطولًا لتشعر بالمستوى",
-    "@bandHapticHint": {
-        "description": "Accessibility hint on the dashboard price"
-    },
-    "bandHapticMorse": "‏{band} هو {morse} بشيفرة مورس",
-    "@bandHapticMorse": {
-        "description": "Shown when the device cannot vibrate a custom pattern",
-        "placeholders": {
-            "band": {
-                "type": "String"
-            },
-            "morse": {
-                "type": "String"
-            }
-        }
-    },
-    "bandCheapLetter": "C",
-    "@bandCheapLetter": {
-        "description": "Single letter tapped out for a cheap hour. Use a letter that exists in Morse."
-    },
-    "bandAverageLetter": "A",
-    "@bandAverageLetter": {
-        "description": "Single letter tapped out for an average hour. Use a letter that exists in Morse."
-    },
-    "bandAboveLetter": "H",
-    "@bandAboveLetter": {
-        "description": "Single letter tapped out for an expensive hour. Use a letter that exists in Morse."
-    },
-    "a11yPriceNow": "السعر الحالي {price}، {band} لليوم",
-    "@a11yPriceNow": {
-        "description": "Screen-reader label for the dashboard price",
-        "placeholders": {
-            "price": {
-                "type": "String"
-            },
-            "band": {
-                "type": "String"
-            }
-        }
-    },
-    "a11yBandCheap": "منخفض",
-    "@a11yBandCheap": {
-        "description": "Price band, spoken"
-    },
-    "a11yBandAverage": "متوسط",
-    "@a11yBandAverage": {
-        "description": "Price band, spoken"
-    },
-    "a11yBandAbove": "أعلى من المتوسط",
-    "@a11yBandAbove": {
-        "description": "Price band, spoken"
-    },
-    "a11yChart": "رسم بياني لأسعار اليوم ساعة بساعة. مرّر في القائمة أدناه لكل ساعة.",
-    "@a11yChart": {
-        "description": "Screen-reader label for the forecast chart"
-    },
-    "a11yRefresh": "إعادة تحميل أسعار اليوم",
-    "@a11yRefresh": {
-        "description": "Screen-reader label for the refresh button"
-    },
-    "bandHapticTitle": "اشعر بالسعر",
-    "@bandHapticTitle": {
-        "description": "Name of the haptic band cue in the feature tour"
-    },
-    "bandTopLetter": "T",
-    "@bandTopLetter": {
-        "description": "Single letter tapped out for the dearest hours. Use a letter that exists in Morse."
-    },
-    "a11yBandTop": "الأغلى في اليوم",
-    "@a11yBandTop": {
-        "description": "Price band, spoken"
-    },
-    "romania": "رومانيا",
-    "@romania": {
-        "description": "Country name for the Romanian locale"
-    },
-    "saudiArabia": "السعودية",
-    "@saudiArabia": {
-        "description": "Country name for the Arabic locale"
-    },
-    "costRenderedWithTax": "{price} (شامل الضريبة)",
-    "@costRenderedWithTax": {
-        "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
-        "placeholders": {
-            "price": {
-                "type": "String"
-            }
-        }
-    },
-    "costRenderedNoTax": "{price} (بدون ضريبة)",
-    "@costRenderedNoTax": {
-        "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
-        "placeholders": {
-            "price": {
-                "type": "String"
-            }
-        }
-    },
-    "pricesExcludeTax": "الأسعار المعروضة بدون ضريبة.",
-    "@pricesExcludeTax": {
-        "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
-    },
-    "hapticTitle": "هل تريد الشعور بالسعر؟",
-    "@hapticTitle": {
-        "description": "Title of the first-run haptic cue sheet"
-    },
-    "hapticWhat": "اضغط مطولًا على السعر في الشاشة الرئيسية وسيطرق PowerBill مستوى اليوم بشيفرة مورس: حرف واحد، في أقل من ثانية.",
-    "@hapticWhat": {
-        "description": "What the haptic cue does"
-    },
-    "hapticWhy": "المستوى تحمله عادةً ألوان وكلمة وشريط، وكلها تحتاج النظر. هذه المعلومة نفسها عبر اللمس، يمكنك التحقق منها وأنت خارج من الباب.",
-    "@hapticWhy": {
-        "description": "Why it helps"
-    },
-    "hapticEnable": "تفعيل",
-    "@hapticEnable": {
-        "description": "Enables the haptic cue"
-    },
-    "hapticSkip": "ليس الآن",
-    "@hapticSkip": {
-        "description": "Leaves it off"
-    },
-    "hapticSetting": "تنبيه لمسي للسعر",
-    "@hapticSetting": {
-        "description": "Settings row label for the haptic cue"
+  "@@locale": "ar",
+  "powerbill": "PowerBill",
+  "today": "{today}",
+  "@today": {
+    "description": "Current day",
+    "placeholders": {
+      "today": {
+        "type": "DateTime",
+        "format": "d/MM/yyyy",
+        "example": "11/10/2021",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
     }
+  },
+  "dayWithTime": "{today}",
+  "@dayWithTime": {
+    "description": "Current day",
+    "placeholders": {
+      "today": {
+        "type": "DateTime",
+        "format": "h:mm:ss a",
+        "example": "11/10/2021",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "costWithTax": "{cost} {currency} (شامل الضريبة)",
+  "@costWithTax": {
+    "description": "Cost of the item including tax",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "description": "The cost of the item in USD"
+      },
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "costWithTaxExempt": "{cost} {currency} (بدون ضريبة)",
+  "@costWithTaxExempt": {
+    "description": "Cost of the item excluding tax",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "description": "The cost of the item in USD"
+      },
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "from": "من {from} إلى {to}",
+  "@from": {
+    "description": "Time range",
+    "placeholders": {
+      "from": {
+        "type": "DateTime",
+        "format": "h:mm a",
+        "isCustomDateFormat": "true"
+      },
+      "to": {
+        "type": "DateTime",
+        "format": "h:mm a",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "zero": "0.0000 {currency}",
+  "@zero": {
+    "description": "Zero value with currency",
+    "placeholders": {
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "settings": "الإعدادات",
+  "openSourceLicenses": "تراخيص المصادر المفتوحة",
+  "appNameAndVersion": "PowerBill الإصدار {version}",
+  "@appNameAndVersion": {
+    "description": "App name and version",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "description": "App version"
+      }
+    }
+  },
+  "authors": "© 2025 PowerBill. جميع الحقوق محفوظة.",
+  "detailBrief": "‏PowerBill أداة قوية لمتابعة استهلاكك للكهرباء وتحليله. يعرض أنماط استهلاكك بالتفصيل ويساعدك على اتخاذ قرارات مدروسة.",
+  "language": "اللغة",
+  "@language": {
+    "description": "The language message"
+  },
+  "ukrainian": "أوكرانيا",
+  "polish": "بولندا",
+  "unitedKingdom": "المملكة المتحدة",
+  "valencian": "البلنسية",
+  "catalan": "الكتالونية",
+  "asturian": "الأسترية",
+  "basque": "الباسكية",
+  "galician": "الغاليسية",
+  "usa": "الولايات المتحدة",
+  "italy": "إيطاليا",
+  "spain": "إسبانيا",
+  "germany": "ألمانيا",
+  "france": "فرنسا",
+  "portugal": "البرتغال",
+  "russia": "روسيا",
+  "japan": "اليابان",
+  "china": "الصين",
+  "korea": "كوريا",
+  "india": "الهند",
+  "brazil": "البرازيل",
+  "mexico": "المكسيك",
+  "argentina": "الأرجنتين",
+  "chile": "تشيلي",
+  "colombia": "كولومبيا",
+  "peru": "بيرو",
+  "venezuela": "فنزويلا",
+  "ecuador": "الإكوادور",
+  "bolivia": "بوليفيا",
+  "paraguay": "باراغواي",
+  "uruguay": "أوروغواي",
+  "costaRica": "كوستاريكا",
+  "panama": "بنما",
+  "nicaragua": "نيكاراغوا",
+  "honduras": "هندوراس",
+  "elSalvador": "السلفادور",
+  "guatemala": "غواتيمالا",
+  "belize": "بليز",
+  "cuba": "كوبا",
+  "dominicanRepublic": "الدومينيكان",
+  "puertoRico": "بورتوريكو",
+  "haiti": "هايتي",
+  "jamaica": "جامايكا",
+  "bahamas": "الباهاما",
+  "barbados": "بربادوس",
+  "trinidadAndTobago": "ترينيداد وتوباغو",
+  "guyana": "غيانا",
+  "suriname": "سورينام",
+  "sweden": "السويد",
+  "norway": "النرويج",
+  "denmark": "الدنمارك",
+  "finland": "فنلندا",
+  "iceland": "آيسلندا",
+  "turkey": "تركيا",
+  "belgium": "بلجيكا",
+  "switzerland": "سويسرا",
+  "poland": "بولندا",
+  "canada": "كندا",
+  "thailand": "تايلاند",
+  "vietnam": "فيتنام",
+  "southKorea": "كوريا الجنوبية",
+  "taiwan": "تايوان",
+  "indonesia": "إندونيسيا",
+  "netherlands": "هولندا",
+  "changeLanguage": "تغيير اللغة",
+  "selectLanguage": "اختر اللغة",
+  "theme": "المظهر",
+  "changeTheme": "تغيير المظهر",
+  "selectTheme": "اختر المظهر",
+  "font": "الخط",
+  "changeFont": "تغيير الخط",
+  "selectFont": "اختر الخط",
+  "colorBlindness": "رؤية الألوان",
+  "selectColorBlindness": "اختر وضع عمى الألوان",
+  "changeColorBlindness": "تغيير وضع عمى الألوان",
+  "color": "اللون",
+  "changeColor": "تغيير اللون",
+  "selectColor": "اختر اللون",
+  "none": "بدون",
+  "protanopia": "عمى الأحمر",
+  "deuteranopia": "عمى الأخضر",
+  "tritanopia": "عمى الأزرق",
+  "achromatopsia": "انعدام رؤية الألوان",
+  "achromatomaly": "ضعف رؤية الألوان",
+  "tritanomaly": "ضعف الأزرق",
+  "deuteranomaly": "ضعف الأخضر",
+  "protanomaly": "ضعف الأحمر",
+  "kansas": "Kansas",
+  "polar": "Polar",
+  "segoeUI": "Segoe UI",
+  "roboto": "Roboto",
+  "notificationsUnavailable": "تعذّر الوصول إلى إعدادات الإشعارات. سنحاول مجددًا في المرة القادمة التي تفتح فيها هذه الشاشة.",
+  "peakTime": "ساعة الذروة",
+  "detailPeakTime": "السعر أعلى من المتوسط.",
+  "gdpr": "اللائحة العامة لحماية البيانات",
+  "dataCollection": "جمع البيانات واستخدامها",
+  "accept": "موافق",
+  "decline": "رفض",
+  "update": "تحديث",
+  "chartTime": "{time}",
+  "@chartTime": {
+    "description": "Time in chart",
+    "placeholders": {
+      "time": {
+        "type": "DateTime",
+        "format": "H:mm",
+        "example": "18:00",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "energyConsumptionForecast": "توقعات استهلاك الطاقة",
+  "chronologicalPrice": "السعر بحسب الساعة",
+  "history": "السجل",
+  "historySubtitle": "تصفّح الأيام السابقة. اضغط على يوم لعرض التفاصيل كاملة.",
+  "monthAverage": "متوسط الشهر",
+  "cheapestDay": "أرخص يوم",
+  "dearestDay": "أغلى يوم",
+  "noHistoryForMonth": "لا توجد أسعار منشورة لهذا الشهر.",
+  "previousMonth": "الشهر السابق",
+  "nextMonth": "الشهر التالي",
+  "todayBadge": "اليوم",
+  "cheaperLegend": "أرخص",
+  "dearerLegend": "أغلى",
+  "bestHours": "أفضل الساعات",
+  "bestHoursSubtitle": "أرخص وقت لتشغيله",
+  "compareSources": "مقارنة",
+  "compareSourcesSubtitle": "التعرفة المنظّمة مقابل سوق الجملة",
+  "washingMachine": "غسالة الملابس",
+  "dishwasher": "غسالة الصحون",
+  "tumbleDryer": "مجفف الملابس",
+  "waterHeater": "سخان المياه",
+  "electricCar": "سيارة كهربائية",
+  "recommendedSlot": "ابدأ في {start}",
+  "@recommendedSlot": {
+    "description": "Recommended window start",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      }
+    }
+  },
+  "slotRange": "من {start} إلى {end}",
+  "@slotRange": {
+    "description": "Window range",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "durationHours": "{hours} ساعة",
+  "@durationHours": {
+    "description": "Window length in hours",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "estimatedCost": "نحو {cost} يورو",
+  "@estimatedCost": {
+    "description": "Estimated run cost",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "assumesPower": "تقدير، بافتراض نحو {watts} واط",
+  "@assumesPower": {
+    "description": "Power assumption behind the estimate",
+    "placeholders": {
+      "watts": {
+        "type": "String"
+      }
+    }
+  },
+  "savingVersusWorst": "يوفّر نحو {amount} يورو مقارنة بأغلى فترة",
+  "@savingVersusWorst": {
+    "description": "Saving against the worst window",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "otherGoodSlots": "فترات جيدة أخرى",
+  "tomorrowBadge": "غدًا",
+  "paidToUse": "ينزل السعر تحت الصفر في هذه الفترة",
+  "noWindowAvailable": "لم تعد هناك ساعات منشورة كافية اليوم لهذا البرنامج. جرّب دورة أقصر، أو عُد عند صدور أسعار الغد.",
+  "noPricesYet": "لا توجد أسعار محفوظة بعد. أعد الاتصال ثم حدّث.",
+  "averagePriceLabel": "المتوسط",
+  "cheapestLabel": "الأرخص",
+  "dearestLabel": "الأغلى",
+  "intervalsPublished": "{count} فترة",
+  "@intervalsPublished": {
+    "description": "How many intervals a source published",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "regulatedTariff": "منظّمة",
+  "wholesaleMarket": "الجملة",
+  "defaultSourceBadge": "الافتراضي",
+  "noDataPublished": "لا يوجد شيء منشور لهذا اليوم",
+  "compareExplainer": "التعرفة المنظّمة (PVPC) هي ما تدفعه معظم المنازل. أما سوق الجملة فهو ما يتقاضاه المنتجون: يتحرك أكثر وقد ينزل تحت الصفر عندما يرتفع إنتاج الطاقة الشمسية.",
+  "retry": "حاول مجددًا",
+  "badRequest": "الطلب غير صالح.",
+  "somethingWentWrong": "تعذّر الوصول إلى خدمة الأسعار.",
+  "cost": "{cost}",
+  "@cost": {
+    "description": "Decimal value",
+    "placeholders": {
+      "cost": {
+        "type": "double",
+        "format": "currency",
+        "optionalParameters": {
+          "decimalDigits": 2,
+          "name": "EUR",
+          "symbol": "€",
+          "customPattern": "¤#0.00"
+        }
+      }
+    }
+  },
+  "light": "فاتح",
+  "dark": "داكن",
+  "system": "النظام",
+  "liquidGlass": "Liquid Glass",
+  "descriptionLiquidGlass": "يجعل الأشرطة واللوحات ضبابية بحيث يظهر ما خلفها. يعود صلبًا مع تقليل الشفافية أو زيادة التباين.",
+  "bandCheap": "منخفض",
+  "bandAverage": "متوسط",
+  "bandAbove": "مرتفع",
+  "bandTop": "ذروة",
+  "widgetNoData": "لا أسعار بعد",
+  "sectionAppearance": "المظهر",
+  "sectionNotifications": "الإشعارات",
+  "sectionPrivacy": "الخصوصية",
+  "sectionAbout": "حول",
+  "nowLabel": "الآن",
+  "privacyPolicy": "سياسة الخصوصية",
+  "privacyPolicyUnavailable": "تعذّر تحميل سياسة الخصوصية. تحقّق من الاتصال ثم حاول مجددًا.",
+  "analyticsTitle": "هل تساعدنا في تحسين PowerBill؟",
+  "analyticsNoAccounts": "‏PowerBill بلا حسابات. لا نجمع أبدًا اسمك أو بريدك الإلكتروني أو موقعك.",
+  "analyticsWhat": "إذا سمحت بذلك، فإننا نحصي الشاشات التي تُفتح وعدد مرات فتحها، مرتبطة بمعرّف عشوائي لهذا التثبيت، ولا ترتبط بك أبدًا.",
+  "analyticsWhy": "هذا يوضح لنا أي أجزاء التطبيق تستحق التحسين. لا شيء مما تفعله هنا يُشارك أو يُباع، ويمكنك تغيير رأيك في الإعدادات في أي وقت.",
+  "analyticsAllow": "أسمح",
+  "analyticsDecline": "لا، شكرًا",
+  "termsOfService": "شروط الخدمة",
+  "addWidget": "أداة الشاشة الرئيسية",
+  "addWidgetAction": "إضافة",
+  "addWidgetIosSteps": "لا يسمح iOS للتطبيق بإضافة أداته بنفسه. اضغط مطولًا على الشاشة الرئيسية، ثم اضغط تحرير، ثم إضافة أداة، واختر PowerBill.",
+  "gotIt": "فهمت",
+  "sectionSupport": "الدعم",
+  "@sectionSupport": {
+    "description": "Heading for the help-and-feedback group in Settings"
+  },
+  "rateApp": "قيّم PowerBill",
+  "@rateApp": {
+    "description": "Opens the store review prompt"
+  },
+  "reportProblem": "الإبلاغ عن مشكلة",
+  "@reportProblem": {
+    "description": "Opens an email to the developer"
+  },
+  "reportEmailSubject": "PowerBill: بلاغ عن مشكلة",
+  "@reportEmailSubject": {
+    "description": "Subject line of the report email"
+  },
+  "reportEmailBody": "صف ما حدث، وما الذي كنت تتوقعه بدلًا منه.\n\n---\nالأسطر أدناه تساعد على تحديد الإصدار. من فضلك أبقِها كما هي.\n",
+  "@reportEmailBody": {
+    "description": "Body the report email is prefilled with, above the diagnostics"
+  },
+  "reportEmailUnavailable": "لا يوجد تطبيق بريد مُعد على هذا الجهاز.",
+  "@reportEmailUnavailable": {
+    "description": "Shown when no mail client can be opened"
+  },
+  "discoverTitle": "ماذا يفعل PowerBill",
+  "@discoverTitle": {
+    "description": "Title of the feature tour screen"
+  },
+  "discoverSubtitle": "كل ما يستطيع التطبيق فعله، في مكان واحد.",
+  "@discoverSubtitle": {
+    "description": "Subtitle of the feature tour screen"
+  },
+  "discoverEntry": "الميزات",
+  "@discoverEntry": {
+    "description": "Settings row that opens the feature tour"
+  },
+  "discoverNowDetail": "السعر في هذه اللحظة، وهل هو منخفض أم متوسط أم مرتفع بالنسبة لليوم.",
+  "@discoverNowDetail": {
+    "description": "Feature tour: dashboard"
+  },
+  "discoverForecastDetail": "كل ساعة من اليوم في رسم بياني، مع القائمة الكاملة أسفله.",
+  "@discoverForecastDetail": {
+    "description": "Feature tour: day trend"
+  },
+  "discoverBestHoursDetail": "أرخص فترة لتشغيل الغسالة أو غسالة الصحون أو المجفف، وكم توفّر.",
+  "@discoverBestHoursDetail": {
+    "description": "Feature tour: best hours"
+  },
+  "discoverCompareDetail": "التعرفة المنظّمة مقابل سوق الجملة، جنبًا إلى جنب.",
+  "@discoverCompareDetail": {
+    "description": "Feature tour: compare"
+  },
+  "discoverHistoryDetail": "الأيام والأشهر السابقة، لترى موقع اليوم منها.",
+  "@discoverHistoryDetail": {
+    "description": "Feature tour: history"
+  },
+  "discoverNotificationsDetail": "اعرف متى تبدأ أرخص ساعة، أو متى يتجاوز السعر المتوسط.",
+  "@discoverNotificationsDetail": {
+    "description": "Feature tour: notifications"
+  },
+  "discoverWidgetDetail": "سعر اليوم على شاشتك الرئيسية، دون فتح التطبيق.",
+  "@discoverWidgetDetail": {
+    "description": "Feature tour: home-screen widget"
+  },
+  "discoverColorVisionDetail": "يعيد تلوين مستويات السعر لثمانية أنواع من رؤية الألوان، ولا يترك اللون وحده يحمل المعنى أبدًا.",
+  "@discoverColorVisionDetail": {
+    "description": "Feature tour: colour vision"
+  },
+  "discoverGlassDetail": "أشرطة ضبابية تُظهر الأسعار من خلفها، على iOS.",
+  "@discoverGlassDetail": {
+    "description": "Feature tour: liquid glass"
+  },
+  "discoverHapticsDetail": "اضغط مطولًا على السعر لتشعر بمستوى اليوم مطروقًا بشيفرة مورس.",
+  "@discoverHapticsDetail": {
+    "description": "Feature tour: haptic band cue"
+  },
+  "bandHapticHint": "اضغط مطولًا لتشعر بالمستوى",
+  "@bandHapticHint": {
+    "description": "Accessibility hint on the dashboard price"
+  },
+  "bandHapticMorse": "‏{band} هو {morse} بشيفرة مورس",
+  "@bandHapticMorse": {
+    "description": "Shown when the device cannot vibrate a custom pattern",
+    "placeholders": {
+      "band": {
+        "type": "String"
+      },
+      "morse": {
+        "type": "String"
+      }
+    }
+  },
+  "bandCheapLetter": "C",
+  "@bandCheapLetter": {
+    "description": "Single letter tapped out for a cheap hour. Use a letter that exists in Morse."
+  },
+  "bandAverageLetter": "A",
+  "@bandAverageLetter": {
+    "description": "Single letter tapped out for an average hour. Use a letter that exists in Morse."
+  },
+  "bandAboveLetter": "H",
+  "@bandAboveLetter": {
+    "description": "Single letter tapped out for an expensive hour. Use a letter that exists in Morse."
+  },
+  "a11yPriceNow": "السعر الحالي {price}، {band} لليوم",
+  "@a11yPriceNow": {
+    "description": "Screen-reader label for the dashboard price",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "band": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yBandCheap": "منخفض",
+  "@a11yBandCheap": {
+    "description": "Price band, spoken"
+  },
+  "a11yBandAverage": "متوسط",
+  "@a11yBandAverage": {
+    "description": "Price band, spoken"
+  },
+  "a11yBandAbove": "أعلى من المتوسط",
+  "@a11yBandAbove": {
+    "description": "Price band, spoken"
+  },
+  "a11yChart": "رسم بياني لأسعار اليوم ساعة بساعة. مرّر في القائمة أدناه لكل ساعة.",
+  "@a11yChart": {
+    "description": "Screen-reader label for the forecast chart"
+  },
+  "a11yRefresh": "إعادة تحميل أسعار اليوم",
+  "@a11yRefresh": {
+    "description": "Screen-reader label for the refresh button"
+  },
+  "bandHapticTitle": "اشعر بالسعر",
+  "@bandHapticTitle": {
+    "description": "Name of the haptic band cue in the feature tour"
+  },
+  "bandTopLetter": "T",
+  "@bandTopLetter": {
+    "description": "Single letter tapped out for the dearest hours. Use a letter that exists in Morse."
+  },
+  "a11yBandTop": "الأغلى في اليوم",
+  "@a11yBandTop": {
+    "description": "Price band, spoken"
+  },
+  "romania": "رومانيا",
+  "@romania": {
+    "description": "Country name for the Romanian locale"
+  },
+  "saudiArabia": "السعودية",
+  "@saudiArabia": {
+    "description": "Country name for the Arabic locale"
+  },
+  "costRenderedWithTax": "{price} (شامل الضريبة)",
+  "@costRenderedWithTax": {
+    "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "costRenderedNoTax": "{price} (بدون ضريبة)",
+  "@costRenderedNoTax": {
+    "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pricesExcludeTax": "الأسعار المعروضة بدون ضريبة.",
+  "@pricesExcludeTax": {
+    "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
+  },
+  "hapticTitle": "هل تريد الشعور بالسعر؟",
+  "@hapticTitle": {
+    "description": "Title of the first-run haptic cue sheet"
+  },
+  "hapticWhat": "اضغط مطولًا على السعر في الشاشة الرئيسية وسيطرق PowerBill مستوى اليوم بشيفرة مورس: حرف واحد، في أقل من ثانية.",
+  "@hapticWhat": {
+    "description": "What the haptic cue does"
+  },
+  "hapticWhy": "المستوى تحمله عادةً ألوان وكلمة وشريط، وكلها تحتاج النظر. هذه المعلومة نفسها عبر اللمس، يمكنك التحقق منها وأنت خارج من الباب.",
+  "@hapticWhy": {
+    "description": "Why it helps"
+  },
+  "hapticEnable": "تفعيل",
+  "@hapticEnable": {
+    "description": "Enables the haptic cue"
+  },
+  "hapticSkip": "ليس الآن",
+  "@hapticSkip": {
+    "description": "Leaves it off"
+  },
+  "hapticSetting": "تنبيه لمسي للسعر",
+  "@hapticSetting": {
+    "description": "Settings row label for the haptic cue"
+  },
+  "alertCheapestHourTitle": "أرخص ساعة",
+  "alertCheapestHourBody": "تبدأ الآن أرخص ساعة في اليوم.",
+  "alertCheapestWindowTitle": "أفضل فترة",
+  "alertCheapestWindowBody": "تبدأ الآن أفضل فترة لتشغيل الغسالة أو المجفف.",
+  "alertPriceSpikeTitle": "السعر سيرتفع",
+  "alertPriceSpikeBody": "يرتفع السعر بشدة في الساعة القادمة."
 }

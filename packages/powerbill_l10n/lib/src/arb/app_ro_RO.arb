@@ -1,563 +1,569 @@
 {
-    "@@locale": "ro_RO",
-    "powerbill": "PowerBill",
-    "today": "{today}",
-    "@today": {
-        "description": "Current day",
-        "placeholders": {
-            "today": {
-                "type": "DateTime",
-                "format": "d/MM/yyyy",
-                "example": "11/10/2021",
-                "description": "Based on the current date and time",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "dayWithTime": "{today}",
-    "@dayWithTime": {
-        "description": "Current day",
-        "placeholders": {
-            "today": {
-                "type": "DateTime",
-                "format": "h:mm:ss a",
-                "example": "11/10/2021",
-                "description": "Based on the current date and time",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "costWithTax": "{cost} {currency} (cu TVA)",
-    "@costWithTax": {
-        "description": "Cost of the item including tax",
-        "placeholders": {
-            "cost": {
-                "type": "String",
-                "description": "The cost of the item in USD"
-            },
-            "currency": {
-                "type": "String",
-                "description": "Currency symbol"
-            }
-        }
-    },
-    "costWithTaxExempt": "{cost} {currency} (fără TVA)",
-    "@costWithTaxExempt": {
-        "description": "Cost of the item excluding tax",
-        "placeholders": {
-            "cost": {
-                "type": "String",
-                "description": "The cost of the item in USD"
-            },
-            "currency": {
-                "type": "String",
-                "description": "Currency symbol"
-            }
-        }
-    },
-    "from": "de la {from} la {to}",
-    "@from": {
-        "description": "Time range",
-        "placeholders": {
-            "from": {
-                "type": "DateTime",
-                "format": "h:mm a",
-                "isCustomDateFormat": "true"
-            },
-            "to": {
-                "type": "DateTime",
-                "format": "h:mm a",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "zero": "0,0000 {currency}",
-    "@zero": {
-        "description": "Zero value with currency",
-        "placeholders": {
-            "currency": {
-                "type": "String",
-                "description": "Currency symbol"
-            }
-        }
-    },
-    "settings": "Setări",
-    "openSourceLicenses": "Licențe open source",
-    "appNameAndVersion": "PowerBill v{version}",
-    "@appNameAndVersion": {
-        "description": "App name and version",
-        "placeholders": {
-            "version": {
-                "type": "String",
-                "description": "App version"
-            }
-        }
-    },
-    "authors": "© 2025 PowerBill. Toate drepturile rezervate.",
-    "detailBrief": "PowerBill este un instrument puternic pentru urmărirea și analiza consumului tău de energie. Îți arată în detaliu tiparele de consum și te ajută să iei decizii în cunoștință de cauză.",
-    "language": "Limbă",
-    "@language": {
-        "description": "The language message"
-    },
-    "ukrainian": "Ucraina",
-    "polish": "Polonia",
-    "unitedKingdom": "Regatul Unit",
-    "valencian": "Valenciană",
-    "catalan": "Catalană",
-    "asturian": "Asturiană",
-    "basque": "Bască",
-    "galician": "Galiciană",
-    "usa": "SUA",
-    "italy": "Italia",
-    "spain": "Spania",
-    "germany": "Germania",
-    "france": "Franța",
-    "portugal": "Portugalia",
-    "russia": "Rusia",
-    "japan": "Japonia",
-    "china": "China",
-    "korea": "Coreea",
-    "india": "India",
-    "brazil": "Brazilia",
-    "mexico": "Mexic",
-    "argentina": "Argentina",
-    "chile": "Chile",
-    "colombia": "Columbia",
-    "peru": "Peru",
-    "venezuela": "Venezuela",
-    "ecuador": "Ecuador",
-    "bolivia": "Bolivia",
-    "paraguay": "Paraguay",
-    "uruguay": "Uruguay",
-    "costaRica": "Costa Rica",
-    "panama": "Panama",
-    "nicaragua": "Nicaragua",
-    "honduras": "Honduras",
-    "elSalvador": "El Salvador",
-    "guatemala": "Guatemala",
-    "belize": "Belize",
-    "cuba": "Cuba",
-    "dominicanRepublic": "Rep. Dom.",
-    "puertoRico": "P. Rico",
-    "haiti": "Haiti",
-    "jamaica": "Jamaica",
-    "bahamas": "Bahamas",
-    "barbados": "Barbados",
-    "trinidadAndTobago": "Tr. și Tob.",
-    "guyana": "Guyana",
-    "suriname": "Surinam",
-    "sweden": "Suedia",
-    "norway": "Norvegia",
-    "denmark": "Danemarca",
-    "finland": "Finlanda",
-    "iceland": "Islanda",
-    "turkey": "Turcia",
-    "belgium": "Belgia",
-    "switzerland": "Elveția",
-    "poland": "Polonia",
-    "canada": "Canada",
-    "thailand": "Thailanda",
-    "vietnam": "Vietnam",
-    "southKorea": "Coreea de Sud",
-    "taiwan": "Taiwan",
-    "indonesia": "Indonezia",
-    "netherlands": "Țările de Jos",
-    "changeLanguage": "Schimbă limba",
-    "selectLanguage": "Alege limba",
-    "theme": "Temă",
-    "changeTheme": "Schimbă tema",
-    "selectTheme": "Alege tema",
-    "font": "Font",
-    "changeFont": "Schimbă fontul",
-    "selectFont": "Alege fontul",
-    "colorBlindness": "Vederea culorilor",
-    "selectColorBlindness": "Alege modul pentru daltonism",
-    "changeColorBlindness": "Schimbă modul pentru daltonism",
-    "color": "Culoare",
-    "changeColor": "Schimbă culoarea",
-    "selectColor": "Alege culoarea",
-    "none": "Niciunul",
-    "protanopia": "Protanopie",
-    "deuteranopia": "Deuteranopie",
-    "tritanopia": "Tritanopie",
-    "achromatopsia": "Acromatopsie",
-    "achromatomaly": "Acromatomalie",
-    "tritanomaly": "Tritanomalie",
-    "deuteranomaly": "Deuteranomalie",
-    "protanomaly": "Protanomalie",
-    "kansas": "Kansas",
-    "polar": "Polar",
-    "segoeUI": "Segoe UI",
-    "roboto": "Roboto",
-    "notificationsUnavailable": "Setările de notificare nu au putut fi accesate. Vom încerca din nou data viitoare când deschizi acest ecran.",
-    "peakTime": "Oră de vârf",
-    "detailPeakTime": "Prețul este peste medie.",
-    "gdpr": "GDPR",
-    "dataCollection": "Colectarea și utilizarea datelor",
-    "accept": "Accept",
-    "decline": "Refuz",
-    "update": "Actualizează",
-    "chartTime": "{time}",
-    "@chartTime": {
-        "description": "Time in chart",
-        "placeholders": {
-            "time": {
-                "type": "DateTime",
-                "format": "H:mm",
-                "example": "18:00",
-                "description": "Based on the current date and time",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "energyConsumptionForecast": "Prognoza consumului de energie",
-    "chronologicalPrice": "Prețul pe ore",
-    "history": "Istoric",
-    "historySubtitle": "Răsfoiește zilele trecute. Atinge una pentru detalii complete.",
-    "monthAverage": "Media lunii",
-    "cheapestDay": "Cea mai ieftină zi",
-    "dearestDay": "Cea mai scumpă zi",
-    "noHistoryForMonth": "Niciun preț publicat pentru luna aceasta.",
-    "previousMonth": "Luna anterioară",
-    "nextMonth": "Luna următoare",
-    "todayBadge": "Azi",
-    "cheaperLegend": "Mai ieftin",
-    "dearerLegend": "Mai scump",
-    "bestHours": "Cele mai bune ore",
-    "bestHoursSubtitle": "Cel mai ieftin moment să o pornești",
-    "compareSources": "Compară",
-    "compareSourcesSubtitle": "Tarif reglementat față de piața angro",
-    "washingMachine": "Mașină de spălat",
-    "dishwasher": "Mașină de spălat vase",
-    "tumbleDryer": "Uscător de rufe",
-    "waterHeater": "Boiler",
-    "electricCar": "Mașină electrică",
-    "recommendedSlot": "Pornește la {start}",
-    "@recommendedSlot": {
-        "description": "Recommended window start",
-        "placeholders": {
-            "start": {
-                "type": "String"
-            }
-        }
-    },
-    "slotRange": "de la {start} la {end}",
-    "@slotRange": {
-        "description": "Window range",
-        "placeholders": {
-            "start": {
-                "type": "String"
-            },
-            "end": {
-                "type": "String"
-            }
-        }
-    },
-    "durationHours": "{hours} h",
-    "@durationHours": {
-        "description": "Window length in hours",
-        "placeholders": {
-            "hours": {
-                "type": "String"
-            }
-        }
-    },
-    "estimatedCost": "Aproximativ {cost} EUR",
-    "@estimatedCost": {
-        "description": "Estimated run cost",
-        "placeholders": {
-            "cost": {
-                "type": "String"
-            }
-        }
-    },
-    "assumesPower": "Estimare, presupunând circa {watts} W",
-    "@assumesPower": {
-        "description": "Power assumption behind the estimate",
-        "placeholders": {
-            "watts": {
-                "type": "String"
-            }
-        }
-    },
-    "savingVersusWorst": "Economisești circa {amount} EUR față de intervalul cel mai scump",
-    "@savingVersusWorst": {
-        "description": "Saving against the worst window",
-        "placeholders": {
-            "amount": {
-                "type": "String"
-            }
-        }
-    },
-    "otherGoodSlots": "Alte intervale bune",
-    "tomorrowBadge": "Mâine",
-    "paidToUse": "În acest interval prețul coboară sub zero",
-    "noWindowAvailable": "Nu mai sunt destule ore publicate azi pentru asta. Încearcă un program mai scurt sau revino când apar prețurile de mâine.",
-    "noPricesYet": "Niciun preț salvat încă. Reconectează-te și reîmprospătează.",
-    "averagePriceLabel": "Medie",
-    "cheapestLabel": "Cel mai ieftin",
-    "dearestLabel": "Cel mai scump",
-    "intervalsPublished": "{count} intervale",
-    "@intervalsPublished": {
-        "description": "How many intervals a source published",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "regulatedTariff": "Reglementat",
-    "wholesaleMarket": "Angro",
-    "defaultSourceBadge": "Implicit",
-    "noDataPublished": "Nimic publicat pentru ziua aceasta",
-    "compareExplainer": "Tariful reglementat (PVPC) este cel plătit de majoritatea locuințelor. Piața angro este ce încasează producătorii: variază mai mult și poate coborî sub zero când producția solară este mare.",
-    "retry": "Încearcă din nou",
-    "badRequest": "Cererea nu a fost validă.",
-    "somethingWentWrong": "Serviciul de prețuri nu a putut fi contactat.",
-    "cost": "{cost}",
-    "@cost": {
-        "description": "Decimal value",
-        "placeholders": {
-            "cost": {
-                "type": "double",
-                "format": "currency",
-                "optionalParameters": {
-                    "decimalDigits": 2,
-                    "name": "EUR",
-                    "symbol": "€",
-                    "customPattern": "¤#0.00"
-                }
-            }
-        }
-    },
-    "light": "Luminoasă",
-    "dark": "Întunecată",
-    "system": "Sistem",
-    "liquidGlass": "Liquid Glass",
-    "descriptionLiquidGlass": "Face barele și panourile mate, ca să se vadă ce trece în spatele lor. Revine la opac cu Reducere transparență sau Creștere contrast.",
-    "bandCheap": "Scăzut",
-    "bandAverage": "Mediu",
-    "bandAbove": "Ridicat",
-    "bandTop": "Vârf",
-    "widgetNoData": "Încă niciun preț",
-    "sectionAppearance": "Aspect",
-    "sectionNotifications": "Notificări",
-    "sectionPrivacy": "Confidențialitate",
-    "sectionAbout": "Despre",
-    "nowLabel": "Acum",
-    "privacyPolicy": "Politica de confidențialitate",
-    "privacyPolicyUnavailable": "Politica de confidențialitate nu a putut fi încărcată. Verifică conexiunea și încearcă din nou.",
-    "analyticsTitle": "Ne ajuți să îmbunătățim PowerBill?",
-    "analyticsNoAccounts": "PowerBill nu are conturi. Nu îți colectăm niciodată numele, adresa de e-mail sau locația.",
-    "analyticsWhat": "Dacă permiți, numărăm ce ecrane sunt deschise și cât de des, legat de un identificator aleatoriu al acestei instalări, niciodată de tine.",
-    "analyticsWhy": "Ne arată ce părți ale aplicației merită îmbunătățite. Nimic din ce faci aici nu este partajat sau vândut, iar te poți răzgândi oricând în Setări.",
-    "analyticsAllow": "Permit",
-    "analyticsDecline": "Nu, mulțumesc",
-    "termsOfService": "Termeni și condiții",
-    "addWidget": "Widget pe ecranul principal",
-    "addWidgetAction": "Adaugă",
-    "addWidgetIosSteps": "iOS nu permite unei aplicații să își adauge singură widgetul. Ține apăsat pe ecranul principal, atinge Editează, apoi Adaugă widget și alege PowerBill.",
-    "gotIt": "Am înțeles",
-    "sectionSupport": "Asistență",
-    "@sectionSupport": {
-        "description": "Heading for the help-and-feedback group in Settings"
-    },
-    "rateApp": "Evaluează PowerBill",
-    "@rateApp": {
-        "description": "Opens the store review prompt"
-    },
-    "reportProblem": "Raportează o problemă",
-    "@reportProblem": {
-        "description": "Opens an email to the developer"
-    },
-    "reportEmailSubject": "PowerBill: raportarea unei probleme",
-    "@reportEmailSubject": {
-        "description": "Subject line of the report email"
-    },
-    "reportEmailBody": "Descrie ce s-a întâmplat și ce te așteptai să se întâmple.\n\n---\nRândurile de mai jos ajută la identificarea versiunii. Te rugăm să le păstrezi.\n",
-    "@reportEmailBody": {
-        "description": "Body the report email is prefilled with, above the diagnostics"
-    },
-    "reportEmailUnavailable": "Pe acest dispozitiv nu este configurată nicio aplicație de e-mail.",
-    "@reportEmailUnavailable": {
-        "description": "Shown when no mail client can be opened"
-    },
-    "discoverTitle": "Ce face PowerBill",
-    "@discoverTitle": {
-        "description": "Title of the feature tour screen"
-    },
-    "discoverSubtitle": "Tot ce poate aplicația, într-un singur loc.",
-    "@discoverSubtitle": {
-        "description": "Subtitle of the feature tour screen"
-    },
-    "discoverEntry": "Funcții",
-    "@discoverEntry": {
-        "description": "Settings row that opens the feature tour"
-    },
-    "discoverNowDetail": "Prețul chiar acum și dacă e scăzut, mediu sau ridicat pentru azi.",
-    "@discoverNowDetail": {
-        "description": "Feature tour: dashboard"
-    },
-    "discoverForecastDetail": "Fiecare oră a zilei ca grafic, cu lista completă dedesubt.",
-    "@discoverForecastDetail": {
-        "description": "Feature tour: day trend"
-    },
-    "discoverBestHoursDetail": "Cel mai ieftin interval pentru mașina de spălat, mașina de vase sau uscător, și cât economisești.",
-    "@discoverBestHoursDetail": {
-        "description": "Feature tour: best hours"
-    },
-    "discoverCompareDetail": "Tariful reglementat față în față cu piața angro.",
-    "@discoverCompareDetail": {
-        "description": "Feature tour: compare"
-    },
-    "discoverHistoryDetail": "Zile și luni trecute, ca să vezi cum se situează ziua de azi.",
-    "@discoverHistoryDetail": {
-        "description": "Feature tour: history"
-    },
-    "discoverNotificationsDetail": "Află când începe cea mai ieftină oră sau când prețul urcă peste medie.",
-    "@discoverNotificationsDetail": {
-        "description": "Feature tour: notifications"
-    },
-    "discoverWidgetDetail": "Prețul de azi pe ecranul principal, fără să deschizi aplicația.",
-    "@discoverWidgetDetail": {
-        "description": "Feature tour: home-screen widget"
-    },
-    "discoverColorVisionDetail": "Recolorează intervalele de preț pentru opt tipuri de vedere a culorilor și nu lasă niciodată culoarea singură să poarte sensul.",
-    "@discoverColorVisionDetail": {
-        "description": "Feature tour: colour vision"
-    },
-    "discoverGlassDetail": "Bare mate prin care se văd prețurile, pe iOS.",
-    "@discoverGlassDetail": {
-        "description": "Feature tour: liquid glass"
-    },
-    "discoverHapticsDetail": "Ține apăsat pe preț ca să simți nivelul de azi bătut în cod Morse.",
-    "@discoverHapticsDetail": {
-        "description": "Feature tour: haptic band cue"
-    },
-    "bandHapticHint": "Ține apăsat ca să simți nivelul",
-    "@bandHapticHint": {
-        "description": "Accessibility hint on the dashboard price"
-    },
-    "bandHapticMorse": "{band} este {morse} în Morse",
-    "@bandHapticMorse": {
-        "description": "Shown when the device cannot vibrate a custom pattern",
-        "placeholders": {
-            "band": {
-                "type": "String"
-            },
-            "morse": {
-                "type": "String"
-            }
-        }
-    },
-    "bandCheapLetter": "S",
-    "@bandCheapLetter": {
-        "description": "Single letter tapped out for a cheap hour. Use a letter that exists in Morse."
-    },
-    "bandAverageLetter": "M",
-    "@bandAverageLetter": {
-        "description": "Single letter tapped out for an average hour. Use a letter that exists in Morse."
-    },
-    "bandAboveLetter": "R",
-    "@bandAboveLetter": {
-        "description": "Single letter tapped out for an expensive hour. Use a letter that exists in Morse."
-    },
-    "a11yPriceNow": "Prețul actual {price}, {band} pentru azi",
-    "@a11yPriceNow": {
-        "description": "Screen-reader label for the dashboard price",
-        "placeholders": {
-            "price": {
-                "type": "String"
-            },
-            "band": {
-                "type": "String"
-            }
-        }
-    },
-    "a11yBandCheap": "scăzut",
-    "@a11yBandCheap": {
-        "description": "Price band, spoken"
-    },
-    "a11yBandAverage": "mediu",
-    "@a11yBandAverage": {
-        "description": "Price band, spoken"
-    },
-    "a11yBandAbove": "peste medie",
-    "@a11yBandAbove": {
-        "description": "Price band, spoken"
-    },
-    "a11yChart": "Grafic cu prețurile de azi, oră de oră. Parcurge lista de mai jos pentru fiecare oră.",
-    "@a11yChart": {
-        "description": "Screen-reader label for the forecast chart"
-    },
-    "a11yRefresh": "Reîncarcă prețurile de azi",
-    "@a11yRefresh": {
-        "description": "Screen-reader label for the refresh button"
-    },
-    "bandHapticTitle": "Simte prețul",
-    "@bandHapticTitle": {
-        "description": "Name of the haptic band cue in the feature tour"
-    },
-    "bandTopLetter": "V",
-    "@bandTopLetter": {
-        "description": "Single letter tapped out for the dearest hours. Use a letter that exists in Morse."
-    },
-    "a11yBandTop": "cel mai scump din zi",
-    "@a11yBandTop": {
-        "description": "Price band, spoken"
-    },
-    "romania": "România",
-    "@romania": {
-        "description": "Country name for the Romanian locale"
-    },
-    "saudiArabia": "Arabia Saudită",
-    "@saudiArabia": {
-        "description": "Country name for the Arabic locale"
-    },
-    "costRenderedWithTax": "{price} (cu TVA)",
-    "@costRenderedWithTax": {
-        "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
-        "placeholders": {
-            "price": {
-                "type": "String"
-            }
-        }
-    },
-    "costRenderedNoTax": "{price} (fără TVA)",
-    "@costRenderedNoTax": {
-        "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
-        "placeholders": {
-            "price": {
-                "type": "String"
-            }
-        }
-    },
-    "pricesExcludeTax": "Prețurile afișate nu includ taxele.",
-    "@pricesExcludeTax": {
-        "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
-    },
-    "hapticTitle": "Simți prețul?",
-    "@hapticTitle": {
-        "description": "Title of the first-run haptic cue sheet"
-    },
-    "hapticWhat": "Ține apăsat pe preț în ecranul principal și PowerBill bate nivelul de azi în cod Morse: o singură literă, sub o secundă.",
-    "@hapticWhat": {
-        "description": "What the haptic cue does"
-    },
-    "hapticWhy": "Nivelul e purtat altfel de o culoare, un cuvânt și o bară, toate cer ochii. Aceasta e aceeași informație prin atingere, de verificat chiar în ușă.",
-    "@hapticWhy": {
-        "description": "Why it helps"
-    },
-    "hapticEnable": "Activează",
-    "@hapticEnable": {
-        "description": "Enables the haptic cue"
-    },
-    "hapticSkip": "Nu acum",
-    "@hapticSkip": {
-        "description": "Leaves it off"
-    },
-    "hapticSetting": "Semnal haptic pentru preț",
-    "@hapticSetting": {
-        "description": "Settings row label for the haptic cue"
+  "@@locale": "ro_RO",
+  "powerbill": "PowerBill",
+  "today": "{today}",
+  "@today": {
+    "description": "Current day",
+    "placeholders": {
+      "today": {
+        "type": "DateTime",
+        "format": "d/MM/yyyy",
+        "example": "11/10/2021",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
     }
+  },
+  "dayWithTime": "{today}",
+  "@dayWithTime": {
+    "description": "Current day",
+    "placeholders": {
+      "today": {
+        "type": "DateTime",
+        "format": "h:mm:ss a",
+        "example": "11/10/2021",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "costWithTax": "{cost} {currency} (cu TVA)",
+  "@costWithTax": {
+    "description": "Cost of the item including tax",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "description": "The cost of the item in USD"
+      },
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "costWithTaxExempt": "{cost} {currency} (fără TVA)",
+  "@costWithTaxExempt": {
+    "description": "Cost of the item excluding tax",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "description": "The cost of the item in USD"
+      },
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "from": "de la {from} la {to}",
+  "@from": {
+    "description": "Time range",
+    "placeholders": {
+      "from": {
+        "type": "DateTime",
+        "format": "h:mm a",
+        "isCustomDateFormat": "true"
+      },
+      "to": {
+        "type": "DateTime",
+        "format": "h:mm a",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "zero": "0,0000 {currency}",
+  "@zero": {
+    "description": "Zero value with currency",
+    "placeholders": {
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "settings": "Setări",
+  "openSourceLicenses": "Licențe open source",
+  "appNameAndVersion": "PowerBill v{version}",
+  "@appNameAndVersion": {
+    "description": "App name and version",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "description": "App version"
+      }
+    }
+  },
+  "authors": "© 2025 PowerBill. Toate drepturile rezervate.",
+  "detailBrief": "PowerBill este un instrument puternic pentru urmărirea și analiza consumului tău de energie. Îți arată în detaliu tiparele de consum și te ajută să iei decizii în cunoștință de cauză.",
+  "language": "Limbă",
+  "@language": {
+    "description": "The language message"
+  },
+  "ukrainian": "Ucraina",
+  "polish": "Polonia",
+  "unitedKingdom": "Regatul Unit",
+  "valencian": "Valenciană",
+  "catalan": "Catalană",
+  "asturian": "Asturiană",
+  "basque": "Bască",
+  "galician": "Galiciană",
+  "usa": "SUA",
+  "italy": "Italia",
+  "spain": "Spania",
+  "germany": "Germania",
+  "france": "Franța",
+  "portugal": "Portugalia",
+  "russia": "Rusia",
+  "japan": "Japonia",
+  "china": "China",
+  "korea": "Coreea",
+  "india": "India",
+  "brazil": "Brazilia",
+  "mexico": "Mexic",
+  "argentina": "Argentina",
+  "chile": "Chile",
+  "colombia": "Columbia",
+  "peru": "Peru",
+  "venezuela": "Venezuela",
+  "ecuador": "Ecuador",
+  "bolivia": "Bolivia",
+  "paraguay": "Paraguay",
+  "uruguay": "Uruguay",
+  "costaRica": "Costa Rica",
+  "panama": "Panama",
+  "nicaragua": "Nicaragua",
+  "honduras": "Honduras",
+  "elSalvador": "El Salvador",
+  "guatemala": "Guatemala",
+  "belize": "Belize",
+  "cuba": "Cuba",
+  "dominicanRepublic": "Rep. Dom.",
+  "puertoRico": "P. Rico",
+  "haiti": "Haiti",
+  "jamaica": "Jamaica",
+  "bahamas": "Bahamas",
+  "barbados": "Barbados",
+  "trinidadAndTobago": "Tr. și Tob.",
+  "guyana": "Guyana",
+  "suriname": "Surinam",
+  "sweden": "Suedia",
+  "norway": "Norvegia",
+  "denmark": "Danemarca",
+  "finland": "Finlanda",
+  "iceland": "Islanda",
+  "turkey": "Turcia",
+  "belgium": "Belgia",
+  "switzerland": "Elveția",
+  "poland": "Polonia",
+  "canada": "Canada",
+  "thailand": "Thailanda",
+  "vietnam": "Vietnam",
+  "southKorea": "Coreea de Sud",
+  "taiwan": "Taiwan",
+  "indonesia": "Indonezia",
+  "netherlands": "Țările de Jos",
+  "changeLanguage": "Schimbă limba",
+  "selectLanguage": "Alege limba",
+  "theme": "Temă",
+  "changeTheme": "Schimbă tema",
+  "selectTheme": "Alege tema",
+  "font": "Font",
+  "changeFont": "Schimbă fontul",
+  "selectFont": "Alege fontul",
+  "colorBlindness": "Vederea culorilor",
+  "selectColorBlindness": "Alege modul pentru daltonism",
+  "changeColorBlindness": "Schimbă modul pentru daltonism",
+  "color": "Culoare",
+  "changeColor": "Schimbă culoarea",
+  "selectColor": "Alege culoarea",
+  "none": "Niciunul",
+  "protanopia": "Protanopie",
+  "deuteranopia": "Deuteranopie",
+  "tritanopia": "Tritanopie",
+  "achromatopsia": "Acromatopsie",
+  "achromatomaly": "Acromatomalie",
+  "tritanomaly": "Tritanomalie",
+  "deuteranomaly": "Deuteranomalie",
+  "protanomaly": "Protanomalie",
+  "kansas": "Kansas",
+  "polar": "Polar",
+  "segoeUI": "Segoe UI",
+  "roboto": "Roboto",
+  "notificationsUnavailable": "Setările de notificare nu au putut fi accesate. Vom încerca din nou data viitoare când deschizi acest ecran.",
+  "peakTime": "Oră de vârf",
+  "detailPeakTime": "Prețul este peste medie.",
+  "gdpr": "GDPR",
+  "dataCollection": "Colectarea și utilizarea datelor",
+  "accept": "Accept",
+  "decline": "Refuz",
+  "update": "Actualizează",
+  "chartTime": "{time}",
+  "@chartTime": {
+    "description": "Time in chart",
+    "placeholders": {
+      "time": {
+        "type": "DateTime",
+        "format": "H:mm",
+        "example": "18:00",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "energyConsumptionForecast": "Prognoza consumului de energie",
+  "chronologicalPrice": "Prețul pe ore",
+  "history": "Istoric",
+  "historySubtitle": "Răsfoiește zilele trecute. Atinge una pentru detalii complete.",
+  "monthAverage": "Media lunii",
+  "cheapestDay": "Cea mai ieftină zi",
+  "dearestDay": "Cea mai scumpă zi",
+  "noHistoryForMonth": "Niciun preț publicat pentru luna aceasta.",
+  "previousMonth": "Luna anterioară",
+  "nextMonth": "Luna următoare",
+  "todayBadge": "Azi",
+  "cheaperLegend": "Mai ieftin",
+  "dearerLegend": "Mai scump",
+  "bestHours": "Cele mai bune ore",
+  "bestHoursSubtitle": "Cel mai ieftin moment să o pornești",
+  "compareSources": "Compară",
+  "compareSourcesSubtitle": "Tarif reglementat față de piața angro",
+  "washingMachine": "Mașină de spălat",
+  "dishwasher": "Mașină de spălat vase",
+  "tumbleDryer": "Uscător de rufe",
+  "waterHeater": "Boiler",
+  "electricCar": "Mașină electrică",
+  "recommendedSlot": "Pornește la {start}",
+  "@recommendedSlot": {
+    "description": "Recommended window start",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      }
+    }
+  },
+  "slotRange": "de la {start} la {end}",
+  "@slotRange": {
+    "description": "Window range",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "durationHours": "{hours} h",
+  "@durationHours": {
+    "description": "Window length in hours",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "estimatedCost": "Aproximativ {cost} EUR",
+  "@estimatedCost": {
+    "description": "Estimated run cost",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "assumesPower": "Estimare, presupunând circa {watts} W",
+  "@assumesPower": {
+    "description": "Power assumption behind the estimate",
+    "placeholders": {
+      "watts": {
+        "type": "String"
+      }
+    }
+  },
+  "savingVersusWorst": "Economisești circa {amount} EUR față de intervalul cel mai scump",
+  "@savingVersusWorst": {
+    "description": "Saving against the worst window",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "otherGoodSlots": "Alte intervale bune",
+  "tomorrowBadge": "Mâine",
+  "paidToUse": "În acest interval prețul coboară sub zero",
+  "noWindowAvailable": "Nu mai sunt destule ore publicate azi pentru asta. Încearcă un program mai scurt sau revino când apar prețurile de mâine.",
+  "noPricesYet": "Niciun preț salvat încă. Reconectează-te și reîmprospătează.",
+  "averagePriceLabel": "Medie",
+  "cheapestLabel": "Cel mai ieftin",
+  "dearestLabel": "Cel mai scump",
+  "intervalsPublished": "{count} intervale",
+  "@intervalsPublished": {
+    "description": "How many intervals a source published",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "regulatedTariff": "Reglementat",
+  "wholesaleMarket": "Angro",
+  "defaultSourceBadge": "Implicit",
+  "noDataPublished": "Nimic publicat pentru ziua aceasta",
+  "compareExplainer": "Tariful reglementat (PVPC) este cel plătit de majoritatea locuințelor. Piața angro este ce încasează producătorii: variază mai mult și poate coborî sub zero când producția solară este mare.",
+  "retry": "Încearcă din nou",
+  "badRequest": "Cererea nu a fost validă.",
+  "somethingWentWrong": "Serviciul de prețuri nu a putut fi contactat.",
+  "cost": "{cost}",
+  "@cost": {
+    "description": "Decimal value",
+    "placeholders": {
+      "cost": {
+        "type": "double",
+        "format": "currency",
+        "optionalParameters": {
+          "decimalDigits": 2,
+          "name": "EUR",
+          "symbol": "€",
+          "customPattern": "¤#0.00"
+        }
+      }
+    }
+  },
+  "light": "Luminoasă",
+  "dark": "Întunecată",
+  "system": "Sistem",
+  "liquidGlass": "Liquid Glass",
+  "descriptionLiquidGlass": "Face barele și panourile mate, ca să se vadă ce trece în spatele lor. Revine la opac cu Reducere transparență sau Creștere contrast.",
+  "bandCheap": "Scăzut",
+  "bandAverage": "Mediu",
+  "bandAbove": "Ridicat",
+  "bandTop": "Vârf",
+  "widgetNoData": "Încă niciun preț",
+  "sectionAppearance": "Aspect",
+  "sectionNotifications": "Notificări",
+  "sectionPrivacy": "Confidențialitate",
+  "sectionAbout": "Despre",
+  "nowLabel": "Acum",
+  "privacyPolicy": "Politica de confidențialitate",
+  "privacyPolicyUnavailable": "Politica de confidențialitate nu a putut fi încărcată. Verifică conexiunea și încearcă din nou.",
+  "analyticsTitle": "Ne ajuți să îmbunătățim PowerBill?",
+  "analyticsNoAccounts": "PowerBill nu are conturi. Nu îți colectăm niciodată numele, adresa de e-mail sau locația.",
+  "analyticsWhat": "Dacă permiți, numărăm ce ecrane sunt deschise și cât de des, legat de un identificator aleatoriu al acestei instalări, niciodată de tine.",
+  "analyticsWhy": "Ne arată ce părți ale aplicației merită îmbunătățite. Nimic din ce faci aici nu este partajat sau vândut, iar te poți răzgândi oricând în Setări.",
+  "analyticsAllow": "Permit",
+  "analyticsDecline": "Nu, mulțumesc",
+  "termsOfService": "Termeni și condiții",
+  "addWidget": "Widget pe ecranul principal",
+  "addWidgetAction": "Adaugă",
+  "addWidgetIosSteps": "iOS nu permite unei aplicații să își adauge singură widgetul. Ține apăsat pe ecranul principal, atinge Editează, apoi Adaugă widget și alege PowerBill.",
+  "gotIt": "Am înțeles",
+  "sectionSupport": "Asistență",
+  "@sectionSupport": {
+    "description": "Heading for the help-and-feedback group in Settings"
+  },
+  "rateApp": "Evaluează PowerBill",
+  "@rateApp": {
+    "description": "Opens the store review prompt"
+  },
+  "reportProblem": "Raportează o problemă",
+  "@reportProblem": {
+    "description": "Opens an email to the developer"
+  },
+  "reportEmailSubject": "PowerBill: raportarea unei probleme",
+  "@reportEmailSubject": {
+    "description": "Subject line of the report email"
+  },
+  "reportEmailBody": "Descrie ce s-a întâmplat și ce te așteptai să se întâmple.\n\n---\nRândurile de mai jos ajută la identificarea versiunii. Te rugăm să le păstrezi.\n",
+  "@reportEmailBody": {
+    "description": "Body the report email is prefilled with, above the diagnostics"
+  },
+  "reportEmailUnavailable": "Pe acest dispozitiv nu este configurată nicio aplicație de e-mail.",
+  "@reportEmailUnavailable": {
+    "description": "Shown when no mail client can be opened"
+  },
+  "discoverTitle": "Ce face PowerBill",
+  "@discoverTitle": {
+    "description": "Title of the feature tour screen"
+  },
+  "discoverSubtitle": "Tot ce poate aplicația, într-un singur loc.",
+  "@discoverSubtitle": {
+    "description": "Subtitle of the feature tour screen"
+  },
+  "discoverEntry": "Funcții",
+  "@discoverEntry": {
+    "description": "Settings row that opens the feature tour"
+  },
+  "discoverNowDetail": "Prețul chiar acum și dacă e scăzut, mediu sau ridicat pentru azi.",
+  "@discoverNowDetail": {
+    "description": "Feature tour: dashboard"
+  },
+  "discoverForecastDetail": "Fiecare oră a zilei ca grafic, cu lista completă dedesubt.",
+  "@discoverForecastDetail": {
+    "description": "Feature tour: day trend"
+  },
+  "discoverBestHoursDetail": "Cel mai ieftin interval pentru mașina de spălat, mașina de vase sau uscător, și cât economisești.",
+  "@discoverBestHoursDetail": {
+    "description": "Feature tour: best hours"
+  },
+  "discoverCompareDetail": "Tariful reglementat față în față cu piața angro.",
+  "@discoverCompareDetail": {
+    "description": "Feature tour: compare"
+  },
+  "discoverHistoryDetail": "Zile și luni trecute, ca să vezi cum se situează ziua de azi.",
+  "@discoverHistoryDetail": {
+    "description": "Feature tour: history"
+  },
+  "discoverNotificationsDetail": "Află când începe cea mai ieftină oră sau când prețul urcă peste medie.",
+  "@discoverNotificationsDetail": {
+    "description": "Feature tour: notifications"
+  },
+  "discoverWidgetDetail": "Prețul de azi pe ecranul principal, fără să deschizi aplicația.",
+  "@discoverWidgetDetail": {
+    "description": "Feature tour: home-screen widget"
+  },
+  "discoverColorVisionDetail": "Recolorează intervalele de preț pentru opt tipuri de vedere a culorilor și nu lasă niciodată culoarea singură să poarte sensul.",
+  "@discoverColorVisionDetail": {
+    "description": "Feature tour: colour vision"
+  },
+  "discoverGlassDetail": "Bare mate prin care se văd prețurile, pe iOS.",
+  "@discoverGlassDetail": {
+    "description": "Feature tour: liquid glass"
+  },
+  "discoverHapticsDetail": "Ține apăsat pe preț ca să simți nivelul de azi bătut în cod Morse.",
+  "@discoverHapticsDetail": {
+    "description": "Feature tour: haptic band cue"
+  },
+  "bandHapticHint": "Ține apăsat ca să simți nivelul",
+  "@bandHapticHint": {
+    "description": "Accessibility hint on the dashboard price"
+  },
+  "bandHapticMorse": "{band} este {morse} în Morse",
+  "@bandHapticMorse": {
+    "description": "Shown when the device cannot vibrate a custom pattern",
+    "placeholders": {
+      "band": {
+        "type": "String"
+      },
+      "morse": {
+        "type": "String"
+      }
+    }
+  },
+  "bandCheapLetter": "S",
+  "@bandCheapLetter": {
+    "description": "Single letter tapped out for a cheap hour. Use a letter that exists in Morse."
+  },
+  "bandAverageLetter": "M",
+  "@bandAverageLetter": {
+    "description": "Single letter tapped out for an average hour. Use a letter that exists in Morse."
+  },
+  "bandAboveLetter": "R",
+  "@bandAboveLetter": {
+    "description": "Single letter tapped out for an expensive hour. Use a letter that exists in Morse."
+  },
+  "a11yPriceNow": "Prețul actual {price}, {band} pentru azi",
+  "@a11yPriceNow": {
+    "description": "Screen-reader label for the dashboard price",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "band": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yBandCheap": "scăzut",
+  "@a11yBandCheap": {
+    "description": "Price band, spoken"
+  },
+  "a11yBandAverage": "mediu",
+  "@a11yBandAverage": {
+    "description": "Price band, spoken"
+  },
+  "a11yBandAbove": "peste medie",
+  "@a11yBandAbove": {
+    "description": "Price band, spoken"
+  },
+  "a11yChart": "Grafic cu prețurile de azi, oră de oră. Parcurge lista de mai jos pentru fiecare oră.",
+  "@a11yChart": {
+    "description": "Screen-reader label for the forecast chart"
+  },
+  "a11yRefresh": "Reîncarcă prețurile de azi",
+  "@a11yRefresh": {
+    "description": "Screen-reader label for the refresh button"
+  },
+  "bandHapticTitle": "Simte prețul",
+  "@bandHapticTitle": {
+    "description": "Name of the haptic band cue in the feature tour"
+  },
+  "bandTopLetter": "V",
+  "@bandTopLetter": {
+    "description": "Single letter tapped out for the dearest hours. Use a letter that exists in Morse."
+  },
+  "a11yBandTop": "cel mai scump din zi",
+  "@a11yBandTop": {
+    "description": "Price band, spoken"
+  },
+  "romania": "România",
+  "@romania": {
+    "description": "Country name for the Romanian locale"
+  },
+  "saudiArabia": "Arabia Saudită",
+  "@saudiArabia": {
+    "description": "Country name for the Arabic locale"
+  },
+  "costRenderedWithTax": "{price} (cu TVA)",
+  "@costRenderedWithTax": {
+    "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "costRenderedNoTax": "{price} (fără TVA)",
+  "@costRenderedNoTax": {
+    "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pricesExcludeTax": "Prețurile afișate nu includ taxele.",
+  "@pricesExcludeTax": {
+    "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
+  },
+  "hapticTitle": "Simți prețul?",
+  "@hapticTitle": {
+    "description": "Title of the first-run haptic cue sheet"
+  },
+  "hapticWhat": "Ține apăsat pe preț în ecranul principal și PowerBill bate nivelul de azi în cod Morse: o singură literă, sub o secundă.",
+  "@hapticWhat": {
+    "description": "What the haptic cue does"
+  },
+  "hapticWhy": "Nivelul e purtat altfel de o culoare, un cuvânt și o bară, toate cer ochii. Aceasta e aceeași informație prin atingere, de verificat chiar în ușă.",
+  "@hapticWhy": {
+    "description": "Why it helps"
+  },
+  "hapticEnable": "Activează",
+  "@hapticEnable": {
+    "description": "Enables the haptic cue"
+  },
+  "hapticSkip": "Nu acum",
+  "@hapticSkip": {
+    "description": "Leaves it off"
+  },
+  "hapticSetting": "Semnal haptic pentru preț",
+  "@hapticSetting": {
+    "description": "Settings row label for the haptic cue"
+  },
+  "alertCheapestHourTitle": "Cea mai ieftină oră",
+  "alertCheapestHourBody": "Începe acum cea mai ieftină oră din zi.",
+  "alertCheapestWindowTitle": "Cel mai bun interval",
+  "alertCheapestWindowBody": "Începe acum cel mai bun interval pentru mașina de spălat sau uscător.",
+  "alertPriceSpikeTitle": "Prețul urcă în curând",
+  "alertPriceSpikeBody": "Prețul crește puternic în ora următoare."
 }

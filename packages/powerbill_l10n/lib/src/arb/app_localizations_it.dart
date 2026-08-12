@@ -800,6 +800,27 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get hapticSetting => 'Segnale aptico del prezzo';
+
+  @override
+  String get alertCheapestHourTitle => 'Ora più economica';
+
+  @override
+  String get alertCheapestHourBody =>
+      'Inizia ora l\'ora più economica della giornata.';
+
+  @override
+  String get alertCheapestWindowTitle => 'Fascia migliore';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'Inizia ora la fascia migliore per lavatrice o asciugatrice.';
+
+  @override
+  String get alertPriceSpikeTitle => 'Il prezzo sta per salire';
+
+  @override
+  String get alertPriceSpikeBody =>
+      'Il prezzo sale nettamente nella prossima ora.';
 }
 
 /// The translations for Italian, as used in Italy (`it_IT`).
@@ -1598,4 +1619,25 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
 
   @override
   String get hapticSetting => 'Segnale aptico del prezzo';
+
+  @override
+  String get alertCheapestHourTitle => 'Ora più economica';
+
+  @override
+  String get alertCheapestHourBody =>
+      'Inizia ora l\'ora più economica della giornata.';
+
+  @override
+  String get alertCheapestWindowTitle => 'Fascia migliore';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'Inizia ora la fascia migliore per lavatrice o asciugatrice.';
+
+  @override
+  String get alertPriceSpikeTitle => 'Il prezzo sta per salire';
+
+  @override
+  String get alertPriceSpikeBody =>
+      'Il prezzo sale nettamente nella prossima ora.';
 }

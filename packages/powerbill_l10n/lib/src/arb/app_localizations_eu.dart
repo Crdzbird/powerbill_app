@@ -796,6 +796,27 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get hapticSetting => 'Prezioaren ukimen-abisua';
+
+  @override
+  String get alertCheapestHourTitle => 'Ordurik merkeena';
+
+  @override
+  String get alertCheapestHourBody =>
+      'Eguneko ordurik merkeena orain hasten da.';
+
+  @override
+  String get alertCheapestWindowTitle => 'Tarterik onena';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'Garbigailurako edo lehorgailurako tarterik onena orain hasten da.';
+
+  @override
+  String get alertPriceSpikeTitle => 'Prezioa igoko da';
+
+  @override
+  String get alertPriceSpikeBody =>
+      'Prezioa nabarmen igoko da hurrengo orduan.';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -1590,4 +1611,25 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get hapticSetting => 'Prezioaren ukimen-abisua';
+
+  @override
+  String get alertCheapestHourTitle => 'Ordurik merkeena';
+
+  @override
+  String get alertCheapestHourBody =>
+      'Eguneko ordurik merkeena orain hasten da.';
+
+  @override
+  String get alertCheapestWindowTitle => 'Tarterik onena';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'Garbigailurako edo lehorgailurako tarterik onena orain hasten da.';
+
+  @override
+  String get alertPriceSpikeTitle => 'Prezioa igoko da';
+
+  @override
+  String get alertPriceSpikeBody =>
+      'Prezioa nabarmen igoko da hurrengo orduan.';
 }

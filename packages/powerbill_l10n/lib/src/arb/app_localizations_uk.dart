@@ -793,6 +793,25 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get hapticSetting => 'Тактильний сигнал ціни';
+
+  @override
+  String get alertCheapestHourTitle => 'Найдешевша година';
+
+  @override
+  String get alertCheapestHourBody => 'Починається найдешевша година дня.';
+
+  @override
+  String get alertCheapestWindowTitle => 'Найкращий проміжок';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'Починається найкращий час для прання чи сушіння.';
+
+  @override
+  String get alertPriceSpikeTitle => 'Ціна скоро зросте';
+
+  @override
+  String get alertPriceSpikeBody => 'Наступної години ціна різко зросте.';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -1584,4 +1603,23 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get hapticSetting => 'Тактильний сигнал ціни';
+
+  @override
+  String get alertCheapestHourTitle => 'Найдешевша година';
+
+  @override
+  String get alertCheapestHourBody => 'Починається найдешевша година дня.';
+
+  @override
+  String get alertCheapestWindowTitle => 'Найкращий проміжок';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'Починається найкращий час для прання чи сушіння.';
+
+  @override
+  String get alertPriceSpikeTitle => 'Ціна скоро зросте';
+
+  @override
+  String get alertPriceSpikeBody => 'Наступної години ціна різко зросте.';
 }

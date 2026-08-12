@@ -793,6 +793,26 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get hapticSetting => 'Sygnał dotykowy ceny';
+
+  @override
+  String get alertCheapestHourTitle => 'Najtańsza godzina';
+
+  @override
+  String get alertCheapestHourBody => 'Zaczyna się najtańsza godzina dnia.';
+
+  @override
+  String get alertCheapestWindowTitle => 'Najlepszy przedział';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'Zaczyna się najlepszy czas na pralkę lub suszarkę.';
+
+  @override
+  String get alertPriceSpikeTitle => 'Cena zaraz wzrośnie';
+
+  @override
+  String get alertPriceSpikeBody =>
+      'Cena mocno rośnie w ciągu najbliższej godziny.';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -1584,4 +1604,24 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get hapticSetting => 'Sygnał dotykowy ceny';
+
+  @override
+  String get alertCheapestHourTitle => 'Najtańsza godzina';
+
+  @override
+  String get alertCheapestHourBody => 'Zaczyna się najtańsza godzina dnia.';
+
+  @override
+  String get alertCheapestWindowTitle => 'Najlepszy przedział';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'Zaczyna się najlepszy czas na pralkę lub suszarkę.';
+
+  @override
+  String get alertPriceSpikeTitle => 'Cena zaraz wzrośnie';
+
+  @override
+  String get alertPriceSpikeBody =>
+      'Cena mocno rośnie w ciągu najbliższej godziny.';
 }

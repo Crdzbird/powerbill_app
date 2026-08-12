@@ -1,504 +1,510 @@
 {
-    "@@locale": "de_DE",
-    "powerbill": "PowerBill",
-    "today": "{today}",
-    "@today": {
-        "description": "Current day",
-        "placeholders": {
-            "today": {
-                "type": "DateTime",
-                "format": "dd.MM.yyyy",
-                "example": "11.10.2021",
-                "description": "Based on the current date and time",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "dayWithTime": "{today}",
-    "@dayWithTime": {
-        "description": "Current day",
-        "placeholders": {
-            "today": {
-                "type": "DateTime",
-                "format": "HH:mm:ss",
-                "example": "11.10.2021",
-                "description": "Based on the current date and time",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "costWithTax": "{cost} {currency} (inkl. MwSt.)",
-    "@costWithTax": {
-        "description": "Cost of the item including tax",
-        "placeholders": {
-            "cost": {
-                "type": "String",
-                "description": "The cost of the item in EUR"
-            },
-            "currency": {
-                "type": "String",
-                "description": "Currency symbol"
-            }
-        }
-    },
-    "costWithTaxExempt": "{cost} {currency} (exkl. MwSt.)",
-    "@costWithTaxExempt": {
-        "description": "Cost of the item excluding tax",
-        "placeholders": {
-            "cost": {
-                "type": "String",
-                "description": "The cost of the item in EUR"
-            },
-            "currency": {
-                "type": "String",
-                "description": "Currency symbol"
-            }
-        }
-    },
-    "from": "von {from} bis {to}",
-    "@from": {
-        "description": "Time range",
-        "placeholders": {
-            "from": {
-                "type": "DateTime",
-                "format": "HH:mm",
-                "isCustomDateFormat": "true"
-            },
-            "to": {
-                "type": "DateTime",
-                "format": "HH:mm",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "zero": "0,0000 {currency}",
-    "@zero": {
-        "description": "Zero value with currency",
-        "placeholders": {
-            "currency": {
-                "type": "String",
-                "description": "Currency symbol"
-            }
-        }
-    },
-    "settings": "Einstellungen",
-    "openSourceLicenses": "Open-Source-Lizenzen",
-    "appNameAndVersion": "PowerBill v{version}",
-    "@appNameAndVersion": {
-        "description": "App name and version",
-        "placeholders": {
-            "version": {
-                "type": "String",
-                "description": "App version"
-            }
-        }
-    },
-    "authors": "© 2025 PowerBill. Alle Rechte vorbehalten.",
-    "detailBrief": "PowerBill ist ein leistungsstarkes Tool zur Verwaltung und Analyse Ihres Energieverbrauchs. Es bietet detaillierte Einblicke in Ihre Energieverbrauchsmuster und hilft Ihnen, fundierte Entscheidungen über Ihren Energieverbrauch zu treffen.",
-    "language": "Sprache",
-    "@language": {
-        "description": "The language message"
-    },
-    "ukrainian": "Ukrainisch",
-    "polish": "Polnisch",
-    "unitedKingdom": "Vereinigtes Königreich",
-    "valencian": "Valencianisch",
-    "catalan": "Katalanisch",
-    "asturian": "Asturianisch",
-    "basque": "Baskisch",
-    "galician": "Galizisch",
-    "usa": "USA",
-    "italy": "Italien",
-    "spain": "Spanien",
-    "germany": "Deutschland",
-    "france": "Frankreich",
-    "portugal": "Portugal",
-    "russia": "Russland",
-    "japan": "Japan",
-    "china": "China",
-    "korea": "Korea",
-    "india": "Indien",
-    "brazil": "Brasilien",
-    "mexico": "Mexiko",
-    "argentina": "Argentinien",
-    "chile": "Chile",
-    "colombia": "Kolumbien",
-    "peru": "Peru",
-    "venezuela": "Venezuela",
-    "ecuador": "Ecuador",
-    "bolivia": "Bolivien",
-    "paraguay": "Paraguay",
-    "uruguay": "Uruguay",
-    "costaRica": "Costa Rica",
-    "panama": "Panama",
-    "nicaragua": "Nicaragua",
-    "honduras": "Honduras",
-    "elSalvador": "El Salvador",
-    "guatemala": "Guatemala",
-    "belize": "Belize",
-    "cuba": "Kuba",
-    "dominicanRepublic": "Dom. Rep.",
-    "puertoRico": "Puerto Rico",
-    "haiti": "Haiti",
-    "jamaica": "Jamaika",
-    "bahamas": "Bahamas",
-    "barbados": "Barbados",
-    "trinidadAndTobago": "Tr & Tob",
-    "guyana": "Guyana",
-    "suriname": "Surinam",
-    "sweden": "Schweden",
-    "norway": "Norwegen",
-    "denmark": "Dänemark",
-    "finland": "Finnland",
-    "iceland": "Island",
-    "turkey": "Türkei",
-    "belgium": "Belgien",
-    "switzerland": "Schweiz",
-    "poland": "Polen",
-    "canada": "Kanada",
-    "thailand": "Thailand",
-    "vietnam": "Vietnam",
-    "southKorea": "Südkorea",
-    "taiwan": "Taiwan",
-    "indonesia": "Indonesien",
-    "netherlands": "Niederlande",
-    "changeLanguage": "Sprache ändern",
-    "selectLanguage": "Sprache auswählen",
-    "theme": "Theme",
-    "changeTheme": "Theme ändern",
-    "selectTheme": "Theme auswählen",
-    "font": "Schriftart",
-    "changeFont": "Schriftart ändern",
-    "selectFont": "Schriftart auswählen",
-    "colorBlindness": "Farbsehen",
-    "selectColorBlindness": "Farbenblindheitsmodus auswählen",
-    "changeColorBlindness": "Farbenblindheitsmodus ändern",
-    "color": "Farbe",
-    "changeColor": "Farbe ändern",
-    "selectColor": "Farbe auswählen",
-    "none": "Keine",
-    "protanopia": "Protanopie",
-    "deuteranopia": "Deuteranopie",
-    "tritanopia": "Tritanopie",
-    "achromatopsia": "Achromatopsie",
-    "achromatomaly": "Achromatomalie",
-    "tritanomaly": "Tritanomalie",
-    "deuteranomaly": "Deuteranomalie",
-    "protanomaly": "Protanomalie",
-    "kansas": "Kansas",
-    "polar": "Polar",
-    "segoeUI": "Segoe UI",
-    "roboto": "Roboto",
-    "peakTime": "Spitzenzeit",
-    "detailPeakTime": "Die Kosten sind höher als die durchschnittlichen Kosten.",
-    "gdpr": "GDPR",
-    "dataCollection": "Datenerfassung",
-    "accept": "Akzeptieren",
-    "decline": "Ablehnen",
-    "update": "Aktualisieren",
-    "chartTime": "{time}",
-    "@chartTime": {
-        "description": "Time in chart",
-        "placeholders": {
-            "time": {
-                "type": "DateTime",
-                "format": "H:mm",
-                "example": "18:00",
-                "description": "Based on the current date and time",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "energyConsumptionForecast": "Energieverbrauchsprognose",
-    "chronologicalPrice": "Chronologischer Preis",
-    "cost": "{cost}",
-    "@cost": {
-        "description": "Decimal value",
-        "placeholders": {
-            "cost": {
-                "type": "double",
-                "format": "currency",
-                "optionalParameters": {
-                    "decimalDigits": 2,
-                    "name": "EUR",
-                    "symbol": "€",
-                    "customPattern": "¤#0.00"
-                }
-            }
-        }
-    },
-    "light": "Hell",
-    "dark": "Dunkel",
-    "system": "System",
-    "notificationsUnavailable": "Die Benachrichtigungseinstellungen konnten nicht erreicht werden. Sie werden beim nächsten Öffnen dieses Bildschirms erneut versucht.",
-    "history": "Verlauf",
-    "historySubtitle": "Vergangene Tage durchsehen. Tippen Sie auf einen Tag für die vollständige Aufschlüsselung.",
-    "monthAverage": "Monatsdurchschnitt",
-    "cheapestDay": "Günstigster Tag",
-    "dearestDay": "Teuerster Tag",
-    "noHistoryForMonth": "Für diesen Monat wurden keine Preise veröffentlicht.",
-    "previousMonth": "Vorheriger Monat",
-    "nextMonth": "Nächster Monat",
-    "todayBadge": "Heute",
-    "cheaperLegend": "Günstiger",
-    "dearerLegend": "Teurer",
-    "bestHours": "Beste Stunden",
-    "bestHoursSubtitle": "Der günstigste Zeitpunkt dafür",
-    "compareSources": "Vergleichen",
-    "compareSourcesSubtitle": "Regulierter Tarif gegen Großhandelsmarkt",
-    "washingMachine": "Waschmaschine",
-    "dishwasher": "Spülmaschine",
-    "tumbleDryer": "Wäschetrockner",
-    "waterHeater": "Warmwasserbereiter",
-    "electricCar": "Elektroauto",
-    "recommendedSlot": "Start um {start}",
-    "slotRange": "{start} bis {end}",
-    "durationHours": "{hours} Std.",
-    "estimatedCost": "Etwa {cost} EUR",
-    "assumesPower": "Schätzung, angenommen etwa {watts} W",
-    "savingVersusWorst": "Spart etwa {amount} EUR gegenüber dem teuersten Zeitfenster",
-    "otherGoodSlots": "Andere gute Zeiten",
-    "tomorrowBadge": "Morgen",
-    "paidToUse": "Der Preis fällt in diesem Zeitfenster unter null",
-    "noWindowAvailable": "Heute sind nicht mehr genügend Stunden veröffentlicht. Versuchen Sie ein kürzeres Programm oder schauen Sie wieder vorbei, sobald die Preise für morgen vorliegen.",
-    "noPricesYet": "Noch keine Preise gespeichert. Stellen Sie eine Verbindung her und aktualisieren Sie.",
-    "averagePriceLabel": "Durchschnitt",
-    "cheapestLabel": "Günstigster",
-    "dearestLabel": "Teuerster",
-    "intervalsPublished": "{count} Intervalle",
-    "regulatedTariff": "Reguliert",
-    "wholesaleMarket": "Großhandel",
-    "defaultSourceBadge": "Standard",
-    "noDataPublished": "Für diesen Tag wurde nichts veröffentlicht",
-    "compareExplainer": "Der regulierte Tarif (PVPC) ist das, was die meisten Haushalte zahlen. Der Großhandelsmarkt ist das, was Erzeuger erhalten. Er schwankt stärker und kann unter null fallen, wenn viel Solarstrom erzeugt wird.",
-    "retry": "Erneut versuchen",
-    "badRequest": "Diese Anfrage war ungültig.",
-    "somethingWentWrong": "Der Preisdienst war nicht erreichbar.",
-    "liquidGlass": "Liquid Glass",
-    "descriptionLiquidGlass": "Mattiert Leisten und Blätter, sodass der Hintergrund durchscheint. Wird bei Transparenz reduzieren oder Kontrast erhöhen wieder deckend.",
-    "bandCheap": "Günstig",
-    "bandAverage": "Mittel",
-    "bandAbove": "Teuer",
-    "bandTop": "Spitze",
-    "widgetNoData": "Noch keine Preise",
-    "sectionAppearance": "Darstellung",
-    "sectionNotifications": "Benachrichtigungen",
-    "sectionPrivacy": "Datenschutz",
-    "sectionAbout": "Über",
-    "nowLabel": "Jetzt",
-    "privacyPolicy": "Datenschutzerklärung",
-    "privacyPolicyUnavailable": "Die Datenschutzerklärung konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
-    "analyticsTitle": "PowerBill verbessern helfen?",
-    "analyticsNoAccounts": "PowerBill hat keine Konten. Wir erfassen niemals deinen Namen, deine E-Mail-Adresse oder deinen Standort.",
-    "analyticsWhat": "Wenn du zustimmst, zählen wir, welche Bildschirme geöffnet werden und wie oft, verknüpft mit einer zufälligen Kennung dieser Installation, nie mit dir.",
-    "analyticsWhy": "Das zeigt uns, welche Teile der App sich zu verbessern lohnen. Nichts davon wird geteilt oder verkauft, und du kannst es jederzeit in den Einstellungen ändern.",
-    "analyticsAllow": "Erlauben",
-    "analyticsDecline": "Nein, danke",
-    "termsOfService": "Nutzungsbedingungen",
-    "addWidget": "Home-Bildschirm-Widget",
-    "addWidgetAction": "Hinzufügen",
-    "addWidgetIosSteps": "iOS erlaubt einer App nicht, ihr eigenes Widget hinzuzufügen. Halte den Home-Bildschirm gedrückt, tippe auf Bearbeiten, dann auf Widget hinzufügen, und wähle PowerBill.",
-    "gotIt": "Verstanden",
-    "sectionSupport": "Support",
-    "@sectionSupport": {
-        "description": "Heading for the help-and-feedback group in Settings"
-    },
-    "rateApp": "PowerBill bewerten",
-    "@rateApp": {
-        "description": "Opens the store review prompt"
-    },
-    "reportProblem": "Problem melden",
-    "@reportProblem": {
-        "description": "Opens an email to the developer"
-    },
-    "reportEmailSubject": "PowerBill: Problemmeldung",
-    "@reportEmailSubject": {
-        "description": "Subject line of the report email"
-    },
-    "reportEmailBody": "Beschreibe, was passiert ist und was du stattdessen erwartet hast.\n\n---\nDie Zeilen unten helfen, den Build zu identifizieren. Bitte lass sie stehen.\n",
-    "@reportEmailBody": {
-        "description": "Body the report email is prefilled with, above the diagnostics"
-    },
-    "reportEmailUnavailable": "Auf diesem Gerät ist keine E-Mail-App eingerichtet.",
-    "@reportEmailUnavailable": {
-        "description": "Shown when no mail client can be opened"
-    },
-    "discoverTitle": "Was PowerBill kann",
-    "@discoverTitle": {
-        "description": "Title of the feature tour screen"
-    },
-    "discoverSubtitle": "Alles, was die App kann, an einer Stelle.",
-    "@discoverSubtitle": {
-        "description": "Subtitle of the feature tour screen"
-    },
-    "discoverEntry": "Funktionen",
-    "@discoverEntry": {
-        "description": "Settings row that opens the feature tour"
-    },
-    "discoverNowDetail": "Der Preis gerade jetzt, und ob er für heute niedrig, mittel oder hoch ist.",
-    "@discoverNowDetail": {
-        "description": "Feature tour: dashboard"
-    },
-    "discoverForecastDetail": "Jede Stunde des Tages als Diagramm, mit der vollständigen Liste darunter.",
-    "@discoverForecastDetail": {
-        "description": "Feature tour: day trend"
-    },
-    "discoverBestHoursDetail": "Das günstigste Zeitfenster für Waschmaschine, Spülmaschine oder Trockner, und was es spart.",
-    "@discoverBestHoursDetail": {
-        "description": "Feature tour: best hours"
-    },
-    "discoverCompareDetail": "Der regulierte Tarif dem Großhandelsmarkt gegenübergestellt.",
-    "@discoverCompareDetail": {
-        "description": "Feature tour: compare"
-    },
-    "discoverHistoryDetail": "Vergangene Tage und Monate, damit du siehst, wo heute steht.",
-    "@discoverHistoryDetail": {
-        "description": "Feature tour: history"
-    },
-    "discoverNotificationsDetail": "Lass dir sagen, wann die günstigste Stunde beginnt oder der Preis über den Schnitt steigt.",
-    "@discoverNotificationsDetail": {
-        "description": "Feature tour: notifications"
-    },
-    "discoverWidgetDetail": "Der heutige Preis auf dem Home-Bildschirm, ohne die App zu öffnen.",
-    "@discoverWidgetDetail": {
-        "description": "Feature tour: home-screen widget"
-    },
-    "discoverColorVisionDetail": "Färbt die Preisstufen für acht Arten des Farbsehens um und überlässt der Farbe nie allein die Bedeutung.",
-    "@discoverColorVisionDetail": {
-        "description": "Feature tour: colour vision"
-    },
-    "discoverGlassDetail": "Milchige Leisten, durch die die Preise scheinen, unter iOS.",
-    "@discoverGlassDetail": {
-        "description": "Feature tour: liquid glass"
-    },
-    "discoverHapticsDetail": "Halte den Preis gedrückt, um die heutige Stufe in Morsezeichen zu spüren.",
-    "@discoverHapticsDetail": {
-        "description": "Feature tour: haptic band cue"
-    },
-    "bandHapticHint": "Gedrückt halten, um die Stufe zu spüren",
-    "@bandHapticHint": {
-        "description": "Accessibility hint on the dashboard price"
-    },
-    "bandHapticMorse": "{band} ist {morse} im Morsecode",
-    "@bandHapticMorse": {
-        "description": "Shown when the device cannot vibrate a custom pattern",
-        "placeholders": {
-            "band": {
-                "type": "String"
-            },
-            "morse": {
-                "type": "String"
-            }
-        }
-    },
-    "bandCheapLetter": "C",
-    "@bandCheapLetter": {
-        "description": "Single letter tapped out for a cheap hour. Use a letter that exists in Morse."
-    },
-    "bandAverageLetter": "A",
-    "@bandAverageLetter": {
-        "description": "Single letter tapped out for an average hour. Use a letter that exists in Morse."
-    },
-    "bandAboveLetter": "H",
-    "@bandAboveLetter": {
-        "description": "Single letter tapped out for an expensive hour. Use a letter that exists in Morse."
-    },
-    "a11yPriceNow": "Aktueller Preis {price}, {band} für heute",
-    "@a11yPriceNow": {
-        "description": "Screen-reader label for the dashboard price",
-        "placeholders": {
-            "price": {
-                "type": "String"
-            },
-            "band": {
-                "type": "String"
-            }
-        }
-    },
-    "a11yBandCheap": "cheap",
-    "@a11yBandCheap": {
-        "description": "Price band, spoken"
-    },
-    "a11yBandAverage": "im Schnitt",
-    "@a11yBandAverage": {
-        "description": "Price band, spoken"
-    },
-    "a11yBandAbove": "über dem Schnitt",
-    "@a11yBandAbove": {
-        "description": "Price band, spoken"
-    },
-    "a11yChart": "Diagramm der heutigen Preise Stunde für Stunde. Geh die Liste darunter für jede Stunde durch.",
-    "@a11yChart": {
-        "description": "Screen-reader label for the forecast chart"
-    },
-    "a11yRefresh": "Heutige Preise neu laden",
-    "@a11yRefresh": {
-        "description": "Screen-reader label for the refresh button"
-    },
-    "bandHapticTitle": "Den Preis fühlen",
-    "@bandHapticTitle": {
-        "description": "Name of the haptic band cue in the feature tour"
-    },
-    "bandTopLetter": "T",
-    "@bandTopLetter": {
-        "description": "Single letter tapped out for the dearest hours. Use a letter that exists in Morse."
-    },
-    "a11yBandTop": "der teuerste des Tages",
-    "@a11yBandTop": {
-        "description": "Price band, spoken"
-    },
-    "romania": "Rumänien",
-    "@romania": {
-        "description": "Country name for the Romanian locale"
-    },
-    "saudiArabia": "Saudi-Arabien",
-    "@saudiArabia": {
-        "description": "Country name for the Arabic locale"
-    },
-    "costRenderedWithTax": "{price} (inkl. MwSt.)",
-    "@costRenderedWithTax": {
-        "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
-        "placeholders": {
-            "price": {
-                "type": "String"
-            }
-        }
-    },
-    "costRenderedNoTax": "{price} (exkl. MwSt.)",
-    "@costRenderedNoTax": {
-        "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
-        "placeholders": {
-            "price": {
-                "type": "String"
-            }
-        }
-    },
-    "pricesExcludeTax": "Die angezeigten Preise verstehen sich ohne Steuern.",
-    "@pricesExcludeTax": {
-        "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
-    },
-    "hapticTitle": "Den Preis fühlen?",
-    "@hapticTitle": {
-        "description": "Title of the first-run haptic cue sheet"
-    },
-    "hapticWhat": "Halte den Preis auf der Startseite gedrückt, und PowerBill klopft das heutige Niveau in Morsezeichen, ein kurzer Buchstabe, unter einer Sekunde.",
-    "@hapticWhat": {
-        "description": "What the haptic cue does"
-    },
-    "hapticWhy": "Das Niveau steht sonst in einer Farbe, einem Wort und einem Balken, alles fürs Auge. Dies ist dieselbe Information über den Tastsinn, prüfbar noch an der Tür.",
-    "@hapticWhy": {
-        "description": "Why it helps"
-    },
-    "hapticEnable": "Einschalten",
-    "@hapticEnable": {
-        "description": "Enables the haptic cue"
-    },
-    "hapticSkip": "Jetzt nicht",
-    "@hapticSkip": {
-        "description": "Leaves it off"
-    },
-    "hapticSetting": "Haptischer Preishinweis",
-    "@hapticSetting": {
-        "description": "Settings row label for the haptic cue"
+  "@@locale": "de_DE",
+  "powerbill": "PowerBill",
+  "today": "{today}",
+  "@today": {
+    "description": "Current day",
+    "placeholders": {
+      "today": {
+        "type": "DateTime",
+        "format": "dd.MM.yyyy",
+        "example": "11.10.2021",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
     }
+  },
+  "dayWithTime": "{today}",
+  "@dayWithTime": {
+    "description": "Current day",
+    "placeholders": {
+      "today": {
+        "type": "DateTime",
+        "format": "HH:mm:ss",
+        "example": "11.10.2021",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "costWithTax": "{cost} {currency} (inkl. MwSt.)",
+  "@costWithTax": {
+    "description": "Cost of the item including tax",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "description": "The cost of the item in EUR"
+      },
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "costWithTaxExempt": "{cost} {currency} (exkl. MwSt.)",
+  "@costWithTaxExempt": {
+    "description": "Cost of the item excluding tax",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "description": "The cost of the item in EUR"
+      },
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "from": "von {from} bis {to}",
+  "@from": {
+    "description": "Time range",
+    "placeholders": {
+      "from": {
+        "type": "DateTime",
+        "format": "HH:mm",
+        "isCustomDateFormat": "true"
+      },
+      "to": {
+        "type": "DateTime",
+        "format": "HH:mm",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "zero": "0,0000 {currency}",
+  "@zero": {
+    "description": "Zero value with currency",
+    "placeholders": {
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "settings": "Einstellungen",
+  "openSourceLicenses": "Open-Source-Lizenzen",
+  "appNameAndVersion": "PowerBill v{version}",
+  "@appNameAndVersion": {
+    "description": "App name and version",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "description": "App version"
+      }
+    }
+  },
+  "authors": "© 2025 PowerBill. Alle Rechte vorbehalten.",
+  "detailBrief": "PowerBill ist ein leistungsstarkes Tool zur Verwaltung und Analyse Ihres Energieverbrauchs. Es bietet detaillierte Einblicke in Ihre Energieverbrauchsmuster und hilft Ihnen, fundierte Entscheidungen über Ihren Energieverbrauch zu treffen.",
+  "language": "Sprache",
+  "@language": {
+    "description": "The language message"
+  },
+  "ukrainian": "Ukrainisch",
+  "polish": "Polnisch",
+  "unitedKingdom": "Vereinigtes Königreich",
+  "valencian": "Valencianisch",
+  "catalan": "Katalanisch",
+  "asturian": "Asturianisch",
+  "basque": "Baskisch",
+  "galician": "Galizisch",
+  "usa": "USA",
+  "italy": "Italien",
+  "spain": "Spanien",
+  "germany": "Deutschland",
+  "france": "Frankreich",
+  "portugal": "Portugal",
+  "russia": "Russland",
+  "japan": "Japan",
+  "china": "China",
+  "korea": "Korea",
+  "india": "Indien",
+  "brazil": "Brasilien",
+  "mexico": "Mexiko",
+  "argentina": "Argentinien",
+  "chile": "Chile",
+  "colombia": "Kolumbien",
+  "peru": "Peru",
+  "venezuela": "Venezuela",
+  "ecuador": "Ecuador",
+  "bolivia": "Bolivien",
+  "paraguay": "Paraguay",
+  "uruguay": "Uruguay",
+  "costaRica": "Costa Rica",
+  "panama": "Panama",
+  "nicaragua": "Nicaragua",
+  "honduras": "Honduras",
+  "elSalvador": "El Salvador",
+  "guatemala": "Guatemala",
+  "belize": "Belize",
+  "cuba": "Kuba",
+  "dominicanRepublic": "Dom. Rep.",
+  "puertoRico": "Puerto Rico",
+  "haiti": "Haiti",
+  "jamaica": "Jamaika",
+  "bahamas": "Bahamas",
+  "barbados": "Barbados",
+  "trinidadAndTobago": "Tr & Tob",
+  "guyana": "Guyana",
+  "suriname": "Surinam",
+  "sweden": "Schweden",
+  "norway": "Norwegen",
+  "denmark": "Dänemark",
+  "finland": "Finnland",
+  "iceland": "Island",
+  "turkey": "Türkei",
+  "belgium": "Belgien",
+  "switzerland": "Schweiz",
+  "poland": "Polen",
+  "canada": "Kanada",
+  "thailand": "Thailand",
+  "vietnam": "Vietnam",
+  "southKorea": "Südkorea",
+  "taiwan": "Taiwan",
+  "indonesia": "Indonesien",
+  "netherlands": "Niederlande",
+  "changeLanguage": "Sprache ändern",
+  "selectLanguage": "Sprache auswählen",
+  "theme": "Theme",
+  "changeTheme": "Theme ändern",
+  "selectTheme": "Theme auswählen",
+  "font": "Schriftart",
+  "changeFont": "Schriftart ändern",
+  "selectFont": "Schriftart auswählen",
+  "colorBlindness": "Farbsehen",
+  "selectColorBlindness": "Farbenblindheitsmodus auswählen",
+  "changeColorBlindness": "Farbenblindheitsmodus ändern",
+  "color": "Farbe",
+  "changeColor": "Farbe ändern",
+  "selectColor": "Farbe auswählen",
+  "none": "Keine",
+  "protanopia": "Protanopie",
+  "deuteranopia": "Deuteranopie",
+  "tritanopia": "Tritanopie",
+  "achromatopsia": "Achromatopsie",
+  "achromatomaly": "Achromatomalie",
+  "tritanomaly": "Tritanomalie",
+  "deuteranomaly": "Deuteranomalie",
+  "protanomaly": "Protanomalie",
+  "kansas": "Kansas",
+  "polar": "Polar",
+  "segoeUI": "Segoe UI",
+  "roboto": "Roboto",
+  "peakTime": "Spitzenzeit",
+  "detailPeakTime": "Die Kosten sind höher als die durchschnittlichen Kosten.",
+  "gdpr": "GDPR",
+  "dataCollection": "Datenerfassung",
+  "accept": "Akzeptieren",
+  "decline": "Ablehnen",
+  "update": "Aktualisieren",
+  "chartTime": "{time}",
+  "@chartTime": {
+    "description": "Time in chart",
+    "placeholders": {
+      "time": {
+        "type": "DateTime",
+        "format": "H:mm",
+        "example": "18:00",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "energyConsumptionForecast": "Energieverbrauchsprognose",
+  "chronologicalPrice": "Chronologischer Preis",
+  "cost": "{cost}",
+  "@cost": {
+    "description": "Decimal value",
+    "placeholders": {
+      "cost": {
+        "type": "double",
+        "format": "currency",
+        "optionalParameters": {
+          "decimalDigits": 2,
+          "name": "EUR",
+          "symbol": "€",
+          "customPattern": "¤#0.00"
+        }
+      }
+    }
+  },
+  "light": "Hell",
+  "dark": "Dunkel",
+  "system": "System",
+  "notificationsUnavailable": "Die Benachrichtigungseinstellungen konnten nicht erreicht werden. Sie werden beim nächsten Öffnen dieses Bildschirms erneut versucht.",
+  "history": "Verlauf",
+  "historySubtitle": "Vergangene Tage durchsehen. Tippen Sie auf einen Tag für die vollständige Aufschlüsselung.",
+  "monthAverage": "Monatsdurchschnitt",
+  "cheapestDay": "Günstigster Tag",
+  "dearestDay": "Teuerster Tag",
+  "noHistoryForMonth": "Für diesen Monat wurden keine Preise veröffentlicht.",
+  "previousMonth": "Vorheriger Monat",
+  "nextMonth": "Nächster Monat",
+  "todayBadge": "Heute",
+  "cheaperLegend": "Günstiger",
+  "dearerLegend": "Teurer",
+  "bestHours": "Beste Stunden",
+  "bestHoursSubtitle": "Der günstigste Zeitpunkt dafür",
+  "compareSources": "Vergleichen",
+  "compareSourcesSubtitle": "Regulierter Tarif gegen Großhandelsmarkt",
+  "washingMachine": "Waschmaschine",
+  "dishwasher": "Spülmaschine",
+  "tumbleDryer": "Wäschetrockner",
+  "waterHeater": "Warmwasserbereiter",
+  "electricCar": "Elektroauto",
+  "recommendedSlot": "Start um {start}",
+  "slotRange": "{start} bis {end}",
+  "durationHours": "{hours} Std.",
+  "estimatedCost": "Etwa {cost} EUR",
+  "assumesPower": "Schätzung, angenommen etwa {watts} W",
+  "savingVersusWorst": "Spart etwa {amount} EUR gegenüber dem teuersten Zeitfenster",
+  "otherGoodSlots": "Andere gute Zeiten",
+  "tomorrowBadge": "Morgen",
+  "paidToUse": "Der Preis fällt in diesem Zeitfenster unter null",
+  "noWindowAvailable": "Heute sind nicht mehr genügend Stunden veröffentlicht. Versuchen Sie ein kürzeres Programm oder schauen Sie wieder vorbei, sobald die Preise für morgen vorliegen.",
+  "noPricesYet": "Noch keine Preise gespeichert. Stellen Sie eine Verbindung her und aktualisieren Sie.",
+  "averagePriceLabel": "Durchschnitt",
+  "cheapestLabel": "Günstigster",
+  "dearestLabel": "Teuerster",
+  "intervalsPublished": "{count} Intervalle",
+  "regulatedTariff": "Reguliert",
+  "wholesaleMarket": "Großhandel",
+  "defaultSourceBadge": "Standard",
+  "noDataPublished": "Für diesen Tag wurde nichts veröffentlicht",
+  "compareExplainer": "Der regulierte Tarif (PVPC) ist das, was die meisten Haushalte zahlen. Der Großhandelsmarkt ist das, was Erzeuger erhalten. Er schwankt stärker und kann unter null fallen, wenn viel Solarstrom erzeugt wird.",
+  "retry": "Erneut versuchen",
+  "badRequest": "Diese Anfrage war ungültig.",
+  "somethingWentWrong": "Der Preisdienst war nicht erreichbar.",
+  "liquidGlass": "Liquid Glass",
+  "descriptionLiquidGlass": "Mattiert Leisten und Blätter, sodass der Hintergrund durchscheint. Wird bei Transparenz reduzieren oder Kontrast erhöhen wieder deckend.",
+  "bandCheap": "Günstig",
+  "bandAverage": "Mittel",
+  "bandAbove": "Teuer",
+  "bandTop": "Spitze",
+  "widgetNoData": "Noch keine Preise",
+  "sectionAppearance": "Darstellung",
+  "sectionNotifications": "Benachrichtigungen",
+  "sectionPrivacy": "Datenschutz",
+  "sectionAbout": "Über",
+  "nowLabel": "Jetzt",
+  "privacyPolicy": "Datenschutzerklärung",
+  "privacyPolicyUnavailable": "Die Datenschutzerklärung konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
+  "analyticsTitle": "PowerBill verbessern helfen?",
+  "analyticsNoAccounts": "PowerBill hat keine Konten. Wir erfassen niemals deinen Namen, deine E-Mail-Adresse oder deinen Standort.",
+  "analyticsWhat": "Wenn du zustimmst, zählen wir, welche Bildschirme geöffnet werden und wie oft, verknüpft mit einer zufälligen Kennung dieser Installation, nie mit dir.",
+  "analyticsWhy": "Das zeigt uns, welche Teile der App sich zu verbessern lohnen. Nichts davon wird geteilt oder verkauft, und du kannst es jederzeit in den Einstellungen ändern.",
+  "analyticsAllow": "Erlauben",
+  "analyticsDecline": "Nein, danke",
+  "termsOfService": "Nutzungsbedingungen",
+  "addWidget": "Home-Bildschirm-Widget",
+  "addWidgetAction": "Hinzufügen",
+  "addWidgetIosSteps": "iOS erlaubt einer App nicht, ihr eigenes Widget hinzuzufügen. Halte den Home-Bildschirm gedrückt, tippe auf Bearbeiten, dann auf Widget hinzufügen, und wähle PowerBill.",
+  "gotIt": "Verstanden",
+  "sectionSupport": "Support",
+  "@sectionSupport": {
+    "description": "Heading for the help-and-feedback group in Settings"
+  },
+  "rateApp": "PowerBill bewerten",
+  "@rateApp": {
+    "description": "Opens the store review prompt"
+  },
+  "reportProblem": "Problem melden",
+  "@reportProblem": {
+    "description": "Opens an email to the developer"
+  },
+  "reportEmailSubject": "PowerBill: Problemmeldung",
+  "@reportEmailSubject": {
+    "description": "Subject line of the report email"
+  },
+  "reportEmailBody": "Beschreibe, was passiert ist und was du stattdessen erwartet hast.\n\n---\nDie Zeilen unten helfen, den Build zu identifizieren. Bitte lass sie stehen.\n",
+  "@reportEmailBody": {
+    "description": "Body the report email is prefilled with, above the diagnostics"
+  },
+  "reportEmailUnavailable": "Auf diesem Gerät ist keine E-Mail-App eingerichtet.",
+  "@reportEmailUnavailable": {
+    "description": "Shown when no mail client can be opened"
+  },
+  "discoverTitle": "Was PowerBill kann",
+  "@discoverTitle": {
+    "description": "Title of the feature tour screen"
+  },
+  "discoverSubtitle": "Alles, was die App kann, an einer Stelle.",
+  "@discoverSubtitle": {
+    "description": "Subtitle of the feature tour screen"
+  },
+  "discoverEntry": "Funktionen",
+  "@discoverEntry": {
+    "description": "Settings row that opens the feature tour"
+  },
+  "discoverNowDetail": "Der Preis gerade jetzt, und ob er für heute niedrig, mittel oder hoch ist.",
+  "@discoverNowDetail": {
+    "description": "Feature tour: dashboard"
+  },
+  "discoverForecastDetail": "Jede Stunde des Tages als Diagramm, mit der vollständigen Liste darunter.",
+  "@discoverForecastDetail": {
+    "description": "Feature tour: day trend"
+  },
+  "discoverBestHoursDetail": "Das günstigste Zeitfenster für Waschmaschine, Spülmaschine oder Trockner, und was es spart.",
+  "@discoverBestHoursDetail": {
+    "description": "Feature tour: best hours"
+  },
+  "discoverCompareDetail": "Der regulierte Tarif dem Großhandelsmarkt gegenübergestellt.",
+  "@discoverCompareDetail": {
+    "description": "Feature tour: compare"
+  },
+  "discoverHistoryDetail": "Vergangene Tage und Monate, damit du siehst, wo heute steht.",
+  "@discoverHistoryDetail": {
+    "description": "Feature tour: history"
+  },
+  "discoverNotificationsDetail": "Lass dir sagen, wann die günstigste Stunde beginnt oder der Preis über den Schnitt steigt.",
+  "@discoverNotificationsDetail": {
+    "description": "Feature tour: notifications"
+  },
+  "discoverWidgetDetail": "Der heutige Preis auf dem Home-Bildschirm, ohne die App zu öffnen.",
+  "@discoverWidgetDetail": {
+    "description": "Feature tour: home-screen widget"
+  },
+  "discoverColorVisionDetail": "Färbt die Preisstufen für acht Arten des Farbsehens um und überlässt der Farbe nie allein die Bedeutung.",
+  "@discoverColorVisionDetail": {
+    "description": "Feature tour: colour vision"
+  },
+  "discoverGlassDetail": "Milchige Leisten, durch die die Preise scheinen, unter iOS.",
+  "@discoverGlassDetail": {
+    "description": "Feature tour: liquid glass"
+  },
+  "discoverHapticsDetail": "Halte den Preis gedrückt, um die heutige Stufe in Morsezeichen zu spüren.",
+  "@discoverHapticsDetail": {
+    "description": "Feature tour: haptic band cue"
+  },
+  "bandHapticHint": "Gedrückt halten, um die Stufe zu spüren",
+  "@bandHapticHint": {
+    "description": "Accessibility hint on the dashboard price"
+  },
+  "bandHapticMorse": "{band} ist {morse} im Morsecode",
+  "@bandHapticMorse": {
+    "description": "Shown when the device cannot vibrate a custom pattern",
+    "placeholders": {
+      "band": {
+        "type": "String"
+      },
+      "morse": {
+        "type": "String"
+      }
+    }
+  },
+  "bandCheapLetter": "C",
+  "@bandCheapLetter": {
+    "description": "Single letter tapped out for a cheap hour. Use a letter that exists in Morse."
+  },
+  "bandAverageLetter": "A",
+  "@bandAverageLetter": {
+    "description": "Single letter tapped out for an average hour. Use a letter that exists in Morse."
+  },
+  "bandAboveLetter": "H",
+  "@bandAboveLetter": {
+    "description": "Single letter tapped out for an expensive hour. Use a letter that exists in Morse."
+  },
+  "a11yPriceNow": "Aktueller Preis {price}, {band} für heute",
+  "@a11yPriceNow": {
+    "description": "Screen-reader label for the dashboard price",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "band": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yBandCheap": "cheap",
+  "@a11yBandCheap": {
+    "description": "Price band, spoken"
+  },
+  "a11yBandAverage": "im Schnitt",
+  "@a11yBandAverage": {
+    "description": "Price band, spoken"
+  },
+  "a11yBandAbove": "über dem Schnitt",
+  "@a11yBandAbove": {
+    "description": "Price band, spoken"
+  },
+  "a11yChart": "Diagramm der heutigen Preise Stunde für Stunde. Geh die Liste darunter für jede Stunde durch.",
+  "@a11yChart": {
+    "description": "Screen-reader label for the forecast chart"
+  },
+  "a11yRefresh": "Heutige Preise neu laden",
+  "@a11yRefresh": {
+    "description": "Screen-reader label for the refresh button"
+  },
+  "bandHapticTitle": "Den Preis fühlen",
+  "@bandHapticTitle": {
+    "description": "Name of the haptic band cue in the feature tour"
+  },
+  "bandTopLetter": "T",
+  "@bandTopLetter": {
+    "description": "Single letter tapped out for the dearest hours. Use a letter that exists in Morse."
+  },
+  "a11yBandTop": "der teuerste des Tages",
+  "@a11yBandTop": {
+    "description": "Price band, spoken"
+  },
+  "romania": "Rumänien",
+  "@romania": {
+    "description": "Country name for the Romanian locale"
+  },
+  "saudiArabia": "Saudi-Arabien",
+  "@saudiArabia": {
+    "description": "Country name for the Arabic locale"
+  },
+  "costRenderedWithTax": "{price} (inkl. MwSt.)",
+  "@costRenderedWithTax": {
+    "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "costRenderedNoTax": "{price} (exkl. MwSt.)",
+  "@costRenderedNoTax": {
+    "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pricesExcludeTax": "Die angezeigten Preise verstehen sich ohne Steuern.",
+  "@pricesExcludeTax": {
+    "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
+  },
+  "hapticTitle": "Den Preis fühlen?",
+  "@hapticTitle": {
+    "description": "Title of the first-run haptic cue sheet"
+  },
+  "hapticWhat": "Halte den Preis auf der Startseite gedrückt, und PowerBill klopft das heutige Niveau in Morsezeichen, ein kurzer Buchstabe, unter einer Sekunde.",
+  "@hapticWhat": {
+    "description": "What the haptic cue does"
+  },
+  "hapticWhy": "Das Niveau steht sonst in einer Farbe, einem Wort und einem Balken, alles fürs Auge. Dies ist dieselbe Information über den Tastsinn, prüfbar noch an der Tür.",
+  "@hapticWhy": {
+    "description": "Why it helps"
+  },
+  "hapticEnable": "Einschalten",
+  "@hapticEnable": {
+    "description": "Enables the haptic cue"
+  },
+  "hapticSkip": "Jetzt nicht",
+  "@hapticSkip": {
+    "description": "Leaves it off"
+  },
+  "hapticSetting": "Haptischer Preishinweis",
+  "@hapticSetting": {
+    "description": "Settings row label for the haptic cue"
+  },
+  "alertCheapestHourTitle": "Günstigste Stunde",
+  "alertCheapestHourBody": "Die günstigste Stunde des Tages beginnt jetzt.",
+  "alertCheapestWindowTitle": "Bester Zeitraum",
+  "alertCheapestWindowBody": "Der beste Zeitraum für Waschmaschine oder Trockner beginnt jetzt.",
+  "alertPriceSpikeTitle": "Preis steigt gleich",
+  "alertPriceSpikeBody": "Der Preis steigt in der nächsten Stunde stark an."
 }

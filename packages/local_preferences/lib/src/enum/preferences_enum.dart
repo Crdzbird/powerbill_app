@@ -28,7 +28,21 @@ enum PreferencesEnum {
   /// Firebase is written from this on every launch and never read back into
   /// it. Its own flags default to enabled, so reading them once reported
   /// consent from someone who had never been asked.
-  analyticsAllowed('analyticsAllowed');
+  analyticsAllowed('analyticsAllowed'),
+
+  /// Whether to be told the cheapest hour of the day has started.
+  ///
+  /// These three replace the server's notification topics. Two of those never
+  /// fired, and all three are computable from the day already in the cache, so
+  /// they are scheduled on the device instead. Off unless asked for: an app
+  /// that starts notifying on install is an app that gets muted.
+  alertCheapestHour('alertCheapestHour'),
+
+  /// Whether to be told the cheapest multi-hour block has started.
+  alertCheapestWindow('alertCheapestWindow'),
+
+  /// Whether to be warned that the price is about to climb sharply.
+  alertPriceSpike('alertPriceSpike');
 
   const PreferencesEnum(this.cachedName);
 

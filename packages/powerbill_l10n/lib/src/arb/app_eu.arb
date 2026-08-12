@@ -1,504 +1,510 @@
 {
-    "@@locale": "eu",
-    "powerbill": "PowerBill",
-    "today": "{today}",
-    "@today": {
-        "description": "Current day",
-        "placeholders": {
-            "today": {
-                "type": "DateTime",
-                "format": "yyyy/MM/d",
-                "example": "2021/10/11",
-                "description": "Based on the current date and time",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "dayWithTime": "{today}",
-    "@dayWithTime": {
-        "description": "Current day",
-        "placeholders": {
-            "today": {
-                "type": "DateTime",
-                "format": "H:mm:ss",
-                "example": "2021/10/11",
-                "description": "Based on the current date and time",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "costWithTax": "{cost} {currency} (BEZa barne)",
-    "@costWithTax": {
-        "description": "Cost of the item including tax",
-        "placeholders": {
-            "cost": {
-                "type": "String",
-                "description": "The cost of the item in EUR"
-            },
-            "currency": {
-                "type": "String",
-                "description": "Currency symbol"
-            }
-        }
-    },
-    "costWithTaxExempt": "{cost} {currency} (BEZa gabe)",
-    "@costWithTaxExempt": {
-        "description": "Cost of the item excluding tax",
-        "placeholders": {
-            "cost": {
-                "type": "String",
-                "description": "The cost of the item in EUR"
-            },
-            "currency": {
-                "type": "String",
-                "description": "Currency symbol"
-            }
-        }
-    },
-    "from": "{from}(e)tik {to}(e)ra",
-    "@from": {
-        "description": "Time range",
-        "placeholders": {
-            "from": {
-                "type": "DateTime",
-                "format": "H:mm",
-                "isCustomDateFormat": "true"
-            },
-            "to": {
-                "type": "DateTime",
-                "format": "H:mm",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "zero": "0,0000 {currency}",
-    "@zero": {
-        "description": "Zero value with currency",
-        "placeholders": {
-            "currency": {
-                "type": "String",
-                "description": "Currency symbol"
-            }
-        }
-    },
-    "settings": "Ezarpenak",
-    "openSourceLicenses": "Kode irekiko lizentziak",
-    "appNameAndVersion": "PowerBill v{version}",
-    "@appNameAndVersion": {
-        "description": "App name and version",
-        "placeholders": {
-            "version": {
-                "type": "String",
-                "description": "App version"
-            }
-        }
-    },
-    "authors": "© 2025 PowerBill. Eskubide guztiak erreserbatuta.",
-    "detailBrief": "PowerBill energia-kontsumoa kudeatzeko eta aztertzeko tresna boteretsua da. Zure energia-kontsumo patroiei buruzko informazio zehatza eskaintzen du, zure energia-kontsumoari buruzko erabaki informatuak hartzen lagunduz.",
-    "language": "Hizkuntza",
-    "@language": {
-        "description": "The language message"
-    },
-    "ukrainian": "Ukrainiera",
-    "polish": "Poloniera",
-    "unitedKingdom": "Erresuma Batua",
-    "valencian": "Valentziako",
-    "catalan": "Katalana",
-    "asturian": "Asturiera",
-    "basque": "Euskara",
-    "galician": "Galiziera",
-    "usa": "AEB",
-    "italy": "Italia",
-    "spain": "Espainia",
-    "germany": "Alemania",
-    "france": "Frantzia",
-    "portugal": "Portugal",
-    "russia": "Errusia",
-    "japan": "Japonia",
-    "china": "Txina",
-    "korea": "Korea",
-    "india": "India",
-    "brazil": "Brasil",
-    "mexico": "Mexiko",
-    "argentina": "Argentina",
-    "chile": "Txile",
-    "colombia": "Kolonbia",
-    "peru": "Peru",
-    "venezuela": "Venezuela",
-    "ecuador": "Ekuador",
-    "bolivia": "Bolivia",
-    "paraguay": "Paraguai",
-    "uruguay": "Uruguai",
-    "costaRica": "Costa Rica",
-    "panama": "Panama",
-    "nicaragua": "Nikaragua",
-    "honduras": "Honduras",
-    "elSalvador": "El Salvador",
-    "guatemala": "Guatemala",
-    "belize": "Belize",
-    "cuba": "Kuba",
-    "dominicanRepublic": "Dom. Errep.",
-    "puertoRico": "P. Riko",
-    "haiti": "Haiti",
-    "jamaica": "Jamaika",
-    "bahamas": "Bahamak",
-    "barbados": "Barbados",
-    "trinidadAndTobago": "Tr. eta Tob.",
-    "guyana": "Guyana",
-    "suriname": "Surinam",
-    "sweden": "Suedia",
-    "norway": "Norvegia",
-    "denmark": "Danimarka",
-    "finland": "Finlandia",
-    "iceland": "Islandia",
-    "turkey": "Turkia",
-    "belgium": "Belgika",
-    "switzerland": "Suitza",
-    "poland": "Polonia",
-    "canada": "Kanada",
-    "thailand": "Thailandia",
-    "vietnam": "Vietnam",
-    "southKorea": "Hego Korea",
-    "taiwan": "Taiwan",
-    "indonesia": "Indonesia",
-    "netherlands": "Herbehereak",
-    "changeLanguage": "Aldatu hizkuntza",
-    "selectLanguage": "Hautatu hizkuntza",
-    "theme": "Gaia",
-    "changeTheme": "Aldatu gaia",
-    "selectTheme": "Hautatu gaia",
-    "font": "Letra-tipoa",
-    "changeFont": "Aldatu letra-tipoa",
-    "selectFont": "Hautatu letra-tipoa",
-    "colorBlindness": "Kolore-ikusmena",
-    "selectColorBlindness": "Hautatu daltonismo modua",
-    "changeColorBlindness": "Aldatu daltonismo modua",
-    "color": "Kolorea",
-    "changeColor": "Aldatu kolorea",
-    "selectColor": "Hautatu kolorea",
-    "none": "Bat ere ez",
-    "protanopia": "Protanopia",
-    "deuteranopia": "Deuteranopia",
-    "tritanopia": "Tritanopia",
-    "achromatopsia": "Akromatopsia",
-    "achromatomaly": "Akromatopsia partziala",
-    "tritanomaly": "Tritanomalia",
-    "deuteranomaly": "Deuteranomalia",
-    "protanomaly": "Protanomalia",
-    "kansas": "Kansas",
-    "polar": "Polarra",
-    "segoeUI": "Segoe UI",
-    "roboto": "Roboto",
-    "peakTime": "Ordu gailurra",
-    "detailPeakTime": "Kostua batez besteko kostua baino altuagoa da.",
-    "gdpr": "GDPR",
-    "dataCollection": "Datuen bilketa",
-    "accept": "Onartu",
-    "decline": "Ukatu",
-    "update": "Eguneratu",
-    "chartTime": "{time}",
-    "@chartTime": {
-        "description": "Time in chart",
-        "placeholders": {
-            "time": {
-                "type": "DateTime",
-                "format": "H:mm",
-                "example": "18:00",
-                "description": "Based on the current date and time",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "energyConsumptionForecast": "Energia kontsumoaren iragarpena",
-    "chronologicalPrice": "Prezio kronologikoa",
-    "cost": "{cost}",
-    "@cost": {
-        "description": "Decimal value",
-        "placeholders": {
-            "cost": {
-                "type": "double",
-                "format": "currency",
-                "optionalParameters": {
-                    "decimalDigits": 2,
-                    "name": "EUR",
-                    "symbol": "€",
-                    "customPattern": "¤#0.00"
-                }
-            }
-        }
-    },
-    "light": "Argia",
-    "dark": "Iluna",
-    "system": "Sistema",
-    "notificationsUnavailable": "Ezin izan da jakinarazpenen ezarpenetara sartu. Pantaila hau irekitzen duzun hurrengo aldian berriro saiatuko da.",
-    "history": "Historia",
-    "historySubtitle": "Ikusi aurreko egunak. Sakatu bat xehetasun osoa ikusteko.",
-    "monthAverage": "Hilabeteko batez bestekoa",
-    "cheapestDay": "Egunik merkeena",
-    "dearestDay": "Egunik garestiena",
-    "noHistoryForMonth": "Ez dago hilabete honetarako preziorik argitaratuta.",
-    "previousMonth": "Aurreko hilabetea",
-    "nextMonth": "Hurrengo hilabetea",
-    "todayBadge": "Gaur",
-    "cheaperLegend": "Merkeagoa",
-    "dearerLegend": "Garestiagoa",
-    "bestHours": "Ordurik onenak",
-    "bestHoursSubtitle": "Martxan jartzeko unerik merkeena",
-    "compareSources": "Konparatu",
-    "compareSourcesSubtitle": "Tarifa arautua vs handizkako merkatua",
-    "washingMachine": "Garbigailua",
-    "dishwasher": "Ontzi-garbigailua",
-    "tumbleDryer": "Lehorgailua",
-    "waterHeater": "Ur-berogailua",
-    "electricCar": "Auto elektrikoa",
-    "recommendedSlot": "Hasi {start}(e)tan",
-    "slotRange": "{start}(e)tik {end}(e)ra",
-    "durationHours": "{hours} h",
-    "estimatedCost": "{cost} EUR inguru",
-    "assumesPower": "Zenbatespena, {watts} W inguru suposatuta",
-    "savingVersusWorst": "{amount} EUR inguru aurrezten ditu tarterik garestienarekin alderatuta",
-    "otherGoodSlots": "Beste ordu on batzuk",
-    "tomorrowBadge": "Bihar",
-    "paidToUse": "Prezioa zerotik behera jaisten da tarte honetan",
-    "noWindowAvailable": "Ez da argitaratutako ordu nahikorik geratzen gaur honetarako. Saiatu programa laburrago batekin edo itzuli biharko prezioak iristen direnean.",
-    "noPricesYet": "Oraindik ez dago preziorik gordeta. Konektatu eta eguneratu.",
-    "averagePriceLabel": "Batez bestekoa",
-    "cheapestLabel": "Merkeena",
-    "dearestLabel": "Garestiena",
-    "intervalsPublished": "{count} tarte",
-    "regulatedTariff": "Arautua",
-    "wholesaleMarket": "Handizkakoa",
-    "defaultSourceBadge": "Lehenetsia",
-    "noDataPublished": "Ez dago daturik argitaratuta egun honetarako",
-    "compareExplainer": "Tarifa arautua (PVPC) da etxe gehienek ordaintzen dutena. Handizkako merkatua sortzaileei ordaintzen zaiena da: gehiago mugitzen da eta zerotik behera jaits daiteke eguzki-ekoizpena handia denean.",
-    "retry": "Saiatu berriro",
-    "badRequest": "Eskaera ez zen baliozkoa.",
-    "somethingWentWrong": "Ezin izan da prezio-zerbitzura iritsi.",
-    "liquidGlass": "Beira likidoa",
-    "descriptionLiquidGlass": "Barrak eta orriak lausotzen ditu atzean dagoena ikusteko. Solidora itzultzen da Gardentasuna murriztu edo Kontrastea handitu erabiltzean.",
-    "bandCheap": "Merkea",
-    "bandAverage": "Ertaina",
-    "bandAbove": "Garestia",
-    "bandTop": "Gailurra",
-    "widgetNoData": "Preziorik ez oraindik",
-    "sectionAppearance": "Itxura",
-    "sectionNotifications": "Jakinarazpenak",
-    "sectionPrivacy": "Pribatutasuna",
-    "sectionAbout": "Honi buruz",
-    "nowLabel": "Orain",
-    "privacyPolicy": "Pribatutasun-politika",
-    "privacyPolicyUnavailable": "Ezin izan da pribatutasun-politika kargatu. Egiaztatu konexioa eta saiatu berriro.",
-    "analyticsTitle": "PowerBill hobetzen lagundu nahi duzu?",
-    "analyticsNoAccounts": "PowerBillek ez du konturik. Ez dugu inoiz zure izena, helbide elektronikoa edo kokapena biltzen.",
-    "analyticsWhat": "Baimentzen baduzu, zein pantaila irekitzen diren eta zenbatetan zenbatzen dugu, instalazio honen ausazko identifikatzaile bati lotuta, inoiz ez zuri.",
-    "analyticsWhy": "Aplikazioaren zein zati hobetzea merezi duen esaten digu. Ez da ezer partekatzen edo saltzen, eta Ezarpenetan iritzia alda dezakezu.",
-    "analyticsAllow": "Baimendu",
-    "analyticsDecline": "Ez, eskerrik asko",
-    "termsOfService": "Zerbitzu-baldintzak",
-    "addWidget": "Hasierako pantailako widgeta",
-    "addWidgetAction": "Gehitu",
-    "addWidgetIosSteps": "iOSek ez du uzten aplikazio batek bere widgeta gehitzen. Eutsi sakatuta hasierako pantailari, sakatu Editatu, gero Gehitu widgeta, eta aukeratu PowerBill.",
-    "gotIt": "Ados",
-    "sectionSupport": "Laguntza",
-    "@sectionSupport": {
-        "description": "Heading for the help-and-feedback group in Settings"
-    },
-    "rateApp": "Baloratu PowerBill",
-    "@rateApp": {
-        "description": "Opens the store review prompt"
-    },
-    "reportProblem": "Eman arazo baten berri",
-    "@reportProblem": {
-        "description": "Opens an email to the developer"
-    },
-    "reportEmailSubject": "PowerBill: arazoaren berri",
-    "@reportEmailSubject": {
-        "description": "Subject line of the report email"
-    },
-    "reportEmailBody": "Azaldu zer gertatu den eta zer espero zenuen.\n\n---\nBeheko lerroek bertsioa identifikatzen laguntzen dute. Mesedez, ez ezabatu.\n",
-    "@reportEmailBody": {
-        "description": "Body the report email is prefilled with, above the diagnostics"
-    },
-    "reportEmailUnavailable": "Gailu honetan ez dago posta-aplikaziorik konfiguratuta.",
-    "@reportEmailUnavailable": {
-        "description": "Shown when no mail client can be opened"
-    },
-    "discoverTitle": "Zer egiten du PowerBill-ek",
-    "@discoverTitle": {
-        "description": "Title of the feature tour screen"
-    },
-    "discoverSubtitle": "Aplikazioak egin dezakeen guztia, leku bakarrean.",
-    "@discoverSubtitle": {
-        "description": "Subtitle of the feature tour screen"
-    },
-    "discoverEntry": "Funtzioak",
-    "@discoverEntry": {
-        "description": "Settings row that opens the feature tour"
-    },
-    "discoverNowDetail": "Oraingo prezioa, eta gaurkorako baxua, ertaina ala altua den.",
-    "@discoverNowDetail": {
-        "description": "Feature tour: dashboard"
-    },
-    "discoverForecastDetail": "Eguneko ordu bakoitza grafiko batean, zerrenda osoa azpian duela.",
-    "@discoverForecastDetail": {
-        "description": "Feature tour: day trend"
-    },
-    "discoverBestHoursDetail": "Garbigailua, ontzi-garbigailua edo lehorgailua pizteko tarterik merkeena, eta zenbat aurrezten duzun.",
-    "@discoverBestHoursDetail": {
-        "description": "Feature tour: best hours"
-    },
-    "discoverCompareDetail": "Tarifa arautua eta handizkako merkatua, bata bestearen ondoan.",
-    "@discoverCompareDetail": {
-        "description": "Feature tour: compare"
-    },
-    "discoverHistoryDetail": "Igarotako egunak eta hilabeteak, gaurkoa non dagoen ikusteko.",
-    "@discoverHistoryDetail": {
-        "description": "Feature tour: history"
-    },
-    "discoverNotificationsDetail": "Jakin ezazu ordurik merkeena noiz hasten den, edo prezioa batez bestekoaren gainetik noiz igotzen den.",
-    "@discoverNotificationsDetail": {
-        "description": "Feature tour: notifications"
-    },
-    "discoverWidgetDetail": "Gaurko prezioa hasierako pantailan, aplikazioa ireki gabe.",
-    "@discoverWidgetDetail": {
-        "description": "Feature tour: home-screen widget"
-    },
-    "discoverColorVisionDetail": "Prezio-mailak birkoloreztatzen ditu koloreen ikusmen mota zortzitarako, eta ez du inoiz kolorea bakarrik esanahiaren euskarri uzten.",
-    "@discoverColorVisionDetail": {
-        "description": "Feature tour: colour vision"
-    },
-    "discoverGlassDetail": "Barra zurbilak, prezioak atzetik ikusten uzten dutenak, iOS-en.",
-    "@discoverGlassDetail": {
-        "description": "Feature tour: liquid glass"
-    },
-    "discoverHapticsDetail": "Eutsi sakatuta prezioari gaurko maila Morse kodean jotzen sentitzeko.",
-    "@discoverHapticsDetail": {
-        "description": "Feature tour: haptic band cue"
-    },
-    "bandHapticHint": "Eutsi sakatuta maila sentitzeko",
-    "@bandHapticHint": {
-        "description": "Accessibility hint on the dashboard price"
-    },
-    "bandHapticMorse": "{band} {morse} da Morse kodean",
-    "@bandHapticMorse": {
-        "description": "Shown when the device cannot vibrate a custom pattern",
-        "placeholders": {
-            "band": {
-                "type": "String"
-            },
-            "morse": {
-                "type": "String"
-            }
-        }
-    },
-    "bandCheapLetter": "C",
-    "@bandCheapLetter": {
-        "description": "Single letter tapped out for a cheap hour. Use a letter that exists in Morse."
-    },
-    "bandAverageLetter": "A",
-    "@bandAverageLetter": {
-        "description": "Single letter tapped out for an average hour. Use a letter that exists in Morse."
-    },
-    "bandAboveLetter": "H",
-    "@bandAboveLetter": {
-        "description": "Single letter tapped out for an expensive hour. Use a letter that exists in Morse."
-    },
-    "a11yPriceNow": "Uneko prezioa {price}, gaurkorako {band}",
-    "@a11yPriceNow": {
-        "description": "Screen-reader label for the dashboard price",
-        "placeholders": {
-            "price": {
-                "type": "String"
-            },
-            "band": {
-                "type": "String"
-            }
-        }
-    },
-    "a11yBandCheap": "cheap",
-    "@a11yBandCheap": {
-        "description": "Price band, spoken"
-    },
-    "a11yBandAverage": "batez bestekoan",
-    "@a11yBandAverage": {
-        "description": "Price band, spoken"
-    },
-    "a11yBandAbove": "batez bestekoaren gainetik",
-    "@a11yBandAbove": {
-        "description": "Price band, spoken"
-    },
-    "a11yChart": "Gaurko prezioen grafikoa, orduz ordu. Ibili beheko zerrendan ordu bakoitzerako.",
-    "@a11yChart": {
-        "description": "Screen-reader label for the forecast chart"
-    },
-    "a11yRefresh": "Berriz kargatu gaurko prezioak",
-    "@a11yRefresh": {
-        "description": "Screen-reader label for the refresh button"
-    },
-    "bandHapticTitle": "Sentitu prezioa",
-    "@bandHapticTitle": {
-        "description": "Name of the haptic band cue in the feature tour"
-    },
-    "bandTopLetter": "T",
-    "@bandTopLetter": {
-        "description": "Single letter tapped out for the dearest hours. Use a letter that exists in Morse."
-    },
-    "a11yBandTop": "eguneko garestiena",
-    "@a11yBandTop": {
-        "description": "Price band, spoken"
-    },
-    "romania": "Errumania",
-    "@romania": {
-        "description": "Country name for the Romanian locale"
-    },
-    "saudiArabia": "Saudi Arabia",
-    "@saudiArabia": {
-        "description": "Country name for the Arabic locale"
-    },
-    "costRenderedWithTax": "{price} (BEZa barne)",
-    "@costRenderedWithTax": {
-        "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
-        "placeholders": {
-            "price": {
-                "type": "String"
-            }
-        }
-    },
-    "costRenderedNoTax": "{price} (BEZa gabe)",
-    "@costRenderedNoTax": {
-        "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
-        "placeholders": {
-            "price": {
-                "type": "String"
-            }
-        }
-    },
-    "pricesExcludeTax": "Erakutsitako prezioek ez dituzte zergak barne.",
-    "@pricesExcludeTax": {
-        "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
-    },
-    "hapticTitle": "Prezioa sentitu nahi duzu?",
-    "@hapticTitle": {
-        "description": "Title of the first-run haptic cue sheet"
-    },
-    "hapticWhat": "Eutsi sakatuta prezioari pantaila nagusian eta PowerBill-ek gaurko maila Morse kodean joko du: letra bakarra, segundo bat baino gutxiago.",
-    "@hapticWhat": {
-        "description": "What the haptic cue does"
-    },
-    "hapticWhy": "Maila kolore batek, hitz batek eta barra batek adierazten dute: hirurek begiak behar dituzte. Hau gauza bera da ukimenaren bidez.",
-    "@hapticWhy": {
-        "description": "Why it helps"
-    },
-    "hapticEnable": "Aktibatu",
-    "@hapticEnable": {
-        "description": "Enables the haptic cue"
-    },
-    "hapticSkip": "Orain ez",
-    "@hapticSkip": {
-        "description": "Leaves it off"
-    },
-    "hapticSetting": "Prezioaren ukimen-abisua",
-    "@hapticSetting": {
-        "description": "Settings row label for the haptic cue"
+  "@@locale": "eu",
+  "powerbill": "PowerBill",
+  "today": "{today}",
+  "@today": {
+    "description": "Current day",
+    "placeholders": {
+      "today": {
+        "type": "DateTime",
+        "format": "yyyy/MM/d",
+        "example": "2021/10/11",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
     }
+  },
+  "dayWithTime": "{today}",
+  "@dayWithTime": {
+    "description": "Current day",
+    "placeholders": {
+      "today": {
+        "type": "DateTime",
+        "format": "H:mm:ss",
+        "example": "2021/10/11",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "costWithTax": "{cost} {currency} (BEZa barne)",
+  "@costWithTax": {
+    "description": "Cost of the item including tax",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "description": "The cost of the item in EUR"
+      },
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "costWithTaxExempt": "{cost} {currency} (BEZa gabe)",
+  "@costWithTaxExempt": {
+    "description": "Cost of the item excluding tax",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "description": "The cost of the item in EUR"
+      },
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "from": "{from}(e)tik {to}(e)ra",
+  "@from": {
+    "description": "Time range",
+    "placeholders": {
+      "from": {
+        "type": "DateTime",
+        "format": "H:mm",
+        "isCustomDateFormat": "true"
+      },
+      "to": {
+        "type": "DateTime",
+        "format": "H:mm",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "zero": "0,0000 {currency}",
+  "@zero": {
+    "description": "Zero value with currency",
+    "placeholders": {
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "settings": "Ezarpenak",
+  "openSourceLicenses": "Kode irekiko lizentziak",
+  "appNameAndVersion": "PowerBill v{version}",
+  "@appNameAndVersion": {
+    "description": "App name and version",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "description": "App version"
+      }
+    }
+  },
+  "authors": "© 2025 PowerBill. Eskubide guztiak erreserbatuta.",
+  "detailBrief": "PowerBill energia-kontsumoa kudeatzeko eta aztertzeko tresna boteretsua da. Zure energia-kontsumo patroiei buruzko informazio zehatza eskaintzen du, zure energia-kontsumoari buruzko erabaki informatuak hartzen lagunduz.",
+  "language": "Hizkuntza",
+  "@language": {
+    "description": "The language message"
+  },
+  "ukrainian": "Ukrainiera",
+  "polish": "Poloniera",
+  "unitedKingdom": "Erresuma Batua",
+  "valencian": "Valentziako",
+  "catalan": "Katalana",
+  "asturian": "Asturiera",
+  "basque": "Euskara",
+  "galician": "Galiziera",
+  "usa": "AEB",
+  "italy": "Italia",
+  "spain": "Espainia",
+  "germany": "Alemania",
+  "france": "Frantzia",
+  "portugal": "Portugal",
+  "russia": "Errusia",
+  "japan": "Japonia",
+  "china": "Txina",
+  "korea": "Korea",
+  "india": "India",
+  "brazil": "Brasil",
+  "mexico": "Mexiko",
+  "argentina": "Argentina",
+  "chile": "Txile",
+  "colombia": "Kolonbia",
+  "peru": "Peru",
+  "venezuela": "Venezuela",
+  "ecuador": "Ekuador",
+  "bolivia": "Bolivia",
+  "paraguay": "Paraguai",
+  "uruguay": "Uruguai",
+  "costaRica": "Costa Rica",
+  "panama": "Panama",
+  "nicaragua": "Nikaragua",
+  "honduras": "Honduras",
+  "elSalvador": "El Salvador",
+  "guatemala": "Guatemala",
+  "belize": "Belize",
+  "cuba": "Kuba",
+  "dominicanRepublic": "Dom. Errep.",
+  "puertoRico": "P. Riko",
+  "haiti": "Haiti",
+  "jamaica": "Jamaika",
+  "bahamas": "Bahamak",
+  "barbados": "Barbados",
+  "trinidadAndTobago": "Tr. eta Tob.",
+  "guyana": "Guyana",
+  "suriname": "Surinam",
+  "sweden": "Suedia",
+  "norway": "Norvegia",
+  "denmark": "Danimarka",
+  "finland": "Finlandia",
+  "iceland": "Islandia",
+  "turkey": "Turkia",
+  "belgium": "Belgika",
+  "switzerland": "Suitza",
+  "poland": "Polonia",
+  "canada": "Kanada",
+  "thailand": "Thailandia",
+  "vietnam": "Vietnam",
+  "southKorea": "Hego Korea",
+  "taiwan": "Taiwan",
+  "indonesia": "Indonesia",
+  "netherlands": "Herbehereak",
+  "changeLanguage": "Aldatu hizkuntza",
+  "selectLanguage": "Hautatu hizkuntza",
+  "theme": "Gaia",
+  "changeTheme": "Aldatu gaia",
+  "selectTheme": "Hautatu gaia",
+  "font": "Letra-tipoa",
+  "changeFont": "Aldatu letra-tipoa",
+  "selectFont": "Hautatu letra-tipoa",
+  "colorBlindness": "Kolore-ikusmena",
+  "selectColorBlindness": "Hautatu daltonismo modua",
+  "changeColorBlindness": "Aldatu daltonismo modua",
+  "color": "Kolorea",
+  "changeColor": "Aldatu kolorea",
+  "selectColor": "Hautatu kolorea",
+  "none": "Bat ere ez",
+  "protanopia": "Protanopia",
+  "deuteranopia": "Deuteranopia",
+  "tritanopia": "Tritanopia",
+  "achromatopsia": "Akromatopsia",
+  "achromatomaly": "Akromatopsia partziala",
+  "tritanomaly": "Tritanomalia",
+  "deuteranomaly": "Deuteranomalia",
+  "protanomaly": "Protanomalia",
+  "kansas": "Kansas",
+  "polar": "Polarra",
+  "segoeUI": "Segoe UI",
+  "roboto": "Roboto",
+  "peakTime": "Ordu gailurra",
+  "detailPeakTime": "Kostua batez besteko kostua baino altuagoa da.",
+  "gdpr": "GDPR",
+  "dataCollection": "Datuen bilketa",
+  "accept": "Onartu",
+  "decline": "Ukatu",
+  "update": "Eguneratu",
+  "chartTime": "{time}",
+  "@chartTime": {
+    "description": "Time in chart",
+    "placeholders": {
+      "time": {
+        "type": "DateTime",
+        "format": "H:mm",
+        "example": "18:00",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "energyConsumptionForecast": "Energia kontsumoaren iragarpena",
+  "chronologicalPrice": "Prezio kronologikoa",
+  "cost": "{cost}",
+  "@cost": {
+    "description": "Decimal value",
+    "placeholders": {
+      "cost": {
+        "type": "double",
+        "format": "currency",
+        "optionalParameters": {
+          "decimalDigits": 2,
+          "name": "EUR",
+          "symbol": "€",
+          "customPattern": "¤#0.00"
+        }
+      }
+    }
+  },
+  "light": "Argia",
+  "dark": "Iluna",
+  "system": "Sistema",
+  "notificationsUnavailable": "Ezin izan da jakinarazpenen ezarpenetara sartu. Pantaila hau irekitzen duzun hurrengo aldian berriro saiatuko da.",
+  "history": "Historia",
+  "historySubtitle": "Ikusi aurreko egunak. Sakatu bat xehetasun osoa ikusteko.",
+  "monthAverage": "Hilabeteko batez bestekoa",
+  "cheapestDay": "Egunik merkeena",
+  "dearestDay": "Egunik garestiena",
+  "noHistoryForMonth": "Ez dago hilabete honetarako preziorik argitaratuta.",
+  "previousMonth": "Aurreko hilabetea",
+  "nextMonth": "Hurrengo hilabetea",
+  "todayBadge": "Gaur",
+  "cheaperLegend": "Merkeagoa",
+  "dearerLegend": "Garestiagoa",
+  "bestHours": "Ordurik onenak",
+  "bestHoursSubtitle": "Martxan jartzeko unerik merkeena",
+  "compareSources": "Konparatu",
+  "compareSourcesSubtitle": "Tarifa arautua vs handizkako merkatua",
+  "washingMachine": "Garbigailua",
+  "dishwasher": "Ontzi-garbigailua",
+  "tumbleDryer": "Lehorgailua",
+  "waterHeater": "Ur-berogailua",
+  "electricCar": "Auto elektrikoa",
+  "recommendedSlot": "Hasi {start}(e)tan",
+  "slotRange": "{start}(e)tik {end}(e)ra",
+  "durationHours": "{hours} h",
+  "estimatedCost": "{cost} EUR inguru",
+  "assumesPower": "Zenbatespena, {watts} W inguru suposatuta",
+  "savingVersusWorst": "{amount} EUR inguru aurrezten ditu tarterik garestienarekin alderatuta",
+  "otherGoodSlots": "Beste ordu on batzuk",
+  "tomorrowBadge": "Bihar",
+  "paidToUse": "Prezioa zerotik behera jaisten da tarte honetan",
+  "noWindowAvailable": "Ez da argitaratutako ordu nahikorik geratzen gaur honetarako. Saiatu programa laburrago batekin edo itzuli biharko prezioak iristen direnean.",
+  "noPricesYet": "Oraindik ez dago preziorik gordeta. Konektatu eta eguneratu.",
+  "averagePriceLabel": "Batez bestekoa",
+  "cheapestLabel": "Merkeena",
+  "dearestLabel": "Garestiena",
+  "intervalsPublished": "{count} tarte",
+  "regulatedTariff": "Arautua",
+  "wholesaleMarket": "Handizkakoa",
+  "defaultSourceBadge": "Lehenetsia",
+  "noDataPublished": "Ez dago daturik argitaratuta egun honetarako",
+  "compareExplainer": "Tarifa arautua (PVPC) da etxe gehienek ordaintzen dutena. Handizkako merkatua sortzaileei ordaintzen zaiena da: gehiago mugitzen da eta zerotik behera jaits daiteke eguzki-ekoizpena handia denean.",
+  "retry": "Saiatu berriro",
+  "badRequest": "Eskaera ez zen baliozkoa.",
+  "somethingWentWrong": "Ezin izan da prezio-zerbitzura iritsi.",
+  "liquidGlass": "Beira likidoa",
+  "descriptionLiquidGlass": "Barrak eta orriak lausotzen ditu atzean dagoena ikusteko. Solidora itzultzen da Gardentasuna murriztu edo Kontrastea handitu erabiltzean.",
+  "bandCheap": "Merkea",
+  "bandAverage": "Ertaina",
+  "bandAbove": "Garestia",
+  "bandTop": "Gailurra",
+  "widgetNoData": "Preziorik ez oraindik",
+  "sectionAppearance": "Itxura",
+  "sectionNotifications": "Jakinarazpenak",
+  "sectionPrivacy": "Pribatutasuna",
+  "sectionAbout": "Honi buruz",
+  "nowLabel": "Orain",
+  "privacyPolicy": "Pribatutasun-politika",
+  "privacyPolicyUnavailable": "Ezin izan da pribatutasun-politika kargatu. Egiaztatu konexioa eta saiatu berriro.",
+  "analyticsTitle": "PowerBill hobetzen lagundu nahi duzu?",
+  "analyticsNoAccounts": "PowerBillek ez du konturik. Ez dugu inoiz zure izena, helbide elektronikoa edo kokapena biltzen.",
+  "analyticsWhat": "Baimentzen baduzu, zein pantaila irekitzen diren eta zenbatetan zenbatzen dugu, instalazio honen ausazko identifikatzaile bati lotuta, inoiz ez zuri.",
+  "analyticsWhy": "Aplikazioaren zein zati hobetzea merezi duen esaten digu. Ez da ezer partekatzen edo saltzen, eta Ezarpenetan iritzia alda dezakezu.",
+  "analyticsAllow": "Baimendu",
+  "analyticsDecline": "Ez, eskerrik asko",
+  "termsOfService": "Zerbitzu-baldintzak",
+  "addWidget": "Hasierako pantailako widgeta",
+  "addWidgetAction": "Gehitu",
+  "addWidgetIosSteps": "iOSek ez du uzten aplikazio batek bere widgeta gehitzen. Eutsi sakatuta hasierako pantailari, sakatu Editatu, gero Gehitu widgeta, eta aukeratu PowerBill.",
+  "gotIt": "Ados",
+  "sectionSupport": "Laguntza",
+  "@sectionSupport": {
+    "description": "Heading for the help-and-feedback group in Settings"
+  },
+  "rateApp": "Baloratu PowerBill",
+  "@rateApp": {
+    "description": "Opens the store review prompt"
+  },
+  "reportProblem": "Eman arazo baten berri",
+  "@reportProblem": {
+    "description": "Opens an email to the developer"
+  },
+  "reportEmailSubject": "PowerBill: arazoaren berri",
+  "@reportEmailSubject": {
+    "description": "Subject line of the report email"
+  },
+  "reportEmailBody": "Azaldu zer gertatu den eta zer espero zenuen.\n\n---\nBeheko lerroek bertsioa identifikatzen laguntzen dute. Mesedez, ez ezabatu.\n",
+  "@reportEmailBody": {
+    "description": "Body the report email is prefilled with, above the diagnostics"
+  },
+  "reportEmailUnavailable": "Gailu honetan ez dago posta-aplikaziorik konfiguratuta.",
+  "@reportEmailUnavailable": {
+    "description": "Shown when no mail client can be opened"
+  },
+  "discoverTitle": "Zer egiten du PowerBill-ek",
+  "@discoverTitle": {
+    "description": "Title of the feature tour screen"
+  },
+  "discoverSubtitle": "Aplikazioak egin dezakeen guztia, leku bakarrean.",
+  "@discoverSubtitle": {
+    "description": "Subtitle of the feature tour screen"
+  },
+  "discoverEntry": "Funtzioak",
+  "@discoverEntry": {
+    "description": "Settings row that opens the feature tour"
+  },
+  "discoverNowDetail": "Oraingo prezioa, eta gaurkorako baxua, ertaina ala altua den.",
+  "@discoverNowDetail": {
+    "description": "Feature tour: dashboard"
+  },
+  "discoverForecastDetail": "Eguneko ordu bakoitza grafiko batean, zerrenda osoa azpian duela.",
+  "@discoverForecastDetail": {
+    "description": "Feature tour: day trend"
+  },
+  "discoverBestHoursDetail": "Garbigailua, ontzi-garbigailua edo lehorgailua pizteko tarterik merkeena, eta zenbat aurrezten duzun.",
+  "@discoverBestHoursDetail": {
+    "description": "Feature tour: best hours"
+  },
+  "discoverCompareDetail": "Tarifa arautua eta handizkako merkatua, bata bestearen ondoan.",
+  "@discoverCompareDetail": {
+    "description": "Feature tour: compare"
+  },
+  "discoverHistoryDetail": "Igarotako egunak eta hilabeteak, gaurkoa non dagoen ikusteko.",
+  "@discoverHistoryDetail": {
+    "description": "Feature tour: history"
+  },
+  "discoverNotificationsDetail": "Jakin ezazu ordurik merkeena noiz hasten den, edo prezioa batez bestekoaren gainetik noiz igotzen den.",
+  "@discoverNotificationsDetail": {
+    "description": "Feature tour: notifications"
+  },
+  "discoverWidgetDetail": "Gaurko prezioa hasierako pantailan, aplikazioa ireki gabe.",
+  "@discoverWidgetDetail": {
+    "description": "Feature tour: home-screen widget"
+  },
+  "discoverColorVisionDetail": "Prezio-mailak birkoloreztatzen ditu koloreen ikusmen mota zortzitarako, eta ez du inoiz kolorea bakarrik esanahiaren euskarri uzten.",
+  "@discoverColorVisionDetail": {
+    "description": "Feature tour: colour vision"
+  },
+  "discoverGlassDetail": "Barra zurbilak, prezioak atzetik ikusten uzten dutenak, iOS-en.",
+  "@discoverGlassDetail": {
+    "description": "Feature tour: liquid glass"
+  },
+  "discoverHapticsDetail": "Eutsi sakatuta prezioari gaurko maila Morse kodean jotzen sentitzeko.",
+  "@discoverHapticsDetail": {
+    "description": "Feature tour: haptic band cue"
+  },
+  "bandHapticHint": "Eutsi sakatuta maila sentitzeko",
+  "@bandHapticHint": {
+    "description": "Accessibility hint on the dashboard price"
+  },
+  "bandHapticMorse": "{band} {morse} da Morse kodean",
+  "@bandHapticMorse": {
+    "description": "Shown when the device cannot vibrate a custom pattern",
+    "placeholders": {
+      "band": {
+        "type": "String"
+      },
+      "morse": {
+        "type": "String"
+      }
+    }
+  },
+  "bandCheapLetter": "C",
+  "@bandCheapLetter": {
+    "description": "Single letter tapped out for a cheap hour. Use a letter that exists in Morse."
+  },
+  "bandAverageLetter": "A",
+  "@bandAverageLetter": {
+    "description": "Single letter tapped out for an average hour. Use a letter that exists in Morse."
+  },
+  "bandAboveLetter": "H",
+  "@bandAboveLetter": {
+    "description": "Single letter tapped out for an expensive hour. Use a letter that exists in Morse."
+  },
+  "a11yPriceNow": "Uneko prezioa {price}, gaurkorako {band}",
+  "@a11yPriceNow": {
+    "description": "Screen-reader label for the dashboard price",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "band": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yBandCheap": "cheap",
+  "@a11yBandCheap": {
+    "description": "Price band, spoken"
+  },
+  "a11yBandAverage": "batez bestekoan",
+  "@a11yBandAverage": {
+    "description": "Price band, spoken"
+  },
+  "a11yBandAbove": "batez bestekoaren gainetik",
+  "@a11yBandAbove": {
+    "description": "Price band, spoken"
+  },
+  "a11yChart": "Gaurko prezioen grafikoa, orduz ordu. Ibili beheko zerrendan ordu bakoitzerako.",
+  "@a11yChart": {
+    "description": "Screen-reader label for the forecast chart"
+  },
+  "a11yRefresh": "Berriz kargatu gaurko prezioak",
+  "@a11yRefresh": {
+    "description": "Screen-reader label for the refresh button"
+  },
+  "bandHapticTitle": "Sentitu prezioa",
+  "@bandHapticTitle": {
+    "description": "Name of the haptic band cue in the feature tour"
+  },
+  "bandTopLetter": "T",
+  "@bandTopLetter": {
+    "description": "Single letter tapped out for the dearest hours. Use a letter that exists in Morse."
+  },
+  "a11yBandTop": "eguneko garestiena",
+  "@a11yBandTop": {
+    "description": "Price band, spoken"
+  },
+  "romania": "Errumania",
+  "@romania": {
+    "description": "Country name for the Romanian locale"
+  },
+  "saudiArabia": "Saudi Arabia",
+  "@saudiArabia": {
+    "description": "Country name for the Arabic locale"
+  },
+  "costRenderedWithTax": "{price} (BEZa barne)",
+  "@costRenderedWithTax": {
+    "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "costRenderedNoTax": "{price} (BEZa gabe)",
+  "@costRenderedNoTax": {
+    "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pricesExcludeTax": "Erakutsitako prezioek ez dituzte zergak barne.",
+  "@pricesExcludeTax": {
+    "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
+  },
+  "hapticTitle": "Prezioa sentitu nahi duzu?",
+  "@hapticTitle": {
+    "description": "Title of the first-run haptic cue sheet"
+  },
+  "hapticWhat": "Eutsi sakatuta prezioari pantaila nagusian eta PowerBill-ek gaurko maila Morse kodean joko du: letra bakarra, segundo bat baino gutxiago.",
+  "@hapticWhat": {
+    "description": "What the haptic cue does"
+  },
+  "hapticWhy": "Maila kolore batek, hitz batek eta barra batek adierazten dute: hirurek begiak behar dituzte. Hau gauza bera da ukimenaren bidez.",
+  "@hapticWhy": {
+    "description": "Why it helps"
+  },
+  "hapticEnable": "Aktibatu",
+  "@hapticEnable": {
+    "description": "Enables the haptic cue"
+  },
+  "hapticSkip": "Orain ez",
+  "@hapticSkip": {
+    "description": "Leaves it off"
+  },
+  "hapticSetting": "Prezioaren ukimen-abisua",
+  "@hapticSetting": {
+    "description": "Settings row label for the haptic cue"
+  },
+  "alertCheapestHourTitle": "Ordurik merkeena",
+  "alertCheapestHourBody": "Eguneko ordurik merkeena orain hasten da.",
+  "alertCheapestWindowTitle": "Tarterik onena",
+  "alertCheapestWindowBody": "Garbigailurako edo lehorgailurako tarterik onena orain hasten da.",
+  "alertPriceSpikeTitle": "Prezioa igoko da",
+  "alertPriceSpikeBody": "Prezioa nabarmen igoko da hurrengo orduan."
 }

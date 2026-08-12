@@ -796,6 +796,26 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get hapticSetting => 'Avís hàptic del preu';
+
+  @override
+  String get alertCheapestHourTitle => 'Hora més barata';
+
+  @override
+  String get alertCheapestHourBody => 'Ara comença l\'hora més barata del dia.';
+
+  @override
+  String get alertCheapestWindowTitle => 'Millor franja';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'Ara comença la millor franja per a la rentadora o l\'assecadora.';
+
+  @override
+  String get alertPriceSpikeTitle => 'El preu pujarà';
+
+  @override
+  String get alertPriceSpikeBody =>
+      'El preu puja amb força durant la propera hora.';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -1590,6 +1610,26 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get hapticSetting => 'Avís hàptic del preu';
+
+  @override
+  String get alertCheapestHourTitle => 'Hora més barata';
+
+  @override
+  String get alertCheapestHourBody => 'Ara comença l\'hora més barata del dia.';
+
+  @override
+  String get alertCheapestWindowTitle => 'Millor franja';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'Ara comença la millor franja per a la rentadora o l\'assecadora.';
+
+  @override
+  String get alertPriceSpikeTitle => 'El preu pujarà';
+
+  @override
+  String get alertPriceSpikeBody =>
+      'El preu puja amb força durant la propera hora.';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -2387,4 +2427,24 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get hapticSetting => 'Avís hàptic del preu';
+
+  @override
+  String get alertCheapestHourTitle => 'Hora més barata';
+
+  @override
+  String get alertCheapestHourBody => 'Ara comença l\'hora més barata del dia.';
+
+  @override
+  String get alertCheapestWindowTitle => 'Millor franja';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'Ara comença la millor franja per a la rentadora o l\'assecadora.';
+
+  @override
+  String get alertPriceSpikeTitle => 'El preu pujarà';
+
+  @override
+  String get alertPriceSpikeBody =>
+      'El preu puja amb força durant la propera hora.';
 }

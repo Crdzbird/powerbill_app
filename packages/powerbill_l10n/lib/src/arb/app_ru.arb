@@ -1,504 +1,510 @@
 {
-    "@@locale": "ru",
-    "powerbill": "PowerBill",
-    "today": "{today}",
-    "@today": {
-        "description": "Current day",
-        "placeholders": {
-            "today": {
-                "type": "DateTime",
-                "format": "d.MM.yyyy",
-                "example": "11.10.2021",
-                "description": "Based on the current date and time",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "dayWithTime": "{today}",
-    "@dayWithTime": {
-        "description": "Current day",
-        "placeholders": {
-            "today": {
-                "type": "DateTime",
-                "format": "H:mm:ss",
-                "example": "11.10.2021",
-                "description": "Based on the current date and time",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "costWithTax": "{cost} {currency} (с НДС)",
-    "@costWithTax": {
-        "description": "Cost of the item including tax",
-        "placeholders": {
-            "cost": {
-                "type": "String",
-                "description": "The cost of the item in RUB"
-            },
-            "currency": {
-                "type": "String",
-                "description": "Currency symbol"
-            }
-        }
-    },
-    "costWithTaxExempt": "{cost} {currency} (без НДС)",
-    "@costWithTaxExempt": {
-        "description": "Cost of the item excluding tax",
-        "placeholders": {
-            "cost": {
-                "type": "String",
-                "description": "The cost of the item in RUB"
-            },
-            "currency": {
-                "type": "String",
-                "description": "Currency symbol"
-            }
-        }
-    },
-    "from": "с {from} до {to}",
-    "@from": {
-        "description": "Time range",
-        "placeholders": {
-            "from": {
-                "type": "DateTime",
-                "format": "H:mm",
-                "isCustomDateFormat": "true"
-            },
-            "to": {
-                "type": "DateTime",
-                "format": "H:mm",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "zero": "0,0000 {currency}",
-    "@zero": {
-        "description": "Zero value with currency",
-        "placeholders": {
-            "currency": {
-                "type": "String",
-                "description": "Currency symbol"
-            }
-        }
-    },
-    "settings": "Настройки",
-    "openSourceLicenses": "Лицензии открытого исходного кода",
-    "appNameAndVersion": "PowerBill v{version}",
-    "@appNameAndVersion": {
-        "description": "App name and version",
-        "placeholders": {
-            "version": {
-                "type": "String",
-                "description": "App version"
-            }
-        }
-    },
-    "authors": "© 2025 PowerBill. Все права защищены.",
-    "detailBrief": "PowerBill, это мощный инструмент для управления и анализа потребления энергии. Он предоставляет подробную информацию о ваших моделях потребления энергии, помогая принимать обоснованные решения о вашем энергопотреблении.",
-    "language": "Язык",
-    "@language": {
-        "description": "The language message"
-    },
-    "ukrainian": "Украинский",
-    "polish": "Польский",
-    "unitedKingdom": "Великобритания",
-    "valencian": "Валенсийский",
-    "catalan": "Каталонский",
-    "asturian": "Астурийский",
-    "basque": "Баскский",
-    "galician": "Галисийский",
-    "usa": "США",
-    "italy": "Италия",
-    "spain": "Испания",
-    "germany": "Германия",
-    "france": "Франция",
-    "portugal": "Португалия",
-    "russia": "Россия",
-    "japan": "Япония",
-    "china": "Китай",
-    "korea": "Корея",
-    "india": "Индия",
-    "brazil": "Бразилия",
-    "mexico": "Мексика",
-    "argentina": "Аргентина",
-    "chile": "Чили",
-    "colombia": "Колумбия",
-    "peru": "Перу",
-    "venezuela": "Венесуэла",
-    "ecuador": "Эквадор",
-    "bolivia": "Боливия",
-    "paraguay": "Парагвай",
-    "uruguay": "Уругвай",
-    "costaRica": "Коста-Рика",
-    "panama": "Панама",
-    "nicaragua": "Никарагуа",
-    "honduras": "Гондурас",
-    "elSalvador": "Эль Сальвадор",
-    "guatemala": "Гватемала",
-    "belize": "Белиз",
-    "cuba": "Куба",
-    "dominicanRepublic": "Дом. Респ.",
-    "puertoRico": "Пуэрто-Рико",
-    "haiti": "Гаити",
-    "jamaica": "Ямайка",
-    "bahamas": "Багамы",
-    "barbados": "Барбадос",
-    "trinidadAndTobago": "Тр. и Тоб.",
-    "guyana": "Гайана",
-    "suriname": "Суринам",
-    "sweden": "Швеция",
-    "norway": "Норвегия",
-    "denmark": "Дания",
-    "finland": "Финляндия",
-    "iceland": "Исландия",
-    "turkey": "Турция",
-    "belgium": "Бельгия",
-    "switzerland": "Швейцария",
-    "poland": "Польша",
-    "canada": "Канада",
-    "thailand": "Таиланд",
-    "vietnam": "Вьетнам",
-    "southKorea": "Южная Корея",
-    "taiwan": "Тайвань",
-    "indonesia": "Индонезия",
-    "netherlands": "Нидерланды",
-    "changeLanguage": "Изменить язык",
-    "selectLanguage": "Выбрать язык",
-    "theme": "Тема",
-    "changeTheme": "Изменить тему",
-    "selectTheme": "Выбрать тему",
-    "font": "Шрифт",
-    "changeFont": "Изменить шрифт",
-    "selectFont": "Выбрать шрифт",
-    "colorBlindness": "Цветовое зрение",
-    "selectColorBlindness": "Выбрать режим дальтонизма",
-    "changeColorBlindness": "Изменить режим дальтонизма",
-    "color": "Цвет",
-    "changeColor": "Изменить цвет",
-    "selectColor": "Выбрать цвет",
-    "none": "Нет",
-    "protanopia": "Протанопия",
-    "deuteranopia": "Дейтеранопия",
-    "tritanopia": "Тританопия",
-    "achromatopsia": "Ахроматопсия",
-    "achromatomaly": "Ахроматомалия",
-    "tritanomaly": "Тританомалия",
-    "deuteranomaly": "Дейтераномалия",
-    "protanomaly": "Протаномалия",
-    "kansas": "Канзас",
-    "polar": "Полярная",
-    "segoeUI": "Segoe UI",
-    "roboto": "Roboto",
-    "peakTime": "Пиковое время",
-    "detailPeakTime": "Стоимость выше средней стоимости.",
-    "gdpr": "GDPR",
-    "dataCollection": "Сбор и использование данных",
-    "accept": "Принять",
-    "decline": "Отклонить",
-    "update": "Обновить",
-    "chartTime": "{time}",
-    "@chartTime": {
-        "description": "Time in chart",
-        "placeholders": {
-            "time": {
-                "type": "DateTime",
-                "format": "H:mm",
-                "example": "18:00",
-                "description": "Based on the current date and time",
-                "isCustomDateFormat": "true"
-            }
-        }
-    },
-    "energyConsumptionForecast": "Прогноз потребления энергии",
-    "chronologicalPrice": "Хронологическая цена",
-    "cost": "{cost}",
-    "@cost": {
-        "description": "Decimal value",
-        "placeholders": {
-            "cost": {
-                "type": "double",
-                "format": "currency",
-                "optionalParameters": {
-                    "decimalDigits": 2,
-                    "name": "EUR",
-                    "symbol": "€",
-                    "customPattern": "¤#0.00"
-                }
-            }
-        }
-    },
-    "light": "Светлая",
-    "dark": "Темная",
-    "system": "Системная",
-    "notificationsUnavailable": "Не удалось получить настройки уведомлений. Попытка повторится при следующем открытии этого экрана.",
-    "history": "История",
-    "historySubtitle": "Просмотр прошедших дней. Нажмите на день, чтобы увидеть полную разбивку.",
-    "monthAverage": "Среднее за месяц",
-    "cheapestDay": "Самый дешёвый день",
-    "dearestDay": "Самый дорогой день",
-    "noHistoryForMonth": "За этот месяц цены не опубликованы.",
-    "previousMonth": "Предыдущий месяц",
-    "nextMonth": "Следующий месяц",
-    "todayBadge": "Сегодня",
-    "cheaperLegend": "Дешевле",
-    "dearerLegend": "Дороже",
-    "bestHours": "Лучшие часы",
-    "bestHoursSubtitle": "Самое дешёвое время для запуска",
-    "compareSources": "Сравнить",
-    "compareSourcesSubtitle": "Регулируемый тариф против оптового рынка",
-    "washingMachine": "Стиральная машина",
-    "dishwasher": "Посудомоечная машина",
-    "tumbleDryer": "Сушильная машина",
-    "waterHeater": "Водонагреватель",
-    "electricCar": "Электромобиль",
-    "recommendedSlot": "Начать в {start}",
-    "slotRange": "с {start} до {end}",
-    "durationHours": "{hours} ч",
-    "estimatedCost": "Около {cost} EUR",
-    "assumesPower": "Оценка при мощности около {watts} Вт",
-    "savingVersusWorst": "Экономит около {amount} EUR по сравнению с самым дорогим интервалом",
-    "otherGoodSlots": "Другие удачные часы",
-    "tomorrowBadge": "Завтра",
-    "paidToUse": "В этом интервале цена опускается ниже нуля",
-    "noWindowAvailable": "На сегодня опубликовано недостаточно часов для этого. Попробуйте более короткую программу или вернитесь, когда появятся завтрашние цены.",
-    "noPricesYet": "Цены ещё не сохранены. Подключитесь и обновите.",
-    "averagePriceLabel": "Среднее",
-    "cheapestLabel": "Минимум",
-    "dearestLabel": "Максимум",
-    "intervalsPublished": "Интервалы: {count}",
-    "regulatedTariff": "Регулируемый",
-    "wholesaleMarket": "Оптовый",
-    "defaultSourceBadge": "По умолчанию",
-    "noDataPublished": "За этот день ничего не опубликовано",
-    "compareExplainer": "Регулируемый тариф (PVPC). Это то, что платит большинство домохозяйств. Оптовый рынок. Это то, что получают генерирующие компании: он колеблется сильнее и может опускаться ниже нуля при высокой выработке солнечной энергии.",
-    "retry": "Повторить",
-    "badRequest": "Запрос был некорректным.",
-    "somethingWentWrong": "Не удалось связаться со службой цен.",
-    "liquidGlass": "Жидкое стекло",
-    "descriptionLiquidGlass": "Матирует панели и листы, чтобы сквозь них просвечивал фон. Возвращается к сплошному при «Уменьшении прозрачности» или «Увеличении контраста».",
-    "bandCheap": "Дёшево",
-    "bandAverage": "Средне",
-    "bandAbove": "Дорого",
-    "bandTop": "Пик",
-    "widgetNoData": "Цен пока нет",
-    "sectionAppearance": "Оформление",
-    "sectionNotifications": "Уведомления",
-    "sectionPrivacy": "Конфиденциальность",
-    "sectionAbout": "О приложении",
-    "nowLabel": "Сейчас",
-    "privacyPolicy": "Политика конфиденциальности",
-    "privacyPolicyUnavailable": "Не удалось загрузить политику конфиденциальности. Проверьте соединение и попробуйте снова.",
-    "analyticsTitle": "Помочь улучшить PowerBill?",
-    "analyticsNoAccounts": "В PowerBill нет учётных записей. Мы никогда не собираем ваше имя, адрес электронной почты или местоположение.",
-    "analyticsWhat": "Если вы разрешите, мы считаем, какие экраны открываются и как часто,, привязано к случайному идентификатору этой установки, а не к вам.",
-    "analyticsWhy": "Это показывает, какие части приложения стоит улучшать. Ничего из этого не передаётся и не продаётся, и вы можете передумать в настройках.",
-    "analyticsAllow": "Разрешить",
-    "analyticsDecline": "Нет, спасибо",
-    "termsOfService": "Условия использования",
-    "addWidget": "Виджет на экране «Домой»",
-    "addWidgetAction": "Добавить",
-    "addWidgetIosSteps": "iOS не позволяет приложению добавить свой виджет. Нажмите и удерживайте экран «Домой», коснитесь «Править», затем «Добавить виджет» и выберите PowerBill.",
-    "gotIt": "Понятно",
-    "sectionSupport": "Поддержка",
-    "@sectionSupport": {
-        "description": "Heading for the help-and-feedback group in Settings"
-    },
-    "rateApp": "Оценить PowerBill",
-    "@rateApp": {
-        "description": "Opens the store review prompt"
-    },
-    "reportProblem": "Сообщить о проблеме",
-    "@reportProblem": {
-        "description": "Opens an email to the developer"
-    },
-    "reportEmailSubject": "PowerBill: сообщение о проблеме",
-    "@reportEmailSubject": {
-        "description": "Subject line of the report email"
-    },
-    "reportEmailBody": "Опишите, что произошло и чего вы ожидали вместо этого.\n\n---\nСтроки ниже помогают определить сборку. Пожалуйста, не удаляйте их.\n",
-    "@reportEmailBody": {
-        "description": "Body the report email is prefilled with, above the diagnostics"
-    },
-    "reportEmailUnavailable": "На этом устройстве не настроено ни одно почтовое приложение.",
-    "@reportEmailUnavailable": {
-        "description": "Shown when no mail client can be opened"
-    },
-    "discoverTitle": "Что умеет PowerBill",
-    "@discoverTitle": {
-        "description": "Title of the feature tour screen"
-    },
-    "discoverSubtitle": "Всё, что умеет приложение, в одном месте.",
-    "@discoverSubtitle": {
-        "description": "Subtitle of the feature tour screen"
-    },
-    "discoverEntry": "Возможности",
-    "@discoverEntry": {
-        "description": "Settings row that opens the feature tour"
-    },
-    "discoverNowDetail": "Цена прямо сейчас и то, низкая она, средняя или высокая для сегодняшнего дня.",
-    "@discoverNowDetail": {
-        "description": "Feature tour: dashboard"
-    },
-    "discoverForecastDetail": "Каждый час суток на графике, а под ним, полный список.",
-    "@discoverForecastDetail": {
-        "description": "Feature tour: day trend"
-    },
-    "discoverBestHoursDetail": "Самое дешёвое окно для стиральной или посудомоечной машины либо сушилки, и сколько это экономит.",
-    "@discoverBestHoursDetail": {
-        "description": "Feature tour: best hours"
-    },
-    "discoverCompareDetail": "Регулируемый тариф рядом с оптовым рынком.",
-    "@discoverCompareDetail": {
-        "description": "Feature tour: compare"
-    },
-    "discoverHistoryDetail": "Прошедшие дни и месяцы, чтобы увидеть, каким выходит сегодняшний.",
-    "@discoverHistoryDetail": {
-        "description": "Feature tour: history"
-    },
-    "discoverNotificationsDetail": "Узнавайте, когда начинается самый дешёвый час или цена поднимается выше средней.",
-    "@discoverNotificationsDetail": {
-        "description": "Feature tour: notifications"
-    },
-    "discoverWidgetDetail": "Сегодняшняя цена на главном экране, без открытия приложения.",
-    "@discoverWidgetDetail": {
-        "description": "Feature tour: home-screen widget"
-    },
-    "discoverColorVisionDetail": "Перекрашивает ценовые уровни под восемь видов цветового зрения и никогда не оставляет смысл одному лишь цвету.",
-    "@discoverColorVisionDetail": {
-        "description": "Feature tour: colour vision"
-    },
-    "discoverGlassDetail": "Матовые панели, сквозь которые видны цены,, на iOS.",
-    "@discoverGlassDetail": {
-        "description": "Feature tour: liquid glass"
-    },
-    "discoverHapticsDetail": "Удерживайте цену, чтобы почувствовать сегодняшний уровень, отстуканный азбукой Морзе.",
-    "@discoverHapticsDetail": {
-        "description": "Feature tour: haptic band cue"
-    },
-    "bandHapticHint": "Удерживайте, чтобы почувствовать уровень",
-    "@bandHapticHint": {
-        "description": "Accessibility hint on the dashboard price"
-    },
-    "bandHapticMorse": "{band}, это {morse} по Морзе",
-    "@bandHapticMorse": {
-        "description": "Shown when the device cannot vibrate a custom pattern",
-        "placeholders": {
-            "band": {
-                "type": "String"
-            },
-            "morse": {
-                "type": "String"
-            }
-        }
-    },
-    "bandCheapLetter": "C",
-    "@bandCheapLetter": {
-        "description": "Single letter tapped out for a cheap hour. Use a letter that exists in Morse."
-    },
-    "bandAverageLetter": "A",
-    "@bandAverageLetter": {
-        "description": "Single letter tapped out for an average hour. Use a letter that exists in Morse."
-    },
-    "bandAboveLetter": "H",
-    "@bandAboveLetter": {
-        "description": "Single letter tapped out for an expensive hour. Use a letter that exists in Morse."
-    },
-    "a11yPriceNow": "Текущая цена {price}, {band} для сегодняшнего дня",
-    "@a11yPriceNow": {
-        "description": "Screen-reader label for the dashboard price",
-        "placeholders": {
-            "price": {
-                "type": "String"
-            },
-            "band": {
-                "type": "String"
-            }
-        }
-    },
-    "a11yBandCheap": "cheap",
-    "@a11yBandCheap": {
-        "description": "Price band, spoken"
-    },
-    "a11yBandAverage": "на уровне средней",
-    "@a11yBandAverage": {
-        "description": "Price band, spoken"
-    },
-    "a11yBandAbove": "выше средней",
-    "@a11yBandAbove": {
-        "description": "Price band, spoken"
-    },
-    "a11yChart": "График сегодняшних цен по часам. Пролистайте список ниже для каждого часа.",
-    "@a11yChart": {
-        "description": "Screen-reader label for the forecast chart"
-    },
-    "a11yRefresh": "Обновить сегодняшние цены",
-    "@a11yRefresh": {
-        "description": "Screen-reader label for the refresh button"
-    },
-    "bandHapticTitle": "Почувствовать цену",
-    "@bandHapticTitle": {
-        "description": "Name of the haptic band cue in the feature tour"
-    },
-    "bandTopLetter": "T",
-    "@bandTopLetter": {
-        "description": "Single letter tapped out for the dearest hours. Use a letter that exists in Morse."
-    },
-    "a11yBandTop": "самая дорогая за день",
-    "@a11yBandTop": {
-        "description": "Price band, spoken"
-    },
-    "romania": "Румыния",
-    "@romania": {
-        "description": "Country name for the Romanian locale"
-    },
-    "saudiArabia": "Саудовская Аравия",
-    "@saudiArabia": {
-        "description": "Country name for the Arabic locale"
-    },
-    "costRenderedWithTax": "{price} (с НДС)",
-    "@costRenderedWithTax": {
-        "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
-        "placeholders": {
-            "price": {
-                "type": "String"
-            }
-        }
-    },
-    "costRenderedNoTax": "{price} (без НДС)",
-    "@costRenderedNoTax": {
-        "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
-        "placeholders": {
-            "price": {
-                "type": "String"
-            }
-        }
-    },
-    "pricesExcludeTax": "Указанные цены без налога.",
-    "@pricesExcludeTax": {
-        "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
-    },
-    "hapticTitle": "Чувствовать цену?",
-    "@hapticTitle": {
-        "description": "Title of the first-run haptic cue sheet"
-    },
-    "hapticWhat": "Удерживайте цену на главном экране, и PowerBill отстучит сегодняшний уровень азбукой Морзе, одна буква, меньше секунды.",
-    "@hapticWhat": {
-        "description": "What the haptic cue does"
-    },
-    "hapticWhy": "Иначе уровень передают цвет, слово и полоса, всё это требует глаз. Здесь то же самое на ощупь, можно проверить уже в дверях.",
-    "@hapticWhy": {
-        "description": "Why it helps"
-    },
-    "hapticEnable": "Включить",
-    "@hapticEnable": {
-        "description": "Enables the haptic cue"
-    },
-    "hapticSkip": "Не сейчас",
-    "@hapticSkip": {
-        "description": "Leaves it off"
-    },
-    "hapticSetting": "Тактильный сигнал цены",
-    "@hapticSetting": {
-        "description": "Settings row label for the haptic cue"
+  "@@locale": "ru",
+  "powerbill": "PowerBill",
+  "today": "{today}",
+  "@today": {
+    "description": "Current day",
+    "placeholders": {
+      "today": {
+        "type": "DateTime",
+        "format": "d.MM.yyyy",
+        "example": "11.10.2021",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
     }
+  },
+  "dayWithTime": "{today}",
+  "@dayWithTime": {
+    "description": "Current day",
+    "placeholders": {
+      "today": {
+        "type": "DateTime",
+        "format": "H:mm:ss",
+        "example": "11.10.2021",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "costWithTax": "{cost} {currency} (с НДС)",
+  "@costWithTax": {
+    "description": "Cost of the item including tax",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "description": "The cost of the item in RUB"
+      },
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "costWithTaxExempt": "{cost} {currency} (без НДС)",
+  "@costWithTaxExempt": {
+    "description": "Cost of the item excluding tax",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "description": "The cost of the item in RUB"
+      },
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "from": "с {from} до {to}",
+  "@from": {
+    "description": "Time range",
+    "placeholders": {
+      "from": {
+        "type": "DateTime",
+        "format": "H:mm",
+        "isCustomDateFormat": "true"
+      },
+      "to": {
+        "type": "DateTime",
+        "format": "H:mm",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "zero": "0,0000 {currency}",
+  "@zero": {
+    "description": "Zero value with currency",
+    "placeholders": {
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "settings": "Настройки",
+  "openSourceLicenses": "Лицензии открытого исходного кода",
+  "appNameAndVersion": "PowerBill v{version}",
+  "@appNameAndVersion": {
+    "description": "App name and version",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "description": "App version"
+      }
+    }
+  },
+  "authors": "© 2025 PowerBill. Все права защищены.",
+  "detailBrief": "PowerBill, это мощный инструмент для управления и анализа потребления энергии. Он предоставляет подробную информацию о ваших моделях потребления энергии, помогая принимать обоснованные решения о вашем энергопотреблении.",
+  "language": "Язык",
+  "@language": {
+    "description": "The language message"
+  },
+  "ukrainian": "Украинский",
+  "polish": "Польский",
+  "unitedKingdom": "Великобритания",
+  "valencian": "Валенсийский",
+  "catalan": "Каталонский",
+  "asturian": "Астурийский",
+  "basque": "Баскский",
+  "galician": "Галисийский",
+  "usa": "США",
+  "italy": "Италия",
+  "spain": "Испания",
+  "germany": "Германия",
+  "france": "Франция",
+  "portugal": "Португалия",
+  "russia": "Россия",
+  "japan": "Япония",
+  "china": "Китай",
+  "korea": "Корея",
+  "india": "Индия",
+  "brazil": "Бразилия",
+  "mexico": "Мексика",
+  "argentina": "Аргентина",
+  "chile": "Чили",
+  "colombia": "Колумбия",
+  "peru": "Перу",
+  "venezuela": "Венесуэла",
+  "ecuador": "Эквадор",
+  "bolivia": "Боливия",
+  "paraguay": "Парагвай",
+  "uruguay": "Уругвай",
+  "costaRica": "Коста-Рика",
+  "panama": "Панама",
+  "nicaragua": "Никарагуа",
+  "honduras": "Гондурас",
+  "elSalvador": "Эль Сальвадор",
+  "guatemala": "Гватемала",
+  "belize": "Белиз",
+  "cuba": "Куба",
+  "dominicanRepublic": "Дом. Респ.",
+  "puertoRico": "Пуэрто-Рико",
+  "haiti": "Гаити",
+  "jamaica": "Ямайка",
+  "bahamas": "Багамы",
+  "barbados": "Барбадос",
+  "trinidadAndTobago": "Тр. и Тоб.",
+  "guyana": "Гайана",
+  "suriname": "Суринам",
+  "sweden": "Швеция",
+  "norway": "Норвегия",
+  "denmark": "Дания",
+  "finland": "Финляндия",
+  "iceland": "Исландия",
+  "turkey": "Турция",
+  "belgium": "Бельгия",
+  "switzerland": "Швейцария",
+  "poland": "Польша",
+  "canada": "Канада",
+  "thailand": "Таиланд",
+  "vietnam": "Вьетнам",
+  "southKorea": "Южная Корея",
+  "taiwan": "Тайвань",
+  "indonesia": "Индонезия",
+  "netherlands": "Нидерланды",
+  "changeLanguage": "Изменить язык",
+  "selectLanguage": "Выбрать язык",
+  "theme": "Тема",
+  "changeTheme": "Изменить тему",
+  "selectTheme": "Выбрать тему",
+  "font": "Шрифт",
+  "changeFont": "Изменить шрифт",
+  "selectFont": "Выбрать шрифт",
+  "colorBlindness": "Цветовое зрение",
+  "selectColorBlindness": "Выбрать режим дальтонизма",
+  "changeColorBlindness": "Изменить режим дальтонизма",
+  "color": "Цвет",
+  "changeColor": "Изменить цвет",
+  "selectColor": "Выбрать цвет",
+  "none": "Нет",
+  "protanopia": "Протанопия",
+  "deuteranopia": "Дейтеранопия",
+  "tritanopia": "Тританопия",
+  "achromatopsia": "Ахроматопсия",
+  "achromatomaly": "Ахроматомалия",
+  "tritanomaly": "Тританомалия",
+  "deuteranomaly": "Дейтераномалия",
+  "protanomaly": "Протаномалия",
+  "kansas": "Канзас",
+  "polar": "Полярная",
+  "segoeUI": "Segoe UI",
+  "roboto": "Roboto",
+  "peakTime": "Пиковое время",
+  "detailPeakTime": "Стоимость выше средней стоимости.",
+  "gdpr": "GDPR",
+  "dataCollection": "Сбор и использование данных",
+  "accept": "Принять",
+  "decline": "Отклонить",
+  "update": "Обновить",
+  "chartTime": "{time}",
+  "@chartTime": {
+    "description": "Time in chart",
+    "placeholders": {
+      "time": {
+        "type": "DateTime",
+        "format": "H:mm",
+        "example": "18:00",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "energyConsumptionForecast": "Прогноз потребления энергии",
+  "chronologicalPrice": "Хронологическая цена",
+  "cost": "{cost}",
+  "@cost": {
+    "description": "Decimal value",
+    "placeholders": {
+      "cost": {
+        "type": "double",
+        "format": "currency",
+        "optionalParameters": {
+          "decimalDigits": 2,
+          "name": "EUR",
+          "symbol": "€",
+          "customPattern": "¤#0.00"
+        }
+      }
+    }
+  },
+  "light": "Светлая",
+  "dark": "Темная",
+  "system": "Системная",
+  "notificationsUnavailable": "Не удалось получить настройки уведомлений. Попытка повторится при следующем открытии этого экрана.",
+  "history": "История",
+  "historySubtitle": "Просмотр прошедших дней. Нажмите на день, чтобы увидеть полную разбивку.",
+  "monthAverage": "Среднее за месяц",
+  "cheapestDay": "Самый дешёвый день",
+  "dearestDay": "Самый дорогой день",
+  "noHistoryForMonth": "За этот месяц цены не опубликованы.",
+  "previousMonth": "Предыдущий месяц",
+  "nextMonth": "Следующий месяц",
+  "todayBadge": "Сегодня",
+  "cheaperLegend": "Дешевле",
+  "dearerLegend": "Дороже",
+  "bestHours": "Лучшие часы",
+  "bestHoursSubtitle": "Самое дешёвое время для запуска",
+  "compareSources": "Сравнить",
+  "compareSourcesSubtitle": "Регулируемый тариф против оптового рынка",
+  "washingMachine": "Стиральная машина",
+  "dishwasher": "Посудомоечная машина",
+  "tumbleDryer": "Сушильная машина",
+  "waterHeater": "Водонагреватель",
+  "electricCar": "Электромобиль",
+  "recommendedSlot": "Начать в {start}",
+  "slotRange": "с {start} до {end}",
+  "durationHours": "{hours} ч",
+  "estimatedCost": "Около {cost} EUR",
+  "assumesPower": "Оценка при мощности около {watts} Вт",
+  "savingVersusWorst": "Экономит около {amount} EUR по сравнению с самым дорогим интервалом",
+  "otherGoodSlots": "Другие удачные часы",
+  "tomorrowBadge": "Завтра",
+  "paidToUse": "В этом интервале цена опускается ниже нуля",
+  "noWindowAvailable": "На сегодня опубликовано недостаточно часов для этого. Попробуйте более короткую программу или вернитесь, когда появятся завтрашние цены.",
+  "noPricesYet": "Цены ещё не сохранены. Подключитесь и обновите.",
+  "averagePriceLabel": "Среднее",
+  "cheapestLabel": "Минимум",
+  "dearestLabel": "Максимум",
+  "intervalsPublished": "Интервалы: {count}",
+  "regulatedTariff": "Регулируемый",
+  "wholesaleMarket": "Оптовый",
+  "defaultSourceBadge": "По умолчанию",
+  "noDataPublished": "За этот день ничего не опубликовано",
+  "compareExplainer": "Регулируемый тариф (PVPC). Это то, что платит большинство домохозяйств. Оптовый рынок. Это то, что получают генерирующие компании: он колеблется сильнее и может опускаться ниже нуля при высокой выработке солнечной энергии.",
+  "retry": "Повторить",
+  "badRequest": "Запрос был некорректным.",
+  "somethingWentWrong": "Не удалось связаться со службой цен.",
+  "liquidGlass": "Жидкое стекло",
+  "descriptionLiquidGlass": "Матирует панели и листы, чтобы сквозь них просвечивал фон. Возвращается к сплошному при «Уменьшении прозрачности» или «Увеличении контраста».",
+  "bandCheap": "Дёшево",
+  "bandAverage": "Средне",
+  "bandAbove": "Дорого",
+  "bandTop": "Пик",
+  "widgetNoData": "Цен пока нет",
+  "sectionAppearance": "Оформление",
+  "sectionNotifications": "Уведомления",
+  "sectionPrivacy": "Конфиденциальность",
+  "sectionAbout": "О приложении",
+  "nowLabel": "Сейчас",
+  "privacyPolicy": "Политика конфиденциальности",
+  "privacyPolicyUnavailable": "Не удалось загрузить политику конфиденциальности. Проверьте соединение и попробуйте снова.",
+  "analyticsTitle": "Помочь улучшить PowerBill?",
+  "analyticsNoAccounts": "В PowerBill нет учётных записей. Мы никогда не собираем ваше имя, адрес электронной почты или местоположение.",
+  "analyticsWhat": "Если вы разрешите, мы считаем, какие экраны открываются и как часто,, привязано к случайному идентификатору этой установки, а не к вам.",
+  "analyticsWhy": "Это показывает, какие части приложения стоит улучшать. Ничего из этого не передаётся и не продаётся, и вы можете передумать в настройках.",
+  "analyticsAllow": "Разрешить",
+  "analyticsDecline": "Нет, спасибо",
+  "termsOfService": "Условия использования",
+  "addWidget": "Виджет на экране «Домой»",
+  "addWidgetAction": "Добавить",
+  "addWidgetIosSteps": "iOS не позволяет приложению добавить свой виджет. Нажмите и удерживайте экран «Домой», коснитесь «Править», затем «Добавить виджет» и выберите PowerBill.",
+  "gotIt": "Понятно",
+  "sectionSupport": "Поддержка",
+  "@sectionSupport": {
+    "description": "Heading for the help-and-feedback group in Settings"
+  },
+  "rateApp": "Оценить PowerBill",
+  "@rateApp": {
+    "description": "Opens the store review prompt"
+  },
+  "reportProblem": "Сообщить о проблеме",
+  "@reportProblem": {
+    "description": "Opens an email to the developer"
+  },
+  "reportEmailSubject": "PowerBill: сообщение о проблеме",
+  "@reportEmailSubject": {
+    "description": "Subject line of the report email"
+  },
+  "reportEmailBody": "Опишите, что произошло и чего вы ожидали вместо этого.\n\n---\nСтроки ниже помогают определить сборку. Пожалуйста, не удаляйте их.\n",
+  "@reportEmailBody": {
+    "description": "Body the report email is prefilled with, above the diagnostics"
+  },
+  "reportEmailUnavailable": "На этом устройстве не настроено ни одно почтовое приложение.",
+  "@reportEmailUnavailable": {
+    "description": "Shown when no mail client can be opened"
+  },
+  "discoverTitle": "Что умеет PowerBill",
+  "@discoverTitle": {
+    "description": "Title of the feature tour screen"
+  },
+  "discoverSubtitle": "Всё, что умеет приложение, в одном месте.",
+  "@discoverSubtitle": {
+    "description": "Subtitle of the feature tour screen"
+  },
+  "discoverEntry": "Возможности",
+  "@discoverEntry": {
+    "description": "Settings row that opens the feature tour"
+  },
+  "discoverNowDetail": "Цена прямо сейчас и то, низкая она, средняя или высокая для сегодняшнего дня.",
+  "@discoverNowDetail": {
+    "description": "Feature tour: dashboard"
+  },
+  "discoverForecastDetail": "Каждый час суток на графике, а под ним, полный список.",
+  "@discoverForecastDetail": {
+    "description": "Feature tour: day trend"
+  },
+  "discoverBestHoursDetail": "Самое дешёвое окно для стиральной или посудомоечной машины либо сушилки, и сколько это экономит.",
+  "@discoverBestHoursDetail": {
+    "description": "Feature tour: best hours"
+  },
+  "discoverCompareDetail": "Регулируемый тариф рядом с оптовым рынком.",
+  "@discoverCompareDetail": {
+    "description": "Feature tour: compare"
+  },
+  "discoverHistoryDetail": "Прошедшие дни и месяцы, чтобы увидеть, каким выходит сегодняшний.",
+  "@discoverHistoryDetail": {
+    "description": "Feature tour: history"
+  },
+  "discoverNotificationsDetail": "Узнавайте, когда начинается самый дешёвый час или цена поднимается выше средней.",
+  "@discoverNotificationsDetail": {
+    "description": "Feature tour: notifications"
+  },
+  "discoverWidgetDetail": "Сегодняшняя цена на главном экране, без открытия приложения.",
+  "@discoverWidgetDetail": {
+    "description": "Feature tour: home-screen widget"
+  },
+  "discoverColorVisionDetail": "Перекрашивает ценовые уровни под восемь видов цветового зрения и никогда не оставляет смысл одному лишь цвету.",
+  "@discoverColorVisionDetail": {
+    "description": "Feature tour: colour vision"
+  },
+  "discoverGlassDetail": "Матовые панели, сквозь которые видны цены,, на iOS.",
+  "@discoverGlassDetail": {
+    "description": "Feature tour: liquid glass"
+  },
+  "discoverHapticsDetail": "Удерживайте цену, чтобы почувствовать сегодняшний уровень, отстуканный азбукой Морзе.",
+  "@discoverHapticsDetail": {
+    "description": "Feature tour: haptic band cue"
+  },
+  "bandHapticHint": "Удерживайте, чтобы почувствовать уровень",
+  "@bandHapticHint": {
+    "description": "Accessibility hint on the dashboard price"
+  },
+  "bandHapticMorse": "{band}, это {morse} по Морзе",
+  "@bandHapticMorse": {
+    "description": "Shown when the device cannot vibrate a custom pattern",
+    "placeholders": {
+      "band": {
+        "type": "String"
+      },
+      "morse": {
+        "type": "String"
+      }
+    }
+  },
+  "bandCheapLetter": "C",
+  "@bandCheapLetter": {
+    "description": "Single letter tapped out for a cheap hour. Use a letter that exists in Morse."
+  },
+  "bandAverageLetter": "A",
+  "@bandAverageLetter": {
+    "description": "Single letter tapped out for an average hour. Use a letter that exists in Morse."
+  },
+  "bandAboveLetter": "H",
+  "@bandAboveLetter": {
+    "description": "Single letter tapped out for an expensive hour. Use a letter that exists in Morse."
+  },
+  "a11yPriceNow": "Текущая цена {price}, {band} для сегодняшнего дня",
+  "@a11yPriceNow": {
+    "description": "Screen-reader label for the dashboard price",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "band": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yBandCheap": "cheap",
+  "@a11yBandCheap": {
+    "description": "Price band, spoken"
+  },
+  "a11yBandAverage": "на уровне средней",
+  "@a11yBandAverage": {
+    "description": "Price band, spoken"
+  },
+  "a11yBandAbove": "выше средней",
+  "@a11yBandAbove": {
+    "description": "Price band, spoken"
+  },
+  "a11yChart": "График сегодняшних цен по часам. Пролистайте список ниже для каждого часа.",
+  "@a11yChart": {
+    "description": "Screen-reader label for the forecast chart"
+  },
+  "a11yRefresh": "Обновить сегодняшние цены",
+  "@a11yRefresh": {
+    "description": "Screen-reader label for the refresh button"
+  },
+  "bandHapticTitle": "Почувствовать цену",
+  "@bandHapticTitle": {
+    "description": "Name of the haptic band cue in the feature tour"
+  },
+  "bandTopLetter": "T",
+  "@bandTopLetter": {
+    "description": "Single letter tapped out for the dearest hours. Use a letter that exists in Morse."
+  },
+  "a11yBandTop": "самая дорогая за день",
+  "@a11yBandTop": {
+    "description": "Price band, spoken"
+  },
+  "romania": "Румыния",
+  "@romania": {
+    "description": "Country name for the Romanian locale"
+  },
+  "saudiArabia": "Саудовская Аравия",
+  "@saudiArabia": {
+    "description": "Country name for the Arabic locale"
+  },
+  "costRenderedWithTax": "{price} (с НДС)",
+  "@costRenderedWithTax": {
+    "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "costRenderedNoTax": "{price} (без НДС)",
+  "@costRenderedNoTax": {
+    "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pricesExcludeTax": "Указанные цены без налога.",
+  "@pricesExcludeTax": {
+    "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
+  },
+  "hapticTitle": "Чувствовать цену?",
+  "@hapticTitle": {
+    "description": "Title of the first-run haptic cue sheet"
+  },
+  "hapticWhat": "Удерживайте цену на главном экране, и PowerBill отстучит сегодняшний уровень азбукой Морзе, одна буква, меньше секунды.",
+  "@hapticWhat": {
+    "description": "What the haptic cue does"
+  },
+  "hapticWhy": "Иначе уровень передают цвет, слово и полоса, всё это требует глаз. Здесь то же самое на ощупь, можно проверить уже в дверях.",
+  "@hapticWhy": {
+    "description": "Why it helps"
+  },
+  "hapticEnable": "Включить",
+  "@hapticEnable": {
+    "description": "Enables the haptic cue"
+  },
+  "hapticSkip": "Не сейчас",
+  "@hapticSkip": {
+    "description": "Leaves it off"
+  },
+  "hapticSetting": "Тактильный сигнал цены",
+  "@hapticSetting": {
+    "description": "Settings row label for the haptic cue"
+  },
+  "alertCheapestHourTitle": "Самый дешёвый час",
+  "alertCheapestHourBody": "Начинается самый дешёвый час дня.",
+  "alertCheapestWindowTitle": "Лучший интервал",
+  "alertCheapestWindowBody": "Начинается лучшее время для стирки или сушки.",
+  "alertPriceSpikeTitle": "Цена скоро вырастет",
+  "alertPriceSpikeBody": "В следующий час цена резко вырастет."
 }

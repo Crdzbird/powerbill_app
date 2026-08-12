@@ -797,6 +797,27 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hapticSetting => 'Repère haptique du prix';
+
+  @override
+  String get alertCheapestHourTitle => 'Heure la moins chère';
+
+  @override
+  String get alertCheapestHourBody =>
+      'L\'heure la moins chère de la journée commence.';
+
+  @override
+  String get alertCheapestWindowTitle => 'Meilleur créneau';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'Le meilleur créneau pour le lave-linge ou le sèche-linge commence.';
+
+  @override
+  String get alertPriceSpikeTitle => 'Le prix va monter';
+
+  @override
+  String get alertPriceSpikeBody =>
+      'Le prix augmente fortement dans l\'heure qui vient.';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -1592,4 +1613,25 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get hapticSetting => 'Repère haptique du prix';
+
+  @override
+  String get alertCheapestHourTitle => 'Heure la moins chère';
+
+  @override
+  String get alertCheapestHourBody =>
+      'L\'heure la moins chère de la journée commence.';
+
+  @override
+  String get alertCheapestWindowTitle => 'Meilleur créneau';
+
+  @override
+  String get alertCheapestWindowBody =>
+      'Le meilleur créneau pour le lave-linge ou le sèche-linge commence.';
+
+  @override
+  String get alertPriceSpikeTitle => 'Le prix va monter';
+
+  @override
+  String get alertPriceSpikeBody =>
+      'Le prix augmente fortement dans l\'heure qui vient.';
 }

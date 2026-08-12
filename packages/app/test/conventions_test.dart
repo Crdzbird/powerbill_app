@@ -82,7 +82,7 @@ void main() {
         129,
     'packages/local_powerbill/lib/src/planner/price_window.dart': 164,
     'packages/powerbill_repository/lib/src/powerbill_repository.dart': 121,
-    'packages/powerbill_repository/lib/src/powerbill_usecase.dart': 255,
+    'packages/powerbill_repository/lib/src/powerbill_usecase.dart': 251,
     'packages/powerbill_ui/lib/src/widgets/fading_edge_scrollview.dart': 314,
     'packages/powerbill_ui/lib/src/widgets/marquee_text.dart': 270,
     'packages/powerbill_ui/lib/src/widgets/platform_elevated_button.dart': 287,

@@ -107,18 +107,22 @@ class PowerbillUsecase extends PowerbillRepository {
       );
     }
 
-    // Widen by a day at each end so the instant range covers the requested
-    // tariff days under any UTC offset the publication zone might have. The
-    // slack is discarded below by filtering on the API's own `local_date`,
-    // so over-fetching costs a little bandwidth and buys correctness.
-    final result = await _powerbillApiClient.fetchPowerbills(
-      source: source,
-      start: DateTime.utc(from.year, from.month, from.day - 1),
-      end: DateTime.utc(to.year, to.month, to.day + 2),
-    );
+    // Asked for without bounds, and answered from the database.
+    //
+    // This used to send `start` and `end` around the month. Measured against
+    // the live API they select an hourly instant, not a span: 2020 to 2030
+    // returns zero rows, `start` alone returns one. So History rendered "no
+    // prices published" over a server that had the prices. Unbounded, the same
+    // endpoint returns everything it holds.
+    //
+    // Answering from the cache is the point rather than a detail. The server
+    // keeps ten days; the device keeps everything it has ever seen, so a month
+    // the API can no longer serve is still there. History improves by use.
+    final result = await _powerbillApiClient.fetchPowerbills(source: source);
 
-    final error = result.$1;
-    if (error != null) {
+    // A failed refresh is not a failed read. Whatever was banked still stands,
+    // and only an empty cache makes the error the user's problem.
+    if (result.$1 case final error?) {
       final cached = await _powerbillDao.getPowerbillsByDateRange(
         fromLocalDate,
         toLocalDate,
@@ -132,16 +136,9 @@ class PowerbillUsecase extends PowerbillRepository {
     );
     if (entities.isNotEmpty) await _powerbillDao.insertPowerbills(entities);
 
-    // Plain string comparison on ISO dates, which orders correctly.
     return (
       null,
-      entities
-          .where(
-            (row) =>
-                row.localDate.compareTo(fromLocalDate) >= 0 &&
-                row.localDate.compareTo(toLocalDate) <= 0,
-          )
-          .toList(),
+      await _powerbillDao.getPowerbillsByDateRange(fromLocalDate, toLocalDate),
     );
   }
 

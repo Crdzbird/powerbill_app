@@ -63,7 +63,7 @@ void main() {
       expect(state.monthlyAverage, Decimal.parse('0.20'));
     });
 
-    test('requests a widened instant range with explicit offsets', () async {
+    test('asks for no range, because the API has none', () async {
       harness = RepositoryHarness({
         '/api/powerbills': (200, envelope(<dynamic>[])),
       });
@@ -71,23 +71,19 @@ void main() {
       final cubit = HistoryCubit(harness.repository);
       await cubit.loadMonth(year: 2026, month: 8, today: '2026-08-02');
 
-      // Both bounds must carry an offset or the API answers 400. Widening
-      // absorbs whatever the publication zone's offset happens to be.
+      // This test used to assert the opposite: that a widened instant range
+      // went out with both bounds. It did, and the live API answered every one
+      // of them with nothing, so History showed "no prices published" over a
+      // server that had the prices. Measured against the real service, `start`
+      // and `end` select an hourly instant rather than a span. A range of 2020
+      // to 2030 returns zero rows, `start` alone returns exactly one.
+      //
+      // The test passed throughout, because the fake answered whatever it was
+      // asked. Asserting the shape of a request proves the client is
+      // consistent, never that the server agrees, and this is what that costs.
       final uri = harness.adapter.requestedUris.single;
-      expect(uri.queryParameters['start'], endsWith('Z'));
-      expect(uri.queryParameters['end'], endsWith('Z'));
-      expect(
-        DateTime.parse(uri.queryParameters['start']!).isBefore(
-          DateTime.utc(2026, 8),
-        ),
-        isTrue,
-      );
-      expect(
-        DateTime.parse(uri.queryParameters['end']!).isAfter(
-          DateTime.utc(2026, 8, 31),
-        ),
-        isTrue,
-      );
+      expect(uri.queryParameters, isNot(contains('start')));
+      expect(uri.queryParameters, isNot(contains('end')));
     });
 
     test('discards the widening slack by local_date', () async {

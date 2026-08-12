@@ -15,6 +15,9 @@ final class LocalNotification extends LocalNotificationDatasource {
        _flutterLocalNotificationsPlugin = flutterLocalNotificationsPlugin;
 
   final PreferencesDataSource _preferencesDatasource;
+
+  /// Whether the timezone database has been read into memory yet.
+  static bool _zonesReady = false;
   final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin;
   final AndroidInitializationSettings? _android;
   final DarwinInitializationSettings? _iOS;
@@ -68,6 +71,37 @@ final class LocalNotification extends LocalNotificationDatasource {
       notificationDetails: notificationDetails ?? const NotificationDetails(),
       payload: payload,
       androidScheduleMode: AndroidScheduleMode.exact,
+    );
+  }
+
+  @override
+  Future<void> scheduleAt({
+    required int id,
+    required String title,
+    required String body,
+    required DateTime when,
+    String? payload,
+    NotificationDetails? notificationDetails,
+  }) {
+    // The database is loaded once, lazily, rather than at start-up: most
+    // launches never schedule anything, and reading the zone file costs more
+    // than the check does.
+    if (!_zonesReady) {
+      tz.initializeTimeZones();
+      _zonesReady = true;
+    }
+
+    return _flutterLocalNotificationsPlugin.zonedSchedule(
+      id: id,
+      title: title,
+      body: body,
+      scheduledDate: tz.TZDateTime.from(when, tz.local),
+      notificationDetails: notificationDetails ?? const NotificationDetails(),
+      payload: payload,
+      // Inexact would let Android slide this by minutes to save battery, and a
+      // notification that the cheapest hour has started is worth nothing once
+      // the hour is under way.
+      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
     );
   }
 

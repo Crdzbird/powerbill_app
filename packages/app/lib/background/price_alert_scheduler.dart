@@ -42,6 +42,13 @@ final class PriceAlertScheduler {
   bool isOn(PriceAlertKind kind) =>
       _preferences.read<bool>(_switches[kind]!.cachedName) ?? false;
 
+  /// Records whether [kind] is wanted. Does not reschedule on its own.
+  Future<void> setOn(PriceAlertKind kind, {required bool enabled}) =>
+      _preferences.write<bool>(
+        _switches[kind]!.cachedName,
+        value: enabled,
+      );
+
   /// Cancels what was booked and books what [prices] now deserve.
   ///
   /// [now] is injected rather than read, so the decision is testable without

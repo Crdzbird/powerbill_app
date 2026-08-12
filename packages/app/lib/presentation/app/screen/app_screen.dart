@@ -1,5 +1,7 @@
+import 'package:app/background/price_alert_scheduler.dart';
 import 'package:app/presentation/app/view/app_view.dart';
 import 'package:app/presentation/dashboard/timer/local_timer.dart';
+import 'package:app/presentation/settings/cubit/alerts/price_alerts_cubit.dart';
 import 'package:app/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
 import 'package:app/presentation/settings/cubit/font/font_cubit.dart';
 import 'package:app/presentation/settings/cubit/gdpr/gdpr_cubit.dart';
@@ -14,6 +16,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_font/local_font.dart';
 import 'package:local_gdpr/local_gdpr.dart';
 import 'package:local_language/local_language.dart';
+import 'package:local_notification/local_notification.dart';
 import 'package:local_package_info/local_package_info.dart';
 import 'package:local_preferences/local_preferences.dart';
 import 'package:local_theme/local_theme.dart';
@@ -54,6 +57,18 @@ class AppScreen extends StatelessWidget {
   final LocalTimerDatasource _localTimerDatasource;
   final LocalPackageInfoDatasource _localPackageInfoDatasource;
   final PreferencesDataSource _preferencesDatasource;
+
+  /// Books the day's price alerts with the system.
+  ///
+  /// Late rather than a field on the constructor: it is derived from the
+  /// preferences this already holds, and nothing outside this tree needs it.
+  PriceAlertScheduler get _alertScheduler => PriceAlertScheduler(
+    notifications: LocalNotification(
+      _preferencesDatasource,
+      FlutterLocalNotificationsPlugin(),
+    ),
+    preferences: _preferencesDatasource,
+  );
   final LanguageLocalizationDatasource _languageLocalizationDatasource;
   final LocalThemeDatasource _localThemeDatasource;
   final LocalFontDatasource _localFontDatasource;
@@ -95,6 +110,11 @@ class AppScreen extends StatelessWidget {
           // Built here, not threaded through the entrypoints.
           BlocProvider(create: (_) => GlassCubit(_preferencesDatasource)),
           BlocProvider(create: (_) => HapticCuesCubit(_preferencesDatasource)),
+          // Built here for the same reason: the scheduler needs nothing the
+          // entrypoints have that this does not, and threading a notification
+          // plugin through three mains to reach one Settings section is more
+          // wiring than the feature is worth.
+          BlocProvider(create: (_) => PriceAlertsCubit(_alertScheduler)),
         ],
         child: AppView(),
       ),

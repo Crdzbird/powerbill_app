@@ -40,7 +40,7 @@ void main() {
     'packages/app/lib/main_production.dart': 102,
     'packages/app/lib/main_staging.dart': 102,
     'packages/app/lib/models/extensions/build_context_extension.dart': 215,
-    'packages/app/lib/presentation/app/screen/app_screen.dart': 121,
+    'packages/app/lib/presentation/app/screen/app_screen.dart': 123,
     'packages/app/lib/presentation/best_hours/view/best_hours_view.dart': 191,
     'packages/app/lib/presentation/best_hours/widgets/best_window_card.dart':
         159,

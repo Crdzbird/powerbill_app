@@ -355,7 +355,7 @@
   "@discoverHistoryDetail": {
     "description": "Feature tour: history"
   },
-  "discoverNotificationsDetail": "Entérate de cuándo empieza la hora más barata o cuándo el precio supera la media.",
+  "discoverNotificationsDetail": "Avisos cuando empieza la hora más barata, cuando empieza la mejor franja para una carga larga o antes de que el precio suba con fuerza.",
   "@discoverNotificationsDetail": {
     "description": "Feature tour: notifications"
   },

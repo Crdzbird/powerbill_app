@@ -414,7 +414,7 @@
   "@discoverHistoryDetail": {
     "description": "Feature tour: history"
   },
-  "discoverNotificationsDetail": "Află când începe cea mai ieftină oră sau când prețul urcă peste medie.",
+  "discoverNotificationsDetail": "Notificări când începe cea mai ieftină oră, când începe cel mai bun interval pentru un ciclu lung sau înainte ca prețul să crească puternic.",
   "@discoverNotificationsDetail": {
     "description": "Feature tour: notifications"
   },

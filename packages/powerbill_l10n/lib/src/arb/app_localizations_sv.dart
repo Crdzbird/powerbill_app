@@ -694,7 +694,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get discoverNotificationsDetail =>
-      'Få veta när den billigaste timmen börjar, eller när priset stiger över snittet.';
+      'Aviseringar när dygnets billigaste timme börjar, när bästa passet för ett långt program börjar, eller innan priset stiger kraftigt.';
 
   @override
   String get discoverWidgetDetail =>
@@ -1508,7 +1508,7 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String get discoverNotificationsDetail =>
-      'Få veta när den billigaste timmen börjar, eller när priset stiger över snittet.';
+      'Aviseringar när dygnets billigaste timme börjar, när bästa passet för ett långt program börjar, eller innan priset stiger kraftigt.';
 
   @override
   String get discoverWidgetDetail =>

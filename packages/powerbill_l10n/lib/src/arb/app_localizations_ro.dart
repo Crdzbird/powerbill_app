@@ -694,7 +694,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get discoverNotificationsDetail =>
-      'Află când începe cea mai ieftină oră sau când prețul urcă peste medie.';
+      'Notificări când începe cea mai ieftină oră, când începe cel mai bun interval pentru un ciclu lung sau înainte ca prețul să crească puternic.';
 
   @override
   String get discoverWidgetDetail =>
@@ -1508,7 +1508,7 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String get discoverNotificationsDetail =>
-      'Află când începe cea mai ieftină oră sau când prețul urcă peste medie.';
+      'Notificări când începe cea mai ieftină oră, când începe cel mai bun interval pentru un ciclu lung sau înainte ca prețul să crească puternic.';
 
   @override
   String get discoverWidgetDetail =>

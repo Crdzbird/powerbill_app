@@ -1343,7 +1343,7 @@ abstract class AppLocalizations {
   /// Feature tour: notifications
   ///
   /// In en_EN, this message translates to:
-  /// **'Get told when the cheapest hour starts, or when the price climbs above average.'**
+  /// **'Get told when the cheapest hour starts, when the best block for a long load begins, or before the price climbs sharply.'**
   String get discoverNotificationsDetail;
 
   /// Feature tour: home-screen widget

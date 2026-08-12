@@ -414,7 +414,7 @@
   "@discoverHistoryDetail": {
     "description": "Feature tour: history"
   },
-  "discoverNotificationsDetail": "اعرف متى تبدأ أرخص ساعة، أو متى يتجاوز السعر المتوسط.",
+  "discoverNotificationsDetail": "تنبيهات عند بدء أرخص ساعة، وعند بدء أفضل فترة لدورة طويلة، وقبل ارتفاع السعر بشدة.",
   "@discoverNotificationsDetail": {
     "description": "Feature tour: notifications"
   },

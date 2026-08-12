@@ -414,7 +414,7 @@
   "@discoverHistoryDetail": {
     "description": "Feature tour: history"
   },
-  "discoverNotificationsDetail": "Få veta när den billigaste timmen börjar, eller när priset stiger över snittet.",
+  "discoverNotificationsDetail": "Aviseringar när dygnets billigaste timme börjar, när bästa passet för ett långt program börjar, eller innan priset stiger kraftigt.",
   "@discoverNotificationsDetail": {
     "description": "Feature tour: notifications"
   },

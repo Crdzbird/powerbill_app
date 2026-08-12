@@ -696,7 +696,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get discoverNotificationsDetail =>
-      'Entérate de cuándo empieza la hora más barata o cuándo el precio supera la media.';
+      'Avisos cuando empieza la hora más barata, cuando empieza la mejor franja para una carga larga o antes de que el precio suba con fuerza.';
 
   @override
   String get discoverWidgetDetail =>
@@ -1514,7 +1514,7 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get discoverNotificationsDetail =>
-      'Entérate de cuándo empieza la hora más barata o cuándo el precio supera la media.';
+      'Avisos cuando empieza la hora más barata, cuando empieza la mejor franja para una carga larga o antes de que el precio suba con fuerza.';
 
   @override
   String get discoverWidgetDetail =>
@@ -2332,7 +2332,7 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get discoverNotificationsDetail =>
-      'Entérate de cuándo empieza la hora más barata o cuándo el precio supera la media.';
+      'Avisos cuando empieza la hora más barata, cuando empieza la mejor franja para una carga larga o antes de que el precio suba con fuerza.';
 
   @override
   String get discoverWidgetDetail =>

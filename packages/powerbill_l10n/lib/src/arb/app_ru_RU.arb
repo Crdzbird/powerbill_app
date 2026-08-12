@@ -355,7 +355,7 @@
   "@discoverHistoryDetail": {
     "description": "Feature tour: history"
   },
-  "discoverNotificationsDetail": "Узнавайте, когда начинается самый дешёвый час или цена поднимается выше средней.",
+  "discoverNotificationsDetail": "Уведомления, когда начинается самый дешёвый час, когда начинается лучший интервал для долгой стирки или перед резким ростом цены.",
   "@discoverNotificationsDetail": {
     "description": "Feature tour: notifications"
   },

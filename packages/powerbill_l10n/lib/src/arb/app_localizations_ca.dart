@@ -693,7 +693,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get discoverNotificationsDetail =>
-      'Assabenta\'t quan comença l\'hora més barata o quan el preu supera la mitjana.';
+      'Avisos quan comença l\'hora més barata, quan comença la millor franja per a una càrrega llarga o abans que el preu pugi amb força.';
 
   @override
   String get discoverWidgetDetail =>
@@ -1507,7 +1507,7 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get discoverNotificationsDetail =>
-      'Assabenta\'t quan comença l\'hora més barata o quan el preu supera la mitjana.';
+      'Avisos quan comença l\'hora més barata, quan comença la millor franja per a una càrrega llarga o abans que el preu pugi amb força.';
 
   @override
   String get discoverWidgetDetail =>
@@ -2324,7 +2324,7 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get discoverNotificationsDetail =>
-      'Assabenta\'t quan comença l\'hora més barata o quan el preu supera la mitjana.';
+      'Avisos quan comença l\'hora més barata, quan comença la millor franja per a una càrrega llarga o abans que el preu pugi amb força.';
 
   @override
   String get discoverWidgetDetail =>

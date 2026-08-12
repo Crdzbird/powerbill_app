@@ -690,7 +690,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get discoverNotificationsDetail =>
-      'Dowiedz się, kiedy zaczyna się najtańsza godzina albo cena przekracza średnią.';
+      'Powiadomienia, gdy zaczyna się najtańsza godzina, gdy zaczyna się najlepszy przedział na długie pranie lub zanim cena mocno wzrośnie.';
 
   @override
   String get discoverWidgetDetail =>
@@ -1501,7 +1501,7 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get discoverNotificationsDetail =>
-      'Dowiedz się, kiedy zaczyna się najtańsza godzina albo cena przekracza średnią.';
+      'Powiadomienia, gdy zaczyna się najtańsza godzina, gdy zaczyna się najlepszy przedział na długie pranie lub zanim cena mocno wzrośnie.';
 
   @override
   String get discoverWidgetDetail =>

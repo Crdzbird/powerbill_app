@@ -690,7 +690,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get discoverNotificationsDetail =>
-      'Дізнавайтеся, коли починається найдешевша година або ціна піднімається вище середньої.';
+      'Сповіщення, коли починається найдешевша година, коли починається найкращий проміжок для тривалого прання або перед різким зростанням ціни.';
 
   @override
   String get discoverWidgetDetail =>
@@ -1500,7 +1500,7 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get discoverNotificationsDetail =>
-      'Дізнавайтеся, коли починається найдешевша година або ціна піднімається вище середньої.';
+      'Сповіщення, коли починається найдешевша година, коли починається найкращий проміжок для тривалого прання або перед різким зростанням ціни.';
 
   @override
   String get discoverWidgetDetail =>

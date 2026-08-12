@@ -693,7 +693,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get discoverNotificationsDetail =>
-      'Lass dir sagen, wann die günstigste Stunde beginnt oder der Preis über den Schnitt steigt.';
+      'Hinweise, wenn die günstigste Stunde beginnt, wenn der beste Zeitraum für einen langen Waschgang startet oder bevor der Preis stark steigt.';
 
   @override
   String get discoverWidgetDetail =>
@@ -1509,7 +1509,7 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get discoverNotificationsDetail =>
-      'Lass dir sagen, wann die günstigste Stunde beginnt oder der Preis über den Schnitt steigt.';
+      'Hinweise, wenn die günstigste Stunde beginnt, wenn der beste Zeitraum für einen langen Waschgang startet oder bevor der Preis stark steigt.';
 
   @override
   String get discoverWidgetDetail =>

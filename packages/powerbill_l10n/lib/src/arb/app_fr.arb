@@ -414,7 +414,7 @@
   "@discoverHistoryDetail": {
     "description": "Feature tour: history"
   },
-  "discoverNotificationsDetail": "Soyez prévenu au début de l'heure la moins chère, ou quand le prix dépasse la moyenne.",
+  "discoverNotificationsDetail": "Des alertes quand l'heure la moins chère commence, quand le meilleur créneau pour un cycle long démarre, ou avant une forte hausse du prix.",
   "@discoverNotificationsDetail": {
     "description": "Feature tour: notifications"
   },

@@ -414,7 +414,7 @@
   "@discoverHistoryDetail": {
     "description": "Feature tour: history"
   },
-  "discoverNotificationsDetail": "Ricevi un avviso quando inizia l'ora più economica o quando il prezzo supera la media.",
+  "discoverNotificationsDetail": "Avvisi quando inizia l'ora più economica, quando inizia la fascia migliore per un ciclo lungo o prima che il prezzo salga nettamente.",
   "@discoverNotificationsDetail": {
     "description": "Feature tour: notifications"
   },

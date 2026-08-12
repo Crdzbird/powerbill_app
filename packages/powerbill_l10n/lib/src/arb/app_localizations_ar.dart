@@ -692,7 +692,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get discoverNotificationsDetail =>
-      'اعرف متى تبدأ أرخص ساعة، أو متى يتجاوز السعر المتوسط.';
+      'تنبيهات عند بدء أرخص ساعة، وعند بدء أفضل فترة لدورة طويلة، وقبل ارتفاع السعر بشدة.';
 
   @override
   String get discoverWidgetDetail =>
@@ -1504,7 +1504,7 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
 
   @override
   String get discoverNotificationsDetail =>
-      'اعرف متى تبدأ أرخص ساعة، أو متى يتجاوز السعر المتوسط.';
+      'تنبيهات عند بدء أرخص ساعة، وعند بدء أفضل فترة لدورة طويلة، وقبل ارتفاع السعر بشدة.';
 
   @override
   String get discoverWidgetDetail =>

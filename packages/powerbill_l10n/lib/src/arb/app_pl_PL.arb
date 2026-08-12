@@ -355,7 +355,7 @@
   "@discoverHistoryDetail": {
     "description": "Feature tour: history"
   },
-  "discoverNotificationsDetail": "Dowiedz się, kiedy zaczyna się najtańsza godzina albo cena przekracza średnią.",
+  "discoverNotificationsDetail": "Powiadomienia, gdy zaczyna się najtańsza godzina, gdy zaczyna się najlepszy przedział na długie pranie lub zanim cena mocno wzrośnie.",
   "@discoverNotificationsDetail": {
     "description": "Feature tour: notifications"
   },

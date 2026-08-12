@@ -414,7 +414,7 @@
   "@discoverHistoryDetail": {
     "description": "Feature tour: history"
   },
-  "discoverNotificationsDetail": "Get told when the cheapest hour starts, or when the price climbs above average.",
+  "discoverNotificationsDetail": "Get told when the cheapest hour starts, when the best block for a long load begins, or before the price climbs sharply.",
   "@discoverNotificationsDetail": {
     "description": "Feature tour: notifications"
   },

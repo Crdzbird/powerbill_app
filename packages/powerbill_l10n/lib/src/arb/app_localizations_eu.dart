@@ -692,7 +692,7 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get discoverNotificationsDetail =>
-      'Jakin ezazu ordurik merkeena noiz hasten den, edo prezioa batez bestekoaren gainetik noiz igotzen den.';
+      'Abisuak ordurik merkeena hasten denean, karga luze baterako tarterik onena hasten denean edo prezioa nabarmen igo aurretik.';
 
   @override
   String get discoverWidgetDetail =>
@@ -1507,7 +1507,7 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get discoverNotificationsDetail =>
-      'Jakin ezazu ordurik merkeena noiz hasten den, edo prezioa batez bestekoaren gainetik noiz igotzen den.';
+      'Abisuak ordurik merkeena hasten denean, karga luze baterako tarterik onena hasten denean edo prezioa nabarmen igo aurretik.';
 
   @override
   String get discoverWidgetDetail =>

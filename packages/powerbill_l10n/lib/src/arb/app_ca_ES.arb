@@ -355,7 +355,7 @@
   "@discoverHistoryDetail": {
     "description": "Feature tour: history"
   },
-  "discoverNotificationsDetail": "Assabenta't quan comença l'hora més barata o quan el preu supera la mitjana.",
+  "discoverNotificationsDetail": "Avisos quan comença l'hora més barata, quan comença la millor franja per a una càrrega llarga o abans que el preu pugi amb força.",
   "@discoverNotificationsDetail": {
     "description": "Feature tour: notifications"
   },

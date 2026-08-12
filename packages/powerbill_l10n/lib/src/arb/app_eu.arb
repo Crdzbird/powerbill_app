@@ -355,7 +355,7 @@
   "@discoverHistoryDetail": {
     "description": "Feature tour: history"
   },
-  "discoverNotificationsDetail": "Jakin ezazu ordurik merkeena noiz hasten den, edo prezioa batez bestekoaren gainetik noiz igotzen den.",
+  "discoverNotificationsDetail": "Abisuak ordurik merkeena hasten denean, karga luze baterako tarterik onena hasten denean edo prezioa nabarmen igo aurretik.",
   "@discoverNotificationsDetail": {
     "description": "Feature tour: notifications"
   },

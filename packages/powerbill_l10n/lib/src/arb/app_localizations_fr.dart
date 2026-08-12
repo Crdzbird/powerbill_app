@@ -694,7 +694,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get discoverNotificationsDetail =>
-      'Soyez prévenu au début de l\'heure la moins chère, ou quand le prix dépasse la moyenne.';
+      'Des alertes quand l\'heure la moins chère commence, quand le meilleur créneau pour un cycle long démarre, ou avant une forte hausse du prix.';
 
   @override
   String get discoverWidgetDetail =>
@@ -1510,7 +1510,7 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get discoverNotificationsDetail =>
-      'Soyez prévenu au début de l\'heure la moins chère, ou quand le prix dépasse la moyenne.';
+      'Des alertes quand l\'heure la moins chère commence, quand le meilleur créneau pour un cycle long démarre, ou avant une forte hausse du prix.';
 
   @override
   String get discoverWidgetDetail =>

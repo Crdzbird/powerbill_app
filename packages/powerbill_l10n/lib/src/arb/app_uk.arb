@@ -355,7 +355,7 @@
   "@discoverHistoryDetail": {
     "description": "Feature tour: history"
   },
-  "discoverNotificationsDetail": "Дізнавайтеся, коли починається найдешевша година або ціна піднімається вище середньої.",
+  "discoverNotificationsDetail": "Сповіщення, коли починається найдешевша година, коли починається найкращий проміжок для тривалого прання або перед різким зростанням ціни.",
   "@discoverNotificationsDetail": {
     "description": "Feature tour: notifications"
   },

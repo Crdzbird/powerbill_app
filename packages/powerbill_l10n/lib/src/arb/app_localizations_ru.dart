@@ -690,7 +690,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get discoverNotificationsDetail =>
-      'Узнавайте, когда начинается самый дешёвый час или цена поднимается выше средней.';
+      'Уведомления, когда начинается самый дешёвый час, когда начинается лучший интервал для долгой стирки или перед резким ростом цены.';
 
   @override
   String get discoverWidgetDetail =>
@@ -1500,7 +1500,7 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get discoverNotificationsDetail =>
-      'Узнавайте, когда начинается самый дешёвый час или цена поднимается выше средней.';
+      'Уведомления, когда начинается самый дешёвый час, когда начинается лучший интервал для долгой стирки или перед резким ростом цены.';
 
   @override
   String get discoverWidgetDetail =>

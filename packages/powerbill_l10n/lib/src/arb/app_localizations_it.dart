@@ -696,7 +696,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get discoverNotificationsDetail =>
-      'Ricevi un avviso quando inizia l\'ora più economica o quando il prezzo supera la media.';
+      'Avvisi quando inizia l\'ora più economica, quando inizia la fascia migliore per un ciclo lungo o prima che il prezzo salga nettamente.';
 
   @override
   String get discoverWidgetDetail =>
@@ -1515,7 +1515,7 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
 
   @override
   String get discoverNotificationsDetail =>
-      'Ricevi un avviso quando inizia l\'ora più economica o quando il prezzo supera la media.';
+      'Avvisi quando inizia l\'ora più economica, quando inizia la fascia migliore per un ciclo lungo o prima che il prezzo salga nettamente.';
 
   @override
   String get discoverWidgetDetail =>

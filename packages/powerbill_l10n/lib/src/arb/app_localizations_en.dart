@@ -691,7 +691,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get discoverNotificationsDetail =>
-      'Get told when the cheapest hour starts, or when the price climbs above average.';
+      'Get told when the cheapest hour starts, when the best block for a long load begins, or before the price climbs sharply.';
 
   @override
   String get discoverWidgetDetail =>
@@ -1504,7 +1504,7 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get discoverNotificationsDetail =>
-      'Get told when the cheapest hour starts, or when the price climbs above average.';
+      'Get told when the cheapest hour starts, when the best block for a long load begins, or before the price climbs sharply.';
 
   @override
   String get discoverWidgetDetail =>
@@ -2317,7 +2317,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get discoverNotificationsDetail =>
-      'Get told when the cheapest hour starts, or when the price climbs above average.';
+      'Get told when the cheapest hour starts, when the best block for a long load begins, or before the price climbs sharply.';
 
   @override
   String get discoverWidgetDetail =>

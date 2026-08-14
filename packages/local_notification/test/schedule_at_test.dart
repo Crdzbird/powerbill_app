@@ -16,6 +16,10 @@ void main() {
     registerFallbackValue(const NotificationDetails());
     registerFallbackValue(AndroidScheduleMode.exact);
     registerFallbackValue(tz.TZDateTime.utc(2026));
+    registerFallbackValue(const InitializationSettings());
+    when(
+      () => plugin.initialize(settings: any(named: 'settings')),
+    ).thenAnswer((_) async => true);
     when(
       () => plugin.zonedSchedule(
         id: any(named: 'id'),

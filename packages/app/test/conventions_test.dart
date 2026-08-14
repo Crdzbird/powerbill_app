@@ -72,7 +72,7 @@ void main() {
     'packages/extensive_extensions/lib/src/extensions/string_extension.dart':
         117,
     'packages/local_notification/lib/src/local_notification/local_notification.dart':
-        148,
+        142,
     'packages/local_powerbill/lib/src/datasource/powerbill/powerbill_dao.dart':
         344,
     'packages/local_powerbill/lib/src/extension/powerbill_entity_extension.dart':

@@ -16,9 +16,10 @@ final class LocalNotification extends LocalNotificationDatasource {
 
   final PreferencesDataSource _preferencesDatasource;
 
-  /// Whether the timezone database has been read into memory yet.
-  static bool _zonesReady = false;
   final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin;
+
+  /// The set-up and the consent the OS wants before it takes a booking.
+  late final _permit = NotificationPermit(_flutterLocalNotificationsPlugin);
   final AndroidInitializationSettings? _android;
   final DarwinInitializationSettings? _iOS;
   final DarwinInitializationSettings? _macOS;
@@ -45,14 +46,18 @@ final class LocalNotification extends LocalNotificationDatasource {
   );
 
   @override
-  Future<void> cancel(int id) {
-    return _flutterLocalNotificationsPlugin.cancel(id: id);
-  }
+  Future<bool> ensurePermitted() => _permit.ensure();
 
   @override
-  Future<void> cancelAll() {
-    return _flutterLocalNotificationsPlugin.cancelAll();
-  }
+  Future<List<PendingNotificationRequest>> pending() =>
+      _flutterLocalNotificationsPlugin.pendingNotificationRequests();
+
+  @override
+  Future<void> cancel(int id) =>
+      _flutterLocalNotificationsPlugin.cancel(id: id);
+
+  @override
+  Future<void> cancelAll() => _flutterLocalNotificationsPlugin.cancelAll();
 
   @override
   Future<void> periodic({
@@ -62,17 +67,15 @@ final class LocalNotification extends LocalNotificationDatasource {
     required RepeatInterval repeatInterval,
     String? payload,
     NotificationDetails? notificationDetails,
-  }) {
-    return _flutterLocalNotificationsPlugin.periodicallyShow(
-      id: id,
-      title: title,
-      body: body,
-      repeatInterval: repeatInterval,
-      notificationDetails: notificationDetails ?? const NotificationDetails(),
-      payload: payload,
-      androidScheduleMode: AndroidScheduleMode.exact,
-    );
-  }
+  }) => _flutterLocalNotificationsPlugin.periodicallyShow(
+    id: id,
+    title: title,
+    body: body,
+    repeatInterval: repeatInterval,
+    notificationDetails: notificationDetails ?? const NotificationDetails(),
+    payload: payload,
+    androidScheduleMode: AndroidScheduleMode.exact,
+  );
 
   @override
   Future<void> scheduleAt({
@@ -82,15 +85,8 @@ final class LocalNotification extends LocalNotificationDatasource {
     required DateTime when,
     String? payload,
     NotificationDetails? notificationDetails,
-  }) {
-    // The database is loaded once, lazily, rather than at start-up: most
-    // launches never schedule anything, and reading the zone file costs more
-    // than the check does.
-    if (!_zonesReady) {
-      tz.initializeTimeZones();
-      _zonesReady = true;
-    }
-
+  }) async {
+    await _permit.prepare();
     return _flutterLocalNotificationsPlugin.zonedSchedule(
       id: id,
       title: title,
@@ -112,15 +108,13 @@ final class LocalNotification extends LocalNotificationDatasource {
     required String body,
     String? payload,
     NotificationDetails? notificationDetails,
-  }) {
-    return _flutterLocalNotificationsPlugin.show(
-      id: id,
-      title: title,
-      body: body,
-      notificationDetails: notificationDetails ?? const NotificationDetails(),
-      payload: payload,
-    );
-  }
+  }) => _flutterLocalNotificationsPlugin.show(
+    id: id,
+    title: title,
+    body: body,
+    notificationDetails: notificationDetails ?? const NotificationDetails(),
+    payload: payload,
+  );
 
   @override
   Future<void> disableNotification() => _preferencesDatasource.write<bool>(

@@ -1,3 +1,4 @@
+import 'package:app/presentation/consent/consent_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
@@ -35,51 +36,25 @@ class HapticCueSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        PowerbillSpacing.space6,
-        PowerbillSpacing.space5,
-        PowerbillSpacing.space6,
-        PowerbillSpacing.space6,
+    return ConsentSheet(
+      title: context.l10n.hapticTitle,
+      prose: [
+        Text(context.l10n.hapticWhat, style: context.textTheme.bodyMedium),
+        const SizedBox(height: PowerbillSpacing.space3),
+        Text(
+          context.l10n.hapticWhy,
+          style: context.textTheme.bodyMedium?.copyWith(
+            color: context.colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ],
+      decline: OutlinedButton(
+        onPressed: onSkip,
+        child: Text(context.l10n.hapticSkip),
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            context.l10n.hapticTitle,
-            style: context.textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: PowerbillSpacing.space4),
-          Text(context.l10n.hapticWhat, style: context.textTheme.bodyMedium),
-          const SizedBox(height: PowerbillSpacing.space3),
-          Text(
-            context.l10n.hapticWhy,
-            style: context.textTheme.bodyMedium?.copyWith(
-              color: context.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: PowerbillSpacing.space5),
-          Row(
-            spacing: PowerbillSpacing.space3,
-            children: [
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: onSkip,
-                  child: Text(context.l10n.hapticSkip),
-                ),
-              ),
-              Expanded(
-                child: FilledButton(
-                  onPressed: onEnable,
-                  child: Text(context.l10n.hapticEnable),
-                ),
-              ),
-            ],
-          ),
-        ],
+      accept: FilledButton(
+        onPressed: onEnable,
+        child: Text(context.l10n.hapticEnable),
       ),
     );
   }

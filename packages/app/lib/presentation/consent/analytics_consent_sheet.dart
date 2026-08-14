@@ -1,3 +1,4 @@
+import 'package:app/presentation/consent/consent_sheet.dart';
 import 'package:app/presentation/consent/legal_links.dart';
 import 'package:flutter/material.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
@@ -32,61 +33,32 @@ class AnalyticsConsentSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        PowerbillSpacing.space6,
-        PowerbillSpacing.space5,
-        PowerbillSpacing.space6,
-        PowerbillSpacing.space6,
+    return ConsentSheet(
+      title: context.l10n.analyticsTitle,
+      prose: [
+        Text(
+          context.l10n.analyticsNoAccounts,
+          style: context.textTheme.bodyMedium,
+        ),
+        const SizedBox(height: PowerbillSpacing.space3),
+        Text(context.l10n.analyticsWhat, style: context.textTheme.bodyMedium),
+        const SizedBox(height: PowerbillSpacing.space3),
+        Text(
+          context.l10n.analyticsWhy,
+          style: context.textTheme.bodyMedium?.copyWith(
+            color: context.colorScheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: PowerbillSpacing.space4),
+        const LegalLinks(),
+      ],
+      decline: OutlinedButton(
+        onPressed: onDecline,
+        child: Text(context.l10n.analyticsDecline),
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            context.l10n.analyticsTitle,
-            style: context.textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: PowerbillSpacing.space4),
-          Text(
-            context.l10n.analyticsNoAccounts,
-            style: context.textTheme.bodyMedium,
-          ),
-          const SizedBox(height: PowerbillSpacing.space3),
-          Text(context.l10n.analyticsWhat, style: context.textTheme.bodyMedium),
-          const SizedBox(height: PowerbillSpacing.space3),
-          Text(
-            context.l10n.analyticsWhy,
-            style: context.textTheme.bodyMedium?.copyWith(
-              color: context.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: PowerbillSpacing.space4),
-          const LegalLinks(),
-          const SizedBox(height: PowerbillSpacing.space5),
-          Row(
-            children: [
-              // Declining is as easy to reach as allowing, and neither is
-              // styled to be the obvious answer. A consent prompt with a
-              // hard-to-find "no" is not consent.
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: onDecline,
-                  child: Text(context.l10n.analyticsDecline),
-                ),
-              ),
-              const SizedBox(width: PowerbillSpacing.space3),
-              Expanded(
-                child: FilledButton(
-                  onPressed: onAllow,
-                  child: Text(context.l10n.analyticsAllow),
-                ),
-              ),
-            ],
-          ),
-        ],
+      accept: FilledButton(
+        onPressed: onAllow,
+        child: Text(context.l10n.analyticsAllow),
       ),
     );
   }

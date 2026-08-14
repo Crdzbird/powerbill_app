@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:app/background/price_alert_gate.dart';
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/dashboard/view/dashboard_view.dart';
 import 'package:flutter/material.dart';
@@ -35,7 +36,10 @@ class DashboardScreen extends StatelessWidget {
         unawaited(cubit.fetchPowerbills());
         return cubit;
       },
-      child: const DashboardView(),
+      // Inside the provider, so it hears the day this screen loads, and around
+      // the view rather than in it, so a rebuild of the dashboard is not a
+      // reason to go back to the OS.
+      child: const PriceAlertGate(child: DashboardView()),
     );
   }
 }

@@ -58,10 +58,9 @@ class AppScreen extends StatelessWidget {
   final LocalPackageInfoDatasource _localPackageInfoDatasource;
   final PreferencesDataSource _preferencesDatasource;
 
-  /// Books the day's price alerts with the system.
-  ///
-  /// Late rather than a field on the constructor: it is derived from the
-  /// preferences this already holds, and nothing outside this tree needs it.
+  /// Books the day's price alerts with the system. A getter rather than a
+  /// field: it is derived from what this already holds, and nothing outside
+  /// this tree needs it.
   PriceAlertScheduler get _alertScheduler => PriceAlertScheduler(
     notifications: LocalNotification(
       _preferencesDatasource,
@@ -110,11 +109,14 @@ class AppScreen extends StatelessWidget {
           // Built here, not threaded through the entrypoints.
           BlocProvider(create: (_) => GlassCubit(_preferencesDatasource)),
           BlocProvider(create: (_) => HapticCuesCubit(_preferencesDatasource)),
-          // Built here for the same reason: the scheduler needs nothing the
-          // entrypoints have that this does not, and threading a notification
-          // plugin through three mains to reach one Settings section is more
-          // wiring than the feature is worth.
-          BlocProvider(create: (_) => PriceAlertsCubit(_alertScheduler)),
+          // Built here for the same reason: threading a notification plugin
+          // through three mains to reach one Settings section is more wiring
+          // than the feature is worth. The repository is how the switches find
+          // the day, since the dashboard's cubit is not above this route.
+          BlocProvider(
+            create: (_) =>
+                PriceAlertsCubit(_alertScheduler, _powerbillRepository),
+          ),
         ],
         child: AppView(),
       ),

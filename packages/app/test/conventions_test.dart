@@ -28,8 +28,10 @@ import 'package:flutter_test/flutter_test.dart';
 ///
 /// `app_screen.dart` went up by two for the same reason: it is a composition
 /// root of twenty fields and twenty-one providers, and it gained one more when
-/// the haptic cue got a cubit. There is nothing in it to shorten that would
-/// not make it worse to read.
+/// the haptic cue got a cubit. Two more when the price alerts stopped reading
+/// the dashboard's cubit from a route it is not under and took the repository
+/// instead. There is nothing in it to shorten that would not make it worse to
+/// read.
 void main() {
   const maxLines = 100;
 
@@ -39,7 +41,7 @@ void main() {
     'packages/app/lib/main_production.dart': 102,
     'packages/app/lib/main_staging.dart': 102,
     'packages/app/lib/models/extensions/build_context_extension.dart': 215,
-    'packages/app/lib/presentation/app/screen/app_screen.dart': 123,
+    'packages/app/lib/presentation/app/screen/app_screen.dart': 125,
     'packages/app/lib/presentation/best_hours/view/best_hours_view.dart': 191,
     'packages/app/lib/presentation/best_hours/widgets/best_window_card.dart':
         159,

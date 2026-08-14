@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:app/models/extensions/build_context_extension.dart';
-import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
+import 'package:app/models/extensions/price_alert_kind_extension.dart';
 import 'package:app/presentation/settings/cubit/alerts/price_alerts_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -26,11 +26,11 @@ class PriceAlertsTiles extends StatelessWidget {
           for (final kind in PriceAlertKind.values)
             SwitchListTile.adaptive(
               title: Text(
-                _title(kind, bContext.l10n),
+                kind.title(bContext.l10n),
                 style: bContext.textTheme.bodyMedium,
               ),
               subtitle: Text(
-                _body(kind, bContext.l10n),
+                kind.body(bContext.l10n),
                 style: bContext.textTheme.labelMedium,
               ),
               value: switches[kind] ?? false,
@@ -42,37 +42,22 @@ class PriceAlertsTiles extends StatelessWidget {
     );
   }
 
-  /// Hands the day's prices to the cubit so the change takes effect now.
+  /// Records the switch and lets the cubit rebook the day.
   ///
-  /// Read from the dashboard's cubit rather than fetched: the prices are
-  /// already loaded by the time anyone reaches Settings, and asking the network
-  /// again to answer a switch would be slower and no more correct. An empty
-  /// list is fine; it books nothing and the next fetch will.
+  /// Only the localisations are passed. They have to be resolved here, because
+  /// a notification is written in the reader's language and a cubit has no
+  /// context to look one up with. The prices it finds for itself, in the cache.
   void _change(
     BuildContext context,
     PriceAlertKind kind, {
     required bool enabled,
   }) {
-    final state = context.read<PowerbillCubit>().state;
     unawaited(
       context.read<PriceAlertsCubit>().change(
         kind,
         enabled: enabled,
-        prices: state is PowerbillLoaded ? state.powerbills : const [],
         l10n: context.l10n,
       ),
     );
   }
-
-  String _title(PriceAlertKind kind, AppLocalizations l10n) => switch (kind) {
-    PriceAlertKind.cheapestHour => l10n.alertCheapestHourTitle,
-    PriceAlertKind.cheapestWindow => l10n.alertCheapestWindowTitle,
-    PriceAlertKind.priceSpike => l10n.alertPriceSpikeTitle,
-  };
-
-  String _body(PriceAlertKind kind, AppLocalizations l10n) => switch (kind) {
-    PriceAlertKind.cheapestHour => l10n.alertCheapestHourBody,
-    PriceAlertKind.cheapestWindow => l10n.alertCheapestWindowBody,
-    PriceAlertKind.priceSpike => l10n.alertPriceSpikeBody,
-  };
 }

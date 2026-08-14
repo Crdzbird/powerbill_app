@@ -46,11 +46,15 @@ class SettingsSection extends StatelessWidget {
               ),
             ),
           ),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              color: context.colorScheme.surfaceContainerLow,
-              borderRadius: BorderRadius.circular(PowerbillRadius.lg),
-            ),
+          // A Material, not a DecoratedBox. Every row in here is a ListTile or
+          // an InkWell, and both paint their ripple onto the nearest Material
+          // ancestor, which was the page behind this box: Flutter asserted on
+          // it six times a visit and the taps landed with no feedback at all.
+          // Clipped, so the ripple stops at the rounded corner it starts in.
+          Material(
+            color: context.colorScheme.surfaceContainerLow,
+            borderRadius: BorderRadius.circular(PowerbillRadius.lg),
+            clipBehavior: Clip.antiAlias,
             child: Column(children: children),
           ),
         ],

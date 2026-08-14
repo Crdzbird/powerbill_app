@@ -50,10 +50,22 @@ vec3 encode(vec3 c) {
 }
 
 void main() {
+  // No conditional flip for OpenGL ES. There used to be one, because that
+  // backend stored render-to-texture content bottom-up while Metal and Vulkan
+  // stored it top-down. Impeller made OpenGL ES agree with the other two in
+  // 3.47, so the compensation stopped compensating and became a flip: anything
+  // drawn through this shader would come out upside down on OpenGL ES, which
+  // on Android is emulators and any device that does not get Vulkan.
+  //
+  // Nothing in PowerBill mounts it today. The app's colour-vision setting
+  // recolours the scheme in Dart instead, so this was latent rather than
+  // shipping, and it stays latent only until someone reaches for the widgets
+  // this package exports.
+  //
+  // This is why packages/daltonism/pubspec.yaml declares flutter >=3.47.0. On
+  // an older engine this samples the wrong way up, and the guarded form from
+  // the migration guide is what to restore if that floor ever drops.
   vec2 uv = FlutterFragCoord().xy / uSize;
-#ifdef IMPELLER_TARGET_OPENGLES
-  uv.y = 1.0 - uv.y;
-#endif
 
   vec4 src = texture(uTexture, uv);
 

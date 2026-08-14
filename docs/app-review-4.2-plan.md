@@ -143,6 +143,22 @@ does that a website cannot. Reviewers read that reply.
 Add review notes pointing at the new features, because a reviewer who does not
 find them will conclude they are not there.
 
+`make video` records the walkthrough that goes with those notes, into
+`store/video/review-walkthrough.mp4`, for App Review Information > Attachment.
+It is not an App Preview: those are capped at thirty seconds, have to be
+886x1920 for the 6.9" slot, and Apple wants footage captured on a real device.
+
+The tour is scripted, in `packages/app/integration_test/review_walkthrough.dart`,
+so re-recording after a copy change is one command rather than a careful
+afternoon. It ends by switching a price alert on, which puts the iOS permission
+alert on screen, and it ends *there* because nothing can answer that alert:
+`simctl privacy` has no notifications service and the alert belongs to
+SpringBoard rather than to the Flutter view. Two consequences worth knowing
+before editing the script: the recorder stops on a clock as well as on the tour
+exiting, so a driver stalled behind the alert cannot truncate the file; and the
+simulator is restarted first, because an unanswered alert survives the app that
+raised it and would otherwise cover the whole of the next recording.
+
 ## Order, and why
 
 1. Phase 0, today, no build.
@@ -167,6 +183,13 @@ Four pieces of the local price alerts have landed: `scheduleAt` on the
 notification datasource, the planner in `local_powerbill`, `PriceAlertScheduler`
 and the Settings rows that replaced the push topics. The feature is not working
 yet. Three things remain, and the order matters.
+
+**All three are done, and the dead plumbing with them.** What each turned out
+to need is recorded under the step it belongs to. One thing found on the way is
+worth reading first: the app had never asked iOS for permission *and* had never
+called the plugin's `initialize`, so every alert it scheduled was dropped
+without an error. That is now `NotificationPermit`, and the scheduler asks
+before it books.
 
 ### 1. Reconcile instead of cancelling blind
 
@@ -202,6 +225,14 @@ reality after an eviction, a failed cancel or a reinstall.
   * and the guard that matters most: if the price list is empty, change
     nothing at all.
 
+**Done.** `pending()` is on the datasource, the payload is
+`PriceAlertBooking` (`cheapestHour|2026-08-12T12:00:00.000Z|2026-08-12`), and
+`reschedule` keeps, cancels and books from the difference. Two details worth
+knowing: a booking whose payload cannot be read is replaced rather than
+trusted, since an older build wrote none and there is no way to tell what
+moment it holds; and ids outside 9001 to 9003 are left alone, because they
+belong to something else.
+
 ### 2. Reschedule when a day lands
 
 Nothing calls `reschedule` except a Settings toggle, so the alerts work only
@@ -220,11 +251,39 @@ follow.
 Do this *after* step 1. Wiring it first only multiplies how often the
 destructive path runs.
 
+**Done.** `PriceAlertGate` wraps the dashboard inside its own `BlocProvider`,
+reads the state once after the first frame and listens for the rest. It ignores
+a re-emission carrying the same list, which is what `checkCurrentTariff` does
+on every tick to move the "now" marker: reconciling once a minute to conclude
+that nothing moved is a channel round trip for nothing.
+
 ### 3. Confirm iOS actually asked for permission
 
 `scheduleAt` delivers nothing on iOS until notification permission is granted,
 and it fails quietly. Whether anything in the app requests it has not been
 checked. Until it has, none of the above can be called working on a device.
+
+**It never asked, and it was worse than that.** Checked on a booted simulator
+rather than read out of the source: the app was installed and had been used,
+and `Library/BulletinBoard/VersionedSectionInfo.plist` held a section for seven
+Apple apps and none for `ni.devotion.powerbill`. iOS had never heard of it.
+
+Nothing called `LocalNotification.init` either, so the plugin was never handed
+its platform settings. Permission was reachable only through
+`NotificationPermission.ensure`, on the way into a topic write, and that path
+went away with the topic switches.
+
+Both live in `NotificationPermit` now. `prepare()` initialises once, lazily,
+with Darwin settings that deliberately ask for **nothing** — initialising and
+asking are different moments, and the defaults would put the system prompt on
+screen during the first launch, before there is anything on screen to explain
+it. `ensure()` asks, and `reschedule` calls it only when it has something to
+book, so the prompt arrives right after someone switches an alert on. Refused,
+the scheduler books nothing rather than booking into silence.
+
+Verified the same way: with `alertCheapestHour` seeded on in the container and
+the day's prices loaded, the prompt comes up on the dashboard. The screenshot
+is `docs/images/ios-notification-prompt.png`.
 
 ### And then delete the dead plumbing
 
@@ -232,3 +291,16 @@ checked. Until it has, none of the above can be called working on a device.
 once the section stops listing server topics. They are the record of two
 notifications that never fired, and keeping them implies the app still offers
 something it does not.
+
+**Gone**, and further down than that list reads. The fetch was one endpoint
+threaded through four layers, so `GET /api/subscriptions/topics` took with it
+`NotificationTopic`, its decoder, its endpoint, `fetchTopics`, the repository's
+`topics()`, `loadCatalogue`, `OnesignalState.catalogue`, `setAll` and
+`OnesignalTile`. Five entries came off the size backlog in `conventions_test`
+as a result.
+
+What stayed: `OnesignalCubit` still initialises the OneSignal SDK at start-up
+and still holds the subscription read and write. Nothing calls those either,
+but they are push infrastructure, and Phase 3 wants a Live Activity, which is
+the same dependency. Deleting them is a decision about push, not the clean-up
+this was.

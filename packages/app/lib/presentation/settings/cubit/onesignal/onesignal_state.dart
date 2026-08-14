@@ -9,7 +9,6 @@ final class OnesignalState extends Equatable {
   const OnesignalState({
     this.hasPermission = false,
     this.topics = const {},
-    this.catalogue = const [],
     this.isBusy = false,
     this.error,
   });
@@ -23,13 +22,6 @@ final class OnesignalState extends Equatable {
 
   /// The subscribed topics, by wire name — the authoritative desired state.
   final Set<String> topics;
-
-  /// The catalogue the backend offers, described in the app's language.
-  ///
-  /// Empty until it loads. The switches are built from this, not from a local
-  /// list, so a topic the backend adds appears without an app release and one
-  /// it does not accept cannot be offered.
-  final List<NotificationTopic> catalogue;
 
   /// Whether a subscription call is in flight.
   final bool isBusy;
@@ -48,7 +40,6 @@ final class OnesignalState extends Equatable {
   OnesignalState copyWith({
     bool? hasPermission,
     Set<String>? topics,
-    List<NotificationTopic>? catalogue,
     bool? isBusy,
     ApiError? error,
     bool clearError = false,
@@ -56,7 +47,6 @@ final class OnesignalState extends Equatable {
     return OnesignalState(
       hasPermission: hasPermission ?? this.hasPermission,
       topics: topics ?? this.topics,
-      catalogue: catalogue ?? this.catalogue,
       isBusy: isBusy ?? this.isBusy,
       error: clearError ? null : (error ?? this.error),
     );
@@ -66,7 +56,6 @@ final class OnesignalState extends Equatable {
   List<Object?> get props => [
     hasPermission,
     topics,
-    catalogue,
     isBusy,
     error,
   ];

@@ -1,12 +1,10 @@
 import 'dart:async';
 import 'package:app/presentation/settings/cubit/onesignal/notification_permission.dart';
-import 'package:app/presentation/settings/cubit/onesignal/suppressed_topics.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onesignal_notify/onesignal_notify.dart';
 import 'package:permission_request/permission_request.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
-import 'package:remote_powerbill/remote_powerbill.dart';
 
 part 'onesignal_state.dart';
 
@@ -58,20 +56,6 @@ final class OnesignalCubit extends Cubit<OnesignalState> {
     }
   }
 
-  /// The topics the backend offers, minus the suppressed ones. Separate from
-  /// [load]: this says what *can* be subscribed to and needs no device token,
-  /// where that says what is and does.
-  Future<void> loadCatalogue() async {
-    final (error, topics) = await _powerbillRepository.topics();
-    if (error != null) {
-      emit(state.copyWith(error: error));
-      return;
-    }
-    emit(
-      state.copyWith(catalogue: withoutSuppressed(topics), clearError: true),
-    );
-  }
-
   /// The subscription the backend holds for this device. A `404` means it has
   /// never seen this token — "no subscriptions", not an error worth showing.
   Future<void> load() async {
@@ -90,7 +74,7 @@ final class OnesignalCubit extends Cubit<OnesignalState> {
     }
     emit(
       state.copyWith(
-        topics: withoutSuppressedNames(result.$2?.topics),
+        topics: result.$2?.topics ?? const {},
         clearError: true,
       ),
     );
@@ -109,12 +93,6 @@ final class OnesignalCubit extends Cubit<OnesignalState> {
     }
     return _apply(desired);
   }
-
-  /// Subscribes to every topic in the loaded catalogue, or to none — so this
-  /// can only ever ask for topics the server accepts.
-  Future<void> setAll({required bool enabled}) => _apply(
-    enabled ? {for (final topic in state.catalogue) topic.name} : const {},
-  );
 
   /// Pushes [desired] to the backend as the complete state.
   Future<void> _apply(Set<String> desired) async {

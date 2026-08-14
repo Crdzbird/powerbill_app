@@ -123,11 +123,6 @@ sealed class PowerbillApiClientDatasource {
   Future<(ApiError? error, ApiEnvelope<List<PriceSource>>? success)>
   fetchSources();
 
-  /// Every topic `POST /api/subscriptions` accepts. See [NotificationTopic]
-  /// for why this is enumerated rather than hard-coded.
-  Future<(ApiError? error, ApiEnvelope<List<NotificationTopic>>? success)>
-  fetchTopics();
-
   /// Fetches one series by code.
   Future<(ApiError? error, ApiEnvelope<PriceSource>? success)>
   fetchSourceByCode(String code);

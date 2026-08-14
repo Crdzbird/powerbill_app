@@ -97,9 +97,6 @@ sealed class PowerbillRepository {
   /// The price series the backend offers.
   Future<(ApiError? error, List<PriceSource>? data)> sources();
 
-  /// The push topics the backend accepts, described in the app's language.
-  Future<(ApiError? error, List<NotificationTopic>? data)> topics();
-
   /// Kicks the backend into re-ingesting.
   Future<(ApiError? error, bool? data)> refresh();
 

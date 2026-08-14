@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:remote_powerbill/src/models/notification_topic.dart';
 
 /// A device's push subscription, as returned by `GET /api/subscriptions`.
 ///
@@ -42,7 +41,7 @@ final class Subscription extends Equatable {
   ///
   /// Plain strings, not an enum: the catalogue is server-owned and a build
   /// that turns an unknown name into `null` drops a topic the user is
-  /// actually subscribed to. See [NotificationTopic].
+  /// actually subscribed to.
   final Set<String> topics;
 
   /// Whether [topic] is currently active.

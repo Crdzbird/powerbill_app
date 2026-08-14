@@ -19,13 +19,12 @@ import 'package:flutter_test/flutter_test.dart';
 ///
 /// The list is the backlog. Shortening it is the point; adding to it is not.
 ///
-/// Four entries went **up** when `/api/subscriptions/topics` was added: the
-/// declaration, the implementation, the repository interface and its usecase.
-/// That is one endpoint threaded through the four layers it has to cross, and
-/// the additions are already expression-bodied with one-line docs — the only
-/// way further down was to delete documentation that has nothing to do with
-/// the change. Recorded here rather than paid for that way, and it is the
-/// exception the rule is worth keeping for, not a precedent.
+/// Four entries once went **up** for `/api/subscriptions/topics`: the
+/// declaration, the implementation, the repository interface and its usecase,
+/// one endpoint threaded through the four layers it had to cross. All four
+/// have come back down, because the endpoint is gone. The switches it fed are
+/// worked out on the device now, and a catalogue of push topics that nothing
+/// reads is not something to keep paying four files to carry.
 ///
 /// `app_screen.dart` went up by two for the same reason: it is a composition
 /// root of twenty fields and twenty-one providers, and it gained one more when
@@ -54,7 +53,7 @@ void main() {
     'packages/app/lib/presentation/history/view/history_view.dart': 161,
     'packages/app/lib/presentation/history/widgets/month_grid.dart': 208,
     'packages/app/lib/presentation/settings/cubit/onesignal/onesignal_cubit.dart':
-        172,
+        150,
     'packages/app/lib/presentation/widgets/html/generic_webview.dart': 114,
     'packages/daltonism/lib/src/adaptive/adaptive_color_scheme.dart': 124,
     'packages/daltonism/lib/src/color_transform/color_matrix.dart': 131,
@@ -81,8 +80,8 @@ void main() {
     'packages/local_powerbill/lib/src/extension/powerbill_list_entity_extension.dart':
         129,
     'packages/local_powerbill/lib/src/planner/price_window.dart': 164,
-    'packages/powerbill_repository/lib/src/powerbill_repository.dart': 121,
-    'packages/powerbill_repository/lib/src/powerbill_usecase.dart': 251,
+    'packages/powerbill_repository/lib/src/powerbill_repository.dart': 118,
+    'packages/powerbill_repository/lib/src/powerbill_usecase.dart': 245,
     'packages/powerbill_ui/lib/src/widgets/fading_edge_scrollview.dart': 314,
     'packages/powerbill_ui/lib/src/widgets/marquee_text.dart': 270,
     'packages/powerbill_ui/lib/src/widgets/platform_elevated_button.dart': 287,
@@ -90,9 +89,9 @@ void main() {
     'packages/powerbill_ui/lib/src/widgets/platform_text_button.dart': 215,
     'packages/powerbill_ui/lib/src/widgets/platform_tile.dart': 106,
     'packages/remote_powerbill/lib/src/client/datasource/powerbill_api_client.dart':
-        471,
+        464,
     'packages/remote_powerbill/lib/src/client/datasource/powerbill_api_client_datasource.dart':
-        157,
+        152,
     'packages/remote_powerbill/lib/src/models/api_error.dart': 154,
     'packages/remote_powerbill/lib/src/models/powerbill.dart': 270,
   };

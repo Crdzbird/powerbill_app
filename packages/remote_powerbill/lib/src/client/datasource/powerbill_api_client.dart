@@ -294,13 +294,6 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   }
 
   @override
-  Future<(ApiError?, ApiEnvelope<List<NotificationTopic>>?)> fetchTopics() =>
-      _getList(
-        EndpointsEnum.subscriptionTopics.path,
-        decodeNotificationTopics,
-      );
-
-  @override
   Future<(ApiError?, ApiEnvelope<PriceSource>?)> fetchSourceByCode(
     String code,
   ) {

@@ -60,10 +60,6 @@ enum EndpointsEnum {
   /// left to interpolate into.
   subscriptions('/api/subscriptions'),
 
-  /// The catalogue of subscribable topics. Enumerate it — the list is
-  /// server-owned and gains entries without an app release.
-  subscriptionTopics('/api/subscriptions/topics'),
-
   /// `200` healthy, `503` degraded.
   health('/health'),
 

@@ -42,8 +42,8 @@
 # Overridable for a one-off without editing anything:
 #   make apk BUILD_NUMBER=10
 #   make release VERSION=1.1.0+1
-VERSION_NAME ?= 1.0.31
-BUILD_NUMBER ?= 9
+VERSION_NAME ?= 1.1.1
+BUILD_NUMBER ?= 11
 VERSION      ?= $(VERSION_NAME)+$(BUILD_NUMBER)
 
 FLUTTER := flutter
@@ -66,7 +66,7 @@ LCOV_INFO    := $(COVERAGE_DIR)/lcov.info
 EXCLUDED     := '*.g.dart' '*.drift.dart' '*.freezed.dart' '*app_localizations*'
 
 .DEFAULT_GOAL := help
-.PHONY: help analyze test coverage coverage-open version release apk clean clean-coverage
+.PHONY: help analyze test coverage coverage-open version release apk video clean clean-coverage
 
 help: ## Show this help
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -109,6 +109,9 @@ release: ## Build the app bundle and the IPA at $(VERSION)
 
 apk: ## Build a sideloadable release APK at $(VERSION)
 	tool/apk.sh $(VERSION)
+
+video: ## Record the App Review walkthrough on a booted simulator
+	tool/video.sh
 
 clean-coverage: ## Remove the coverage report
 	rm -rf $(COVERAGE_DIR)

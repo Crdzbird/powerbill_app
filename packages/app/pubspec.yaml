@@ -1,6 +1,6 @@
 name: app
 description: A Very Good Project created by Very Good CLI.
-version: 1.1.0+10
+version: 1.1.1+11
 publish_to: none
 
 environment:
@@ -67,6 +67,10 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   icons_launcher: ^3.0.1
+  # Drives the app on a simulator for `make video`, the walkthrough attached
+  # to App Review. From the SDK, so it pins nothing.
+  integration_test:
+    sdk: flutter
   mocktail: ^1.0.4
   timezone: ^0.11.0
   very_good_analysis: ^10.3.0

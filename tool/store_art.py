@@ -194,10 +194,10 @@ PAGES = [
      "The whole day as a chart, with the full list underneath."),
     ("03-compare.png", "Tariff against the market",
      "The regulated tariff and the wholesale market, side by side."),
-    ("08-features.png", "Everything it does",
+    ("07-features.png", "Everything it does",
      "No accounts, no sign-up. Fourteen languages, and built to be read by everyone."),
-    ("06-dashboard-glass.png", "Your app, your way",
-     "Liquid Glass, colour-vision modes, eight fonts, and a home screen widget."),
+    ("05-history.png", "How today compares",
+     "Past days at a glance, with the month's cheapest and priciest."),
 ]
 
 

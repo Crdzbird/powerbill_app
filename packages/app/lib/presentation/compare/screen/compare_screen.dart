@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:app/presentation/compare/cubit/compare_cubit.dart';
 import 'package:app/presentation/compare/view/compare_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,10 +12,9 @@ class CompareScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (bpContext) {
-        final cubit = CompareCubit(bpContext.read<PowerbillRepository>());
-        // Fire-and-forget: the cubit starts in its loading state.
-        unawaited(cubit.load());
-        return cubit;
+        // Started, not awaited: `load` is `@awaitNotRequired` and the
+        // cubit emits its loading state at once.
+        return CompareCubit(bpContext.read<PowerbillRepository>())..load();
       },
       child: const CompareView(),
     );

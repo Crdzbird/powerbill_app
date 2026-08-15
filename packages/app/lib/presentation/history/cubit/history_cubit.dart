@@ -1,6 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:decimal/decimal.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 
 part 'history_state.dart';
@@ -14,6 +15,7 @@ final class HistoryCubit extends Cubit<HistoryState> {
   final PowerbillRepository _powerbillRepository;
 
   /// Loads the month containing the current tariff day.
+  @awaitNotRequired
   Future<void> load() async {
     final today = await _powerbillRepository.currentTariffDay();
     final date = today.asCalendarDate ?? DateTime.now();

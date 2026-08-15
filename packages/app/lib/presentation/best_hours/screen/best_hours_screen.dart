@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:app/presentation/best_hours/cubit/best_hours_cubit.dart';
 import 'package:app/presentation/best_hours/view/best_hours_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -16,10 +14,9 @@ class BestHoursScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (bpContext) {
-        final cubit = BestHoursCubit(bpContext.read<PowerbillRepository>());
-        // Fire-and-forget: the cubit starts in its loading state.
-        unawaited(cubit.load());
-        return cubit;
+        // Started, not awaited: `load` is `@awaitNotRequired` and the
+        // cubit emits its loading state at once.
+        return BestHoursCubit(bpContext.read<PowerbillRepository>())..load();
       },
       child: const BestHoursView(),
     );

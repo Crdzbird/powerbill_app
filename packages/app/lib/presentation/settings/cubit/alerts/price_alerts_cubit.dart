@@ -1,4 +1,5 @@
 import 'package:app/background/price_alert_scheduler.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_powerbill/local_powerbill.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
@@ -50,6 +51,7 @@ final class PriceAlertsCubit extends Cubit<Map<PriceAlertKind, bool>> {
   /// other half of [change]: a switch turned on in the evening books nothing,
   /// because every moment worth announcing is already past, and only the next
   /// day arriving can put that right.
+  @awaitNotRequired
   Future<void> rebook({
     required List<PowerbillEntity> prices,
     required AppLocalizations l10n,

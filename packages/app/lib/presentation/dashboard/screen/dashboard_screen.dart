@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:app/background/price_alert_gate.dart';
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/dashboard/view/dashboard_view.dart';
@@ -22,7 +20,10 @@ class DashboardScreen extends StatelessWidget {
 
     return BlocProvider(
       create: (bpContext) {
-        final cubit = PowerbillCubit(
+        // Started, not awaited: `fetchPowerbills` is `@awaitNotRequired`,
+        // the cubit emits loading immediately and the UI renders from its
+        // stream.
+        return PowerbillCubit(
           bpContext.read<PowerbillRepository>(),
           // The dashboard is where the day is loaded, so it is where the
           // home-screen widget gets told about it.
@@ -30,11 +31,7 @@ class DashboardScreen extends StatelessWidget {
             iOSAppGroupId: powerbillAppGroupId,
           ),
           localizations: l10n,
-        );
-        // Fire-and-forget on purpose: the cubit emits loading
-        // immediately and the UI renders from its stream.
-        unawaited(cubit.fetchPowerbills());
-        return cubit;
+        )..fetchPowerbills();
       },
       // Inside the provider, so it hears the day this screen loads, and around
       // the view rather than in it, so a rebuild of the dashboard is not a

@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/day_trend/day_trend_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,14 +17,13 @@ class DayTrendScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (bpContext) {
-        final cubit = PowerbillCubit(
+        // Started, not awaited: `localPowerbills` is `@awaitNotRequired` and
+        // the cubit emits loading immediately. A null day means "today",
+        // which the cubit resolves from the tariff data rather than the
+        // device clock.
+        return PowerbillCubit(
           bpContext.read<PowerbillRepository>(),
-        );
-        // Fire-and-forget: the cubit emits loading immediately.
-        // A null day means "today", which the cubit resolves from the
-        // tariff data rather than the device clock.
-        unawaited(cubit.localPowerbills(_localDate));
-        return cubit;
+        )..localPowerbills(_localDate);
       },
       child: const DayTrendView(),
     );

@@ -2,6 +2,7 @@ import 'package:app/models/extensions/powerbill_cache_extension.dart';
 import 'package:app/models/extensions/widget_interval_extension.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart';
 import 'package:local_home_widget/local_home_widget.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
@@ -81,9 +82,9 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
   ///   database. The date rolling over is not by itself a reason to fetch;
   ///   only the absence of data for that day is.
   ///
-  /// So the app issues at most one request per day it has never seen, and
-  /// none at all once that day is stored. [refresh] is the deliberate
-  /// exception, for the pull-to-refresh and the toolbar button.
+  /// So the app issues at most one request per day it has never seen, and none
+  /// at all once stored. [refresh] is the exception, for pull-to-refresh.
+  @awaitNotRequired
   Future<void> fetchPowerbills({
     String? localDate,
     bool refresh = false,
@@ -150,6 +151,7 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
   /// Loads one day from the cache only, never the network.
   ///
   /// Omitting [localDate] uses the current tariff day.
+  @awaitNotRequired
   Future<void> localPowerbills([String? localDate]) async {
     emit(PowerbillLoading());
     final day = localDate ?? await _powerbillRepository.currentTariffDay();

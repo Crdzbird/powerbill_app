@@ -2,6 +2,7 @@ import 'package:app/presentation/best_hours/models/appliance_preset.dart';
 import 'package:bloc/bloc.dart';
 import 'package:decimal/decimal.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 
 part 'best_hours_state.dart';
@@ -18,6 +19,7 @@ final class BestHoursCubit extends Cubit<BestHoursState> {
   final PowerbillRepository _powerbillRepository;
 
   /// Loads the day and ranks the windows for [preset].
+  @awaitNotRequired
   Future<void> load({
     AppliancePreset preset = AppliancePreset.initial,
     DateTime? now,

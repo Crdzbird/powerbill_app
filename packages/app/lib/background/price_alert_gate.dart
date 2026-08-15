@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/settings/cubit/alerts/price_alerts_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -65,11 +63,9 @@ class _PriceAlertGateState extends State<PriceAlertGate> {
   /// call landing on the same day costs one query and no rebooking.
   void _book(BuildContext context, PowerbillState state) {
     if (state is! PowerbillLoaded) return;
-    unawaited(
-      context.read<PriceAlertsCubit>().rebook(
-        prices: state.powerbills,
-        l10n: context.l10n,
-      ),
+    context.read<PriceAlertsCubit>().rebook(
+      prices: state.powerbills,
+      l10n: context.l10n,
     );
   }
 }

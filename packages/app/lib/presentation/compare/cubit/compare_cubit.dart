@@ -1,5 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 
 part 'compare_state.dart';
@@ -15,6 +16,7 @@ final class CompareCubit extends Cubit<CompareState> {
   /// Loads the catalogue and each series' aggregates for [localDate].
   ///
   /// Defaults to the publication zone's current tariff day, not the device's.
+  @awaitNotRequired
   Future<void> load({String? localDate}) async {
     emit(const CompareLoading());
     final day = localDate ?? await _powerbillRepository.currentTariffDay();

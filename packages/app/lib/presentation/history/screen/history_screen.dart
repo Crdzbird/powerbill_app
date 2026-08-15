@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:app/presentation/history/cubit/history_cubit.dart';
 import 'package:app/presentation/history/view/history_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -15,10 +13,9 @@ class HistoryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (bpContext) {
-        final cubit = HistoryCubit(bpContext.read<PowerbillRepository>());
-        // Fire-and-forget: the cubit starts in its loading state.
-        unawaited(cubit.load());
-        return cubit;
+        // Started, not awaited: `load` is `@awaitNotRequired` and the
+        // cubit emits its loading state at once.
+        return HistoryCubit(bpContext.read<PowerbillRepository>())..load();
       },
       child: const HistoryView(),
     );

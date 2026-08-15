@@ -16,6 +16,9 @@ class HistoryView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // The grid scrolls under the pane on a short screen or a six-row month.
+      // Without this the Scaffold reserves the strip and the grid stops at it.
+      extendBodyBehindAppBar: GlassScope.isActiveIn(context),
       appBar: GlassAppBar(
         centerTitle: true,
         title: Text(
@@ -99,10 +102,10 @@ class _MonthHeader extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          IconButton(
+          PlatformIconButton(
             tooltip: context.l10n.previousMonth,
-            icon: Icon(Icons.chevron_left, textDirection: dir),
             onPressed: context.read<HistoryCubit>().previousMonth,
+            child: Icon(Icons.chevron_left, textDirection: dir),
           ),
           Text(
             label,
@@ -110,10 +113,10 @@ class _MonthHeader extends StatelessWidget {
               fontWeight: FontWeight.w700,
             ),
           ),
-          IconButton(
+          PlatformIconButton(
             tooltip: context.l10n.nextMonth,
-            icon: Icon(Icons.chevron_right, textDirection: dir),
             onPressed: context.read<HistoryCubit>().nextMonth,
+            child: Icon(Icons.chevron_right, textDirection: dir),
           ),
         ],
       ),

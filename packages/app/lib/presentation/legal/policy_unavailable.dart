@@ -29,7 +29,10 @@ class PolicyUnavailable extends StatelessWidget {
               style: context.textTheme.bodyMedium,
             ),
             const SizedBox(height: PowerbillSpacing.space4),
-            TextButton(onPressed: onRetry, child: Text(context.l10n.retry)),
+            PlatformTextButton(
+              onPressed: onRetry,
+              child: Text(context.l10n.retry),
+            ),
           ],
         ),
       ),

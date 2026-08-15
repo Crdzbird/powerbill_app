@@ -22,16 +22,24 @@ class DayTrendView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Pinned only when frosted. A bar that scrolls away has nothing to blur,
-    // and the whole point is watching the chart pass under it.
-    final glass = GlassScope.isActiveIn(context);
     return Scaffold(
       body: Stack(
         children: [
           SafeArea(
             child: CustomScrollView(
               slivers: [
-                SliverAppBar(
+                // The shared bar, not a hand-rolled one. This screen used to
+                // build a Material `SliverAppBar` and paint its own glass into
+                // `flexibleSpace`, which made it the one scrolling screen
+                // showing a Material bar to an iOS user, and a second copy of
+                // logic that would drift from the shared widget's.
+                //
+                // On iOS this is now a real `CupertinoSliverNavigationBar`
+                // over the system's own material, which is what the shared
+                // widget prefers to a blur the app painted to imitate one. On
+                // Android nothing changes: glass is iOS-only, so every branch
+                // that read `glass` here was already false there.
+                PlatformSliverAppbar(
                   title: Text(
                     context.l10n.energyConsumptionForecast,
                     style: context.textTheme.titleMedium?.copyWith(
@@ -40,12 +48,6 @@ class DayTrendView extends StatelessWidget {
                   ),
                   centerTitle: true,
                   stretch: true,
-                  pinned: glass,
-                  backgroundColor: glass ? Colors.transparent : null,
-                  surfaceTintColor: glass ? Colors.transparent : null,
-                  elevation: glass ? 0 : null,
-                  scrolledUnderElevation: glass ? 0 : null,
-                  flexibleSpace: glassFlexibleSpace(context),
                 ),
                 SliverToBoxAdapter(
                   // fl_chart emits no semantics of its own, so to a screen

@@ -48,11 +48,11 @@ class HapticCueSheet extends StatelessWidget {
           ),
         ),
       ],
-      decline: OutlinedButton(
+      decline: PlatformOutlinedButton(
         onPressed: onSkip,
         child: Text(context.l10n.hapticSkip),
       ),
-      accept: FilledButton(
+      accept: PlatformFilledButton(
         onPressed: onEnable,
         child: Text(context.l10n.hapticEnable),
       ),

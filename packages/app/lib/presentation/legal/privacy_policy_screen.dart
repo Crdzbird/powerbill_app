@@ -48,6 +48,9 @@ class _PrivacyPolicyView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // A long document, so there is always something to pass under the
+      // pane. AdaptiveScrollView turns the inset into scroll padding.
+      extendBodyBehindAppBar: GlassScope.isActiveIn(context),
       appBar: GlassAppBar(
         centerTitle: true,
         title: Text(

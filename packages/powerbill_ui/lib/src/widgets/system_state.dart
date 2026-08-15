@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:powerbill_ui/src/tokens/powerbill_spacing.dart';
+import 'package:powerbill_ui/src/widgets/platform_filled_button.dart';
 
 /// A screen with nothing to show: an error, an empty result, no connection.
 ///
 /// The three screens that had this each carried their own copy, which is how
-/// they drifted — same layout, same strings, slightly different padding. The
+/// they drifted: same layout, same strings, slightly different padding. The
 /// message and the retry callback are the only things that legitimately vary,
-/// so they are the only parameters.
-///
-/// [message] is passed in already localised. This package holds no strings; it
-/// has no business knowing which locale is active.
+/// so they are the only parameters, and [message] arrives already localised
+/// because this package holds no strings.
 final class SystemState extends StatelessWidget {
   const SystemState({
     required this.message,
@@ -33,10 +32,10 @@ final class SystemState extends StatelessWidget {
     this.padding = _defaultPadding,
   }) : tone = SystemStateTone.neutral;
 
-  /// Horizontal room to keep the message off the screen edges. Callers set
-  /// the vertical part, because how much air an empty state needs depends on
-  /// whether it sits alone on a screen or inside a scrolling list.
-  static const EdgeInsets _defaultPadding = EdgeInsets.symmetric(
+  /// Horizontal room to keep the message off the screen edges. Callers set the
+  /// vertical part, because how much air an empty state needs depends on
+  /// whether it sits alone or inside a scrolling list.
+  static const _defaultPadding = EdgeInsets.symmetric(
     horizontal: PowerbillSpacing.space6,
   );
 
@@ -49,8 +48,7 @@ final class SystemState extends StatelessWidget {
   /// Called when the action is tapped. No callback, no button.
   final VoidCallback? onRetry;
 
-  /// The already-localised action label. Required in practice whenever
-  /// [onRetry] is given.
+  /// The already-localised action label. Required whenever [onRetry] is.
   final String? retryLabel;
 
   /// Whether this reads as a failure or as an ordinary empty state.
@@ -81,7 +79,10 @@ final class SystemState extends StatelessWidget {
               style: theme.textTheme.bodyMedium,
             ),
             if (onRetry != null && retryLabel != null)
-              FilledButton(onPressed: onRetry, child: Text(retryLabel!)),
+              PlatformFilledButton(
+                onPressed: onRetry,
+                child: Text(retryLabel!),
+              ),
           ],
         ),
       ),

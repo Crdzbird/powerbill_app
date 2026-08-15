@@ -16,7 +16,7 @@ class GdprView extends StatelessWidget {
   Widget build(BuildContext context) {
     final gdprStatus = context.select<GdprCubit, bool>((cubit) => cubit.state);
     return Scaffold(
-      appBar: AppBar(
+      appBar: GlassAppBar(
         title: Text(context.l10n.gdpr, style: context.textTheme.titleMedium),
       ),
       body: WebviewBuilder.fromUrl(

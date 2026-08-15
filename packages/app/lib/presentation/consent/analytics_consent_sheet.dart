@@ -52,11 +52,11 @@ class AnalyticsConsentSheet extends StatelessWidget {
         const SizedBox(height: PowerbillSpacing.space4),
         const LegalLinks(),
       ],
-      decline: OutlinedButton(
+      decline: PlatformOutlinedButton(
         onPressed: onDecline,
         child: Text(context.l10n.analyticsDecline),
       ),
-      accept: FilledButton(
+      accept: PlatformFilledButton(
         onPressed: onAllow,
         child: Text(context.l10n.analyticsAllow),
       ),

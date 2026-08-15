@@ -34,7 +34,7 @@ class AddWidgetSteps extends StatelessWidget {
           const SizedBox(height: PowerbillSpacing.space5),
           SizedBox(
             width: double.infinity,
-            child: FilledButton(
+            child: PlatformFilledButton(
               onPressed: () => Navigator.of(context).pop(),
               child: Text(context.l10n.gotIt),
             ),

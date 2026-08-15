@@ -1,4 +1,3 @@
-import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/models/extensions/price_extension.dart';
 import 'package:app/presentation/best_hours/models/appliance_preset.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
@@ -6,6 +5,7 @@ import 'package:decimal/decimal.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
+import 'package:powerbill_ui/powerbill_ui.dart';
 
 /// Formats a window's length as a short `2h` / `1.5h` string.
 String formatSpan(BuildContext context, Duration span) {
@@ -35,7 +35,7 @@ class BestWindowCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final saving = _saving;
 
-    return Card(
+    return PlatformCard(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       color: context.colorScheme.primaryContainer,
       child: Padding(
@@ -70,7 +70,7 @@ class BestWindowCard extends StatelessWidget {
                 color: context.colorScheme.onPrimaryContainer,
               ),
             ),
-            const Divider(height: 8),
+            const PlatformDivider(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [

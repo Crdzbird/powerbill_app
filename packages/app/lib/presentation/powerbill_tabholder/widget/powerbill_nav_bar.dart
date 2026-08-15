@@ -1,4 +1,5 @@
-import 'package:app/presentation/powerbill_tabholder/widget/powerbill_destinations.dart';
+import 'package:app/presentation/powerbill_tabholder/widget/powerbill_tab_bars.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
@@ -26,10 +27,6 @@ class PowerbillNavBar extends StatelessWidget {
   final int _index;
   final ValueChanged<int>? _onTap;
 
-  /// Shorter than the default 80. The floating pane adds its own margins, and
-  /// at full height it would eat a third of a small phone's screen.
-  static const double _frostedHeight = 64;
-
   @override
   Widget build(BuildContext context) {
     // The rail takes over above 600, and only one of the two may be present.
@@ -37,28 +34,12 @@ class PowerbillNavBar extends StatelessWidget {
       return const SizedBox.shrink();
     }
     final frosted = GlassScope.isActiveIn(context);
-
-    final bar = NavigationBar(
-      selectedIndex: _index,
-      onDestinationSelected: _onTap,
-      height: frosted ? _frostedHeight : null,
-      // The bar has to stop painting its own background, or there is nothing
-      // for the blur to show through. The surface tint is a second opaque
-      // layer Material adds as content scrolls under it, which would sit
-      // between the blur and the icons.
-      backgroundColor: frosted ? Colors.transparent : null,
-      elevation: frosted ? 0 : null,
-      surfaceTintColor: frosted ? Colors.transparent : null,
-      destinations: [
-        for (final destination in PowerbillDestination.values)
-          NavigationDestination(
-            icon: Icon(destination.icon),
-            selectedIcon: Icon(destination.selectedIcon),
-            label: destination.label(context),
-            tooltip: destination.label(context),
-          ),
-      ],
-    );
+    // Each platform's own tab bar, not one dressed as the other. Both go
+    // inside the same glass pane below, which is the part that is this app's
+    // rather than either platform's.
+    final bar = context.isApple
+        ? cupertinoTabBar(context, _index, _onTap)
+        : materialTabBar(context, _index, _onTap);
 
     // Deliberately not wrapped when the effect is off, rather than wrapped in
     // the solid fallback: an Android bar must render exactly as it did before

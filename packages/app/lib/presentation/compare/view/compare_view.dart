@@ -99,7 +99,7 @@ class _SourceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final stats = comparison.stats;
 
-    return Card(
+    return PlatformCard(
       margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -159,7 +159,7 @@ class _SourceCard extends StatelessWidget {
                 ),
               ],
             ),
-            const Divider(height: 4),
+            const PlatformDivider(height: 4),
             // Null aggregates mean the source published nothing. Rendering a
             // zero here would claim power was free that day.
             if (!stats.hasData)

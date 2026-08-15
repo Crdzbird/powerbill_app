@@ -62,11 +62,8 @@ class TrendGrid extends StatelessWidget {
                 _header(context),
                 SliverList.separated(
                   itemCount: 5,
-                  separatorBuilder: (_, _) => Divider(
-                    color: context.colorScheme.outline,
-                    endIndent: context.width * .05,
-                    indent: context.width * .05,
-                  ),
+                  separatorBuilder: (_, _) =>
+                      PlatformDivider(indent: context.width * .05),
                   itemBuilder: (_, _) => const TrendRow.shimmer(),
                 ),
                 _bottomInset(context),

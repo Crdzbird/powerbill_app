@@ -4,6 +4,7 @@ library;
 import 'package:app/presentation/powerbill_tabholder/widget/powerbill_nav_bar.dart';
 import 'package:app/presentation/settings/cubit/glass/glass_cubit.dart';
 import 'package:app/presentation/settings/widgets/glass/glass_tile.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:local_preferences/local_preferences.dart';
@@ -71,13 +72,16 @@ void main() {
       await tester.pump();
 
       expect(find.byType(Glass), findsOneWidget);
-      final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
+      // A `CupertinoTabBar` rather than a Material one dressed as it: iOS gets
+      // its own widget, inside the same pane.
+      expect(find.byType(NavigationBar), findsNothing);
+      final bar = tester.widget<CupertinoTabBar>(find.byType(CupertinoTabBar));
       expect(
         bar.backgroundColor,
         Colors.transparent,
         reason: 'an opaque bar leaves the blur with nothing to show',
       );
-      expect(bar.surfaceTintColor, Colors.transparent);
+      expect(bar.border, isNull, reason: 'the pane already draws the edge');
     });
 
     testWidgets('is untouched on Android, setting or not', (tester) async {
@@ -102,12 +106,11 @@ void main() {
       await tester.pump();
 
       expect(find.byType(Glass), findsNothing);
-      expect(
-        tester
-            .widget<NavigationBar>(find.byType(NavigationBar))
-            .backgroundColor,
-        isNull,
-      );
+      // Still the Cupertino bar, because that is a platform decision rather
+      // than a glass one. Only the pane and the transparency go away.
+      final bar = tester.widget<CupertinoTabBar>(find.byType(CupertinoTabBar));
+      expect(bar.backgroundColor, isNull);
+      expect(bar.border, isNotNull);
     });
   });
 

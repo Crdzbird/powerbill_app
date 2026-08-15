@@ -150,19 +150,38 @@ The honest fix is a `PlatformFilledButton` in `powerbill_ui` that keeps
 `FilledButton` on Material and uses `CupertinoButton.filled` on iOS. New shared
 API, so it wants agreeing rather than assuming.
 
-## 5. The tab bar is a deliberate divergence, not a gap
+## 5. The tab bar, and the widgets with no Cupertino equivalent at all
 
-Flutter's own guidance recommends `CupertinoTabBar` on iOS and Material
-`NavigationBar` on Android. This app uses a Material `NavigationBar` on both,
-inset and rounded into a floating glass pane, and `powerbill_nav_bar.dart`
-argues the case at length: glass is legible as glass at its edges, and an
-edge-to-edge square bar keeps three of its four off-screen.
+Three Material widgets were still Material on both platforms, and none of them
+has a Cupertino counterpart to swap to. Where the framework offers nothing, the
+answer is a class of our own rather than leaving the Material one in place.
 
-Recorded as a divergence rather than a defect. It is a considered design
-decision with the reasoning written down, and swapping in `CupertinoTabBar`
-would lose the effect the whole glass feature exists for. Worth revisiting only
-when `cupertino_ui` ships a Liquid Glass tab bar, at which point the framework
-does natively what this is approximating.
+**The tab bar.** This was written up as a deliberate divergence, on the grounds
+that `CupertinoTabBar` would lose the glass pane. That was a false choice: the
+pane wraps whatever bar goes inside it, so iOS can have its own bar *and* the
+effect. `powerbill_tab_bars.dart` now builds both, and `PowerbillNavBar` keeps
+only the pane and its insets. On iOS that is a real `CupertinoTabBar`, which
+sizes its own glyphs, uses the platform tints and sets its labels in the system
+font, none of which `NavigationBar` does however it is themed.
+
+**`Card`.** There is no `CupertinoCard`, and the reason matters: Material's
+card is an elevated surface with a shadow, while iOS groups content in a
+rounded *unelevated* container filled with `secondarySystemGroupedBackground`,
+separated from the page by fill rather than by shadow. `PlatformCard` builds
+each properly, and takes `glass: true` for a card that sits over something
+worth seeing. Off by default, unlike the chrome widgets: a translucent card
+over a list is where the effect stops being legible.
+
+**`Divider`.** No `CupertinoDivider` either. iOS separators are a true hairline
+of one *physical* pixel in `CupertinoColors.separator`, which on a 3x screen is
+a third of Material's weight, so a Material divider on iOS reads as a heavy
+rule drawn by an app that does not know where it is. `PlatformDivider`
+resolves the thickness from the device pixel ratio rather than hardcoding it.
+
+**Still Material on both, and left that way:** the snack bar. iOS has no
+equivalent convention at all, and inventing a Cupertino toast is a design
+decision rather than an adaptation. `GlassSnackBar` at least gives it the
+chrome material.
 
 ## What was applied
 
@@ -187,6 +206,9 @@ Everything above except the tab bar, which stays as it is.
   halves moved to `PlatformOutlinedButton` at the same time.
 * **The two History month arrows and the policy retry** moved to
   `PlatformIconButton` and `PlatformTextButton`.
+* **`PlatformCard` and `PlatformDivider` added**, and the tab bar split into
+  `powerbill_tab_bars.dart` so iOS gets a `CupertinoTabBar` inside the same
+  glass pane. Seven call sites moved across. See section 5.
 
 Checked on an iPhone 17 with the effect on: Day Trend renders the Cupertino
 large-title bar, and the consent sheet's two buttons render as Cupertino

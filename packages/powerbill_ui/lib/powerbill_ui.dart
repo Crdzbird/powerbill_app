@@ -27,6 +27,8 @@ export 'src/widgets/fading_edge_scrollview.dart';
 export 'src/widgets/glass_app_bar.dart';
 export 'src/widgets/glass_snack_bar.dart';
 export 'src/widgets/marquee_text.dart';
+export 'src/widgets/platform_card.dart';
+export 'src/widgets/platform_divider.dart';
 export 'src/widgets/platform_draggable_sheet.dart';
 export 'src/widgets/platform_elevated_button.dart';
 export 'src/widgets/platform_filled_button.dart';

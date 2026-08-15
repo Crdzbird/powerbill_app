@@ -20,7 +20,7 @@ class MonthSummary extends StatelessWidget {
     final cheapest = state.cheapestDay;
     final dearest = state.dearestDay;
 
-    return Card(
+    return PlatformCard(
       margin: const EdgeInsets.fromLTRB(16, 4, 16, 12),
       child: Padding(
         padding: const EdgeInsets.all(16),

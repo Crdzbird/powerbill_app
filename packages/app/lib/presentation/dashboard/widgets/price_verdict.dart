@@ -1,5 +1,5 @@
 import 'package:app/presentation/day_trend/widgets/trend_price_bar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 

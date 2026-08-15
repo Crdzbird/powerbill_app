@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_ui/src/glass/glass.dart';
 import 'package:powerbill_ui/src/glass/glass_scope.dart';
 import 'package:powerbill_ui/src/tokens/powerbill_spacing.dart';

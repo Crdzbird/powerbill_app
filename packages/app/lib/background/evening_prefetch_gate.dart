@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:app/background/evening_prefetch.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 
 /// Gives [EveningPrefetch] a clock, for as long as the app is alive.

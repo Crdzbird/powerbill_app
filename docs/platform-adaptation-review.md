@@ -22,9 +22,9 @@ when `cupertino_ui` ships its rebuild, and not before.
 **`material_ui` and `cupertino_ui` 1.0 exist**, migrated with
 `dart fix --apply --code=migrate_design_widgets`, with `MaterialUiCompatibilityBridge`
 and `CupertinoUiCompatibilityBridge` covering dependencies that still import
-the SDK copies. The SDK libraries are deprecated in the November stable. This
-is 178 fixes across 170 files here and belongs in its own commit; it is
-tracked in `docs/flutter-3.47-migration.md` and is not part of this review.
+the SDK copies. The SDK libraries are deprecated in the November stable. That
+migration has since been done, in its own commit, and what it cost is written
+up in `docs/flutter-3.47-migration.md`. It is not part of this review.
 
 **The `.adaptive()` list is closed and short**: `Switch`, `Slider`,
 `CircularProgressIndicator`, `RefreshIndicator`, `Checkbox`, `Radio`,

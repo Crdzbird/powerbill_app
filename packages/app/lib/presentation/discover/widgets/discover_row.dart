@@ -1,5 +1,5 @@
 import 'package:app/presentation/discover/model/discover_entry.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
 /// One feature in the tour: glyph, name, and what it is for.

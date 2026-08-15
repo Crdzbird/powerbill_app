@@ -4,7 +4,7 @@ import 'package:daltonism/src/daltonism/daltonism_datasource.dart';
 import 'package:daltonism/src/enum/daltonism_enum.dart';
 import 'package:daltonism/src/enum/severity_enum.dart';
 import 'package:daltonism/src/extensions/theme_data_extension.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A widget that reactively rebuilds the theme whenever the user's color
 /// vision deficiency preference changes.
@@ -43,7 +43,8 @@ class DaltonismThemeBuilder extends StatefulWidget {
     BuildContext context,
     ThemeData lightTheme,
     ThemeData? darkTheme,
-  ) builder;
+  )
+  builder;
 
   @override
   State<DaltonismThemeBuilder> createState() => _DaltonismThemeBuilderState();

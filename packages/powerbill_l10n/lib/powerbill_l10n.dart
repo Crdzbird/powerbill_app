@@ -6,11 +6,12 @@
 /// translated into eighteen locales is worth reusing; a copy of it is not.
 library;
 
+export 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
 export 'package:flutter_localizations/flutter_localizations.dart'
-    show
-        GlobalCupertinoLocalizations,
-        GlobalMaterialLocalizations,
-        GlobalWidgetsLocalizations;
+    show GlobalWidgetsLocalizations;
+export 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 
 export 'src/arb/app_localizations.dart';
 export 'src/l10n_extension.dart';
+export 'src/localizations_delegates.dart';

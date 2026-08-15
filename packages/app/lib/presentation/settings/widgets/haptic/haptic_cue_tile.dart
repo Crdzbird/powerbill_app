@@ -1,7 +1,7 @@
 import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/settings/cubit/haptic/haptic_cues_cubit.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 /// Turns the haptic price cue on and off after the first run.

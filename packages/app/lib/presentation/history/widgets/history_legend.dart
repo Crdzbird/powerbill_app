@@ -1,5 +1,5 @@
 import 'package:app/models/extensions/build_context_extension.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 /// The cheap-to-dear ramp under the month grid, with a word at each end.

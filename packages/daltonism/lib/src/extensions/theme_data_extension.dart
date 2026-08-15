@@ -1,7 +1,7 @@
 import 'package:daltonism/src/enum/daltonism_enum.dart';
 import 'package:daltonism/src/enum/severity_enum.dart';
 import 'package:daltonism/src/extensions/color_scheme_extension.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 extension DaltonismThemeData on ThemeData {
   /// Returns a new [ThemeData] whose [ColorScheme] has been corrected for

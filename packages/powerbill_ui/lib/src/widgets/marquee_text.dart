@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_ui/src/widgets/fading_edge_scrollview.dart';
 
 class MarqueeTextController extends ChangeNotifier {

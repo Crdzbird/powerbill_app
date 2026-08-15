@@ -1,7 +1,7 @@
 import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:extensive_extensions/extensive_extensions.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 /// How many horizontal gridlines the chart aims for.

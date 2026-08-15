@@ -1,5 +1,5 @@
 import 'package:app/models/extensions/build_context_extension.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 

@@ -114,29 +114,50 @@ to do; it is here so the next reader knows it was not incidental.
 
 ## 3. Material and Cupertino as standalone packages
 
-The large one, and it is opt-in until November.
+**Done.** `material_ui` 1.0.0 and `cupertino_ui` 1.0.0, both from flutter.dev.
+`dart fix --apply --code=migrate_design_widgets` rewrote 181 imports across 172
+files, and no SDK `package:flutter/material.dart` or
+`package:flutter/cupertino.dart` import is left anywhere in the workspace.
 
-`material_ui` and `cupertino_ui` are now published separately so they can ship
-weekly instead of quarterly. The copies inside the SDK still work in 3.47 and
-are scheduled for formal deprecation in the November release.
+The import rewrite was the easy half. Three things it does not do:
 
-The migration is mechanical and the tool does it:
+* **it writes `material_ui: any` into every pubspec that needed it**, appended
+  to the end of the dependency block rather than sorted into it. Five packages,
+  now `^1.0.0` and in alphabetical order;
+* **it leaves the imports unsorted**, because it substitutes in place. 95
+  `directives_ordering` complaints, fixed with
+  `dart fix --apply --code=directives_ordering`;
+* **it does not touch localisation**, which is where the real trap is.
 
-```bash
-dart fix --dry-run --code=migrate_design_widgets
+### The localisation trap
+
+`material_ui` ships its own `MaterialLocalizations` and its own
+`GlobalMaterialLocalizations`, and `cupertino_ui` does the same. The widgets
+look up *those* types. `flutter gen-l10n` still writes
+`AppLocalizations.localizationsDelegates` against `flutter_localizations`,
+which supplies the SDK's, and the SDK's does not satisfy them:
+
+```
+A MaterialLocalizations delegate that supports the ar locale was not found.
 ```
 
-reports **178 fixes across 170 files** in this workspace, which is essentially
-every file that imports `package:flutter/material.dart`. There is a
-`MaterialUiCompatibilityBridge` for the period where dependencies still use the
-old imports, which matters here because `liquid_glass_widgets`,
-`flutter_local_notifications` and the rest will not all move at once.
+Every locale, not only Arabic, and only at runtime. Nothing about the
+generated list looks wrong until a widget asks it for a string. Four tests in
+`localized_a11y_test` caught it; `flutter analyze` did not, and a build would
+have shipped it.
 
-Do it as its own commit with nothing else in it. A 170-file import rewrite
-mixed with anything is a diff nobody can review, and the conventions ratchet in
-`conventions_test.dart` will move under it.
+The generator is not going to stop emitting that import while
+`flutter_localizations` is still an SDK package, so the list is hand-written
+now in `powerbill_l10n/src/localizations_delegates.dart` as
+`powerbillLocalizationsDelegates`, and all 14 call sites use it instead of the
+generated one. `powerbill_l10n` re-exports `GlobalMaterialLocalizations` from
+`material_ui` and `GlobalCupertinoLocalizations` from `cupertino_ui` to match.
+`GlobalWidgetsLocalizations` still comes from `flutter_localizations`: there is
+no widgets library to split out, and `material_ui` imports it from the same
+place.
 
-Not urgent. Urgent in November.
+Verified beyond the suite: the APK builds, and the app runs on an iOS simulator
+against production data with the glass chrome intact and nothing in the log.
 
 ## 4. Built-in Kotlin, blocked on three plugins
 

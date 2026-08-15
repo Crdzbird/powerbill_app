@@ -1,7 +1,7 @@
 import 'package:daltonism/src/color_transform/color_transform.dart';
 import 'package:daltonism/src/enum/daltonism_enum.dart';
 import 'package:daltonism/src/enum/severity_enum.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 extension DaltonismColorScheme on ColorScheme {
   /// Returns a new [ColorScheme] with all colors corrected for the given
@@ -12,11 +12,10 @@ extension DaltonismColorScheme on ColorScheme {
   ColorScheme applyDaltonism(
     DaltonismEnum type, {
     Severity severity = Severity.complete,
-  }) =>
-      _transformScheme(
-        type,
-        (color) => ColorTransform.correct(color, type, severity: severity),
-      );
+  }) => _transformScheme(
+    type,
+    (color) => ColorTransform.correct(color, type, severity: severity),
+  );
 
   /// Returns a new [ColorScheme] that simulates how it appears to
   /// someone with the given [type].
@@ -26,11 +25,10 @@ extension DaltonismColorScheme on ColorScheme {
   ColorScheme simulateDaltonism(
     DaltonismEnum type, {
     Severity severity = Severity.complete,
-  }) =>
-      _transformScheme(
-        type,
-        (color) => ColorTransform.simulate(color, type, severity: severity),
-      );
+  }) => _transformScheme(
+    type,
+    (color) => ColorTransform.simulate(color, type, severity: severity),
+  );
 
   ColorScheme _transformScheme(
     DaltonismEnum type,

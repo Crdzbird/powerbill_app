@@ -1,7 +1,7 @@
 import 'package:app/presentation/compare/cubit/compare_cubit.dart';
 import 'package:app/presentation/compare/widgets/source_metric.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 

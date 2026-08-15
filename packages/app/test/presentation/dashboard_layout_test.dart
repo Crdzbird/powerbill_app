@@ -5,9 +5,9 @@ import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart'
 import 'package:app/presentation/dashboard/view/responsive/responsive_dashboard.dart';
 import 'package:app/presentation/dashboard/widgets/lottie_loader.dart';
 import 'package:app/presentation/dashboard/widgets/price_hero.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
@@ -68,12 +68,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('en'),
-        localizationsDelegates: const [
-          AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
+        localizationsDelegates: powerbillLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: BlocProvider.value(
           value: cubit,

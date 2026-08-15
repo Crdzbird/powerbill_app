@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
 /// A [CustomScrollView] whose content stops growing past a readable width.

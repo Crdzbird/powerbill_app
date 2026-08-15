@@ -2,8 +2,8 @@
 library;
 
 import 'package:app/presentation/legal/privacy_policy_cubit.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
 

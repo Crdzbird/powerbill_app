@@ -1,6 +1,6 @@
 import 'package:app/presentation/settings/widgets/alerts/price_alerts_tiles.dart';
 import 'package:app/presentation/settings/widgets/settings_section.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 /// The price alerts, worked out on the device.

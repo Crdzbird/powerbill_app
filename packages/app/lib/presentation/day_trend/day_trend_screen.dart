@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/day_trend/day_trend_view.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 
 /// A single day's price trend.

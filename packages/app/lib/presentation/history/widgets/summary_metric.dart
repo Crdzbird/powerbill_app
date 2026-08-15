@@ -2,8 +2,8 @@ import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/models/extensions/price_extension.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:decimal/decimal.dart';
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 
 /// One figure in the month summary: a caption, a price, and either the day it

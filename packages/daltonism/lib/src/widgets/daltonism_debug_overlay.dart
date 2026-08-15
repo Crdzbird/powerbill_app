@@ -1,7 +1,7 @@
 import 'package:daltonism/src/enum/daltonism_enum.dart';
 import 'package:daltonism/src/enum/severity_enum.dart';
 import 'package:daltonism/src/widgets/daltonism_simulator.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A developer overlay that displays the current daltonism mode and
 /// allows cycling through deficiency types for testing.
@@ -41,8 +41,7 @@ class DaltonismDebugOverlay extends StatefulWidget {
   final DaltonismOverlayPosition position;
 
   @override
-  State<DaltonismDebugOverlay> createState() =>
-      _DaltonismDebugOverlayState();
+  State<DaltonismDebugOverlay> createState() => _DaltonismDebugOverlayState();
 }
 
 class _DaltonismDebugOverlayState extends State<DaltonismDebugOverlay> {
@@ -131,9 +130,7 @@ class _DaltonismDebugOverlayState extends State<DaltonismDebugOverlay> {
                   ),
                   const SizedBox(width: 4),
                   Icon(
-                    _expanded
-                        ? Icons.expand_less
-                        : Icons.expand_more,
+                    _expanded ? Icons.expand_less : Icons.expand_more,
                     color: const Color(0xFFFFFFFF),
                     size: 16,
                   ),

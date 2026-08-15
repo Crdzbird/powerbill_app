@@ -1,8 +1,8 @@
 import 'package:app/presentation/consent/analytics_consent_gate.dart';
 import 'package:app/presentation/powerbill_tabholder/widget/powerbill_body.dart';
 import 'package:app/presentation/powerbill_tabholder/widget/powerbill_nav_bar.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
 class PowerbillView extends StatelessWidget {

@@ -1,9 +1,9 @@
 import 'package:app/models/enums/image_enum.dart';
 import 'package:app/presentation/settings/cubit/local_package/local_package_cubit.dart';
 import 'package:app/presentation/splash/widgets/asset_image_widget.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_package_info/local_package_info.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 

@@ -1,6 +1,6 @@
 import 'package:app/presentation/day_trend/widgets/trend_price_bar.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The bar is how the list stops being twenty-four numbers you have to hold in
 /// your head. Length carries the value, so it has to be a length even at the

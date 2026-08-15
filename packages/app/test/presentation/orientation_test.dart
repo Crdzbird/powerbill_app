@@ -7,9 +7,9 @@ import 'package:app/presentation/compare/cubit/compare_cubit.dart';
 import 'package:app/presentation/compare/view/compare_view.dart';
 import 'package:app/presentation/history/cubit/history_cubit.dart';
 import 'package:app/presentation/history/view/history_view.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 import '../helpers/repository_harness.dart';
@@ -28,12 +28,7 @@ const _viewports = <String, Size>{
 
 Widget _wrap(Widget child) => MaterialApp(
   locale: const Locale('en'),
-  localizationsDelegates: const [
-    AppLocalizations.delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-  ],
+  localizationsDelegates: powerbillLocalizationsDelegates,
   supportedLocales: AppLocalizations.supportedLocales,
   home: child,
 );

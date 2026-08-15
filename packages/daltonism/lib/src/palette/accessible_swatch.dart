@@ -1,7 +1,7 @@
 import 'package:daltonism/src/color_transform/color_transform.dart';
 import 'package:daltonism/src/enum/daltonism_enum.dart';
 import 'package:daltonism/src/enum/severity_enum.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Generates [MaterialColor] swatches whose shades remain
 /// distinguishable under color vision deficiencies.
@@ -33,18 +33,10 @@ abstract final class AccessibleSwatch {
       300: hsl.withLightness((hsl.lightness + 0.15).clamp(0, 1)).toColor(),
       400: hsl.withLightness((hsl.lightness + 0.05).clamp(0, 1)).toColor(),
       500: safe,
-      600: hsl
-          .withLightness((hsl.lightness - 0.05).clamp(0, 1))
-          .toColor(),
-      700: hsl
-          .withLightness((hsl.lightness - 0.15).clamp(0, 1))
-          .toColor(),
-      800: hsl
-          .withLightness((hsl.lightness - 0.25).clamp(0, 1))
-          .toColor(),
-      900: hsl
-          .withLightness((hsl.lightness - 0.35).clamp(0, 1))
-          .toColor(),
+      600: hsl.withLightness((hsl.lightness - 0.05).clamp(0, 1)).toColor(),
+      700: hsl.withLightness((hsl.lightness - 0.15).clamp(0, 1)).toColor(),
+      800: hsl.withLightness((hsl.lightness - 0.25).clamp(0, 1)).toColor(),
+      900: hsl.withLightness((hsl.lightness - 0.35).clamp(0, 1)).toColor(),
     };
 
     return MaterialColor(_colorToInt(safe), shades);
@@ -71,12 +63,8 @@ abstract final class AccessibleSwatch {
     final shades = <int, Color>{
       100: hsl.withLightness((hsl.lightness + 0.2).clamp(0, 1)).toColor(),
       200: hsl.toColor(),
-      400: hsl
-          .withLightness((hsl.lightness - 0.1).clamp(0, 1))
-          .toColor(),
-      700: hsl
-          .withLightness((hsl.lightness - 0.25).clamp(0, 1))
-          .toColor(),
+      400: hsl.withLightness((hsl.lightness - 0.1).clamp(0, 1)).toColor(),
+      700: hsl.withLightness((hsl.lightness - 0.25).clamp(0, 1)).toColor(),
     };
 
     return MaterialAccentColor(_colorToInt(hsl.toColor()), shades);

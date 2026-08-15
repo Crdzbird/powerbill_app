@@ -4,8 +4,8 @@ import 'package:app/presentation/dashboard/widgets/text_amount_tax.dart';
 import 'package:app/presentation/dashboard/widgets/time_period.dart';
 import 'package:app/presentation/day_trend/widgets/trend_price_bar.dart';
 import 'package:app/presentation/day_trend/widgets/trend_row_tile.dart';
-import 'package:flutter/material.dart';
 import 'package:local_powerbill/local_powerbill.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
 /// One hour of the day, with how its price compares to the rest of it.

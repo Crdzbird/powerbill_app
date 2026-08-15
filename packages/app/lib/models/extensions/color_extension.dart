@@ -1,5 +1,5 @@
 import 'package:daltonism/daltonism.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Adjusting a colour for the user's colour vision.
 ///

@@ -3,9 +3,9 @@ library;
 
 import 'package:app/presentation/dashboard/screen/dashboard_screen.dart';
 import 'package:app/presentation/dashboard/timer/local_timer.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 
@@ -42,7 +42,7 @@ void main() {
         ],
         child: const MaterialApp(
           locale: Locale('en'),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: powerbillLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: DashboardScreen(),
         ),

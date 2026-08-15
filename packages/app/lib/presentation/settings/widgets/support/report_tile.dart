@@ -1,9 +1,9 @@
 import 'package:app/presentation/settings/widgets/settings_value_row.dart';
 import 'package:dart_envs/dart_envs.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_package_info/local_package_info.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 import 'package:url_launcher/url_launcher.dart';

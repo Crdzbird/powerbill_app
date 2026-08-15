@@ -2,8 +2,8 @@ import 'package:app/models/extensions/widget_extension.dart';
 import 'package:app/models/powerbill_list_transformer.dart';
 import 'package:app/presentation/day_trend/widgets/trend_chart_axes.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
 import 'package:local_powerbill/local_powerbill.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
 /// The day's price curve.

@@ -4,8 +4,8 @@ library;
 import 'package:app/models/extensions/color_extension.dart';
 import 'package:app/models/extensions/color_scheme_extension.dart';
 import 'package:daltonism/daltonism.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The colour-vision setting feeds a seed through [ColorExtension] into
 /// `ColorScheme.fromSeed`. A hand-rolled transform here used to return a

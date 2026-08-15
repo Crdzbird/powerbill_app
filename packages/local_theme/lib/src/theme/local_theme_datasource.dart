@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:extensive_extensions/extensive_extensions.dart';
-import 'package:flutter/material.dart';
 import 'package:local_preferences/local_preferences.dart';
+import 'package:material_ui/material_ui.dart';
 
 part 'local_theme.dart';
 

@@ -3,8 +3,8 @@ import 'package:app/presentation/dashboard/widget_builder/cheapest_today_builder
 import 'package:app/presentation/dashboard/widget_builder/price_hero_builder.dart';
 import 'package:app/presentation/dashboard/widgets/lottie_loader.dart';
 import 'package:app/presentation/router/powerbill_routes.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 

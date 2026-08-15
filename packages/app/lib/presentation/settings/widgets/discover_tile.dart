@@ -1,7 +1,7 @@
 import 'package:app/presentation/router/powerbill_routes.dart';
 import 'package:app/presentation/settings/widgets/settings_value_row.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 /// Opens the tour of what the app can do.

@@ -2,9 +2,9 @@ import 'package:app/models/enums/key_enum.dart';
 import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/consent/analytics_consent_sheet.dart';
 import 'package:app/presentation/settings/cubit/gdpr/gdpr_cubit.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_preferences/local_preferences.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Puts the analytics question once, on the first run that reaches the app.
 ///

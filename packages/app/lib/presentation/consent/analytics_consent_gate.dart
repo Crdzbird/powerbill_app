@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:app/presentation/consent/analytics_consent.dart';
 import 'package:app/presentation/consent/haptic_cue_prompt.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_preferences/local_preferences.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Puts the analytics question once, after the first frame.
 ///

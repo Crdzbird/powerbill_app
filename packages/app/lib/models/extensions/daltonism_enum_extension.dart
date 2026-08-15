@@ -1,5 +1,5 @@
 import 'package:daltonism/daltonism.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 extension DaltonismEnumExtension on DaltonismEnum {

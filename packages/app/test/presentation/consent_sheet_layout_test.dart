@@ -3,8 +3,8 @@ library;
 
 import 'package:app/presentation/consent/analytics_consent_sheet.dart';
 import 'package:app/presentation/consent/haptic_cue_sheet.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 /// The first-run questions have to stay answerable on a short screen.
@@ -22,12 +22,7 @@ import 'package:powerbill_l10n/powerbill_l10n.dart';
 void main() {
   Widget wrap(Widget sheet, double height) => MaterialApp(
     locale: const Locale('en'),
-    localizationsDelegates: const [
-      AppLocalizations.delegate,
-      GlobalMaterialLocalizations.delegate,
-      GlobalWidgetsLocalizations.delegate,
-      GlobalCupertinoLocalizations.delegate,
-    ],
+    localizationsDelegates: powerbillLocalizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(
       body: Align(

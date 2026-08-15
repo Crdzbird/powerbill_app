@@ -1,7 +1,7 @@
 import 'package:app/presentation/settings/widgets/settings_value_row.dart';
 import 'package:dart_envs/dart_envs.dart';
-import 'package:flutter/material.dart';
 import 'package:in_app_review/in_app_review.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 /// Asks the store for a review.

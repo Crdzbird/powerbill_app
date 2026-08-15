@@ -8,9 +8,9 @@ import 'package:app/presentation/settings/cubit/glass/glass_cubit.dart';
 import 'package:app/presentation/settings/cubit/language/language_cubit.dart';
 import 'package:app/presentation/settings/cubit/theme/theme_cubit.dart';
 import 'package:dart_envs/dart_envs.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
@@ -34,7 +34,7 @@ class AppView extends StatelessWidget {
         themeMode: context.select<ThemeCubit, ThemeMode>(
           (cubit) => cubit.state,
         ),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: powerbillLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         localeListResolutionCallback: localeResolution,
         locale: context.select<LanguageCubit, Locale>((cubit) => cubit.state),

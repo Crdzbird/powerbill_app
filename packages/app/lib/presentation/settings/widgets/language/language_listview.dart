@@ -1,6 +1,6 @@
 import 'package:app/models/extensions/localization_enum_extension.dart';
-import 'package:flutter/material.dart';
 import 'package:local_language/local_language.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
 class LanguageListViewWidget extends StatefulWidget {

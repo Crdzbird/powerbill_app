@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:extensive_extensions/extensive_extensions.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_language/local_language.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LanguageCubit extends Cubit<Locale> {
   LanguageCubit(LanguageLocalizationDatasource languageLocalizationDatasource)

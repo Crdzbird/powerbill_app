@@ -1,7 +1,7 @@
 import 'package:daltonism/src/color_transform/color_transform.dart';
 import 'package:daltonism/src/enum/daltonism_enum.dart';
 import 'package:daltonism/src/enum/severity_enum.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Generates a [ColorScheme] from a seed color that is optimized for
 /// a specific color vision deficiency from the start.
@@ -94,8 +94,7 @@ abstract final class AdaptiveColorScheme {
 
     // Prefer the original hue if it's close enough to the best option
     final originalCandidate = hsl.toColor();
-    final originalComplement =
-        hsl.withHue((hsl.hue + 180) % 360).toColor();
+    final originalComplement = hsl.withHue((hsl.hue + 180) % 360).toColor();
     final simOrig = ColorTransform.simulate(
       originalCandidate,
       type,

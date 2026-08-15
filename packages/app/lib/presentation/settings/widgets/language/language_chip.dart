@@ -1,9 +1,9 @@
 import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/models/extensions/localization_enum_extension.dart';
 import 'package:app/presentation/settings/cubit/language/language_cubit.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_language/local_language.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LanguageChip extends StatelessWidget {
   const LanguageChip({super.key});

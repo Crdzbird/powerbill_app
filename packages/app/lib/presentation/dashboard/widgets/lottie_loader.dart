@@ -1,6 +1,6 @@
 import 'package:app/models/enums/lottie_enum.dart';
-import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
 class LoattieLoader extends StatelessWidget {

@@ -4,13 +4,13 @@ library;
 import 'package:app/presentation/compare/widgets/source_metric.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:decimal/decimal.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 Widget host(Widget child) => MaterialApp(
   locale: const Locale('es'),
-  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  localizationsDelegates: powerbillLocalizationsDelegates,
   supportedLocales: AppLocalizations.supportedLocales,
   home: Scaffold(body: child),
 );

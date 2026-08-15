@@ -6,10 +6,10 @@ import 'package:app/presentation/dashboard/timer/local_timer.dart';
 import 'package:app/presentation/dashboard/view/dashboard_view.dart';
 import 'package:app/presentation/router/powerbill_router.dart';
 import 'package:app/presentation/router/powerbill_routes.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 import '../helpers/repository_harness.dart';
@@ -158,12 +158,7 @@ class GoRouterHarness {
           child: MaterialApp.router(
             routerConfig: _router,
             locale: const Locale('en'),
-            localizationsDelegates: const [
-              AppLocalizations.delegate,
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-            ],
+            localizationsDelegates: powerbillLocalizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
           ),
         ),

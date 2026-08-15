@@ -2,8 +2,8 @@ import 'package:app/models/enums/key_enum.dart';
 import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/gdpr/gdpr_screen.dart';
 import 'package:app/presentation/settings/cubit/gdpr/gdpr_cubit.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 class GdprTile extends StatelessWidget {

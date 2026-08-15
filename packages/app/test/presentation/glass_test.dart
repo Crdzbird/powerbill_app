@@ -4,10 +4,10 @@ library;
 import 'package:app/presentation/powerbill_tabholder/widget/powerbill_nav_bar.dart';
 import 'package:app/presentation/settings/cubit/glass/glass_cubit.dart';
 import 'package:app/presentation/settings/widgets/glass/glass_tile.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:local_preferences/local_preferences.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
@@ -21,7 +21,7 @@ Widget host({
   return MaterialApp(
     theme: ThemeData(platform: platform),
     locale: const Locale('en'),
-    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    localizationsDelegates: powerbillLocalizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: BlocProvider(
       create: (_) => GlassCubit(preferences ?? MemoryPreferences()),

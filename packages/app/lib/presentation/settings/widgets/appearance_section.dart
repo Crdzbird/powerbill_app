@@ -13,7 +13,7 @@ import 'package:app/presentation/settings/widgets/settings_section.dart';
 import 'package:app/presentation/settings/widgets/settings_value_row.dart';
 import 'package:app/presentation/settings/widgets/theme/theme_bottomsheet.dart';
 import 'package:app/presentation/settings/widgets/theme/theme_chip.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 /// Language, theme, colour vision, typeface — and on iOS, translucent bars.

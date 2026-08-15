@@ -2,13 +2,13 @@ import 'package:app/models/extensions/color_scheme_extension.dart';
 import 'package:app/models/single_route.dart';
 import 'package:app/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
 import 'package:app/presentation/settings/cubit/font/font_cubit.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:daltonism/daltonism.dart';
 import 'package:extensive_extensions/extensive_extensions.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_font/local_font.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
 /// The context reads that are generic enough to belong to the design system.

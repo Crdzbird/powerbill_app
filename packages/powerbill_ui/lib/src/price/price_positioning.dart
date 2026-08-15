@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_ui/src/price/price_band.dart';
 import 'package:powerbill_ui/src/price/price_ramp.dart';
 

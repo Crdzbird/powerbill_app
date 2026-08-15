@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_ui/src/legal/legal_section.dart';
 import 'package:powerbill_ui/src/tokens/powerbill_radius.dart';
 import 'package:powerbill_ui/src/tokens/powerbill_spacing.dart';

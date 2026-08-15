@@ -1,6 +1,6 @@
 import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/dashboard/view/responsive/dashboard_layouts.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The dashboard body, laid out for the current orientation.
 ///

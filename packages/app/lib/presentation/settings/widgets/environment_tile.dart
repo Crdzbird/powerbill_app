@@ -2,7 +2,7 @@ import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/settings/widgets/settings_value_row.dart';
 import 'package:dart_envs/dart_envs.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Which backend this build talks to, shown only when it can be anything but
 /// production.

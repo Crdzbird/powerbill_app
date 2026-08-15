@@ -1,6 +1,6 @@
 import 'package:app/models/enums/image_enum.dart';
 import 'package:app/presentation/splash/widgets/asset_image_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 

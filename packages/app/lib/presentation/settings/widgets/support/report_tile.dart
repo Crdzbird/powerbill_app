@@ -36,22 +36,18 @@ class ReportTile extends StatelessWidget {
 
   Future<void> _compose(BuildContext context) async {
     final l10n = context.l10n;
-    final messenger = ScaffoldMessenger.maybeOf(context);
+    // Captured while the scope is still above us: a message shown after the
+    // await is presented in the overlay, where the scope is not in scope.
+    final toast = PlatformSnackBar.of(context);
     // The datasource rather than LocalPackageCubit: that cubit is created
     // inside the version row and does not exist this far up the tree.
     final device = context.read<LocalPackageInfoDatasource>().localDevice();
     final locale = Localizations.localeOf(context).toLanguageTag();
-    // Built now, while the scope is still above us — a bar shown after the
-    // await resolves in the overlay, where the scope is not in scope.
-    final unavailable = GlassSnackBar.of(
-      context,
-      content: Text(l10n.reportEmailUnavailable),
-    );
 
     // A build with no address would otherwise open an empty compose window,
     // which looks like the app working and loses the report.
     if (_address.isEmpty) {
-      messenger?.showSnackBar(unavailable);
+      toast.show(Text(l10n.reportEmailUnavailable));
       return;
     }
 
@@ -73,7 +69,7 @@ class ReportTile extends StatelessWidget {
     );
 
     if (!await launchUrl(mail)) {
-      messenger?.showSnackBar(unavailable);
+      toast.show(Text(l10n.reportEmailUnavailable));
     }
   }
 }

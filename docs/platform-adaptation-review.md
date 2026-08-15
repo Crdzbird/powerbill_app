@@ -178,10 +178,29 @@ a third of Material's weight, so a Material divider on iOS reads as a heavy
 rule drawn by an app that does not know where it is. `PlatformDivider`
 resolves the thickness from the device pixel ratio rather than hardcoding it.
 
-**Still Material on both, and left that way:** the snack bar. iOS has no
-equivalent convention at all, and inventing a Cupertino toast is a design
-decision rather than an adaptation. `GlassSnackBar` at least gives it the
-chrome material.
+**The snack bar**, which was left Material at first because iOS has no
+equivalent convention and inventing one is a design decision rather than an
+adaptation. Done now. `PlatformSnackBar` splits at the presenter rather than
+inside a build method, because the two platforms are shown by different
+machinery: a `ScaffoldMessenger` on Material, an overlay on iOS. Both need the
+glass decision taken while the caller is still mounted, since neither the
+messenger's overlay nor the root one sits below the scope, so `of` captures it
+along with the handles and `show` can be called after an await, which is what
+both callers do.
+
+`CupertinoToast` is the iOS half: a capsule that rises, holds and fades, with
+no action slot and no dismiss affordance, because the iOS convention for "that
+happened" is something you read and ignore. Anything needing an answer is an
+alert or an action sheet.
+
+**Not seen rendering.** This is the one piece here with no screenshot behind
+it. Its two triggers both resist a simulator: the report path opens Mail
+successfully, so the failure message never fires, and the haptic fallback sits
+behind a first-run prompt that kept winning the race in a driven run. It is
+covered by `cupertino_toast_test` instead, which asserts that it arrives, holds
+for its duration, reports only once it has actually left, and does not fire
+after being taken off the tree. Worth a look by eye before anyone relies on
+it.
 
 ## What was applied
 

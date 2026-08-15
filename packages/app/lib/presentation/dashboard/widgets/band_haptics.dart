@@ -41,22 +41,20 @@ abstract final class BandHaptics {
     return play(
       band: band,
       l10n: AppLocalizations.of(context),
-      messenger: ScaffoldMessenger.maybeOf(context),
-      // Resolved here rather than where the bar is built: the scope is an
-      // inherited widget and the bar is built in the overlay above it.
-      glass: GlassScope.resolve(context),
+      // Captured here rather than where the message is built: the scope is an
+      // inherited widget and both platforms present above it.
+      toast: PlatformSnackBar.of(context),
     );
   }
 
   /// Plays [band] as Morse, or shows it when the motor cannot keep time.
   ///
-  /// Takes the messenger and strings up front rather than the context: the
+  /// Takes the presenter and strings up front rather than the context: the
   /// await means the element may be gone by the time this needs them.
   static Future<void> play({
     required PriceBand band,
     required AppLocalizations l10n,
-    required ScaffoldMessengerState? messenger,
-    bool glass = false,
+    required PlatformSnackBar toast,
   }) async {
     final letter = _letterFor(band, l10n);
     // Falls back on the letter itself if a translation ever supplies something
@@ -68,14 +66,7 @@ abstract final class BandHaptics {
       return;
     }
 
-    messenger
-      ?..hideCurrentSnackBar()
-      ..showSnackBar(
-        GlassSnackBar.resolved(
-          glass: glass,
-          content: Text(l10n.bandHapticMorse(letter, morse)),
-        ),
-      );
+    toast.show(Text(l10n.bandHapticMorse(letter, morse)));
   }
 
   /// The letter each band is tapped out as.

@@ -31,26 +31,25 @@ Future<void> main() async {
   // to await here.
   final database = PowerbillDatabase();
   final result = await Future.wait([
-    PackageInfo.fromPlatform(),
     SharedPreferencesWithCache.create(
       cacheOptions: const SharedPreferencesWithCacheOptions(),
     ),
     Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform),
   ]);
   final firebaseAnalitics = FirebaseAnalytics.instanceFor(
-    app: result[2] as FirebaseApp,
+    app: result[1] as FirebaseApp,
   );
   final devicePermissionDatasource = DevicePermission();
   final onesignalNotify = OnesignalNotify();
   final powerbillApiClient = PowerbillApiClient();
   startAttestation(powerbillApiClient);
-  final localPackageInfo = LocalPackageInfo(result[0] as PackageInfo);
+  final localPackageInfo = LocalPackageInfo();
   final powerbillUsecase = PowerbillUsecase(
     powerbillApiClient: powerbillApiClient,
     powerbillDao: database.powerbillDao,
   );
   final preferencesDatasource = Preferences(
-    result[1] as SharedPreferencesWithCache,
+    result[0] as SharedPreferencesWithCache,
     SharedPreferencesAsync(),
   );
   final languageLocalizationDatasource = LanguageLocalization(

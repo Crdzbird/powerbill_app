@@ -3,6 +3,7 @@ import 'package:powerbill_repository/src/transforms/powerbill/powerbill_transfor
 import 'package:remote_powerbill/remote_powerbill.dart';
 
 part 'powerbill_usecase.dart';
+part 'settled_range.dart';
 
 /// Reads priced intervals, remote-first with a local cache behind it.
 ///

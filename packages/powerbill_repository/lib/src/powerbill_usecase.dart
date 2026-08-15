@@ -107,17 +107,17 @@ class PowerbillUsecase extends PowerbillRepository {
       );
     }
 
-    // Asked for without bounds, and answered from the database.
-    //
-    // This used to send `start` and `end` around the month. Measured against
-    // the live API they select an hourly instant, not a span: 2020 to 2030
-    // returns zero rows, `start` alone returns one. So History rendered "no
-    // prices published" over a server that had the prices. Unbounded, the same
-    // endpoint returns everything it holds.
-    //
-    // Answering from the cache is the point rather than a detail. The server
-    // keeps ten days; the device keeps everything it has ever seen, so a month
-    // the API can no longer serve is still there. History improves by use.
+    // Nothing to ask when the span is already closed. See `isSettledRange`.
+    if (await _settledRows(fromLocalDate, toLocalDate) case final rows?) {
+      return (null, rows);
+    }
+
+    // Asked for without bounds, and answered from the database. This used to
+    // send `start` and `end` around the month; measured against the live API
+    // those select an hourly instant, not a span, so 2020 to 2030 returned
+    // zero rows and History rendered "no prices published" over a server that
+    // had them. Unbounded, the same endpoint returns everything it holds, and
+    // the cache keeps what the server has since dropped.
     final result = await _powerbillApiClient.fetchPowerbills(source: source);
 
     // A failed refresh is not a failed read. Whatever was banked still stands,

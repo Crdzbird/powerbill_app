@@ -26,6 +26,10 @@ import 'package:flutter_test/flutter_test.dart';
 /// worked out on the device now, and a catalogue of push topics that nothing
 /// reads is not something to keep paying four files to carry.
 ///
+/// `powerbill_repository.dart` went up by one, for a `part` line. A new file
+/// in a part-based library cannot be added without it, and the alternative was
+/// putting the caching rule inside the 245-line file it exists to keep out of.
+///
 /// `app_screen.dart` went up by two for the same reason: it is a composition
 /// root of twenty fields and twenty-one providers, and it gained one more when
 /// the haptic cue got a cubit. Two more when the price alerts stopped reading
@@ -81,7 +85,7 @@ void main() {
     'packages/local_powerbill/lib/src/extension/powerbill_list_entity_extension.dart':
         129,
     'packages/local_powerbill/lib/src/planner/price_window.dart': 164,
-    'packages/powerbill_repository/lib/src/powerbill_repository.dart': 118,
+    'packages/powerbill_repository/lib/src/powerbill_repository.dart': 119,
     'packages/powerbill_repository/lib/src/powerbill_usecase.dart': 245,
     'packages/powerbill_ui/lib/src/widgets/fading_edge_scrollview.dart': 314,
     'packages/powerbill_ui/lib/src/widgets/marquee_text.dart': 270,

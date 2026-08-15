@@ -188,8 +188,20 @@ kotlin {
 
 But `android.builtInKotlin=true` cannot be set until all three plugins ship a
 version that has migrated, so doing the app half now buys nothing and risks
-confusing the next person into thinking it is done. Watch the three changelogs.
-No deadline is published beyond "a future version of Flutter".
+confusing the next person into thinking it is done. No deadline is published
+beyond "a future version of Flutter".
+
+**Nobody has to watch the changelogs.** `make kotlin-check` resolves the
+current versions and reads the Gradle files in the resolved source, which is
+what actually decides this rather than what a release note claims. It prints
+the exact edit list when it flips to ready, and it runs on every pull request
+as the `kotlin-readiness` job, `continue-on-error` so that being blocked never
+fails anyone's build. The dependency bump that clears it will therefore be
+visible on the pull request that makes it, rather than found months later by a
+build that has stopped warning and started failing.
+
+As of the last run: `firebase_analytics` 12.4.6, `home_widget` 0.9.3 and
+`in_app_review` 2.0.12 all still apply KGP.
 
 ## 5. Housekeeping
 

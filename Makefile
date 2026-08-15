@@ -66,7 +66,7 @@ LCOV_INFO    := $(COVERAGE_DIR)/lcov.info
 EXCLUDED     := '*.g.dart' '*.drift.dart' '*.freezed.dart' '*app_localizations*'
 
 .DEFAULT_GOAL := help
-.PHONY: help analyze test coverage coverage-open version release apk video clean clean-coverage
+.PHONY: help analyze test coverage coverage-open version release apk video kotlin-check clean clean-coverage
 
 help: ## Show this help
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -112,6 +112,9 @@ apk: ## Build a sideloadable release APK at $(VERSION)
 
 video: ## Record the App Review walkthrough on a booted simulator
 	tool/video.sh
+
+kotlin-check: ## Say whether the Built-in Kotlin migration is unblocked yet
+	@tool/kotlin_ready.sh
 
 clean-coverage: ## Remove the coverage report
 	rm -rf $(COVERAGE_DIR)

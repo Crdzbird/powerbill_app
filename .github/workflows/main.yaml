@@ -21,6 +21,26 @@ jobs:
     with:
       flutter_channel: stable
 
+  # Says whether the Built-in Kotlin migration is unblocked yet, and nothing
+  # more. Flutter 3.47 warns on every Android build that applying the Kotlin
+  # Gradle Plugin will stop working; the app's side is a ten-line change that
+  # cannot land while any plugin still applies KGP itself. This reports the
+  # three that do, so the dependency bump that clears them is visible on the
+  # pull request that makes it rather than found months later by a build
+  # failure.
+  #
+  # `continue-on-error`, deliberately. Being blocked is the expected answer and
+  # must not fail anyone's pull request; the job is here to be read.
+  kotlin-readiness:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: tool/kotlin_ready.sh
+
   spell-check:
     uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/spell_check.yml@v1
     with:

@@ -33,8 +33,15 @@ class WindowActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.end,
+    // Wrapped, not a Row. Three labelled actions do not fit across a 390pt
+    // phone in English and are further from fitting in German, where "Track on
+    // lock screen" is "Auf dem Sperrbildschirm verfolgen". A Row overflowed by
+    // 41 pixels on an iPhone 17 Pro; this puts what does not fit on a second
+    // line instead, at any text scale and in any of the thirteen languages.
+    return Wrap(
+      alignment: WrapAlignment.end,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: PowerbillSpacing.space2,
       children: [
         BlocBuilder<RunsCubit, List<ApplianceRun>>(
           builder: (bContext, _) => _RanIt(

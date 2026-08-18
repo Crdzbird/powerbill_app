@@ -76,10 +76,14 @@ class BestWindowCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  context.l10n.averagePriceLabel,
-                  style: context.textTheme.labelLarge?.copyWith(
-                    color: context.colorScheme.onPrimaryContainer,
+                // Both halves flexible: 320pt has no room for a fixed label
+                // beside a price.
+                Flexible(
+                  child: Text(
+                    context.l10n.averagePriceLabel,
+                    style: context.textTheme.labelLarge?.copyWith(
+                      color: context.colorScheme.onPrimaryContainer,
+                    ),
                   ),
                 ),
                 Flexible(
@@ -97,19 +101,15 @@ class BestWindowCard extends StatelessWidget {
                 ),
               ],
             ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  context.l10n.estimatedCost(
-                    _window.costFor(_appliance.watts).asPrice,
-                  ),
-                  style: context.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: context.colorScheme.onPrimaryContainer,
-                  ),
-                ),
-              ],
+            // Not in a Row: one child that cannot shrink overflowed 320pt.
+            Text(
+              context.l10n.estimatedCost(
+                _window.costFor(_appliance.watts).asPrice,
+              ),
+              style: context.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: context.colorScheme.onPrimaryContainer,
+              ),
             ),
             Text(
               context.l10n.assumesPower('${_appliance.watts}'),

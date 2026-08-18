@@ -31,8 +31,12 @@ of a region and the app cannot invent one.
 Unknown query parameters are ignored rather than rejected, so a client sending
 `geo_id` would get peninsula prices and no indication it had asked for anything
 else. `GET /api/sources` lists three series and none of them carries a region.
-There is no discovery endpoint: `/api`, `/openapi.json`, `/api/docs`,
-`/api/meta` and `/api/health` are all 404.
+
+The API documents itself, which the first pass of this note wrongly said it did
+not: `GET /` answers `{"docs":"/swagger/index.html"}` and the spec is at
+`/swagger/doc.json`. It lists twenty-two operations and confirms the gap rather
+than contradicting it. `GET /api/powerbills` takes `source`, `date`, `start`,
+`end`, `currency` and `resolution`, and nothing else.
 
 A region picker on top of this would be a control that changes nothing. The app
 has shipped one of those before, in the notification topics that never fired,
@@ -118,6 +122,10 @@ publishes the mix; this API does not carry it.
     GET /api/carbon       404
     GET /api/emissions    404
     GET /api/renewable    404
+
+The spec agrees: none of its twenty-two operations returns anything about
+generation, and `GET /api/ingest/status` reports three ingested series, all of
+them prices.
 
     ?source=ree_generation  -> internal_error
     ?source=ree_mix         -> internal_error

@@ -1,15 +1,6 @@
 import SwiftUI
 import WidgetKit
 
-/// The App Group the app and this extension share. Must match
-/// `powerbillAppGroupId` on the Dart side and the entitlements on both
-/// targets — without it this extension reads its own empty container and the
-/// widget renders blank with nothing logged to say why.
-private let appGroupId = "group.ni.devotion.powerbill"
-
-/// Must match `HomeWidgetPublisher.payloadKey`.
-private let payloadKey = "powerbill_tariff_day"
-
 
 struct PriceEntry: TimelineEntry {
     let date: Date
@@ -61,7 +52,7 @@ struct PriceProvider: TimelineProvider {
         // Snapshots render the gallery preview and must be quick, so this
         // shows what is stored rather than going to the network.
         let now = Date()
-        let stored = TariffDay.load(appGroupId: appGroupId, key: payloadKey)
+        let stored = PowerbillContainer.today()
         completion(entries(from: now, in: stored).first ?? .empty(at: now, saying: ""))
     }
 
@@ -89,7 +80,7 @@ struct PriceProvider: TimelineProvider {
     /// wake Dart in a background isolate and reuse the real client; iOS
     /// cannot, so it does the one GET it needs and nothing more.
     private func currentDay(at now: Date) async -> TariffDay? {
-        let stored = TariffDay.load(appGroupId: appGroupId, key: payloadKey)
+        let stored = PowerbillContainer.today()
 
         // Still covering now: nothing to do, and no budget to spend.
         if let stored, stored.slot(at: now) != nil { return stored }
@@ -101,7 +92,10 @@ struct PriceProvider: TimelineProvider {
         guard let fetched = await TariffDayFetcher.fetch(baseUrl: api, day: stored)
         else { return stored }
 
-        fetched.save(appGroupId: appGroupId, key: payloadKey)
+        fetched.save(
+            appGroupId: PowerbillContainer.appGroupId,
+            key: PowerbillContainer.payloadKey
+        )
         return fetched
     }
 

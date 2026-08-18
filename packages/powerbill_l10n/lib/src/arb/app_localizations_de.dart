@@ -854,6 +854,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get applianceSave => 'Speichern';
+
+  @override
+  String get widgetCheapestToday => 'Heute am günstigsten';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -1706,4 +1709,7 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get applianceSave => 'Speichern';
+
+  @override
+  String get widgetCheapestToday => 'Heute am günstigsten';
 }

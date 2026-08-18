@@ -631,5 +631,9 @@
   "applianceSave": "Save",
   "@applianceSave": {
     "description": "Button that stores the described appliance"
+  },
+  "widgetCheapestToday": "Cheapest today",
+  "@widgetCheapestToday": {
+    "description": "Names the cheapest stretch of the day in the Siri and Shortcuts answer"
   }
 }

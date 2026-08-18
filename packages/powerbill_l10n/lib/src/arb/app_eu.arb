@@ -517,5 +517,6 @@
   "applianceWattsLabel": "Watt",
   "applianceWattsRange": "{min} eta {max} W artean",
   "applianceRunLabel": "Zenbat irauten duen",
-  "applianceSave": "Gorde"
+  "applianceSave": "Gorde",
+  "widgetCheapestToday": "Gaurko merkeena"
 }

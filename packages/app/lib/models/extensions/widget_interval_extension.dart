@@ -56,6 +56,8 @@ extension PublishDayExtension on WidgetPublisher {
             PriceBand.top.name: l10n.bandTop,
           },
           emptyLabel: l10n.widgetNoData,
+          // Read by the Siri answer, not by the widget.
+          cheapestLabel: l10n.widgetCheapestToday,
           // So the iOS extension can fetch the next day itself.
           baseUrl: DartEnvs().baseUrl,
         ),

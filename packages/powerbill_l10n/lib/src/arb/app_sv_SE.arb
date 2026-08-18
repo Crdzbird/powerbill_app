@@ -576,5 +576,6 @@
   "applianceWattsLabel": "Watt",
   "applianceWattsRange": "{min} till {max} W",
   "applianceRunLabel": "Hur länge den går",
-  "applianceSave": "Spara"
+  "applianceSave": "Spara",
+  "widgetCheapestToday": "Billigast idag"
 }

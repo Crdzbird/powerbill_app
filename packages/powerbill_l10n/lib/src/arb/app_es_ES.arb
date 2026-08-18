@@ -517,5 +517,6 @@
   "applianceWattsLabel": "Vatios",
   "applianceWattsRange": "De {min} a {max} W",
   "applianceRunLabel": "Cuánto tarda",
-  "applianceSave": "Guardar"
+  "applianceSave": "Guardar",
+  "widgetCheapestToday": "Lo más barato hoy"
 }

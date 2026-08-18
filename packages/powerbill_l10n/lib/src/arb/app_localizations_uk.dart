@@ -848,6 +848,9 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get applianceSave => 'Зберегти';
+
+  @override
+  String get widgetCheapestToday => 'Найдешевше сьогодні';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -1694,4 +1697,7 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get applianceSave => 'Зберегти';
+
+  @override
+  String get widgetCheapestToday => 'Найдешевше сьогодні';
 }

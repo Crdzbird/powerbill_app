@@ -33,6 +33,7 @@ WidgetPayload build(List<String> amounts) => WidgetPayloadBuilder.build(
     'top': 'Punta',
   },
   emptyLabel: 'Aún sin precios',
+  cheapestLabel: 'Lo más barato hoy',
 );
 
 void main() {
@@ -176,12 +177,16 @@ void main() {
       final payload = build(['0.05', '0.25']);
       expect(payload.bandLabels['cheap'], 'Barato');
       expect(payload.emptyLabel, 'Aún sin precios');
+      // Read by the Siri answer, which runs in an extension that has no
+      // access to the app's localisations either.
+      expect(payload.cheapestLabel, 'Lo más barato hoy');
     });
 
     test('survive storage', () {
       final restored = parseWidgetPayload(build(['0.05']).encode())!;
       expect(restored.bandLabels['top'], 'Punta');
       expect(restored.emptyLabel, 'Aún sin precios');
+      expect(restored.cheapestLabel, 'Lo más barato hoy');
     });
 
     test('are absent rather than wrong when nothing was given', () {
@@ -193,6 +198,7 @@ void main() {
       );
       expect(payload.bandLabels, isEmpty);
       expect(payload.emptyLabel, isEmpty);
+      expect(payload.cheapestLabel, isEmpty);
     });
   });
 

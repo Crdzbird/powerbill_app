@@ -854,6 +854,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get applianceSave => 'Enregistrer';
+
+  @override
+  String get widgetCheapestToday => 'Le moins cher aujourd\'hui';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -1706,4 +1709,7 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get applianceSave => 'Enregistrer';
+
+  @override
+  String get widgetCheapestToday => 'Le moins cher aujourd\'hui';
 }

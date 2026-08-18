@@ -857,6 +857,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get applianceSave => 'Salva';
+
+  @override
+  String get widgetCheapestToday => 'Il più economico oggi';
 }
 
 /// The translations for Italian, as used in Italy (`it_IT`).
@@ -1712,4 +1715,7 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
 
   @override
   String get applianceSave => 'Salva';
+
+  @override
+  String get widgetCheapestToday => 'Il più economico oggi';
 }

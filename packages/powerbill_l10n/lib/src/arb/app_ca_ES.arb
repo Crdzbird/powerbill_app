@@ -517,5 +517,6 @@
   "applianceWattsLabel": "Watts",
   "applianceWattsRange": "De {min} a {max} W",
   "applianceRunLabel": "Quant triga",
-  "applianceSave": "Desar"
+  "applianceSave": "Desar",
+  "widgetCheapestToday": "El més barat avui"
 }

@@ -1621,6 +1621,12 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Save'**
   String get applianceSave;
+
+  /// Names the cheapest stretch of the day in the Siri and Shortcuts answer
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Cheapest today'**
+  String get widgetCheapestToday;
 }
 
 class _AppLocalizationsDelegate

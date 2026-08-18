@@ -576,5 +576,6 @@
   "applianceWattsLabel": "Wați",
   "applianceWattsRange": "De la {min} la {max} W",
   "applianceRunLabel": "Cât durează",
-  "applianceSave": "Salvează"
+  "applianceSave": "Salvează",
+  "widgetCheapestToday": "Cel mai ieftin azi"
 }

@@ -852,6 +852,9 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get applianceSave => 'Salvează';
+
+  @override
+  String get widgetCheapestToday => 'Cel mai ieftin azi';
 }
 
 /// The translations for Romanian Moldavian Moldovan, as used in Romania (`ro_RO`).
@@ -1702,4 +1705,7 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String get applianceSave => 'Salvează';
+
+  @override
+  String get widgetCheapestToday => 'Cel mai ieftin azi';
 }

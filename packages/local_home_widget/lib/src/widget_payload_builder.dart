@@ -33,6 +33,7 @@ abstract final class WidgetPayloadBuilder {
     required DateTime updatedAt,
     Map<String, String> bandLabels = const {},
     String emptyLabel = '',
+    String cheapestLabel = '',
     String baseUrl = '',
   }) {
     final ordered = [...intervals]
@@ -47,6 +48,7 @@ abstract final class WidgetPayloadBuilder {
       updatedAt: updatedAt.millisecondsSinceEpoch,
       bandLabels: bandLabels,
       emptyLabel: emptyLabel,
+      cheapestLabel: cheapestLabel,
       baseUrl: baseUrl,
       slots: [
         for (final interval in ordered)

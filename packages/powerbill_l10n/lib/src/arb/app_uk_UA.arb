@@ -517,5 +517,6 @@
   "applianceWattsLabel": "Ватти",
   "applianceWattsRange": "Від {min} до {max} Вт",
   "applianceRunLabel": "Скільки працює",
-  "applianceSave": "Зберегти"
+  "applianceSave": "Зберегти",
+  "widgetCheapestToday": "Найдешевше сьогодні"
 }

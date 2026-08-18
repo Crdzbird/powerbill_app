@@ -849,6 +849,9 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get applianceSave => 'Zapisz';
+
+  @override
+  String get widgetCheapestToday => 'Najtaniej dzisiaj';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -1696,4 +1699,7 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get applianceSave => 'Zapisz';
+
+  @override
+  String get widgetCheapestToday => 'Najtaniej dzisiaj';
 }

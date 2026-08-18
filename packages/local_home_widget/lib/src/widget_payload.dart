@@ -15,6 +15,7 @@ class WidgetPayload {
     required this.updatedAt,
     required this.bandLabels,
     required this.emptyLabel,
+    this.cheapestLabel = '',
     this.baseUrl = '',
   });
 
@@ -37,6 +38,15 @@ class WidgetPayload {
 
   /// What to say when there is no price to show, already translated.
   final String emptyLabel;
+
+  /// What to call the cheapest stretch of the day, already translated.
+  ///
+  /// Read by the Siri and Shortcuts answer rather than by the widget. The
+  /// answer is assembled natively from the day already stored here, so asking
+  /// costs one read and no launch, and an extension has no way of its own to
+  /// say "cheapest today" in any of the thirteen languages this app is read
+  /// in.
+  final String cheapestLabel;
 
   /// Where the iOS widget should fetch a new day from once this one ends.
   ///

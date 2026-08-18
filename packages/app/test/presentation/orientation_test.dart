@@ -9,8 +9,8 @@ import 'package:app/presentation/compare/view/compare_view.dart';
 import 'package:app/presentation/history/cubit/history_cubit.dart';
 import 'package:app/presentation/history/view/history_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:local_preferences/local_preferences.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:local_preferences/local_preferences.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 

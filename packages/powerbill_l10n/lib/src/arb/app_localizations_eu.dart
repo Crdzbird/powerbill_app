@@ -853,6 +853,9 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get applianceSave => 'Gorde';
+
+  @override
+  String get widgetCheapestToday => 'Gaurko merkeena';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -1704,4 +1707,7 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get applianceSave => 'Gorde';
+
+  @override
+  String get widgetCheapestToday => 'Gaurko merkeena';
 }

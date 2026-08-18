@@ -576,5 +576,6 @@
   "applianceWattsLabel": "واط",
   "applianceWattsRange": "من {min} إلى {max} واط",
   "applianceRunLabel": "مدة التشغيل",
-  "applianceSave": "حفظ"
+  "applianceSave": "حفظ",
+  "widgetCheapestToday": "الأرخص اليوم"
 }

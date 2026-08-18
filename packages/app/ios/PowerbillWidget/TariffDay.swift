@@ -1,5 +1,23 @@
 import Foundation
 
+/// Where the app leaves the day, and what it leaves it under.
+///
+/// One declaration because four places must agree: this, `Runner.entitlements`,
+/// `PowerbillWidget.entitlements`, and `powerbillAppGroupId` on the Dart side.
+/// A mismatch is silent, and everything reading the container simply finds it
+/// empty.
+enum PowerbillContainer {
+    static let appGroupId = "group.ni.devotion.powerbill"
+
+    /// Must match `HomeWidgetPublisher.payloadKey`.
+    static let payloadKey = "powerbill_tariff_day"
+
+    /// The stored day, or nil when nothing has been published yet.
+    static func today() -> TariffDay? {
+        TariffDay.load(appGroupId: appGroupId, key: payloadKey)
+    }
+}
+
 /// The tariff day as Dart published it.
 ///
 /// Decoded from one JSON string in the shared App Group container. The keys
@@ -14,6 +32,10 @@ struct TariffDay: Codable {
     let labels: [String: String]
     /// What to say when there is nothing to show, already translated.
     let empty: String
+    /// What to call the cheapest stretch, already translated. Absent on a day
+    /// published before this existed, which is why it decodes to nil rather
+    /// than failing the whole payload.
+    let cheapest: String?
     /// Where to fetch a new day from. Published by the app, which is the only
     /// side that knows which backend this build talks to.
     let api: String?
@@ -39,6 +61,22 @@ struct TariffDay: Codable {
     /// The slot covering `date`, or nil once the day no longer reaches it.
     func slot(at date: Date) -> Slot? {
         slots.first { $0.startsAt <= date && date < $0.endsAt }
+    }
+
+    /// The cheapest slot still ahead of `date`, or nil when the day is spent.
+    ///
+    /// Still ahead, because the answer is meant to be acted on: being told at
+    /// nine in the evening that three in the morning was cheapest is a fact
+    /// about a moment nobody can reach.
+    ///
+    /// Compared as `Double`, which is the one place this extension turns an
+    /// exact decimal into a floating point number. It is choosing between
+    /// slots, not showing a price: whichever it picks, the price displayed is
+    /// still the exact string the publisher sent.
+    func cheapestSlot(after date: Date) -> Slot? {
+        slots
+            .filter { $0.endsAt > date }
+            .min { (Double($0.a) ?? .infinity) < (Double($1.a) ?? .infinity) }
     }
 
     /// When this day stops applying — the moment the last slot ends.

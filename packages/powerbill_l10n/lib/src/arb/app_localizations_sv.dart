@@ -852,6 +852,9 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get applianceSave => 'Spara';
+
+  @override
+  String get widgetCheapestToday => 'Billigast idag';
 }
 
 /// The translations for Swedish, as used in Sweden (`sv_SE`).
@@ -1702,4 +1705,7 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String get applianceSave => 'Spara';
+
+  @override
+  String get widgetCheapestToday => 'Billigast idag';
 }

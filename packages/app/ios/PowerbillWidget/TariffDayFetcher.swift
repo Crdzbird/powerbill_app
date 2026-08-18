@@ -117,6 +117,7 @@ enum TariffDayFetcher {
             at: Int(Date().timeIntervalSince1970 * 1000),
             labels: previous.labels,
             empty: previous.empty,
+            cheapest: previous.cheapest,
             api: previous.api
         )
     }

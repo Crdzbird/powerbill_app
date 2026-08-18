@@ -20,6 +20,7 @@ extension WidgetPayloadCodec on WidgetPayload {
     'at': updatedAt,
     'labels': bandLabels,
     'empty': emptyLabel,
+    'cheapest': cheapestLabel,
     'api': baseUrl,
   };
 }
@@ -38,6 +39,7 @@ WidgetPayload? parseWidgetPayload(String? stored) {
       unit: decoded['unit'] as String,
       updatedAt: decoded['at'] as int,
       emptyLabel: decoded['empty'] as String? ?? '',
+      cheapestLabel: decoded['cheapest'] as String? ?? '',
       baseUrl: decoded['api'] as String? ?? '',
       bandLabels: {
         for (final entry in (decoded['labels'] as Map? ?? {}).entries)

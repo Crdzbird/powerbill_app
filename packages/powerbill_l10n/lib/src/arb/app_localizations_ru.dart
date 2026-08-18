@@ -891,6 +891,72 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get thisMonthBasis =>
       'По сравнению с самым дорогим окном той же длины, каждый день';
+
+  @override
+  String get yourTariffTitle => 'Ваш тариф';
+
+  @override
+  String get yourTariffInvite =>
+      'Скажите, сколько вы платите, и мы сравним с PVPC.';
+
+  @override
+  String get yourTariffNotEnough => 'Пока недостаточно дней для сравнения.';
+
+  @override
+  String get yourTariffAdd => 'Добавить мой тариф';
+
+  @override
+  String get yourTariffEdit => 'Изменить';
+
+  @override
+  String yourTariffDearer(String gap) {
+    return 'Ваш дороже на $gap EUR/кВтч';
+  }
+
+  @override
+  String yourTariffCheaper(String gap) {
+    return 'Ваш дешевле на $gap EUR/кВтч';
+  }
+
+  @override
+  String get yourTariffLevel => 'Оба вровень';
+
+  @override
+  String yourTariffAverages(String mine, String market) {
+    return 'Ваш $mine, PVPC $market, за кВтч без налогов';
+  }
+
+  @override
+  String yourTariffBasis(String days) {
+    return 'За $days дней, при одинаковом потреблении каждый час';
+  }
+
+  @override
+  String get yourTariffSheetTitle => 'Сколько вы платите';
+
+  @override
+  String get yourTariffBanded => 'Три цены по периодам';
+
+  @override
+  String get yourTariffBandedHint => 'Для договора 2.0TD';
+
+  @override
+  String get yourTariffFlat => 'Цена за кВтч';
+
+  @override
+  String get yourTariffPunta => 'Пик (punta)';
+
+  @override
+  String get yourTariffLlano => 'Средний (llano)';
+
+  @override
+  String get yourTariffValle => 'Ночной (valle)';
+
+  @override
+  String get yourTariffBeforeTax => 'Без налогов';
+
+  @override
+  String get yourTariffForget => 'Забыть мой тариф';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -1780,4 +1846,70 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
   @override
   String get thisMonthBasis =>
       'По сравнению с самым дорогим окном той же длины, каждый день';
+
+  @override
+  String get yourTariffTitle => 'Ваш тариф';
+
+  @override
+  String get yourTariffInvite =>
+      'Скажите, сколько вы платите, и мы сравним с PVPC.';
+
+  @override
+  String get yourTariffNotEnough => 'Пока недостаточно дней для сравнения.';
+
+  @override
+  String get yourTariffAdd => 'Добавить мой тариф';
+
+  @override
+  String get yourTariffEdit => 'Изменить';
+
+  @override
+  String yourTariffDearer(String gap) {
+    return 'Ваш дороже на $gap EUR/кВтч';
+  }
+
+  @override
+  String yourTariffCheaper(String gap) {
+    return 'Ваш дешевле на $gap EUR/кВтч';
+  }
+
+  @override
+  String get yourTariffLevel => 'Оба вровень';
+
+  @override
+  String yourTariffAverages(String mine, String market) {
+    return 'Ваш $mine, PVPC $market, за кВтч без налогов';
+  }
+
+  @override
+  String yourTariffBasis(String days) {
+    return 'За $days дней, при одинаковом потреблении каждый час';
+  }
+
+  @override
+  String get yourTariffSheetTitle => 'Сколько вы платите';
+
+  @override
+  String get yourTariffBanded => 'Три цены по периодам';
+
+  @override
+  String get yourTariffBandedHint => 'Для договора 2.0TD';
+
+  @override
+  String get yourTariffFlat => 'Цена за кВтч';
+
+  @override
+  String get yourTariffPunta => 'Пик (punta)';
+
+  @override
+  String get yourTariffLlano => 'Средний (llano)';
+
+  @override
+  String get yourTariffValle => 'Ночной (valle)';
+
+  @override
+  String get yourTariffBeforeTax => 'Без налогов';
+
+  @override
+  String get yourTariffForget => 'Забыть мой тариф';
 }

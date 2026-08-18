@@ -8,6 +8,7 @@ import 'package:app/presentation/best_hours/cubit/countdown/countdown_cubit.dart
 import 'package:app/presentation/best_hours/cubit/runs/runs_cubit.dart';
 import 'package:app/presentation/best_hours/view/best_hours_view.dart';
 import 'package:app/presentation/compare/cubit/compare_cubit.dart';
+import 'package:app/presentation/compare/cubit/verdict/tariff_verdict_cubit.dart';
 import 'package:app/presentation/compare/view/compare_view.dart';
 import 'package:app/presentation/history/cubit/history_cubit.dart';
 import 'package:app/presentation/history/view/history_view.dart';
@@ -198,7 +199,18 @@ void main() {
 
         await expectLaysOut(
           tester,
-          BlocProvider.value(value: cubit, child: const CompareView()),
+          MultiBlocProvider(
+            providers: [
+              BlocProvider.value(value: cubit),
+              // No contract entered, which is the state almost every install
+              // is in and the one the card has to lay out in.
+              BlocProvider(
+                create: (_) =>
+                    TariffVerdictCubit(harness.repository, MemoryPreferences()),
+              ),
+            ],
+            child: const CompareView(),
+          ),
           entry.value,
         );
         expect(find.byType(CustomScrollView), findsWidgets);

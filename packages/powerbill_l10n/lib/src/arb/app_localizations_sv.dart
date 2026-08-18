@@ -895,6 +895,73 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get thisMonthBasis =>
       'Mot det dyraste tidsfönstret av samma längd, varje dag';
+
+  @override
+  String get yourTariffTitle => 'Ditt avtal';
+
+  @override
+  String get yourTariffInvite =>
+      'Berätta vad du betalar så jämför vi med PVPC.';
+
+  @override
+  String get yourTariffNotEnough =>
+      'Inte tillräckligt många dagar att jämföra ännu.';
+
+  @override
+  String get yourTariffAdd => 'Lägg till mitt avtal';
+
+  @override
+  String get yourTariffEdit => 'Ändra';
+
+  @override
+  String yourTariffDearer(String gap) {
+    return 'Ditt kostar $gap EUR/kWh mer';
+  }
+
+  @override
+  String yourTariffCheaper(String gap) {
+    return 'Ditt kostar $gap EUR/kWh mindre';
+  }
+
+  @override
+  String get yourTariffLevel => 'De två är jämna';
+
+  @override
+  String yourTariffAverages(String mine, String market) {
+    return 'Ditt $mine, PVPC $market, per kWh före skatt';
+  }
+
+  @override
+  String yourTariffBasis(String days) {
+    return 'Över $days dagar, med samma förbrukning varje timme';
+  }
+
+  @override
+  String get yourTariffSheetTitle => 'Vad du betalar';
+
+  @override
+  String get yourTariffBanded => 'Tre priser per period';
+
+  @override
+  String get yourTariffBandedHint => 'För ett 2.0TD-avtal';
+
+  @override
+  String get yourTariffFlat => 'Pris per kWh';
+
+  @override
+  String get yourTariffPunta => 'Topp (punta)';
+
+  @override
+  String get yourTariffLlano => 'Mellan (llano)';
+
+  @override
+  String get yourTariffValle => 'Låg (valle)';
+
+  @override
+  String get yourTariffBeforeTax => 'Före skatt';
+
+  @override
+  String get yourTariffForget => 'Glöm mitt avtal';
 }
 
 /// The translations for Swedish, as used in Sweden (`sv_SE`).
@@ -1788,4 +1855,71 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
   @override
   String get thisMonthBasis =>
       'Mot det dyraste tidsfönstret av samma längd, varje dag';
+
+  @override
+  String get yourTariffTitle => 'Ditt avtal';
+
+  @override
+  String get yourTariffInvite =>
+      'Berätta vad du betalar så jämför vi med PVPC.';
+
+  @override
+  String get yourTariffNotEnough =>
+      'Inte tillräckligt många dagar att jämföra ännu.';
+
+  @override
+  String get yourTariffAdd => 'Lägg till mitt avtal';
+
+  @override
+  String get yourTariffEdit => 'Ändra';
+
+  @override
+  String yourTariffDearer(String gap) {
+    return 'Ditt kostar $gap EUR/kWh mer';
+  }
+
+  @override
+  String yourTariffCheaper(String gap) {
+    return 'Ditt kostar $gap EUR/kWh mindre';
+  }
+
+  @override
+  String get yourTariffLevel => 'De två är jämna';
+
+  @override
+  String yourTariffAverages(String mine, String market) {
+    return 'Ditt $mine, PVPC $market, per kWh före skatt';
+  }
+
+  @override
+  String yourTariffBasis(String days) {
+    return 'Över $days dagar, med samma förbrukning varje timme';
+  }
+
+  @override
+  String get yourTariffSheetTitle => 'Vad du betalar';
+
+  @override
+  String get yourTariffBanded => 'Tre priser per period';
+
+  @override
+  String get yourTariffBandedHint => 'För ett 2.0TD-avtal';
+
+  @override
+  String get yourTariffFlat => 'Pris per kWh';
+
+  @override
+  String get yourTariffPunta => 'Topp (punta)';
+
+  @override
+  String get yourTariffLlano => 'Mellan (llano)';
+
+  @override
+  String get yourTariffValle => 'Låg (valle)';
+
+  @override
+  String get yourTariffBeforeTax => 'Före skatt';
+
+  @override
+  String get yourTariffForget => 'Glöm mitt avtal';
 }

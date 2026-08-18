@@ -891,6 +891,71 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get thisMonthBasis => 'مقارنة بأغلى فترة بالمدة نفسها، كل يوم';
+
+  @override
+  String get yourTariffTitle => 'تعرفتك';
+
+  @override
+  String get yourTariffInvite => 'أخبرنا بما تدفعه وسنقارنه بسعر PVPC.';
+
+  @override
+  String get yourTariffNotEnough => 'لا توجد أيام كافية للمقارنة بعد.';
+
+  @override
+  String get yourTariffAdd => 'إضافة تعرفتي';
+
+  @override
+  String get yourTariffEdit => 'تعديل';
+
+  @override
+  String yourTariffDearer(String gap) {
+    return 'تعرفتك أغلى بـ $gap يورو/كيلوواط ساعة';
+  }
+
+  @override
+  String yourTariffCheaper(String gap) {
+    return 'تعرفتك أرخص بـ $gap يورو/كيلوواط ساعة';
+  }
+
+  @override
+  String get yourTariffLevel => 'الاثنتان متعادلتان';
+
+  @override
+  String yourTariffAverages(String mine, String market) {
+    return 'تعرفتك $mine، PVPC $market، لكل كيلوواط ساعة قبل الضريبة';
+  }
+
+  @override
+  String yourTariffBasis(String days) {
+    return 'على مدى $days يومًا، بافتراض الاستهلاك نفسه كل ساعة';
+  }
+
+  @override
+  String get yourTariffSheetTitle => 'ما تدفعه';
+
+  @override
+  String get yourTariffBanded => 'ثلاثة أسعار حسب الفترة';
+
+  @override
+  String get yourTariffBandedHint => 'لعقد 2.0TD';
+
+  @override
+  String get yourTariffFlat => 'السعر لكل كيلوواط ساعة';
+
+  @override
+  String get yourTariffPunta => 'الذروة (punta)';
+
+  @override
+  String get yourTariffLlano => 'المتوسطة (llano)';
+
+  @override
+  String get yourTariffValle => 'المنخفضة (valle)';
+
+  @override
+  String get yourTariffBeforeTax => 'قبل الضريبة';
+
+  @override
+  String get yourTariffForget => 'نسيان تعرفتي';
 }
 
 /// The translations for Arabic, as used in Saudi Arabia (`ar_SA`).
@@ -1780,4 +1845,69 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
 
   @override
   String get thisMonthBasis => 'مقارنة بأغلى فترة بالمدة نفسها، كل يوم';
+
+  @override
+  String get yourTariffTitle => 'تعرفتك';
+
+  @override
+  String get yourTariffInvite => 'أخبرنا بما تدفعه وسنقارنه بسعر PVPC.';
+
+  @override
+  String get yourTariffNotEnough => 'لا توجد أيام كافية للمقارنة بعد.';
+
+  @override
+  String get yourTariffAdd => 'إضافة تعرفتي';
+
+  @override
+  String get yourTariffEdit => 'تعديل';
+
+  @override
+  String yourTariffDearer(String gap) {
+    return 'تعرفتك أغلى بـ $gap يورو/كيلوواط ساعة';
+  }
+
+  @override
+  String yourTariffCheaper(String gap) {
+    return 'تعرفتك أرخص بـ $gap يورو/كيلوواط ساعة';
+  }
+
+  @override
+  String get yourTariffLevel => 'الاثنتان متعادلتان';
+
+  @override
+  String yourTariffAverages(String mine, String market) {
+    return 'تعرفتك $mine، PVPC $market، لكل كيلوواط ساعة قبل الضريبة';
+  }
+
+  @override
+  String yourTariffBasis(String days) {
+    return 'على مدى $days يومًا، بافتراض الاستهلاك نفسه كل ساعة';
+  }
+
+  @override
+  String get yourTariffSheetTitle => 'ما تدفعه';
+
+  @override
+  String get yourTariffBanded => 'ثلاثة أسعار حسب الفترة';
+
+  @override
+  String get yourTariffBandedHint => 'لعقد 2.0TD';
+
+  @override
+  String get yourTariffFlat => 'السعر لكل كيلوواط ساعة';
+
+  @override
+  String get yourTariffPunta => 'الذروة (punta)';
+
+  @override
+  String get yourTariffLlano => 'المتوسطة (llano)';
+
+  @override
+  String get yourTariffValle => 'المنخفضة (valle)';
+
+  @override
+  String get yourTariffBeforeTax => 'قبل الضريبة';
+
+  @override
+  String get yourTariffForget => 'نسيان تعرفتي';
 }

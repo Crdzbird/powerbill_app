@@ -30,10 +30,14 @@ extension LocalDateString on String {
   /// normalise the overflow, rather than adding a `Duration`. Adding 24 hours
   /// is wrong on a DST boundary, and UTC has no DST at all — so month and year
   /// rollovers, leap days and the Spanish clock changes all come out right.
-  String get nextDay {
+  String get nextDay => plusDays(1);
+
+  /// The day [days] before or after this one, by the same calendar
+  /// arithmetic. Negative counts backwards.
+  String plusDays(int days) {
     final date = asCalendarDate;
     if (date == null) return this;
-    return DateTime.utc(date.year, date.month, date.day + 1).asLocalDate;
+    return DateTime.utc(date.year, date.month, date.day + days).asLocalDate;
   }
 }
 

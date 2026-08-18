@@ -900,6 +900,73 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get thisMonthBasis =>
       'Rispetto alla fascia più cara di pari durata, ogni giorno';
+
+  @override
+  String get yourTariffTitle => 'La tua tariffa';
+
+  @override
+  String get yourTariffInvite =>
+      'Dicci quanto paghi e lo confronteremo con il PVPC.';
+
+  @override
+  String get yourTariffNotEnough =>
+      'Non ci sono ancora giorni sufficienti per confrontare.';
+
+  @override
+  String get yourTariffAdd => 'Aggiungi la mia tariffa';
+
+  @override
+  String get yourTariffEdit => 'Modifica';
+
+  @override
+  String yourTariffDearer(String gap) {
+    return 'La tua costa $gap EUR/kWh in più';
+  }
+
+  @override
+  String yourTariffCheaper(String gap) {
+    return 'La tua costa $gap EUR/kWh in meno';
+  }
+
+  @override
+  String get yourTariffLevel => 'Sono alla pari';
+
+  @override
+  String yourTariffAverages(String mine, String market) {
+    return 'La tua $mine, PVPC $market, per kWh senza imposte';
+  }
+
+  @override
+  String yourTariffBasis(String days) {
+    return 'Su $days giorni, ipotizzando lo stesso consumo ogni ora';
+  }
+
+  @override
+  String get yourTariffSheetTitle => 'Quanto paghi';
+
+  @override
+  String get yourTariffBanded => 'Tre prezzi per fascia';
+
+  @override
+  String get yourTariffBandedHint => 'Per un contratto 2.0TD';
+
+  @override
+  String get yourTariffFlat => 'Prezzo per kWh';
+
+  @override
+  String get yourTariffPunta => 'Punta';
+
+  @override
+  String get yourTariffLlano => 'Intermedia (llano)';
+
+  @override
+  String get yourTariffValle => 'Fuori punta (valle)';
+
+  @override
+  String get yourTariffBeforeTax => 'Senza imposte';
+
+  @override
+  String get yourTariffForget => 'Dimentica la mia tariffa';
 }
 
 /// The translations for Italian, as used in Italy (`it_IT`).
@@ -1798,4 +1865,71 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
   @override
   String get thisMonthBasis =>
       'Rispetto alla fascia più cara di pari durata, ogni giorno';
+
+  @override
+  String get yourTariffTitle => 'La tua tariffa';
+
+  @override
+  String get yourTariffInvite =>
+      'Dicci quanto paghi e lo confronteremo con il PVPC.';
+
+  @override
+  String get yourTariffNotEnough =>
+      'Non ci sono ancora giorni sufficienti per confrontare.';
+
+  @override
+  String get yourTariffAdd => 'Aggiungi la mia tariffa';
+
+  @override
+  String get yourTariffEdit => 'Modifica';
+
+  @override
+  String yourTariffDearer(String gap) {
+    return 'La tua costa $gap EUR/kWh in più';
+  }
+
+  @override
+  String yourTariffCheaper(String gap) {
+    return 'La tua costa $gap EUR/kWh in meno';
+  }
+
+  @override
+  String get yourTariffLevel => 'Sono alla pari';
+
+  @override
+  String yourTariffAverages(String mine, String market) {
+    return 'La tua $mine, PVPC $market, per kWh senza imposte';
+  }
+
+  @override
+  String yourTariffBasis(String days) {
+    return 'Su $days giorni, ipotizzando lo stesso consumo ogni ora';
+  }
+
+  @override
+  String get yourTariffSheetTitle => 'Quanto paghi';
+
+  @override
+  String get yourTariffBanded => 'Tre prezzi per fascia';
+
+  @override
+  String get yourTariffBandedHint => 'Per un contratto 2.0TD';
+
+  @override
+  String get yourTariffFlat => 'Prezzo per kWh';
+
+  @override
+  String get yourTariffPunta => 'Punta';
+
+  @override
+  String get yourTariffLlano => 'Intermedia (llano)';
+
+  @override
+  String get yourTariffValle => 'Fuori punta (valle)';
+
+  @override
+  String get yourTariffBeforeTax => 'Senza imposte';
+
+  @override
+  String get yourTariffForget => 'Dimentica la mia tariffa';
 }

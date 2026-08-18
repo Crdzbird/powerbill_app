@@ -896,6 +896,73 @@ class AppLocalizationsEu extends AppLocalizations {
   @override
   String get thisMonthBasis =>
       'Egun bakoitzeko iraupen bereko tarterik garestienaren aldean';
+
+  @override
+  String get yourTariffTitle => 'Zure tarifa';
+
+  @override
+  String get yourTariffInvite =>
+      'Esaguzu zenbat ordaintzen duzun eta PVPCrekin alderatuko dugu.';
+
+  @override
+  String get yourTariffNotEnough =>
+      'Oraindik ez dago egun nahikorik alderatzeko.';
+
+  @override
+  String get yourTariffAdd => 'Gehitu nire tarifa';
+
+  @override
+  String get yourTariffEdit => 'Editatu';
+
+  @override
+  String yourTariffDearer(String gap) {
+    return 'Zurea $gap EUR/kWh garestiagoa da';
+  }
+
+  @override
+  String yourTariffCheaper(String gap) {
+    return 'Zurea $gap EUR/kWh merkeagoa da';
+  }
+
+  @override
+  String get yourTariffLevel => 'Berdinduta daude';
+
+  @override
+  String yourTariffAverages(String mine, String market) {
+    return 'Zurea $mine, PVPC $market, kWh-ko zergarik gabe';
+  }
+
+  @override
+  String yourTariffBasis(String days) {
+    return '$days egunetan, ordu bakoitzean kontsumo bera suposatuz';
+  }
+
+  @override
+  String get yourTariffSheetTitle => 'Zenbat ordaintzen duzun';
+
+  @override
+  String get yourTariffBanded => 'Hiru prezio alditan';
+
+  @override
+  String get yourTariffBandedHint => '2.0TD kontratu baterako';
+
+  @override
+  String get yourTariffFlat => 'kWh bakoitzeko prezioa';
+
+  @override
+  String get yourTariffPunta => 'Punta';
+
+  @override
+  String get yourTariffLlano => 'Laua';
+
+  @override
+  String get yourTariffValle => 'Harana';
+
+  @override
+  String get yourTariffBeforeTax => 'Zergarik gabe';
+
+  @override
+  String get yourTariffForget => 'Ahaztu nire tarifa';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -1790,4 +1857,71 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
   @override
   String get thisMonthBasis =>
       'Egun bakoitzeko iraupen bereko tarterik garestienaren aldean';
+
+  @override
+  String get yourTariffTitle => 'Zure tarifa';
+
+  @override
+  String get yourTariffInvite =>
+      'Esaguzu zenbat ordaintzen duzun eta PVPCrekin alderatuko dugu.';
+
+  @override
+  String get yourTariffNotEnough =>
+      'Oraindik ez dago egun nahikorik alderatzeko.';
+
+  @override
+  String get yourTariffAdd => 'Gehitu nire tarifa';
+
+  @override
+  String get yourTariffEdit => 'Editatu';
+
+  @override
+  String yourTariffDearer(String gap) {
+    return 'Zurea $gap EUR/kWh garestiagoa da';
+  }
+
+  @override
+  String yourTariffCheaper(String gap) {
+    return 'Zurea $gap EUR/kWh merkeagoa da';
+  }
+
+  @override
+  String get yourTariffLevel => 'Berdinduta daude';
+
+  @override
+  String yourTariffAverages(String mine, String market) {
+    return 'Zurea $mine, PVPC $market, kWh-ko zergarik gabe';
+  }
+
+  @override
+  String yourTariffBasis(String days) {
+    return '$days egunetan, ordu bakoitzean kontsumo bera suposatuz';
+  }
+
+  @override
+  String get yourTariffSheetTitle => 'Zenbat ordaintzen duzun';
+
+  @override
+  String get yourTariffBanded => 'Hiru prezio alditan';
+
+  @override
+  String get yourTariffBandedHint => '2.0TD kontratu baterako';
+
+  @override
+  String get yourTariffFlat => 'kWh bakoitzeko prezioa';
+
+  @override
+  String get yourTariffPunta => 'Punta';
+
+  @override
+  String get yourTariffLlano => 'Laua';
+
+  @override
+  String get yourTariffValle => 'Harana';
+
+  @override
+  String get yourTariffBeforeTax => 'Zergarik gabe';
+
+  @override
+  String get yourTariffForget => 'Ahaztu nire tarifa';
 }

@@ -11,7 +11,8 @@ enum KeyEnum {
   analyticsConsentKey(Key('analyticsConsent')),
   hapticCueKey(Key('hapticCue')),
   addWidgetKey(Key('addWidget')),
-  applianceEditorKey(Key('applianceEditor'));
+  applianceEditorKey(Key('applianceEditor')),
+  contractKey(Key('contract'));
 
   const KeyEnum(this.key);
   final Key key;

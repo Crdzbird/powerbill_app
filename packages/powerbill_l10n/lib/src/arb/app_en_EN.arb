@@ -688,5 +688,94 @@
   "thisMonthBasis": "Against the dearest slot of the same length, each day",
   "@thisMonthBasis": {
     "description": "Explains what the saving is measured against"
+  },
+  "yourTariffTitle": "Your tariff",
+  "@yourTariffTitle": {
+    "description": "Heading of the card comparing somebody's own contract with PVPC"
+  },
+  "yourTariffInvite": "Tell the app what you pay and it will compare it with PVPC.",
+  "@yourTariffInvite": {
+    "description": "Shown when no contract has been entered yet"
+  },
+  "yourTariffNotEnough": "Not enough days cached yet to compare.",
+  "@yourTariffNotEnough": {
+    "description": "Shown when too few days are cached to compare"
+  },
+  "yourTariffAdd": "Add my tariff",
+  "@yourTariffAdd": {
+    "description": "Button opening the sheet for somebody with no contract entered"
+  },
+  "yourTariffEdit": "Edit",
+  "@yourTariffEdit": {
+    "description": "Button opening the sheet for somebody who already entered one"
+  },
+  "yourTariffDearer": "Yours costs {gap} EUR/kWh more",
+  "@yourTariffDearer": {
+    "description": "Verdict when the entered contract averages more than PVPC",
+    "placeholders": {
+      "gap": {"type": "String"}
+    }
+  },
+  "yourTariffCheaper": "Yours costs {gap} EUR/kWh less",
+  "@yourTariffCheaper": {
+    "description": "Verdict when the entered contract averages less than PVPC",
+    "placeholders": {
+      "gap": {"type": "String"}
+    }
+  },
+  "yourTariffLevel": "The two are level",
+  "@yourTariffLevel": {
+    "description": "Verdict when the two are within a tenth of a cent per kWh"
+  },
+  "yourTariffAverages": "Yours {mine}, PVPC {market}, per kWh before tax",
+  "@yourTariffAverages": {
+    "description": "The two averages being compared, per kWh before tax",
+    "placeholders": {
+      "mine": {"type": "String"},
+      "market": {"type": "String"}
+    }
+  },
+  "yourTariffBasis": "Over {days} days, assuming the same use every hour",
+  "@yourTariffBasis": {
+    "description": "Says how many days were compared and what the comparison assumes",
+    "placeholders": {
+      "days": {"type": "String"}
+    }
+  },
+  "yourTariffSheetTitle": "What you pay",
+  "@yourTariffSheetTitle": {
+    "description": "Title of the sheet where a contract is entered"
+  },
+  "yourTariffBanded": "Three prices by band",
+  "@yourTariffBanded": {
+    "description": "Switch choosing three banded prices instead of one flat price"
+  },
+  "yourTariffBandedHint": "For a 2.0TD contract",
+  "@yourTariffBandedHint": {
+    "description": "Explains that banded prices are what a 2.0TD contract has"
+  },
+  "yourTariffFlat": "Price per kWh",
+  "@yourTariffFlat": {
+    "description": "Label of the single price field on a flat contract"
+  },
+  "yourTariffPunta": "Peak (punta)",
+  "@yourTariffPunta": {
+    "description": "Label of the peak band price field"
+  },
+  "yourTariffLlano": "Mid (llano)",
+  "@yourTariffLlano": {
+    "description": "Label of the mid band price field"
+  },
+  "yourTariffValle": "Off-peak (valle)",
+  "@yourTariffValle": {
+    "description": "Label of the off-peak band price field"
+  },
+  "yourTariffBeforeTax": "Before tax",
+  "@yourTariffBeforeTax": {
+    "description": "Helper text saying the price asked for excludes tax"
+  },
+  "yourTariffForget": "Forget my tariff",
+  "@yourTariffForget": {
+    "description": "Button removing the stored contract"
   }
 }

@@ -895,6 +895,72 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get thisMonthBasis =>
       'Enfront de la franja més cara de la mateixa durada, cada dia';
+
+  @override
+  String get yourTariffTitle => 'La teva tarifa';
+
+  @override
+  String get yourTariffInvite =>
+      'Digues-nos què pagues i ho comparem amb el PVPC.';
+
+  @override
+  String get yourTariffNotEnough => 'Encara no hi ha prou dies per comparar.';
+
+  @override
+  String get yourTariffAdd => 'Afegir la meva tarifa';
+
+  @override
+  String get yourTariffEdit => 'Editar';
+
+  @override
+  String yourTariffDearer(String gap) {
+    return 'La teva costa $gap EUR/kWh més';
+  }
+
+  @override
+  String yourTariffCheaper(String gap) {
+    return 'La teva costa $gap EUR/kWh menys';
+  }
+
+  @override
+  String get yourTariffLevel => 'Estan igualades';
+
+  @override
+  String yourTariffAverages(String mine, String market) {
+    return 'La teva $mine, PVPC $market, per kWh sense impostos';
+  }
+
+  @override
+  String yourTariffBasis(String days) {
+    return 'Sobre $days dies, suposant el mateix consum cada hora';
+  }
+
+  @override
+  String get yourTariffSheetTitle => 'El que pagues';
+
+  @override
+  String get yourTariffBanded => 'Tres preus per període';
+
+  @override
+  String get yourTariffBandedHint => 'Per a un contracte 2.0TD';
+
+  @override
+  String get yourTariffFlat => 'Preu per kWh';
+
+  @override
+  String get yourTariffPunta => 'Punta';
+
+  @override
+  String get yourTariffLlano => 'Pla';
+
+  @override
+  String get yourTariffValle => 'Vall';
+
+  @override
+  String get yourTariffBeforeTax => 'Sense impostos';
+
+  @override
+  String get yourTariffForget => 'Oblidar la meva tarifa';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -1788,6 +1854,72 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
   @override
   String get thisMonthBasis =>
       'Enfront de la franja més cara de la mateixa durada, cada dia';
+
+  @override
+  String get yourTariffTitle => 'La teva tarifa';
+
+  @override
+  String get yourTariffInvite =>
+      'Digues-nos què pagues i ho comparem amb el PVPC.';
+
+  @override
+  String get yourTariffNotEnough => 'Encara no hi ha prou dies per comparar.';
+
+  @override
+  String get yourTariffAdd => 'Afegir la meva tarifa';
+
+  @override
+  String get yourTariffEdit => 'Editar';
+
+  @override
+  String yourTariffDearer(String gap) {
+    return 'La teva costa $gap EUR/kWh més';
+  }
+
+  @override
+  String yourTariffCheaper(String gap) {
+    return 'La teva costa $gap EUR/kWh menys';
+  }
+
+  @override
+  String get yourTariffLevel => 'Estan igualades';
+
+  @override
+  String yourTariffAverages(String mine, String market) {
+    return 'La teva $mine, PVPC $market, per kWh sense impostos';
+  }
+
+  @override
+  String yourTariffBasis(String days) {
+    return 'Sobre $days dies, suposant el mateix consum cada hora';
+  }
+
+  @override
+  String get yourTariffSheetTitle => 'El que pagues';
+
+  @override
+  String get yourTariffBanded => 'Tres preus per període';
+
+  @override
+  String get yourTariffBandedHint => 'Per a un contracte 2.0TD';
+
+  @override
+  String get yourTariffFlat => 'Preu per kWh';
+
+  @override
+  String get yourTariffPunta => 'Punta';
+
+  @override
+  String get yourTariffLlano => 'Pla';
+
+  @override
+  String get yourTariffValle => 'Vall';
+
+  @override
+  String get yourTariffBeforeTax => 'Sense impostos';
+
+  @override
+  String get yourTariffForget => 'Oblidar la meva tarifa';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -2684,4 +2816,70 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
   @override
   String get thisMonthBasis =>
       'Enfront de la franja més cara de la mateixa durada, cada dia';
+
+  @override
+  String get yourTariffTitle => 'La teva tarifa';
+
+  @override
+  String get yourTariffInvite =>
+      'Digues-nos què pagues i ho comparem amb el PVPC.';
+
+  @override
+  String get yourTariffNotEnough => 'Encara no hi ha prou dies per comparar.';
+
+  @override
+  String get yourTariffAdd => 'Afegir la meva tarifa';
+
+  @override
+  String get yourTariffEdit => 'Editar';
+
+  @override
+  String yourTariffDearer(String gap) {
+    return 'La teva costa $gap EUR/kWh més';
+  }
+
+  @override
+  String yourTariffCheaper(String gap) {
+    return 'La teva costa $gap EUR/kWh menys';
+  }
+
+  @override
+  String get yourTariffLevel => 'Estan igualades';
+
+  @override
+  String yourTariffAverages(String mine, String market) {
+    return 'La teva $mine, PVPC $market, per kWh sense impostos';
+  }
+
+  @override
+  String yourTariffBasis(String days) {
+    return 'Sobre $days dies, suposant el mateix consum cada hora';
+  }
+
+  @override
+  String get yourTariffSheetTitle => 'El que pagues';
+
+  @override
+  String get yourTariffBanded => 'Tres preus per període';
+
+  @override
+  String get yourTariffBandedHint => 'Per a un contracte 2.0TD';
+
+  @override
+  String get yourTariffFlat => 'Preu per kWh';
+
+  @override
+  String get yourTariffPunta => 'Punta';
+
+  @override
+  String get yourTariffLlano => 'Pla';
+
+  @override
+  String get yourTariffValle => 'Vall';
+
+  @override
+  String get yourTariffBeforeTax => 'Sense impostos';
+
+  @override
+  String get yourTariffForget => 'Oblidar la meva tarifa';
 }

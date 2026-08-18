@@ -1693,6 +1693,120 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Against the dearest slot of the same length, each day'**
   String get thisMonthBasis;
+
+  /// Heading of the card comparing somebody's own contract with PVPC
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Your tariff'**
+  String get yourTariffTitle;
+
+  /// Shown when no contract has been entered yet
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Tell the app what you pay and it will compare it with PVPC.'**
+  String get yourTariffInvite;
+
+  /// Shown when too few days are cached to compare
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Not enough days cached yet to compare.'**
+  String get yourTariffNotEnough;
+
+  /// Button opening the sheet for somebody with no contract entered
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Add my tariff'**
+  String get yourTariffAdd;
+
+  /// Button opening the sheet for somebody who already entered one
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Edit'**
+  String get yourTariffEdit;
+
+  /// Verdict when the entered contract averages more than PVPC
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Yours costs {gap} EUR/kWh more'**
+  String yourTariffDearer(String gap);
+
+  /// Verdict when the entered contract averages less than PVPC
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Yours costs {gap} EUR/kWh less'**
+  String yourTariffCheaper(String gap);
+
+  /// Verdict when the two are within a tenth of a cent per kWh
+  ///
+  /// In en_EN, this message translates to:
+  /// **'The two are level'**
+  String get yourTariffLevel;
+
+  /// The two averages being compared, per kWh before tax
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Yours {mine}, PVPC {market}, per kWh before tax'**
+  String yourTariffAverages(String mine, String market);
+
+  /// Says how many days were compared and what the comparison assumes
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Over {days} days, assuming the same use every hour'**
+  String yourTariffBasis(String days);
+
+  /// Title of the sheet where a contract is entered
+  ///
+  /// In en_EN, this message translates to:
+  /// **'What you pay'**
+  String get yourTariffSheetTitle;
+
+  /// Switch choosing three banded prices instead of one flat price
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Three prices by band'**
+  String get yourTariffBanded;
+
+  /// Explains that banded prices are what a 2.0TD contract has
+  ///
+  /// In en_EN, this message translates to:
+  /// **'For a 2.0TD contract'**
+  String get yourTariffBandedHint;
+
+  /// Label of the single price field on a flat contract
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Price per kWh'**
+  String get yourTariffFlat;
+
+  /// Label of the peak band price field
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Peak (punta)'**
+  String get yourTariffPunta;
+
+  /// Label of the mid band price field
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Mid (llano)'**
+  String get yourTariffLlano;
+
+  /// Label of the off-peak band price field
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Off-peak (valle)'**
+  String get yourTariffValle;
+
+  /// Helper text saying the price asked for excludes tax
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Before tax'**
+  String get yourTariffBeforeTax;
+
+  /// Button removing the stored contract
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Forget my tariff'**
+  String get yourTariffForget;
 }
 
 class _AppLocalizationsDelegate

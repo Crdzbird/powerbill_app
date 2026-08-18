@@ -74,7 +74,13 @@ enum PreferencesEnum {
   /// reason: this is the only record in the app of a decision rather than of a
   /// price, and a cache that gets dropped when a schema moves is the wrong
   /// place to keep one.
-  applianceRuns('applianceRuns');
+  applianceRuns('applianceRuns'),
+
+  /// What somebody's own contract charges per kWh, as one JSON object.
+  ///
+  /// Absent for everybody who has not entered one, which is the state the
+  /// comparison treats as "no answer to give" rather than as a free tariff.
+  energyContract('energyContract');
 
   const PreferencesEnum(this.cachedName);
 

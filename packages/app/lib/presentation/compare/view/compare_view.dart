@@ -1,5 +1,6 @@
 import 'package:app/presentation/compare/cubit/compare_cubit.dart';
-import 'package:app/presentation/compare/widgets/source_metric.dart';
+import 'package:app/presentation/compare/widgets/source_card.dart';
+import 'package:app/presentation/compare/widgets/tariff_verdict_card.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
@@ -69,7 +70,7 @@ class _LoadedBody extends StatelessWidget {
             SliverList.builder(
               itemCount: comparisons.length,
               itemBuilder: (listContext, index) =>
-                  _SourceCard(comparison: comparisons[index]),
+                  SourceCard(comparison: comparisons[index]),
             ),
             SliverToBoxAdapter(
               child: Padding(
@@ -83,145 +84,11 @@ class _LoadedBody extends StatelessWidget {
               ),
             ),
           ],
+          // Last, under the two series everybody sees: this one is about the
+          // reader rather than about Spain.
+          const SliverToBoxAdapter(child: TariffVerdictCard()),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
         ],
-      ),
-    );
-  }
-}
-
-class _SourceCard extends StatelessWidget {
-  const _SourceCard({required this.comparison});
-
-  final SourceComparison comparison;
-
-  @override
-  Widget build(BuildContext context) {
-    final stats = comparison.stats;
-
-    return PlatformCard(
-      margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 10,
-          children: [
-            Row(
-              spacing: 8,
-              children: [
-                Expanded(
-                  child: Text(
-                    comparison.name,
-                    style: context.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-                if (comparison.isDefault)
-                  Chip(
-                    label: Text(context.l10n.defaultSourceBadge),
-                    visualDensity: VisualDensity.compact,
-                  ),
-              ],
-            ),
-            Row(
-              spacing: 8,
-              children: [
-                Text(
-                  // The server's translation when it has one. The local pair
-                  // stays as the fallback rather than being deleted: the
-                  // catalogue is a separate request that can fail, and a row
-                  // saying nothing about which series it is would be worse
-                  // than one saying it in a slightly older vocabulary.
-                  comparison.kindLabel.isNotEmpty
-                      ? comparison.kindLabel
-                      : (comparison.isWholesale
-                            ? context.l10n.wholesaleMarket
-                            : context.l10n.regulatedTariff),
-                  style: context.textTheme.labelMedium?.copyWith(
-                    color: context.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-                Text(
-                  '·',
-                  style: context.textTheme.labelMedium?.copyWith(
-                    color: context.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-                // Never "24" — the wholesale series publishes 96, and the
-                // Spanish DST days have 23 and 25.
-                Text(
-                  context.l10n.intervalsPublished(stats.count),
-                  style: context.textTheme.labelMedium?.copyWith(
-                    color: context.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
-            ),
-            const PlatformDivider(height: 4),
-            // Null aggregates mean the source published nothing. Rendering a
-            // zero here would claim power was free that day.
-            if (!stats.hasData)
-              Text(
-                context.l10n.noDataPublished,
-                style: context.textTheme.bodyMedium?.copyWith(
-                  color: context.colorScheme.onSurfaceVariant,
-                  fontStyle: FontStyle.italic,
-                ),
-              )
-            else
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                // The labels carry their own unit now, so each value fills its
-                // third — without a gap the columns run together and
-                // `€/kWh0.34502` reads as one token.
-                spacing: PowerbillSpacing.space2,
-                children: [
-                  // Expanded so three metrics share the width instead of
-                  // claiming their intrinsic size and overflowing a 390pt
-                  // phone.
-                  Expanded(
-                    child: SourceMetric(
-                      label: context.l10n.cheapestLabel,
-                      value: stats.min,
-                      valueLabel: stats.minLabel,
-                      unit: comparison.unit,
-                    ),
-                  ),
-                  Expanded(
-                    child: SourceMetric(
-                      label: context.l10n.averagePriceLabel,
-                      value: stats.average,
-                      valueLabel: stats.averageLabel,
-                      unit: comparison.unit,
-                      emphasised: true,
-                    ),
-                  ),
-                  Expanded(
-                    child: SourceMetric(
-                      label: context.l10n.dearestLabel,
-                      value: stats.max,
-                      valueLabel: stats.maxLabel,
-                      unit: comparison.unit,
-                    ),
-                  ),
-                ],
-              ),
-            // Once under the row, not three times inside it: the qualifier is
-            // the same for all three and there is no width for it in a
-            // 390pt column. The API renders only the pre-tax figure, so
-            // saying nothing left the reader to guess which of the two the
-            // dashboard's pair these match.
-            if (stats.hasData)
-              Text(
-                context.l10n.pricesExcludeTax,
-                style: context.textTheme.labelSmall?.copyWith(
-                  color: context.colorScheme.onSurfaceVariant,
-                ),
-              ),
-          ],
-        ),
       ),
     );
   }

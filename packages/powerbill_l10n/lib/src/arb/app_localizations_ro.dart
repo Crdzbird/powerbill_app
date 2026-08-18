@@ -895,6 +895,73 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get thisMonthBasis =>
       'Față de intervalul cel mai scump de aceeași durată, în fiecare zi';
+
+  @override
+  String get yourTariffTitle => 'Tariful tău';
+
+  @override
+  String get yourTariffInvite =>
+      'Spune-ne cât plătești și îl comparăm cu PVPC.';
+
+  @override
+  String get yourTariffNotEnough =>
+      'Încă nu sunt destule zile pentru comparație.';
+
+  @override
+  String get yourTariffAdd => 'Adaugă tariful meu';
+
+  @override
+  String get yourTariffEdit => 'Editează';
+
+  @override
+  String yourTariffDearer(String gap) {
+    return 'Al tău costă $gap EUR/kWh mai mult';
+  }
+
+  @override
+  String yourTariffCheaper(String gap) {
+    return 'Al tău costă $gap EUR/kWh mai puțin';
+  }
+
+  @override
+  String get yourTariffLevel => 'Sunt la egalitate';
+
+  @override
+  String yourTariffAverages(String mine, String market) {
+    return 'Al tău $mine, PVPC $market, pe kWh fără taxe';
+  }
+
+  @override
+  String yourTariffBasis(String days) {
+    return 'Pe $days zile, presupunând același consum în fiecare oră';
+  }
+
+  @override
+  String get yourTariffSheetTitle => 'Cât plătești';
+
+  @override
+  String get yourTariffBanded => 'Trei prețuri pe perioade';
+
+  @override
+  String get yourTariffBandedHint => 'Pentru un contract 2.0TD';
+
+  @override
+  String get yourTariffFlat => 'Preț pe kWh';
+
+  @override
+  String get yourTariffPunta => 'Vârf (punta)';
+
+  @override
+  String get yourTariffLlano => 'Mediu (llano)';
+
+  @override
+  String get yourTariffValle => 'Gol (valle)';
+
+  @override
+  String get yourTariffBeforeTax => 'Fără taxe';
+
+  @override
+  String get yourTariffForget => 'Uită tariful meu';
 }
 
 /// The translations for Romanian Moldavian Moldovan, as used in Romania (`ro_RO`).
@@ -1788,4 +1855,71 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
   @override
   String get thisMonthBasis =>
       'Față de intervalul cel mai scump de aceeași durată, în fiecare zi';
+
+  @override
+  String get yourTariffTitle => 'Tariful tău';
+
+  @override
+  String get yourTariffInvite =>
+      'Spune-ne cât plătești și îl comparăm cu PVPC.';
+
+  @override
+  String get yourTariffNotEnough =>
+      'Încă nu sunt destule zile pentru comparație.';
+
+  @override
+  String get yourTariffAdd => 'Adaugă tariful meu';
+
+  @override
+  String get yourTariffEdit => 'Editează';
+
+  @override
+  String yourTariffDearer(String gap) {
+    return 'Al tău costă $gap EUR/kWh mai mult';
+  }
+
+  @override
+  String yourTariffCheaper(String gap) {
+    return 'Al tău costă $gap EUR/kWh mai puțin';
+  }
+
+  @override
+  String get yourTariffLevel => 'Sunt la egalitate';
+
+  @override
+  String yourTariffAverages(String mine, String market) {
+    return 'Al tău $mine, PVPC $market, pe kWh fără taxe';
+  }
+
+  @override
+  String yourTariffBasis(String days) {
+    return 'Pe $days zile, presupunând același consum în fiecare oră';
+  }
+
+  @override
+  String get yourTariffSheetTitle => 'Cât plătești';
+
+  @override
+  String get yourTariffBanded => 'Trei prețuri pe perioade';
+
+  @override
+  String get yourTariffBandedHint => 'Pentru un contract 2.0TD';
+
+  @override
+  String get yourTariffFlat => 'Preț pe kWh';
+
+  @override
+  String get yourTariffPunta => 'Vârf (punta)';
+
+  @override
+  String get yourTariffLlano => 'Mediu (llano)';
+
+  @override
+  String get yourTariffValle => 'Gol (valle)';
+
+  @override
+  String get yourTariffBeforeTax => 'Fără taxe';
+
+  @override
+  String get yourTariffForget => 'Uită tariful meu';
 }

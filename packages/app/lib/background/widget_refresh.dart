@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:app/background/isolate_preferences.dart';
+import 'package:app/background/watch_link.dart';
 import 'package:app/models/extensions/widget_interval_extension.dart';
 import 'package:local_home_widget/local_home_widget.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
@@ -58,8 +59,12 @@ Future<void> refreshWidgetInBackground(Uri? uri) async {
     final stored = fetched ?? await repository.getPowerbillByDate(day);
     if (stored.isEmpty) return;
 
-    await const HomeWidgetPublisher(
+    await HomeWidgetPublisher(
       iOSAppGroupId: powerbillAppGroupId,
+      // The same day, on to a paired watch. It cannot read the App
+      // Group: a watch app is a separate installation on separate
+      // hardware, so the phone has to send it.
+      onPublished: const WatchLink().publish,
     ).publishDay(day, stored, l10n: await _localizations(language));
   } on Object {
     // Swallowed on purpose: see the class doc. The widget keeps showing its

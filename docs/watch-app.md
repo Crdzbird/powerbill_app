@@ -1,0 +1,71 @@
+# PowerBill on the wrist
+
+The Swift is written, compiles against the watchOS 26.5 SDK, and is committed
+under `packages/app/ios/PowerbillWatch/`. What is not done is creating the two
+Xcode targets that build it, and that step has to happen in Xcode.
+
+## Why the targets are not scripted
+
+`Runner.xcodeproj` uses `PBXFileSystemSynchronizedRootGroup`, an object type
+recent Xcode writes and the `xcodeproj` gem does not understand:
+
+    xcodeproj 1.23.0
+    -> uninitialized constant PBXFileSystemSynchronizedRootGroup
+
+Adding a plain file to an existing target by editing `project.pbxproj` is four
+well-understood entries and has been done here several times. Adding a whole
+application target is not: it needs a `PBXNativeTarget`, a product reference, a
+build-configuration list, an embed phase on Runner, a target dependency and a
+scheme. Hand-forging that into a format the tooling cannot parse, against a
+project that currently builds, is a bad trade for something Xcode does
+correctly from a template in about a minute.
+
+## What to do in Xcode
+
+**File > New > Target > watchOS > App**, named `PowerbillWatch`.
+
+Then, in the new target's settings:
+
+1. **Bundle identifier** must be `ni.devotion.powerbill.watchkitapp`. Case
+   matters and the prefix must be exactly the iOS app's identifier. The
+   abandoned project at `packages/PowerBill` had it as
+   `ni.devotion.PowerBill.watchkitapp`, which would not have paired.
+2. Delete the template's `ContentView.swift` and `PowerbillWatchApp.swift`.
+3. Add the committed files to the target: `PowerbillWatchApp.swift`,
+   `WatchPriceView.swift`, `WatchLink.swift`, `WatchDay.swift`.
+
+**File > New > Target > watchOS > Widget Extension**, named
+`PowerbillComplication`, with the watch app as its host.
+
+4. Bundle identifier `ni.devotion.powerbill.watchkitapp.complication`.
+5. Delete the template's sources.
+6. Add `PowerbillComplication.swift`, `ComplicationView.swift`, and
+   **`WatchDay.swift` again**: it is compiled into both, the way
+   `CheapestWindowAttributes.swift` is shared between the phone app and its
+   widget extension.
+
+`packages/PowerBill/` can then be deleted. It is an empty Xcode template from a
+separate project, it cannot ship in the same submission, and it carries
+per-developer `xcuserdata` that should never have been committed.
+
+## Why the watch is not fed by the App Group
+
+It cannot be. An App Group is shared between an app and its extensions on one
+device and one file system. A watch app is a separate installation on separate
+hardware, so nothing it does can read what the phone wrote.
+
+The day is sent instead, over `WCSession.updateApplicationContext`: latest
+state wins, delivery happens in the background, and a watch that was off or out
+of range gets the newest day when it comes back rather than a queue of stale
+ones. The phone sends the identical string it stores for the home-screen
+widget, so the two can never disagree about what a day was.
+
+`WatchLink` stores every payload it accepts, because the complication renders
+in its own process minutes or hours later with no chance to ask anybody for
+anything.
+
+## What is still unverified
+
+The Swift compiles and the phone half is in the built app: the channel name is
+in `Runner.debug.dylib` and the Dart side has tests. Nothing here has run on a
+watch, or on a watch simulator, because there is no target to build yet.

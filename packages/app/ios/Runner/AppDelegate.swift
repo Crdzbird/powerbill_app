@@ -49,5 +49,8 @@ import Flutter
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "LiveActivityBridge") {
       LiveActivityBridge.register(with: registrar)
     }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "WatchBridge") {
+      WatchBridge.register(with: registrar)
+    }
   }
 }

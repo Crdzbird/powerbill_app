@@ -1,4 +1,5 @@
 import 'package:decimal/decimal.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:local_home_widget/local_home_widget.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
@@ -37,6 +38,8 @@ WidgetPayload build(List<String> amounts) => WidgetPayloadBuilder.build(
 );
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   group('building a day', () {
     test('keeps the exact amount as a string', () {
       final payload = build(['0.206690', '0.10']);
@@ -295,6 +298,42 @@ void main() {
       )!;
 
       expect(restored.hasTomorrow, isFalse);
+    });
+  });
+
+  group('the second sink', () {
+    const plugin = MethodChannel('home_widget');
+
+    setUp(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(plugin, (_) async => true);
+    });
+
+    tearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(plugin, null);
+    });
+
+    test('is handed the same string the widget stores', () async {
+      // A watch cannot read the App Group, so it is sent the payload instead.
+      // Encoding it a second time would be a second place for the two to
+      // drift, so it is the same string or the test fails.
+      String? seen;
+      final publisher = HomeWidgetPublisher(
+        iOSAppGroupId: 'group.test',
+        onPublished: (payload) async => seen = payload,
+      );
+      final payload = build(['0.10']);
+
+      await publisher.publish(payload);
+
+      expect(seen, payload.encode());
+    });
+
+    test('is optional, and absent by default', () {
+      const publisher = HomeWidgetPublisher(iOSAppGroupId: 'group.test');
+
+      expect(publisher.onPublished, isNull);
     });
   });
 }

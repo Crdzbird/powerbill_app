@@ -12,6 +12,7 @@
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
 		1D1635E4320B9EDDBF8D8DB1 /* PowerbillWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57DEAE723626CBF364F0E061 /* PowerbillWidget.swift */; };
 		2A76D11AEB151232332D3ECA /* LiveActivityBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9C012ACF34E198E8A6D4BA5 /* LiveActivityBridge.swift */; };
+		A75814D33676A5582B76CEA9 /* WatchBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2F3945BEB6EE84AB568E876 /* WatchBridge.swift */; };
 		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
 		36CB1D0466E23B32EA62F484 /* DayBanding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C4B7E1DC38F412DAAF8A448 /* DayBanding.swift */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
@@ -145,6 +146,7 @@
 		F2F07D75AAFE9C7F6687DBC2 /* Pods-Runner.release-staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release-staging.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release-staging.xcconfig"; sourceTree = "<group>"; };
 		F6454B0605B413790DF61030 /* Pods_Runner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		F9C012ACF34E198E8A6D4BA5 /* LiveActivityBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveActivityBridge.swift; sourceTree = "<group>"; };
+		B2F3945BEB6EE84AB568E876 /* WatchBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchBridge.swift; sourceTree = "<group>"; };
 		FC6EF6B12DBA23B00012EFE6 /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
 		FC6EF6B62DBA25D30012EFE6 /* OneSignalNotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OneSignalNotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		FEE1054386AEA0409D77E774 /* PowerbillWidget.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = PowerbillWidget.entitlements; sourceTree = "<group>"; };
@@ -214,6 +216,15 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		092F785130F95D4567887437 /* Watch */ = {
+			isa = PBXGroup;
+			children = (
+				B2F3945BEB6EE84AB568E876 /* WatchBridge.swift */,
+			);
+			name = Watch;
+			path = Watch;
+			sourceTree = "<group>";
+		};
 		003189C91AEA5607939419D0 /* Attest */ = {
 			isa = PBXGroup;
 			children = (
@@ -341,6 +352,7 @@
 				C48A5316F96622306D1CC3EB /* PrivacyInfo.xcprivacy */,
 				003189C91AEA5607939419D0 /* Attest */,
 				59B1735246E3CF68954B4199 /* LiveActivity */,
+				092F785130F95D4567887437 /* Watch */,
 			);
 			path = Runner;
 			sourceTree = "<group>";
@@ -689,6 +701,7 @@
 				E53EBD65A67A35FC2D7539D6 /* AppAttestBridge.swift in Sources */,
 				C5E19D140DA71F511F2E8FC6 /* Keychain.swift in Sources */,
 				2A76D11AEB151232332D3ECA /* LiveActivityBridge.swift in Sources */,
+				A75814D33676A5582B76CEA9 /* WatchBridge.swift in Sources */,
 				A0BBEBE12837AD6C852BE650 /* CheapestWindowAttributes.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

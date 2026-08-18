@@ -1,4 +1,5 @@
 import 'package:app/background/price_alert_gate.dart';
+import 'package:app/background/watch_link.dart';
 import 'package:app/models/price_series.dart';
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/dashboard/view/dashboard_view.dart';
@@ -29,8 +30,12 @@ class DashboardScreen extends StatelessWidget {
           bpContext.read<PowerbillRepository>(),
           // The dashboard is where the day is loaded, so it is where the
           // home-screen widget gets told about it.
-          widgetPublisher: const HomeWidgetPublisher(
+          widgetPublisher: HomeWidgetPublisher(
             iOSAppGroupId: powerbillAppGroupId,
+            // The same day, on to a paired watch. It cannot read the App
+            // Group: a watch app is a separate installation on separate
+            // hardware, so the phone has to send it.
+            onPublished: const WatchLink().publish,
           ),
           localizations: l10n,
         )..fetchPowerbills();

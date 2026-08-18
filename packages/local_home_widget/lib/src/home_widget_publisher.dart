@@ -30,6 +30,7 @@ final class HomeWidgetPublisher implements WidgetPublisher {
     required this.iOSAppGroupId,
     this.androidProvider = defaultAndroidProvider,
     this.iOSWidgetName = defaultIOSWidgetName,
+    this.onPublished,
   });
 
   /// The key the payload is stored under. Both platforms read this name.
@@ -56,14 +57,26 @@ final class HomeWidgetPublisher implements WidgetPublisher {
   /// The iOS widget kind to reload after writing.
   final String iOSWidgetName;
 
+  /// Handed the encoded payload after every successful publish.
+  ///
+  /// A hook rather than a dependency, so this package stays free of anything
+  /// that is not a home-screen widget. Failures are the caller's to swallow:
+  /// nothing about a second sink is worth taking a screen down for.
+  final Future<void> Function(String payload)? onPublished;
+
   @override
   Future<void> publish(WidgetPayload payload) async {
+    final encoded = payload.encode();
     await HomeWidget.setAppGroupId(iOSAppGroupId);
-    await HomeWidget.saveWidgetData<String>(payloadKey, payload.encode());
+    await HomeWidget.saveWidgetData<String>(payloadKey, encoded);
     await HomeWidget.updateWidget(
       qualifiedAndroidName: androidProvider,
       iOSName: iOSWidgetName,
     );
+    // The same string, to anything else that cannot read the App Group. A
+    // watch is a separate installation on separate hardware, so it has to be
+    // sent rather than shared.
+    await onPublished?.call(encoded);
   }
 
   @override

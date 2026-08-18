@@ -1,6 +1,5 @@
 import 'package:app/background/price_alert_gate.dart';
 import 'package:app/background/watch_link.dart';
-import 'package:app/models/price_series.dart';
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/dashboard/view/dashboard_view.dart';
 import 'package:app/presentation/settings/cubit/series/price_series_cubit.dart';
@@ -43,12 +42,12 @@ class DashboardScreen extends StatelessWidget {
       // Inside the provider, so it hears the day this screen loads, and around
       // the view rather than in it, so a rebuild of the dashboard is not a
       // reason to go back to the OS.
-      child: BlocListener<PriceSeriesCubit, PriceSeries>(
-        // Choosing the other series has to fetch it. Every read is filtered by
-        // source now, so without this the screen would sit on a day it can no
-        // longer see and show nothing at all.
+      child: BlocListener<PriceSeriesCubit, PriceSeriesState>(
+        // Choosing the other series has to fetch it, and `refresh` is what
+        // makes it happen: the plain call is a no-op while the same tariff day
+        // is on screen, and the day has not changed. Only the prices have.
         listener: (lContext, _) =>
-            lContext.read<PowerbillCubit>().fetchPowerbills(),
+            lContext.read<PowerbillCubit>().fetchPowerbills(refresh: true),
         child: const PriceAlertGate(child: DashboardView()),
       ),
     );

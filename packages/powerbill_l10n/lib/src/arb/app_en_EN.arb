@@ -886,5 +886,25 @@
       "to": {"type": "String"},
       "cost": {"type": "String"}
     }
+  },
+  "alertTomorrowTitle": "Tomorrow's prices are in",
+  "@alertTomorrowTitle": {
+    "description": "Notification title when tomorrow's prices are published"
+  },
+  "alertTomorrowBody": "Cheapest tomorrow: {from} to {to}",
+  "@alertTomorrowBody": {
+    "description": "Notification body naming tomorrow's cheapest hour",
+    "placeholders": {
+      "from": {"type": "String"},
+      "to": {"type": "String"}
+    }
+  },
+  "alertTomorrowSwitch": "Tomorrow's cheapest hour",
+  "@alertTomorrowSwitch": {
+    "description": "Label of the switch turning the tomorrow announcement on"
+  },
+  "alertTomorrowHint": "Told the evening the day ahead is published",
+  "@alertTomorrowHint": {
+    "description": "Explains when the tomorrow announcement arrives"
   }
 }

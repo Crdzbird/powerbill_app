@@ -1045,6 +1045,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: de $from a $to, unos $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Ya están los precios de mañana';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'Lo más barato mañana: de $from a $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'La hora más barata de mañana';
+
+  @override
+  String get alertTomorrowHint => 'Te avisamos la tarde en que se publica';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -2088,6 +2102,20 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: de $from a $to, unos $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Ya están los precios de mañana';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'Lo más barato mañana: de $from a $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'La hora más barata de mañana';
+
+  @override
+  String get alertTomorrowHint => 'Te avisamos la tarde en que se publica';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -3131,4 +3159,18 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: de $from a $to, unos $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Ya están los precios de mañana';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'Lo más barato mañana: de $from a $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'La hora más barata de mañana';
+
+  @override
+  String get alertTomorrowHint => 'Te avisamos la tarde en que se publica';
 }

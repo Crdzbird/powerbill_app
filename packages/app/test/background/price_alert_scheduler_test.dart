@@ -1,5 +1,6 @@
 import 'package:app/background/price_alert_booking.dart';
 import 'package:app/background/price_alert_scheduler.dart';
+import 'package:app/background/price_alert_threshold.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';

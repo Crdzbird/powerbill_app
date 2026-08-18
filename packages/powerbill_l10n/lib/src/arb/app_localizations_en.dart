@@ -1039,6 +1039,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: $from to $to, about $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Tomorrow\'s prices are in';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'Cheapest tomorrow: $from to $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'Tomorrow\'s cheapest hour';
+
+  @override
+  String get alertTomorrowHint => 'Told the evening the day ahead is published';
 }
 
 /// The translations for English (`en_EN`).
@@ -2076,6 +2090,20 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: $from to $to, about $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Tomorrow\'s prices are in';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'Cheapest tomorrow: $from to $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'Tomorrow\'s cheapest hour';
+
+  @override
+  String get alertTomorrowHint => 'Told the evening the day ahead is published';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -3113,4 +3141,18 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: $from to $to, about $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Tomorrow\'s prices are in';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'Cheapest tomorrow: $from to $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'Tomorrow\'s cheapest hour';
+
+  @override
+  String get alertTomorrowHint => 'Told the evening the day ahead is published';
 }

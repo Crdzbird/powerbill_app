@@ -1042,6 +1042,21 @@ class AppLocalizationsEu extends AppLocalizations {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: ${from}etatik ${to}etara, $cost EUR inguru';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Biharko prezioak hemen daude';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'Bihar merkeena: ${from}etatik ${to}etara';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'Biharko ordurik merkeena';
+
+  @override
+  String get alertTomorrowHint =>
+      'Argitaratzen den arratsaldean jakinaraziko dizugu';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -2082,4 +2097,19 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: ${from}etatik ${to}etara, $cost EUR inguru';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Biharko prezioak hemen daude';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'Bihar merkeena: ${from}etatik ${to}etara';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'Biharko ordurik merkeena';
+
+  @override
+  String get alertTomorrowHint =>
+      'Argitaratzen den arratsaldean jakinaraziko dizugu';
 }

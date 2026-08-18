@@ -1034,6 +1034,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: من $from إلى $to، حوالي $cost يورو';
   }
+
+  @override
+  String get alertTomorrowTitle => 'أسعار الغد متاحة الآن';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'الأرخص غدًا: من $from إلى $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'أرخص ساعة غدًا';
+
+  @override
+  String get alertTomorrowHint => 'مساء يوم نشر الأسعار';
 }
 
 /// The translations for Arabic, as used in Saudi Arabia (`ar_SA`).
@@ -2066,4 +2080,18 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: من $from إلى $to، حوالي $cost يورو';
   }
+
+  @override
+  String get alertTomorrowTitle => 'أسعار الغد متاحة الآن';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'الأرخص غدًا: من $from إلى $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'أرخص ساعة غدًا';
+
+  @override
+  String get alertTomorrowHint => 'مساء يوم نشر الأسعار';
 }

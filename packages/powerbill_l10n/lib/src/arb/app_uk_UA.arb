@@ -569,5 +569,9 @@
   "generationCarbon": "{grams} на кВт-год",
   "generationDaily": "За весь день. Погодинні дані не публікуються.",
   "sharePlan": "Поділитися планом",
-  "sharePlanBody": "{appliance}: з {from} до {to}, близько {cost} EUR"
+  "sharePlanBody": "{appliance}: з {from} до {to}, близько {cost} EUR",
+  "alertTomorrowTitle": "Ціни на завтра з'явилися",
+  "alertTomorrowBody": "Завтра найдешевше: з {from} до {to}",
+  "alertTomorrowSwitch": "Найдешевша година завтра",
+  "alertTomorrowHint": "Увечері в день публікації"
 }

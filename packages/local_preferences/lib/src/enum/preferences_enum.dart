@@ -86,7 +86,13 @@ enum PreferencesEnum {
   ///
   /// Absent means the peninsular one, which is what the server calls default
   /// and what all but two Spanish cities are on.
-  priceSeries('priceSeries');
+  priceSeries('priceSeries'),
+
+  /// Whether to be told tomorrow's cheapest hour the evening it is published.
+  ///
+  /// Separate from the four day-of alerts, and booked under an id outside
+  /// theirs, because it is about a day the scheduler is not planning.
+  alertTomorrow('alertTomorrow');
 
   const PreferencesEnum(this.cachedName);
 

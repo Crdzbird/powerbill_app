@@ -1933,6 +1933,30 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'{appliance}: {from} to {to}, about {cost} EUR'**
   String sharePlanBody(String appliance, String from, String to, String cost);
+
+  /// Notification title when tomorrow's prices are published
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Tomorrow\'s prices are in'**
+  String get alertTomorrowTitle;
+
+  /// Notification body naming tomorrow's cheapest hour
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Cheapest tomorrow: {from} to {to}'**
+  String alertTomorrowBody(String from, String to);
+
+  /// Label of the switch turning the tomorrow announcement on
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Tomorrow\'s cheapest hour'**
+  String get alertTomorrowSwitch;
+
+  /// Explains when the tomorrow announcement arrives
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Told the evening the day ahead is published'**
+  String get alertTomorrowHint;
 }
 
 class _AppLocalizationsDelegate

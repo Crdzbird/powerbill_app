@@ -628,5 +628,9 @@
   "generationCarbon": "{grams} pe kWh",
   "generationDaily": "Pentru toată ziua. Datele orare nu sunt publicate.",
   "sharePlan": "Distribuie planul",
-  "sharePlanBody": "{appliance}: de la {from} la {to}, circa {cost} EUR"
+  "sharePlanBody": "{appliance}: de la {from} la {to}, circa {cost} EUR",
+  "alertTomorrowTitle": "Prețurile de mâine au apărut",
+  "alertTomorrowBody": "Cel mai ieftin mâine: de la {from} la {to}",
+  "alertTomorrowSwitch": "Cea mai ieftină oră de mâine",
+  "alertTomorrowHint": "În seara în care sunt publicate"
 }

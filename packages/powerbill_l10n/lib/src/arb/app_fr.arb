@@ -628,5 +628,9 @@
   "generationCarbon": "{grams} par kWh",
   "generationDaily": "Pour la journée entière. Les valeurs horaires ne sont pas publiées.",
   "sharePlan": "Partager le plan",
-  "sharePlanBody": "{appliance} : de {from} à {to}, environ {cost} EUR"
+  "sharePlanBody": "{appliance} : de {from} à {to}, environ {cost} EUR",
+  "alertTomorrowTitle": "Les prix de demain sont là",
+  "alertTomorrowBody": "Le moins cher demain : de {from} à {to}",
+  "alertTomorrowSwitch": "L'heure la moins chère demain",
+  "alertTomorrowHint": "Le soir de la publication"
 }

@@ -569,5 +569,9 @@
   "generationCarbon": "{grams} на кВтч",
   "generationDaily": "За весь день. Почасовые данные не публикуются.",
   "sharePlan": "Поделиться планом",
-  "sharePlanBody": "{appliance}: с {from} до {to}, около {cost} EUR"
+  "sharePlanBody": "{appliance}: с {from} до {to}, около {cost} EUR",
+  "alertTomorrowTitle": "Цены на завтра появились",
+  "alertTomorrowBody": "Завтра дешевле всего: с {from} до {to}",
+  "alertTomorrowSwitch": "Самый дешёвый час завтра",
+  "alertTomorrowHint": "Вечером в день публикации"
 }

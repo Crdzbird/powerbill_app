@@ -1,3 +1,4 @@
+import 'package:app/background/price_alert_scheduler.dart';
 import 'package:app/models/extensions/price_extension.dart';
 import 'package:decimal/decimal.dart';
 import 'package:local_preferences/local_preferences.dart';
@@ -46,4 +47,14 @@ extension PriceAlertThreshold on PreferencesDataSource {
   }
 
   static String get _key => PreferencesEnum.alertThresholdPrice.cachedName;
+}
+
+/// Reaching the chosen price from the scheduler, which owns the preferences.
+extension SchedulerThreshold on PriceAlertScheduler {
+  /// The price to watch for, and the figure the threshold row edits.
+  Decimal get threshold => preferences.alertThreshold;
+
+  /// Records a new figure. Does not reschedule.
+  Future<void> setThreshold(Decimal value) =>
+      preferences.setAlertThreshold(value);
 }

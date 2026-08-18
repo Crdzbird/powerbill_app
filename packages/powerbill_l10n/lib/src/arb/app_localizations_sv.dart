@@ -1040,6 +1040,20 @@ class AppLocalizationsSv extends AppLocalizations {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: $from till $to, cirka $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Morgondagens priser är här';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'Billigast i morgon: $from till $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'Billigaste timmen i morgon';
+
+  @override
+  String get alertTomorrowHint => 'Kvällen då de publiceras';
 }
 
 /// The translations for Swedish, as used in Sweden (`sv_SE`).
@@ -2078,4 +2092,18 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: $from till $to, cirka $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Morgondagens priser är här';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'Billigast i morgon: $from till $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'Billigaste timmen i morgon';
+
+  @override
+  String get alertTomorrowHint => 'Kvällen då de publiceras';
 }

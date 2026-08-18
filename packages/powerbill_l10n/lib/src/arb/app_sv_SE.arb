@@ -628,5 +628,9 @@
   "generationCarbon": "{grams} per kWh",
   "generationDaily": "För hela dagen. Timvärden publiceras inte.",
   "sharePlan": "Dela planen",
-  "sharePlanBody": "{appliance}: {from} till {to}, cirka {cost} EUR"
+  "sharePlanBody": "{appliance}: {from} till {to}, cirka {cost} EUR",
+  "alertTomorrowTitle": "Morgondagens priser är här",
+  "alertTomorrowBody": "Billigast i morgon: {from} till {to}",
+  "alertTomorrowSwitch": "Billigaste timmen i morgon",
+  "alertTomorrowHint": "Kvällen då de publiceras"
 }

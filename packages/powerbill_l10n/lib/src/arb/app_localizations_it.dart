@@ -1046,6 +1046,20 @@ class AppLocalizationsIt extends AppLocalizations {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: dalle $from alle $to, circa $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'I prezzi di domani sono arrivati';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'Domani il più economico: dalle $from alle $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'L\'ora più economica di domani';
+
+  @override
+  String get alertTomorrowHint => 'La sera in cui vengono pubblicati';
 }
 
 /// The translations for Italian, as used in Italy (`it_IT`).
@@ -2090,4 +2104,18 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: dalle $from alle $to, circa $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'I prezzi di domani sono arrivati';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'Domani il più economico: dalle $from alle $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'L\'ora più economica di domani';
+
+  @override
+  String get alertTomorrowHint => 'La sera in cui vengono pubblicati';
 }

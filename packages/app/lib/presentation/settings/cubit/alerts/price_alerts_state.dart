@@ -8,7 +8,11 @@ import 'package:local_powerbill/local_powerbill.dart';
 /// and the price means nothing without the switch above it. Two cubits would
 /// have meant two rebuilds for one tap.
 final class PriceAlertsState extends Equatable {
-  const PriceAlertsState({required this.switches, required this.threshold});
+  const PriceAlertsState({
+    required this.switches,
+    required this.threshold,
+    this.tomorrow = false,
+  });
 
   /// Which alerts have been asked for.
   final Map<PriceAlertKind, bool> switches;
@@ -19,6 +23,12 @@ final class PriceAlertsState extends Equatable {
   /// does not lose the figure somebody chose.
   final Decimal threshold;
 
+  /// Whether tomorrow's prices landing is announced.
+  ///
+  /// Not a [PriceAlertKind]: it is about a day the scheduler is not planning,
+  /// and it is shown when the prices arrive rather than booked for a moment.
+  final bool tomorrow;
+
   /// Whether [kind] is on. Off unless asked for.
   bool isOn(PriceAlertKind kind) => switches[kind] ?? false;
 
@@ -27,12 +37,23 @@ final class PriceAlertsState extends Equatable {
       PriceAlertsState(
         switches: {...switches, kind: enabled},
         threshold: threshold,
+        tomorrow: tomorrow,
       );
 
+  /// A copy with the tomorrow announcement set to [enabled].
+  PriceAlertsState withTomorrow({required bool enabled}) => PriceAlertsState(
+    switches: switches,
+    threshold: threshold,
+    tomorrow: enabled,
+  );
+
   /// A copy watching for [price] instead.
-  PriceAlertsState withThreshold(Decimal price) =>
-      PriceAlertsState(switches: switches, threshold: price);
+  PriceAlertsState withThreshold(Decimal price) => PriceAlertsState(
+    switches: switches,
+    threshold: price,
+    tomorrow: tomorrow,
+  );
 
   @override
-  List<Object?> get props => [switches, threshold];
+  List<Object?> get props => [switches, threshold, tomorrow];
 }

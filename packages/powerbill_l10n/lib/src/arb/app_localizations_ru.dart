@@ -1036,6 +1036,20 @@ class AppLocalizationsRu extends AppLocalizations {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: с $from до $to, около $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Цены на завтра появились';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'Завтра дешевле всего: с $from до $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'Самый дешёвый час завтра';
+
+  @override
+  String get alertTomorrowHint => 'Вечером в день публикации';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -2070,4 +2084,18 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: с $from до $to, около $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Цены на завтра появились';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'Завтра дешевле всего: с $from до $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'Самый дешёвый час завтра';
+
+  @override
+  String get alertTomorrowHint => 'Вечером в день публикации';
 }

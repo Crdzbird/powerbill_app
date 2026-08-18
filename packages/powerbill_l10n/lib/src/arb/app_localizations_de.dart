@@ -1042,6 +1042,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: $from bis $to, etwa $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Die Preise für morgen sind da';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'Morgen am günstigsten: $from bis $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'Die günstigste Stunde morgen';
+
+  @override
+  String get alertTomorrowHint => 'Am Abend der Veröffentlichung';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -2082,4 +2096,18 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: $from bis $to, etwa $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Die Preise für morgen sind da';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'Morgen am günstigsten: $from bis $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'Die günstigste Stunde morgen';
+
+  @override
+  String get alertTomorrowHint => 'Am Abend der Veröffentlichung';
 }

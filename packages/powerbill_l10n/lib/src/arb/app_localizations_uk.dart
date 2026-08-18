@@ -1035,6 +1035,20 @@ class AppLocalizationsUk extends AppLocalizations {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: з $from до $to, близько $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Ціни на завтра з\'явилися';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'Завтра найдешевше: з $from до $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'Найдешевша година завтра';
+
+  @override
+  String get alertTomorrowHint => 'Увечері в день публікації';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -2068,4 +2082,18 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: з $from до $to, близько $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Ціни на завтра з\'явилися';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'Завтра найдешевше: з $from до $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'Найдешевша година завтра';
+
+  @override
+  String get alertTomorrowHint => 'Увечері в день публікації';
 }

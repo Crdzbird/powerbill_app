@@ -1038,6 +1038,20 @@ class AppLocalizationsPl extends AppLocalizations {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: od $from do $to, około $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Ceny na jutro są już znane';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'Najtaniej jutro: od $from do $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'Najtańsza godzina jutro';
+
+  @override
+  String get alertTomorrowHint => 'Wieczorem w dniu publikacji';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -2074,4 +2088,18 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: od $from do $to, około $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Ceny na jutro są już znane';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'Najtaniej jutro: od $from do $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'Najtańsza godzina jutro';
+
+  @override
+  String get alertTomorrowHint => 'Wieczorem w dniu publikacji';
 }

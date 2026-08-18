@@ -1,4 +1,6 @@
 import 'package:app/background/price_alert_scheduler.dart';
+import 'package:app/background/price_alert_threshold.dart';
+import 'package:app/background/tomorrow_alert.dart';
 import 'package:app/presentation/settings/cubit/alerts/price_alerts_state.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/foundation.dart';
@@ -13,21 +15,24 @@ import 'package:powerbill_repository/powerbill_repository.dart';
 /// screen, they share a scheduler, and changing any of them has the same
 /// consequence, which is that the day's bookings have to be redone.
 final class PriceAlertsCubit extends Cubit<PriceAlertsState> {
-  PriceAlertsCubit(this._scheduler, this._repository)
+  PriceAlertsCubit(this.scheduler, this.repository)
     : super(
         PriceAlertsState(
           switches: {
             for (final kind in PriceAlertKind.values)
-              kind: _scheduler.isOn(kind),
+              kind: scheduler.isOn(kind),
           },
-          threshold: _scheduler.threshold,
+          threshold: scheduler.threshold,
+          tomorrow: scheduler.tomorrow.isOn,
         ),
       );
 
-  final PriceAlertScheduler _scheduler;
+  /// Reachable by the tomorrow half in `tomorrow_alerts.dart`. Private would
+  /// mean a longer file or a second cubit over the same two objects.
+  final PriceAlertScheduler scheduler;
 
   /// Where the day comes from when something changes.
-  final PowerbillRepository _repository;
+  final PowerbillRepository repository;
 
   /// Turns [kind] on or off and rebooks the day.
   ///
@@ -36,21 +41,20 @@ final class PriceAlertsCubit extends Cubit<PriceAlertsState> {
   /// on the cheapest-hour alert at nine in the morning should get it at two,
   /// not tomorrow.
   ///
-  /// The prices are read from the cache rather than taken from the dashboard's
+  /// The prices are read from the cache rather than from the dashboard's
   /// cubit. That cubit belongs to the dashboard *route*, and Settings is
-  /// pushed over it, so reading it from here threw `ProviderNotFoundException`
-  /// on every tap and the switch had never once booked anything. The cache is
-  /// the same day it holds, is reachable from any route, and costs a local
-  /// read.
+  /// pushed over it, so reading it here threw `ProviderNotFoundException` on
+  /// every tap and the switch had never once booked anything. The cache holds
+  /// the same day and is reachable from any route.
   Future<void> change(
     PriceAlertKind kind, {
     required bool enabled,
     required AppLocalizations l10n,
   }) async {
     if (state.isOn(kind) == enabled) return;
-    await _scheduler.setOn(kind, enabled: enabled);
+    await scheduler.setOn(kind, enabled: enabled);
     emit(state.withSwitch(kind, enabled: enabled));
-    await _scheduler.reschedule(prices: await _today(), l10n: l10n);
+    await scheduler.reschedule(prices: await _today(), l10n: l10n);
   }
 
   /// Moves the price the threshold alert watches for, and rebooks the day.
@@ -62,28 +66,35 @@ final class PriceAlertsCubit extends Cubit<PriceAlertsState> {
     Decimal price, {
     required AppLocalizations l10n,
   }) async {
-    await _scheduler.setThreshold(price);
-    if (_scheduler.threshold == state.threshold) return;
-    emit(state.withThreshold(_scheduler.threshold));
-    await _scheduler.reschedule(prices: await _today(), l10n: l10n);
+    await scheduler.setThreshold(price);
+    if (scheduler.threshold == state.threshold) return;
+    emit(state.withThreshold(scheduler.threshold));
+    await scheduler.reschedule(prices: await _today(), l10n: l10n);
+  }
+
+  /// Turns the tomorrow announcement on or off. Nothing is rebooked: it is
+  /// shown when the prices arrive rather than scheduled for a moment.
+  Future<void> changeTomorrow({required bool enabled}) async {
+    if (state.tomorrow == enabled) return;
+    await scheduler.tomorrow.setOn(enabled: enabled);
+    emit(state.withTomorrow(enabled: enabled));
   }
 
   /// Books a day that has just landed, for whichever switches are on.
   ///
-  /// The switches themselves do not change, so nothing is emitted. This is the
-  /// other half of [change]: a switch turned on in the evening books nothing,
-  /// because every moment worth announcing is already past, and only the next
-  /// day arriving can put that right.
+  /// The switches do not change, so nothing is emitted. The other half of
+  /// [change]: a switch turned on in the evening books nothing, because every
+  /// moment worth announcing is past, and only the next day can put it right.
   @awaitNotRequired
   Future<void> rebook({
     required List<PowerbillEntity> prices,
     required AppLocalizations l10n,
-  }) => _scheduler.reschedule(prices: prices, l10n: l10n);
+  }) => scheduler.reschedule(prices: prices, l10n: l10n);
 
   /// The current tariff day, from the cache only.
   ///
   /// Never the network. An empty answer is safe now that the scheduler leaves
   /// every booking alone when it is handed no prices.
   Future<List<PowerbillEntity>> _today() async =>
-      _repository.getPowerbillByDate(await _repository.currentTariffDay());
+      repository.getPowerbillByDate(await repository.currentTariffDay());
 }

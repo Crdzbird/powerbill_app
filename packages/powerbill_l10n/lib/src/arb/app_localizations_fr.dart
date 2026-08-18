@@ -1042,6 +1042,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance : de $from à $to, environ $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Les prix de demain sont là';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'Le moins cher demain : de $from à $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'L\'heure la moins chère demain';
+
+  @override
+  String get alertTomorrowHint => 'Le soir de la publication';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -2082,4 +2096,18 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance : de $from à $to, environ $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Les prix de demain sont là';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'Le moins cher demain : de $from à $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'L\'heure la moins chère demain';
+
+  @override
+  String get alertTomorrowHint => 'Le soir de la publication';
 }

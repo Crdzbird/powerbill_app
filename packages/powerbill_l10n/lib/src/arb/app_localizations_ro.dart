@@ -1041,6 +1041,20 @@ class AppLocalizationsRo extends AppLocalizations {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: de la $from la $to, circa $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Prețurile de mâine au apărut';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'Cel mai ieftin mâine: de la $from la $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'Cea mai ieftină oră de mâine';
+
+  @override
+  String get alertTomorrowHint => 'În seara în care sunt publicate';
 }
 
 /// The translations for Romanian Moldavian Moldovan, as used in Romania (`ro_RO`).
@@ -2080,4 +2094,18 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: de la $from la $to, circa $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Prețurile de mâine au apărut';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'Cel mai ieftin mâine: de la $from la $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'Cea mai ieftină oră de mâine';
+
+  @override
+  String get alertTomorrowHint => 'În seara în care sunt publicate';
 }

@@ -1,8 +1,11 @@
 import 'dart:async';
 
 import 'package:app/background/evening_prefetch.dart';
+import 'package:app/presentation/settings/cubit/alerts/price_alerts_cubit.dart';
+import 'package:app/presentation/settings/cubit/alerts/tomorrow_alerts.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 
 /// Gives [EveningPrefetch] a clock, for as long as the app is alive.
@@ -69,8 +72,17 @@ class _EveningPrefetchGateState extends State<EveningPrefetchGate>
   /// Runs the prefetch if it is due, then arms the next boundary.
   Future<void> _sweep() async {
     if (!mounted) return;
-    await EveningPrefetch(context.read<PowerbillRepository>()).run();
+    final fetched = await EveningPrefetch(
+      context.read<PowerbillRepository>(),
+    ).run();
     if (!mounted) return;
+
+    // Only when a day actually landed. This is the one moment the app knows
+    // something the reader cannot find out by opening it, because they would
+    // have to think to open it.
+    if (fetched) {
+      context.read<PriceAlertsCubit>().announceTomorrow(l10n: context.l10n);
+    }
 
     _timer?.cancel();
     final wait = EveningPrefetch.untilWindow(DateTime.now());

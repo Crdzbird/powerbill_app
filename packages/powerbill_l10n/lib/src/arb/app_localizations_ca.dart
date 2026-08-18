@@ -1040,6 +1040,20 @@ class AppLocalizationsCa extends AppLocalizations {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: de $from a $to, uns $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Ja hi ha els preus de demà';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'El més barat demà: de $from a $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'L\'hora més barata de demà';
+
+  @override
+  String get alertTomorrowHint => 'T\'avisem la tarda en què es publica';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -2078,6 +2092,20 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: de $from a $to, uns $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Ja hi ha els preus de demà';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'El més barat demà: de $from a $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'L\'hora més barata de demà';
+
+  @override
+  String get alertTomorrowHint => 'T\'avisem la tarda en què es publica';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -3119,4 +3147,18 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
   String sharePlanBody(String appliance, String from, String to, String cost) {
     return '$appliance: de $from a $to, uns $cost EUR';
   }
+
+  @override
+  String get alertTomorrowTitle => 'Ja hi ha els preus de demà';
+
+  @override
+  String alertTomorrowBody(String from, String to) {
+    return 'El més barat demà: de $from a $to';
+  }
+
+  @override
+  String get alertTomorrowSwitch => 'L\'hora més barata de demà';
+
+  @override
+  String get alertTomorrowHint => 'T\'avisem la tarda en què es publica';
 }

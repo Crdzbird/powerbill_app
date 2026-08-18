@@ -569,5 +569,9 @@
   "generationCarbon": "{grams} per kWh",
   "generationDaily": "Per a tot el dia. No es publiquen dades per hora.",
   "sharePlan": "Compartir el pla",
-  "sharePlanBody": "{appliance}: de {from} a {to}, uns {cost} EUR"
+  "sharePlanBody": "{appliance}: de {from} a {to}, uns {cost} EUR",
+  "alertTomorrowTitle": "Ja hi ha els preus de demà",
+  "alertTomorrowBody": "El més barat demà: de {from} a {to}",
+  "alertTomorrowSwitch": "L'hora més barata de demà",
+  "alertTomorrowHint": "T'avisem la tarda en què es publica"
 }

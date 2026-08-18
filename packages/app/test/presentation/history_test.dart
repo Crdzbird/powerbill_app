@@ -63,6 +63,48 @@ void main() {
       expect(state.monthlyAverage, Decimal.parse('0.20'));
     });
 
+    test('a month is not the one day the dashboard cached', () async {
+      // The fresh install. Launching caches the current tariff day and
+      // nothing else, and History used to read that as holding the whole
+      // month: one populated cell, and the month average, the cheapest day
+      // and the priciest day all being it. Every device Apple reviews on is
+      // this device.
+      //
+      // The seeded interval has to cover this instant, because the settled
+      // check resolves the tariff day from the row covering now rather than
+      // from the month being asked for. Seeded under an August date so the
+      // month under test is the one holding it.
+      harness = RepositoryHarness({
+        '/api/powerbills': (
+          200,
+          monthPayload({
+            '2026-08-01': '0.10',
+            '2026-08-02': '0.30',
+          }),
+        ),
+      });
+      // Dated August 2 by `intervalsFrom`'s own default, which is the month
+      // under test, and timed to cover this instant.
+      final now = DateTime.now();
+      await harness.seed(
+        intervalsFrom(
+          ['0.30'],
+          from: DateTime(now.year, now.month, now.day, now.hour),
+        ),
+      );
+
+      final cubit = HistoryCubit(harness.repository);
+      await cubit.loadMonth(year: 2026, month: 8, today: '2026-08-02');
+
+      final state = cubit.state as HistoryLoaded;
+      expect(
+        state.summaries,
+        hasLength(2),
+        reason: 'the month is what the server holds, not what launch cached',
+      );
+      expect(state.cheapestDay!.localDate, isNot(state.dearestDay!.localDate));
+    });
+
     test('asks for no range, because the API has none', () async {
       harness = RepositoryHarness({
         '/api/powerbills': (200, envelope(<dynamic>[])),

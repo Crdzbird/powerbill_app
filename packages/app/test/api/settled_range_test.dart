@@ -53,12 +53,21 @@ void main() {
     );
   });
 
-  test('the current month is read locally once today is in it', () async {
+  test('the month containing today is asked for, even holding today', () async {
+    // This test used to assert the opposite, and that is how the bug shipped:
+    // holding today was read as holding the month. A fresh install caches
+    // today at launch and nothing else, so on the first History open the
+    // month rendered as one day with the average, the cheapest and the
+    // priciest all being it.
+    //
     // `currentTariffDay` answers from the interval covering now, so seeding a
     // day that covers this instant is what makes today today.
     final now = DateTime.now().toUtc();
     final today = '${now.year}-${_two(now.month)}-${_two(now.day)}';
-    harness = RepositoryHarness();
+    final earlier = '${now.year}-${_two(now.month)}-01';
+    harness = RepositoryHarness({
+      '/api/powerbills': (200, envelope([_row(earlier, '0.30')])),
+    });
     await harness.seed(
       intervalsFrom(
         ['0.10', '0.20'],
@@ -68,16 +77,16 @@ void main() {
     );
 
     final (error, rows) = await harness.repository.fetchRange(
-      fromLocalDate: '${now.year}-${_two(now.month)}-01',
+      fromLocalDate: earlier,
       toLocalDate: '${now.year}-${_two(now.month)}-28',
     );
 
     expect(error, isNull);
-    expect(rows, isNotEmpty);
+    expect(harness.adapter.requested, isNotEmpty);
     expect(
-      harness.adapter.requested,
-      isEmpty,
-      reason: "today's rows are the newest the server has published",
+      rows!.map((row) => row.localDate),
+      contains(earlier),
+      reason: 'the day only the server had has to reach the screen',
     );
   });
 
@@ -110,3 +119,20 @@ void main() {
 }
 
 String _two(int value) => value.toString().padLeft(2, '0');
+
+/// One published hour, in the shape the API sends it.
+Map<String, Object?> _row(String localDate, String amount) {
+  final start = DateTime.utc(2026).toIso8601String();
+  return {
+    'id': 1,
+    'starts_at': start,
+    'ends_at': start,
+    'amount': amount,
+    'source': 'ree_pvpc',
+    'local_date': localDate,
+    'local_start_time': '10:00',
+    'local_end_time': '11:00',
+    'hour_label': '',
+    'cheapest': false,
+  };
+}

@@ -19,29 +19,35 @@ part of 'powerbill_repository.dart';
 ///
 ///   * a span that ended before today is **closed**. Nothing can be added to
 ///     it and nothing in it can move, so the cache is the whole truth;
-///   * a span containing today is settled up to today if today itself is
-///     cached. Anything earlier is closed by the rule above, and today's rows
-///     are the newest the server has published;
-///   * a span starting after today is never settled: tomorrow's prices are
-///     published during the evening and the cache cannot know whether that has
-///     happened yet.
+///   * every other span has to be asked for. A span containing today can still
+///     grow, and one starting after tomorrow depends on an evening
+///     publication the cache cannot know about.
 ///
 /// An empty cache is never settled, whatever the dates say. A closed month
 /// nobody has ever loaded has to be asked for once, even if the answer is
 /// likely to be nothing.
 ///
+/// ## What this used to get wrong
+///
+/// A span containing today was treated as settled whenever today itself was
+/// cached, on the reasoning that everything earlier was closed by the first
+/// rule. But closed means *immutable*, not *present*: a day nobody ever
+/// fetched is closed and absent at the same time. On a fresh install the
+/// dashboard caches today at launch, so the very first History open declared
+/// the whole month settled and rendered it from a cache holding one day, with
+/// the month average, the cheapest day and the priciest day all being that
+/// day. The server was never asked. Older installs hid it, because by then
+/// they had banked the month for other reasons.
+///
 /// Dates are `yyyy-MM-dd`, which sorts lexicographically, so these are string
 /// comparisons rather than parsed ones.
 bool isSettledRange({
-  required String fromLocalDate,
   required String toLocalDate,
   required String currentTariffDay,
   required List<PowerbillEntity> cached,
 }) {
   if (cached.isEmpty) return false;
-  if (toLocalDate.compareTo(currentTariffDay) < 0) return true;
-  if (fromLocalDate.compareTo(currentTariffDay) > 0) return false;
-  return cached.any((row) => row.localDate == currentTariffDay);
+  return toLocalDate.compareTo(currentTariffDay) < 0;
 }
 
 extension on PowerbillUsecase {
@@ -54,7 +60,15 @@ extension on PowerbillUsecase {
   /// day it is. Paying a request to find out that March is old would defeat
   /// the point of the whole file.
   Future<List<PowerbillEntity>?> _settledRows(String from, String to) async {
-    final cached = await _powerbillDao.getPowerbillsByDateRange(from, to);
+    // Filtered by the selected series, as both of `fetchRange`'s other reads
+    // are. Unfiltered, a cache holding the wholesale day could settle a span
+    // the user is browsing in PVPC, and the rows handed back would be a mix of
+    // the two.
+    final cached = await _powerbillDao.getPowerbillsByDateRange(
+      from,
+      to,
+      sourceCode: _code,
+    );
     if (cached.isEmpty) return null;
 
     // Two days of slack around the device's own date, which is enough for any
@@ -66,7 +80,6 @@ extension on PowerbillUsecase {
     if (to.compareTo(settledBefore.asLocalDate) < 0) return cached;
 
     return isSettledRange(
-          fromLocalDate: from,
           toLocalDate: to,
           currentTariffDay: await currentTariffDay(),
           cached: cached,

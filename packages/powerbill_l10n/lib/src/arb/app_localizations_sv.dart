@@ -829,6 +829,29 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get alertThresholdIncrease => 'Höj priset';
+
+  @override
+  String get applianceAdd => 'Lägg till';
+
+  @override
+  String get applianceNewTitle => 'Lägg till en apparat';
+
+  @override
+  String get applianceNameLabel => 'Namn';
+
+  @override
+  String get applianceWattsLabel => 'Watt';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return '$min till $max W';
+  }
+
+  @override
+  String get applianceRunLabel => 'Hur länge den går';
+
+  @override
+  String get applianceSave => 'Spara';
 }
 
 /// The translations for Swedish, as used in Sweden (`sv_SE`).
@@ -1656,4 +1679,27 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String get alertThresholdIncrease => 'Höj priset';
+
+  @override
+  String get applianceAdd => 'Lägg till';
+
+  @override
+  String get applianceNewTitle => 'Lägg till en apparat';
+
+  @override
+  String get applianceNameLabel => 'Namn';
+
+  @override
+  String get applianceWattsLabel => 'Watt';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return '$min till $max W';
+  }
+
+  @override
+  String get applianceRunLabel => 'Hur länge den går';
+
+  @override
+  String get applianceSave => 'Spara';
 }

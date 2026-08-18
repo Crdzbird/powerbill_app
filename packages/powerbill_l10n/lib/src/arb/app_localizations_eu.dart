@@ -830,6 +830,29 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get alertThresholdIncrease => 'Prezioa igo';
+
+  @override
+  String get applianceAdd => 'Gehitu';
+
+  @override
+  String get applianceNewTitle => 'Gehitu gailu bat';
+
+  @override
+  String get applianceNameLabel => 'Izena';
+
+  @override
+  String get applianceWattsLabel => 'Watt';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return '$min eta $max W artean';
+  }
+
+  @override
+  String get applianceRunLabel => 'Zenbat irauten duen';
+
+  @override
+  String get applianceSave => 'Gorde';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -1658,4 +1681,27 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get alertThresholdIncrease => 'Prezioa igo';
+
+  @override
+  String get applianceAdd => 'Gehitu';
+
+  @override
+  String get applianceNewTitle => 'Gehitu gailu bat';
+
+  @override
+  String get applianceNameLabel => 'Izena';
+
+  @override
+  String get applianceWattsLabel => 'Watt';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return '$min eta $max W artean';
+  }
+
+  @override
+  String get applianceRunLabel => 'Zenbat irauten duen';
+
+  @override
+  String get applianceSave => 'Gorde';
 }

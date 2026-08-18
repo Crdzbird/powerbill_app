@@ -10,7 +10,8 @@ enum KeyEnum {
   datePickerKey(Key('datePicker')),
   analyticsConsentKey(Key('analyticsConsent')),
   hapticCueKey(Key('hapticCue')),
-  addWidgetKey(Key('addWidget'));
+  addWidgetKey(Key('addWidget')),
+  applianceEditorKey(Key('applianceEditor'));
 
   const KeyEnum(this.key);
   final Key key;

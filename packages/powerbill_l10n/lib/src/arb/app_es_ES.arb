@@ -510,5 +510,12 @@
   "alertBelowThresholdTitle": "Por debajo de tu precio",
   "alertBelowThresholdBody": "El precio ha bajado hasta la cifra que fijaste.",
   "alertThresholdDecrease": "Bajar el precio",
-  "alertThresholdIncrease": "Subir el precio"
+  "alertThresholdIncrease": "Subir el precio",
+  "applianceAdd": "Añadir",
+  "applianceNewTitle": "Añadir un aparato",
+  "applianceNameLabel": "Nombre",
+  "applianceWattsLabel": "Vatios",
+  "applianceWattsRange": "De {min} a {max} W",
+  "applianceRunLabel": "Cuánto tarda",
+  "applianceSave": "Guardar"
 }

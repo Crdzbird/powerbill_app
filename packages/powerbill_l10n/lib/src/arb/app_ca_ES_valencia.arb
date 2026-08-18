@@ -510,5 +510,12 @@
   "alertBelowThresholdTitle": "Per sota del teu preu",
   "alertBelowThresholdBody": "El preu ha baixat fins a la xifra que vas fixar.",
   "alertThresholdDecrease": "Baixar el preu",
-  "alertThresholdIncrease": "Pujar el preu"
+  "alertThresholdIncrease": "Pujar el preu",
+  "applianceAdd": "Afegir",
+  "applianceNewTitle": "Afegir un aparell",
+  "applianceNameLabel": "Nom",
+  "applianceWattsLabel": "Watts",
+  "applianceWattsRange": "De {min} a {max} W",
+  "applianceRunLabel": "Quant triga",
+  "applianceSave": "Desar"
 }

@@ -1,5 +1,5 @@
 import 'package:app/models/extensions/price_extension.dart';
-import 'package:app/presentation/best_hours/models/appliance_preset.dart';
+import 'package:app/presentation/best_hours/models/appliance.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:decimal/decimal.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,14 +20,14 @@ String formatSpan(BuildContext context, Duration span) {
 class BestWindowCard extends StatelessWidget {
   const BestWindowCard({
     required this._window,
-    required this._preset,
+    required this._appliance,
     required this._saving,
     required this._showTomorrowBadge,
     super.key,
   });
 
   final PriceWindow _window;
-  final AppliancePreset _preset;
+  final Appliance _appliance;
   final Decimal? _saving;
   final bool _showTomorrowBadge;
 
@@ -100,7 +100,7 @@ class BestWindowCard extends StatelessWidget {
               children: [
                 Text(
                   context.l10n.estimatedCost(
-                    _window.costFor(_preset.watts).asPrice,
+                    _window.costFor(_appliance.watts).asPrice,
                   ),
                   style: context.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w700,
@@ -110,7 +110,7 @@ class BestWindowCard extends StatelessWidget {
               ],
             ),
             Text(
-              context.l10n.assumesPower('${_preset.watts}'),
+              context.l10n.assumesPower('${_appliance.watts}'),
               style: context.textTheme.labelSmall?.copyWith(
                 color: context.colorScheme.onPrimaryContainer.withValues(
                   alpha: 0.7,

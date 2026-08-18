@@ -1,6 +1,9 @@
+import 'package:app/presentation/best_hours/cubit/appliances/appliances_cubit.dart';
 import 'package:app/presentation/best_hours/cubit/best_hours_cubit.dart';
+import 'package:app/presentation/best_hours/models/appliance.dart';
 import 'package:app/presentation/best_hours/view/best_hours_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:local_preferences/local_preferences.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 
@@ -12,13 +15,32 @@ class BestHoursScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (bpContext) {
-        // Started, not awaited: `load` is `@awaitNotRequired` and the
-        // cubit emits its loading state at once.
-        return BestHoursCubit(bpContext.read<PowerbillRepository>())..load();
-      },
-      child: const BestHoursView(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (bpContext) {
+            // Started, not awaited: `load` is `@awaitNotRequired` and the
+            // cubit emits its loading state at once.
+            return BestHoursCubit(bpContext.read<PowerbillRepository>())
+              ..load();
+          },
+        ),
+        // Here rather than above the router: nothing else asks what a
+        // household owns, and this tab is a branch of a shell route, so its
+        // providers outlive every switch away from it.
+        BlocProvider(
+          create: (bpContext) =>
+              AppliancesCubit(bpContext.read<PreferencesDataSource>()),
+        ),
+      ],
+      // Deleting the appliance being planned for has to move the selection,
+      // or the screen goes on ranking a window for something that is no
+      // longer offered, with no chip selected to say so.
+      child: BlocListener<AppliancesCubit, List<Appliance>>(
+        listener: (lContext, custom) =>
+            lContext.read<BestHoursCubit>().dropIfMissing(custom),
+        child: const BestHoursView(),
+      ),
     );
   }
 }

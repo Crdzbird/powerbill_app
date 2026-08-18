@@ -2,6 +2,7 @@
 library;
 
 import 'package:app/presentation/best_hours/cubit/best_hours_cubit.dart';
+import 'package:app/presentation/best_hours/models/appliance.dart';
 import 'package:app/presentation/best_hours/models/appliance_preset.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -53,10 +54,10 @@ void main() {
       await cubit.load(now: dayStart);
       harness.adapter.requested.clear();
 
-      cubit.selectPreset(AppliancePreset.dishwasher); // 3 h
+      cubit.select(Appliance.of(AppliancePreset.dishwasher)); // 3 h
 
       final state = cubit.state as BestHoursLoaded;
-      expect(state.preset, AppliancePreset.dishwasher);
+      expect(state.appliance.preset, AppliancePreset.dishwasher);
       expect(state.best!.span, const Duration(hours: 3));
       // Purely local: nothing left the device to re-rank.
       expect(harness.adapter.requested, isEmpty);
@@ -207,7 +208,7 @@ void main() {
 
       final state = cubit.state as BestHoursLoaded;
       // 2 h at 0.20 EUR/kWh drawing 800 W = 1.6 kWh = 0.32 EUR.
-      expect(state.preset, AppliancePreset.washingMachine);
+      expect(state.appliance.preset, AppliancePreset.washingMachine);
       expect(state.bestCost, Decimal.parse('0.32'));
     });
 

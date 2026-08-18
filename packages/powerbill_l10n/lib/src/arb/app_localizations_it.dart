@@ -834,6 +834,29 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get alertThresholdIncrease => 'Alza il prezzo';
+
+  @override
+  String get applianceAdd => 'Aggiungi';
+
+  @override
+  String get applianceNewTitle => 'Aggiungi un elettrodomestico';
+
+  @override
+  String get applianceNameLabel => 'Nome';
+
+  @override
+  String get applianceWattsLabel => 'Watt';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return 'Da $min a $max W';
+  }
+
+  @override
+  String get applianceRunLabel => 'Quanto dura';
+
+  @override
+  String get applianceSave => 'Salva';
 }
 
 /// The translations for Italian, as used in Italy (`it_IT`).
@@ -1666,4 +1689,27 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
 
   @override
   String get alertThresholdIncrease => 'Alza il prezzo';
+
+  @override
+  String get applianceAdd => 'Aggiungi';
+
+  @override
+  String get applianceNewTitle => 'Aggiungi un elettrodomestico';
+
+  @override
+  String get applianceNameLabel => 'Nome';
+
+  @override
+  String get applianceWattsLabel => 'Watt';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return 'Da $min a $max W';
+  }
+
+  @override
+  String get applianceRunLabel => 'Quanto dura';
+
+  @override
+  String get applianceSave => 'Salva';
 }

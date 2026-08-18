@@ -510,5 +510,12 @@
   "alertBelowThresholdTitle": "Below your price",
   "alertBelowThresholdBody": "The price has dropped to the figure you set.",
   "alertThresholdDecrease": "Lower the price",
-  "alertThresholdIncrease": "Raise the price"
+  "alertThresholdIncrease": "Raise the price",
+  "applianceAdd": "Add",
+  "applianceNewTitle": "Add an appliance",
+  "applianceNameLabel": "Name",
+  "applianceWattsLabel": "Watts",
+  "applianceWattsRange": "{min} to {max} W",
+  "applianceRunLabel": "How long it runs",
+  "applianceSave": "Save"
 }

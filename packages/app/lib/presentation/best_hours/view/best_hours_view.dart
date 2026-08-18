@@ -1,6 +1,6 @@
 import 'package:app/models/extensions/price_extension.dart';
 import 'package:app/presentation/best_hours/cubit/best_hours_cubit.dart';
-import 'package:app/presentation/best_hours/models/appliance_preset.dart';
+import 'package:app/presentation/best_hours/models/appliance.dart';
 import 'package:app/presentation/best_hours/widgets/appliance_selector.dart';
 import 'package:app/presentation/best_hours/widgets/best_window_card.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
@@ -51,7 +51,7 @@ class _LoadedBody extends StatelessWidget {
 
     return RefreshIndicator.adaptive(
       onRefresh: () =>
-          context.read<BestHoursCubit>().load(preset: state.preset),
+          context.read<BestHoursCubit>().load(appliance: state.appliance),
       child: AdaptiveScrollView(
         slivers: [
           SliverToBoxAdapter(
@@ -67,8 +67,8 @@ class _LoadedBody extends StatelessWidget {
           ),
           SliverToBoxAdapter(
             child: ApplianceSelector(
-              selected: state.preset,
-              onSelected: context.read<BestHoursCubit>().selectPreset,
+              selected: state.appliance,
+              onSelected: context.read<BestHoursCubit>().select,
             ),
           ),
           const SliverToBoxAdapter(child: SizedBox(height: 16)),
@@ -80,7 +80,7 @@ class _LoadedBody extends StatelessWidget {
             SliverToBoxAdapter(
               child: BestWindowCard(
                 window: best,
-                preset: state.preset,
+                appliance: state.appliance,
                 saving: state.saving,
                 showTomorrowBadge:
                     state.spansTomorrow &&
@@ -103,7 +103,7 @@ class _LoadedBody extends StatelessWidget {
                 itemCount: state.alternatives.length,
                 itemBuilder: (listContext, index) => _AlternativeTile(
                   window: state.alternatives[index],
-                  preset: state.preset,
+                  appliance: state.appliance,
                 ),
               ),
             ],
@@ -116,10 +116,10 @@ class _LoadedBody extends StatelessWidget {
 }
 
 class _AlternativeTile extends StatelessWidget {
-  const _AlternativeTile({required this.window, required this.preset});
+  const _AlternativeTile({required this.window, required this.appliance});
 
   final PriceWindow window;
-  final AppliancePreset preset;
+  final Appliance appliance;
 
   @override
   Widget build(BuildContext context) {
@@ -141,7 +141,7 @@ class _AlternativeTile extends StatelessWidget {
         style: context.textTheme.labelMedium,
       ),
       trailing: Text(
-        context.l10n.estimatedCost(window.costFor(preset.watts).asPrice),
+        context.l10n.estimatedCost(window.costFor(appliance.watts).asPrice),
         style: context.textTheme.labelLarge?.copyWith(
           fontWeight: FontWeight.w700,
         ),

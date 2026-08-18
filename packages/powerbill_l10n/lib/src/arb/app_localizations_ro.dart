@@ -829,6 +829,29 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get alertThresholdIncrease => 'Crește prețul';
+
+  @override
+  String get applianceAdd => 'Adaugă';
+
+  @override
+  String get applianceNewTitle => 'Adaugă un aparat';
+
+  @override
+  String get applianceNameLabel => 'Nume';
+
+  @override
+  String get applianceWattsLabel => 'Wați';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return 'De la $min la $max W';
+  }
+
+  @override
+  String get applianceRunLabel => 'Cât durează';
+
+  @override
+  String get applianceSave => 'Salvează';
 }
 
 /// The translations for Romanian Moldavian Moldovan, as used in Romania (`ro_RO`).
@@ -1656,4 +1679,27 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String get alertThresholdIncrease => 'Crește prețul';
+
+  @override
+  String get applianceAdd => 'Adaugă';
+
+  @override
+  String get applianceNewTitle => 'Adaugă un aparat';
+
+  @override
+  String get applianceNameLabel => 'Nume';
+
+  @override
+  String get applianceWattsLabel => 'Wați';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return 'De la $min la $max W';
+  }
+
+  @override
+  String get applianceRunLabel => 'Cât durează';
+
+  @override
+  String get applianceSave => 'Salvează';
 }

@@ -57,7 +57,15 @@ enum PreferencesEnum {
   /// them exactly. Including tax because that is the number shown largest on
   /// the dashboard, so it is the one somebody has in mind when they choose a
   /// price to wait for.
-  alertThresholdPrice('alertThresholdPrice');
+  alertThresholdPrice('alertThresholdPrice'),
+
+  /// The appliances somebody added, one JSON object each.
+  ///
+  /// Here rather than in the drift database, which is documented as a cache
+  /// the next fetch refills and is dropped without ceremony when the schema
+  /// moves. These are not prices; they are the only thing in the app somebody
+  /// typed, and losing them to a cache eviction would be losing their work.
+  customAppliances('customAppliances');
 
   const PreferencesEnum(this.cachedName);
 

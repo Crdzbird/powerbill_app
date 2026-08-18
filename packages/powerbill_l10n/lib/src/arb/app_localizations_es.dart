@@ -833,6 +833,29 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get alertThresholdIncrease => 'Subir el precio';
+
+  @override
+  String get applianceAdd => 'Añadir';
+
+  @override
+  String get applianceNewTitle => 'Añadir un aparato';
+
+  @override
+  String get applianceNameLabel => 'Nombre';
+
+  @override
+  String get applianceWattsLabel => 'Vatios';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return 'De $min a $max W';
+  }
+
+  @override
+  String get applianceRunLabel => 'Cuánto tarda';
+
+  @override
+  String get applianceSave => 'Guardar';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -1664,6 +1687,29 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get alertThresholdIncrease => 'Subir el precio';
+
+  @override
+  String get applianceAdd => 'Añadir';
+
+  @override
+  String get applianceNewTitle => 'Añadir un aparato';
+
+  @override
+  String get applianceNameLabel => 'Nombre';
+
+  @override
+  String get applianceWattsLabel => 'Vatios';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return 'De $min a $max W';
+  }
+
+  @override
+  String get applianceRunLabel => 'Cuánto tarda';
+
+  @override
+  String get applianceSave => 'Guardar';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -2495,4 +2541,27 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get alertThresholdIncrease => 'Subir el precio';
+
+  @override
+  String get applianceAdd => 'Añadir';
+
+  @override
+  String get applianceNewTitle => 'Añadir un aparato';
+
+  @override
+  String get applianceNameLabel => 'Nombre';
+
+  @override
+  String get applianceWattsLabel => 'Vatios';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return 'De $min a $max W';
+  }
+
+  @override
+  String get applianceRunLabel => 'Cuánto tarda';
+
+  @override
+  String get applianceSave => 'Guardar';
 }

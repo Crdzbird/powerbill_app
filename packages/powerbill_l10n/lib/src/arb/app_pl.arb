@@ -510,5 +510,12 @@
   "alertBelowThresholdTitle": "Poniżej twojej ceny",
   "alertBelowThresholdBody": "Cena spadła do ustawionej przez ciebie wartości.",
   "alertThresholdDecrease": "Obniż cenę",
-  "alertThresholdIncrease": "Podnieś cenę"
+  "alertThresholdIncrease": "Podnieś cenę",
+  "applianceAdd": "Dodaj",
+  "applianceNewTitle": "Dodaj urządzenie",
+  "applianceNameLabel": "Nazwa",
+  "applianceWattsLabel": "Waty",
+  "applianceWattsRange": "Od {min} do {max} W",
+  "applianceRunLabel": "Jak długo działa",
+  "applianceSave": "Zapisz"
 }

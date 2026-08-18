@@ -825,6 +825,29 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get alertThresholdIncrease => 'Увеличить цену';
+
+  @override
+  String get applianceAdd => 'Добавить';
+
+  @override
+  String get applianceNewTitle => 'Добавить прибор';
+
+  @override
+  String get applianceNameLabel => 'Название';
+
+  @override
+  String get applianceWattsLabel => 'Ватты';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return 'От $min до $max Вт';
+  }
+
+  @override
+  String get applianceRunLabel => 'Сколько работает';
+
+  @override
+  String get applianceSave => 'Сохранить';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -1648,4 +1671,27 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get alertThresholdIncrease => 'Увеличить цену';
+
+  @override
+  String get applianceAdd => 'Добавить';
+
+  @override
+  String get applianceNewTitle => 'Добавить прибор';
+
+  @override
+  String get applianceNameLabel => 'Название';
+
+  @override
+  String get applianceWattsLabel => 'Ватты';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return 'От $min до $max Вт';
+  }
+
+  @override
+  String get applianceRunLabel => 'Сколько работает';
+
+  @override
+  String get applianceSave => 'Сохранить';
 }

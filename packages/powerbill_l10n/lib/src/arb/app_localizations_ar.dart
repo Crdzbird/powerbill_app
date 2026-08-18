@@ -826,6 +826,29 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get alertThresholdIncrease => 'رفع السعر';
+
+  @override
+  String get applianceAdd => 'إضافة';
+
+  @override
+  String get applianceNewTitle => 'إضافة جهاز';
+
+  @override
+  String get applianceNameLabel => 'الاسم';
+
+  @override
+  String get applianceWattsLabel => 'واط';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return 'من $min إلى $max واط';
+  }
+
+  @override
+  String get applianceRunLabel => 'مدة التشغيل';
+
+  @override
+  String get applianceSave => 'حفظ';
 }
 
 /// The translations for Arabic, as used in Saudi Arabia (`ar_SA`).
@@ -1650,4 +1673,27 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
 
   @override
   String get alertThresholdIncrease => 'رفع السعر';
+
+  @override
+  String get applianceAdd => 'إضافة';
+
+  @override
+  String get applianceNewTitle => 'إضافة جهاز';
+
+  @override
+  String get applianceNameLabel => 'الاسم';
+
+  @override
+  String get applianceWattsLabel => 'واط';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return 'من $min إلى $max واط';
+  }
+
+  @override
+  String get applianceRunLabel => 'مدة التشغيل';
+
+  @override
+  String get applianceSave => 'حفظ';
 }

@@ -829,6 +829,29 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get alertThresholdIncrease => 'Pujar el preu';
+
+  @override
+  String get applianceAdd => 'Afegir';
+
+  @override
+  String get applianceNewTitle => 'Afegir un aparell';
+
+  @override
+  String get applianceNameLabel => 'Nom';
+
+  @override
+  String get applianceWattsLabel => 'Watts';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return 'De $min a $max W';
+  }
+
+  @override
+  String get applianceRunLabel => 'Quant triga';
+
+  @override
+  String get applianceSave => 'Desar';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -1656,6 +1679,29 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get alertThresholdIncrease => 'Pujar el preu';
+
+  @override
+  String get applianceAdd => 'Afegir';
+
+  @override
+  String get applianceNewTitle => 'Afegir un aparell';
+
+  @override
+  String get applianceNameLabel => 'Nom';
+
+  @override
+  String get applianceWattsLabel => 'Watts';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return 'De $min a $max W';
+  }
+
+  @override
+  String get applianceRunLabel => 'Quant triga';
+
+  @override
+  String get applianceSave => 'Desar';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -2486,4 +2532,27 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get alertThresholdIncrease => 'Pujar el preu';
+
+  @override
+  String get applianceAdd => 'Afegir';
+
+  @override
+  String get applianceNewTitle => 'Afegir un aparell';
+
+  @override
+  String get applianceNameLabel => 'Nom';
+
+  @override
+  String get applianceWattsLabel => 'Watts';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return 'De $min a $max W';
+  }
+
+  @override
+  String get applianceRunLabel => 'Quant triga';
+
+  @override
+  String get applianceSave => 'Desar';
 }

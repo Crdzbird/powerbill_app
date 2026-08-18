@@ -569,5 +569,12 @@
   "alertBelowThresholdTitle": "Sub prețul tău",
   "alertBelowThresholdBody": "Prețul a scăzut la valoarea pe care ai stabilit-o.",
   "alertThresholdDecrease": "Scade prețul",
-  "alertThresholdIncrease": "Crește prețul"
+  "alertThresholdIncrease": "Crește prețul",
+  "applianceAdd": "Adaugă",
+  "applianceNewTitle": "Adaugă un aparat",
+  "applianceNameLabel": "Nume",
+  "applianceWattsLabel": "Wați",
+  "applianceWattsRange": "De la {min} la {max} W",
+  "applianceRunLabel": "Cât durează",
+  "applianceSave": "Salvează"
 }

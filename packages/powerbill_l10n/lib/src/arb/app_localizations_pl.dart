@@ -826,6 +826,29 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get alertThresholdIncrease => 'Podnieś cenę';
+
+  @override
+  String get applianceAdd => 'Dodaj';
+
+  @override
+  String get applianceNewTitle => 'Dodaj urządzenie';
+
+  @override
+  String get applianceNameLabel => 'Nazwa';
+
+  @override
+  String get applianceWattsLabel => 'Waty';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return 'Od $min do $max W';
+  }
+
+  @override
+  String get applianceRunLabel => 'Jak długo działa';
+
+  @override
+  String get applianceSave => 'Zapisz';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -1650,4 +1673,27 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get alertThresholdIncrease => 'Podnieś cenę';
+
+  @override
+  String get applianceAdd => 'Dodaj';
+
+  @override
+  String get applianceNewTitle => 'Dodaj urządzenie';
+
+  @override
+  String get applianceNameLabel => 'Nazwa';
+
+  @override
+  String get applianceWattsLabel => 'Waty';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return 'Od $min do $max W';
+  }
+
+  @override
+  String get applianceRunLabel => 'Jak długo działa';
+
+  @override
+  String get applianceSave => 'Zapisz';
 }

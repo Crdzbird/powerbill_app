@@ -1579,6 +1579,48 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Raise the price'**
   String get alertThresholdIncrease;
+
+  /// Label on the chip that opens the add-an-appliance sheet
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Add'**
+  String get applianceAdd;
+
+  /// Title of the sheet where an appliance is described
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Add an appliance'**
+  String get applianceNewTitle;
+
+  /// Label of the appliance name field
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Name'**
+  String get applianceNameLabel;
+
+  /// Label of the appliance power draw field
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Watts'**
+  String get applianceWattsLabel;
+
+  /// Helper text naming the power draws that are accepted
+  ///
+  /// In en_EN, this message translates to:
+  /// **'{min} to {max} W'**
+  String applianceWattsRange(String min, String max);
+
+  /// Label of the control setting how long the appliance runs
+  ///
+  /// In en_EN, this message translates to:
+  /// **'How long it runs'**
+  String get applianceRunLabel;
+
+  /// Button that stores the described appliance
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Save'**
+  String get applianceSave;
 }
 
 class _AppLocalizationsDelegate

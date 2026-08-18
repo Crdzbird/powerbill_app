@@ -510,5 +510,12 @@
   "alertBelowThresholdTitle": "Нижче вашої ціни",
   "alertBelowThresholdBody": "Ціна впала до встановленого вами значення.",
   "alertThresholdDecrease": "Зменшити ціну",
-  "alertThresholdIncrease": "Збільшити ціну"
+  "alertThresholdIncrease": "Збільшити ціну",
+  "applianceAdd": "Додати",
+  "applianceNewTitle": "Додати прилад",
+  "applianceNameLabel": "Назва",
+  "applianceWattsLabel": "Ватти",
+  "applianceWattsRange": "Від {min} до {max} Вт",
+  "applianceRunLabel": "Скільки працює",
+  "applianceSave": "Зберегти"
 }

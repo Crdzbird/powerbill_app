@@ -569,5 +569,12 @@
   "alertBelowThresholdTitle": "أقل من السعر الذي حددته",
   "alertBelowThresholdBody": "انخفض السعر إلى المبلغ الذي حددته.",
   "alertThresholdDecrease": "خفض السعر",
-  "alertThresholdIncrease": "رفع السعر"
+  "alertThresholdIncrease": "رفع السعر",
+  "applianceAdd": "إضافة",
+  "applianceNewTitle": "إضافة جهاز",
+  "applianceNameLabel": "الاسم",
+  "applianceWattsLabel": "واط",
+  "applianceWattsRange": "من {min} إلى {max} واط",
+  "applianceRunLabel": "مدة التشغيل",
+  "applianceSave": "حفظ"
 }

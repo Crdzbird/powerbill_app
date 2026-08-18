@@ -569,5 +569,12 @@
   "alertBelowThresholdTitle": "Under ditt pris",
   "alertBelowThresholdBody": "Priset har sjunkit till beloppet du valde.",
   "alertThresholdDecrease": "Sänk priset",
-  "alertThresholdIncrease": "Höj priset"
+  "alertThresholdIncrease": "Höj priset",
+  "applianceAdd": "Lägg till",
+  "applianceNewTitle": "Lägg till en apparat",
+  "applianceNameLabel": "Namn",
+  "applianceWattsLabel": "Watt",
+  "applianceWattsRange": "{min} till {max} W",
+  "applianceRunLabel": "Hur länge den går",
+  "applianceSave": "Spara"
 }

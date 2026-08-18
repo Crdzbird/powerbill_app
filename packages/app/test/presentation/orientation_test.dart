@@ -1,6 +1,7 @@
 @TestOn('vm')
 library;
 
+import 'package:app/presentation/best_hours/cubit/appliances/appliances_cubit.dart';
 import 'package:app/presentation/best_hours/cubit/best_hours_cubit.dart';
 import 'package:app/presentation/best_hours/view/best_hours_view.dart';
 import 'package:app/presentation/compare/cubit/compare_cubit.dart';
@@ -8,6 +9,7 @@ import 'package:app/presentation/compare/view/compare_view.dart';
 import 'package:app/presentation/history/cubit/history_cubit.dart';
 import 'package:app/presentation/history/view/history_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:local_preferences/local_preferences.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
@@ -89,7 +91,13 @@ void main() {
 
         await expectLaysOut(
           tester,
-          BlocProvider.value(value: cubit, child: const BestHoursView()),
+          MultiBlocProvider(
+            providers: [
+              BlocProvider.value(value: cubit),
+              BlocProvider(create: (_) => AppliancesCubit(MemoryPreferences())),
+            ],
+            child: const BestHoursView(),
+          ),
           entry.value,
         );
         expect(find.byType(CustomScrollView), findsWidgets);
@@ -114,7 +122,13 @@ void main() {
       // The shortest viewport in the set.
       await expectLaysOut(
         tester,
-        BlocProvider.value(value: cubit, child: const BestHoursView()),
+        MultiBlocProvider(
+          providers: [
+            BlocProvider.value(value: cubit),
+            BlocProvider(create: (_) => AppliancesCubit(MemoryPreferences())),
+          ],
+          child: const BestHoursView(),
+        ),
         const Size(667, 375),
       );
     });
@@ -250,7 +264,13 @@ void main() {
 
       await expectLaysOut(
         tester,
-        BlocProvider.value(value: cubit, child: const BestHoursView()),
+        MultiBlocProvider(
+          providers: [
+            BlocProvider.value(value: cubit),
+            BlocProvider(create: (_) => AppliancesCubit(MemoryPreferences())),
+          ],
+          child: const BestHoursView(),
+        ),
         const Size(390, 844),
       );
 

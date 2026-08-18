@@ -599,5 +599,37 @@
   "alertThresholdIncrease": "Raise the price",
   "@alertThresholdIncrease": {
     "description": "Accessibility label for the button that raises the chosen price"
+  },
+  "applianceAdd": "Add",
+  "@applianceAdd": {
+    "description": "Label on the chip that opens the add-an-appliance sheet"
+  },
+  "applianceNewTitle": "Add an appliance",
+  "@applianceNewTitle": {
+    "description": "Title of the sheet where an appliance is described"
+  },
+  "applianceNameLabel": "Name",
+  "@applianceNameLabel": {
+    "description": "Label of the appliance name field"
+  },
+  "applianceWattsLabel": "Watts",
+  "@applianceWattsLabel": {
+    "description": "Label of the appliance power draw field"
+  },
+  "applianceWattsRange": "{min} to {max} W",
+  "@applianceWattsRange": {
+    "description": "Helper text naming the power draws that are accepted",
+    "placeholders": {
+      "min": {"type": "String"},
+      "max": {"type": "String"}
+    }
+  },
+  "applianceRunLabel": "How long it runs",
+  "@applianceRunLabel": {
+    "description": "Label of the control setting how long the appliance runs"
+  },
+  "applianceSave": "Save",
+  "@applianceSave": {
+    "description": "Button that stores the described appliance"
   }
 }

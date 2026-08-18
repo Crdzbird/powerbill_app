@@ -825,6 +825,29 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get alertThresholdIncrease => 'Збільшити ціну';
+
+  @override
+  String get applianceAdd => 'Додати';
+
+  @override
+  String get applianceNewTitle => 'Додати прилад';
+
+  @override
+  String get applianceNameLabel => 'Назва';
+
+  @override
+  String get applianceWattsLabel => 'Ватти';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return 'Від $min до $max Вт';
+  }
+
+  @override
+  String get applianceRunLabel => 'Скільки працює';
+
+  @override
+  String get applianceSave => 'Зберегти';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -1648,4 +1671,27 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get alertThresholdIncrease => 'Збільшити ціну';
+
+  @override
+  String get applianceAdd => 'Додати';
+
+  @override
+  String get applianceNewTitle => 'Додати прилад';
+
+  @override
+  String get applianceNameLabel => 'Назва';
+
+  @override
+  String get applianceWattsLabel => 'Ватти';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return 'Від $min до $max Вт';
+  }
+
+  @override
+  String get applianceRunLabel => 'Скільки працює';
+
+  @override
+  String get applianceSave => 'Зберегти';
 }

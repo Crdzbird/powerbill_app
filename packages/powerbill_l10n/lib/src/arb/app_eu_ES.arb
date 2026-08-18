@@ -510,5 +510,12 @@
   "alertBelowThresholdTitle": "Zure prezioaren azpitik",
   "alertBelowThresholdBody": "Prezioa zuk ezarritako zenbatekoraino jaitsi da.",
   "alertThresholdDecrease": "Prezioa jaitsi",
-  "alertThresholdIncrease": "Prezioa igo"
+  "alertThresholdIncrease": "Prezioa igo",
+  "applianceAdd": "Gehitu",
+  "applianceNewTitle": "Gehitu gailu bat",
+  "applianceNameLabel": "Izena",
+  "applianceWattsLabel": "Watt",
+  "applianceWattsRange": "{min} eta {max} W artean",
+  "applianceRunLabel": "Zenbat irauten duen",
+  "applianceSave": "Gorde"
 }

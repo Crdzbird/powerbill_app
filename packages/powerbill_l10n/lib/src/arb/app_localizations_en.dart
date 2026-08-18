@@ -828,6 +828,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alertThresholdIncrease => 'Raise the price';
+
+  @override
+  String get applianceAdd => 'Add';
+
+  @override
+  String get applianceNewTitle => 'Add an appliance';
+
+  @override
+  String get applianceNameLabel => 'Name';
+
+  @override
+  String get applianceWattsLabel => 'Watts';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return '$min to $max W';
+  }
+
+  @override
+  String get applianceRunLabel => 'How long it runs';
+
+  @override
+  String get applianceSave => 'Save';
 }
 
 /// The translations for English (`en_EN`).
@@ -1654,6 +1677,29 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get alertThresholdIncrease => 'Raise the price';
+
+  @override
+  String get applianceAdd => 'Add';
+
+  @override
+  String get applianceNewTitle => 'Add an appliance';
+
+  @override
+  String get applianceNameLabel => 'Name';
+
+  @override
+  String get applianceWattsLabel => 'Watts';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return '$min to $max W';
+  }
+
+  @override
+  String get applianceRunLabel => 'How long it runs';
+
+  @override
+  String get applianceSave => 'Save';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -2480,4 +2526,27 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get alertThresholdIncrease => 'Raise the price';
+
+  @override
+  String get applianceAdd => 'Add';
+
+  @override
+  String get applianceNewTitle => 'Add an appliance';
+
+  @override
+  String get applianceNameLabel => 'Name';
+
+  @override
+  String get applianceWattsLabel => 'Watts';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return '$min to $max W';
+  }
+
+  @override
+  String get applianceRunLabel => 'How long it runs';
+
+  @override
+  String get applianceSave => 'Save';
 }

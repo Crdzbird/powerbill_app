@@ -13,14 +13,14 @@ final class BestHoursLoading extends BestHoursState {
 
 final class BestHoursLoaded extends BestHoursState {
   const BestHoursLoaded({
-    required this.preset,
+    required this.appliance,
     this.windows = const [],
     this.dearest,
     this.intervals = const [],
   });
 
-  /// The load currently selected.
-  final AppliancePreset preset;
+  /// The load currently selected, whether one of the five or somebody's own.
+  final Appliance appliance;
 
   /// The cheapest non-overlapping options, cheapest first. Empty when the
   /// cached data cannot contain a window that long.
@@ -41,10 +41,10 @@ final class BestHoursLoaded extends BestHoursState {
       windows.length <= 1 ? const [] : windows.sublist(1);
 
   /// What the best slot costs for the selected load.
-  Decimal? get bestCost => best?.costFor(preset.watts);
+  Decimal? get bestCost => best?.costFor(appliance.watts);
 
   /// What the worst slot would have cost for the same load.
-  Decimal? get dearestCost => dearest?.costFor(preset.watts);
+  Decimal? get dearestCost => dearest?.costFor(appliance.watts);
 
   /// How much running at [best] saves against the worst slot of the day.
   ///
@@ -65,19 +65,19 @@ final class BestHoursLoaded extends BestHoursState {
   }
 
   BestHoursLoaded copyWith({
-    AppliancePreset? preset,
+    Appliance? appliance,
     List<PriceWindow>? windows,
     PriceWindow? dearest,
     List<PowerbillEntity>? intervals,
   }) => BestHoursLoaded(
-    preset: preset ?? this.preset,
+    appliance: appliance ?? this.appliance,
     windows: windows ?? this.windows,
     dearest: dearest ?? this.dearest,
     intervals: intervals ?? this.intervals,
   );
 
   @override
-  List<Object?> get props => [preset, windows, dearest, intervals];
+  List<Object?> get props => [appliance, windows, dearest, intervals];
 }
 
 final class BestHoursError extends BestHoursState {

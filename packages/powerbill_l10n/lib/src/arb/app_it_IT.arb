@@ -569,5 +569,12 @@
   "alertBelowThresholdTitle": "Sotto il tuo prezzo",
   "alertBelowThresholdBody": "Il prezzo è sceso alla cifra che hai impostato.",
   "alertThresholdDecrease": "Abbassa il prezzo",
-  "alertThresholdIncrease": "Alza il prezzo"
+  "alertThresholdIncrease": "Alza il prezzo",
+  "applianceAdd": "Aggiungi",
+  "applianceNewTitle": "Aggiungi un elettrodomestico",
+  "applianceNameLabel": "Nome",
+  "applianceWattsLabel": "Watt",
+  "applianceWattsRange": "Da {min} a {max} W",
+  "applianceRunLabel": "Quanto dura",
+  "applianceSave": "Salva"
 }

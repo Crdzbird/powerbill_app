@@ -831,6 +831,29 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get alertThresholdIncrease => 'Preis erhöhen';
+
+  @override
+  String get applianceAdd => 'Hinzufügen';
+
+  @override
+  String get applianceNewTitle => 'Gerät hinzufügen';
+
+  @override
+  String get applianceNameLabel => 'Name';
+
+  @override
+  String get applianceWattsLabel => 'Watt';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return '$min bis $max W';
+  }
+
+  @override
+  String get applianceRunLabel => 'Wie lange es läuft';
+
+  @override
+  String get applianceSave => 'Speichern';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -1660,4 +1683,27 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get alertThresholdIncrease => 'Preis erhöhen';
+
+  @override
+  String get applianceAdd => 'Hinzufügen';
+
+  @override
+  String get applianceNewTitle => 'Gerät hinzufügen';
+
+  @override
+  String get applianceNameLabel => 'Name';
+
+  @override
+  String get applianceWattsLabel => 'Watt';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return '$min bis $max W';
+  }
+
+  @override
+  String get applianceRunLabel => 'Wie lange es läuft';
+
+  @override
+  String get applianceSave => 'Speichern';
 }

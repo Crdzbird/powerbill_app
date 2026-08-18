@@ -831,6 +831,29 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get alertThresholdIncrease => 'Augmenter le prix';
+
+  @override
+  String get applianceAdd => 'Ajouter';
+
+  @override
+  String get applianceNewTitle => 'Ajouter un appareil';
+
+  @override
+  String get applianceNameLabel => 'Nom';
+
+  @override
+  String get applianceWattsLabel => 'Watts';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return 'De $min à $max W';
+  }
+
+  @override
+  String get applianceRunLabel => 'Durée de fonctionnement';
+
+  @override
+  String get applianceSave => 'Enregistrer';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -1660,4 +1683,27 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get alertThresholdIncrease => 'Augmenter le prix';
+
+  @override
+  String get applianceAdd => 'Ajouter';
+
+  @override
+  String get applianceNewTitle => 'Ajouter un appareil';
+
+  @override
+  String get applianceNameLabel => 'Nom';
+
+  @override
+  String get applianceWattsLabel => 'Watts';
+
+  @override
+  String applianceWattsRange(String min, String max) {
+    return 'De $min à $max W';
+  }
+
+  @override
+  String get applianceRunLabel => 'Durée de fonctionnement';
+
+  @override
+  String get applianceSave => 'Enregistrer';
 }

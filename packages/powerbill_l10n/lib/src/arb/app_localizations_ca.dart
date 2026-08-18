@@ -1000,6 +1000,21 @@ class AppLocalizationsCa extends AppLocalizations {
   String chargeShort(String energy) {
     return 'Falten $energy kWh per aleshores';
   }
+
+  @override
+  String get sectionPrices => 'Preus';
+
+  @override
+  String get seriesLabel => 'Sèrie del PVPC';
+
+  @override
+  String get seriesMainland => 'Península, Canàries i Balears';
+
+  @override
+  String get seriesMainlandHint => 'Un únic preu publicat per a totes tres';
+
+  @override
+  String get seriesCeutaHint => 'Té el seu propi preu publicat';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -1998,6 +2013,21 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
   String chargeShort(String energy) {
     return 'Falten $energy kWh per aleshores';
   }
+
+  @override
+  String get sectionPrices => 'Preus';
+
+  @override
+  String get seriesLabel => 'Sèrie del PVPC';
+
+  @override
+  String get seriesMainland => 'Península, Canàries i Balears';
+
+  @override
+  String get seriesMainlandHint => 'Un únic preu publicat per a totes tres';
+
+  @override
+  String get seriesCeutaHint => 'Té el seu propi preu publicat';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -2999,4 +3029,19 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
   String chargeShort(String energy) {
     return 'Falten $energy kWh per aleshores';
   }
+
+  @override
+  String get sectionPrices => 'Preus';
+
+  @override
+  String get seriesLabel => 'Sèrie del PVPC';
+
+  @override
+  String get seriesMainland => 'Península, Canàries i Balears';
+
+  @override
+  String get seriesMainlandHint => 'Un únic preu publicat per a totes tres';
+
+  @override
+  String get seriesCeutaHint => 'Té el seu propi preu publicat';
 }

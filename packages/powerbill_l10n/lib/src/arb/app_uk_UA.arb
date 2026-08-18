@@ -558,5 +558,10 @@
   "chargeMinutes": "{minutes} хв",
   "chargeDelivers": "Дає {energy} кВт-год",
   "chargeAverage": "У середньому {price} {unit}",
-  "chargeShort": "Бракує {energy} кВт-год до того часу"
+  "chargeShort": "Бракує {energy} кВт-год до того часу",
+  "sectionPrices": "Ціни",
+  "seriesLabel": "Серія PVPC",
+  "seriesMainland": "Півострів, Канари та Балеари",
+  "seriesMainlandHint": "Одна опублікована ціна на всі три",
+  "seriesCeutaHint": "Має власну опубліковану ціну"
 }

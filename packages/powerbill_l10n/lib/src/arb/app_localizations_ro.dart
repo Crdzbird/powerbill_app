@@ -1001,6 +1001,21 @@ class AppLocalizationsRo extends AppLocalizations {
   String chargeShort(String energy) {
     return 'Lipsesc $energy kWh până atunci';
   }
+
+  @override
+  String get sectionPrices => 'Prețuri';
+
+  @override
+  String get seriesLabel => 'Seria PVPC';
+
+  @override
+  String get seriesMainland => 'Peninsula, Canare și Baleare';
+
+  @override
+  String get seriesMainlandHint => 'Un singur preț publicat pentru toate trei';
+
+  @override
+  String get seriesCeutaHint => 'Are propriul preț publicat';
 }
 
 /// The translations for Romanian Moldavian Moldovan, as used in Romania (`ro_RO`).
@@ -2000,4 +2015,19 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
   String chargeShort(String energy) {
     return 'Lipsesc $energy kWh până atunci';
   }
+
+  @override
+  String get sectionPrices => 'Prețuri';
+
+  @override
+  String get seriesLabel => 'Seria PVPC';
+
+  @override
+  String get seriesMainland => 'Peninsula, Canare și Baleare';
+
+  @override
+  String get seriesMainlandHint => 'Un singur preț publicat pentru toate trei';
+
+  @override
+  String get seriesCeutaHint => 'Are propriul preț publicat';
 }

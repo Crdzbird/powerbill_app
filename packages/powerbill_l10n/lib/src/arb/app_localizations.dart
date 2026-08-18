@@ -1867,6 +1867,36 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'{energy} kWh short by then'**
   String chargeShort(String energy);
+
+  /// Heading of the Settings section about which prices are shown
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Prices'**
+  String get sectionPrices;
+
+  /// Label of the row choosing which PVPC series to read
+  ///
+  /// In en_EN, this message translates to:
+  /// **'PVPC series'**
+  String get seriesLabel;
+
+  /// Name of the series covering the peninsula, Canarias and Baleares
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Peninsula, Canarias and Baleares'**
+  String get seriesMainland;
+
+  /// Explains that those three share one published price
+  ///
+  /// In en_EN, this message translates to:
+  /// **'One published price for all three'**
+  String get seriesMainlandHint;
+
+  /// Explains that Ceuta y Melilla are published separately
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Its own published price'**
+  String get seriesCeutaHint;
 }
 
 class _AppLocalizationsDelegate

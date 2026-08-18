@@ -4,6 +4,7 @@ import 'package:remote_powerbill/remote_powerbill.dart';
 
 part 'powerbill_usecase.dart';
 part 'settled_range.dart';
+part 'source_selection.dart';
 
 /// Reads priced intervals, remote-first with a local cache behind it.
 ///

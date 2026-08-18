@@ -174,15 +174,19 @@ class PowerbillDao extends DatabaseAccessor<PowerbillDatabase>
   }
 
   /// The cheapest interval of the most recent cached day.
-  Future<PowerbillEntity?> getCheapestPowerbillToday() =>
-      (select(powerbills)
-            ..where((p) => p.cheapest.equals(true))
-            ..orderBy([
-              (p) => OrderingTerm.desc(p.localDate),
-              (p) => OrderingTerm.asc(p.startsAt),
-            ])
-            ..limit(1))
-          .getSingleOrNull();
+  Future<PowerbillEntity?> getCheapestPowerbillToday({String? sourceCode}) {
+    final query = select(powerbills)
+      ..where((p) => p.cheapest.equals(true))
+      ..orderBy([
+        (p) => OrderingTerm.desc(p.localDate),
+        (p) => OrderingTerm.asc(p.startsAt),
+      ])
+      ..limit(1);
+    if (sourceCode != null) {
+      query.where((p) => p.sourceCode.equals(sourceCode));
+    }
+    return query.getSingleOrNull();
+  }
 
   /// The cheapest interval of one specific day.
   Future<PowerbillEntity?> getCheapestPowerbillByDate(String localDate) =>
@@ -204,16 +208,21 @@ class PowerbillDao extends DatabaseAccessor<PowerbillDatabase>
 
   Future<List<PowerbillEntity>> getPowerbillsByDateRange(
     String startDate,
-    String endDate,
-  ) =>
-      (select(powerbills)
-            ..where(
-              (p) =>
-                  p.localDate.isBiggerOrEqualValue(startDate) &
-                  p.localDate.isSmallerOrEqualValue(endDate),
-            )
-            ..orderBy([(p) => OrderingTerm.asc(p.startsAt)]))
-          .get();
+    String endDate, {
+    String? sourceCode,
+  }) {
+    final query = select(powerbills)
+      ..where(
+        (p) =>
+            p.localDate.isBiggerOrEqualValue(startDate) &
+            p.localDate.isSmallerOrEqualValue(endDate),
+      )
+      ..orderBy([(p) => OrderingTerm.asc(p.startsAt)]);
+    if (sourceCode != null) {
+      query.where((p) => p.sourceCode.equals(sourceCode));
+    }
+    return query.get();
+  }
 
   /// How many intervals are cached for a day.
   ///

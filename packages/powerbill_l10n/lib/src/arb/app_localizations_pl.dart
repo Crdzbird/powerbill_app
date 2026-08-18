@@ -997,6 +997,22 @@ class AppLocalizationsPl extends AppLocalizations {
   String chargeShort(String energy) {
     return 'Brakuje $energy kWh do tego czasu';
   }
+
+  @override
+  String get sectionPrices => 'Ceny';
+
+  @override
+  String get seriesLabel => 'Seria PVPC';
+
+  @override
+  String get seriesMainland => 'Półwysep, Wyspy Kanaryjskie i Baleary';
+
+  @override
+  String get seriesMainlandHint =>
+      'Jedna publikowana cena dla wszystkich trzech';
+
+  @override
+  String get seriesCeutaHint => 'Ma własną publikowaną cenę';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -1992,4 +2008,20 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
   String chargeShort(String energy) {
     return 'Brakuje $energy kWh do tego czasu';
   }
+
+  @override
+  String get sectionPrices => 'Ceny';
+
+  @override
+  String get seriesLabel => 'Seria PVPC';
+
+  @override
+  String get seriesMainland => 'Półwysep, Wyspy Kanaryjskie i Baleary';
+
+  @override
+  String get seriesMainlandHint =>
+      'Jedna publikowana cena dla wszystkich trzech';
+
+  @override
+  String get seriesCeutaHint => 'Ma własną publikowaną cenę';
 }

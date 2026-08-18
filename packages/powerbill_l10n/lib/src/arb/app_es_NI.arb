@@ -558,5 +558,10 @@
   "chargeMinutes": "{minutes} min",
   "chargeDelivers": "Aporta {energy} kWh",
   "chargeAverage": "{price} {unit} de media",
-  "chargeShort": "Faltan {energy} kWh para entonces"
+  "chargeShort": "Faltan {energy} kWh para entonces",
+  "sectionPrices": "Precios",
+  "seriesLabel": "Serie del PVPC",
+  "seriesMainland": "Península, Canarias y Baleares",
+  "seriesMainlandHint": "Un único precio publicado para las tres",
+  "seriesCeutaHint": "Tiene su propio precio publicado"
 }

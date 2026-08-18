@@ -1,10 +1,12 @@
 import 'package:app/background/live_activity.dart';
+import 'package:app/models/price_series.dart';
 import 'package:app/presentation/best_hours/cubit/appliances/appliances_cubit.dart';
 import 'package:app/presentation/best_hours/cubit/best_hours_cubit.dart';
 import 'package:app/presentation/best_hours/cubit/countdown/countdown_cubit.dart';
 import 'package:app/presentation/best_hours/cubit/runs/runs_cubit.dart';
 import 'package:app/presentation/best_hours/models/appliance.dart';
 import 'package:app/presentation/best_hours/view/best_hours_view.dart';
+import 'package:app/presentation/settings/cubit/series/price_series_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_preferences/local_preferences.dart';
 import 'package:material_ui/material_ui.dart';
@@ -48,9 +50,18 @@ class BestHoursScreen extends StatelessWidget {
       // Deleting the appliance being planned for has to move the selection,
       // or the screen goes on ranking a window for something that is no
       // longer offered, with no chip selected to say so.
-      child: BlocListener<AppliancesCubit, List<Appliance>>(
-        listener: (lContext, custom) =>
-            lContext.read<BestHoursCubit>().dropIfMissing(custom),
+      child: MultiBlocListener(
+        listeners: [
+          BlocListener<AppliancesCubit, List<Appliance>>(
+            listener: (lContext, custom) =>
+                lContext.read<BestHoursCubit>().dropIfMissing(custom),
+          ),
+          // The other series is a different day of prices, so the ranking has
+          // to be redone against it.
+          BlocListener<PriceSeriesCubit, PriceSeries>(
+            listener: (lContext, _) => lContext.read<BestHoursCubit>().load(),
+          ),
+        ],
         child: const BestHoursView(),
       ),
     );

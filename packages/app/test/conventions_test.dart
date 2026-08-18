@@ -30,6 +30,18 @@ import 'package:flutter_test/flutter_test.dart';
 /// in a part-based library cannot be added without it, and the alternative was
 /// putting the caching rule inside the 245-line file it exists to keep out of.
 ///
+/// The read side of the cache went up too, and for one reason: a source filter.
+/// Three DAO queries had to gain the `sourceCode` every other query already
+/// took, and the usecase had to pass it on every read and fetch. Without it a
+/// household that switched series would get both of them back from the cache
+/// for the same day, which is 48 rows where the screen expects 24.
+///
+/// The three entrypoints went up by two each, and `app_screen.dart` by four,
+/// when PVPC stopped being one price. Each entrypoint hands the repository the
+/// series this household is on, and the composition root gained the cubit that
+/// changes it. Both are lists of wiring, and the alternative was threading a
+/// source parameter through nine screens that have no opinion about it.
+///
 /// `powerbill.dart` went up by fifteen when the API started sending the taxed
 /// price. A wire model's shape is dictated by the wire, and two new fields
 /// cost six places each: the constructor, `fromMap`, the field, `copyWith`,
@@ -47,11 +59,11 @@ void main() {
 
   /// Paths are relative to the workspace root.
   const overBudget = <String, int>{
-    'packages/app/lib/main_development.dart': 102,
-    'packages/app/lib/main_production.dart': 102,
-    'packages/app/lib/main_staging.dart': 102,
+    'packages/app/lib/main_development.dart': 104,
+    'packages/app/lib/main_production.dart': 104,
+    'packages/app/lib/main_staging.dart': 104,
     'packages/app/lib/models/extensions/build_context_extension.dart': 215,
-    'packages/app/lib/presentation/app/screen/app_screen.dart': 125,
+    'packages/app/lib/presentation/app/screen/app_screen.dart': 129,
     'packages/app/lib/presentation/best_hours/view/best_hours_view.dart': 148,
     'packages/app/lib/presentation/best_hours/widgets/best_window_card.dart':
         144,
@@ -85,14 +97,14 @@ void main() {
     'packages/local_notification/lib/src/local_notification/local_notification.dart':
         142,
     'packages/local_powerbill/lib/src/datasource/powerbill/powerbill_dao.dart':
-        344,
+        353,
     'packages/local_powerbill/lib/src/extension/powerbill_entity_extension.dart':
         102,
     'packages/local_powerbill/lib/src/extension/powerbill_list_entity_extension.dart':
         129,
     'packages/local_powerbill/lib/src/planner/price_window.dart': 164,
-    'packages/powerbill_repository/lib/src/powerbill_repository.dart': 119,
-    'packages/powerbill_repository/lib/src/powerbill_usecase.dart': 245,
+    'packages/powerbill_repository/lib/src/powerbill_repository.dart': 120,
+    'packages/powerbill_repository/lib/src/powerbill_usecase.dart': 273,
     'packages/powerbill_ui/lib/src/widgets/fading_edge_scrollview.dart': 314,
     'packages/powerbill_ui/lib/src/widgets/marquee_text.dart': 270,
     'packages/powerbill_ui/lib/src/widgets/platform_elevated_button.dart': 287,

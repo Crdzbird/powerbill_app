@@ -1002,6 +1002,21 @@ class AppLocalizationsEu extends AppLocalizations {
   String chargeShort(String energy) {
     return '$energy kWh falta dira orduko';
   }
+
+  @override
+  String get sectionPrices => 'Prezioak';
+
+  @override
+  String get seriesLabel => 'PVPC seriea';
+
+  @override
+  String get seriesMainland => 'Penintsula, Kanariak eta Balearrak';
+
+  @override
+  String get seriesMainlandHint => 'Argitaratutako prezio bakarra hirurentzat';
+
+  @override
+  String get seriesCeutaHint => 'Bere prezio argitaratua du';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -2002,4 +2017,19 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
   String chargeShort(String energy) {
     return '$energy kWh falta dira orduko';
   }
+
+  @override
+  String get sectionPrices => 'Prezioak';
+
+  @override
+  String get seriesLabel => 'PVPC seriea';
+
+  @override
+  String get seriesMainland => 'Penintsula, Kanariak eta Balearrak';
+
+  @override
+  String get seriesMainlandHint => 'Argitaratutako prezio bakarra hirurentzat';
+
+  @override
+  String get seriesCeutaHint => 'Bere prezio argitaratua du';
 }

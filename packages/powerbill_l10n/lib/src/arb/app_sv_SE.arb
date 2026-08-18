@@ -617,5 +617,10 @@
   "chargeMinutes": "{minutes} min",
   "chargeDelivers": "Ger {energy} kWh",
   "chargeAverage": "{price} {unit} i snitt",
-  "chargeShort": "{energy} kWh saknas till dess"
+  "chargeShort": "{energy} kWh saknas till dess",
+  "sectionPrices": "Priser",
+  "seriesLabel": "PVPC-serie",
+  "seriesMainland": "Fastlandet, Kanarieöarna och Balearerna",
+  "seriesMainlandHint": "Ett publicerat pris för alla tre",
+  "seriesCeutaHint": "Har ett eget publicerat pris"
 }

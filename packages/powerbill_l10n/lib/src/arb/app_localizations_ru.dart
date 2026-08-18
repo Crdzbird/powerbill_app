@@ -996,6 +996,21 @@ class AppLocalizationsRu extends AppLocalizations {
   String chargeShort(String energy) {
     return 'Не хватает $energy кВтч к этому времени';
   }
+
+  @override
+  String get sectionPrices => 'Цены';
+
+  @override
+  String get seriesLabel => 'Серия PVPC';
+
+  @override
+  String get seriesMainland => 'Полуостров, Канары и Балеары';
+
+  @override
+  String get seriesMainlandHint => 'Одна публикуемая цена на все три';
+
+  @override
+  String get seriesCeutaHint => 'Своя публикуемая цена';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -1990,4 +2005,19 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
   String chargeShort(String energy) {
     return 'Не хватает $energy кВтч к этому времени';
   }
+
+  @override
+  String get sectionPrices => 'Цены';
+
+  @override
+  String get seriesLabel => 'Серия PVPC';
+
+  @override
+  String get seriesMainland => 'Полуостров, Канары и Балеары';
+
+  @override
+  String get seriesMainlandHint => 'Одна публикуемая цена на все три';
+
+  @override
+  String get seriesCeutaHint => 'Своя публикуемая цена';
 }

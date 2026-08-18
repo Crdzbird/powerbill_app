@@ -1001,6 +1001,21 @@ class AppLocalizationsSv extends AppLocalizations {
   String chargeShort(String energy) {
     return '$energy kWh saknas till dess';
   }
+
+  @override
+  String get sectionPrices => 'Priser';
+
+  @override
+  String get seriesLabel => 'PVPC-serie';
+
+  @override
+  String get seriesMainland => 'Fastlandet, Kanarieöarna och Balearerna';
+
+  @override
+  String get seriesMainlandHint => 'Ett publicerat pris för alla tre';
+
+  @override
+  String get seriesCeutaHint => 'Har ett eget publicerat pris';
 }
 
 /// The translations for Swedish, as used in Sweden (`sv_SE`).
@@ -2000,4 +2015,19 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
   String chargeShort(String energy) {
     return '$energy kWh saknas till dess';
   }
+
+  @override
+  String get sectionPrices => 'Priser';
+
+  @override
+  String get seriesLabel => 'PVPC-serie';
+
+  @override
+  String get seriesMainland => 'Fastlandet, Kanarieöarna och Balearerna';
+
+  @override
+  String get seriesMainlandHint => 'Ett publicerat pris för alla tre';
+
+  @override
+  String get seriesCeutaHint => 'Har ett eget publicerat pris';
 }

@@ -4,6 +4,7 @@ import 'package:app/presentation/settings/widgets/environment_tile.dart';
 import 'package:app/presentation/settings/widgets/gdpr/gdpr_builder.dart';
 import 'package:app/presentation/settings/widgets/license_tile.dart';
 import 'package:app/presentation/settings/widgets/notifications_section.dart';
+import 'package:app/presentation/settings/widgets/prices_section.dart';
 import 'package:app/presentation/settings/widgets/privacy_policy_tile.dart';
 import 'package:app/presentation/settings/widgets/settings_section.dart';
 import 'package:app/presentation/settings/widgets/support/rate_tile.dart';
@@ -46,6 +47,7 @@ class SettingsScreen extends StatelessWidget {
               ),
             ),
             const SliverToBoxAdapter(child: AppearanceSection()),
+            const SliverToBoxAdapter(child: PricesSection()),
             const SliverToBoxAdapter(child: NotificationsSection()),
             SliverToBoxAdapter(
               child: SettingsSection(

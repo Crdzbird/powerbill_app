@@ -999,6 +999,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String chargeShort(String energy) {
     return '$energy kWh short by then';
   }
+
+  @override
+  String get sectionPrices => 'Prices';
+
+  @override
+  String get seriesLabel => 'PVPC series';
+
+  @override
+  String get seriesMainland => 'Peninsula, Canarias and Baleares';
+
+  @override
+  String get seriesMainlandHint => 'One published price for all three';
+
+  @override
+  String get seriesCeutaHint => 'Its own published price';
 }
 
 /// The translations for English (`en_EN`).
@@ -1996,6 +2011,21 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
   String chargeShort(String energy) {
     return '$energy kWh short by then';
   }
+
+  @override
+  String get sectionPrices => 'Prices';
+
+  @override
+  String get seriesLabel => 'PVPC series';
+
+  @override
+  String get seriesMainland => 'Peninsula, Canarias and Baleares';
+
+  @override
+  String get seriesMainlandHint => 'One published price for all three';
+
+  @override
+  String get seriesCeutaHint => 'Its own published price';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -2993,4 +3023,19 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String chargeShort(String energy) {
     return '$energy kWh short by then';
   }
+
+  @override
+  String get sectionPrices => 'Prices';
+
+  @override
+  String get seriesLabel => 'PVPC series';
+
+  @override
+  String get seriesMainland => 'Peninsula, Canarias and Baleares';
+
+  @override
+  String get seriesMainlandHint => 'One published price for all three';
+
+  @override
+  String get seriesCeutaHint => 'Its own published price';
 }

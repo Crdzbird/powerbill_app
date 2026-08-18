@@ -58,8 +58,10 @@ class FakeAdapter implements HttpClientAdapter {
 
 /// A real repository over an in-memory database and a stubbed transport.
 class RepositoryHarness {
-  RepositoryHarness([Map<String, (int, Object?)> responses = const {}])
-    : adapter = FakeAdapter(responses) {
+  RepositoryHarness([
+    Map<String, (int, Object?)> responses = const {},
+    SourceSelection? selection,
+  ]) : adapter = FakeAdapter(responses) {
     database = PowerbillDatabase.forTesting(NativeDatabase.memory());
     final dio = Dio(BaseOptions(baseUrl: 'https://example.test'))
       ..httpClientAdapter = adapter;
@@ -70,6 +72,7 @@ class RepositoryHarness {
         isolate: const InlineIsolateRunner(),
       ),
       powerbillDao: database.powerbillDao,
+      selection: selection ?? const ServerDefaultSource(),
     );
   }
 

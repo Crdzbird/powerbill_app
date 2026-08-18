@@ -558,5 +558,10 @@
   "chargeMinutes": "{minutes} мин",
   "chargeDelivers": "Даёт {energy} кВтч",
   "chargeAverage": "В среднем {price} {unit}",
-  "chargeShort": "Не хватает {energy} кВтч к этому времени"
+  "chargeShort": "Не хватает {energy} кВтч к этому времени",
+  "sectionPrices": "Цены",
+  "seriesLabel": "Серия PVPC",
+  "seriesMainland": "Полуостров, Канары и Балеары",
+  "seriesMainlandHint": "Одна публикуемая цена на все три",
+  "seriesCeutaHint": "Своя публикуемая цена"
 }

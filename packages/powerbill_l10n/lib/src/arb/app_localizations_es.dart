@@ -1005,6 +1005,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String chargeShort(String energy) {
     return 'Faltan $energy kWh para entonces';
   }
+
+  @override
+  String get sectionPrices => 'Precios';
+
+  @override
+  String get seriesLabel => 'Serie del PVPC';
+
+  @override
+  String get seriesMainland => 'Península, Canarias y Baleares';
+
+  @override
+  String get seriesMainlandHint => 'Un único precio publicado para las tres';
+
+  @override
+  String get seriesCeutaHint => 'Tiene su propio precio publicado';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -2008,6 +2023,21 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String chargeShort(String energy) {
     return 'Faltan $energy kWh para entonces';
   }
+
+  @override
+  String get sectionPrices => 'Precios';
+
+  @override
+  String get seriesLabel => 'Serie del PVPC';
+
+  @override
+  String get seriesMainland => 'Península, Canarias y Baleares';
+
+  @override
+  String get seriesMainlandHint => 'Un único precio publicado para las tres';
+
+  @override
+  String get seriesCeutaHint => 'Tiene su propio precio publicado';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -3011,4 +3041,19 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
   String chargeShort(String energy) {
     return 'Faltan $energy kWh para entonces';
   }
+
+  @override
+  String get sectionPrices => 'Precios';
+
+  @override
+  String get seriesLabel => 'Serie del PVPC';
+
+  @override
+  String get seriesMainland => 'Península, Canarias y Baleares';
+
+  @override
+  String get seriesMainlandHint => 'Un único precio publicado para las tres';
+
+  @override
+  String get seriesCeutaHint => 'Tiene su propio precio publicado';
 }

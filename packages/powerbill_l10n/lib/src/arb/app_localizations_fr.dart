@@ -1002,6 +1002,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String chargeShort(String energy) {
     return 'Il manque $energy kWh d\'ici là';
   }
+
+  @override
+  String get sectionPrices => 'Prix';
+
+  @override
+  String get seriesLabel => 'Série PVPC';
+
+  @override
+  String get seriesMainland => 'Péninsule, Canaries et Baléares';
+
+  @override
+  String get seriesMainlandHint => 'Un seul prix publié pour les trois';
+
+  @override
+  String get seriesCeutaHint => 'A son propre prix publié';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -2002,4 +2017,19 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   String chargeShort(String energy) {
     return 'Il manque $energy kWh d\'ici là';
   }
+
+  @override
+  String get sectionPrices => 'Prix';
+
+  @override
+  String get seriesLabel => 'Série PVPC';
+
+  @override
+  String get seriesMainland => 'Péninsule, Canaries et Baléares';
+
+  @override
+  String get seriesMainlandHint => 'Un seul prix publié pour les trois';
+
+  @override
+  String get seriesCeutaHint => 'A son propre prix publié';
 }

@@ -617,5 +617,10 @@
   "chargeMinutes": "{minutes} دقيقة",
   "chargeDelivers": "يوفر {energy} كيلوواط ساعة",
   "chargeAverage": "{price} {unit} في المتوسط",
-  "chargeShort": "ينقص {energy} كيلوواط ساعة حتى ذلك الحين"
+  "chargeShort": "ينقص {energy} كيلوواط ساعة حتى ذلك الحين",
+  "sectionPrices": "الأسعار",
+  "seriesLabel": "سلسلة PVPC",
+  "seriesMainland": "شبه الجزيرة وجزر الكناري والبليار",
+  "seriesMainlandHint": "سعر منشور واحد للثلاثة",
+  "seriesCeutaHint": "له سعره المنشور الخاص"
 }

@@ -9,6 +9,7 @@ import 'package:app/presentation/settings/cubit/glass/glass_cubit.dart';
 import 'package:app/presentation/settings/cubit/haptic/haptic_cues_cubit.dart';
 import 'package:app/presentation/settings/cubit/language/language_cubit.dart';
 import 'package:app/presentation/settings/cubit/onesignal/onesignal_cubit.dart';
+import 'package:app/presentation/settings/cubit/series/price_series_cubit.dart';
 import 'package:app/presentation/settings/cubit/theme/theme_cubit.dart';
 import 'package:daltonism/daltonism.dart';
 import 'package:flutter/widgets.dart';
@@ -116,6 +117,9 @@ class AppScreen extends StatelessWidget {
           BlocProvider(
             create: (_) =>
                 PriceAlertsCubit(_alertScheduler, _powerbillRepository),
+          ),
+          BlocProvider(
+            create: (_) => PriceSeriesCubit(_preferencesDatasource),
           ),
         ],
         child: AppView(),

@@ -1006,6 +1006,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String chargeShort(String energy) {
     return 'Mancano $energy kWh entro allora';
   }
+
+  @override
+  String get sectionPrices => 'Prezzi';
+
+  @override
+  String get seriesLabel => 'Serie PVPC';
+
+  @override
+  String get seriesMainland => 'Penisola, Canarie e Baleari';
+
+  @override
+  String get seriesMainlandHint => 'Un solo prezzo pubblicato per tutte e tre';
+
+  @override
+  String get seriesCeutaHint => 'Ha un prezzo pubblicato proprio';
 }
 
 /// The translations for Italian, as used in Italy (`it_IT`).
@@ -2010,4 +2025,19 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
   String chargeShort(String energy) {
     return 'Mancano $energy kWh entro allora';
   }
+
+  @override
+  String get sectionPrices => 'Prezzi';
+
+  @override
+  String get seriesLabel => 'Serie PVPC';
+
+  @override
+  String get seriesMainland => 'Penisola, Canarie e Baleari';
+
+  @override
+  String get seriesMainlandHint => 'Un solo prezzo pubblicato per tutte e tre';
+
+  @override
+  String get seriesCeutaHint => 'Ha un prezzo pubblicato proprio';
 }

@@ -3,8 +3,10 @@ library;
 
 import 'package:app/presentation/dashboard/screen/dashboard_screen.dart';
 import 'package:app/presentation/dashboard/timer/local_timer.dart';
+import 'package:app/presentation/settings/cubit/series/price_series_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:local_preferences/local_preferences.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
@@ -40,11 +42,15 @@ void main() {
           ),
           RepositoryProvider<LocalTimerDatasource>.value(value: LocalTimer()),
         ],
-        child: const MaterialApp(
-          locale: Locale('en'),
-          localizationsDelegates: powerbillLocalizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: DashboardScreen(),
+        // Above the router in the real app, so it is above the screen here.
+        child: BlocProvider(
+          create: (_) => PriceSeriesCubit(MemoryPreferences()),
+          child: const MaterialApp(
+            locale: Locale('en'),
+            localizationsDelegates: powerbillLocalizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: DashboardScreen(),
+          ),
         ),
       ),
     );

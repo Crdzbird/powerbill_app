@@ -1,8 +1,7 @@
 import 'dart:ui';
-
+import 'package:app/background/isolate_preferences.dart';
 import 'package:app/models/extensions/widget_interval_extension.dart';
 import 'package:local_home_widget/local_home_widget.dart';
-import 'package:local_preferences/local_preferences.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
@@ -36,7 +35,7 @@ Future<void> refreshWidgetInBackground(Uri? uri) async {
   // Before the first request, not after it: there is no widget tree out here
   // so ApiLanguageSync never runs, and the fetch below would otherwise go out
   // with no language and come back rendered in Spanish.
-  final language = await _languageTag();
+  final language = await IsolatePreferences.language();
   ApiLanguage.tag = language;
 
   final database = PowerbillDatabase();
@@ -44,6 +43,10 @@ Future<void> refreshWidgetInBackground(Uri? uri) async {
     final repository = PowerbillUsecase(
       powerbillApiClient: PowerbillApiClient(),
       powerbillDao: database.powerbillDao,
+      // The widget shows the same series the app does. Without this a
+      // household in Ceuta would read one price in the app and another on the
+      // home screen, with nothing to say which was theirs.
+      selection: await IsolatePreferences.series(),
     );
 
     // The publisher's day, resolved from data rather than the device clock —
@@ -77,24 +80,4 @@ Future<AppLocalizations> _localizations(String tag) async {
     return AppLocalizations.delegate.load(const Locale('en'));
   }
   return AppLocalizations.delegate.load(locale);
-}
-
-/// The language the user picked, or the platform's.
-Future<String> _languageTag() async {
-  String? stored;
-  try {
-    final preferences = Preferences(
-      await SharedPreferencesWithCache.create(
-        cacheOptions: const SharedPreferencesWithCacheOptions(),
-      ),
-      SharedPreferencesAsync(),
-    );
-    stored = preferences.read<String>(PreferencesEnum.language.cachedName);
-  } on Object {
-    stored = null;
-  }
-
-  return (stored != null && stored.isNotEmpty)
-      ? stored
-      : PlatformDispatcher.instance.locale.languageCode;
 }

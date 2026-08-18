@@ -12,7 +12,8 @@ enum KeyEnum {
   hapticCueKey(Key('hapticCue')),
   addWidgetKey(Key('addWidget')),
   applianceEditorKey(Key('applianceEditor')),
-  contractKey(Key('contract'));
+  contractKey(Key('contract')),
+  priceSeriesKey(Key('priceSeries'));
 
   const KeyEnum(this.key);
   final Key key;

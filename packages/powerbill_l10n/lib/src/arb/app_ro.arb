@@ -617,5 +617,10 @@
   "chargeMinutes": "{minutes} min",
   "chargeDelivers": "Livrează {energy} kWh",
   "chargeAverage": "{price} {unit} în medie",
-  "chargeShort": "Lipsesc {energy} kWh până atunci"
+  "chargeShort": "Lipsesc {energy} kWh până atunci",
+  "sectionPrices": "Prețuri",
+  "seriesLabel": "Seria PVPC",
+  "seriesMainland": "Peninsula, Canare și Baleare",
+  "seriesMainlandHint": "Un singur preț publicat pentru toate trei",
+  "seriesCeutaHint": "Are propriul preț publicat"
 }

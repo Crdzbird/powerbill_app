@@ -8,11 +8,26 @@ class PowerbillUsecase extends PowerbillRepository {
   PowerbillUsecase({
     required this._powerbillApiClient,
     required this._powerbillDao,
-  });
+    SourceSelection? selection,
+  }) : _selection = selection ?? const ServerDefaultSource();
 
   final PowerbillApiClientDatasource _powerbillApiClient;
   final PowerbillDao _powerbillDao;
   final PowerbillTransformer _transformer = PowerbillTransformer();
+
+  /// Which regulated series this install reads.
+  ///
+  /// Applied to every read and every fetch of prices, so choosing it is one
+  /// decision rather than a parameter threaded through nine screens. Not
+  /// applied to the catalogue or to the comparison, which are about all the
+  /// series rather than about the one somebody is on.
+  ///
+  /// Asked on each call rather than held, because it can change while the app
+  /// is running and the next read has to be the new answer.
+  final SourceSelection _selection;
+
+  /// The series to read and fetch, or null for the server's default.
+  String? get _code => _selection.code;
 
   @override
   Future<String> currentTariffDay({DateTime? now}) async {
@@ -22,7 +37,10 @@ class PowerbillUsecase extends PowerbillRepository {
     // already carries the tariff day it belongs to, and that string came from
     // the API — so a device that has ever synced gets the right answer with no
     // network call, and keeps getting it offline.
-    final cached = await _powerbillDao.getPowerbillAt(instant);
+    final cached = await _powerbillDao.getPowerbillAt(
+      instant,
+      sourceCode: _code,
+    );
     if (cached != null && cached.localDate.isNotEmpty) return cached.localDate;
 
     // Nothing covering now. Ask the backend, which knows the publication zone.
@@ -47,7 +65,7 @@ class PowerbillUsecase extends PowerbillRepository {
     PriceResolutionEnum? resolution,
   }) async {
     final result = await _powerbillApiClient.fetchPowerbills(
-      source: source,
+      source: source ?? _code,
       resolution: resolution,
     );
     return _store(result, fallbackDate: null);
@@ -61,7 +79,7 @@ class PowerbillUsecase extends PowerbillRepository {
   }) async {
     final result = await _powerbillApiClient.fetchPowerbillsByLocalDate(
       localDate,
-      source: source,
+      source: source ?? _code,
       resolution: resolution,
     );
     return _store(result, fallbackDate: localDate);
@@ -81,7 +99,10 @@ class PowerbillUsecase extends PowerbillRepository {
     if (error != null) {
       final cached = fallbackDate == null
           ? <PowerbillEntity>[]
-          : await _powerbillDao.getPowerbillByDate(fallbackDate);
+          : await _powerbillDao.getPowerbillByDate(
+              fallbackDate,
+              sourceCode: _code,
+            );
       if (cached.isNotEmpty) return (null, cached);
       return (error, null);
     }
@@ -118,7 +139,9 @@ class PowerbillUsecase extends PowerbillRepository {
     // zero rows and History rendered "no prices published" over a server that
     // had them. Unbounded, the same endpoint returns everything it holds, and
     // the cache keeps what the server has since dropped.
-    final result = await _powerbillApiClient.fetchPowerbills(source: source);
+    final result = await _powerbillApiClient.fetchPowerbills(
+      source: source ?? _code,
+    );
 
     // A failed refresh is not a failed read. Whatever was banked still stands,
     // and only an empty cache makes the error the user's problem.
@@ -126,6 +149,7 @@ class PowerbillUsecase extends PowerbillRepository {
       final cached = await _powerbillDao.getPowerbillsByDateRange(
         fromLocalDate,
         toLocalDate,
+        sourceCode: _code,
       );
       if (cached.isNotEmpty) return (null, cached);
       return (error, null);
@@ -138,25 +162,29 @@ class PowerbillUsecase extends PowerbillRepository {
 
     return (
       null,
-      await _powerbillDao.getPowerbillsByDateRange(fromLocalDate, toLocalDate),
+      await _powerbillDao.getPowerbillsByDateRange(
+        fromLocalDate,
+        toLocalDate,
+        sourceCode: _code,
+      ),
     );
   }
 
   @override
   Future<List<PowerbillEntity>> getPowerbillByDate(String localDate) =>
-      _powerbillDao.getPowerbillByDate(localDate);
+      _powerbillDao.getPowerbillByDate(localDate, sourceCode: _code);
 
   @override
   Future<bool> recordsExist(String localDate) =>
-      _powerbillDao.recordsExist(localDate);
+      _powerbillDao.recordsExist(localDate, sourceCode: _code);
 
   @override
   Future<int> countForDate(String localDate) =>
-      _powerbillDao.countForDate(localDate);
+      _powerbillDao.countForDate(localDate, sourceCode: _code);
 
   @override
   Future<PowerbillEntity?> getCheapestPowerbillToday() =>
-      _powerbillDao.getCheapestPowerbillToday();
+      _powerbillDao.getCheapestPowerbillToday(sourceCode: _code);
 
   @override
   Future<List<String>> getAvailableDays() => _powerbillDao.getUniqueDates();
@@ -185,7 +213,7 @@ class PowerbillUsecase extends PowerbillRepository {
     String? source,
   }) async {
     final result = await _powerbillApiClient.fetchPriceStats(
-      source: source,
+      source: source ?? _code,
       date: _asCalendarDay(localDate),
     );
     return (result.$1, result.$2?.data);

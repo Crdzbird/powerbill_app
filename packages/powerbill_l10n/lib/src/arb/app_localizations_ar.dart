@@ -995,6 +995,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String chargeShort(String energy) {
     return 'ينقص $energy كيلوواط ساعة حتى ذلك الحين';
   }
+
+  @override
+  String get sectionPrices => 'الأسعار';
+
+  @override
+  String get seriesLabel => 'سلسلة PVPC';
+
+  @override
+  String get seriesMainland => 'شبه الجزيرة وجزر الكناري والبليار';
+
+  @override
+  String get seriesMainlandHint => 'سعر منشور واحد للثلاثة';
+
+  @override
+  String get seriesCeutaHint => 'له سعره المنشور الخاص';
 }
 
 /// The translations for Arabic, as used in Saudi Arabia (`ar_SA`).
@@ -1988,4 +2003,19 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
   String chargeShort(String energy) {
     return 'ينقص $energy كيلوواط ساعة حتى ذلك الحين';
   }
+
+  @override
+  String get sectionPrices => 'الأسعار';
+
+  @override
+  String get seriesLabel => 'سلسلة PVPC';
+
+  @override
+  String get seriesMainland => 'شبه الجزيرة وجزر الكناري والبليار';
+
+  @override
+  String get seriesMainlandHint => 'سعر منشور واحد للثلاثة';
+
+  @override
+  String get seriesCeutaHint => 'له سعره المنشور الخاص';
 }

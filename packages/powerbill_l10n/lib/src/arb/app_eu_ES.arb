@@ -558,5 +558,10 @@
   "chargeMinutes": "{minutes} min",
   "chargeDelivers": "{energy} kWh ematen ditu",
   "chargeAverage": "{price} {unit} batez beste",
-  "chargeShort": "{energy} kWh falta dira orduko"
+  "chargeShort": "{energy} kWh falta dira orduko",
+  "sectionPrices": "Prezioak",
+  "seriesLabel": "PVPC seriea",
+  "seriesMainland": "Penintsula, Kanariak eta Balearrak",
+  "seriesMainlandHint": "Argitaratutako prezio bakarra hirurentzat",
+  "seriesCeutaHint": "Bere prezio argitaratua du"
 }

@@ -1002,6 +1002,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String chargeShort(String energy) {
     return '$energy kWh fehlen bis dahin';
   }
+
+  @override
+  String get sectionPrices => 'Preise';
+
+  @override
+  String get seriesLabel => 'PVPC-Reihe';
+
+  @override
+  String get seriesMainland => 'Festland, Kanaren und Balearen';
+
+  @override
+  String get seriesMainlandHint => 'Ein veröffentlichter Preis für alle drei';
+
+  @override
+  String get seriesCeutaHint => 'Hat einen eigenen veröffentlichten Preis';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -2002,4 +2017,19 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
   String chargeShort(String energy) {
     return '$energy kWh fehlen bis dahin';
   }
+
+  @override
+  String get sectionPrices => 'Preise';
+
+  @override
+  String get seriesLabel => 'PVPC-Reihe';
+
+  @override
+  String get seriesMainland => 'Festland, Kanaren und Balearen';
+
+  @override
+  String get seriesMainlandHint => 'Ein veröffentlichter Preis für alle drei';
+
+  @override
+  String get seriesCeutaHint => 'Hat einen eigenen veröffentlichten Preis';
 }

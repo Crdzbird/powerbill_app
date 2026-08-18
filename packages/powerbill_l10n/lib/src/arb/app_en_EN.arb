@@ -830,5 +830,25 @@
     "placeholders": {
       "energy": {"type": "String"}
     }
+  },
+  "sectionPrices": "Prices",
+  "@sectionPrices": {
+    "description": "Heading of the Settings section about which prices are shown"
+  },
+  "seriesLabel": "PVPC series",
+  "@seriesLabel": {
+    "description": "Label of the row choosing which PVPC series to read"
+  },
+  "seriesMainland": "Peninsula, Canarias and Baleares",
+  "@seriesMainland": {
+    "description": "Name of the series covering the peninsula, Canarias and Baleares"
+  },
+  "seriesMainlandHint": "One published price for all three",
+  "@seriesMainlandHint": {
+    "description": "Explains that those three share one published price"
+  },
+  "seriesCeutaHint": "Its own published price",
+  "@seriesCeutaHint": {
+    "description": "Explains that Ceuta y Melilla are published separately"
   }
 }

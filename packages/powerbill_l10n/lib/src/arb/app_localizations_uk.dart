@@ -996,6 +996,21 @@ class AppLocalizationsUk extends AppLocalizations {
   String chargeShort(String energy) {
     return 'Бракує $energy кВт-год до того часу';
   }
+
+  @override
+  String get sectionPrices => 'Ціни';
+
+  @override
+  String get seriesLabel => 'Серія PVPC';
+
+  @override
+  String get seriesMainland => 'Півострів, Канари та Балеари';
+
+  @override
+  String get seriesMainlandHint => 'Одна опублікована ціна на всі три';
+
+  @override
+  String get seriesCeutaHint => 'Має власну опубліковану ціну';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -1990,4 +2005,19 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
   String chargeShort(String energy) {
     return 'Бракує $energy кВт-год до того часу';
   }
+
+  @override
+  String get sectionPrices => 'Ціни';
+
+  @override
+  String get seriesLabel => 'Серія PVPC';
+
+  @override
+  String get seriesMainland => 'Півострів, Канари та Балеари';
+
+  @override
+  String get seriesMainlandHint => 'Одна опублікована ціна на всі три';
+
+  @override
+  String get seriesCeutaHint => 'Має власну опубліковану ціну';
 }

@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:app/bootstrap.dart';
 import 'package:app/models/adapters/preferences_storage_adapter.dart';
+import 'package:app/models/price_series.dart';
 import 'package:app/presentation/app/screen/app_screen.dart';
 import 'package:app/presentation/dashboard/timer/local_timer.dart';
 import 'package:app/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
@@ -44,13 +45,15 @@ Future<void> main() async {
   final powerbillApiClient = PowerbillApiClient();
   startAttestation(powerbillApiClient);
   final localPackageInfo = LocalPackageInfo();
-  final powerbillUsecase = PowerbillUsecase(
-    powerbillApiClient: powerbillApiClient,
-    powerbillDao: database.powerbillDao,
-  );
   final preferencesDatasource = Preferences(
     result[0] as SharedPreferencesWithCache,
     SharedPreferencesAsync(),
+  );
+  final powerbillUsecase = PowerbillUsecase(
+    powerbillApiClient: powerbillApiClient,
+    powerbillDao: database.powerbillDao,
+    // Which PVPC this household is on, applied to every read and fetch.
+    selection: StoredSourceSelection(preferencesDatasource),
   );
   final languageLocalizationDatasource = LanguageLocalization(
     preferencesDatasource,

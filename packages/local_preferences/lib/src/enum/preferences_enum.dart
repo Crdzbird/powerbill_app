@@ -80,7 +80,13 @@ enum PreferencesEnum {
   ///
   /// Absent for everybody who has not entered one, which is the state the
   /// comparison treats as "no answer to give" rather than as a free tariff.
-  energyContract('energyContract');
+  energyContract('energyContract'),
+
+  /// Which PVPC series this install reads, by `PriceSeries` name.
+  ///
+  /// Absent means the peninsular one, which is what the server calls default
+  /// and what all but two Spanish cities are on.
+  priceSeries('priceSeries');
 
   const PreferencesEnum(this.cachedName);
 

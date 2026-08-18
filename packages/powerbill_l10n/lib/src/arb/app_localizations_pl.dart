@@ -958,6 +958,45 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get yourTariffForget => 'Zapomnij moją taryfę';
+
+  @override
+  String get chargeTitle => 'Ładowanie auta';
+
+  @override
+  String get chargeOpen => 'Zaplanuj ładowanie';
+
+  @override
+  String get chargeSubtitle =>
+      'Najtańsze godziny przed twoim terminem, nawet jeśli nie są pod rząd.';
+
+  @override
+  String get chargeTarget => 'Potrzebna energia (kWh)';
+
+  @override
+  String get chargePower => 'Moc ładowarki (kW)';
+
+  @override
+  String get chargeReadyBy => 'Gotowe na';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Dostarcza $energy kWh';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return 'Średnio $price $unit';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return 'Brakuje $energy kWh do tego czasu';
+  }
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -1914,4 +1953,43 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get yourTariffForget => 'Zapomnij moją taryfę';
+
+  @override
+  String get chargeTitle => 'Ładowanie auta';
+
+  @override
+  String get chargeOpen => 'Zaplanuj ładowanie';
+
+  @override
+  String get chargeSubtitle =>
+      'Najtańsze godziny przed twoim terminem, nawet jeśli nie są pod rząd.';
+
+  @override
+  String get chargeTarget => 'Potrzebna energia (kWh)';
+
+  @override
+  String get chargePower => 'Moc ładowarki (kW)';
+
+  @override
+  String get chargeReadyBy => 'Gotowe na';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Dostarcza $energy kWh';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return 'Średnio $price $unit';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return 'Brakuje $energy kWh do tego czasu';
+  }
 }

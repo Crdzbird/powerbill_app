@@ -963,6 +963,45 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get yourTariffForget => 'Meinen Tarif vergessen';
+
+  @override
+  String get chargeTitle => 'Auto laden';
+
+  @override
+  String get chargeOpen => 'Ladevorgang planen';
+
+  @override
+  String get chargeSubtitle =>
+      'Die günstigsten Stunden vor deiner Frist, auch wenn sie nicht aufeinanderfolgen.';
+
+  @override
+  String get chargeTarget => 'Benötigte Energie (kWh)';
+
+  @override
+  String get chargePower => 'Ladeleistung (kW)';
+
+  @override
+  String get chargeReadyBy => 'Fertig um';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes Min';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Liefert $energy kWh';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return '$price $unit im Schnitt';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return '$energy kWh fehlen bis dahin';
+  }
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -1924,4 +1963,43 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get yourTariffForget => 'Meinen Tarif vergessen';
+
+  @override
+  String get chargeTitle => 'Auto laden';
+
+  @override
+  String get chargeOpen => 'Ladevorgang planen';
+
+  @override
+  String get chargeSubtitle =>
+      'Die günstigsten Stunden vor deiner Frist, auch wenn sie nicht aufeinanderfolgen.';
+
+  @override
+  String get chargeTarget => 'Benötigte Energie (kWh)';
+
+  @override
+  String get chargePower => 'Ladeleistung (kW)';
+
+  @override
+  String get chargeReadyBy => 'Fertig um';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes Min';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Liefert $energy kWh';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return '$price $unit im Schnitt';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return '$energy kWh fehlen bis dahin';
+  }
 }

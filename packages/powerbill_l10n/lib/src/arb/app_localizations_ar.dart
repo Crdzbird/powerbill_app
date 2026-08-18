@@ -956,6 +956,45 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get yourTariffForget => 'نسيان تعرفتي';
+
+  @override
+  String get chargeTitle => 'شحن السيارة';
+
+  @override
+  String get chargeOpen => 'خطط لعملية شحن';
+
+  @override
+  String get chargeSubtitle =>
+      'أرخص الساعات قبل الموعد الذي حددته، حتى لو لم تكن متتالية.';
+
+  @override
+  String get chargeTarget => 'الطاقة المطلوبة (كيلوواط ساعة)';
+
+  @override
+  String get chargePower => 'قدرة الشاحن (كيلوواط)';
+
+  @override
+  String get chargeReadyBy => 'جاهز عند';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes دقيقة';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'يوفر $energy كيلوواط ساعة';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return '$price $unit في المتوسط';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return 'ينقص $energy كيلوواط ساعة حتى ذلك الحين';
+  }
 }
 
 /// The translations for Arabic, as used in Saudi Arabia (`ar_SA`).
@@ -1910,4 +1949,43 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
 
   @override
   String get yourTariffForget => 'نسيان تعرفتي';
+
+  @override
+  String get chargeTitle => 'شحن السيارة';
+
+  @override
+  String get chargeOpen => 'خطط لعملية شحن';
+
+  @override
+  String get chargeSubtitle =>
+      'أرخص الساعات قبل الموعد الذي حددته، حتى لو لم تكن متتالية.';
+
+  @override
+  String get chargeTarget => 'الطاقة المطلوبة (كيلوواط ساعة)';
+
+  @override
+  String get chargePower => 'قدرة الشاحن (كيلوواط)';
+
+  @override
+  String get chargeReadyBy => 'جاهز عند';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes دقيقة';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'يوفر $energy كيلوواط ساعة';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return '$price $unit في المتوسط';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return 'ينقص $energy كيلوواط ساعة حتى ذلك الحين';
+  }
 }

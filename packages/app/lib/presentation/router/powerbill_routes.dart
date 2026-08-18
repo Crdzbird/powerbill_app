@@ -63,6 +63,13 @@ abstract final class PowerbillRoutes {
     segment: 'history',
   );
 
+  /// Under Best hours, because it is the same question asked by somebody with
+  /// a car: the cheapest hours, except a charge does not need them in a row.
+  static final PowerbillRoute charge = bestHours.child(
+    name: 'charge',
+    segment: 'charge',
+  );
+
   /// Every declared route, in no particular order.
   static final List<PowerbillRoute> all = [
     splash,
@@ -75,5 +82,6 @@ abstract final class PowerbillRoutes {
     discover,
     dayTrend,
     history,
+    charge,
   ];
 }

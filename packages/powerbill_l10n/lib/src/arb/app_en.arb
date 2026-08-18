@@ -548,5 +548,15 @@
   "yourTariffLlano": "Mid (llano)",
   "yourTariffValle": "Off-peak (valle)",
   "yourTariffBeforeTax": "Before tax",
-  "yourTariffForget": "Forget my tariff"
+  "yourTariffForget": "Forget my tariff",
+  "chargeTitle": "Charge the car",
+  "chargeOpen": "Plan a charge",
+  "chargeSubtitle": "The cheapest hours before your deadline, even if they are not in a row.",
+  "chargeTarget": "Energy needed (kWh)",
+  "chargePower": "Charger power (kW)",
+  "chargeReadyBy": "Ready by",
+  "chargeMinutes": "{minutes} min",
+  "chargeDelivers": "Delivers {energy} kWh",
+  "chargeAverage": "{price} {unit} on average",
+  "chargeShort": "{energy} kWh short by then"
 }

@@ -1,3 +1,4 @@
+import 'package:app/models/extensions/future_intervals_extension.dart';
 import 'package:app/presentation/best_hours/models/appliance.dart';
 import 'package:bloc/bloc.dart';
 import 'package:decimal/decimal.dart';
@@ -37,7 +38,10 @@ final class BestHoursCubit extends Cubit<BestHoursState> {
       }
     }
 
-    final intervals = await _intervalsFrom(today, now: now);
+    final intervals = await _powerbillRepository.futureIntervals(
+      today,
+      now: now,
+    );
     emit(_rank(appliance: chosen, intervals: intervals));
   }
 
@@ -57,34 +61,6 @@ final class BestHoursCubit extends Cubit<BestHoursState> {
     if (loaded is! BestHoursLoaded || !loaded.appliance.isCustom) return;
     if (available.contains(loaded.appliance)) return;
     select(Appliance.initial);
-  }
-
-  /// The intervals still worth planning against: everything from now onward,
-  /// today plus tomorrow when tomorrow has already been published.
-  ///
-  /// Only future intervals are kept, since recommending a 03:00 slot at 14:00
-  /// is not something anybody can act on. The comparison is on absolute
-  /// instants, so it is correct on any device timezone.
-  ///
-  /// Tomorrow is appended because Spanish prices are published a day ahead, so
-  /// by the evening the useful answer is usually "03:00 tonight". The planner
-  /// joins the two days only where the data is genuinely contiguous, so a
-  /// missing tomorrow just shortens the search rather than inventing a window.
-  Future<List<PowerbillEntity>> _intervalsFrom(
-    String today, {
-    DateTime? now,
-  }) async {
-    final instant = (now ?? DateTime.now()).toUtc();
-
-    final rows = await _powerbillRepository.getPowerbillByDate(today);
-    // A calendar increment on the tariff day itself, so it stays anchored to
-    // the publication zone rather than drifting onto the device's calendar.
-    final next = await _powerbillRepository.getPowerbillByDate(today.nextDay);
-
-    return [
-      ...rows,
-      ...next,
-    ].where((interval) => interval.endsAt.isAfter(instant)).toList();
   }
 
   BestHoursLoaded _rank({

@@ -46,7 +46,7 @@ void main() {
     'packages/app/lib/main_staging.dart': 102,
     'packages/app/lib/models/extensions/build_context_extension.dart': 215,
     'packages/app/lib/presentation/app/screen/app_screen.dart': 125,
-    'packages/app/lib/presentation/best_hours/view/best_hours_view.dart': 155,
+    'packages/app/lib/presentation/best_hours/view/best_hours_view.dart': 148,
     'packages/app/lib/presentation/best_hours/widgets/best_window_card.dart':
         144,
     'packages/app/lib/presentation/compare/cubit/compare_state.dart': 103,

@@ -1807,6 +1807,66 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Forget my tariff'**
   String get yourTariffForget;
+
+  /// Title of the charge planning screen
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Charge the car'**
+  String get chargeTitle;
+
+  /// Button on Best hours opening the charge planner
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Plan a charge'**
+  String get chargeOpen;
+
+  /// Explains that the chosen hours need not be consecutive
+  ///
+  /// In en_EN, this message translates to:
+  /// **'The cheapest hours before your deadline, even if they are not in a row.'**
+  String get chargeSubtitle;
+
+  /// Label of the field asking how many kWh are needed
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Energy needed (kWh)'**
+  String get chargeTarget;
+
+  /// Label of the field asking the charger's power in kW
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Charger power (kW)'**
+  String get chargePower;
+
+  /// Label of the control choosing the deadline
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Ready by'**
+  String get chargeReadyBy;
+
+  /// How many minutes of a partly used hour the car charges for
+  ///
+  /// In en_EN, this message translates to:
+  /// **'{minutes} min'**
+  String chargeMinutes(String minutes);
+
+  /// How much energy the plan delivers in total
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Delivers {energy} kWh'**
+  String chargeDelivers(String energy);
+
+  /// The mean price paid across the whole charge
+  ///
+  /// In en_EN, this message translates to:
+  /// **'{price} {unit} on average'**
+  String chargeAverage(String price, String unit);
+
+  /// How much energy the deadline leaves undelivered
+  ///
+  /// In en_EN, this message translates to:
+  /// **'{energy} kWh short by then'**
+  String chargeShort(String energy);
 }
 
 class _AppLocalizationsDelegate

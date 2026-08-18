@@ -967,6 +967,45 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get yourTariffForget => 'Dimentica la mia tariffa';
+
+  @override
+  String get chargeTitle => 'Ricaricare l\'auto';
+
+  @override
+  String get chargeOpen => 'Pianifica una ricarica';
+
+  @override
+  String get chargeSubtitle =>
+      'Le ore più economiche prima della tua scadenza, anche se non consecutive.';
+
+  @override
+  String get chargeTarget => 'Energia necessaria (kWh)';
+
+  @override
+  String get chargePower => 'Potenza del caricatore (kW)';
+
+  @override
+  String get chargeReadyBy => 'Pronto per le';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Fornisce $energy kWh';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return '$price $unit in media';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return 'Mancano $energy kWh entro allora';
+  }
 }
 
 /// The translations for Italian, as used in Italy (`it_IT`).
@@ -1932,4 +1971,43 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
 
   @override
   String get yourTariffForget => 'Dimentica la mia tariffa';
+
+  @override
+  String get chargeTitle => 'Ricaricare l\'auto';
+
+  @override
+  String get chargeOpen => 'Pianifica una ricarica';
+
+  @override
+  String get chargeSubtitle =>
+      'Le ore più economiche prima della tua scadenza, anche se non consecutive.';
+
+  @override
+  String get chargeTarget => 'Energia necessaria (kWh)';
+
+  @override
+  String get chargePower => 'Potenza del caricatore (kW)';
+
+  @override
+  String get chargeReadyBy => 'Pronto per le';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Fornisce $energy kWh';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return '$price $unit in media';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return 'Mancano $energy kWh entro allora';
+  }
 }

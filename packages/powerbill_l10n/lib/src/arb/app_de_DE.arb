@@ -548,5 +548,15 @@
   "yourTariffLlano": "Mittel (llano)",
   "yourTariffValle": "Schwachlast (valle)",
   "yourTariffBeforeTax": "Ohne Steuern",
-  "yourTariffForget": "Meinen Tarif vergessen"
+  "yourTariffForget": "Meinen Tarif vergessen",
+  "chargeTitle": "Auto laden",
+  "chargeOpen": "Ladevorgang planen",
+  "chargeSubtitle": "Die günstigsten Stunden vor deiner Frist, auch wenn sie nicht aufeinanderfolgen.",
+  "chargeTarget": "Benötigte Energie (kWh)",
+  "chargePower": "Ladeleistung (kW)",
+  "chargeReadyBy": "Fertig um",
+  "chargeMinutes": "{minutes} Min",
+  "chargeDelivers": "Liefert {energy} kWh",
+  "chargeAverage": "{price} {unit} im Schnitt",
+  "chargeShort": "{energy} kWh fehlen bis dahin"
 }

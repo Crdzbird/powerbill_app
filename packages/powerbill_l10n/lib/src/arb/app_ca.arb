@@ -548,5 +548,15 @@
   "yourTariffLlano": "Pla",
   "yourTariffValle": "Vall",
   "yourTariffBeforeTax": "Sense impostos",
-  "yourTariffForget": "Oblidar la meva tarifa"
+  "yourTariffForget": "Oblidar la meva tarifa",
+  "chargeTitle": "Carregar el cotxe",
+  "chargeOpen": "Planificar una càrrega",
+  "chargeSubtitle": "Les hores més barates abans de la teva hora límit, encara que no siguin seguides.",
+  "chargeTarget": "Energia necessària (kWh)",
+  "chargePower": "Potència del carregador (kW)",
+  "chargeReadyBy": "Llest a les",
+  "chargeMinutes": "{minutes} min",
+  "chargeDelivers": "Aporta {energy} kWh",
+  "chargeAverage": "{price} {unit} de mitjana",
+  "chargeShort": "Falten {energy} kWh per aleshores"
 }

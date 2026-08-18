@@ -1,4 +1,5 @@
 import 'package:app/presentation/best_hours/screen/best_hours_screen.dart';
+import 'package:app/presentation/charge/screen/charge_screen.dart';
 import 'package:app/presentation/compare/screen/compare_screen.dart';
 import 'package:app/presentation/dashboard/screen/dashboard_screen.dart';
 import 'package:app/presentation/day_trend/day_trend_screen.dart';
@@ -50,6 +51,11 @@ final class PowerbillTabRoute {
         routes: [
           PowerbillRoutes.bestHours.go(
             builder: (_, _) => const BestHoursScreen(),
+            routes: [
+              PowerbillRoutes.charge.go(
+                builder: (_, _) => const ChargeScreen(),
+              ),
+            ],
           ),
         ],
       ),

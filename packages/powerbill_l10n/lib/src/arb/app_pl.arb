@@ -548,5 +548,15 @@
   "yourTariffLlano": "Średnia (llano)",
   "yourTariffValle": "Dolina (valle)",
   "yourTariffBeforeTax": "Bez podatku",
-  "yourTariffForget": "Zapomnij moją taryfę"
+  "yourTariffForget": "Zapomnij moją taryfę",
+  "chargeTitle": "Ładowanie auta",
+  "chargeOpen": "Zaplanuj ładowanie",
+  "chargeSubtitle": "Najtańsze godziny przed twoim terminem, nawet jeśli nie są pod rząd.",
+  "chargeTarget": "Potrzebna energia (kWh)",
+  "chargePower": "Moc ładowarki (kW)",
+  "chargeReadyBy": "Gotowe na",
+  "chargeMinutes": "{minutes} min",
+  "chargeDelivers": "Dostarcza {energy} kWh",
+  "chargeAverage": "Średnio {price} {unit}",
+  "chargeShort": "Brakuje {energy} kWh do tego czasu"
 }

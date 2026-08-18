@@ -962,6 +962,45 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get yourTariffForget => 'Glöm mitt avtal';
+
+  @override
+  String get chargeTitle => 'Ladda bilen';
+
+  @override
+  String get chargeOpen => 'Planera en laddning';
+
+  @override
+  String get chargeSubtitle =>
+      'De billigaste timmarna före din deadline, även om de inte följer på varandra.';
+
+  @override
+  String get chargeTarget => 'Energi som behövs (kWh)';
+
+  @override
+  String get chargePower => 'Laddarens effekt (kW)';
+
+  @override
+  String get chargeReadyBy => 'Klar till';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Ger $energy kWh';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return '$price $unit i snitt';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return '$energy kWh saknas till dess';
+  }
 }
 
 /// The translations for Swedish, as used in Sweden (`sv_SE`).
@@ -1922,4 +1961,43 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String get yourTariffForget => 'Glöm mitt avtal';
+
+  @override
+  String get chargeTitle => 'Ladda bilen';
+
+  @override
+  String get chargeOpen => 'Planera en laddning';
+
+  @override
+  String get chargeSubtitle =>
+      'De billigaste timmarna före din deadline, även om de inte följer på varandra.';
+
+  @override
+  String get chargeTarget => 'Energi som behövs (kWh)';
+
+  @override
+  String get chargePower => 'Laddarens effekt (kW)';
+
+  @override
+  String get chargeReadyBy => 'Klar till';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Ger $energy kWh';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return '$price $unit i snitt';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return '$energy kWh saknas till dess';
+  }
 }

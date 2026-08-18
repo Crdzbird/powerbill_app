@@ -962,6 +962,45 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get yourTariffForget => 'Uită tariful meu';
+
+  @override
+  String get chargeTitle => 'Încarcă mașina';
+
+  @override
+  String get chargeOpen => 'Planifică o încărcare';
+
+  @override
+  String get chargeSubtitle =>
+      'Cele mai ieftine ore înainte de termenul tău, chiar dacă nu sunt consecutive.';
+
+  @override
+  String get chargeTarget => 'Energie necesară (kWh)';
+
+  @override
+  String get chargePower => 'Puterea încărcătorului (kW)';
+
+  @override
+  String get chargeReadyBy => 'Gata la';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Livrează $energy kWh';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return '$price $unit în medie';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return 'Lipsesc $energy kWh până atunci';
+  }
 }
 
 /// The translations for Romanian Moldavian Moldovan, as used in Romania (`ro_RO`).
@@ -1922,4 +1961,43 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String get yourTariffForget => 'Uită tariful meu';
+
+  @override
+  String get chargeTitle => 'Încarcă mașina';
+
+  @override
+  String get chargeOpen => 'Planifică o încărcare';
+
+  @override
+  String get chargeSubtitle =>
+      'Cele mai ieftine ore înainte de termenul tău, chiar dacă nu sunt consecutive.';
+
+  @override
+  String get chargeTarget => 'Energie necesară (kWh)';
+
+  @override
+  String get chargePower => 'Puterea încărcătorului (kW)';
+
+  @override
+  String get chargeReadyBy => 'Gata la';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Livrează $energy kWh';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return '$price $unit în medie';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return 'Lipsesc $energy kWh până atunci';
+  }
 }

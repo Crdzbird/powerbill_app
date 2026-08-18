@@ -607,5 +607,15 @@
   "yourTariffLlano": "Intermedia (llano)",
   "yourTariffValle": "Fuori punta (valle)",
   "yourTariffBeforeTax": "Senza imposte",
-  "yourTariffForget": "Dimentica la mia tariffa"
+  "yourTariffForget": "Dimentica la mia tariffa",
+  "chargeTitle": "Ricaricare l'auto",
+  "chargeOpen": "Pianifica una ricarica",
+  "chargeSubtitle": "Le ore più economiche prima della tua scadenza, anche se non consecutive.",
+  "chargeTarget": "Energia necessaria (kWh)",
+  "chargePower": "Potenza del caricatore (kW)",
+  "chargeReadyBy": "Pronto per le",
+  "chargeMinutes": "{minutes} min",
+  "chargeDelivers": "Fornisce {energy} kWh",
+  "chargeAverage": "{price} {unit} in media",
+  "chargeShort": "Mancano {energy} kWh entro allora"
 }

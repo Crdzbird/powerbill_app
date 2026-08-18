@@ -607,5 +607,15 @@
   "yourTariffLlano": "Mellan (llano)",
   "yourTariffValle": "Låg (valle)",
   "yourTariffBeforeTax": "Före skatt",
-  "yourTariffForget": "Glöm mitt avtal"
+  "yourTariffForget": "Glöm mitt avtal",
+  "chargeTitle": "Ladda bilen",
+  "chargeOpen": "Planera en laddning",
+  "chargeSubtitle": "De billigaste timmarna före din deadline, även om de inte följer på varandra.",
+  "chargeTarget": "Energi som behövs (kWh)",
+  "chargePower": "Laddarens effekt (kW)",
+  "chargeReadyBy": "Klar till",
+  "chargeMinutes": "{minutes} min",
+  "chargeDelivers": "Ger {energy} kWh",
+  "chargeAverage": "{price} {unit} i snitt",
+  "chargeShort": "{energy} kWh saknas till dess"
 }

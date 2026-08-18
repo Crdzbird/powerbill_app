@@ -963,6 +963,45 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get yourTariffForget => 'Oublier mon tarif';
+
+  @override
+  String get chargeTitle => 'Recharger la voiture';
+
+  @override
+  String get chargeOpen => 'Planifier une recharge';
+
+  @override
+  String get chargeSubtitle =>
+      'Les heures les moins chères avant votre échéance, même non consécutives.';
+
+  @override
+  String get chargeTarget => 'Énergie nécessaire (kWh)';
+
+  @override
+  String get chargePower => 'Puissance du chargeur (kW)';
+
+  @override
+  String get chargeReadyBy => 'Prêt à';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Apporte $energy kWh';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return '$price $unit en moyenne';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return 'Il manque $energy kWh d\'ici là';
+  }
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -1924,4 +1963,43 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get yourTariffForget => 'Oublier mon tarif';
+
+  @override
+  String get chargeTitle => 'Recharger la voiture';
+
+  @override
+  String get chargeOpen => 'Planifier une recharge';
+
+  @override
+  String get chargeSubtitle =>
+      'Les heures les moins chères avant votre échéance, même non consécutives.';
+
+  @override
+  String get chargeTarget => 'Énergie nécessaire (kWh)';
+
+  @override
+  String get chargePower => 'Puissance du chargeur (kW)';
+
+  @override
+  String get chargeReadyBy => 'Prêt à';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Apporte $energy kWh';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return '$price $unit en moyenne';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return 'Il manque $energy kWh d\'ici là';
+  }
 }

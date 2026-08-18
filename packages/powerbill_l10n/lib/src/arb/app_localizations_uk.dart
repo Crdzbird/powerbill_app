@@ -957,6 +957,45 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get yourTariffForget => 'Забути мій тариф';
+
+  @override
+  String get chargeTitle => 'Зарядити авто';
+
+  @override
+  String get chargeOpen => 'Спланувати зарядку';
+
+  @override
+  String get chargeSubtitle =>
+      'Найдешевші години до вашого терміну, навіть якщо вони не поспіль.';
+
+  @override
+  String get chargeTarget => 'Потрібно енергії (кВт-год)';
+
+  @override
+  String get chargePower => 'Потужність зарядки (кВт)';
+
+  @override
+  String get chargeReadyBy => 'Готово до';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes хв';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Дає $energy кВт-год';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return 'У середньому $price $unit';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return 'Бракує $energy кВт-год до того часу';
+  }
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -1912,4 +1951,43 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get yourTariffForget => 'Забути мій тариф';
+
+  @override
+  String get chargeTitle => 'Зарядити авто';
+
+  @override
+  String get chargeOpen => 'Спланувати зарядку';
+
+  @override
+  String get chargeSubtitle =>
+      'Найдешевші години до вашого терміну, навіть якщо вони не поспіль.';
+
+  @override
+  String get chargeTarget => 'Потрібно енергії (кВт-год)';
+
+  @override
+  String get chargePower => 'Потужність зарядки (кВт)';
+
+  @override
+  String get chargeReadyBy => 'Готово до';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes хв';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Дає $energy кВт-год';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return 'У середньому $price $unit';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return 'Бракує $energy кВт-год до того часу';
+  }
 }

@@ -957,6 +957,45 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get yourTariffForget => 'Забыть мой тариф';
+
+  @override
+  String get chargeTitle => 'Зарядить машину';
+
+  @override
+  String get chargeOpen => 'Спланировать зарядку';
+
+  @override
+  String get chargeSubtitle =>
+      'Самые дешёвые часы до вашего срока, даже если они не подряд.';
+
+  @override
+  String get chargeTarget => 'Нужно энергии (кВтч)';
+
+  @override
+  String get chargePower => 'Мощность зарядки (кВт)';
+
+  @override
+  String get chargeReadyBy => 'Готово к';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes мин';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Даёт $energy кВтч';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return 'В среднем $price $unit';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return 'Не хватает $energy кВтч к этому времени';
+  }
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -1912,4 +1951,43 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get yourTariffForget => 'Забыть мой тариф';
+
+  @override
+  String get chargeTitle => 'Зарядить машину';
+
+  @override
+  String get chargeOpen => 'Спланировать зарядку';
+
+  @override
+  String get chargeSubtitle =>
+      'Самые дешёвые часы до вашего срока, даже если они не подряд.';
+
+  @override
+  String get chargeTarget => 'Нужно энергии (кВтч)';
+
+  @override
+  String get chargePower => 'Мощность зарядки (кВт)';
+
+  @override
+  String get chargeReadyBy => 'Готово к';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes мин';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Даёт $energy кВтч';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return 'В среднем $price $unit';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return 'Не хватает $energy кВтч к этому времени';
+  }
 }

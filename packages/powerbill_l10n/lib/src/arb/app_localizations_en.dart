@@ -960,6 +960,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get yourTariffForget => 'Forget my tariff';
+
+  @override
+  String get chargeTitle => 'Charge the car';
+
+  @override
+  String get chargeOpen => 'Plan a charge';
+
+  @override
+  String get chargeSubtitle =>
+      'The cheapest hours before your deadline, even if they are not in a row.';
+
+  @override
+  String get chargeTarget => 'Energy needed (kWh)';
+
+  @override
+  String get chargePower => 'Charger power (kW)';
+
+  @override
+  String get chargeReadyBy => 'Ready by';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Delivers $energy kWh';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return '$price $unit on average';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return '$energy kWh short by then';
+  }
 }
 
 /// The translations for English (`en_EN`).
@@ -1918,6 +1957,45 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get yourTariffForget => 'Forget my tariff';
+
+  @override
+  String get chargeTitle => 'Charge the car';
+
+  @override
+  String get chargeOpen => 'Plan a charge';
+
+  @override
+  String get chargeSubtitle =>
+      'The cheapest hours before your deadline, even if they are not in a row.';
+
+  @override
+  String get chargeTarget => 'Energy needed (kWh)';
+
+  @override
+  String get chargePower => 'Charger power (kW)';
+
+  @override
+  String get chargeReadyBy => 'Ready by';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Delivers $energy kWh';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return '$price $unit on average';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return '$energy kWh short by then';
+  }
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -2876,4 +2954,43 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get yourTariffForget => 'Forget my tariff';
+
+  @override
+  String get chargeTitle => 'Charge the car';
+
+  @override
+  String get chargeOpen => 'Plan a charge';
+
+  @override
+  String get chargeSubtitle =>
+      'The cheapest hours before your deadline, even if they are not in a row.';
+
+  @override
+  String get chargeTarget => 'Energy needed (kWh)';
+
+  @override
+  String get chargePower => 'Charger power (kW)';
+
+  @override
+  String get chargeReadyBy => 'Ready by';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Delivers $energy kWh';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return '$price $unit on average';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return '$energy kWh short by then';
+  }
 }

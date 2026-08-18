@@ -963,6 +963,45 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get yourTariffForget => 'Ahaztu nire tarifa';
+
+  @override
+  String get chargeTitle => 'Kargatu autoa';
+
+  @override
+  String get chargeOpen => 'Planifikatu karga bat';
+
+  @override
+  String get chargeSubtitle =>
+      'Zure mugako ordua baino lehenagoko ordu merkeenak, jarraian ez badaude ere.';
+
+  @override
+  String get chargeTarget => 'Behar den energia (kWh)';
+
+  @override
+  String get chargePower => 'Kargagailuaren potentzia (kW)';
+
+  @override
+  String get chargeReadyBy => 'Prest ordu honetarako';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return '$energy kWh ematen ditu';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return '$price $unit batez beste';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return '$energy kWh falta dira orduko';
+  }
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -1924,4 +1963,43 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get yourTariffForget => 'Ahaztu nire tarifa';
+
+  @override
+  String get chargeTitle => 'Kargatu autoa';
+
+  @override
+  String get chargeOpen => 'Planifikatu karga bat';
+
+  @override
+  String get chargeSubtitle =>
+      'Zure mugako ordua baino lehenagoko ordu merkeenak, jarraian ez badaude ere.';
+
+  @override
+  String get chargeTarget => 'Behar den energia (kWh)';
+
+  @override
+  String get chargePower => 'Kargagailuaren potentzia (kW)';
+
+  @override
+  String get chargeReadyBy => 'Prest ordu honetarako';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return '$energy kWh ematen ditu';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return '$price $unit batez beste';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return '$energy kWh falta dira orduko';
+  }
 }

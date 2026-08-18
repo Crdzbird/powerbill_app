@@ -548,5 +548,15 @@
   "yourTariffLlano": "Середній (llano)",
   "yourTariffValle": "Нічний (valle)",
   "yourTariffBeforeTax": "Без податків",
-  "yourTariffForget": "Забути мій тариф"
+  "yourTariffForget": "Забути мій тариф",
+  "chargeTitle": "Зарядити авто",
+  "chargeOpen": "Спланувати зарядку",
+  "chargeSubtitle": "Найдешевші години до вашого терміну, навіть якщо вони не поспіль.",
+  "chargeTarget": "Потрібно енергії (кВт-год)",
+  "chargePower": "Потужність зарядки (кВт)",
+  "chargeReadyBy": "Готово до",
+  "chargeMinutes": "{minutes} хв",
+  "chargeDelivers": "Дає {energy} кВт-год",
+  "chargeAverage": "У середньому {price} {unit}",
+  "chargeShort": "Бракує {energy} кВт-год до того часу"
 }

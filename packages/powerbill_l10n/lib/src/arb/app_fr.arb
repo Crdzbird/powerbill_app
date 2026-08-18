@@ -607,5 +607,15 @@
   "yourTariffLlano": "Intermédiaire (llano)",
   "yourTariffValle": "Creuse (valle)",
   "yourTariffBeforeTax": "Hors taxes",
-  "yourTariffForget": "Oublier mon tarif"
+  "yourTariffForget": "Oublier mon tarif",
+  "chargeTitle": "Recharger la voiture",
+  "chargeOpen": "Planifier une recharge",
+  "chargeSubtitle": "Les heures les moins chères avant votre échéance, même non consécutives.",
+  "chargeTarget": "Énergie nécessaire (kWh)",
+  "chargePower": "Puissance du chargeur (kW)",
+  "chargeReadyBy": "Prêt à",
+  "chargeMinutes": "{minutes} min",
+  "chargeDelivers": "Apporte {energy} kWh",
+  "chargeAverage": "{price} {unit} en moyenne",
+  "chargeShort": "Il manque {energy} kWh d'ici là"
 }

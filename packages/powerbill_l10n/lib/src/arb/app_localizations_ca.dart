@@ -961,6 +961,45 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get yourTariffForget => 'Oblidar la meva tarifa';
+
+  @override
+  String get chargeTitle => 'Carregar el cotxe';
+
+  @override
+  String get chargeOpen => 'Planificar una càrrega';
+
+  @override
+  String get chargeSubtitle =>
+      'Les hores més barates abans de la teva hora límit, encara que no siguin seguides.';
+
+  @override
+  String get chargeTarget => 'Energia necessària (kWh)';
+
+  @override
+  String get chargePower => 'Potència del carregador (kW)';
+
+  @override
+  String get chargeReadyBy => 'Llest a les';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Aporta $energy kWh';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return '$price $unit de mitjana';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return 'Falten $energy kWh per aleshores';
+  }
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -1920,6 +1959,45 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get yourTariffForget => 'Oblidar la meva tarifa';
+
+  @override
+  String get chargeTitle => 'Carregar el cotxe';
+
+  @override
+  String get chargeOpen => 'Planificar una càrrega';
+
+  @override
+  String get chargeSubtitle =>
+      'Les hores més barates abans de la teva hora límit, encara que no siguin seguides.';
+
+  @override
+  String get chargeTarget => 'Energia necessària (kWh)';
+
+  @override
+  String get chargePower => 'Potència del carregador (kW)';
+
+  @override
+  String get chargeReadyBy => 'Llest a les';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Aporta $energy kWh';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return '$price $unit de mitjana';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return 'Falten $energy kWh per aleshores';
+  }
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -2882,4 +2960,43 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get yourTariffForget => 'Oblidar la meva tarifa';
+
+  @override
+  String get chargeTitle => 'Carregar el cotxe';
+
+  @override
+  String get chargeOpen => 'Planificar una càrrega';
+
+  @override
+  String get chargeSubtitle =>
+      'Les hores més barates abans de la teva hora límit, encara que no siguin seguides.';
+
+  @override
+  String get chargeTarget => 'Energia necessària (kWh)';
+
+  @override
+  String get chargePower => 'Potència del carregador (kW)';
+
+  @override
+  String get chargeReadyBy => 'Llest a les';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Aporta $energy kWh';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return '$price $unit de mitjana';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return 'Falten $energy kWh per aleshores';
+  }
 }

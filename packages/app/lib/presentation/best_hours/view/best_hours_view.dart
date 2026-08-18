@@ -1,6 +1,7 @@
 import 'package:app/presentation/best_hours/cubit/best_hours_cubit.dart';
 import 'package:app/presentation/best_hours/widgets/alternative_tile.dart';
 import 'package:app/presentation/best_hours/widgets/appliance_selector.dart';
+import 'package:app/presentation/best_hours/widgets/best_hours_intro.dart';
 import 'package:app/presentation/best_hours/widgets/best_window_card.dart';
 import 'package:app/presentation/best_hours/widgets/savings_summary.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -52,17 +53,9 @@ class _LoadedBody extends StatelessWidget {
           context.read<BestHoursCubit>().load(appliance: state.appliance),
       child: AdaptiveScrollView(
         slivers: [
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-              child: Text(
-                context.l10n.bestHoursSubtitle,
-                style: context.textTheme.bodyMedium?.copyWith(
-                  color: context.colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ),
-          ),
+          // The subtitle and the charge link both introduce the screen, so
+          // they travel together.
+          SliverToBoxAdapter(child: BestHoursIntro(appliance: state.appliance)),
           SliverToBoxAdapter(
             child: ApplianceSelector(
               selected: state.appliance,

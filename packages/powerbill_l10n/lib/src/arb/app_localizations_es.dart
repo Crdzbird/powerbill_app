@@ -966,6 +966,45 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get yourTariffForget => 'Olvidar mi tarifa';
+
+  @override
+  String get chargeTitle => 'Cargar el coche';
+
+  @override
+  String get chargeOpen => 'Planificar una carga';
+
+  @override
+  String get chargeSubtitle =>
+      'Las horas más baratas antes de tu hora límite, aunque no sean seguidas.';
+
+  @override
+  String get chargeTarget => 'Energía necesaria (kWh)';
+
+  @override
+  String get chargePower => 'Potencia del cargador (kW)';
+
+  @override
+  String get chargeReadyBy => 'Listo a las';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Aporta $energy kWh';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return '$price $unit de media';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return 'Faltan $energy kWh para entonces';
+  }
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -1930,6 +1969,45 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get yourTariffForget => 'Olvidar mi tarifa';
+
+  @override
+  String get chargeTitle => 'Cargar el coche';
+
+  @override
+  String get chargeOpen => 'Planificar una carga';
+
+  @override
+  String get chargeSubtitle =>
+      'Las horas más baratas antes de tu hora límite, aunque no sean seguidas.';
+
+  @override
+  String get chargeTarget => 'Energía necesaria (kWh)';
+
+  @override
+  String get chargePower => 'Potencia del cargador (kW)';
+
+  @override
+  String get chargeReadyBy => 'Listo a las';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Aporta $energy kWh';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return '$price $unit de media';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return 'Faltan $energy kWh para entonces';
+  }
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -2894,4 +2972,43 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get yourTariffForget => 'Olvidar mi tarifa';
+
+  @override
+  String get chargeTitle => 'Cargar el coche';
+
+  @override
+  String get chargeOpen => 'Planificar una carga';
+
+  @override
+  String get chargeSubtitle =>
+      'Las horas más baratas antes de tu hora límite, aunque no sean seguidas.';
+
+  @override
+  String get chargeTarget => 'Energía necesaria (kWh)';
+
+  @override
+  String get chargePower => 'Potencia del cargador (kW)';
+
+  @override
+  String get chargeReadyBy => 'Listo a las';
+
+  @override
+  String chargeMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String chargeDelivers(String energy) {
+    return 'Aporta $energy kWh';
+  }
+
+  @override
+  String chargeAverage(String price, String unit) {
+    return '$price $unit de media';
+  }
+
+  @override
+  String chargeShort(String energy) {
+    return 'Faltan $energy kWh para entonces';
+  }
 }

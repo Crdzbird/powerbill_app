@@ -548,5 +548,15 @@
   "yourTariffLlano": "Llano",
   "yourTariffValle": "Valle",
   "yourTariffBeforeTax": "Sin impuestos",
-  "yourTariffForget": "Olvidar mi tarifa"
+  "yourTariffForget": "Olvidar mi tarifa",
+  "chargeTitle": "Cargar el coche",
+  "chargeOpen": "Planificar una carga",
+  "chargeSubtitle": "Las horas más baratas antes de tu hora límite, aunque no sean seguidas.",
+  "chargeTarget": "Energía necesaria (kWh)",
+  "chargePower": "Potencia del cargador (kW)",
+  "chargeReadyBy": "Listo a las",
+  "chargeMinutes": "{minutes} min",
+  "chargeDelivers": "Aporta {energy} kWh",
+  "chargeAverage": "{price} {unit} de media",
+  "chargeShort": "Faltan {energy} kWh para entonces"
 }

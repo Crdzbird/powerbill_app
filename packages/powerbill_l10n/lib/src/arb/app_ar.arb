@@ -607,5 +607,15 @@
   "yourTariffLlano": "المتوسطة (llano)",
   "yourTariffValle": "المنخفضة (valle)",
   "yourTariffBeforeTax": "قبل الضريبة",
-  "yourTariffForget": "نسيان تعرفتي"
+  "yourTariffForget": "نسيان تعرفتي",
+  "chargeTitle": "شحن السيارة",
+  "chargeOpen": "خطط لعملية شحن",
+  "chargeSubtitle": "أرخص الساعات قبل الموعد الذي حددته، حتى لو لم تكن متتالية.",
+  "chargeTarget": "الطاقة المطلوبة (كيلوواط ساعة)",
+  "chargePower": "قدرة الشاحن (كيلوواط)",
+  "chargeReadyBy": "جاهز عند",
+  "chargeMinutes": "{minutes} دقيقة",
+  "chargeDelivers": "يوفر {energy} كيلوواط ساعة",
+  "chargeAverage": "{price} {unit} في المتوسط",
+  "chargeShort": "ينقص {energy} كيلوواط ساعة حتى ذلك الحين"
 }

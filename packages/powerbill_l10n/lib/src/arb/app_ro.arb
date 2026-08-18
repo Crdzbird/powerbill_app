@@ -607,5 +607,15 @@
   "yourTariffLlano": "Mediu (llano)",
   "yourTariffValle": "Gol (valle)",
   "yourTariffBeforeTax": "Fără taxe",
-  "yourTariffForget": "Uită tariful meu"
+  "yourTariffForget": "Uită tariful meu",
+  "chargeTitle": "Încarcă mașina",
+  "chargeOpen": "Planifică o încărcare",
+  "chargeSubtitle": "Cele mai ieftine ore înainte de termenul tău, chiar dacă nu sunt consecutive.",
+  "chargeTarget": "Energie necesară (kWh)",
+  "chargePower": "Puterea încărcătorului (kW)",
+  "chargeReadyBy": "Gata la",
+  "chargeMinutes": "{minutes} min",
+  "chargeDelivers": "Livrează {energy} kWh",
+  "chargeAverage": "{price} {unit} în medie",
+  "chargeShort": "Lipsesc {energy} kWh până atunci"
 }

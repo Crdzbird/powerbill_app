@@ -777,5 +777,58 @@
   "yourTariffForget": "Forget my tariff",
   "@yourTariffForget": {
     "description": "Button removing the stored contract"
+  },
+  "chargeTitle": "Charge the car",
+  "@chargeTitle": {
+    "description": "Title of the charge planning screen"
+  },
+  "chargeOpen": "Plan a charge",
+  "@chargeOpen": {
+    "description": "Button on Best hours opening the charge planner"
+  },
+  "chargeSubtitle": "The cheapest hours before your deadline, even if they are not in a row.",
+  "@chargeSubtitle": {
+    "description": "Explains that the chosen hours need not be consecutive"
+  },
+  "chargeTarget": "Energy needed (kWh)",
+  "@chargeTarget": {
+    "description": "Label of the field asking how many kWh are needed"
+  },
+  "chargePower": "Charger power (kW)",
+  "@chargePower": {
+    "description": "Label of the field asking the charger's power in kW"
+  },
+  "chargeReadyBy": "Ready by",
+  "@chargeReadyBy": {
+    "description": "Label of the control choosing the deadline"
+  },
+  "chargeMinutes": "{minutes} min",
+  "@chargeMinutes": {
+    "description": "How many minutes of a partly used hour the car charges for",
+    "placeholders": {
+      "minutes": {"type": "String"}
+    }
+  },
+  "chargeDelivers": "Delivers {energy} kWh",
+  "@chargeDelivers": {
+    "description": "How much energy the plan delivers in total",
+    "placeholders": {
+      "energy": {"type": "String"}
+    }
+  },
+  "chargeAverage": "{price} {unit} on average",
+  "@chargeAverage": {
+    "description": "The mean price paid across the whole charge",
+    "placeholders": {
+      "price": {"type": "String"},
+      "unit": {"type": "String"}
+    }
+  },
+  "chargeShort": "{energy} kWh short by then",
+  "@chargeShort": {
+    "description": "How much energy the deadline leaves undelivered",
+    "placeholders": {
+      "energy": {"type": "String"}
+    }
   }
 }

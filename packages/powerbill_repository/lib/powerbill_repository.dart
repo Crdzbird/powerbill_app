@@ -7,6 +7,9 @@ library;
 export 'package:local_powerbill/local_powerbill.dart'
     show
         CalendarDateTime,
+        ChargePlan,
+        ChargePlanner,
+        ChargeSlot,
         DailySummary,
         LocalDateString,
         PowerbillDailySummaries,

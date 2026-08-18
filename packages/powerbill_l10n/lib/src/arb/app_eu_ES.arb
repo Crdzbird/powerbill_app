@@ -548,5 +548,15 @@
   "yourTariffLlano": "Laua",
   "yourTariffValle": "Harana",
   "yourTariffBeforeTax": "Zergarik gabe",
-  "yourTariffForget": "Ahaztu nire tarifa"
+  "yourTariffForget": "Ahaztu nire tarifa",
+  "chargeTitle": "Kargatu autoa",
+  "chargeOpen": "Planifikatu karga bat",
+  "chargeSubtitle": "Zure mugako ordua baino lehenagoko ordu merkeenak, jarraian ez badaude ere.",
+  "chargeTarget": "Behar den energia (kWh)",
+  "chargePower": "Kargagailuaren potentzia (kW)",
+  "chargeReadyBy": "Prest ordu honetarako",
+  "chargeMinutes": "{minutes} min",
+  "chargeDelivers": "{energy} kWh ematen ditu",
+  "chargeAverage": "{price} {unit} batez beste",
+  "chargeShort": "{energy} kWh falta dira orduko"
 }

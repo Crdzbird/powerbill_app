@@ -548,5 +548,15 @@
   "yourTariffLlano": "Средний (llano)",
   "yourTariffValle": "Ночной (valle)",
   "yourTariffBeforeTax": "Без налогов",
-  "yourTariffForget": "Забыть мой тариф"
+  "yourTariffForget": "Забыть мой тариф",
+  "chargeTitle": "Зарядить машину",
+  "chargeOpen": "Спланировать зарядку",
+  "chargeSubtitle": "Самые дешёвые часы до вашего срока, даже если они не подряд.",
+  "chargeTarget": "Нужно энергии (кВтч)",
+  "chargePower": "Мощность зарядки (кВт)",
+  "chargeReadyBy": "Готово к",
+  "chargeMinutes": "{minutes} мин",
+  "chargeDelivers": "Даёт {energy} кВтч",
+  "chargeAverage": "В среднем {price} {unit}",
+  "chargeShort": "Не хватает {energy} кВтч к этому времени"
 }

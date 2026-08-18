@@ -1,5 +1,7 @@
 import 'package:app/background/price_alert_booking.dart';
+import 'package:app/background/price_alert_threshold.dart';
 import 'package:app/models/extensions/price_alert_kind_extension.dart';
+import 'package:decimal/decimal.dart';
 import 'package:local_notification/local_notification.dart';
 import 'package:local_powerbill/local_powerbill.dart';
 import 'package:local_preferences/local_preferences.dart';
@@ -10,8 +12,9 @@ import 'package:powerbill_l10n/powerbill_l10n.dart';
 /// The alerts are worked out on the device by [PriceAlertPlanner] and handed
 /// to the OS, rather than pushed. Two of the server's three topics have never
 /// fired, and none of what they promise needs a server: the prices are already
-/// in the cache. Locally they also survive a phone that never sees a push.
-/// Call it whenever a fresh day lands. It is safe to call twice.
+/// in the cache. Locally they also survive a phone that never sees a push, and
+/// one of them watches for a price this install chose, which no server could
+/// know. Call it whenever a fresh day lands. It is safe to call twice.
 final class PriceAlertScheduler {
   const PriceAlertScheduler({
     required this._notifications,
@@ -21,30 +24,20 @@ final class PriceAlertScheduler {
   final LocalNotificationDatasource _notifications;
   final PreferencesDataSource _preferences;
 
-  /// Fixed ids, one per kind, so rescheduling replaces rather than stacks.
-  ///
-  /// A day is re-fetched on every resume and every pull to refresh. Generated
-  /// ids would book another copy each pass, and tell someone six times over
-  /// that the cheapest hour had started.
-  static const Map<PriceAlertKind, int> _ids = {
-    PriceAlertKind.cheapestHour: 9001,
-    PriceAlertKind.cheapestWindow: 9002,
-    PriceAlertKind.priceSpike: 9003,
-  };
-
-  static const Map<PriceAlertKind, PreferencesEnum> _switches = {
-    PriceAlertKind.cheapestHour: PreferencesEnum.alertCheapestHour,
-    PriceAlertKind.cheapestWindow: PreferencesEnum.alertCheapestWindow,
-    PriceAlertKind.priceSpike: PreferencesEnum.alertPriceSpike,
-  };
-
   /// Whether [kind] has been switched on. Off unless asked for.
   bool isOn(PriceAlertKind kind) =>
-      _preferences.read<bool>(_switches[kind]!.cachedName) ?? false;
+      _preferences.read<bool>(kind.preference.cachedName) ?? false;
 
   /// Records whether [kind] is wanted. Does not reschedule on its own.
   Future<void> setOn(PriceAlertKind kind, {required bool enabled}) =>
-      _preferences.write<bool>(_switches[kind]!.cachedName, value: enabled);
+      _preferences.write<bool>(kind.preference.cachedName, value: enabled);
+
+  /// The price to watch for, and the figure the threshold row edits.
+  Decimal get threshold => _preferences.alertThreshold;
+
+  /// Records a new figure. Does not reschedule on its own.
+  Future<void> setThreshold(Decimal value) =>
+      _preferences.setAlertThreshold(value);
 
   /// Brings what the OS has booked into line with what [prices] deserve.
   ///
@@ -63,15 +56,20 @@ final class PriceAlertScheduler {
   }) async {
     if (prices.isEmpty) return;
 
+    final planned = prices.alertsAfter(
+      now ?? DateTime.now(),
+      below: _preferences.alertThresholdUntaxed,
+    );
     final wanted = <int, PriceAlertBooking>{
-      for (final alert in prices.alertsAfter(now ?? DateTime.now()))
-        if (isOn(alert.kind)) _ids[alert.kind]!: PriceAlertBooking.of(alert),
+      for (final alert in planned)
+        if (isOn(alert.kind))
+          alert.kind.notificationId: PriceAlertBooking.of(alert),
     };
 
     for (final request in await _notifications.pending()) {
-      // Only this app's three ids. Anything else booked belongs to another
+      // Only this app's own ids. Anything else booked belongs to another
       // feature and is none of this method's business.
-      if (!_ids.containsValue(request.id)) continue;
+      if (!PriceAlertText.books(request.id)) continue;
       final booked = PriceAlertBooking.parse(request.payload);
       if (booked != null && (wanted[request.id]?.matches(booked) ?? false)) {
         // Already booked for the same moment. Leave it where it is.

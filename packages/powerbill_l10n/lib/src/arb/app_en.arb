@@ -506,5 +506,9 @@
   "alertCheapestWindowTitle": "Cheapest stretch",
   "alertCheapestWindowBody": "The best block for a washing machine or dryer starts now.",
   "alertPriceSpikeTitle": "Price about to rise",
-  "alertPriceSpikeBody": "The price climbs sharply in the next hour."
+  "alertPriceSpikeBody": "The price climbs sharply in the next hour.",
+  "alertBelowThresholdTitle": "Below your price",
+  "alertBelowThresholdBody": "The price has dropped to the figure you set.",
+  "alertThresholdDecrease": "Lower the price",
+  "alertThresholdIncrease": "Raise the price"
 }

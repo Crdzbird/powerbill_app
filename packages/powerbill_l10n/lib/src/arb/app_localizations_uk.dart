@@ -812,6 +812,19 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get alertPriceSpikeBody => 'Наступної години ціна різко зросте.';
+
+  @override
+  String get alertBelowThresholdTitle => 'Нижче вашої ціни';
+
+  @override
+  String get alertBelowThresholdBody =>
+      'Ціна впала до встановленого вами значення.';
+
+  @override
+  String get alertThresholdDecrease => 'Зменшити ціну';
+
+  @override
+  String get alertThresholdIncrease => 'Збільшити ціну';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -1622,4 +1635,17 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get alertPriceSpikeBody => 'Наступної години ціна різко зросте.';
+
+  @override
+  String get alertBelowThresholdTitle => 'Нижче вашої ціни';
+
+  @override
+  String get alertBelowThresholdBody =>
+      'Ціна впала до встановленого вами значення.';
+
+  @override
+  String get alertThresholdDecrease => 'Зменшити ціну';
+
+  @override
+  String get alertThresholdIncrease => 'Збільшити ціну';
 }

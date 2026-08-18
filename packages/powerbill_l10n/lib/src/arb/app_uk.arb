@@ -506,5 +506,9 @@
   "alertCheapestWindowTitle": "Найкращий проміжок",
   "alertCheapestWindowBody": "Починається найкращий час для прання чи сушіння.",
   "alertPriceSpikeTitle": "Ціна скоро зросте",
-  "alertPriceSpikeBody": "Наступної години ціна різко зросте."
+  "alertPriceSpikeBody": "Наступної години ціна різко зросте.",
+  "alertBelowThresholdTitle": "Нижче вашої ціни",
+  "alertBelowThresholdBody": "Ціна впала до встановленого вами значення.",
+  "alertThresholdDecrease": "Зменшити ціну",
+  "alertThresholdIncrease": "Збільшити ціну"
 }

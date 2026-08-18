@@ -4,6 +4,7 @@ library;
 import 'package:app/background/price_alert_scheduler.dart';
 import 'package:app/presentation/settings/cubit/alerts/price_alerts_cubit.dart';
 import 'package:app/presentation/settings/widgets/alerts/price_alerts_tiles.dart';
+import 'package:app/presentation/settings/widgets/alerts/threshold_stepper.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:local_notification/local_notification.dart';
@@ -176,5 +177,48 @@ void main() {
       tester.widget<SwitchListTile>(find.byType(SwitchListTile).first).value,
       isTrue,
     );
+  });
+
+  testWidgets('the chosen price appears only under its own switch', (
+    tester,
+  ) async {
+    await pumpTiles(tester);
+
+    // Nothing is on, so there is nothing waiting for a price and no reason to
+    // show one.
+    expect(find.byType(ThresholdStepper), findsNothing);
+
+    await tester.tap(find.text('Below your price'));
+    await tester.pump();
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(find.byType(ThresholdStepper), findsOneWidget);
+    // The figure it starts at, tax included, as the dashboard would print it.
+    expect(find.textContaining('0.15000'), findsOneWidget);
+  });
+
+  testWidgets('a step moves the figure and rebooks the day', (tester) async {
+    await pumpTiles(tester);
+    await tester.tap(find.text('Below your price'));
+    await tester.pump();
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
+    await tester.pump(const Duration(seconds: 1));
+
+    await tester.tap(find.byTooltip('Raise the price'));
+    await tester.pump();
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(find.textContaining('0.16000'), findsOneWidget);
+    // The seeded day has a 0.05 hour ahead, which is under 0.16 taxed either
+    // way, so the alert is booked and the step is what rebooked it.
+    expect(scheduledIds(), contains(9004));
   });
 }

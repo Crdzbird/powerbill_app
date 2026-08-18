@@ -565,5 +565,9 @@
   "alertCheapestWindowTitle": "Meilleur créneau",
   "alertCheapestWindowBody": "Le meilleur créneau pour le lave-linge ou le sèche-linge commence.",
   "alertPriceSpikeTitle": "Le prix va monter",
-  "alertPriceSpikeBody": "Le prix augmente fortement dans l'heure qui vient."
+  "alertPriceSpikeBody": "Le prix augmente fortement dans l'heure qui vient.",
+  "alertBelowThresholdTitle": "Sous votre prix",
+  "alertBelowThresholdBody": "Le prix est descendu au montant que vous avez fixé.",
+  "alertThresholdDecrease": "Baisser le prix",
+  "alertThresholdIncrease": "Augmenter le prix"
 }

@@ -506,5 +506,9 @@
   "alertCheapestWindowTitle": "Лучший интервал",
   "alertCheapestWindowBody": "Начинается лучшее время для стирки или сушки.",
   "alertPriceSpikeTitle": "Цена скоро вырастет",
-  "alertPriceSpikeBody": "В следующий час цена резко вырастет."
+  "alertPriceSpikeBody": "В следующий час цена резко вырастет.",
+  "alertBelowThresholdTitle": "Ниже вашей цены",
+  "alertBelowThresholdBody": "Цена опустилась до заданного вами значения.",
+  "alertThresholdDecrease": "Уменьшить цену",
+  "alertThresholdIncrease": "Увеличить цену"
 }

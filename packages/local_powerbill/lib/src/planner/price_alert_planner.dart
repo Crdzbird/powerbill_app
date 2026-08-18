@@ -3,6 +3,7 @@ import 'package:local_powerbill/src/database/powerbill_database.dart';
 import 'package:local_powerbill/src/extension/powerbill_entity_extension.dart';
 import 'package:local_powerbill/src/planner/price_alert.dart';
 import 'package:local_powerbill/src/planner/price_window.dart';
+import 'package:local_powerbill/src/planner/threshold_alert.dart';
 
 /// Works out which alerts a day's prices deserve.
 extension PriceAlertPlanner on List<PowerbillEntity> {
@@ -17,10 +18,15 @@ extension PriceAlertPlanner on List<PowerbillEntity> {
   /// Best hours screen defaults to. [spikeRatio] is how much of a rise counts
   /// as sharp; at 1.5 a price has to climb by half again before anyone is told,
   /// which keeps the alert rare enough to be worth reading.
+  ///
+  /// [below] is a price somebody asked to hear about, already in whatever
+  /// terms the published amounts are in. Null means nobody asked, which is the
+  /// default and produces no alert of that kind at all.
   List<PriceAlert> alertsAfter(
     DateTime now, {
     Duration block = const Duration(hours: 2),
     double spikeRatio = 1.5,
+    Decimal? below,
   }) {
     if (isEmpty) return const [];
     final utc = now.toUtc();
@@ -54,6 +60,7 @@ extension PriceAlertPlanner on List<PowerbillEntity> {
     }
 
     if (_spike(utc, spikeRatio) case final spike?) alerts.add(spike);
+    if (belowThreshold(utc, below) case final cheap?) alerts.add(cheap);
 
     return alerts..sort((a, b) => a.at.compareTo(b.at));
   }

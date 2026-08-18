@@ -817,6 +817,19 @@ class AppLocalizationsEu extends AppLocalizations {
   @override
   String get alertPriceSpikeBody =>
       'Prezioa nabarmen igoko da hurrengo orduan.';
+
+  @override
+  String get alertBelowThresholdTitle => 'Zure prezioaren azpitik';
+
+  @override
+  String get alertBelowThresholdBody =>
+      'Prezioa zuk ezarritako zenbatekoraino jaitsi da.';
+
+  @override
+  String get alertThresholdDecrease => 'Prezioa jaitsi';
+
+  @override
+  String get alertThresholdIncrease => 'Prezioa igo';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -1632,4 +1645,17 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
   @override
   String get alertPriceSpikeBody =>
       'Prezioa nabarmen igoko da hurrengo orduan.';
+
+  @override
+  String get alertBelowThresholdTitle => 'Zure prezioaren azpitik';
+
+  @override
+  String get alertBelowThresholdBody =>
+      'Prezioa zuk ezarritako zenbatekoraino jaitsi da.';
+
+  @override
+  String get alertThresholdDecrease => 'Prezioa jaitsi';
+
+  @override
+  String get alertThresholdIncrease => 'Prezioa igo';
 }

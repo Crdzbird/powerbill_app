@@ -16,8 +16,22 @@ const _priceScale = 5;
 /// never round-trip through a [double]: they run to five decimal places, small
 /// differences matter, and they can be negative.
 extension PriceFormatting on Decimal {
-  /// The price with VAT applied. Exact — no floating point involved.
+  /// The price with VAT applied. Exact, no floating point involved.
   Decimal get withIva => this * _iva;
+
+  /// The price this one would be before VAT.
+  ///
+  /// The inverse of [withIva], for the one number that arrives taxed: the
+  /// price somebody chooses to be alerted at, which they pick from the taxed
+  /// figure on the dashboard, and which then has to be compared against the
+  /// untaxed amounts the API publishes.
+  ///
+  /// Division is the one operation here that can repeat forever, so it is told
+  /// what to round to. Ten decimals is five more than prices are published to,
+  /// which puts the rounding well below anything that could change a
+  /// comparison.
+  Decimal get withoutIva =>
+      (this / _iva).toDecimal(scaleOnInfinitePrecision: 10);
 
   /// Formatted for display, e.g. `"0.20669"` or `"-0.00030"`.
   ///

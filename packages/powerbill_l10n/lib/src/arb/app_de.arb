@@ -506,5 +506,9 @@
   "alertCheapestWindowTitle": "Bester Zeitraum",
   "alertCheapestWindowBody": "Der beste Zeitraum für Waschmaschine oder Trockner beginnt jetzt.",
   "alertPriceSpikeTitle": "Preis steigt gleich",
-  "alertPriceSpikeBody": "Der Preis steigt in der nächsten Stunde stark an."
+  "alertPriceSpikeBody": "Der Preis steigt in der nächsten Stunde stark an.",
+  "alertBelowThresholdTitle": "Unter deinem Preis",
+  "alertBelowThresholdBody": "Der Preis ist auf den von dir festgelegten Wert gefallen.",
+  "alertThresholdDecrease": "Preis senken",
+  "alertThresholdIncrease": "Preis erhöhen"
 }

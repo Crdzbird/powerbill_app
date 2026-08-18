@@ -66,7 +66,7 @@ LCOV_INFO    := $(COVERAGE_DIR)/lcov.info
 EXCLUDED     := '*.g.dart' '*.drift.dart' '*.freezed.dart' '*app_localizations*'
 
 .DEFAULT_GOAL := help
-.PHONY: help analyze test coverage coverage-open version release apk video kotlin-check clean clean-coverage
+.PHONY: help analyze test coverage coverage-open version release release-ios release-android apk video kotlin-check clean clean-coverage
 
 help: ## Show this help
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -106,6 +106,12 @@ version: ## Show the version that will be built
 
 release: ## Build the app bundle and the IPA at $(VERSION)
 	tool/release.sh $(VERSION)
+
+release-ios: ## Build only the IPA at $(VERSION)
+	tool/release.sh $(VERSION) ios
+
+release-android: ## Build only the app bundle at $(VERSION)
+	tool/release.sh $(VERSION) android
 
 apk: ## Build a sideloadable release APK at $(VERSION)
 	tool/apk.sh $(VERSION)

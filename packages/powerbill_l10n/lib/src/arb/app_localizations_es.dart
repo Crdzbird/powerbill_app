@@ -820,6 +820,19 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get alertPriceSpikeBody =>
       'El precio sube con fuerza en la próxima hora.';
+
+  @override
+  String get alertBelowThresholdTitle => 'Por debajo de tu precio';
+
+  @override
+  String get alertBelowThresholdBody =>
+      'El precio ha bajado hasta la cifra que fijaste.';
+
+  @override
+  String get alertThresholdDecrease => 'Bajar el precio';
+
+  @override
+  String get alertThresholdIncrease => 'Subir el precio';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -1638,6 +1651,19 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   @override
   String get alertPriceSpikeBody =>
       'El precio sube con fuerza en la próxima hora.';
+
+  @override
+  String get alertBelowThresholdTitle => 'Por debajo de tu precio';
+
+  @override
+  String get alertBelowThresholdBody =>
+      'El precio ha bajado hasta la cifra que fijaste.';
+
+  @override
+  String get alertThresholdDecrease => 'Bajar el precio';
+
+  @override
+  String get alertThresholdIncrease => 'Subir el precio';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -2456,4 +2482,17 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
   @override
   String get alertPriceSpikeBody =>
       'El precio sube con fuerza en la próxima hora.';
+
+  @override
+  String get alertBelowThresholdTitle => 'Por debajo de tu precio';
+
+  @override
+  String get alertBelowThresholdBody =>
+      'El precio ha bajado hasta la cifra que fijaste.';
+
+  @override
+  String get alertThresholdDecrease => 'Bajar el precio';
+
+  @override
+  String get alertThresholdIncrease => 'Subir el precio';
 }

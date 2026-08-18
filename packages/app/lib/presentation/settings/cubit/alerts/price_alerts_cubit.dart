@@ -1,24 +1,32 @@
 import 'package:app/background/price_alert_scheduler.dart';
+import 'package:app/presentation/settings/cubit/alerts/price_alerts_state.dart';
+import 'package:decimal/decimal.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_powerbill/local_powerbill.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 
-/// Which price alerts are switched on.
+/// Which price alerts are switched on, and at what price.
 ///
-/// Holds the three together rather than one cubit each: they are one section
-/// of one screen, they share a scheduler, and switching any of them has the
-/// same consequence, which is that the day's bookings have to be redone.
-final class PriceAlertsCubit extends Cubit<Map<PriceAlertKind, bool>> {
+/// Holds them together rather than one cubit each: they are one section of one
+/// screen, they share a scheduler, and changing any of them has the same
+/// consequence, which is that the day's bookings have to be redone.
+final class PriceAlertsCubit extends Cubit<PriceAlertsState> {
   PriceAlertsCubit(this._scheduler, this._repository)
-    : super({
-        for (final kind in PriceAlertKind.values) kind: _scheduler.isOn(kind),
-      });
+    : super(
+        PriceAlertsState(
+          switches: {
+            for (final kind in PriceAlertKind.values)
+              kind: _scheduler.isOn(kind),
+          },
+          threshold: _scheduler.threshold,
+        ),
+      );
 
   final PriceAlertScheduler _scheduler;
 
-  /// Where the day comes from when a switch is flipped.
+  /// Where the day comes from when something changes.
   final PowerbillRepository _repository;
 
   /// Turns [kind] on or off and rebooks the day.
@@ -39,9 +47,24 @@ final class PriceAlertsCubit extends Cubit<Map<PriceAlertKind, bool>> {
     required bool enabled,
     required AppLocalizations l10n,
   }) async {
-    if (state[kind] == enabled) return;
+    if (state.isOn(kind) == enabled) return;
     await _scheduler.setOn(kind, enabled: enabled);
-    emit({...state, kind: enabled});
+    emit(state.withSwitch(kind, enabled: enabled));
+    await _scheduler.reschedule(prices: await _today(), l10n: l10n);
+  }
+
+  /// Moves the price the threshold alert watches for, and rebooks the day.
+  ///
+  /// The scheduler is read back rather than trusted, because it clamps what it
+  /// is given: a figure from outside the stepper's range comes back as the
+  /// nearest one inside it, and the row has to show what was actually kept.
+  Future<void> changeThreshold(
+    Decimal price, {
+    required AppLocalizations l10n,
+  }) async {
+    await _scheduler.setThreshold(price);
+    if (_scheduler.threshold == state.threshold) return;
+    emit(state.withThreshold(_scheduler.threshold));
     await _scheduler.reschedule(prices: await _today(), l10n: l10n);
   }
 

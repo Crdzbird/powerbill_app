@@ -506,5 +506,9 @@
   "alertCheapestWindowTitle": "Millor franja",
   "alertCheapestWindowBody": "Ara comença la millor franja per a la rentadora o l'assecadora.",
   "alertPriceSpikeTitle": "El preu pujarà",
-  "alertPriceSpikeBody": "El preu puja amb força durant la propera hora."
+  "alertPriceSpikeBody": "El preu puja amb força durant la propera hora.",
+  "alertBelowThresholdTitle": "Per sota del teu preu",
+  "alertBelowThresholdBody": "El preu ha baixat fins a la xifra que vas fixar.",
+  "alertThresholdDecrease": "Baixar el preu",
+  "alertThresholdIncrease": "Pujar el preu"
 }

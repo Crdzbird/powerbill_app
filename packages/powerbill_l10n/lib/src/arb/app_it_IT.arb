@@ -565,5 +565,9 @@
   "alertCheapestWindowTitle": "Fascia migliore",
   "alertCheapestWindowBody": "Inizia ora la fascia migliore per lavatrice o asciugatrice.",
   "alertPriceSpikeTitle": "Il prezzo sta per salire",
-  "alertPriceSpikeBody": "Il prezzo sale nettamente nella prossima ora."
+  "alertPriceSpikeBody": "Il prezzo sale nettamente nella prossima ora.",
+  "alertBelowThresholdTitle": "Sotto il tuo prezzo",
+  "alertBelowThresholdBody": "Il prezzo è sceso alla cifra che hai impostato.",
+  "alertThresholdDecrease": "Abbassa il prezzo",
+  "alertThresholdIncrease": "Alza il prezzo"
 }

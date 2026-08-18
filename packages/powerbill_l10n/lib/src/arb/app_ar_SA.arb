@@ -565,5 +565,9 @@
   "alertCheapestWindowTitle": "أفضل فترة",
   "alertCheapestWindowBody": "تبدأ الآن أفضل فترة لتشغيل الغسالة أو المجفف.",
   "alertPriceSpikeTitle": "السعر سيرتفع",
-  "alertPriceSpikeBody": "يرتفع السعر بشدة في الساعة القادمة."
+  "alertPriceSpikeBody": "يرتفع السعر بشدة في الساعة القادمة.",
+  "alertBelowThresholdTitle": "أقل من السعر الذي حددته",
+  "alertBelowThresholdBody": "انخفض السعر إلى المبلغ الذي حددته.",
+  "alertThresholdDecrease": "خفض السعر",
+  "alertThresholdIncrease": "رفع السعر"
 }

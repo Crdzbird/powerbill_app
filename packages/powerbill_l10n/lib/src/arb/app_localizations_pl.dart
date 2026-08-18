@@ -813,6 +813,19 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get alertPriceSpikeBody =>
       'Cena mocno rośnie w ciągu najbliższej godziny.';
+
+  @override
+  String get alertBelowThresholdTitle => 'Poniżej twojej ceny';
+
+  @override
+  String get alertBelowThresholdBody =>
+      'Cena spadła do ustawionej przez ciebie wartości.';
+
+  @override
+  String get alertThresholdDecrease => 'Obniż cenę';
+
+  @override
+  String get alertThresholdIncrease => 'Podnieś cenę';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -1624,4 +1637,17 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
   @override
   String get alertPriceSpikeBody =>
       'Cena mocno rośnie w ciągu najbliższej godziny.';
+
+  @override
+  String get alertBelowThresholdTitle => 'Poniżej twojej ceny';
+
+  @override
+  String get alertBelowThresholdBody =>
+      'Cena spadła do ustawionej przez ciebie wartości.';
+
+  @override
+  String get alertThresholdDecrease => 'Obniż cenę';
+
+  @override
+  String get alertThresholdIncrease => 'Podnieś cenę';
 }

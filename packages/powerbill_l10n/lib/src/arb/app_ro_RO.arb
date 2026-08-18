@@ -565,5 +565,9 @@
   "alertCheapestWindowTitle": "Cel mai bun interval",
   "alertCheapestWindowBody": "Începe acum cel mai bun interval pentru mașina de spălat sau uscător.",
   "alertPriceSpikeTitle": "Prețul urcă în curând",
-  "alertPriceSpikeBody": "Prețul crește puternic în ora următoare."
+  "alertPriceSpikeBody": "Prețul crește puternic în ora următoare.",
+  "alertBelowThresholdTitle": "Sub prețul tău",
+  "alertBelowThresholdBody": "Prețul a scăzut la valoarea pe care ai stabilit-o.",
+  "alertThresholdDecrease": "Scade prețul",
+  "alertThresholdIncrease": "Crește prețul"
 }

@@ -27,10 +27,12 @@ void main() {
   }) {
     when(() => analytics.app).thenReturn(app);
     when(() => app.isAutomaticDataCollectionEnabled).thenReturn(collecting);
-    when(() => analytics.setAnalyticsCollectionEnabled(any()))
-        .thenAnswer((_) async {});
-    when(() => app.setAutomaticDataCollectionEnabled(any()))
-        .thenAnswer((_) async {});
+    when(
+      () => analytics.setAnalyticsCollectionEnabled(any()),
+    ).thenAnswer((_) async {});
+    when(
+      () => app.setAutomaticDataCollectionEnabled(any()),
+    ).thenAnswer((_) async {});
 
     final preferences = MemoryPreferences(
       initial: stored == null ? null : {'analyticsAllowed': stored},

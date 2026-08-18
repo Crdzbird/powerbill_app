@@ -5,13 +5,29 @@
 # Obfuscation and --split-debug-info always travel together: obfuscation
 # refuses to run without it, and the symbol file it writes is the only way a
 # crash report from the store is ever readable again. Keep the directory this
-# produces with the release it came from — once it is gone, every stack trace
+# produces with the release it came from. Once it is gone, every stack trace
 # from that build is permanently a list of hex offsets.
 #
-# Usage: tool/release.sh <version>      e.g. tool/release.sh 1.0.0+1
+# The platform argument exists because the two stores do not move together. A
+# rejected iOS build that needs a resubmission has nothing to do with the aab
+# already live on Play, and rebuilding both to fix one wastes the slower half.
+# Both is still the default, because a release usually is both.
+#
+# Usage: tool/release.sh <version> [ios|android|all]
+#        tool/release.sh 1.0.0+1            both
+#        tool/release.sh 1.0.0+1 ios        the ipa alone
 set -euo pipefail
 
-VERSION="${1:?usage: tool/release.sh <version>, e.g. 1.0.0+1}"
+VERSION="${1:?usage: tool/release.sh <version> [ios|android|all], e.g. 1.0.0+1}"
+PLATFORM="${2:-all}"
+case "$PLATFORM" in
+  ios | android | all) ;;
+  *)
+    echo "unknown platform '$PLATFORM'. Use ios, android, or all." >&2
+    exit 2
+    ;;
+esac
+
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SYMBOLS="$ROOT/build/symbols/$VERSION"
 cd "$ROOT/packages/app"
@@ -22,18 +38,27 @@ cd "$ROOT/packages/app"
 source "$ROOT/tool/defines.sh"
 version_args "$VERSION"
 
-echo "==> Android app bundle"
-flutter build appbundle --release --flavor production -t lib/main_production.dart \
-  --obfuscate --split-debug-info="$SYMBOLS/android" \
-  "${VERSION_ARGS[@]}" "${DEFINES[@]}"
+if [[ "$PLATFORM" != ios ]]; then
+  echo "==> Android app bundle"
+  flutter build appbundle --release --flavor production -t lib/main_production.dart \
+    --obfuscate --split-debug-info="$SYMBOLS/android" \
+    "${VERSION_ARGS[@]}" "${DEFINES[@]}"
+fi
 
-echo "==> iOS archive"
-flutter build ipa --release --flavor production -t lib/main_production.dart \
-  --obfuscate --split-debug-info="$SYMBOLS/ios" \
-  "${VERSION_ARGS[@]}" "${DEFINES[@]}"
+if [[ "$PLATFORM" != android ]]; then
+  echo "==> iOS archive"
+  flutter build ipa --release --flavor production -t lib/main_production.dart \
+    --obfuscate --split-debug-info="$SYMBOLS/ios" \
+    "${VERSION_ARGS[@]}" "${DEFINES[@]}"
+fi
 
 echo
 echo "artefacts"
-echo "  aab  packages/app/build/app/outputs/bundle/productionRelease/"
-echo "  ipa  packages/app/build/ios/ipa/"
+[[ "$PLATFORM" != ios ]] &&
+  echo "  aab  packages/app/build/app/outputs/bundle/productionRelease/"
+[[ "$PLATFORM" != android ]] &&
+  echo "  ipa  packages/app/build/ios/ipa/"
+# Written per platform, so a one-platform build leaves the other's symbols from
+# whenever it was last built. Archive the directory with the release either
+# way: what is in it is what that release can still be debugged from.
 echo "  symbols  $SYMBOLS   <- archive these with the release"

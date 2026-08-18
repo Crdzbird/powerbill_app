@@ -818,6 +818,19 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get alertPriceSpikeBody =>
       'Le prix augmente fortement dans l\'heure qui vient.';
+
+  @override
+  String get alertBelowThresholdTitle => 'Sous votre prix';
+
+  @override
+  String get alertBelowThresholdBody =>
+      'Le prix est descendu au montant que vous avez fixé.';
+
+  @override
+  String get alertThresholdDecrease => 'Baisser le prix';
+
+  @override
+  String get alertThresholdIncrease => 'Augmenter le prix';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -1634,4 +1647,17 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   @override
   String get alertPriceSpikeBody =>
       'Le prix augmente fortement dans l\'heure qui vient.';
+
+  @override
+  String get alertBelowThresholdTitle => 'Sous votre prix';
+
+  @override
+  String get alertBelowThresholdBody =>
+      'Le prix est descendu au montant que vous avez fixé.';
+
+  @override
+  String get alertThresholdDecrease => 'Baisser le prix';
+
+  @override
+  String get alertThresholdIncrease => 'Augmenter le prix';
 }

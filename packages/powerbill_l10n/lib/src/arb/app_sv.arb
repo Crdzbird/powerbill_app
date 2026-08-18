@@ -565,5 +565,9 @@
   "alertCheapestWindowTitle": "Bästa passet",
   "alertCheapestWindowBody": "Bästa tiden för tvätt eller torktumlare börjar nu.",
   "alertPriceSpikeTitle": "Priset stiger snart",
-  "alertPriceSpikeBody": "Priset stiger kraftigt under nästa timme."
+  "alertPriceSpikeBody": "Priset stiger kraftigt under nästa timme.",
+  "alertBelowThresholdTitle": "Under ditt pris",
+  "alertBelowThresholdBody": "Priset har sjunkit till beloppet du valde.",
+  "alertThresholdDecrease": "Sänk priset",
+  "alertThresholdIncrease": "Höj priset"
 }

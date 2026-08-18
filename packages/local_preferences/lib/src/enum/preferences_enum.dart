@@ -42,7 +42,22 @@ enum PreferencesEnum {
   alertCheapestWindow('alertCheapestWindow'),
 
   /// Whether to be warned that the price is about to climb sharply.
-  alertPriceSpike('alertPriceSpike');
+  alertPriceSpike('alertPriceSpike'),
+
+  /// Whether to be told the price has reached a figure this person chose.
+  ///
+  /// The only alert of the four that no server could send, because the number
+  /// it watches for belongs to one install.
+  alertBelowThreshold('alertBelowThreshold'),
+
+  /// That figure, as an exact decimal string including tax.
+  ///
+  /// A string rather than a double, for the same reason prices are stored as
+  /// strings: they run to several decimals and a binary float does not hold
+  /// them exactly. Including tax because that is the number shown largest on
+  /// the dashboard, so it is the one somebody has in mind when they choose a
+  /// price to wait for.
+  alertThresholdPrice('alertThresholdPrice');
 
   const PreferencesEnum(this.cachedName);
 

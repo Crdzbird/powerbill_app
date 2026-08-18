@@ -506,5 +506,9 @@
   "alertCheapestWindowTitle": "Tarterik onena",
   "alertCheapestWindowBody": "Garbigailurako edo lehorgailurako tarterik onena orain hasten da.",
   "alertPriceSpikeTitle": "Prezioa igoko da",
-  "alertPriceSpikeBody": "Prezioa nabarmen igoko da hurrengo orduan."
+  "alertPriceSpikeBody": "Prezioa nabarmen igoko da hurrengo orduan.",
+  "alertBelowThresholdTitle": "Zure prezioaren azpitik",
+  "alertBelowThresholdBody": "Prezioa zuk ezarritako zenbatekoraino jaitsi da.",
+  "alertThresholdDecrease": "Prezioa jaitsi",
+  "alertThresholdIncrease": "Prezioa igo"
 }

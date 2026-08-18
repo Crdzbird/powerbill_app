@@ -821,6 +821,19 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get alertPriceSpikeBody =>
       'Il prezzo sale nettamente nella prossima ora.';
+
+  @override
+  String get alertBelowThresholdTitle => 'Sotto il tuo prezzo';
+
+  @override
+  String get alertBelowThresholdBody =>
+      'Il prezzo è sceso alla cifra che hai impostato.';
+
+  @override
+  String get alertThresholdDecrease => 'Abbassa il prezzo';
+
+  @override
+  String get alertThresholdIncrease => 'Alza il prezzo';
 }
 
 /// The translations for Italian, as used in Italy (`it_IT`).
@@ -1640,4 +1653,17 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
   @override
   String get alertPriceSpikeBody =>
       'Il prezzo sale nettamente nella prossima ora.';
+
+  @override
+  String get alertBelowThresholdTitle => 'Sotto il tuo prezzo';
+
+  @override
+  String get alertBelowThresholdBody =>
+      'Il prezzo è sceso alla cifra che hai impostato.';
+
+  @override
+  String get alertThresholdDecrease => 'Abbassa il prezzo';
+
+  @override
+  String get alertThresholdIncrease => 'Alza il prezzo';
 }

@@ -814,6 +814,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get alertPriceSpikeBody => 'يرتفع السعر بشدة في الساعة القادمة.';
+
+  @override
+  String get alertBelowThresholdTitle => 'أقل من السعر الذي حددته';
+
+  @override
+  String get alertBelowThresholdBody => 'انخفض السعر إلى المبلغ الذي حددته.';
+
+  @override
+  String get alertThresholdDecrease => 'خفض السعر';
+
+  @override
+  String get alertThresholdIncrease => 'رفع السعر';
 }
 
 /// The translations for Arabic, as used in Saudi Arabia (`ar_SA`).
@@ -1626,4 +1638,16 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
 
   @override
   String get alertPriceSpikeBody => 'يرتفع السعر بشدة في الساعة القادمة.';
+
+  @override
+  String get alertBelowThresholdTitle => 'أقل من السعر الذي حددته';
+
+  @override
+  String get alertBelowThresholdBody => 'انخفض السعر إلى المبلغ الذي حددته.';
+
+  @override
+  String get alertThresholdDecrease => 'خفض السعر';
+
+  @override
+  String get alertThresholdIncrease => 'رفع السعر';
 }

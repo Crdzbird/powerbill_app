@@ -506,5 +506,9 @@
   "alertCheapestWindowTitle": "Najlepszy przedział",
   "alertCheapestWindowBody": "Zaczyna się najlepszy czas na pralkę lub suszarkę.",
   "alertPriceSpikeTitle": "Cena zaraz wzrośnie",
-  "alertPriceSpikeBody": "Cena mocno rośnie w ciągu najbliższej godziny."
+  "alertPriceSpikeBody": "Cena mocno rośnie w ciągu najbliższej godziny.",
+  "alertBelowThresholdTitle": "Poniżej twojej ceny",
+  "alertBelowThresholdBody": "Cena spadła do ustawionej przez ciebie wartości.",
+  "alertThresholdDecrease": "Obniż cenę",
+  "alertThresholdIncrease": "Podnieś cenę"
 }

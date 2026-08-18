@@ -1555,6 +1555,30 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'The price climbs sharply in the next hour.'**
   String get alertPriceSpikeBody;
+
+  /// Notification title, and switch label, for the price somebody chose to watch for
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Below your price'**
+  String get alertBelowThresholdTitle;
+
+  /// Notification body when the price reaches the chosen figure
+  ///
+  /// In en_EN, this message translates to:
+  /// **'The price has dropped to the figure you set.'**
+  String get alertBelowThresholdBody;
+
+  /// Accessibility label for the button that lowers the chosen price
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Lower the price'**
+  String get alertThresholdDecrease;
+
+  /// Accessibility label for the button that raises the chosen price
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Raise the price'**
+  String get alertThresholdIncrease;
 }
 
 class _AppLocalizationsDelegate

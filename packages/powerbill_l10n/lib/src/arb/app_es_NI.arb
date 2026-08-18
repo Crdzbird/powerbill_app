@@ -506,5 +506,9 @@
   "alertCheapestWindowTitle": "Mejor franja",
   "alertCheapestWindowBody": "Empieza ahora la mejor franja para la lavadora o la secadora.",
   "alertPriceSpikeTitle": "La luz va a subir",
-  "alertPriceSpikeBody": "El precio sube con fuerza en la próxima hora."
+  "alertPriceSpikeBody": "El precio sube con fuerza en la próxima hora.",
+  "alertBelowThresholdTitle": "Por debajo de tu precio",
+  "alertBelowThresholdBody": "El precio ha bajado hasta la cifra que fijaste.",
+  "alertThresholdDecrease": "Bajar el precio",
+  "alertThresholdIncrease": "Subir el precio"
 }

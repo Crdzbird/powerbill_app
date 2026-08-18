@@ -816,6 +816,19 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get alertPriceSpikeBody => 'Prețul crește puternic în ora următoare.';
+
+  @override
+  String get alertBelowThresholdTitle => 'Sub prețul tău';
+
+  @override
+  String get alertBelowThresholdBody =>
+      'Prețul a scăzut la valoarea pe care ai stabilit-o.';
+
+  @override
+  String get alertThresholdDecrease => 'Scade prețul';
+
+  @override
+  String get alertThresholdIncrease => 'Crește prețul';
 }
 
 /// The translations for Romanian Moldavian Moldovan, as used in Romania (`ro_RO`).
@@ -1630,4 +1643,17 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String get alertPriceSpikeBody => 'Prețul crește puternic în ora următoare.';
+
+  @override
+  String get alertBelowThresholdTitle => 'Sub prețul tău';
+
+  @override
+  String get alertBelowThresholdBody =>
+      'Prețul a scăzut la valoarea pe care ai stabilit-o.';
+
+  @override
+  String get alertThresholdDecrease => 'Scade prețul';
+
+  @override
+  String get alertThresholdIncrease => 'Crește prețul';
 }

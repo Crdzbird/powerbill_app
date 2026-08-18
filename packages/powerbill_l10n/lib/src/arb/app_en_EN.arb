@@ -583,5 +583,21 @@
   "alertPriceSpikeBody": "The price climbs sharply in the next hour.",
   "@alertPriceSpikeBody": {
     "description": "Notification body warning of a sharp price rise"
+  },
+  "alertBelowThresholdTitle": "Below your price",
+  "@alertBelowThresholdTitle": {
+    "description": "Notification title, and switch label, for the price somebody chose to watch for"
+  },
+  "alertBelowThresholdBody": "The price has dropped to the figure you set.",
+  "@alertBelowThresholdBody": {
+    "description": "Notification body when the price reaches the chosen figure"
+  },
+  "alertThresholdDecrease": "Lower the price",
+  "@alertThresholdDecrease": {
+    "description": "Accessibility label for the button that lowers the chosen price"
+  },
+  "alertThresholdIncrease": "Raise the price",
+  "@alertThresholdIncrease": {
+    "description": "Accessibility label for the button that raises the chosen price"
   }
 }

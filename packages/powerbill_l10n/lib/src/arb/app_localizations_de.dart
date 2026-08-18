@@ -818,6 +818,19 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get alertPriceSpikeBody =>
       'Der Preis steigt in der nächsten Stunde stark an.';
+
+  @override
+  String get alertBelowThresholdTitle => 'Unter deinem Preis';
+
+  @override
+  String get alertBelowThresholdBody =>
+      'Der Preis ist auf den von dir festgelegten Wert gefallen.';
+
+  @override
+  String get alertThresholdDecrease => 'Preis senken';
+
+  @override
+  String get alertThresholdIncrease => 'Preis erhöhen';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -1634,4 +1647,17 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
   @override
   String get alertPriceSpikeBody =>
       'Der Preis steigt in der nächsten Stunde stark an.';
+
+  @override
+  String get alertBelowThresholdTitle => 'Unter deinem Preis';
+
+  @override
+  String get alertBelowThresholdBody =>
+      'Der Preis ist auf den von dir festgelegten Wert gefallen.';
+
+  @override
+  String get alertThresholdDecrease => 'Preis senken';
+
+  @override
+  String get alertThresholdIncrease => 'Preis erhöhen';
 }

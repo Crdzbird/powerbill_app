@@ -1,5 +1,6 @@
 import 'package:app/background/price_alert_booking.dart';
 import 'package:app/background/price_alert_scheduler.dart';
+import 'package:decimal/decimal.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:local_notification/local_notification.dart';
@@ -338,5 +339,96 @@ void main() {
 
     verify(() => plugin.cancel(id: 9001)).called(1);
     expectNothingScheduled();
+  });
+
+  group('the price somebody chose', () {
+    test('books under its own id, leaving the other three alone', () async {
+      // 0.10 is under the 0.15 the threshold starts at, once tax comes off.
+      final it = schedulerWith({'alertBelowThreshold': true});
+      await it.reschedule(
+        prices: day(['0.30', '0.10', '0.30']),
+        l10n: l10n,
+        now: before,
+      );
+
+      expect(scheduledIds(), [9004]);
+    });
+
+    test('the figure is read as taxed, not as published', () async {
+      // 0.242 with tax is exactly 0.20 without it, so a 0.20 hour is at the
+      // limit and counts. Read as though it were untaxed, 0.20 would be well
+      // over 0.242 and nothing would ever be booked.
+      final it = schedulerWith({
+        'alertBelowThreshold': true,
+        'alertThresholdPrice': '0.242',
+      });
+      await it.reschedule(
+        prices: day(['0.30', '0.20', '0.30']),
+        l10n: l10n,
+        now: before,
+      );
+
+      expect(scheduledIds(), [9004]);
+    });
+
+    test('a day that never reaches it books nothing', () async {
+      final it = schedulerWith({
+        'alertBelowThreshold': true,
+        'alertThresholdPrice': '0.10',
+      });
+      await it.reschedule(
+        prices: day(['0.30', '0.20', '0.30']),
+        l10n: l10n,
+        now: before,
+      );
+
+      expectNothingScheduled();
+    });
+
+    test('switched off, the day is planned without it', () async {
+      final it = schedulerWith({'alertCheapestHour': true});
+      await it.reschedule(
+        prices: day(['0.30', '0.01', '0.30']),
+        l10n: l10n,
+        now: before,
+      );
+
+      // 0.01 is under any threshold, so this proves the switch decides rather
+      // than the price.
+      expect(scheduledIds(), [9001]);
+    });
+
+    test('moving the figure rebooks rather than stacks', () async {
+      final it = schedulerWith({
+        'alertBelowThreshold': true,
+        'alertThresholdPrice': '0.242',
+      });
+      final prices = day(['0.30', '0.20', '0.12', '0.30']);
+      await it.reschedule(prices: prices, l10n: l10n, now: before);
+      clearInteractions(plugin);
+
+      // Tightened to 0.121 with tax, which is 0.10 without it. The 0.20 hour
+      // no longer qualifies, so the alert moves to the 0.12 one.
+      await it.setThreshold(Decimal.parse('0.1452'));
+      await it.reschedule(prices: prices, l10n: l10n, now: before);
+
+      verify(() => plugin.cancel(id: 9004)).called(1);
+      // The payload rather than the id: `verify` consumes the calls it
+      // matches, so the same booking cannot be asked about twice, and the
+      // payload carries the kind as well as the moment.
+      final booking = PriceAlertBooking.parse(
+        scheduled(#payload).single as String?,
+      );
+      expect(booking?.kind, PriceAlertKind.belowThreshold);
+      expect(booking?.at, prices[2].startsAt);
+    });
+
+    test('the figure is clamped to what the stepper offers', () async {
+      final it = scheduler();
+
+      await it.setThreshold(Decimal.parse('9.99'));
+
+      expect(it.threshold, Decimal.parse('0.50'));
+    });
   });
 }

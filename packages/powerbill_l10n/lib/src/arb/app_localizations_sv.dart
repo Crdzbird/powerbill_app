@@ -816,6 +816,19 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get alertPriceSpikeBody => 'Priset stiger kraftigt under nästa timme.';
+
+  @override
+  String get alertBelowThresholdTitle => 'Under ditt pris';
+
+  @override
+  String get alertBelowThresholdBody =>
+      'Priset har sjunkit till beloppet du valde.';
+
+  @override
+  String get alertThresholdDecrease => 'Sänk priset';
+
+  @override
+  String get alertThresholdIncrease => 'Höj priset';
 }
 
 /// The translations for Swedish, as used in Sweden (`sv_SE`).
@@ -1630,4 +1643,17 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String get alertPriceSpikeBody => 'Priset stiger kraftigt under nästa timme.';
+
+  @override
+  String get alertBelowThresholdTitle => 'Under ditt pris';
+
+  @override
+  String get alertBelowThresholdBody =>
+      'Priset har sjunkit till beloppet du valde.';
+
+  @override
+  String get alertThresholdDecrease => 'Sänk priset';
+
+  @override
+  String get alertThresholdIncrease => 'Höj priset';
 }

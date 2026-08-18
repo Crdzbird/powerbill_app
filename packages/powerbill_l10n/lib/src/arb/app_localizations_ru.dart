@@ -812,6 +812,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get alertPriceSpikeBody => 'В следующий час цена резко вырастет.';
+
+  @override
+  String get alertBelowThresholdTitle => 'Ниже вашей цены';
+
+  @override
+  String get alertBelowThresholdBody =>
+      'Цена опустилась до заданного вами значения.';
+
+  @override
+  String get alertThresholdDecrease => 'Уменьшить цену';
+
+  @override
+  String get alertThresholdIncrease => 'Увеличить цену';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -1622,4 +1635,17 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get alertPriceSpikeBody => 'В следующий час цена резко вырастет.';
+
+  @override
+  String get alertBelowThresholdTitle => 'Ниже вашей цены';
+
+  @override
+  String get alertBelowThresholdBody =>
+      'Цена опустилась до заданного вами значения.';
+
+  @override
+  String get alertThresholdDecrease => 'Уменьшить цену';
+
+  @override
+  String get alertThresholdIncrease => 'Увеличить цену';
 }

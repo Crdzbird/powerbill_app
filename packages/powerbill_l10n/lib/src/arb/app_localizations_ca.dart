@@ -1054,6 +1054,25 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get alertTomorrowHint => 'T\'avisem la tarda en què es publica';
+
+  @override
+  String get digestTitle => 'La teva setmana';
+
+  @override
+  String digestBody(String count, String cost) {
+    return '$count usos, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days dies seguits.';
+  }
+
+  @override
+  String get digestSwitch => 'Resum setmanal';
+
+  @override
+  String get digestHint => 'Un repàs el diumenge a la tarda al que has posat';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -2106,6 +2125,25 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get alertTomorrowHint => 'T\'avisem la tarda en què es publica';
+
+  @override
+  String get digestTitle => 'La teva setmana';
+
+  @override
+  String digestBody(String count, String cost) {
+    return '$count usos, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days dies seguits.';
+  }
+
+  @override
+  String get digestSwitch => 'Resum setmanal';
+
+  @override
+  String get digestHint => 'Un repàs el diumenge a la tarda al que has posat';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -3161,4 +3199,23 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get alertTomorrowHint => 'T\'avisem la tarda en què es publica';
+
+  @override
+  String get digestTitle => 'La teva setmana';
+
+  @override
+  String digestBody(String count, String cost) {
+    return '$count usos, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days dies seguits.';
+  }
+
+  @override
+  String get digestSwitch => 'Resum setmanal';
+
+  @override
+  String get digestHint => 'Un repàs el diumenge a la tarda al que has posat';
 }

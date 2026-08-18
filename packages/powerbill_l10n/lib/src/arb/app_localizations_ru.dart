@@ -1050,6 +1050,25 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get alertTomorrowHint => 'Вечером в день публикации';
+
+  @override
+  String get digestTitle => 'Ваша неделя';
+
+  @override
+  String digestBody(String count, String cost) {
+    return 'Запусков: $count, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days дней подряд.';
+  }
+
+  @override
+  String get digestSwitch => 'Итоги недели';
+
+  @override
+  String get digestHint => 'В воскресенье вечером, что вы включали';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -2098,4 +2117,23 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get alertTomorrowHint => 'Вечером в день публикации';
+
+  @override
+  String get digestTitle => 'Ваша неделя';
+
+  @override
+  String digestBody(String count, String cost) {
+    return 'Запусков: $count, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days дней подряд.';
+  }
+
+  @override
+  String get digestSwitch => 'Итоги недели';
+
+  @override
+  String get digestHint => 'В воскресенье вечером, что вы включали';
 }

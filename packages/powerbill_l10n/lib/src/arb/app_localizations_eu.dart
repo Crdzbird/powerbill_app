@@ -1057,6 +1057,25 @@ class AppLocalizationsEu extends AppLocalizations {
   @override
   String get alertTomorrowHint =>
       'Argitaratzen den arratsaldean jakinaraziko dizugu';
+
+  @override
+  String get digestTitle => 'Zure astea';
+
+  @override
+  String digestBody(String count, String cost) {
+    return '$count erabilera, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days egun jarraian.';
+  }
+
+  @override
+  String get digestSwitch => 'Asteko laburpena';
+
+  @override
+  String get digestHint => 'Igande arratsaldean, zer erabili duzun';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -2112,4 +2131,23 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
   @override
   String get alertTomorrowHint =>
       'Argitaratzen den arratsaldean jakinaraziko dizugu';
+
+  @override
+  String get digestTitle => 'Zure astea';
+
+  @override
+  String digestBody(String count, String cost) {
+    return '$count erabilera, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days egun jarraian.';
+  }
+
+  @override
+  String get digestSwitch => 'Asteko laburpena';
+
+  @override
+  String get digestHint => 'Igande arratsaldean, zer erabili duzun';
 }

@@ -1056,6 +1056,25 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get alertTomorrowHint => 'Am Abend der Veröffentlichung';
+
+  @override
+  String get digestTitle => 'Deine Woche';
+
+  @override
+  String digestBody(String count, String cost) {
+    return '$count Läufe, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days Tage in Folge.';
+  }
+
+  @override
+  String get digestSwitch => 'Wochenrückblick';
+
+  @override
+  String get digestHint => 'Sonntagabends, was du hast laufen lassen';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -2110,4 +2129,23 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get alertTomorrowHint => 'Am Abend der Veröffentlichung';
+
+  @override
+  String get digestTitle => 'Deine Woche';
+
+  @override
+  String digestBody(String count, String cost) {
+    return '$count Läufe, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days Tage in Folge.';
+  }
+
+  @override
+  String get digestSwitch => 'Wochenrückblick';
+
+  @override
+  String get digestHint => 'Sonntagabends, was du hast laufen lassen';
 }

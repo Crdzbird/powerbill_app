@@ -1,0 +1,90 @@
+import 'package:app/background/price_alert_scheduler.dart';
+import 'package:app/presentation/best_hours/models/appliance_run.dart';
+import 'package:app/presentation/best_hours/models/run_log.dart';
+import 'package:local_notification/local_notification.dart';
+import 'package:local_powerbill/local_powerbill.dart';
+import 'package:local_preferences/local_preferences.dart';
+import 'package:powerbill_l10n/powerbill_l10n.dart';
+
+/// What the week came to, once on a Sunday evening.
+///
+/// Built only from runs somebody recorded, which is the one thing in this app
+/// that is theirs. A weekly summary of prices would be the same message sent
+/// to everyone in Spain, and a message everybody gets is one everybody mutes.
+final class WeeklyDigest {
+  const WeeklyDigest(this._notifications, this._preferences);
+
+  /// Its own id, clear of the day's alerts and of tomorrow's announcement.
+  static const int id = 9102;
+
+  /// The evening hour it goes out at. Late enough that the week is over,
+  /// early enough that it is not a notification in the night.
+  static const int fromHour = 20;
+
+  final LocalNotificationDatasource _notifications;
+  final PreferencesDataSource _preferences;
+
+  /// Whether this has been switched on. Off unless asked for.
+  bool get isOn =>
+      _preferences.read<bool>(PreferencesEnum.alertWeekly.cachedName) ?? false;
+
+  /// Records whether it is wanted.
+  Future<void> setOn({required bool enabled}) => _preferences.write<bool>(
+    PreferencesEnum.alertWeekly.cachedName,
+    value: enabled,
+  );
+
+  /// Whether [now] is a Sunday evening this has not already covered.
+  ///
+  /// The device's own weekday and clock, deliberately. This is about when
+  /// somebody is at home on a Sunday, not about which day the prices belong
+  /// to, and those are different questions.
+  bool isDue(DateTime now) {
+    if (!isOn) return false;
+    if (now.weekday != DateTime.sunday || now.hour < fromHour) return false;
+    return _preferences.read<String>(_sentKey) != now.asLocalDate;
+  }
+
+  /// Says what the week came to, if there is anything to say.
+  ///
+  /// [today] is the tariff day, which is what the runs are stamped with. The
+  /// window is the seven days ending on it, so a Sunday digest covers the week
+  /// just finished rather than a rolling fortnight.
+  Future<void> announce({
+    required String today,
+    required AppLocalizations l10n,
+    DateTime? now,
+  }) async {
+    final week = _preferences.runs.since(today.plusDays(-6));
+    // Nothing recorded is nothing to report. A digest saying "0 runs" is an
+    // accusation, and it is also the least interesting thing it could say.
+    if (week.isEmpty) return;
+    if (!await _notifications.ensurePermitted()) return;
+
+    await _notifications.show(
+      id: id,
+      title: l10n.digestTitle,
+      body: _body(week, today, l10n),
+    );
+    await _preferences.write<String>(
+      _sentKey,
+      value: (now ?? DateTime.now()).asLocalDate,
+    );
+  }
+
+  /// The sentence, with the streak on the end when there is one worth naming.
+  String _body(List<ApplianceRun> week, String today, AppLocalizations l10n) {
+    final line = l10n.digestBody('${week.length}', week.cost.toString());
+    final streak = week.streakEndingOn(today);
+    if (streak < 2) return line;
+    return '$line ${l10n.digestStreak('$streak')}';
+  }
+
+  static String get _sentKey => PreferencesEnum.weeklyDigestSent.cachedName;
+}
+
+/// Reaching the digest from the scheduler, which owns the plumbing.
+extension SchedulerDigest on PriceAlertScheduler {
+  /// The weekly summary, over the same notifications and preferences.
+  WeeklyDigest get weekly => WeeklyDigest(notifications, preferences);
+}

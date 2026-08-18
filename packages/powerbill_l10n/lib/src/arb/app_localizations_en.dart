@@ -1053,6 +1053,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alertTomorrowHint => 'Told the evening the day ahead is published';
+
+  @override
+  String get digestTitle => 'Your week';
+
+  @override
+  String digestBody(String count, String cost) {
+    return '$count runs, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days days in a row.';
+  }
+
+  @override
+  String get digestSwitch => 'Weekly summary';
+
+  @override
+  String get digestHint => 'A Sunday evening look at what you ran';
 }
 
 /// The translations for English (`en_EN`).
@@ -2104,6 +2123,25 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get alertTomorrowHint => 'Told the evening the day ahead is published';
+
+  @override
+  String get digestTitle => 'Your week';
+
+  @override
+  String digestBody(String count, String cost) {
+    return '$count runs, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days days in a row.';
+  }
+
+  @override
+  String get digestSwitch => 'Weekly summary';
+
+  @override
+  String get digestHint => 'A Sunday evening look at what you ran';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -3155,4 +3193,23 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get alertTomorrowHint => 'Told the evening the day ahead is published';
+
+  @override
+  String get digestTitle => 'Your week';
+
+  @override
+  String digestBody(String count, String cost) {
+    return '$count runs, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days days in a row.';
+  }
+
+  @override
+  String get digestSwitch => 'Weekly summary';
+
+  @override
+  String get digestHint => 'A Sunday evening look at what you ran';
 }

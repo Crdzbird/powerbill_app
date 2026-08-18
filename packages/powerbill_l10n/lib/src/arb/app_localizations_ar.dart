@@ -1048,6 +1048,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get alertTomorrowHint => 'مساء يوم نشر الأسعار';
+
+  @override
+  String get digestTitle => 'أسبوعك';
+
+  @override
+  String digestBody(String count, String cost) {
+    return '$count تشغيلات، $cost يورو.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days أيام متتالية.';
+  }
+
+  @override
+  String get digestSwitch => 'الملخص الأسبوعي';
+
+  @override
+  String get digestHint => 'مساء الأحد، ما الذي شغّلته';
 }
 
 /// The translations for Arabic, as used in Saudi Arabia (`ar_SA`).
@@ -2094,4 +2113,23 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
 
   @override
   String get alertTomorrowHint => 'مساء يوم نشر الأسعار';
+
+  @override
+  String get digestTitle => 'أسبوعك';
+
+  @override
+  String digestBody(String count, String cost) {
+    return '$count تشغيلات، $cost يورو.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days أيام متتالية.';
+  }
+
+  @override
+  String get digestSwitch => 'الملخص الأسبوعي';
+
+  @override
+  String get digestHint => 'مساء الأحد، ما الذي شغّلته';
 }

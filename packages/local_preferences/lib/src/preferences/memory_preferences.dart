@@ -19,8 +19,7 @@ part of 'preferences_datasource.dart';
 ///     later writes.
 final class MemoryPreferences implements PreferencesDataSource {
   /// Creates a store, optionally pre-seeded with [initial] values.
-  MemoryPreferences({Map<String, Object?>? initial})
-    : _values = {...?initial};
+  MemoryPreferences({Map<String, Object?>? initial}) : _values = {...?initial};
 
   final Map<String, Object?> _values;
 

@@ -12,6 +12,7 @@ final class PriceAlertsState extends Equatable {
     required this.switches,
     required this.threshold,
     this.tomorrow = false,
+    this.weekly = false,
   });
 
   /// Which alerts have been asked for.
@@ -29,6 +30,9 @@ final class PriceAlertsState extends Equatable {
   /// and it is shown when the prices arrive rather than booked for a moment.
   final bool tomorrow;
 
+  /// Whether the Sunday evening summary is on.
+  final bool weekly;
+
   /// Whether [kind] is on. Off unless asked for.
   bool isOn(PriceAlertKind kind) => switches[kind] ?? false;
 
@@ -38,6 +42,7 @@ final class PriceAlertsState extends Equatable {
         switches: {...switches, kind: enabled},
         threshold: threshold,
         tomorrow: tomorrow,
+        weekly: weekly,
       );
 
   /// A copy with the tomorrow announcement set to [enabled].
@@ -45,6 +50,15 @@ final class PriceAlertsState extends Equatable {
     switches: switches,
     threshold: threshold,
     tomorrow: enabled,
+    weekly: weekly,
+  );
+
+  /// A copy with the weekly summary set to [enabled].
+  PriceAlertsState withWeekly({required bool enabled}) => PriceAlertsState(
+    switches: switches,
+    threshold: threshold,
+    tomorrow: tomorrow,
+    weekly: enabled,
   );
 
   /// A copy watching for [price] instead.
@@ -52,8 +66,9 @@ final class PriceAlertsState extends Equatable {
     switches: switches,
     threshold: price,
     tomorrow: tomorrow,
+    weekly: weekly,
   );
 
   @override
-  List<Object?> get props => [switches, threshold, tomorrow];
+  List<Object?> get props => [switches, threshold, tomorrow, weekly];
 }

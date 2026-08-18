@@ -573,5 +573,10 @@
   "alertTomorrowTitle": "Die Preise für morgen sind da",
   "alertTomorrowBody": "Morgen am günstigsten: {from} bis {to}",
   "alertTomorrowSwitch": "Die günstigste Stunde morgen",
-  "alertTomorrowHint": "Am Abend der Veröffentlichung"
+  "alertTomorrowHint": "Am Abend der Veröffentlichung",
+  "digestTitle": "Deine Woche",
+  "digestBody": "{count} Läufe, {cost} EUR.",
+  "digestStreak": "{days} Tage in Folge.",
+  "digestSwitch": "Wochenrückblick",
+  "digestHint": "Sonntagabends, was du hast laufen lassen"
 }

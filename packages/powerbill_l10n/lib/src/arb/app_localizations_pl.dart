@@ -1052,6 +1052,25 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get alertTomorrowHint => 'Wieczorem w dniu publikacji';
+
+  @override
+  String get digestTitle => 'Twój tydzień';
+
+  @override
+  String digestBody(String count, String cost) {
+    return 'Uruchomienia: $count, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days dni z rzędu.';
+  }
+
+  @override
+  String get digestSwitch => 'Podsumowanie tygodnia';
+
+  @override
+  String get digestHint => 'W niedzielę wieczorem, co uruchomiłeś';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -2102,4 +2121,23 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get alertTomorrowHint => 'Wieczorem w dniu publikacji';
+
+  @override
+  String get digestTitle => 'Twój tydzień';
+
+  @override
+  String digestBody(String count, String cost) {
+    return 'Uruchomienia: $count, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days dni z rzędu.';
+  }
+
+  @override
+  String get digestSwitch => 'Podsumowanie tygodnia';
+
+  @override
+  String get digestHint => 'W niedzielę wieczorem, co uruchomiłeś';
 }

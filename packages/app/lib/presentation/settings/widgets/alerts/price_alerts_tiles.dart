@@ -1,11 +1,10 @@
 import 'dart:async';
-
 import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/models/extensions/price_alert_kind_extension.dart';
 import 'package:app/presentation/settings/cubit/alerts/price_alerts_cubit.dart';
 import 'package:app/presentation/settings/cubit/alerts/price_alerts_state.dart';
+import 'package:app/presentation/settings/widgets/alerts/other_day_alert_tiles.dart';
 import 'package:app/presentation/settings/widgets/alerts/threshold_stepper.dart';
-import 'package:app/presentation/settings/widgets/alerts/tomorrow_alert_tile.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_powerbill/local_powerbill.dart';
 import 'package:material_ui/material_ui.dart';
@@ -47,7 +46,7 @@ class PriceAlertsTiles extends StatelessWidget {
             if (kind.isThreshold && state.isOn(kind))
               ThresholdStepper(value: state.threshold),
           ],
-          const TomorrowAlertTile(),
+          const OtherDayAlertTiles(),
         ],
       ),
     );

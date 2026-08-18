@@ -632,5 +632,10 @@
   "alertTomorrowTitle": "I prezzi di domani sono arrivati",
   "alertTomorrowBody": "Domani il più economico: dalle {from} alle {to}",
   "alertTomorrowSwitch": "L'ora più economica di domani",
-  "alertTomorrowHint": "La sera in cui vengono pubblicati"
+  "alertTomorrowHint": "La sera in cui vengono pubblicati",
+  "digestTitle": "La tua settimana",
+  "digestBody": "{count} avvii, {cost} EUR.",
+  "digestStreak": "{days} giorni di fila.",
+  "digestSwitch": "Riepilogo settimanale",
+  "digestHint": "La domenica sera, cosa hai avviato"
 }

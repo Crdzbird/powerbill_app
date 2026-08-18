@@ -1056,6 +1056,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get alertTomorrowHint => 'Le soir de la publication';
+
+  @override
+  String get digestTitle => 'Votre semaine';
+
+  @override
+  String digestBody(String count, String cost) {
+    return '$count lancements, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days jours d\'affilée.';
+  }
+
+  @override
+  String get digestSwitch => 'Résumé hebdomadaire';
+
+  @override
+  String get digestHint => 'Le dimanche soir, ce que vous avez lancé';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -2110,4 +2129,23 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get alertTomorrowHint => 'Le soir de la publication';
+
+  @override
+  String get digestTitle => 'Votre semaine';
+
+  @override
+  String digestBody(String count, String cost) {
+    return '$count lancements, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days jours d\'affilée.';
+  }
+
+  @override
+  String get digestSwitch => 'Résumé hebdomadaire';
+
+  @override
+  String get digestHint => 'Le dimanche soir, ce que vous avez lancé';
 }

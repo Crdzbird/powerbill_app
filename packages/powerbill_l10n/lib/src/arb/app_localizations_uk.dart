@@ -1049,6 +1049,25 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get alertTomorrowHint => 'Увечері в день публікації';
+
+  @override
+  String get digestTitle => 'Ваш тиждень';
+
+  @override
+  String digestBody(String count, String cost) {
+    return 'Запусків: $count, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days днів поспіль.';
+  }
+
+  @override
+  String get digestSwitch => 'Підсумки тижня';
+
+  @override
+  String get digestHint => 'У неділю ввечері, що ви вмикали';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -2096,4 +2115,23 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get alertTomorrowHint => 'Увечері в день публікації';
+
+  @override
+  String get digestTitle => 'Ваш тиждень';
+
+  @override
+  String digestBody(String count, String cost) {
+    return 'Запусків: $count, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days днів поспіль.';
+  }
+
+  @override
+  String get digestSwitch => 'Підсумки тижня';
+
+  @override
+  String get digestHint => 'У неділю ввечері, що ви вмикали';
 }

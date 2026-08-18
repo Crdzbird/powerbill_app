@@ -45,35 +45,27 @@ enum PreferencesEnum {
   alertPriceSpike('alertPriceSpike'),
 
   /// Whether to be told the price has reached a figure this person chose.
-  ///
-  /// The only alert of the four that no server could send, because the number
-  /// it watches for belongs to one install.
+  /// The only one of the four no server could send.
   alertBelowThreshold('alertBelowThreshold'),
 
   /// That figure, as an exact decimal string including tax.
   ///
-  /// A string rather than a double, for the same reason prices are stored as
-  /// strings: they run to several decimals and a binary float does not hold
-  /// them exactly. Including tax because that is the number shown largest on
-  /// the dashboard, so it is the one somebody has in mind when they choose a
-  /// price to wait for.
+  /// A string rather than a double, like every price here: they run to several
+  /// decimals and a binary float does not hold them. Taxed because that is the
+  /// number shown largest on the dashboard.
   alertThresholdPrice('alertThresholdPrice'),
 
   /// The appliances somebody added, one JSON object each.
   ///
-  /// Here rather than in the drift database, which is documented as a cache
-  /// the next fetch refills and is dropped without ceremony when the schema
-  /// moves. These are not prices; they are the only thing in the app somebody
-  /// typed, and losing them to a cache eviction would be losing their work.
+  /// Here rather than in the drift database, which is a cache the next fetch
+  /// refills and which is dropped when the schema moves. These are the only
+  /// thing in the app somebody typed.
   customAppliances('customAppliances'),
 
-  /// The times somebody ran something when the app said to, one JSON object
-  /// each, newest first.
+  /// The times somebody ran something when the app said to, newest first.
   ///
-  /// Beside the appliances rather than in the drift database, and for the same
-  /// reason: this is the only record in the app of a decision rather than of a
-  /// price, and a cache that gets dropped when a schema moves is the wrong
-  /// place to keep one.
+  /// Beside the appliances and for the same reason: a record of a decision
+  /// rather than of a price, and a cache is the wrong place for one.
   applianceRuns('applianceRuns'),
 
   /// What somebody's own contract charges per kWh, as one JSON object.
@@ -92,7 +84,14 @@ enum PreferencesEnum {
   ///
   /// Separate from the four day-of alerts, and booked under an id outside
   /// theirs, because it is about a day the scheduler is not planning.
-  alertTomorrow('alertTomorrow');
+  alertTomorrow('alertTomorrow'),
+
+  /// Whether to get a Sunday evening summary of the week's runs.
+  alertWeekly('alertWeekly'),
+
+  /// The day the last summary went out, so a Sunday spent opening the app
+  /// does not produce one notification per visit.
+  weeklyDigestSent('weeklyDigestSent');
 
   const PreferencesEnum(this.cachedName);
 

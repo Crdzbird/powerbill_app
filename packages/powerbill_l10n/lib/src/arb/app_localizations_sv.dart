@@ -1054,6 +1054,25 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get alertTomorrowHint => 'Kvällen då de publiceras';
+
+  @override
+  String get digestTitle => 'Din vecka';
+
+  @override
+  String digestBody(String count, String cost) {
+    return '$count körningar, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days dagar i rad.';
+  }
+
+  @override
+  String get digestSwitch => 'Veckosammanfattning';
+
+  @override
+  String get digestHint => 'På söndagskvällen, vad du har kört';
 }
 
 /// The translations for Swedish, as used in Sweden (`sv_SE`).
@@ -2106,4 +2125,23 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String get alertTomorrowHint => 'Kvällen då de publiceras';
+
+  @override
+  String get digestTitle => 'Din vecka';
+
+  @override
+  String digestBody(String count, String cost) {
+    return '$count körningar, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days dagar i rad.';
+  }
+
+  @override
+  String get digestSwitch => 'Veckosammanfattning';
+
+  @override
+  String get digestHint => 'På söndagskvällen, vad du har kört';
 }

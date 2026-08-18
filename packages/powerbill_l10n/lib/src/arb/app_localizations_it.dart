@@ -1060,6 +1060,25 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get alertTomorrowHint => 'La sera in cui vengono pubblicati';
+
+  @override
+  String get digestTitle => 'La tua settimana';
+
+  @override
+  String digestBody(String count, String cost) {
+    return '$count avvii, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days giorni di fila.';
+  }
+
+  @override
+  String get digestSwitch => 'Riepilogo settimanale';
+
+  @override
+  String get digestHint => 'La domenica sera, cosa hai avviato';
 }
 
 /// The translations for Italian, as used in Italy (`it_IT`).
@@ -2118,4 +2137,23 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
 
   @override
   String get alertTomorrowHint => 'La sera in cui vengono pubblicati';
+
+  @override
+  String get digestTitle => 'La tua settimana';
+
+  @override
+  String digestBody(String count, String cost) {
+    return '$count avvii, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days giorni di fila.';
+  }
+
+  @override
+  String get digestSwitch => 'Riepilogo settimanale';
+
+  @override
+  String get digestHint => 'La domenica sera, cosa hai avviato';
 }

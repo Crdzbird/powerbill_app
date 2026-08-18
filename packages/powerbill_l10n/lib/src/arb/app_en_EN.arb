@@ -906,5 +906,32 @@
   "alertTomorrowHint": "Told the evening the day ahead is published",
   "@alertTomorrowHint": {
     "description": "Explains when the tomorrow announcement arrives"
+  },
+  "digestTitle": "Your week",
+  "@digestTitle": {
+    "description": "Title of the Sunday evening summary notification"
+  },
+  "digestBody": "{count} runs, {cost} EUR.",
+  "@digestBody": {
+    "description": "How many runs were recorded this week and what they cost",
+    "placeholders": {
+      "count": {"type": "String"},
+      "cost": {"type": "String"}
+    }
+  },
+  "digestStreak": "{days} days in a row.",
+  "@digestStreak": {
+    "description": "How many days in a row have a run on them",
+    "placeholders": {
+      "days": {"type": "String"}
+    }
+  },
+  "digestSwitch": "Weekly summary",
+  "@digestSwitch": {
+    "description": "Label of the switch turning the weekly summary on"
+  },
+  "digestHint": "A Sunday evening look at what you ran",
+  "@digestHint": {
+    "description": "Explains when the weekly summary arrives and what it covers"
   }
 }

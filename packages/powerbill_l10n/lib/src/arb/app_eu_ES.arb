@@ -573,5 +573,10 @@
   "alertTomorrowTitle": "Biharko prezioak hemen daude",
   "alertTomorrowBody": "Bihar merkeena: {from}etatik {to}etara",
   "alertTomorrowSwitch": "Biharko ordurik merkeena",
-  "alertTomorrowHint": "Argitaratzen den arratsaldean jakinaraziko dizugu"
+  "alertTomorrowHint": "Argitaratzen den arratsaldean jakinaraziko dizugu",
+  "digestTitle": "Zure astea",
+  "digestBody": "{count} erabilera, {cost} EUR.",
+  "digestStreak": "{days} egun jarraian.",
+  "digestSwitch": "Asteko laburpena",
+  "digestHint": "Igande arratsaldean, zer erabili duzun"
 }

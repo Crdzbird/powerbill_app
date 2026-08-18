@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:app/background/evening_prefetch.dart';
+import 'package:app/presentation/settings/cubit/alerts/other_day_alerts.dart';
 import 'package:app/presentation/settings/cubit/alerts/price_alerts_cubit.dart';
-import 'package:app/presentation/settings/cubit/alerts/tomorrow_alerts.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
@@ -80,9 +80,11 @@ class _EveningPrefetchGateState extends State<EveningPrefetchGate>
     // Only when a day actually landed. This is the one moment the app knows
     // something the reader cannot find out by opening it, because they would
     // have to think to open it.
-    if (fetched) {
-      context.read<PriceAlertsCubit>().announceTomorrow(l10n: context.l10n);
-    }
+    final alerts = context.read<PriceAlertsCubit>();
+    if (fetched) alerts.announceTomorrow(l10n: context.l10n);
+    // Asked every sweep rather than only after a fetch: a Sunday evening is
+    // due one whether or not tomorrow's prices happened to be missing.
+    alerts.announceWeekly(l10n: context.l10n);
 
     _timer?.cancel();
     final wait = EveningPrefetch.untilWindow(DateTime.now());

@@ -573,5 +573,10 @@
   "alertTomorrowTitle": "Ціни на завтра з'явилися",
   "alertTomorrowBody": "Завтра найдешевше: з {from} до {to}",
   "alertTomorrowSwitch": "Найдешевша година завтра",
-  "alertTomorrowHint": "Увечері в день публікації"
+  "alertTomorrowHint": "Увечері в день публікації",
+  "digestTitle": "Ваш тиждень",
+  "digestBody": "Запусків: {count}, {cost} EUR.",
+  "digestStreak": "{days} днів поспіль.",
+  "digestSwitch": "Підсумки тижня",
+  "digestHint": "У неділю ввечері, що ви вмикали"
 }

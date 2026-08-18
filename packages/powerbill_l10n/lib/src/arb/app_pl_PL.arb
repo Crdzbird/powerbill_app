@@ -573,5 +573,10 @@
   "alertTomorrowTitle": "Ceny na jutro są już znane",
   "alertTomorrowBody": "Najtaniej jutro: od {from} do {to}",
   "alertTomorrowSwitch": "Najtańsza godzina jutro",
-  "alertTomorrowHint": "Wieczorem w dniu publikacji"
+  "alertTomorrowHint": "Wieczorem w dniu publikacji",
+  "digestTitle": "Twój tydzień",
+  "digestBody": "Uruchomienia: {count}, {cost} EUR.",
+  "digestStreak": "{days} dni z rzędu.",
+  "digestSwitch": "Podsumowanie tygodnia",
+  "digestHint": "W niedzielę wieczorem, co uruchomiłeś"
 }

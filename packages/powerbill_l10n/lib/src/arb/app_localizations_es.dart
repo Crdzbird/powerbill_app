@@ -1059,6 +1059,26 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get alertTomorrowHint => 'Te avisamos la tarde en que se publica';
+
+  @override
+  String get digestTitle => 'Tu semana';
+
+  @override
+  String digestBody(String count, String cost) {
+    return '$count usos, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days días seguidos.';
+  }
+
+  @override
+  String get digestSwitch => 'Resumen semanal';
+
+  @override
+  String get digestHint =>
+      'Un repaso el domingo por la tarde a lo que has puesto';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -2116,6 +2136,26 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get alertTomorrowHint => 'Te avisamos la tarde en que se publica';
+
+  @override
+  String get digestTitle => 'Tu semana';
+
+  @override
+  String digestBody(String count, String cost) {
+    return '$count usos, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days días seguidos.';
+  }
+
+  @override
+  String get digestSwitch => 'Resumen semanal';
+
+  @override
+  String get digestHint =>
+      'Un repaso el domingo por la tarde a lo que has puesto';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -3173,4 +3213,24 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get alertTomorrowHint => 'Te avisamos la tarde en que se publica';
+
+  @override
+  String get digestTitle => 'Tu semana';
+
+  @override
+  String digestBody(String count, String cost) {
+    return '$count usos, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days días seguidos.';
+  }
+
+  @override
+  String get digestSwitch => 'Resumen semanal';
+
+  @override
+  String get digestHint =>
+      'Un repaso el domingo por la tarde a lo que has puesto';
 }

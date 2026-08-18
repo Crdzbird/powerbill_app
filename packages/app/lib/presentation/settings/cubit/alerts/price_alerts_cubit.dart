@@ -1,9 +1,9 @@
 import 'package:app/background/price_alert_scheduler.dart';
 import 'package:app/background/price_alert_threshold.dart';
 import 'package:app/background/tomorrow_alert.dart';
+import 'package:app/background/weekly_digest.dart';
 import 'package:app/presentation/settings/cubit/alerts/price_alerts_state.dart';
 import 'package:decimal/decimal.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_powerbill/local_powerbill.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
@@ -24,6 +24,7 @@ final class PriceAlertsCubit extends Cubit<PriceAlertsState> {
           },
           threshold: scheduler.threshold,
           tomorrow: scheduler.tomorrow.isOn,
+          weekly: scheduler.weekly.isOn,
         ),
       );
 
@@ -80,16 +81,13 @@ final class PriceAlertsCubit extends Cubit<PriceAlertsState> {
     emit(state.withTomorrow(enabled: enabled));
   }
 
-  /// Books a day that has just landed, for whichever switches are on.
-  ///
-  /// The switches do not change, so nothing is emitted. The other half of
-  /// [change]: a switch turned on in the evening books nothing, because every
-  /// moment worth announcing is past, and only the next day can put it right.
-  @awaitNotRequired
-  Future<void> rebook({
-    required List<PowerbillEntity> prices,
-    required AppLocalizations l10n,
-  }) => scheduler.reschedule(prices: prices, l10n: l10n);
+  /// Turns the Sunday summary on or off. Nothing is rebooked, for the same
+  /// reason: it is shown on the evening rather than scheduled for a moment.
+  Future<void> changeWeekly({required bool enabled}) async {
+    if (state.weekly == enabled) return;
+    await scheduler.weekly.setOn(enabled: enabled);
+    emit(state.withWeekly(enabled: enabled));
+  }
 
   /// The current tariff day, from the cache only.
   ///

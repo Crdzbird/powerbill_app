@@ -1055,6 +1055,25 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get alertTomorrowHint => 'În seara în care sunt publicate';
+
+  @override
+  String get digestTitle => 'Săptămâna ta';
+
+  @override
+  String digestBody(String count, String cost) {
+    return '$count porniri, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days zile la rând.';
+  }
+
+  @override
+  String get digestSwitch => 'Rezumat săptămânal';
+
+  @override
+  String get digestHint => 'Duminică seara, ce ai pornit';
 }
 
 /// The translations for Romanian Moldavian Moldovan, as used in Romania (`ro_RO`).
@@ -2108,4 +2127,23 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String get alertTomorrowHint => 'În seara în care sunt publicate';
+
+  @override
+  String get digestTitle => 'Săptămâna ta';
+
+  @override
+  String digestBody(String count, String cost) {
+    return '$count porniri, $cost EUR.';
+  }
+
+  @override
+  String digestStreak(String days) {
+    return '$days zile la rând.';
+  }
+
+  @override
+  String get digestSwitch => 'Rezumat săptămânal';
+
+  @override
+  String get digestHint => 'Duminică seara, ce ai pornit';
 }

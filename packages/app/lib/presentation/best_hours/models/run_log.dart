@@ -1,5 +1,6 @@
 import 'package:app/presentation/best_hours/models/appliance_run.dart';
 import 'package:decimal/decimal.dart';
+import 'package:local_powerbill/local_powerbill.dart';
 import 'package:local_preferences/local_preferences.dart';
 
 /// Where the runs are kept, newest first.
@@ -46,6 +47,32 @@ extension RunTotals on List<ApplianceRun> {
       for (final run in this)
         if (run.inMonth(month)) run,
     ];
+  }
+
+  /// The runs on or after [from], e.g. `2026-08-12`.
+  ///
+  /// A plain string comparison, like every other date question in this app:
+  /// the tariff day is a date rather than a moment, and comparing it as one
+  /// needs no calendar and no zone.
+  List<ApplianceRun> since(String from) => [
+    for (final run in this)
+      if (run.localDate.compareTo(from) >= 0) run,
+  ];
+
+  /// How many days in a row up to and including [day] have a run on them.
+  ///
+  /// The streak somebody is actually keeping. It stops at the first day with
+  /// nothing, so a week off resets it rather than quietly counting the days
+  /// either side as one run.
+  int streakEndingOn(String day) {
+    final days = {for (final run in this) run.localDate};
+    var streak = 0;
+    var cursor = day;
+    while (days.contains(cursor)) {
+      streak += 1;
+      cursor = cursor.plusDays(-1);
+    }
+    return streak;
   }
 
   /// What these cost, all in.

@@ -632,5 +632,10 @@
   "alertTomorrowTitle": "Prețurile de mâine au apărut",
   "alertTomorrowBody": "Cel mai ieftin mâine: de la {from} la {to}",
   "alertTomorrowSwitch": "Cea mai ieftină oră de mâine",
-  "alertTomorrowHint": "În seara în care sunt publicate"
+  "alertTomorrowHint": "În seara în care sunt publicate",
+  "digestTitle": "Săptămâna ta",
+  "digestBody": "{count} porniri, {cost} EUR.",
+  "digestStreak": "{days} zile la rând.",
+  "digestSwitch": "Rezumat săptămânal",
+  "digestHint": "Duminică seara, ce ai pornit"
 }

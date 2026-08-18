@@ -1957,6 +1957,36 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Told the evening the day ahead is published'**
   String get alertTomorrowHint;
+
+  /// Title of the Sunday evening summary notification
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Your week'**
+  String get digestTitle;
+
+  /// How many runs were recorded this week and what they cost
+  ///
+  /// In en_EN, this message translates to:
+  /// **'{count} runs, {cost} EUR.'**
+  String digestBody(String count, String cost);
+
+  /// How many days in a row have a run on them
+  ///
+  /// In en_EN, this message translates to:
+  /// **'{days} days in a row.'**
+  String digestStreak(String days);
+
+  /// Label of the switch turning the weekly summary on
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Weekly summary'**
+  String get digestSwitch;
+
+  /// Explains when the weekly summary arrives and what it covers
+  ///
+  /// In en_EN, this message translates to:
+  /// **'A Sunday evening look at what you ran'**
+  String get digestHint;
 }
 
 class _AppLocalizationsDelegate

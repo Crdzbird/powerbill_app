@@ -632,5 +632,10 @@
   "alertTomorrowTitle": "أسعار الغد متاحة الآن",
   "alertTomorrowBody": "الأرخص غدًا: من {from} إلى {to}",
   "alertTomorrowSwitch": "أرخص ساعة غدًا",
-  "alertTomorrowHint": "مساء يوم نشر الأسعار"
+  "alertTomorrowHint": "مساء يوم نشر الأسعار",
+  "digestTitle": "أسبوعك",
+  "digestBody": "{count} تشغيلات، {cost} يورو.",
+  "digestStreak": "{days} أيام متتالية.",
+  "digestSwitch": "الملخص الأسبوعي",
+  "digestHint": "مساء الأحد، ما الذي شغّلته"
 }

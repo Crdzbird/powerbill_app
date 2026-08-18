@@ -1897,6 +1897,30 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Its own published price'**
   String get seriesCeutaHint;
+
+  /// Heading of the card describing what the grid was made from today
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Today\'s grid'**
+  String get generationTitle;
+
+  /// How much of the day's generation was renewable
+  ///
+  /// In en_EN, this message translates to:
+  /// **'{share} renewable'**
+  String generationRenewable(String share);
+
+  /// The day's average carbon intensity per kilowatt-hour
+  ///
+  /// In en_EN, this message translates to:
+  /// **'{grams} per kWh'**
+  String generationCarbon(String grams);
+
+  /// Says the figures cover a whole day because no hourly series is published
+  ///
+  /// In en_EN, this message translates to:
+  /// **'For the whole day. Hourly figures are not published.'**
+  String get generationDaily;
 }
 
 class _AppLocalizationsDelegate

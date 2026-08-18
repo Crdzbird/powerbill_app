@@ -1017,6 +1017,23 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get seriesCeutaHint => 'Bere prezio argitaratua du';
+
+  @override
+  String get generationTitle => 'Sarea gaur';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share berriztagarria';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams kWh bakoitzeko';
+  }
+
+  @override
+  String get generationDaily =>
+      'Egun osorako. Ez da ordukako daturik argitaratzen.';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -2032,4 +2049,21 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get seriesCeutaHint => 'Bere prezio argitaratua du';
+
+  @override
+  String get generationTitle => 'Sarea gaur';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share berriztagarria';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams kWh bakoitzeko';
+  }
+
+  @override
+  String get generationDaily =>
+      'Egun osorako. Ez da ordukako daturik argitaratzen.';
 }

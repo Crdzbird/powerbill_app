@@ -10,6 +10,7 @@ import 'package:app/presentation/best_hours/view/best_hours_view.dart';
 import 'package:app/presentation/compare/cubit/compare_cubit.dart';
 import 'package:app/presentation/compare/cubit/verdict/tariff_verdict_cubit.dart';
 import 'package:app/presentation/compare/view/compare_view.dart';
+import 'package:app/presentation/dashboard/cubit/generation/generation_cubit.dart';
 import 'package:app/presentation/history/cubit/history_cubit.dart';
 import 'package:app/presentation/history/view/history_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -208,6 +209,10 @@ void main() {
                 create: (_) =>
                     TariffVerdictCubit(harness.repository, MemoryPreferences()),
               ),
+              // Never loaded, so the card is absent. That is the state a
+              // layout has to survive: REData is a separate service and can
+              // be down while the prices are fine.
+              BlocProvider(create: (_) => GenerationCubit(harness.repository)),
             ],
             child: const CompareView(),
           ),

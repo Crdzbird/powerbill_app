@@ -563,5 +563,9 @@
   "seriesLabel": "Sèrie del PVPC",
   "seriesMainland": "Península, Canàries i Balears",
   "seriesMainlandHint": "Un únic preu publicat per a totes tres",
-  "seriesCeutaHint": "Té el seu propi preu publicat"
+  "seriesCeutaHint": "Té el seu propi preu publicat",
+  "generationTitle": "La xarxa avui",
+  "generationRenewable": "{share} renovable",
+  "generationCarbon": "{grams} per kWh",
+  "generationDaily": "Per a tot el dia. No es publiquen dades per hora."
 }

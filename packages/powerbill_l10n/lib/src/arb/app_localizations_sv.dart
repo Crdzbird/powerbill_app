@@ -1016,6 +1016,22 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get seriesCeutaHint => 'Har ett eget publicerat pris';
+
+  @override
+  String get generationTitle => 'Elnätet idag';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share förnybart';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams per kWh';
+  }
+
+  @override
+  String get generationDaily => 'För hela dagen. Timvärden publiceras inte.';
 }
 
 /// The translations for Swedish, as used in Sweden (`sv_SE`).
@@ -2030,4 +2046,20 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String get seriesCeutaHint => 'Har ett eget publicerat pris';
+
+  @override
+  String get generationTitle => 'Elnätet idag';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share förnybart';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams per kWh';
+  }
+
+  @override
+  String get generationDaily => 'För hela dagen. Timvärden publiceras inte.';
 }

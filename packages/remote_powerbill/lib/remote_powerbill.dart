@@ -19,6 +19,7 @@ export 'src/models/api_envelope.dart';
 export 'src/models/api_error.dart';
 export 'src/models/attest_challenge.dart';
 export 'src/models/attest_token.dart';
+export 'src/models/generation_mix.dart';
 export 'src/models/powerbill.dart';
 export 'src/models/price_source.dart';
 export 'src/models/price_stats.dart';

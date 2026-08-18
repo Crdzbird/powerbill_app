@@ -563,5 +563,9 @@
   "seriesLabel": "PVPC seriea",
   "seriesMainland": "Penintsula, Kanariak eta Balearrak",
   "seriesMainlandHint": "Argitaratutako prezio bakarra hirurentzat",
-  "seriesCeutaHint": "Bere prezio argitaratua du"
+  "seriesCeutaHint": "Bere prezio argitaratua du",
+  "generationTitle": "Sarea gaur",
+  "generationRenewable": "{share} berriztagarria",
+  "generationCarbon": "{grams} kWh bakoitzeko",
+  "generationDaily": "Egun osorako. Ez da ordukako daturik argitaratzen."
 }

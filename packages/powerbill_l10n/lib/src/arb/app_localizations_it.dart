@@ -1021,6 +1021,23 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get seriesCeutaHint => 'Ha un prezzo pubblicato proprio';
+
+  @override
+  String get generationTitle => 'La rete oggi';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share rinnovabile';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams per kWh';
+  }
+
+  @override
+  String get generationDaily =>
+      'Per l\'intera giornata. I dati orari non vengono pubblicati.';
 }
 
 /// The translations for Italian, as used in Italy (`it_IT`).
@@ -2040,4 +2057,21 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
 
   @override
   String get seriesCeutaHint => 'Ha un prezzo pubblicato proprio';
+
+  @override
+  String get generationTitle => 'La rete oggi';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share rinnovabile';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams per kWh';
+  }
+
+  @override
+  String get generationDaily =>
+      'Per l\'intera giornata. I dati orari non vengono pubblicati.';
 }

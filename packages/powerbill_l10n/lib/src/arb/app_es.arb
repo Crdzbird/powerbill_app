@@ -563,5 +563,9 @@
   "seriesLabel": "Serie del PVPC",
   "seriesMainland": "Península, Canarias y Baleares",
   "seriesMainlandHint": "Un único precio publicado para las tres",
-  "seriesCeutaHint": "Tiene su propio precio publicado"
+  "seriesCeutaHint": "Tiene su propio precio publicado",
+  "generationTitle": "La red hoy",
+  "generationRenewable": "{share} renovable",
+  "generationCarbon": "{grams} por kWh",
+  "generationDaily": "Para todo el día. No se publican datos por hora."
 }

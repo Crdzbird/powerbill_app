@@ -220,6 +220,17 @@ class PowerbillUsecase extends PowerbillRepository {
   }
 
   @override
+  Future<(ApiError?, GenerationMix?)> generationMix(String localDate) async {
+    // Not cached. It is one small object a day, it is the same for everybody
+    // in the country, and the day it describes goes on being revised while it
+    // is still today.
+    final result = await _powerbillApiClient.fetchGenerationMix(
+      date: _asCalendarDay(localDate),
+    );
+    return (result.$1, result.$2?.data);
+  }
+
+  @override
   Future<(ApiError?, List<PriceStats>?)> compareSources(
     String localDate,
   ) async {

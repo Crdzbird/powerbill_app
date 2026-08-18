@@ -99,6 +99,14 @@ sealed class PowerbillRepository {
   /// The price series the backend offers.
   Future<(ApiError? error, List<PriceSource>? data)> sources();
 
+  /// What the country's electricity was made from on [localDate].
+  ///
+  /// A whole day, because the publisher has no hourly series for it. Nothing
+  /// this returns can rank the hours of a day against each other.
+  Future<(ApiError? error, GenerationMix? data)> generationMix(
+    String localDate,
+  );
+
   /// Kicks the backend into re-ingesting.
   Future<(ApiError? error, bool? data)> refresh();
 

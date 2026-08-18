@@ -30,6 +30,12 @@ import 'package:flutter_test/flutter_test.dart';
 /// in a part-based library cannot be added without it, and the alternative was
 /// putting the caching rule inside the 245-line file it exists to keep out of.
 ///
+/// One endpoint went up five files, which is the shape this repository has
+/// been through before: `/api/generation` needed a declaration, an
+/// implementation, a repository method, its usecase and a card's place in a
+/// view. It buys the one thing in the app that is not about money, and the
+/// backend had to build it first.
+///
 /// The read side of the cache went up too, and for one reason: a source filter.
 /// Three DAO queries had to gain the `sourceCode` every other query already
 /// took, and the usecase had to pass it on every read and fetch. Without it a
@@ -68,7 +74,7 @@ void main() {
     'packages/app/lib/presentation/best_hours/widgets/best_window_card.dart':
         144,
     'packages/app/lib/presentation/compare/cubit/compare_state.dart': 103,
-    'packages/app/lib/presentation/compare/view/compare_view.dart': 129,
+    'packages/app/lib/presentation/compare/view/compare_view.dart': 131,
     'packages/app/lib/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart':
         176,
     'packages/app/lib/presentation/day_trend/widgets/trend_chart.dart': 192,
@@ -103,8 +109,8 @@ void main() {
     'packages/local_powerbill/lib/src/extension/powerbill_list_entity_extension.dart':
         129,
     'packages/local_powerbill/lib/src/planner/price_window.dart': 164,
-    'packages/powerbill_repository/lib/src/powerbill_repository.dart': 120,
-    'packages/powerbill_repository/lib/src/powerbill_usecase.dart': 273,
+    'packages/powerbill_repository/lib/src/powerbill_repository.dart': 128,
+    'packages/powerbill_repository/lib/src/powerbill_usecase.dart': 284,
     'packages/powerbill_ui/lib/src/widgets/fading_edge_scrollview.dart': 314,
     'packages/powerbill_ui/lib/src/widgets/marquee_text.dart': 270,
     'packages/powerbill_ui/lib/src/widgets/platform_elevated_button.dart': 287,
@@ -112,9 +118,9 @@ void main() {
     'packages/powerbill_ui/lib/src/widgets/platform_text_button.dart': 215,
     'packages/powerbill_ui/lib/src/widgets/platform_tile.dart': 106,
     'packages/remote_powerbill/lib/src/client/datasource/powerbill_api_client.dart':
-        464,
+        476,
     'packages/remote_powerbill/lib/src/client/datasource/powerbill_api_client_datasource.dart':
-        152,
+        159,
     'packages/remote_powerbill/lib/src/models/api_error.dart': 154,
     'packages/remote_powerbill/lib/src/models/powerbill.dart': 285,
   };

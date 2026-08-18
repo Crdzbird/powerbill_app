@@ -50,6 +50,12 @@ enum EndpointsEnum {
   /// Every source side by side, for a "PVPC vs wholesale" view.
   priceCompare('/api/prices/compare'),
 
+  /// What the country's electricity was made from. Query: `date`.
+  ///
+  /// A whole day. The publisher has no hourly series for this, so nothing
+  /// here can name a greenest hour.
+  generation('/api/generation'),
+
   /// Reads, replaces or clears a device's push subscription.
   ///
   /// One path for all three. The device id used to sit in a path segment for

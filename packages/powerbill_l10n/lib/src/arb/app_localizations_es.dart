@@ -1020,6 +1020,23 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get seriesCeutaHint => 'Tiene su propio precio publicado';
+
+  @override
+  String get generationTitle => 'La red hoy';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share renovable';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams por kWh';
+  }
+
+  @override
+  String get generationDaily =>
+      'Para todo el día. No se publican datos por hora.';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -2038,6 +2055,23 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get seriesCeutaHint => 'Tiene su propio precio publicado';
+
+  @override
+  String get generationTitle => 'La red hoy';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share renovable';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams por kWh';
+  }
+
+  @override
+  String get generationDaily =>
+      'Para todo el día. No se publican datos por hora.';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -3056,4 +3090,21 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get seriesCeutaHint => 'Tiene su propio precio publicado';
+
+  @override
+  String get generationTitle => 'La red hoy';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share renovable';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams por kWh';
+  }
+
+  @override
+  String get generationDaily =>
+      'Para todo el día. No se publican datos por hora.';
 }

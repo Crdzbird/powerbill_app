@@ -115,6 +115,13 @@ sealed class PowerbillApiClientDatasource {
     DateTime? date,
   });
 
+  /// Fetches one day's generation mix from `GET /api/generation`.
+  ///
+  /// Daily by nature rather than by choice: the publisher offers no hourly
+  /// series, so nothing this returns can name a greenest hour.
+  Future<(ApiError? error, ApiEnvelope<GenerationMix>? success)>
+  fetchGenerationMix({DateTime? date});
+
   /// Fetches every source's aggregates side by side for a day.
   Future<(ApiError? error, ApiEnvelope<List<PriceStats>>? success)>
   fetchPriceComparison({DateTime? date});

@@ -1017,6 +1017,23 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get seriesCeutaHint => 'A son propre prix publié';
+
+  @override
+  String get generationTitle => 'Le réseau aujourd\'hui';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share renouvelable';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams par kWh';
+  }
+
+  @override
+  String get generationDaily =>
+      'Pour la journée entière. Les valeurs horaires ne sont pas publiées.';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -2032,4 +2049,21 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get seriesCeutaHint => 'A son propre prix publié';
+
+  @override
+  String get generationTitle => 'Le réseau aujourd\'hui';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share renouvelable';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams par kWh';
+  }
+
+  @override
+  String get generationDaily =>
+      'Pour la journée entière. Les valeurs horaires ne sont pas publiées.';
 }

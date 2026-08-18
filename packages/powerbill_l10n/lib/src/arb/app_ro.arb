@@ -622,5 +622,9 @@
   "seriesLabel": "Seria PVPC",
   "seriesMainland": "Peninsula, Canare și Baleare",
   "seriesMainlandHint": "Un singur preț publicat pentru toate trei",
-  "seriesCeutaHint": "Are propriul preț publicat"
+  "seriesCeutaHint": "Are propriul preț publicat",
+  "generationTitle": "Rețeaua azi",
+  "generationRenewable": "{share} regenerabil",
+  "generationCarbon": "{grams} pe kWh",
+  "generationDaily": "Pentru toată ziua. Datele orare nu sunt publicate."
 }

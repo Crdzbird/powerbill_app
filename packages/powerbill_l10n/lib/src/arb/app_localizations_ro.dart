@@ -1016,6 +1016,23 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get seriesCeutaHint => 'Are propriul preț publicat';
+
+  @override
+  String get generationTitle => 'Rețeaua azi';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share regenerabil';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams pe kWh';
+  }
+
+  @override
+  String get generationDaily =>
+      'Pentru toată ziua. Datele orare nu sunt publicate.';
 }
 
 /// The translations for Romanian Moldavian Moldovan, as used in Romania (`ro_RO`).
@@ -2030,4 +2047,21 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String get seriesCeutaHint => 'Are propriul preț publicat';
+
+  @override
+  String get generationTitle => 'Rețeaua azi';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share regenerabil';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams pe kWh';
+  }
+
+  @override
+  String get generationDaily =>
+      'Pentru toată ziua. Datele orare nu sunt publicate.';
 }

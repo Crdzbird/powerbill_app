@@ -622,5 +622,9 @@
   "seriesLabel": "PVPC-serie",
   "seriesMainland": "Fastlandet, Kanarieöarna och Balearerna",
   "seriesMainlandHint": "Ett publicerat pris för alla tre",
-  "seriesCeutaHint": "Har ett eget publicerat pris"
+  "seriesCeutaHint": "Har ett eget publicerat pris",
+  "generationTitle": "Elnätet idag",
+  "generationRenewable": "{share} förnybart",
+  "generationCarbon": "{grams} per kWh",
+  "generationDaily": "För hela dagen. Timvärden publiceras inte."
 }

@@ -850,5 +850,27 @@
   "seriesCeutaHint": "Its own published price",
   "@seriesCeutaHint": {
     "description": "Explains that Ceuta y Melilla are published separately"
+  },
+  "generationTitle": "Today's grid",
+  "@generationTitle": {
+    "description": "Heading of the card describing what the grid was made from today"
+  },
+  "generationRenewable": "{share} renewable",
+  "@generationRenewable": {
+    "description": "How much of the day's generation was renewable",
+    "placeholders": {
+      "share": {"type": "String"}
+    }
+  },
+  "generationCarbon": "{grams} per kWh",
+  "@generationCarbon": {
+    "description": "The day's average carbon intensity per kilowatt-hour",
+    "placeholders": {
+      "grams": {"type": "String"}
+    }
+  },
+  "generationDaily": "For the whole day. Hourly figures are not published.",
+  "@generationDaily": {
+    "description": "Says the figures cover a whole day because no hourly series is published"
   }
 }

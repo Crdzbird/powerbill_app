@@ -1011,6 +1011,23 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get seriesCeutaHint => 'Своя публикуемая цена';
+
+  @override
+  String get generationTitle => 'Сеть сегодня';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share возобновляемых';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams на кВтч';
+  }
+
+  @override
+  String get generationDaily =>
+      'За весь день. Почасовые данные не публикуются.';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -2020,4 +2037,21 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get seriesCeutaHint => 'Своя публикуемая цена';
+
+  @override
+  String get generationTitle => 'Сеть сегодня';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share возобновляемых';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams на кВтч';
+  }
+
+  @override
+  String get generationDaily =>
+      'За весь день. Почасовые данные не публикуются.';
 }

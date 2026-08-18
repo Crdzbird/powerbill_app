@@ -1014,6 +1014,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get seriesCeutaHint => 'Its own published price';
+
+  @override
+  String get generationTitle => 'Today\'s grid';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share renewable';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams per kWh';
+  }
+
+  @override
+  String get generationDaily =>
+      'For the whole day. Hourly figures are not published.';
 }
 
 /// The translations for English (`en_EN`).
@@ -2026,6 +2043,23 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get seriesCeutaHint => 'Its own published price';
+
+  @override
+  String get generationTitle => 'Today\'s grid';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share renewable';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams per kWh';
+  }
+
+  @override
+  String get generationDaily =>
+      'For the whole day. Hourly figures are not published.';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -3038,4 +3072,21 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get seriesCeutaHint => 'Its own published price';
+
+  @override
+  String get generationTitle => 'Today\'s grid';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share renewable';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams per kWh';
+  }
+
+  @override
+  String get generationDaily =>
+      'For the whole day. Hourly figures are not published.';
 }

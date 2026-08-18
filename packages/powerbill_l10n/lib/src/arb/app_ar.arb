@@ -622,5 +622,9 @@
   "seriesLabel": "سلسلة PVPC",
   "seriesMainland": "شبه الجزيرة وجزر الكناري والبليار",
   "seriesMainlandHint": "سعر منشور واحد للثلاثة",
-  "seriesCeutaHint": "له سعره المنشور الخاص"
+  "seriesCeutaHint": "له سعره المنشور الخاص",
+  "generationTitle": "الشبكة اليوم",
+  "generationRenewable": "{share} متجددة",
+  "generationCarbon": "{grams} لكل كيلوواط ساعة",
+  "generationDaily": "لليوم كله. لا تُنشر بيانات بالساعة."
 }

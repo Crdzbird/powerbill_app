@@ -1011,6 +1011,22 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get seriesCeutaHint => 'Має власну опубліковану ціну';
+
+  @override
+  String get generationTitle => 'Мережа сьогодні';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share відновлюваних';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams на кВт-год';
+  }
+
+  @override
+  String get generationDaily => 'За весь день. Погодинні дані не публікуються.';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -2020,4 +2036,20 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get seriesCeutaHint => 'Має власну опубліковану ціну';
+
+  @override
+  String get generationTitle => 'Мережа сьогодні';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share відновлюваних';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams на кВт-год';
+  }
+
+  @override
+  String get generationDaily => 'За весь день. Погодинні дані не публікуються.';
 }

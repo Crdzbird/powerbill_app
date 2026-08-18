@@ -1017,6 +1017,23 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get seriesCeutaHint => 'Hat einen eigenen veröffentlichten Preis';
+
+  @override
+  String get generationTitle => 'Das Netz heute';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share erneuerbar';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams pro kWh';
+  }
+
+  @override
+  String get generationDaily =>
+      'Für den ganzen Tag. Stundenwerte werden nicht veröffentlicht.';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -2032,4 +2049,21 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get seriesCeutaHint => 'Hat einen eigenen veröffentlichten Preis';
+
+  @override
+  String get generationTitle => 'Das Netz heute';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share erneuerbar';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams pro kWh';
+  }
+
+  @override
+  String get generationDaily =>
+      'Für den ganzen Tag. Stundenwerte werden nicht veröffentlicht.';
 }

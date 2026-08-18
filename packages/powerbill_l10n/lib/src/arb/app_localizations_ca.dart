@@ -1015,6 +1015,23 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get seriesCeutaHint => 'Té el seu propi preu publicat';
+
+  @override
+  String get generationTitle => 'La xarxa avui';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share renovable';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams per kWh';
+  }
+
+  @override
+  String get generationDaily =>
+      'Per a tot el dia. No es publiquen dades per hora.';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -2028,6 +2045,23 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get seriesCeutaHint => 'Té el seu propi preu publicat';
+
+  @override
+  String get generationTitle => 'La xarxa avui';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share renovable';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams per kWh';
+  }
+
+  @override
+  String get generationDaily =>
+      'Per a tot el dia. No es publiquen dades per hora.';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -3044,4 +3078,21 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get seriesCeutaHint => 'Té el seu propi preu publicat';
+
+  @override
+  String get generationTitle => 'La xarxa avui';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share renovable';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams per kWh';
+  }
+
+  @override
+  String get generationDaily =>
+      'Per a tot el dia. No es publiquen dades per hora.';
 }

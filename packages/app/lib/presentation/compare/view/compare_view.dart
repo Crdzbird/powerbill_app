@@ -1,6 +1,7 @@
 import 'package:app/presentation/compare/cubit/compare_cubit.dart';
 import 'package:app/presentation/compare/widgets/source_card.dart';
 import 'package:app/presentation/compare/widgets/tariff_verdict_card.dart';
+import 'package:app/presentation/dashboard/widgets/generation_card.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
@@ -84,7 +85,9 @@ class _LoadedBody extends StatelessWidget {
               ),
             ),
           ],
-          // Last, under the two series everybody sees: this one is about the
+          // Another fact about the day as a whole, next to the prices for it.
+          const SliverToBoxAdapter(child: GenerationCard()),
+          // Last, under everything everybody sees: this one is about the
           // reader rather than about Spain.
           const SliverToBoxAdapter(child: TariffVerdictCard()),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),

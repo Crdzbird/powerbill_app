@@ -563,5 +563,9 @@
   "seriesLabel": "PVPC-Reihe",
   "seriesMainland": "Festland, Kanaren und Balearen",
   "seriesMainlandHint": "Ein veröffentlichter Preis für alle drei",
-  "seriesCeutaHint": "Hat einen eigenen veröffentlichten Preis"
+  "seriesCeutaHint": "Hat einen eigenen veröffentlichten Preis",
+  "generationTitle": "Das Netz heute",
+  "generationRenewable": "{share} erneuerbar",
+  "generationCarbon": "{grams} pro kWh",
+  "generationDaily": "Für den ganzen Tag. Stundenwerte werden nicht veröffentlicht."
 }

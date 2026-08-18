@@ -30,6 +30,7 @@ export 'package:powerbill_repository/src/transforms/mapper.dart';
 // value types without also depending on remote_powerbill directly.
 export 'package:remote_powerbill/src/enums/price_resolution_enum.dart';
 export 'package:remote_powerbill/src/models/api_error.dart';
+export 'package:remote_powerbill/src/models/generation_mix.dart';
 export 'package:remote_powerbill/src/models/price_source.dart';
 export 'package:remote_powerbill/src/models/price_stats.dart';
 export 'package:remote_powerbill/src/models/subscription.dart';

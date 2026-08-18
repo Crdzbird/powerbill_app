@@ -563,5 +563,9 @@
   "seriesLabel": "Серія PVPC",
   "seriesMainland": "Півострів, Канари та Балеари",
   "seriesMainlandHint": "Одна опублікована ціна на всі три",
-  "seriesCeutaHint": "Має власну опубліковану ціну"
+  "seriesCeutaHint": "Має власну опубліковану ціну",
+  "generationTitle": "Мережа сьогодні",
+  "generationRenewable": "{share} відновлюваних",
+  "generationCarbon": "{grams} на кВт-год",
+  "generationDaily": "За весь день. Погодинні дані не публікуються."
 }

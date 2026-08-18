@@ -1010,6 +1010,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get seriesCeutaHint => 'له سعره المنشور الخاص';
+
+  @override
+  String get generationTitle => 'الشبكة اليوم';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share متجددة';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams لكل كيلوواط ساعة';
+  }
+
+  @override
+  String get generationDaily => 'لليوم كله. لا تُنشر بيانات بالساعة.';
 }
 
 /// The translations for Arabic, as used in Saudi Arabia (`ar_SA`).
@@ -2018,4 +2034,20 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
 
   @override
   String get seriesCeutaHint => 'له سعره المنشور الخاص';
+
+  @override
+  String get generationTitle => 'الشبكة اليوم';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share متجددة';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams لكل كيلوواط ساعة';
+  }
+
+  @override
+  String get generationDaily => 'لليوم كله. لا تُنشر بيانات بالساعة.';
 }

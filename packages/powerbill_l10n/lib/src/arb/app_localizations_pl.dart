@@ -1013,6 +1013,23 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get seriesCeutaHint => 'Ma własną publikowaną cenę';
+
+  @override
+  String get generationTitle => 'Sieć dzisiaj';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share odnawialne';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams na kWh';
+  }
+
+  @override
+  String get generationDaily =>
+      'Dla całego dnia. Dane godzinowe nie są publikowane.';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -2024,4 +2041,21 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get seriesCeutaHint => 'Ma własną publikowaną cenę';
+
+  @override
+  String get generationTitle => 'Sieć dzisiaj';
+
+  @override
+  String generationRenewable(String share) {
+    return '$share odnawialne';
+  }
+
+  @override
+  String generationCarbon(String grams) {
+    return '$grams na kWh';
+  }
+
+  @override
+  String get generationDaily =>
+      'Dla całego dnia. Dane godzinowe nie są publikowane.';
 }

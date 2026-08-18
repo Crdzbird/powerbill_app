@@ -272,6 +272,18 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   }
 
   @override
+  Future<(ApiError?, ApiEnvelope<GenerationMix>?)> fetchGenerationMix({
+    DateTime? date,
+  }) {
+    return _getObject(
+      EndpointsEnum.generation.path.buildUrl(
+        queryParams: _query({'date': _day(date)}),
+      ),
+      GenerationMix.fromMap,
+    );
+  }
+
+  @override
   Future<(ApiError?, ApiEnvelope<List<PriceStats>>?)> fetchPriceComparison({
     DateTime? date,
   }) {

@@ -63,5 +63,14 @@ struct PowerbillShortcuts: AppShortcutsProvider {
             shortTitle: "Cheapest hour",
             systemImageName: "bolt.fill"
         )
+        AppShortcut(
+            intent: IsCheapNowIntent(),
+            phrases: [
+                "Is electricity cheap now in \(.applicationName)",
+                "\(.applicationName) is it cheap now",
+            ],
+            shortTitle: "Cheap right now",
+            systemImageName: "bolt.badge.clock"
+        )
     }
 }

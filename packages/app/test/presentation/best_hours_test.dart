@@ -41,6 +41,41 @@ void main() {
       expect(state.best!.averagePrice, Decimal.parse('0.05'));
     });
 
+    test('reaches for tomorrow when the evening has published it', () async {
+      // The reviewer's install: opened late, cache holding today only, and
+      // barely any of today left. Best hours used to answer "not enough
+      // published hours left today, check back once tomorrow's prices
+      // arrive" over prices the server already had, because it waited for
+      // `EveningPrefetchGate` to have swept rather than asking itself.
+      final lateEvening = DateTime(2026, 8, 2, 23);
+      harness = RepositoryHarness({
+        '/api/powerbills': (
+          200,
+          envelope([
+            for (var hour = 0; hour < 6; hour++)
+              _row('2026-08-03', hour, '0.04'),
+          ]),
+        ),
+      });
+      await harness.seed(
+        intervalsFrom(
+          ['0.30', '0.30'],
+          from: DateTime(2026, 8, 2, 22),
+        ),
+      );
+
+      final cubit = BestHoursCubit(harness.repository);
+      await cubit.load(now: lateEvening);
+
+      final state = cubit.state as BestHoursLoaded;
+      expect(
+        state.best,
+        isNotNull,
+        reason: 'tomorrow is published, so there is an answer to give',
+      );
+      expect(state.best!.startLabel, '00:00');
+    });
+
     test('re-ranks for a longer load without touching the network', () async {
       harness = RepositoryHarness();
       await harness.seed(
@@ -229,4 +264,26 @@ void main() {
       expect(state.bestCost! < Decimal.zero, isTrue);
     });
   });
+}
+
+/// One published hour of [localDate], in the shape the API sends it.
+Map<String, Object?> _row(String localDate, int hour, String amount) {
+  final start = DateTime(
+    2026,
+    8,
+    int.parse(localDate.split('-').last),
+    hour,
+  );
+  return {
+    'id': hour,
+    'starts_at': start.toIso8601String(),
+    'ends_at': start.add(const Duration(hours: 1)).toIso8601String(),
+    'amount': amount,
+    'source': 'ree_pvpc',
+    'local_date': localDate,
+    'local_start_time': '${hour.toString().padLeft(2, '0')}:00',
+    'local_end_time': '${(hour + 1).toString().padLeft(2, '0')}:00',
+    'hour_label': '',
+    'cheapest': false,
+  };
 }

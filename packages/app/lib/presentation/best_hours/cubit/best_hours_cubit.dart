@@ -1,3 +1,4 @@
+import 'package:app/background/evening_prefetch.dart';
 import 'package:app/models/extensions/future_intervals_extension.dart';
 import 'package:app/presentation/best_hours/models/appliance.dart';
 import 'package:bloc/bloc.dart';
@@ -37,6 +38,21 @@ final class BestHoursCubit extends Cubit<BestHoursState> {
         return;
       }
     }
+
+    // Tomorrow, once the evening has published it.
+    //
+    // `futureIntervals` appends tomorrow, but only if something has already
+    // put it in the cache, and this screen cannot assume anything has.
+    // `EveningPrefetchGate` is a best-effort sweep of the session, not a
+    // precondition of opening a tab. On a device where it had not landed, an
+    // evening visit met "not enough published hours left today" on the one
+    // screen that is the reason to open the app, over prices the server was
+    // already holding.
+    //
+    // This is the gate's own call, which no-ops before the publication hour
+    // and again once the day is stored, so the cost of asking here is a
+    // clock read on every load and one request on the first evening load.
+    await EveningPrefetch(_powerbillRepository).run(now: now);
 
     final intervals = await _powerbillRepository.futureIntervals(
       today,

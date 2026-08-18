@@ -119,7 +119,9 @@ class AppScreen extends StatelessWidget {
                 PriceAlertsCubit(_alertScheduler, _powerbillRepository),
           ),
           BlocProvider(
-            create: (_) => PriceSeriesCubit(_preferencesDatasource),
+            create: (_) =>
+                PriceSeriesCubit(_preferencesDatasource, _powerbillRepository)
+                  ..load(),
           ),
         ],
         child: AppView(),

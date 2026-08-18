@@ -1,5 +1,4 @@
 import 'package:app/background/live_activity.dart';
-import 'package:app/models/price_series.dart';
 import 'package:app/presentation/best_hours/cubit/appliances/appliances_cubit.dart';
 import 'package:app/presentation/best_hours/cubit/best_hours_cubit.dart';
 import 'package:app/presentation/best_hours/cubit/countdown/countdown_cubit.dart';
@@ -58,7 +57,7 @@ class BestHoursScreen extends StatelessWidget {
           ),
           // The other series is a different day of prices, so the ranking has
           // to be redone against it.
-          BlocListener<PriceSeriesCubit, PriceSeries>(
+          BlocListener<PriceSeriesCubit, PriceSeriesState>(
             listener: (lContext, _) => lContext.read<BestHoursCubit>().load(),
           ),
         ],

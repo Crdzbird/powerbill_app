@@ -36,6 +36,11 @@ import 'package:flutter_test/flutter_test.dart';
 /// view. It buys the one thing in the app that is not about money, and the
 /// backend had to build it first.
 ///
+/// `app_screen.dart` went up two more when the series cubit started asking
+/// the server which series exist. It is the composition root and that is a
+/// constructor argument and a `..load()`, but it is what stops the picker
+/// offering a source the backend has not shipped, which blanks the app.
+///
 /// The read side of the cache went up too, and for one reason: a source filter.
 /// Three DAO queries had to gain the `sourceCode` every other query already
 /// took, and the usecase had to pass it on every read and fetch. Without it a
@@ -69,7 +74,7 @@ void main() {
     'packages/app/lib/main_production.dart': 104,
     'packages/app/lib/main_staging.dart': 104,
     'packages/app/lib/models/extensions/build_context_extension.dart': 215,
-    'packages/app/lib/presentation/app/screen/app_screen.dart': 129,
+    'packages/app/lib/presentation/app/screen/app_screen.dart': 131,
     'packages/app/lib/presentation/best_hours/view/best_hours_view.dart': 148,
     'packages/app/lib/presentation/best_hours/widgets/best_window_card.dart':
         144,

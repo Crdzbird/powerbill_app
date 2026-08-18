@@ -44,7 +44,8 @@ void main() {
         ],
         // Above the router in the real app, so it is above the screen here.
         child: BlocProvider(
-          create: (_) => PriceSeriesCubit(MemoryPreferences()),
+          create: (_) =>
+              PriceSeriesCubit(MemoryPreferences(), harness.repository),
           child: const MaterialApp(
             locale: Locale('en'),
             localizationsDelegates: powerbillLocalizationsDelegates,

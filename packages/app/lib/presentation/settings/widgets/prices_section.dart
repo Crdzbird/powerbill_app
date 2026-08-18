@@ -1,6 +1,5 @@
 import 'package:app/models/enums/key_enum.dart';
 import 'package:app/models/extensions/sheet_extension.dart';
-import 'package:app/models/price_series.dart';
 import 'package:app/presentation/settings/cubit/series/price_series_cubit.dart';
 import 'package:app/presentation/settings/widgets/price_series_sheet.dart';
 import 'package:app/presentation/settings/widgets/settings_section.dart';
@@ -26,9 +25,9 @@ class PricesSection extends StatelessWidget {
       children: [
         SettingsValueRow(
           label: context.l10n.seriesLabel,
-          value: BlocBuilder<PriceSeriesCubit, PriceSeries>(
-            builder: (bContext, series) => Text(
-              series.title(bContext),
+          value: BlocBuilder<PriceSeriesCubit, PriceSeriesState>(
+            builder: (bContext, state) => Text(
+              state.selected.title(bContext),
               style: bContext.textTheme.labelLarge,
             ),
           ),

@@ -17,19 +17,23 @@ class PriceSeriesSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<PriceSeriesCubit, PriceSeries>(
-      builder: (bContext, selected) => RadioGroup<PriceSeries>(
-        groupValue: selected,
+    return BlocBuilder<PriceSeriesCubit, PriceSeriesState>(
+      builder: (bContext, state) => RadioGroup<PriceSeries>(
+        groupValue: state.selected,
         onChanged: (value) => _pick(bContext, value),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            // Only what the server publishes. `ree_pvpc_cym` answers 500 until
+            // the backend that seeds it ships, and a choice that blanks the
+            // app is worse than no choice.
             for (final series in PriceSeries.values)
-              RadioListTile<PriceSeries>.adaptive(
-                value: series,
-                title: Text(series.title(bContext)),
-                subtitle: Text(series.subtitle(bContext)),
-              ),
+              if (state.offers(series))
+                RadioListTile<PriceSeries>.adaptive(
+                  value: series,
+                  title: Text(series.title(bContext)),
+                  subtitle: Text(series.subtitle(bContext)),
+                ),
             const SizedBox(height: PowerbillSpacing.space4),
           ],
         ),

@@ -35,8 +35,13 @@ void main() {
 
     test('survives storage and answers the repository', () async {
       final preferences = MemoryPreferences();
+      final harness = RepositoryHarness();
+      addTearDown(harness.close);
 
-      await PriceSeriesCubit(preferences).change(PriceSeries.ceutaMelilla);
+      await PriceSeriesCubit(
+        preferences,
+        harness.repository,
+      ).change(PriceSeries.ceutaMelilla);
 
       expect(preferences.priceSeries, PriceSeries.ceutaMelilla);
       expect(StoredSourceSelection(preferences).code, 'ree_pvpc_cym');
@@ -90,6 +95,83 @@ void main() {
         expect(await harness.repository.recordsExist('2026-08-02'), isFalse);
       },
     );
+  });
+
+  group('what the picker offers', () {
+    /// The catalogue as production answers it today: no Ceuta series, because
+    /// the backend that seeds it has not shipped.
+    Map<String, (int, Object?)> catalogue(List<String> codes) => {
+      '/api/sources': (
+        200,
+        envelope([
+          for (final code in codes)
+            {
+              'code': code,
+              'name': code,
+              'kind': 'regulated',
+              'unit': 'EUR/kWh',
+              'is_default': code == 'ree_pvpc',
+            },
+        ]),
+      ),
+    };
+
+    test('only the series the server publishes', () async {
+      final harness = RepositoryHarness(catalogue(['ree_pvpc']));
+      addTearDown(harness.close);
+      final cubit = PriceSeriesCubit(MemoryPreferences(), harness.repository);
+
+      await cubit.load();
+
+      // Offering it anyway gives somebody in Ceuta a blank app and no way to
+      // tell why: the source answers 500 until the backend ships.
+      expect(cubit.state.offers(PriceSeries.mainland), isTrue);
+      expect(cubit.state.offers(PriceSeries.ceutaMelilla), isFalse);
+    });
+
+    test('both, once the server publishes both', () async {
+      final harness = RepositoryHarness(
+        catalogue(['ree_pvpc', 'ree_pvpc_cym']),
+      );
+      addTearDown(harness.close);
+      final cubit = PriceSeriesCubit(MemoryPreferences(), harness.repository);
+
+      await cubit.load();
+
+      expect(cubit.state.offers(PriceSeries.ceutaMelilla), isTrue);
+    });
+
+    test('a stored series that is gone falls back, and is forgotten', () async {
+      final preferences = MemoryPreferences(
+        initial: {'priceSeries': PriceSeries.ceutaMelilla.name},
+      );
+      final harness = RepositoryHarness(catalogue(['ree_pvpc']));
+      addTearDown(harness.close);
+      final cubit = PriceSeriesCubit(preferences, harness.repository);
+
+      await cubit.load();
+
+      // An install left on a series that goes away heals itself rather than
+      // staying broken.
+      expect(cubit.state.selected, PriceSeries.mainland);
+      expect(preferences.priceSeries, PriceSeries.mainland);
+    });
+
+    test('a catalogue that will not answer changes nothing', () async {
+      final preferences = MemoryPreferences(
+        initial: {'priceSeries': PriceSeries.ceutaMelilla.name},
+      );
+      final harness = RepositoryHarness({'/api/sources': (503, null)});
+      addTearDown(harness.close);
+      final cubit = PriceSeriesCubit(preferences, harness.repository);
+
+      await cubit.load();
+
+      // Offline is not evidence that a series went away, and every option
+      // stays on offer until something is actually known.
+      expect(cubit.state.selected, PriceSeries.ceutaMelilla);
+      expect(cubit.state.offers(PriceSeries.ceutaMelilla), isTrue);
+    });
   });
 }
 

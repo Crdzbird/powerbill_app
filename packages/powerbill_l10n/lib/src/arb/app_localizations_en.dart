@@ -854,6 +854,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get widgetCheapestToday => 'Cheapest today';
+
+  @override
+  String get countdownStart => 'Track on lock screen';
+
+  @override
+  String get countdownStop => 'Stop tracking';
+
+  @override
+  String get countdownWaiting => 'Cheap hours coming';
+
+  @override
+  String get countdownRunning => 'Cheap hours now';
 }
 
 /// The translations for English (`en_EN`).
@@ -1706,6 +1718,18 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get widgetCheapestToday => 'Cheapest today';
+
+  @override
+  String get countdownStart => 'Track on lock screen';
+
+  @override
+  String get countdownStop => 'Stop tracking';
+
+  @override
+  String get countdownWaiting => 'Cheap hours coming';
+
+  @override
+  String get countdownRunning => 'Cheap hours now';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -2558,4 +2582,16 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get widgetCheapestToday => 'Cheapest today';
+
+  @override
+  String get countdownStart => 'Track on lock screen';
+
+  @override
+  String get countdownStop => 'Stop tracking';
+
+  @override
+  String get countdownWaiting => 'Cheap hours coming';
+
+  @override
+  String get countdownRunning => 'Cheap hours now';
 }

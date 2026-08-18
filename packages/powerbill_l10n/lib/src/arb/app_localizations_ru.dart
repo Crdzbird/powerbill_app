@@ -851,6 +851,18 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get widgetCheapestToday => 'Самое дешёвое сегодня';
+
+  @override
+  String get countdownStart => 'Следить на экране блокировки';
+
+  @override
+  String get countdownStop => 'Не следить';
+
+  @override
+  String get countdownWaiting => 'Скоро дешёвые часы';
+
+  @override
+  String get countdownRunning => 'Дешёвые часы сейчас';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -1700,4 +1712,16 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get widgetCheapestToday => 'Самое дешёвое сегодня';
+
+  @override
+  String get countdownStart => 'Следить на экране блокировки';
+
+  @override
+  String get countdownStop => 'Не следить';
+
+  @override
+  String get countdownWaiting => 'Скоро дешёвые часы';
+
+  @override
+  String get countdownRunning => 'Дешёвые часы сейчас';
 }

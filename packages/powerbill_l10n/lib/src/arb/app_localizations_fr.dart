@@ -857,6 +857,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get widgetCheapestToday => 'Le moins cher aujourd\'hui';
+
+  @override
+  String get countdownStart => 'Suivre sur l\'écran verrouillé';
+
+  @override
+  String get countdownStop => 'Arrêter le suivi';
+
+  @override
+  String get countdownWaiting => 'Heures creuses bientôt';
+
+  @override
+  String get countdownRunning => 'Heures creuses maintenant';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -1712,4 +1724,16 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get widgetCheapestToday => 'Le moins cher aujourd\'hui';
+
+  @override
+  String get countdownStart => 'Suivre sur l\'écran verrouillé';
+
+  @override
+  String get countdownStop => 'Arrêter le suivi';
+
+  @override
+  String get countdownWaiting => 'Heures creuses bientôt';
+
+  @override
+  String get countdownRunning => 'Heures creuses maintenant';
 }

@@ -635,5 +635,21 @@
   "widgetCheapestToday": "Cheapest today",
   "@widgetCheapestToday": {
     "description": "Names the cheapest stretch of the day in the Siri and Shortcuts answer"
+  },
+  "countdownStart": "Track on lock screen",
+  "@countdownStart": {
+    "description": "Button that puts the cheapest window on the lock screen"
+  },
+  "countdownStop": "Stop tracking",
+  "@countdownStop": {
+    "description": "Button that takes the lock screen countdown away"
+  },
+  "countdownWaiting": "Cheap hours coming",
+  "@countdownWaiting": {
+    "description": "Lock screen headline while the cheap window is still ahead"
+  },
+  "countdownRunning": "Cheap hours now",
+  "@countdownRunning": {
+    "description": "Lock screen headline once the cheap window has opened"
   }
 }

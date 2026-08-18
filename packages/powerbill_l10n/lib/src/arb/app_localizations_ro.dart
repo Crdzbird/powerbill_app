@@ -855,6 +855,18 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get widgetCheapestToday => 'Cel mai ieftin azi';
+
+  @override
+  String get countdownStart => 'Urmărește pe ecranul blocat';
+
+  @override
+  String get countdownStop => 'Oprește urmărirea';
+
+  @override
+  String get countdownWaiting => 'Vin orele ieftine';
+
+  @override
+  String get countdownRunning => 'Ore ieftine acum';
 }
 
 /// The translations for Romanian Moldavian Moldovan, as used in Romania (`ro_RO`).
@@ -1708,4 +1720,16 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String get widgetCheapestToday => 'Cel mai ieftin azi';
+
+  @override
+  String get countdownStart => 'Urmărește pe ecranul blocat';
+
+  @override
+  String get countdownStop => 'Oprește urmărirea';
+
+  @override
+  String get countdownWaiting => 'Vin orele ieftine';
+
+  @override
+  String get countdownRunning => 'Ore ieftine acum';
 }

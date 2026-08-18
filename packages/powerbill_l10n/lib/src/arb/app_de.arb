@@ -518,5 +518,9 @@
   "applianceWattsRange": "{min} bis {max} W",
   "applianceRunLabel": "Wie lange es läuft",
   "applianceSave": "Speichern",
-  "widgetCheapestToday": "Heute am günstigsten"
+  "widgetCheapestToday": "Heute am günstigsten",
+  "countdownStart": "Auf dem Sperrbildschirm verfolgen",
+  "countdownStop": "Nicht mehr verfolgen",
+  "countdownWaiting": "Günstige Stunden kommen",
+  "countdownRunning": "Günstige Stunden jetzt"
 }

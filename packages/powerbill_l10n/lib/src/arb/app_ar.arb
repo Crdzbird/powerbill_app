@@ -577,5 +577,9 @@
   "applianceWattsRange": "من {min} إلى {max} واط",
   "applianceRunLabel": "مدة التشغيل",
   "applianceSave": "حفظ",
-  "widgetCheapestToday": "الأرخص اليوم"
+  "widgetCheapestToday": "الأرخص اليوم",
+  "countdownStart": "تتبع على شاشة القفل",
+  "countdownStop": "إيقاف التتبع",
+  "countdownWaiting": "ساعات رخيصة قادمة",
+  "countdownRunning": "ساعات رخيصة الآن"
 }

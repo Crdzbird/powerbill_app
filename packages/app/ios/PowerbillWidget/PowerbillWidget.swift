@@ -126,7 +126,23 @@ struct PriceProvider: TimelineProvider {
     }
 }
 
+/// Everything this extension offers.
+///
+/// A bundle rather than a single `@main` widget, because the extension now
+/// draws two unrelated things: the home-screen timeline, and the Live Activity
+/// counting down to the cheapest window. The activity is behind an
+/// availability check rather than a raised deployment target, so the widget
+/// still installs on iOS 16.0 and 16.1.
 @main
+struct PowerbillWidgets: WidgetBundle {
+    var body: some Widget {
+        PowerbillWidget()
+        if #available(iOS 16.2, *) {
+            CheapestWindowActivity()
+        }
+    }
+}
+
 struct PowerbillWidget: Widget {
     /// Must match `HomeWidgetPublisher.iOSWidgetName`.
     let kind = "PowerbillWidget"

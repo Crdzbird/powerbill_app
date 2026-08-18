@@ -851,6 +851,18 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get widgetCheapestToday => 'Найдешевше сьогодні';
+
+  @override
+  String get countdownStart => 'Стежити на екрані блокування';
+
+  @override
+  String get countdownStop => 'Не стежити';
+
+  @override
+  String get countdownWaiting => 'Скоро дешеві години';
+
+  @override
+  String get countdownRunning => 'Дешеві години зараз';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -1700,4 +1712,16 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get widgetCheapestToday => 'Найдешевше сьогодні';
+
+  @override
+  String get countdownStart => 'Стежити на екрані блокування';
+
+  @override
+  String get countdownStop => 'Не стежити';
+
+  @override
+  String get countdownWaiting => 'Скоро дешеві години';
+
+  @override
+  String get countdownRunning => 'Дешеві години зараз';
 }

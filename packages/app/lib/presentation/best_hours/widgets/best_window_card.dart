@@ -1,5 +1,7 @@
 import 'package:app/models/extensions/price_extension.dart';
 import 'package:app/presentation/best_hours/models/appliance.dart';
+import 'package:app/presentation/best_hours/widgets/countdown_button.dart';
+import 'package:app/presentation/best_hours/widgets/paid_to_use_note.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:decimal/decimal.dart';
 import 'package:material_ui/material_ui.dart';
@@ -127,27 +129,13 @@ class BestWindowCard extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-            // Real and worth calling out: the wholesale series goes below zero
-            // when Spanish solar output is high.
-            if (_window.hasNegativePrice)
-              Row(
-                spacing: 6,
-                children: [
-                  Icon(
-                    Icons.trending_down,
-                    size: 16,
-                    color: context.colorScheme.onPrimaryContainer,
-                  ),
-                  Expanded(
-                    child: Text(
-                      context.l10n.paidToUse,
-                      style: context.textTheme.bodySmall?.copyWith(
-                        color: context.colorScheme.onPrimaryContainer,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+            if (_window.hasNegativePrice) const PaidToUseNote(),
+            // Last, because it acts on everything above it rather than
+            // describing any one line of it.
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: CountdownButton(window: _window, appliance: _appliance),
+            ),
           ],
         ),
       ),

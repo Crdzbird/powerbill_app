@@ -855,6 +855,18 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get widgetCheapestToday => 'El més barat avui';
+
+  @override
+  String get countdownStart => 'Seguir a la pantalla de bloqueig';
+
+  @override
+  String get countdownStop => 'Deixar de seguir';
+
+  @override
+  String get countdownWaiting => 'Arriben les hores barates';
+
+  @override
+  String get countdownRunning => 'Hores barates ara';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -1708,6 +1720,18 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get widgetCheapestToday => 'El més barat avui';
+
+  @override
+  String get countdownStart => 'Seguir a la pantalla de bloqueig';
+
+  @override
+  String get countdownStop => 'Deixar de seguir';
+
+  @override
+  String get countdownWaiting => 'Arriben les hores barates';
+
+  @override
+  String get countdownRunning => 'Hores barates ara';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -2564,4 +2588,16 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get widgetCheapestToday => 'El més barat avui';
+
+  @override
+  String get countdownStart => 'Seguir a la pantalla de bloqueig';
+
+  @override
+  String get countdownStop => 'Deixar de seguir';
+
+  @override
+  String get countdownWaiting => 'Arriben les hores barates';
+
+  @override
+  String get countdownRunning => 'Hores barates ara';
 }

@@ -860,6 +860,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get widgetCheapestToday => 'Il più economico oggi';
+
+  @override
+  String get countdownStart => 'Segui sulla schermata di blocco';
+
+  @override
+  String get countdownStop => 'Smetti di seguire';
+
+  @override
+  String get countdownWaiting => 'Ore economiche in arrivo';
+
+  @override
+  String get countdownRunning => 'Ore economiche adesso';
 }
 
 /// The translations for Italian, as used in Italy (`it_IT`).
@@ -1718,4 +1730,16 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
 
   @override
   String get widgetCheapestToday => 'Il più economico oggi';
+
+  @override
+  String get countdownStart => 'Segui sulla schermata di blocco';
+
+  @override
+  String get countdownStop => 'Smetti di seguire';
+
+  @override
+  String get countdownWaiting => 'Ore economiche in arrivo';
+
+  @override
+  String get countdownRunning => 'Ore economiche adesso';
 }

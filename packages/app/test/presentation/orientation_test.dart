@@ -1,8 +1,10 @@
 @TestOn('vm')
 library;
 
+import 'package:app/background/live_activity.dart';
 import 'package:app/presentation/best_hours/cubit/appliances/appliances_cubit.dart';
 import 'package:app/presentation/best_hours/cubit/best_hours_cubit.dart';
+import 'package:app/presentation/best_hours/cubit/countdown/countdown_cubit.dart';
 import 'package:app/presentation/best_hours/view/best_hours_view.dart';
 import 'package:app/presentation/compare/cubit/compare_cubit.dart';
 import 'package:app/presentation/compare/view/compare_view.dart';
@@ -95,6 +97,10 @@ void main() {
             providers: [
               BlocProvider.value(value: cubit),
               BlocProvider(create: (_) => AppliancesCubit(MemoryPreferences())),
+              // Unsupported here, which is what a test binding reports and
+              // what every Android device reports, so the countdown button
+              // is simply not in the tree.
+              BlocProvider(create: (_) => CountdownCubit(const LiveActivity())),
             ],
             child: const BestHoursView(),
           ),
@@ -126,6 +132,7 @@ void main() {
           providers: [
             BlocProvider.value(value: cubit),
             BlocProvider(create: (_) => AppliancesCubit(MemoryPreferences())),
+            BlocProvider(create: (_) => CountdownCubit(const LiveActivity())),
           ],
           child: const BestHoursView(),
         ),
@@ -268,6 +275,7 @@ void main() {
           providers: [
             BlocProvider.value(value: cubit),
             BlocProvider(create: (_) => AppliancesCubit(MemoryPreferences())),
+            BlocProvider(create: (_) => CountdownCubit(const LiveActivity())),
           ],
           child: const BestHoursView(),
         ),

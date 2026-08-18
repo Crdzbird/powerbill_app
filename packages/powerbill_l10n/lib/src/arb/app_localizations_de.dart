@@ -857,6 +857,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get widgetCheapestToday => 'Heute am günstigsten';
+
+  @override
+  String get countdownStart => 'Auf dem Sperrbildschirm verfolgen';
+
+  @override
+  String get countdownStop => 'Nicht mehr verfolgen';
+
+  @override
+  String get countdownWaiting => 'Günstige Stunden kommen';
+
+  @override
+  String get countdownRunning => 'Günstige Stunden jetzt';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -1712,4 +1724,16 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get widgetCheapestToday => 'Heute am günstigsten';
+
+  @override
+  String get countdownStart => 'Auf dem Sperrbildschirm verfolgen';
+
+  @override
+  String get countdownStop => 'Nicht mehr verfolgen';
+
+  @override
+  String get countdownWaiting => 'Günstige Stunden kommen';
+
+  @override
+  String get countdownRunning => 'Günstige Stunden jetzt';
 }

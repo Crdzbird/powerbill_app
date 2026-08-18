@@ -518,5 +518,9 @@
   "applianceWattsRange": "{min} eta {max} W artean",
   "applianceRunLabel": "Zenbat irauten duen",
   "applianceSave": "Gorde",
-  "widgetCheapestToday": "Gaurko merkeena"
+  "widgetCheapestToday": "Gaurko merkeena",
+  "countdownStart": "Jarraitu blokeo-pantailan",
+  "countdownStop": "Utzi jarraitzeari",
+  "countdownWaiting": "Ordu merkeak datoz",
+  "countdownRunning": "Ordu merkeak orain"
 }

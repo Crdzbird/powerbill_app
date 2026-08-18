@@ -855,6 +855,18 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get widgetCheapestToday => 'Billigast idag';
+
+  @override
+  String get countdownStart => 'Följ på låsskärmen';
+
+  @override
+  String get countdownStop => 'Sluta följa';
+
+  @override
+  String get countdownWaiting => 'Billiga timmar kommer';
+
+  @override
+  String get countdownRunning => 'Billiga timmar nu';
 }
 
 /// The translations for Swedish, as used in Sweden (`sv_SE`).
@@ -1708,4 +1720,16 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String get widgetCheapestToday => 'Billigast idag';
+
+  @override
+  String get countdownStart => 'Följ på låsskärmen';
+
+  @override
+  String get countdownStop => 'Sluta följa';
+
+  @override
+  String get countdownWaiting => 'Billiga timmar kommer';
+
+  @override
+  String get countdownRunning => 'Billiga timmar nu';
 }

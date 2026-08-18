@@ -856,6 +856,18 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get widgetCheapestToday => 'Gaurko merkeena';
+
+  @override
+  String get countdownStart => 'Jarraitu blokeo-pantailan';
+
+  @override
+  String get countdownStop => 'Utzi jarraitzeari';
+
+  @override
+  String get countdownWaiting => 'Ordu merkeak datoz';
+
+  @override
+  String get countdownRunning => 'Ordu merkeak orain';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -1710,4 +1722,16 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get widgetCheapestToday => 'Gaurko merkeena';
+
+  @override
+  String get countdownStart => 'Jarraitu blokeo-pantailan';
+
+  @override
+  String get countdownStop => 'Utzi jarraitzeari';
+
+  @override
+  String get countdownWaiting => 'Ordu merkeak datoz';
+
+  @override
+  String get countdownRunning => 'Ordu merkeak orain';
 }

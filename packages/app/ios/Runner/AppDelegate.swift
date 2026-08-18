@@ -46,5 +46,8 @@ import Flutter
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "AppAttestBridge") {
       AppAttestBridge.register(with: registrar)
     }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "LiveActivityBridge") {
+      LiveActivityBridge.register(with: registrar)
+    }
   }
 }

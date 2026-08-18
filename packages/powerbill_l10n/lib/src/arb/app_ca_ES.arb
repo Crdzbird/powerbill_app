@@ -518,5 +518,9 @@
   "applianceWattsRange": "De {min} a {max} W",
   "applianceRunLabel": "Quant triga",
   "applianceSave": "Desar",
-  "widgetCheapestToday": "El més barat avui"
+  "widgetCheapestToday": "El més barat avui",
+  "countdownStart": "Seguir a la pantalla de bloqueig",
+  "countdownStop": "Deixar de seguir",
+  "countdownWaiting": "Arriben les hores barates",
+  "countdownRunning": "Hores barates ara"
 }

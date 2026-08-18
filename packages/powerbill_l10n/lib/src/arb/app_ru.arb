@@ -518,5 +518,9 @@
   "applianceWattsRange": "От {min} до {max} Вт",
   "applianceRunLabel": "Сколько работает",
   "applianceSave": "Сохранить",
-  "widgetCheapestToday": "Самое дешёвое сегодня"
+  "widgetCheapestToday": "Самое дешёвое сегодня",
+  "countdownStart": "Следить на экране блокировки",
+  "countdownStop": "Не следить",
+  "countdownWaiting": "Скоро дешёвые часы",
+  "countdownRunning": "Дешёвые часы сейчас"
 }

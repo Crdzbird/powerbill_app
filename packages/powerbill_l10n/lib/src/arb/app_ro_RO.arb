@@ -577,5 +577,9 @@
   "applianceWattsRange": "De la {min} la {max} W",
   "applianceRunLabel": "Cât durează",
   "applianceSave": "Salvează",
-  "widgetCheapestToday": "Cel mai ieftin azi"
+  "widgetCheapestToday": "Cel mai ieftin azi",
+  "countdownStart": "Urmărește pe ecranul blocat",
+  "countdownStop": "Oprește urmărirea",
+  "countdownWaiting": "Vin orele ieftine",
+  "countdownRunning": "Ore ieftine acum"
 }

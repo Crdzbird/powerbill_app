@@ -1,5 +1,7 @@
+import 'package:app/background/live_activity.dart';
 import 'package:app/presentation/best_hours/cubit/appliances/appliances_cubit.dart';
 import 'package:app/presentation/best_hours/cubit/best_hours_cubit.dart';
+import 'package:app/presentation/best_hours/cubit/countdown/countdown_cubit.dart';
 import 'package:app/presentation/best_hours/models/appliance.dart';
 import 'package:app/presentation/best_hours/view/best_hours_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -31,6 +33,11 @@ class BestHoursScreen extends StatelessWidget {
         BlocProvider(
           create: (bpContext) =>
               AppliancesCubit(bpContext.read<PreferencesDataSource>()),
+        ),
+        // Asked once, on the way in: whether the lock screen will take a
+        // countdown at all decides whether the button exists.
+        BlocProvider(
+          create: (_) => CountdownCubit(const LiveActivity())..check(),
         ),
       ],
       // Deleting the appliance being planned for has to move the selection,

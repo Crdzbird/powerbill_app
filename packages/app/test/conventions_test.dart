@@ -48,7 +48,7 @@ void main() {
     'packages/app/lib/presentation/app/screen/app_screen.dart': 125,
     'packages/app/lib/presentation/best_hours/view/best_hours_view.dart': 191,
     'packages/app/lib/presentation/best_hours/widgets/best_window_card.dart':
-        159,
+        144,
     'packages/app/lib/presentation/compare/cubit/compare_state.dart': 103,
     'packages/app/lib/presentation/compare/view/compare_view.dart': 291,
     'packages/app/lib/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart':

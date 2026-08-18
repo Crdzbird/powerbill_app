@@ -852,6 +852,18 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get widgetCheapestToday => 'Najtaniej dzisiaj';
+
+  @override
+  String get countdownStart => 'Śledź na ekranie blokady';
+
+  @override
+  String get countdownStop => 'Przestań śledzić';
+
+  @override
+  String get countdownWaiting => 'Tanie godziny nadchodzą';
+
+  @override
+  String get countdownRunning => 'Tanie godziny teraz';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -1702,4 +1714,16 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get widgetCheapestToday => 'Najtaniej dzisiaj';
+
+  @override
+  String get countdownStart => 'Śledź na ekranie blokady';
+
+  @override
+  String get countdownStop => 'Przestań śledzić';
+
+  @override
+  String get countdownWaiting => 'Tanie godziny nadchodzą';
+
+  @override
+  String get countdownRunning => 'Tanie godziny teraz';
 }

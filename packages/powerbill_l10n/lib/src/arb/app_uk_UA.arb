@@ -518,5 +518,9 @@
   "applianceWattsRange": "Від {min} до {max} Вт",
   "applianceRunLabel": "Скільки працює",
   "applianceSave": "Зберегти",
-  "widgetCheapestToday": "Найдешевше сьогодні"
+  "widgetCheapestToday": "Найдешевше сьогодні",
+  "countdownStart": "Стежити на екрані блокування",
+  "countdownStop": "Не стежити",
+  "countdownWaiting": "Скоро дешеві години",
+  "countdownRunning": "Дешеві години зараз"
 }

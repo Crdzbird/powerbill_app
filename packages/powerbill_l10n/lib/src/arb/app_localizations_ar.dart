@@ -852,6 +852,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get widgetCheapestToday => 'الأرخص اليوم';
+
+  @override
+  String get countdownStart => 'تتبع على شاشة القفل';
+
+  @override
+  String get countdownStop => 'إيقاف التتبع';
+
+  @override
+  String get countdownWaiting => 'ساعات رخيصة قادمة';
+
+  @override
+  String get countdownRunning => 'ساعات رخيصة الآن';
 }
 
 /// The translations for Arabic, as used in Saudi Arabia (`ar_SA`).
@@ -1702,4 +1714,16 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
 
   @override
   String get widgetCheapestToday => 'الأرخص اليوم';
+
+  @override
+  String get countdownStart => 'تتبع على شاشة القفل';
+
+  @override
+  String get countdownStop => 'إيقاف التتبع';
+
+  @override
+  String get countdownWaiting => 'ساعات رخيصة قادمة';
+
+  @override
+  String get countdownRunning => 'ساعات رخيصة الآن';
 }

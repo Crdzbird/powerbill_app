@@ -577,5 +577,9 @@
   "applianceWattsRange": "{min} till {max} W",
   "applianceRunLabel": "Hur länge den går",
   "applianceSave": "Spara",
-  "widgetCheapestToday": "Billigast idag"
+  "widgetCheapestToday": "Billigast idag",
+  "countdownStart": "Följ på låsskärmen",
+  "countdownStop": "Sluta följa",
+  "countdownWaiting": "Billiga timmar kommer",
+  "countdownRunning": "Billiga timmar nu"
 }

@@ -859,6 +859,18 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get widgetCheapestToday => 'Lo más barato hoy';
+
+  @override
+  String get countdownStart => 'Seguir en la pantalla de bloqueo';
+
+  @override
+  String get countdownStop => 'Dejar de seguir';
+
+  @override
+  String get countdownWaiting => 'Llegan las horas baratas';
+
+  @override
+  String get countdownRunning => 'Horas baratas ahora';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -1716,6 +1728,18 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get widgetCheapestToday => 'Lo más barato hoy';
+
+  @override
+  String get countdownStart => 'Seguir en la pantalla de bloqueo';
+
+  @override
+  String get countdownStop => 'Dejar de seguir';
+
+  @override
+  String get countdownWaiting => 'Llegan las horas baratas';
+
+  @override
+  String get countdownRunning => 'Horas baratas ahora';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -2573,4 +2597,16 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get widgetCheapestToday => 'Lo más barato hoy';
+
+  @override
+  String get countdownStart => 'Seguir en la pantalla de bloqueo';
+
+  @override
+  String get countdownStop => 'Dejar de seguir';
+
+  @override
+  String get countdownWaiting => 'Llegan las horas baratas';
+
+  @override
+  String get countdownRunning => 'Horas baratas ahora';
 }

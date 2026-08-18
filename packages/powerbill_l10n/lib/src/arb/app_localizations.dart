@@ -1627,6 +1627,30 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Cheapest today'**
   String get widgetCheapestToday;
+
+  /// Button that puts the cheapest window on the lock screen
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Track on lock screen'**
+  String get countdownStart;
+
+  /// Button that takes the lock screen countdown away
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Stop tracking'**
+  String get countdownStop;
+
+  /// Lock screen headline while the cheap window is still ahead
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Cheap hours coming'**
+  String get countdownWaiting;
+
+  /// Lock screen headline once the cheap window has opened
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Cheap hours now'**
+  String get countdownRunning;
 }
 
 class _AppLocalizationsDelegate

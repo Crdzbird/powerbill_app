@@ -498,6 +498,30 @@ class $PowerbillsTable extends Powerbills
     requiredDuringInsert: false,
     defaultValue: const Constant(''),
   );
+  static const VerificationMeta _amountWithTaxMeta = const VerificationMeta(
+    'amountWithTax',
+  );
+  @override
+  late final GeneratedColumn<String> amountWithTax = GeneratedColumn<String>(
+    'amount_with_tax',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _amountWithTaxLabelMeta =
+      const VerificationMeta('amountWithTaxLabel');
+  @override
+  late final GeneratedColumn<String> amountWithTaxLabel =
+      GeneratedColumn<String>(
+        'amount_with_tax_label',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(''),
+      );
   static const VerificationMeta _localDateMeta = const VerificationMeta(
     'localDate',
   );
@@ -568,6 +592,8 @@ class $PowerbillsTable extends Powerbills
     endsAt,
     amount,
     amountLabel,
+    amountWithTax,
+    amountWithTaxLabel,
     localDate,
     localStartTime,
     localEndTime,
@@ -611,6 +637,24 @@ class $PowerbillsTable extends Powerbills
         amountLabel.isAcceptableOrUnknown(
           data['amount_label']!,
           _amountLabelMeta,
+        ),
+      );
+    }
+    if (data.containsKey('amount_with_tax')) {
+      context.handle(
+        _amountWithTaxMeta,
+        amountWithTax.isAcceptableOrUnknown(
+          data['amount_with_tax']!,
+          _amountWithTaxMeta,
+        ),
+      );
+    }
+    if (data.containsKey('amount_with_tax_label')) {
+      context.handle(
+        _amountWithTaxLabelMeta,
+        amountWithTaxLabel.isAcceptableOrUnknown(
+          data['amount_with_tax_label']!,
+          _amountWithTaxLabelMeta,
         ),
       );
     }
@@ -688,6 +732,14 @@ class $PowerbillsTable extends Powerbills
       amountLabel: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}amount_label'],
+      )!,
+      amountWithTax: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}amount_with_tax'],
+      )!,
+      amountWithTaxLabel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}amount_with_tax_label'],
       )!,
       localDate: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
@@ -767,6 +819,21 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
   /// formatting [amount] rather than showing a blank.
   final String amountLabel;
 
+  /// The same price with consumer tax added, as the server computed it.
+  ///
+  /// Stored rather than derived. The client used to multiply by a hard-coded
+  /// 1.21, which is right until the day Spanish electricity VAT moves by
+  /// decree, as it has several times. Empty on rows cached before this column
+  /// existed, and empty on the wholesale series, where consumer tax does not
+  /// apply and adding it would produce a figure nobody is billed. Both cases
+  /// fall back to the client's own arithmetic, which is why they are empty
+  /// rather than zero.
+  final String amountWithTax;
+
+  /// That figure already rendered for a language, like [amountLabel] and with
+  /// the same caveat: it says whatever language it was fetched in.
+  final String amountWithTaxLabel;
+
   /// The tariff day, e.g. `"2026-08-02"`. A date, not a moment.
   ///
   /// The lookup key for every by-day query: a plain string comparison with no
@@ -792,6 +859,8 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
     required this.endsAt,
     required this.amount,
     required this.amountLabel,
+    required this.amountWithTax,
+    required this.amountWithTaxLabel,
     required this.localDate,
     required this.localStartTime,
     required this.localEndTime,
@@ -815,6 +884,8 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
     }
     map['amount'] = Variable<String>(amount);
     map['amount_label'] = Variable<String>(amountLabel);
+    map['amount_with_tax'] = Variable<String>(amountWithTax);
+    map['amount_with_tax_label'] = Variable<String>(amountWithTaxLabel);
     map['local_date'] = Variable<String>(localDate);
     map['local_start_time'] = Variable<String>(localStartTime);
     map['local_end_time'] = Variable<String>(localEndTime);
@@ -831,6 +902,8 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
       endsAt: Value(endsAt),
       amount: Value(amount),
       amountLabel: Value(amountLabel),
+      amountWithTax: Value(amountWithTax),
+      amountWithTaxLabel: Value(amountWithTaxLabel),
       localDate: Value(localDate),
       localStartTime: Value(localStartTime),
       localEndTime: Value(localEndTime),
@@ -851,6 +924,10 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
       endsAt: serializer.fromJson<DateTime>(json['endsAt']),
       amount: serializer.fromJson<String>(json['amount']),
       amountLabel: serializer.fromJson<String>(json['amountLabel']),
+      amountWithTax: serializer.fromJson<String>(json['amountWithTax']),
+      amountWithTaxLabel: serializer.fromJson<String>(
+        json['amountWithTaxLabel'],
+      ),
       localDate: serializer.fromJson<String>(json['localDate']),
       localStartTime: serializer.fromJson<String>(json['localStartTime']),
       localEndTime: serializer.fromJson<String>(json['localEndTime']),
@@ -868,6 +945,8 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
       'endsAt': serializer.toJson<DateTime>(endsAt),
       'amount': serializer.toJson<String>(amount),
       'amountLabel': serializer.toJson<String>(amountLabel),
+      'amountWithTax': serializer.toJson<String>(amountWithTax),
+      'amountWithTaxLabel': serializer.toJson<String>(amountWithTaxLabel),
       'localDate': serializer.toJson<String>(localDate),
       'localStartTime': serializer.toJson<String>(localStartTime),
       'localEndTime': serializer.toJson<String>(localEndTime),
@@ -883,6 +962,8 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
     DateTime? endsAt,
     String? amount,
     String? amountLabel,
+    String? amountWithTax,
+    String? amountWithTaxLabel,
     String? localDate,
     String? localStartTime,
     String? localEndTime,
@@ -895,6 +976,8 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
     endsAt: endsAt ?? this.endsAt,
     amount: amount ?? this.amount,
     amountLabel: amountLabel ?? this.amountLabel,
+    amountWithTax: amountWithTax ?? this.amountWithTax,
+    amountWithTaxLabel: amountWithTaxLabel ?? this.amountWithTaxLabel,
     localDate: localDate ?? this.localDate,
     localStartTime: localStartTime ?? this.localStartTime,
     localEndTime: localEndTime ?? this.localEndTime,
@@ -913,6 +996,12 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
       amountLabel: data.amountLabel.present
           ? data.amountLabel.value
           : this.amountLabel,
+      amountWithTax: data.amountWithTax.present
+          ? data.amountWithTax.value
+          : this.amountWithTax,
+      amountWithTaxLabel: data.amountWithTaxLabel.present
+          ? data.amountWithTaxLabel.value
+          : this.amountWithTaxLabel,
       localDate: data.localDate.present ? data.localDate.value : this.localDate,
       localStartTime: data.localStartTime.present
           ? data.localStartTime.value
@@ -934,6 +1023,8 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
           ..write('endsAt: $endsAt, ')
           ..write('amount: $amount, ')
           ..write('amountLabel: $amountLabel, ')
+          ..write('amountWithTax: $amountWithTax, ')
+          ..write('amountWithTaxLabel: $amountWithTaxLabel, ')
           ..write('localDate: $localDate, ')
           ..write('localStartTime: $localStartTime, ')
           ..write('localEndTime: $localEndTime, ')
@@ -951,6 +1042,8 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
     endsAt,
     amount,
     amountLabel,
+    amountWithTax,
+    amountWithTaxLabel,
     localDate,
     localStartTime,
     localEndTime,
@@ -967,6 +1060,8 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
           other.endsAt == this.endsAt &&
           other.amount == this.amount &&
           other.amountLabel == this.amountLabel &&
+          other.amountWithTax == this.amountWithTax &&
+          other.amountWithTaxLabel == this.amountWithTaxLabel &&
           other.localDate == this.localDate &&
           other.localStartTime == this.localStartTime &&
           other.localEndTime == this.localEndTime &&
@@ -981,6 +1076,8 @@ class PowerbillsCompanion extends UpdateCompanion<PowerbillEntity> {
   final Value<DateTime> endsAt;
   final Value<String> amount;
   final Value<String> amountLabel;
+  final Value<String> amountWithTax;
+  final Value<String> amountWithTaxLabel;
   final Value<String> localDate;
   final Value<String> localStartTime;
   final Value<String> localEndTime;
@@ -993,6 +1090,8 @@ class PowerbillsCompanion extends UpdateCompanion<PowerbillEntity> {
     this.endsAt = const Value.absent(),
     this.amount = const Value.absent(),
     this.amountLabel = const Value.absent(),
+    this.amountWithTax = const Value.absent(),
+    this.amountWithTaxLabel = const Value.absent(),
     this.localDate = const Value.absent(),
     this.localStartTime = const Value.absent(),
     this.localEndTime = const Value.absent(),
@@ -1006,6 +1105,8 @@ class PowerbillsCompanion extends UpdateCompanion<PowerbillEntity> {
     required DateTime endsAt,
     required String amount,
     this.amountLabel = const Value.absent(),
+    this.amountWithTax = const Value.absent(),
+    this.amountWithTaxLabel = const Value.absent(),
     required String localDate,
     this.localStartTime = const Value.absent(),
     this.localEndTime = const Value.absent(),
@@ -1023,6 +1124,8 @@ class PowerbillsCompanion extends UpdateCompanion<PowerbillEntity> {
     Expression<int>? endsAt,
     Expression<String>? amount,
     Expression<String>? amountLabel,
+    Expression<String>? amountWithTax,
+    Expression<String>? amountWithTaxLabel,
     Expression<String>? localDate,
     Expression<String>? localStartTime,
     Expression<String>? localEndTime,
@@ -1036,6 +1139,9 @@ class PowerbillsCompanion extends UpdateCompanion<PowerbillEntity> {
       if (endsAt != null) 'ends_at': endsAt,
       if (amount != null) 'amount': amount,
       if (amountLabel != null) 'amount_label': amountLabel,
+      if (amountWithTax != null) 'amount_with_tax': amountWithTax,
+      if (amountWithTaxLabel != null)
+        'amount_with_tax_label': amountWithTaxLabel,
       if (localDate != null) 'local_date': localDate,
       if (localStartTime != null) 'local_start_time': localStartTime,
       if (localEndTime != null) 'local_end_time': localEndTime,
@@ -1051,6 +1157,8 @@ class PowerbillsCompanion extends UpdateCompanion<PowerbillEntity> {
     Value<DateTime>? endsAt,
     Value<String>? amount,
     Value<String>? amountLabel,
+    Value<String>? amountWithTax,
+    Value<String>? amountWithTaxLabel,
     Value<String>? localDate,
     Value<String>? localStartTime,
     Value<String>? localEndTime,
@@ -1064,6 +1172,8 @@ class PowerbillsCompanion extends UpdateCompanion<PowerbillEntity> {
       endsAt: endsAt ?? this.endsAt,
       amount: amount ?? this.amount,
       amountLabel: amountLabel ?? this.amountLabel,
+      amountWithTax: amountWithTax ?? this.amountWithTax,
+      amountWithTaxLabel: amountWithTaxLabel ?? this.amountWithTaxLabel,
       localDate: localDate ?? this.localDate,
       localStartTime: localStartTime ?? this.localStartTime,
       localEndTime: localEndTime ?? this.localEndTime,
@@ -1097,6 +1207,12 @@ class PowerbillsCompanion extends UpdateCompanion<PowerbillEntity> {
     if (amountLabel.present) {
       map['amount_label'] = Variable<String>(amountLabel.value);
     }
+    if (amountWithTax.present) {
+      map['amount_with_tax'] = Variable<String>(amountWithTax.value);
+    }
+    if (amountWithTaxLabel.present) {
+      map['amount_with_tax_label'] = Variable<String>(amountWithTaxLabel.value);
+    }
     if (localDate.present) {
       map['local_date'] = Variable<String>(localDate.value);
     }
@@ -1124,6 +1240,8 @@ class PowerbillsCompanion extends UpdateCompanion<PowerbillEntity> {
           ..write('endsAt: $endsAt, ')
           ..write('amount: $amount, ')
           ..write('amountLabel: $amountLabel, ')
+          ..write('amountWithTax: $amountWithTax, ')
+          ..write('amountWithTaxLabel: $amountWithTaxLabel, ')
           ..write('localDate: $localDate, ')
           ..write('localStartTime: $localStartTime, ')
           ..write('localEndTime: $localEndTime, ')
@@ -2621,6 +2739,8 @@ typedef $$PowerbillsTableCreateCompanionBuilder =
       required DateTime endsAt,
       required String amount,
       Value<String> amountLabel,
+      Value<String> amountWithTax,
+      Value<String> amountWithTaxLabel,
       required String localDate,
       Value<String> localStartTime,
       Value<String> localEndTime,
@@ -2635,6 +2755,8 @@ typedef $$PowerbillsTableUpdateCompanionBuilder =
       Value<DateTime> endsAt,
       Value<String> amount,
       Value<String> amountLabel,
+      Value<String> amountWithTax,
+      Value<String> amountWithTaxLabel,
       Value<String> localDate,
       Value<String> localStartTime,
       Value<String> localEndTime,
@@ -2699,6 +2821,16 @@ class $$PowerbillsTableFilterComposer
 
   ColumnFilters<String> get amountLabel => $composableBuilder(
     column: $table.amountLabel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get amountWithTax => $composableBuilder(
+    column: $table.amountWithTax,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get amountWithTaxLabel => $composableBuilder(
+    column: $table.amountWithTaxLabel,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2785,6 +2917,16 @@ class $$PowerbillsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get amountWithTax => $composableBuilder(
+    column: $table.amountWithTax,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get amountWithTaxLabel => $composableBuilder(
+    column: $table.amountWithTaxLabel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get localDate => $composableBuilder(
     column: $table.localDate,
     builder: (column) => ColumnOrderings(column),
@@ -2857,6 +2999,16 @@ class $$PowerbillsTableAnnotationComposer
 
   GeneratedColumn<String> get amountLabel => $composableBuilder(
     column: $table.amountLabel,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get amountWithTax => $composableBuilder(
+    column: $table.amountWithTax,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get amountWithTaxLabel => $composableBuilder(
+    column: $table.amountWithTaxLabel,
     builder: (column) => column,
   );
 
@@ -2937,6 +3089,8 @@ class $$PowerbillsTableTableManager
                 Value<DateTime> endsAt = const Value.absent(),
                 Value<String> amount = const Value.absent(),
                 Value<String> amountLabel = const Value.absent(),
+                Value<String> amountWithTax = const Value.absent(),
+                Value<String> amountWithTaxLabel = const Value.absent(),
                 Value<String> localDate = const Value.absent(),
                 Value<String> localStartTime = const Value.absent(),
                 Value<String> localEndTime = const Value.absent(),
@@ -2949,6 +3103,8 @@ class $$PowerbillsTableTableManager
                 endsAt: endsAt,
                 amount: amount,
                 amountLabel: amountLabel,
+                amountWithTax: amountWithTax,
+                amountWithTaxLabel: amountWithTaxLabel,
                 localDate: localDate,
                 localStartTime: localStartTime,
                 localEndTime: localEndTime,
@@ -2963,6 +3119,8 @@ class $$PowerbillsTableTableManager
                 required DateTime endsAt,
                 required String amount,
                 Value<String> amountLabel = const Value.absent(),
+                Value<String> amountWithTax = const Value.absent(),
+                Value<String> amountWithTaxLabel = const Value.absent(),
                 required String localDate,
                 Value<String> localStartTime = const Value.absent(),
                 Value<String> localEndTime = const Value.absent(),
@@ -2975,6 +3133,8 @@ class $$PowerbillsTableTableManager
                 endsAt: endsAt,
                 amount: amount,
                 amountLabel: amountLabel,
+                amountWithTax: amountWithTax,
+                amountWithTaxLabel: amountWithTaxLabel,
                 localDate: localDate,
                 localStartTime: localStartTime,
                 localEndTime: localEndTime,

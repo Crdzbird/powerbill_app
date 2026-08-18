@@ -109,6 +109,8 @@ List<PowerbillEntity> intervalsFrom(
         endsAt: start.add(each * (i + 1)),
         amount: prices[i],
         amountLabel: amountLabel,
+        amountWithTax: '',
+        amountWithTaxLabel: '',
         localDate: localDate,
         localStartTime: _clock(firstLabelMinute + each.inMinutes * i),
         localEndTime: _clock(firstLabelMinute + each.inMinutes * (i + 1)),

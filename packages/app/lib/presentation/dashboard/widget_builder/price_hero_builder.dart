@@ -31,6 +31,7 @@ class PriceHeroBuilder extends StatelessWidget {
         return PriceHero(
           amount: current.value,
           amountLabel: current.amountLabel,
+          taxed: current.valueWithTax,
           period: current.displayRange,
           band: PriceBand.of(
             value,

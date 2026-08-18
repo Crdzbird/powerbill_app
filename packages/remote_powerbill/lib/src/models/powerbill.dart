@@ -47,6 +47,8 @@ final class Powerbill extends Equatable {
     this.id = 0,
     this.amount = '0',
     this.amountLabel = '',
+    this.amountWithTax = '',
+    this.amountWithTaxLabel = '',
     this.localDate = '',
     this.localStartTime = '',
     this.localEndTime = '',
@@ -67,6 +69,10 @@ final class Powerbill extends Equatable {
       // unit included. Never parsed and never re-formatted — its separators
       // are whatever the language uses.
       amountLabel: json['amount_label'] as String? ?? '',
+      // Empty on wholesale, where consumer tax does not apply and adding it
+      // would produce a figure nobody is billed.
+      amountWithTax: json['amount_with_tax'] as String? ?? '',
+      amountWithTaxLabel: json['amount_with_tax_label'] as String? ?? '',
       localDate: json['local_date'] as String? ?? '',
       localStartTime: json['local_start_time'] as String? ?? '',
       localEndTime: json['local_end_time'] as String? ?? '',
@@ -127,6 +133,14 @@ final class Powerbill extends Equatable {
   /// anything cached before this field existed — a caller has to fall back
   /// rather than show a blank price.
   final String amountLabel;
+
+  /// The same price with consumer tax added, exactly as the server computed
+  /// it, or empty when the series carries none. Read rather than derived, so
+  /// the rate lives on the server that knows it.
+  final String amountWithTax;
+
+  /// That figure rendered for the language in X-Language. Never parsed.
+  final String amountWithTaxLabel;
 
   /// The tariff day as a plain date string, e.g. `"2026-08-02"`.
   ///
@@ -203,6 +217,8 @@ final class Powerbill extends Equatable {
     DateTime? endsAt,
     String? amount,
     String? amountLabel,
+    String? amountWithTax,
+    String? amountWithTaxLabel,
     String? localDate,
     String? localStartTime,
     String? localEndTime,
@@ -216,6 +232,8 @@ final class Powerbill extends Equatable {
       endsAt: endsAt ?? this.endsAt,
       amount: amount ?? this.amount,
       amountLabel: amountLabel ?? this.amountLabel,
+      amountWithTax: amountWithTax ?? this.amountWithTax,
+      amountWithTaxLabel: amountWithTaxLabel ?? this.amountWithTaxLabel,
       localDate: localDate ?? this.localDate,
       localStartTime: localStartTime ?? this.localStartTime,
       localEndTime: localEndTime ?? this.localEndTime,
@@ -232,6 +250,8 @@ final class Powerbill extends Equatable {
     'ends_at': endsAt.toIso8601String(),
     'amount': amount,
     'amount_label': amountLabel,
+    'amount_with_tax': amountWithTax,
+    'amount_with_tax_label': amountWithTaxLabel,
     'local_date': localDate,
     'local_start_time': localStartTime,
     'local_end_time': localEndTime,
@@ -253,6 +273,8 @@ final class Powerbill extends Equatable {
     endsAt,
     amount,
     amountLabel,
+    amountWithTax,
+    amountWithTaxLabel,
     localDate,
     localStartTime,
     localEndTime,

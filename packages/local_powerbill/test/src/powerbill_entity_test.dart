@@ -19,6 +19,8 @@ PowerbillEntity _bill({
   endsAt: DateTime.parse(endUtc),
   amount: amount,
   amountLabel: '',
+  amountWithTax: '',
+  amountWithTaxLabel: '',
   localDate: localDate,
   localStartTime: localStart,
   localEndTime: localEnd,
@@ -50,8 +52,11 @@ void main() {
 
     test('falls back to the local times when there is no label', () {
       expect(
-        _bill(hourLabel: '', localStart: '08:00', localEnd: '09:00')
-            .displayRange,
+        _bill(
+          hourLabel: '',
+          localStart: '08:00',
+          localEnd: '09:00',
+        ).displayRange,
         '08:00-09:00',
       );
     });
@@ -120,8 +125,12 @@ void main() {
 
     test('currentAt finds the covering interval among 96 rows', () {
       final bills = List.generate(96, (i) {
-        final start =
-            DateTime.utc(2026, 8, 1, 22).add(Duration(minutes: 15 * i));
+        final start = DateTime.utc(
+          2026,
+          8,
+          1,
+          22,
+        ).add(Duration(minutes: 15 * i));
         return PowerbillEntity(
           id: i,
           sourceCode: 'omie_spot',
@@ -129,6 +138,8 @@ void main() {
           endsAt: start.add(const Duration(minutes: 15)),
           amount: '0.1',
           amountLabel: '',
+          amountWithTax: '',
+          amountWithTaxLabel: '',
           localDate: '2026-08-02',
           localStartTime: '',
           localEndTime: '',

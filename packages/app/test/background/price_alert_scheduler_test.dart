@@ -31,6 +31,8 @@ List<PowerbillEntity> day(List<String> prices) {
         endsAt: start.add(Duration(hours: i + 1)),
         amount: prices[i],
         amountLabel: '',
+        amountWithTax: '',
+        amountWithTaxLabel: '',
         localDate: '2026-08-02',
         localStartTime: '00:00',
         localEndTime: '01:00',

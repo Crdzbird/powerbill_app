@@ -61,10 +61,20 @@ class Powerbills extends Table {
   ///
   /// Unlike the other display fields this one is **language-dependent**, so a
   /// row cached in Catalan still says Catalan after the user switches to
-  /// German, until the next fetch replaces it. Empty on rows cached before
-  /// this column existed, which is why every read site falls back to
-  /// formatting [amount] rather than showing a blank.
+  /// German, until the next fetch replaces it. Empty on rows cached before it
+  /// existed, which is why every read site falls back to formatting [amount].
   TextColumn get amountLabel => text().withDefault(const Constant(''))();
+
+  /// The same price with consumer tax added, as the server computed it.
+  ///
+  /// Stored rather than derived: the client used to multiply by a hard-coded
+  /// 1.21, right until the day Spanish VAT moves by decree. Empty on rows
+  /// cached before this column, and on wholesale, where consumer tax does not
+  /// apply. Empty rather than zero, since a zero would read as free power.
+  TextColumn get amountWithTax => text().withDefault(const Constant(''))();
+
+  /// That figure rendered for a language, with [amountLabel]'s caveat.
+  TextColumn get amountWithTaxLabel => text().withDefault(const Constant(''))();
 
   /// The tariff day, e.g. `"2026-08-02"`. A date, not a moment.
   ///

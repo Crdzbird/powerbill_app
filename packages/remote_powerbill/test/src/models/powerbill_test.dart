@@ -160,4 +160,37 @@ void main() {
       expect(bill.displayRange, '08:00-09:00');
     });
   });
+
+  group('the taxed price', () {
+    test('is read, not worked out', () {
+      // Measured against production on 2026-08-18: the server rounds to five
+      // decimals where 1.21x does not, so these are the server's own digits.
+      final bill = Powerbill.fromMap(const {
+        'amount': '0.19773',
+        'amount_with_tax': '0.23925',
+        'amount_with_tax_label': '0,23925 €/kWh',
+      });
+
+      expect(bill.amountWithTax, '0.23925');
+      expect(bill.amountWithTaxLabel, '0,23925 €/kWh');
+    });
+
+    test('a wholesale row sends null, and that is not zero', () {
+      // Consumer tax does not apply to the market price, so the server sends
+      // JSON null rather than a figure. Zero would read as free power.
+      final bill = Powerbill.fromMap(const {
+        'amount': '0.1953',
+        'amount_with_tax': null,
+      });
+
+      expect(bill.amountWithTax, isEmpty);
+    });
+
+    test('a row from before the field survives it', () {
+      expect(
+        Powerbill.fromMap(const {'amount': '0.10'}).amountWithTax,
+        isEmpty,
+      );
+    });
+  });
 }

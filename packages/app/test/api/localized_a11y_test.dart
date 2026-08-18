@@ -29,6 +29,9 @@ void main() {
           PriceHero(
             amount: Decimal.parse('0.23052'),
             amountLabel: '0,23052 €/kWh',
+            // No server figure, so the fallback arithmetic runs. That is the
+            // path every row cached before the API sent one still takes.
+            taxed: null,
             period: '18-19h',
             band: PriceBand.average,
             position: 0.5,
@@ -63,6 +66,9 @@ void main() {
           PriceHero(
             amount: Decimal.parse('0.23052'),
             amountLabel: '0,23052 €/kWh',
+            // No server figure, so the fallback arithmetic runs. That is the
+            // path every row cached before the API sent one still takes.
+            taxed: null,
             period: '18-19h',
             band: PriceBand.average,
             position: 0.5,

@@ -60,6 +60,8 @@ void main() {
         endsAt: DateTime.parse('2026-08-02T13:00:00+02:00'),
         amount: '0.20669',
         amountLabel: '',
+        amountWithTax: '',
+        amountWithTaxLabel: '',
         localDate: '2026-08-02',
         localStartTime: '12:00',
         localEndTime: '13:00',

@@ -58,6 +58,7 @@ class TrendRowTile extends StatelessWidget {
           // it and quieter rather than beside it and equal.
           TextAmountTax.amount(
             amount: bill.value,
+            taxed: bill.valueWithTax,
             style: context.textTheme.labelMedium?.copyWith(
               color: colour,
               fontWeight: FontWeight.w700,

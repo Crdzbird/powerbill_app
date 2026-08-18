@@ -19,6 +19,8 @@ List<PowerbillEntity> day(
         endsAt: start.add(each * (i + 1)),
         amount: prices[i],
         amountLabel: '',
+        amountWithTax: '',
+        amountWithTaxLabel: '',
         localDate: localDate,
         localStartTime: _clock(i, each),
         localEndTime: _clock(i + 1, each),
@@ -68,6 +70,8 @@ void main() {
         endsAt: DateTime.utc(2026, 8, 1, 23),
         amount: '0.40',
         amountLabel: '',
+        amountWithTax: '',
+        amountWithTaxLabel: '',
         localDate: '2026-08-02',
         localStartTime: '00:00',
         localEndTime: '01:00',
@@ -125,8 +129,10 @@ void main() {
 
     test('returns null when the day is shorter than the request', () {
       expect(day(['0.1']).cheapestWindow(const Duration(hours: 4)), isNull);
-      expect(<PowerbillEntity>[].cheapestWindow(const Duration(hours: 1)),
-          isNull);
+      expect(
+        <PowerbillEntity>[].cheapestWindow(const Duration(hours: 1)),
+        isNull,
+      );
     });
 
     test('rejects a non-positive duration rather than looping', () {
@@ -167,8 +173,11 @@ void main() {
       expect(windows, hasLength(3));
       for (var i = 0; i < windows.length; i++) {
         for (var j = i + 1; j < windows.length; j++) {
-          expect(windows[i].overlaps(windows[j]), isFalse,
-              reason: 'options must be genuinely different slots');
+          expect(
+            windows[i].overlaps(windows[j]),
+            isFalse,
+            reason: 'options must be genuinely different slots',
+          );
         }
       }
       // Cheapest first.

@@ -17,16 +17,19 @@ class PriceHero extends StatelessWidget {
   const PriceHero({
     required this.amount,
     required this.amountLabel,
+    required this.taxed,
     required this.period,
     required this.band,
     required this.position,
     super.key,
   });
 
-  /// The pre-tax price, and the API's rendering of it. Tax is applied to the
-  /// first by [TextAmountTax]; the second is shown verbatim, or empty.
+  /// The pre-tax price and the API's rendering of it, shown verbatim or empty.
   final Decimal amount;
   final String amountLabel;
+
+  /// The server's taxed figure, or null when the client must work one out.
+  final Decimal? taxed;
 
   /// The publisher's own label for the interval, rendered verbatim.
   final String period;
@@ -69,6 +72,7 @@ class PriceHero extends StatelessWidget {
                 fit: BoxFit.scaleDown,
                 child: TextAmountTax.amount(
                   amount: amount,
+                  taxed: taxed,
                   style: context.textTheme.displaySmall?.copyWith(
                     color: colour,
                     fontWeight: FontWeight.w700,

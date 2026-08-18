@@ -30,6 +30,12 @@ import 'package:flutter_test/flutter_test.dart';
 /// in a part-based library cannot be added without it, and the alternative was
 /// putting the caching rule inside the 245-line file it exists to keep out of.
 ///
+/// `powerbill.dart` went up by fifteen when the API started sending the taxed
+/// price. A wire model's shape is dictated by the wire, and two new fields
+/// cost six places each: the constructor, `fromMap`, the field, `copyWith`,
+/// `toJson` and `props`. The alternative was leaving the client multiplying by
+/// a hard-coded 1.21 and being wrong on the day Spanish VAT moves.
+///
 /// `app_screen.dart` went up by two for the same reason: it is a composition
 /// root of twenty fields and twenty-one providers, and it gained one more when
 /// the haptic cue got a cubit. Two more when the price alerts stopped reading
@@ -98,7 +104,7 @@ void main() {
     'packages/remote_powerbill/lib/src/client/datasource/powerbill_api_client_datasource.dart':
         152,
     'packages/remote_powerbill/lib/src/models/api_error.dart': 154,
-    'packages/remote_powerbill/lib/src/models/powerbill.dart': 270,
+    'packages/remote_powerbill/lib/src/models/powerbill.dart': 285,
   };
 
   /// Machine output and generated localisations are not hand-maintained.

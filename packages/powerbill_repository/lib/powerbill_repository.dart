@@ -23,7 +23,8 @@ export 'package:local_powerbill/local_powerbill.dart'
         PriceSourceEntity,
         PriceStatsEntity,
         PriceStatsEntityX,
-        PriceWindow;
+        PriceWindow,
+        TaxedPrice;
 export 'package:powerbill_repository/src/transforms/mapper.dart';
 // Re-exported so callers can branch on `ApiError.code` and name the API's
 // value types without also depending on remote_powerbill directly.

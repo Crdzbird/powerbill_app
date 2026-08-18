@@ -43,7 +43,7 @@ class PowerbillDatabase extends _$PowerbillDatabase {
   PowerbillDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -54,6 +54,15 @@ class PowerbillDatabase extends _$PowerbillDatabase {
       // language the rows were fetched in, so existing rows keep an empty
       // label and fall back to client formatting until they are refetched.
       if (from < 2) await m.addColumn(powerbills, powerbills.amountLabel);
+      // 3 added the server's taxed figure. Added rather than backfilled for
+      // the same reason: the rate that produced it belongs to the day it was
+      // fetched, and this migration cannot know what that was. Existing rows
+      // keep an empty pair and fall back to client arithmetic until they are
+      // refetched.
+      if (from < 3) {
+        await m.addColumn(powerbills, powerbills.amountWithTax);
+        await m.addColumn(powerbills, powerbills.amountWithTaxLabel);
+      }
     },
     beforeOpen: (details) async {
       // Off by default in SQLite, and the whole point of the schema. Without

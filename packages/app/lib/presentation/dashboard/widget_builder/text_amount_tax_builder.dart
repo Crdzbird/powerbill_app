@@ -14,9 +14,11 @@ class TextAmountTaxBuilder extends StatelessWidget {
         return switch (state) {
           PowerbillLoading() || PowerbillError() => TextAmountTax.shimmer(),
           PowerbillLoaded(currentPowerbill: null) => TextAmountTax.shimmer(),
-          // The pre-tax price; TextAmountTax applies VAT exactly.
+          // Both figures. The server's taxed one is shown where it sent one,
+          // and the pre-tax price is what the fallback works from.
           PowerbillLoaded(:final currentPowerbill) => TextAmountTax.amount(
             amount: currentPowerbill!.value,
+            taxed: currentPowerbill.valueWithTax,
           ),
         };
       },

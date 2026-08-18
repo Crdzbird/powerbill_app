@@ -14,6 +14,7 @@ export 'src/enums/local_enums.dart';
 export 'src/extension/local_date_extension.dart';
 export 'src/extension/powerbill_entity_extension.dart';
 export 'src/extension/powerbill_list_entity_extension.dart';
+export 'src/extension/taxed_price_extension.dart';
 export 'src/planner/charge_plan.dart';
 export 'src/planner/charge_planner.dart';
 export 'src/planner/charge_slot.dart';

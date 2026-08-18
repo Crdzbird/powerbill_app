@@ -875,8 +875,16 @@ class AppLocalizationsPl extends AppLocalizations {
   String get thisMonthTitle => 'W tym miesiącu';
 
   @override
-  String thisMonthRuns(String count) {
-    return 'Zapisane uruchomienia: $count';
+  String thisMonthRuns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count uruchomienia',
+      many: '$count uruchomień',
+      few: '$count uruchomienia',
+      one: '$count uruchomienie',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1057,8 +1065,16 @@ class AppLocalizationsPl extends AppLocalizations {
   String get digestTitle => 'Twój tydzień';
 
   @override
-  String digestBody(String count, String cost) {
-    return 'Uruchomienia: $count, $cost EUR.';
+  String digestBody(int count, String cost) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count uruchomienia, $cost EUR.',
+      many: '$count uruchomień, $cost EUR.',
+      few: '$count uruchomienia, $cost EUR.',
+      one: '$count uruchomienie, $cost EUR.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1944,8 +1960,16 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
   String get thisMonthTitle => 'W tym miesiącu';
 
   @override
-  String thisMonthRuns(String count) {
-    return 'Zapisane uruchomienia: $count';
+  String thisMonthRuns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count uruchomienia',
+      many: '$count uruchomień',
+      few: '$count uruchomienia',
+      one: '$count uruchomienie',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2126,8 +2150,16 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
   String get digestTitle => 'Twój tydzień';
 
   @override
-  String digestBody(String count, String cost) {
-    return 'Uruchomienia: $count, $cost EUR.';
+  String digestBody(int count, String cost) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count uruchomienia, $cost EUR.',
+      many: '$count uruchomień, $cost EUR.',
+      few: '$count uruchomienia, $cost EUR.',
+      one: '$count uruchomienie, $cost EUR.',
+    );
+    return '$_temp0';
   }
 
   @override

@@ -878,8 +878,15 @@ class AppLocalizationsRo extends AppLocalizations {
   String get thisMonthTitle => 'Luna aceasta';
 
   @override
-  String thisMonthRuns(String count) {
-    return '$count porniri înregistrate';
+  String thisMonthRuns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de porniri înregistrate',
+      few: '$count porniri înregistrate',
+      one: '$count pornire înregistrată',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1060,8 +1067,15 @@ class AppLocalizationsRo extends AppLocalizations {
   String get digestTitle => 'Săptămâna ta';
 
   @override
-  String digestBody(String count, String cost) {
-    return '$count porniri, $cost EUR.';
+  String digestBody(int count, String cost) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de porniri, $cost EUR.',
+      few: '$count porniri, $cost EUR.',
+      one: '$count pornire, $cost EUR.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1950,8 +1964,15 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
   String get thisMonthTitle => 'Luna aceasta';
 
   @override
-  String thisMonthRuns(String count) {
-    return '$count porniri înregistrate';
+  String thisMonthRuns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de porniri înregistrate',
+      few: '$count porniri înregistrate',
+      one: '$count pornire înregistrată',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2132,8 +2153,15 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
   String get digestTitle => 'Săptămâna ta';
 
   @override
-  String digestBody(String count, String cost) {
-    return '$count porniri, $cost EUR.';
+  String digestBody(int count, String cost) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de porniri, $cost EUR.',
+      few: '$count porniri, $cost EUR.',
+      one: '$count pornire, $cost EUR.',
+    );
+    return '$_temp0';
   }
 
   @override

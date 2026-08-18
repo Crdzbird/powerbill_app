@@ -88,7 +88,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('This month'), findsOneWidget);
-    expect(find.text('1 runs recorded'), findsOneWidget);
+    // One run is not "1 runs": the string pluralises now.
+    expect(find.text('1 run recorded'), findsOneWidget);
   });
 
   testWidgets('the same window cannot be counted twice', (tester) async {

@@ -74,7 +74,7 @@ final class WeeklyDigest {
 
   /// The sentence, with the streak on the end when there is one worth naming.
   String _body(List<ApplianceRun> week, String today, AppLocalizations l10n) {
-    final line = l10n.digestBody('${week.length}', week.cost.toString());
+    final line = l10n.digestBody(week.length, week.cost.toString());
     final streak = week.streakEndingOn(today);
     if (streak < 2) return line;
     return '$line ${l10n.digestStreak('$streak')}';

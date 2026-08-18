@@ -526,7 +526,7 @@
   "ranIt": "Habe ich laufen lassen",
   "ranItDone": "Erfasst",
   "thisMonthTitle": "Diesen Monat",
-  "thisMonthRuns": "{count} Läufe erfasst",
+  "thisMonthRuns": "{count, plural, one{{count} Lauf erfasst} other{{count} Läufe erfasst}}",
   "thisMonthCost": "Sie kosteten {cost} EUR",
   "thisMonthSaved": "{saved} EUR weniger als zu den teuersten Stunden",
   "thisMonthBasis": "Gegenüber dem teuersten Zeitfenster gleicher Länge, pro Tag",
@@ -575,7 +575,7 @@
   "alertTomorrowSwitch": "Die günstigste Stunde morgen",
   "alertTomorrowHint": "Am Abend der Veröffentlichung",
   "digestTitle": "Deine Woche",
-  "digestBody": "{count} Läufe, {cost} EUR.",
+  "digestBody": "{count, plural, one{{count} Lauf, {cost} EUR.} other{{count} Läufe, {cost} EUR.}}",
   "digestStreak": "{days} Tage in Folge.",
   "digestSwitch": "Wochenrückblick",
   "digestHint": "Sonntagabends, was du hast laufen lassen"

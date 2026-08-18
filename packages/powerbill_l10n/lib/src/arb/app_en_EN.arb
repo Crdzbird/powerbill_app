@@ -620,8 +620,12 @@
   "@applianceWattsRange": {
     "description": "Helper text naming the power draws that are accepted",
     "placeholders": {
-      "min": {"type": "String"},
-      "max": {"type": "String"}
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
     }
   },
   "applianceRunLabel": "How long it runs",
@@ -664,25 +668,31 @@
   "@thisMonthTitle": {
     "description": "Heading of the card totalling the current month's runs"
   },
-  "thisMonthRuns": "{count} runs recorded",
+  "thisMonthRuns": "{count, plural, one{{count} run recorded} other{{count} runs recorded}}",
   "@thisMonthRuns": {
     "description": "How many runs were recorded this month",
     "placeholders": {
-      "count": {"type": "String"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "thisMonthCost": "They came to {cost} EUR",
   "@thisMonthCost": {
     "description": "What this month's recorded runs cost in total",
     "placeholders": {
-      "cost": {"type": "String"}
+      "cost": {
+        "type": "String"
+      }
     }
   },
   "thisMonthSaved": "{saved} EUR less than the worst hours",
   "@thisMonthSaved": {
     "description": "How much less they cost than the worst slots would have",
     "placeholders": {
-      "saved": {"type": "String"}
+      "saved": {
+        "type": "String"
+      }
     }
   },
   "thisMonthBasis": "Against the dearest slot of the same length, each day",
@@ -713,14 +723,18 @@
   "@yourTariffDearer": {
     "description": "Verdict when the entered contract averages more than PVPC",
     "placeholders": {
-      "gap": {"type": "String"}
+      "gap": {
+        "type": "String"
+      }
     }
   },
   "yourTariffCheaper": "Yours costs {gap} EUR/kWh less",
   "@yourTariffCheaper": {
     "description": "Verdict when the entered contract averages less than PVPC",
     "placeholders": {
-      "gap": {"type": "String"}
+      "gap": {
+        "type": "String"
+      }
     }
   },
   "yourTariffLevel": "The two are level",
@@ -731,15 +745,21 @@
   "@yourTariffAverages": {
     "description": "The two averages being compared, per kWh before tax",
     "placeholders": {
-      "mine": {"type": "String"},
-      "market": {"type": "String"}
+      "mine": {
+        "type": "String"
+      },
+      "market": {
+        "type": "String"
+      }
     }
   },
   "yourTariffBasis": "Over {days} days, assuming the same use every hour",
   "@yourTariffBasis": {
     "description": "Says how many days were compared and what the comparison assumes",
     "placeholders": {
-      "days": {"type": "String"}
+      "days": {
+        "type": "String"
+      }
     }
   },
   "yourTariffSheetTitle": "What you pay",
@@ -806,29 +826,39 @@
   "@chargeMinutes": {
     "description": "How many minutes of a partly used hour the car charges for",
     "placeholders": {
-      "minutes": {"type": "String"}
+      "minutes": {
+        "type": "String"
+      }
     }
   },
   "chargeDelivers": "Delivers {energy} kWh",
   "@chargeDelivers": {
     "description": "How much energy the plan delivers in total",
     "placeholders": {
-      "energy": {"type": "String"}
+      "energy": {
+        "type": "String"
+      }
     }
   },
   "chargeAverage": "{price} {unit} on average",
   "@chargeAverage": {
     "description": "The mean price paid across the whole charge",
     "placeholders": {
-      "price": {"type": "String"},
-      "unit": {"type": "String"}
+      "price": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
     }
   },
   "chargeShort": "{energy} kWh short by then",
   "@chargeShort": {
     "description": "How much energy the deadline leaves undelivered",
     "placeholders": {
-      "energy": {"type": "String"}
+      "energy": {
+        "type": "String"
+      }
     }
   },
   "sectionPrices": "Prices",
@@ -859,14 +889,18 @@
   "@generationRenewable": {
     "description": "How much of the day's generation was renewable",
     "placeholders": {
-      "share": {"type": "String"}
+      "share": {
+        "type": "String"
+      }
     }
   },
   "generationCarbon": "{grams} per kWh",
   "@generationCarbon": {
     "description": "The day's average carbon intensity per kilowatt-hour",
     "placeholders": {
-      "grams": {"type": "String"}
+      "grams": {
+        "type": "String"
+      }
     }
   },
   "generationDaily": "For the whole day. Hourly figures are not published.",
@@ -881,10 +915,18 @@
   "@sharePlanBody": {
     "description": "The message sent: what to run, when, and what it costs",
     "placeholders": {
-      "appliance": {"type": "String"},
-      "from": {"type": "String"},
-      "to": {"type": "String"},
-      "cost": {"type": "String"}
+      "appliance": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "String"
+      }
     }
   },
   "alertTomorrowTitle": "Tomorrow's prices are in",
@@ -895,8 +937,12 @@
   "@alertTomorrowBody": {
     "description": "Notification body naming tomorrow's cheapest hour",
     "placeholders": {
-      "from": {"type": "String"},
-      "to": {"type": "String"}
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
     }
   },
   "alertTomorrowSwitch": "Tomorrow's cheapest hour",
@@ -911,19 +957,25 @@
   "@digestTitle": {
     "description": "Title of the Sunday evening summary notification"
   },
-  "digestBody": "{count} runs, {cost} EUR.",
+  "digestBody": "{count, plural, one{{count} run, {cost} EUR.} other{{count} runs, {cost} EUR.}}",
   "@digestBody": {
     "description": "How many runs were recorded this week and what they cost",
     "placeholders": {
-      "count": {"type": "String"},
-      "cost": {"type": "String"}
+      "count": {
+        "type": "int"
+      },
+      "cost": {
+        "type": "String"
+      }
     }
   },
   "digestStreak": "{days} days in a row.",
   "@digestStreak": {
     "description": "How many days in a row have a run on them",
     "placeholders": {
-      "days": {"type": "String"}
+      "days": {
+        "type": "String"
+      }
     }
   },
   "digestSwitch": "Weekly summary",

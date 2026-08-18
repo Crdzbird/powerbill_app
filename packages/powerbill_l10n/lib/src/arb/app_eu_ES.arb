@@ -526,7 +526,7 @@
   "ranIt": "Martxan jarri dut",
   "ranItDone": "Erregistratuta",
   "thisMonthTitle": "Hilabete honetan",
-  "thisMonthRuns": "{count} erabilera erregistratuta",
+  "thisMonthRuns": "{count, plural, one{erabilera {count} erregistratuta} other{{count} erabilera erregistratuta}}",
   "thisMonthCost": "{cost} EUR kostatu dira",
   "thisMonthSaved": "{saved} EUR gutxiago ordu txarrenetan baino",
   "thisMonthBasis": "Egun bakoitzeko iraupen bereko tarterik garestienaren aldean",
@@ -575,7 +575,7 @@
   "alertTomorrowSwitch": "Biharko ordurik merkeena",
   "alertTomorrowHint": "Argitaratzen den arratsaldean jakinaraziko dizugu",
   "digestTitle": "Zure astea",
-  "digestBody": "{count} erabilera, {cost} EUR.",
+  "digestBody": "{count, plural, one{erabilera {count}, {cost} EUR.} other{{count} erabilera, {cost} EUR.}}",
   "digestStreak": "{days} egun jarraian.",
   "digestSwitch": "Asteko laburpena",
   "digestHint": "Igande arratsaldean, zer erabili duzun"

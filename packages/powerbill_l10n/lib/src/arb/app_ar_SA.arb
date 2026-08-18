@@ -585,7 +585,7 @@
   "ranIt": "شغّلته",
   "ranItDone": "تم التسجيل",
   "thisMonthTitle": "هذا الشهر",
-  "thisMonthRuns": "{count} تشغيلات مسجلة",
+  "thisMonthRuns": "{count, plural, zero{لا تشغيلات} one{تشغيل واحد} two{تشغيلان} few{{count} تشغيلات} many{{count} تشغيلاً} other{{count} تشغيل}}",
   "thisMonthCost": "كلفت {cost} يورو",
   "thisMonthSaved": "{saved} يورو أقل من أغلى الساعات",
   "thisMonthBasis": "مقارنة بأغلى فترة بالمدة نفسها، كل يوم",
@@ -634,7 +634,7 @@
   "alertTomorrowSwitch": "أرخص ساعة غدًا",
   "alertTomorrowHint": "مساء يوم نشر الأسعار",
   "digestTitle": "أسبوعك",
-  "digestBody": "{count} تشغيلات، {cost} يورو.",
+  "digestBody": "{count, plural, zero{لا تشغيلات، {cost} يورو.} one{تشغيل واحد، {cost} يورو.} two{تشغيلان، {cost} يورو.} few{{count} تشغيلات، {cost} يورو.} many{{count} تشغيلاً، {cost} يورو.} other{{count} تشغيل، {cost} يورو.}}",
   "digestStreak": "{days} أيام متتالية.",
   "digestSwitch": "الملخص الأسبوعي",
   "digestHint": "مساء الأحد، ما الذي شغّلته"

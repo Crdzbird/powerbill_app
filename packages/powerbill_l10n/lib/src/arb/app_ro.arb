@@ -585,7 +585,7 @@
   "ranIt": "L-am pornit",
   "ranItDone": "Înregistrat",
   "thisMonthTitle": "Luna aceasta",
-  "thisMonthRuns": "{count} porniri înregistrate",
+  "thisMonthRuns": "{count, plural, one{{count} pornire înregistrată} few{{count} porniri înregistrate} other{{count} de porniri înregistrate}}",
   "thisMonthCost": "Au costat {cost} EUR",
   "thisMonthSaved": "{saved} EUR mai puțin decât la orele cele mai scumpe",
   "thisMonthBasis": "Față de intervalul cel mai scump de aceeași durată, în fiecare zi",
@@ -634,7 +634,7 @@
   "alertTomorrowSwitch": "Cea mai ieftină oră de mâine",
   "alertTomorrowHint": "În seara în care sunt publicate",
   "digestTitle": "Săptămâna ta",
-  "digestBody": "{count} porniri, {cost} EUR.",
+  "digestBody": "{count, plural, one{{count} pornire, {cost} EUR.} few{{count} porniri, {cost} EUR.} other{{count} de porniri, {cost} EUR.}}",
   "digestStreak": "{days} zile la rând.",
   "digestSwitch": "Rezumat săptămânal",
   "digestHint": "Duminică seara, ce ai pornit"

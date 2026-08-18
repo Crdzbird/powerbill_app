@@ -526,7 +526,7 @@
   "ranIt": "Я увімкнув",
   "ranItDone": "Записано",
   "thisMonthTitle": "Цього місяця",
-  "thisMonthRuns": "Записано запусків: {count}",
+  "thisMonthRuns": "{count, plural, one{{count} запуск} few{{count} запуски} many{{count} запусків} other{{count} запуску}}",
   "thisMonthCost": "Вони обійшлися в {cost} EUR",
   "thisMonthSaved": "На {saved} EUR менше, ніж у найгірші години",
   "thisMonthBasis": "Порівняно з найдорожчим вікном тієї ж тривалості, щодня",
@@ -575,7 +575,7 @@
   "alertTomorrowSwitch": "Найдешевша година завтра",
   "alertTomorrowHint": "Увечері в день публікації",
   "digestTitle": "Ваш тиждень",
-  "digestBody": "Запусків: {count}, {cost} EUR.",
+  "digestBody": "{count, plural, one{{count} запуск, {cost} EUR.} few{{count} запуски, {cost} EUR.} many{{count} запусків, {cost} EUR.} other{{count} запуску, {cost} EUR.}}",
   "digestStreak": "{days} днів поспіль.",
   "digestSwitch": "Підсумки тижня",
   "digestHint": "У неділю ввечері, що ви вмикали"

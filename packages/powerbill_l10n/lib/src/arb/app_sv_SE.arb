@@ -585,7 +585,7 @@
   "ranIt": "Jag körde den",
   "ranItDone": "Registrerat",
   "thisMonthTitle": "Den här månaden",
-  "thisMonthRuns": "{count} körningar registrerade",
+  "thisMonthRuns": "{count, plural, one{{count} körning registrerad} other{{count} körningar registrerade}}",
   "thisMonthCost": "De kostade {cost} EUR",
   "thisMonthSaved": "{saved} EUR mindre än de dyraste timmarna",
   "thisMonthBasis": "Mot det dyraste tidsfönstret av samma längd, varje dag",
@@ -634,7 +634,7 @@
   "alertTomorrowSwitch": "Billigaste timmen i morgon",
   "alertTomorrowHint": "Kvällen då de publiceras",
   "digestTitle": "Din vecka",
-  "digestBody": "{count} körningar, {cost} EUR.",
+  "digestBody": "{count, plural, one{{count} körning, {cost} EUR.} other{{count} körningar, {cost} EUR.}}",
   "digestStreak": "{days} dagar i rad.",
   "digestSwitch": "Veckosammanfattning",
   "digestHint": "På söndagskvällen, vad du har kört"

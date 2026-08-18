@@ -878,8 +878,14 @@ class AppLocalizationsSv extends AppLocalizations {
   String get thisMonthTitle => 'Den här månaden';
 
   @override
-  String thisMonthRuns(String count) {
-    return '$count körningar registrerade';
+  String thisMonthRuns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count körningar registrerade',
+      one: '$count körning registrerad',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1059,8 +1065,14 @@ class AppLocalizationsSv extends AppLocalizations {
   String get digestTitle => 'Din vecka';
 
   @override
-  String digestBody(String count, String cost) {
-    return '$count körningar, $cost EUR.';
+  String digestBody(int count, String cost) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count körningar, $cost EUR.',
+      one: '$count körning, $cost EUR.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1949,8 +1961,14 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
   String get thisMonthTitle => 'Den här månaden';
 
   @override
-  String thisMonthRuns(String count) {
-    return '$count körningar registrerade';
+  String thisMonthRuns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count körningar registrerade',
+      one: '$count körning registrerad',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2130,8 +2148,14 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
   String get digestTitle => 'Din vecka';
 
   @override
-  String digestBody(String count, String cost) {
-    return '$count körningar, $cost EUR.';
+  String digestBody(int count, String cost) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count körningar, $cost EUR.',
+      one: '$count körning, $cost EUR.',
+    );
+    return '$_temp0';
   }
 
   @override

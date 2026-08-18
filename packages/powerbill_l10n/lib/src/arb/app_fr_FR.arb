@@ -585,7 +585,7 @@
   "ranIt": "Je l'ai lancé",
   "ranItDone": "Enregistré",
   "thisMonthTitle": "Ce mois-ci",
-  "thisMonthRuns": "{count} lancements enregistrés",
+  "thisMonthRuns": "{count, plural, one{{count} lancement enregistré} other{{count} lancements enregistrés}}",
   "thisMonthCost": "Ils ont coûté {cost} EUR",
   "thisMonthSaved": "{saved} EUR de moins qu'aux pires heures",
   "thisMonthBasis": "Par rapport au créneau le plus cher de même durée, chaque jour",
@@ -634,7 +634,7 @@
   "alertTomorrowSwitch": "L'heure la moins chère demain",
   "alertTomorrowHint": "Le soir de la publication",
   "digestTitle": "Votre semaine",
-  "digestBody": "{count} lancements, {cost} EUR.",
+  "digestBody": "{count, plural, one{{count} lancement, {cost} EUR.} other{{count} lancements, {cost} EUR.}}",
   "digestStreak": "{days} jours d'affilée.",
   "digestSwitch": "Résumé hebdomadaire",
   "digestHint": "Le dimanche soir, ce que vous avez lancé"

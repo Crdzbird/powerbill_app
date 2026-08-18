@@ -875,8 +875,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get thisMonthTitle => 'هذا الشهر';
 
   @override
-  String thisMonthRuns(String count) {
-    return '$count تشغيلات مسجلة';
+  String thisMonthRuns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تشغيل',
+      many: '$count تشغيلاً',
+      few: '$count تشغيلات',
+      two: 'تشغيلان',
+      one: 'تشغيل واحد',
+      zero: 'لا تشغيلات',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1053,8 +1063,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get digestTitle => 'أسبوعك';
 
   @override
-  String digestBody(String count, String cost) {
-    return '$count تشغيلات، $cost يورو.';
+  String digestBody(int count, String cost) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تشغيل، $cost يورو.',
+      many: '$count تشغيلاً، $cost يورو.',
+      few: '$count تشغيلات، $cost يورو.',
+      two: 'تشغيلان، $cost يورو.',
+      one: 'تشغيل واحد، $cost يورو.',
+      zero: 'لا تشغيلات، $cost يورو.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1940,8 +1960,18 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
   String get thisMonthTitle => 'هذا الشهر';
 
   @override
-  String thisMonthRuns(String count) {
-    return '$count تشغيلات مسجلة';
+  String thisMonthRuns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تشغيل',
+      many: '$count تشغيلاً',
+      few: '$count تشغيلات',
+      two: 'تشغيلان',
+      one: 'تشغيل واحد',
+      zero: 'لا تشغيلات',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2118,8 +2148,18 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
   String get digestTitle => 'أسبوعك';
 
   @override
-  String digestBody(String count, String cost) {
-    return '$count تشغيلات، $cost يورو.';
+  String digestBody(int count, String cost) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تشغيل، $cost يورو.',
+      many: '$count تشغيلاً، $cost يورو.',
+      few: '$count تشغيلات، $cost يورو.',
+      two: 'تشغيلان، $cost يورو.',
+      one: 'تشغيل واحد، $cost يورو.',
+      zero: 'لا تشغيلات، $cost يورو.',
+    );
+    return '$_temp0';
   }
 
   @override

@@ -585,7 +585,7 @@
   "ranIt": "L'ho avviato",
   "ranItDone": "Registrato",
   "thisMonthTitle": "Questo mese",
-  "thisMonthRuns": "{count} avvii registrati",
+  "thisMonthRuns": "{count, plural, one{{count} avvio registrato} other{{count} avvii registrati}}",
   "thisMonthCost": "Sono costati {cost} EUR",
   "thisMonthSaved": "{saved} EUR in meno delle ore peggiori",
   "thisMonthBasis": "Rispetto alla fascia più cara di pari durata, ogni giorno",
@@ -634,7 +634,7 @@
   "alertTomorrowSwitch": "L'ora più economica di domani",
   "alertTomorrowHint": "La sera in cui vengono pubblicati",
   "digestTitle": "La tua settimana",
-  "digestBody": "{count} avvii, {cost} EUR.",
+  "digestBody": "{count, plural, one{{count} avvio, {cost} EUR.} other{{count} avvii, {cost} EUR.}}",
   "digestStreak": "{days} giorni di fila.",
   "digestSwitch": "Riepilogo settimanale",
   "digestHint": "La domenica sera, cosa hai avviato"

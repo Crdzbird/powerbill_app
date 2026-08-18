@@ -526,7 +526,7 @@
   "ranIt": "Lo he puesto",
   "ranItDone": "Registrado",
   "thisMonthTitle": "Este mes",
-  "thisMonthRuns": "{count} usos registrados",
+  "thisMonthRuns": "{count, plural, one{{count} uso registrado} other{{count} usos registrados}}",
   "thisMonthCost": "Han costado {cost} EUR",
   "thisMonthSaved": "{saved} EUR menos que en las peores horas",
   "thisMonthBasis": "Frente a la franja más cara de la misma duración, cada día",
@@ -575,7 +575,7 @@
   "alertTomorrowSwitch": "La hora más barata de mañana",
   "alertTomorrowHint": "Te avisamos la tarde en que se publica",
   "digestTitle": "Tu semana",
-  "digestBody": "{count} usos, {cost} EUR.",
+  "digestBody": "{count, plural, one{{count} uso, {cost} EUR.} other{{count} usos, {cost} EUR.}}",
   "digestStreak": "{days} días seguidos.",
   "digestSwitch": "Resumen semanal",
   "digestHint": "Un repaso el domingo por la tarde a lo que has puesto"

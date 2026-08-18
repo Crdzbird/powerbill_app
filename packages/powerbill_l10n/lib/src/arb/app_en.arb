@@ -526,7 +526,7 @@
   "ranIt": "I ran it",
   "ranItDone": "Recorded",
   "thisMonthTitle": "This month",
-  "thisMonthRuns": "{count} runs recorded",
+  "thisMonthRuns": "{count, plural, one{{count} run recorded} other{{count} runs recorded}}",
   "thisMonthCost": "They came to {cost} EUR",
   "thisMonthSaved": "{saved} EUR less than the worst hours",
   "thisMonthBasis": "Against the dearest slot of the same length, each day",
@@ -575,7 +575,7 @@
   "alertTomorrowSwitch": "Tomorrow's cheapest hour",
   "alertTomorrowHint": "Told the evening the day ahead is published",
   "digestTitle": "Your week",
-  "digestBody": "{count} runs, {cost} EUR.",
+  "digestBody": "{count, plural, one{{count} run, {cost} EUR.} other{{count} runs, {cost} EUR.}}",
   "digestStreak": "{days} days in a row.",
   "digestSwitch": "Weekly summary",
   "digestHint": "A Sunday evening look at what you ran"

@@ -526,7 +526,7 @@
   "ranIt": "Я включил",
   "ranItDone": "Записано",
   "thisMonthTitle": "В этом месяце",
-  "thisMonthRuns": "Записано запусков: {count}",
+  "thisMonthRuns": "{count, plural, one{{count} запуск} few{{count} запуска} many{{count} запусков} other{{count} запуска}}",
   "thisMonthCost": "Они обошлись в {cost} EUR",
   "thisMonthSaved": "На {saved} EUR меньше, чем в худшие часы",
   "thisMonthBasis": "По сравнению с самым дорогим окном той же длины, каждый день",
@@ -575,7 +575,7 @@
   "alertTomorrowSwitch": "Самый дешёвый час завтра",
   "alertTomorrowHint": "Вечером в день публикации",
   "digestTitle": "Ваша неделя",
-  "digestBody": "Запусков: {count}, {cost} EUR.",
+  "digestBody": "{count, plural, one{{count} запуск, {cost} EUR.} few{{count} запуска, {cost} EUR.} many{{count} запусков, {cost} EUR.} other{{count} запуска, {cost} EUR.}}",
   "digestStreak": "{days} дней подряд.",
   "digestSwitch": "Итоги недели",
   "digestHint": "В воскресенье вечером, что вы включали"

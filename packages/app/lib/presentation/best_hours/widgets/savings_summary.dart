@@ -56,7 +56,7 @@ class _Card extends StatelessWidget {
               ),
             ),
             Text(
-              context.l10n.thisMonthRuns('$runs'),
+              context.l10n.thisMonthRuns(runs),
               style: context.textTheme.bodyMedium,
             ),
             Text(

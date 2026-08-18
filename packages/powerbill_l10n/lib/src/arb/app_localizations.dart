@@ -1673,8 +1673,8 @@ abstract class AppLocalizations {
   /// How many runs were recorded this month
   ///
   /// In en_EN, this message translates to:
-  /// **'{count} runs recorded'**
-  String thisMonthRuns(String count);
+  /// **'{count, plural, one{{count} run recorded} other{{count} runs recorded}}'**
+  String thisMonthRuns(int count);
 
   /// What this month's recorded runs cost in total
   ///
@@ -1967,8 +1967,8 @@ abstract class AppLocalizations {
   /// How many runs were recorded this week and what they cost
   ///
   /// In en_EN, this message translates to:
-  /// **'{count} runs, {cost} EUR.'**
-  String digestBody(String count, String cost);
+  /// **'{count, plural, one{{count} run, {cost} EUR.} other{{count} runs, {cost} EUR.}}'**
+  String digestBody(int count, String cost);
 
   /// How many days in a row have a run on them
   ///

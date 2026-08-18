@@ -880,8 +880,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get thisMonthTitle => 'Ce mois-ci';
 
   @override
-  String thisMonthRuns(String count) {
-    return '$count lancements enregistrés';
+  String thisMonthRuns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lancements enregistrés',
+      one: '$count lancement enregistré',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1061,8 +1067,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get digestTitle => 'Votre semaine';
 
   @override
-  String digestBody(String count, String cost) {
-    return '$count lancements, $cost EUR.';
+  String digestBody(int count, String cost) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lancements, $cost EUR.',
+      one: '$count lancement, $cost EUR.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1953,8 +1965,14 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   String get thisMonthTitle => 'Ce mois-ci';
 
   @override
-  String thisMonthRuns(String count) {
-    return '$count lancements enregistrés';
+  String thisMonthRuns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lancements enregistrés',
+      one: '$count lancement enregistré',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2134,8 +2152,14 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   String get digestTitle => 'Votre semaine';
 
   @override
-  String digestBody(String count, String cost) {
-    return '$count lancements, $cost EUR.';
+  String digestBody(int count, String cost) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lancements, $cost EUR.',
+      one: '$count lancement, $cost EUR.',
+    );
+    return '$_temp0';
   }
 
   @override

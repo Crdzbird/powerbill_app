@@ -526,7 +526,7 @@
   "ranIt": "Uruchomiłem",
   "ranItDone": "Zapisano",
   "thisMonthTitle": "W tym miesiącu",
-  "thisMonthRuns": "Zapisane uruchomienia: {count}",
+  "thisMonthRuns": "{count, plural, one{{count} uruchomienie} few{{count} uruchomienia} many{{count} uruchomień} other{{count} uruchomienia}}",
   "thisMonthCost": "Kosztowały {cost} EUR",
   "thisMonthSaved": "{saved} EUR mniej niż w najgorszych godzinach",
   "thisMonthBasis": "W porównaniu z najdroższym oknem tej samej długości, każdego dnia",
@@ -575,7 +575,7 @@
   "alertTomorrowSwitch": "Najtańsza godzina jutro",
   "alertTomorrowHint": "Wieczorem w dniu publikacji",
   "digestTitle": "Twój tydzień",
-  "digestBody": "Uruchomienia: {count}, {cost} EUR.",
+  "digestBody": "{count, plural, one{{count} uruchomienie, {cost} EUR.} few{{count} uruchomienia, {cost} EUR.} many{{count} uruchomień, {cost} EUR.} other{{count} uruchomienia, {cost} EUR.}}",
   "digestStreak": "{days} dni z rzędu.",
   "digestSwitch": "Podsumowanie tygodnia",
   "digestHint": "W niedzielę wieczorem, co uruchomiłeś"

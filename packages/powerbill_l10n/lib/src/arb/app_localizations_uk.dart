@@ -874,8 +874,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get thisMonthTitle => 'Цього місяця';
 
   @override
-  String thisMonthRuns(String count) {
-    return 'Записано запусків: $count';
+  String thisMonthRuns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count запуску',
+      many: '$count запусків',
+      few: '$count запуски',
+      one: '$count запуск',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1054,8 +1062,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get digestTitle => 'Ваш тиждень';
 
   @override
-  String digestBody(String count, String cost) {
-    return 'Запусків: $count, $cost EUR.';
+  String digestBody(int count, String cost) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count запуску, $cost EUR.',
+      many: '$count запусків, $cost EUR.',
+      few: '$count запуски, $cost EUR.',
+      one: '$count запуск, $cost EUR.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1940,8 +1956,16 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
   String get thisMonthTitle => 'Цього місяця';
 
   @override
-  String thisMonthRuns(String count) {
-    return 'Записано запусків: $count';
+  String thisMonthRuns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count запуску',
+      many: '$count запусків',
+      few: '$count запуски',
+      one: '$count запуск',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2120,8 +2144,16 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
   String get digestTitle => 'Ваш тиждень';
 
   @override
-  String digestBody(String count, String cost) {
-    return 'Запусків: $count, $cost EUR.';
+  String digestBody(int count, String cost) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count запуску, $cost EUR.',
+      many: '$count запусків, $cost EUR.',
+      few: '$count запуски, $cost EUR.',
+      one: '$count запуск, $cost EUR.',
+    );
+    return '$_temp0';
   }
 
   @override

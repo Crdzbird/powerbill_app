@@ -103,4 +103,48 @@ void main() {
     final PreferencesDataSource fake = MemoryPreferences();
     expect(fake, isNot(real));
   });
+
+  group('a string list', () {
+    test('comes back as one, whatever it is stored as', () async {
+      final preferences = MemoryPreferences();
+
+      await preferences.write<List<String>>('runs', value: ['a', 'b']);
+
+      expect(preferences.read<List<String>>('runs'), ['a', 'b']);
+    });
+
+    test('is held widened, the way the platform hands it back', () async {
+      // The point of the fake is that passing here is evidence about a
+      // device. `SharedPreferences.get` returns `List<Object?>` however the
+      // list went in, so keeping the narrower type made a broken cast pass in
+      // every test and crash the Best hours card on a phone.
+      final preferences = MemoryPreferences();
+
+      await preferences.write<List<String>>('runs', value: ['a']);
+
+      expect(preferences.values['runs'], isA<List<Object?>>());
+      expect(preferences.values['runs'], isNot(isA<List<String>>()));
+    });
+
+    test('reads back from a seeded widened list', () {
+      // What a store restored from disk actually holds.
+      final preferences = MemoryPreferences(
+        initial: {
+          'runs': <Object?>['a', 'b'],
+        },
+      );
+
+      expect(preferences.read<List<String>>('runs'), ['a', 'b']);
+    });
+
+    test('listen yields it narrowed too', () async {
+      final preferences = MemoryPreferences(
+        initial: {
+          'runs': <Object?>['a'],
+        },
+      );
+
+      expect(await preferences.listen<List<String>>('runs').first, ['a']);
+    });
+  });
 }

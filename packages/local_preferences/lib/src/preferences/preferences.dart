@@ -24,7 +24,15 @@ final class Preferences implements PreferencesDataSource {
   };
 
   @override
-  T? read<T>(String key) => _sharedPreferences.get(key) as T?;
+  T? read<T>(String key) {
+    final stored = _sharedPreferences.get(key);
+    // A string list comes back as `List<Object?>`, whatever went in, so the
+    // plain cast below throws on every read of one. It threw on the Best hours
+    // card the moment anything had been stored, and no test caught it because
+    // `MemoryPreferences` hands back the very list it was given.
+    if (stored is List && T == List<String>) return stored.cast<String>() as T;
+    return stored as T?;
+  }
 
   @override
   Future<void> clearAll() => _sharedPreferences.clear();

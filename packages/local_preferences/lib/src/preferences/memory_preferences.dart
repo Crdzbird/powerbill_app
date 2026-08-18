@@ -14,6 +14,10 @@ part of 'preferences_datasource.dart';
 ///
 ///   * [read] casts like the real one does, so a type mismatch throws rather
 ///     than quietly reading null;
+///   * a string list is stored as `List<Object?>`, because that is what the
+///     platform hands back whatever went in. It used to keep the very list it
+///     was given, which made `read<List<String>>` succeed here and throw on a
+///     device — a crash on the Best hours card that every test missed;
 ///   * [listen] emits the current value once and closes, because that is what
 ///     the real implementation does — despite the name, it does not notify on
 ///     later writes.
@@ -37,11 +41,20 @@ final class MemoryPreferences implements PreferencesDataSource {
         value is! List<String>) {
       throw ArgumentError.value(value, 'value', 'Unsupported preference type');
     }
-    _values[key] = value;
+    // Widened deliberately. `SharedPreferences.get` returns `List<Object?>`
+    // for a string list however it was written, and a fake that kept the
+    // narrower type would let a broken cast pass here and fail on a device.
+    _values[key] = value is List<String> ? List<Object?>.from(value) : value;
   }
 
   @override
-  T? read<T>(String key) => _values[key] as T?;
+  T? read<T>(String key) => _read<T>(_values[key]);
+
+  /// The same widening the real store does on the way out.
+  T? _read<T>(Object? stored) {
+    if (stored is List && T == List<String>) return stored.cast<String>() as T;
+    return stored as T?;
+  }
 
   @override
   Future<void> clearAll() async => _values.clear();
@@ -54,7 +67,7 @@ final class MemoryPreferences implements PreferencesDataSource {
 
   @override
   Stream<T?> listen<T>(String key) async* {
-    yield _values[key] as T?;
+    yield _read<T>(_values[key]);
   }
 
   @override

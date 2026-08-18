@@ -25,7 +25,7 @@ class DayTrendScreen extends StatelessWidget {
           bpContext.read<PowerbillRepository>(),
         )..localPowerbills(_localDate);
       },
-      child: const DayTrendView(),
+      child: DayTrendView(localDate: _localDate),
     );
   }
 }

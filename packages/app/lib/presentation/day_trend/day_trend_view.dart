@@ -4,10 +4,23 @@ import 'package:app/presentation/day_trend/widgets/trend_sheet.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
+import 'package:powerbill_repository/powerbill_repository.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
 class DayTrendView extends StatelessWidget {
-  const DayTrendView({super.key});
+  const DayTrendView({super.key, this.localDate});
+
+  /// The day on screen, or null for the current tariff day.
+  final String? localDate;
+
+  /// The bar's title: a day picked out of the calendar gets its own date,
+  /// because otherwise every past day arrives under the dashboard's own
+  /// heading and reads as today's prices shown again.
+  String _title(BuildContext context) {
+    final date = localDate?.asCalendarDate;
+    if (date == null) return context.l10n.energyConsumptionForecast;
+    return context.l10n.today(date);
+  }
 
   /// How tall the chart should be for the current orientation.
   ///
@@ -41,7 +54,7 @@ class DayTrendView extends StatelessWidget {
                 // that read `glass` here was already false there.
                 PlatformSliverAppbar(
                   title: Text(
-                    context.l10n.energyConsumptionForecast,
+                    _title(context),
                     style: context.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),

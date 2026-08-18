@@ -65,7 +65,16 @@ enum PreferencesEnum {
   /// the next fetch refills and is dropped without ceremony when the schema
   /// moves. These are not prices; they are the only thing in the app somebody
   /// typed, and losing them to a cache eviction would be losing their work.
-  customAppliances('customAppliances');
+  customAppliances('customAppliances'),
+
+  /// The times somebody ran something when the app said to, one JSON object
+  /// each, newest first.
+  ///
+  /// Beside the appliances rather than in the drift database, and for the same
+  /// reason: this is the only record in the app of a decision rather than of a
+  /// price, and a cache that gets dropped when a schema moves is the wrong
+  /// place to keep one.
+  applianceRuns('applianceRuns');
 
   const PreferencesEnum(this.cachedName);
 

@@ -872,6 +872,34 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get countdownRunning => 'Ore economiche adesso';
+
+  @override
+  String get ranIt => 'L\'ho avviato';
+
+  @override
+  String get ranItDone => 'Registrato';
+
+  @override
+  String get thisMonthTitle => 'Questo mese';
+
+  @override
+  String thisMonthRuns(String count) {
+    return '$count avvii registrati';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'Sono costati $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved EUR in meno delle ore peggiori';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'Rispetto alla fascia più cara di pari durata, ogni giorno';
 }
 
 /// The translations for Italian, as used in Italy (`it_IT`).
@@ -1742,4 +1770,32 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
 
   @override
   String get countdownRunning => 'Ore economiche adesso';
+
+  @override
+  String get ranIt => 'L\'ho avviato';
+
+  @override
+  String get ranItDone => 'Registrato';
+
+  @override
+  String get thisMonthTitle => 'Questo mese';
+
+  @override
+  String thisMonthRuns(String count) {
+    return '$count avvii registrati';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'Sono costati $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved EUR in meno delle ore peggiori';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'Rispetto alla fascia più cara di pari durata, ogni giorno';
 }

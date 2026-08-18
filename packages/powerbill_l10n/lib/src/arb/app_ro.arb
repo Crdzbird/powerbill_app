@@ -581,5 +581,12 @@
   "countdownStart": "Urmărește pe ecranul blocat",
   "countdownStop": "Oprește urmărirea",
   "countdownWaiting": "Vin orele ieftine",
-  "countdownRunning": "Ore ieftine acum"
+  "countdownRunning": "Ore ieftine acum",
+  "ranIt": "L-am pornit",
+  "ranItDone": "Înregistrat",
+  "thisMonthTitle": "Luna aceasta",
+  "thisMonthRuns": "{count} porniri înregistrate",
+  "thisMonthCost": "Au costat {cost} EUR",
+  "thisMonthSaved": "{saved} EUR mai puțin decât la orele cele mai scumpe",
+  "thisMonthBasis": "Față de intervalul cel mai scump de aceeași durată, în fiecare zi"
 }

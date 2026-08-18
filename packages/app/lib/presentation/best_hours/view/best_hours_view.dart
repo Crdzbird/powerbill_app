@@ -1,13 +1,11 @@
-import 'package:app/models/extensions/price_extension.dart';
 import 'package:app/presentation/best_hours/cubit/best_hours_cubit.dart';
-import 'package:app/presentation/best_hours/models/appliance.dart';
+import 'package:app/presentation/best_hours/widgets/alternative_tile.dart';
 import 'package:app/presentation/best_hours/widgets/appliance_selector.dart';
 import 'package:app/presentation/best_hours/widgets/best_window_card.dart';
-import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
+import 'package:app/presentation/best_hours/widgets/savings_summary.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
-import 'package:powerbill_repository/powerbill_repository.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
 class BestHoursView extends StatelessWidget {
@@ -101,50 +99,20 @@ class _LoadedBody extends StatelessWidget {
               ),
               SliverList.builder(
                 itemCount: state.alternatives.length,
-                itemBuilder: (listContext, index) => _AlternativeTile(
+                itemBuilder: (listContext, index) => AlternativeTile(
                   window: state.alternatives[index],
                   appliance: state.appliance,
                 ),
               ),
             ],
           ],
+          // Under the recommendation rather than above it: what a household
+          // did last week is worth knowing, but not before what to do today.
+          SliverToBoxAdapter(
+            child: SavingsSummary(today: state.localDate),
+          ),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
         ],
-      ),
-    );
-  }
-}
-
-class _AlternativeTile extends StatelessWidget {
-  const _AlternativeTile({required this.window, required this.appliance});
-
-  final PriceWindow window;
-  final Appliance appliance;
-
-  @override
-  Widget build(BuildContext context) {
-    return PlatformTile(
-      leading: Icon(
-        Icons.schedule,
-        color: context.colorScheme.onSurfaceVariant,
-      ),
-      title: Text(
-        context.l10n.slotRange(window.startLabel, window.endLabel),
-        style: context.textTheme.bodyLarge,
-      ),
-      subtitle: Text(
-        '${formatSpan(context, window.span)}  ·  '
-        '${context.l10n.costWithTaxExempt(
-          window.averagePrice.asPrice,
-          TextAmountNoTax.defaultUnit,
-        )}',
-        style: context.textTheme.labelMedium,
-      ),
-      trailing: Text(
-        context.l10n.estimatedCost(window.costFor(appliance.watts).asPrice),
-        style: context.textTheme.labelLarge?.copyWith(
-          fontWeight: FontWeight.w700,
-        ),
       ),
     );
   }

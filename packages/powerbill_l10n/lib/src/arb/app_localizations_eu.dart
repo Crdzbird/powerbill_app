@@ -868,6 +868,34 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get countdownRunning => 'Ordu merkeak orain';
+
+  @override
+  String get ranIt => 'Martxan jarri dut';
+
+  @override
+  String get ranItDone => 'Erregistratuta';
+
+  @override
+  String get thisMonthTitle => 'Hilabete honetan';
+
+  @override
+  String thisMonthRuns(String count) {
+    return '$count erabilera erregistratuta';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return '$cost EUR kostatu dira';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved EUR gutxiago ordu txarrenetan baino';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'Egun bakoitzeko iraupen bereko tarterik garestienaren aldean';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -1734,4 +1762,32 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get countdownRunning => 'Ordu merkeak orain';
+
+  @override
+  String get ranIt => 'Martxan jarri dut';
+
+  @override
+  String get ranItDone => 'Erregistratuta';
+
+  @override
+  String get thisMonthTitle => 'Hilabete honetan';
+
+  @override
+  String thisMonthRuns(String count) {
+    return '$count erabilera erregistratuta';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return '$cost EUR kostatu dira';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved EUR gutxiago ordu txarrenetan baino';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'Egun bakoitzeko iraupen bereko tarterik garestienaren aldean';
 }

@@ -869,6 +869,34 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get countdownRunning => 'Günstige Stunden jetzt';
+
+  @override
+  String get ranIt => 'Habe ich laufen lassen';
+
+  @override
+  String get ranItDone => 'Erfasst';
+
+  @override
+  String get thisMonthTitle => 'Diesen Monat';
+
+  @override
+  String thisMonthRuns(String count) {
+    return '$count Läufe erfasst';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'Sie kosteten $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved EUR weniger als zu den teuersten Stunden';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'Gegenüber dem teuersten Zeitfenster gleicher Länge, pro Tag';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -1736,4 +1764,32 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get countdownRunning => 'Günstige Stunden jetzt';
+
+  @override
+  String get ranIt => 'Habe ich laufen lassen';
+
+  @override
+  String get ranItDone => 'Erfasst';
+
+  @override
+  String get thisMonthTitle => 'Diesen Monat';
+
+  @override
+  String thisMonthRuns(String count) {
+    return '$count Läufe erfasst';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'Sie kosteten $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved EUR weniger als zu den teuersten Stunden';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'Gegenüber dem teuersten Zeitfenster gleicher Länge, pro Tag';
 }

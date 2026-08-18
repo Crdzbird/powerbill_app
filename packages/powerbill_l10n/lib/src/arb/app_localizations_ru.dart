@@ -863,6 +863,34 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get countdownRunning => 'Дешёвые часы сейчас';
+
+  @override
+  String get ranIt => 'Я включил';
+
+  @override
+  String get ranItDone => 'Записано';
+
+  @override
+  String get thisMonthTitle => 'В этом месяце';
+
+  @override
+  String thisMonthRuns(String count) {
+    return 'Записано запусков: $count';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'Они обошлись в $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return 'На $saved EUR меньше, чем в худшие часы';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'По сравнению с самым дорогим окном той же длины, каждый день';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -1724,4 +1752,32 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get countdownRunning => 'Дешёвые часы сейчас';
+
+  @override
+  String get ranIt => 'Я включил';
+
+  @override
+  String get ranItDone => 'Записано';
+
+  @override
+  String get thisMonthTitle => 'В этом месяце';
+
+  @override
+  String thisMonthRuns(String count) {
+    return 'Записано запусков: $count';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'Они обошлись в $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return 'На $saved EUR меньше, чем в худшие часы';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'По сравнению с самым дорогим окном той же длины, каждый день';
 }

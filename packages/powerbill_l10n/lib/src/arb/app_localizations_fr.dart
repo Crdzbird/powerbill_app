@@ -869,6 +869,34 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get countdownRunning => 'Heures creuses maintenant';
+
+  @override
+  String get ranIt => 'Je l\'ai lancé';
+
+  @override
+  String get ranItDone => 'Enregistré';
+
+  @override
+  String get thisMonthTitle => 'Ce mois-ci';
+
+  @override
+  String thisMonthRuns(String count) {
+    return '$count lancements enregistrés';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'Ils ont coûté $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved EUR de moins qu\'aux pires heures';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'Par rapport au créneau le plus cher de même durée, chaque jour';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -1736,4 +1764,32 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get countdownRunning => 'Heures creuses maintenant';
+
+  @override
+  String get ranIt => 'Je l\'ai lancé';
+
+  @override
+  String get ranItDone => 'Enregistré';
+
+  @override
+  String get thisMonthTitle => 'Ce mois-ci';
+
+  @override
+  String thisMonthRuns(String count) {
+    return '$count lancements enregistrés';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'Ils ont coûté $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved EUR de moins qu\'aux pires heures';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'Par rapport au créneau le plus cher de même durée, chaque jour';
 }

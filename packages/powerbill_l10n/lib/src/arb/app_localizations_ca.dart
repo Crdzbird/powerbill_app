@@ -867,6 +867,34 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get countdownRunning => 'Hores barates ara';
+
+  @override
+  String get ranIt => 'L\'he posat';
+
+  @override
+  String get ranItDone => 'Registrat';
+
+  @override
+  String get thisMonthTitle => 'Aquest mes';
+
+  @override
+  String thisMonthRuns(String count) {
+    return '$count usos registrats';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'Han costat $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved EUR menys que a les pitjors hores';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'Enfront de la franja més cara de la mateixa durada, cada dia';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -1732,6 +1760,34 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get countdownRunning => 'Hores barates ara';
+
+  @override
+  String get ranIt => 'L\'he posat';
+
+  @override
+  String get ranItDone => 'Registrat';
+
+  @override
+  String get thisMonthTitle => 'Aquest mes';
+
+  @override
+  String thisMonthRuns(String count) {
+    return '$count usos registrats';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'Han costat $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved EUR menys que a les pitjors hores';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'Enfront de la franja més cara de la mateixa durada, cada dia';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -2600,4 +2656,32 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get countdownRunning => 'Hores barates ara';
+
+  @override
+  String get ranIt => 'L\'he posat';
+
+  @override
+  String get ranItDone => 'Registrat';
+
+  @override
+  String get thisMonthTitle => 'Aquest mes';
+
+  @override
+  String thisMonthRuns(String count) {
+    return '$count usos registrats';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'Han costat $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved EUR menys que a les pitjors hores';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'Enfront de la franja més cara de la mateixa durada, cada dia';
 }

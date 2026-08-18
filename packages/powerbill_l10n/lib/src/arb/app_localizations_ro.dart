@@ -867,6 +867,34 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get countdownRunning => 'Ore ieftine acum';
+
+  @override
+  String get ranIt => 'L-am pornit';
+
+  @override
+  String get ranItDone => 'Înregistrat';
+
+  @override
+  String get thisMonthTitle => 'Luna aceasta';
+
+  @override
+  String thisMonthRuns(String count) {
+    return '$count porniri înregistrate';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'Au costat $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved EUR mai puțin decât la orele cele mai scumpe';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'Față de intervalul cel mai scump de aceeași durată, în fiecare zi';
 }
 
 /// The translations for Romanian Moldavian Moldovan, as used in Romania (`ro_RO`).
@@ -1732,4 +1760,32 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String get countdownRunning => 'Ore ieftine acum';
+
+  @override
+  String get ranIt => 'L-am pornit';
+
+  @override
+  String get ranItDone => 'Înregistrat';
+
+  @override
+  String get thisMonthTitle => 'Luna aceasta';
+
+  @override
+  String thisMonthRuns(String count) {
+    return '$count porniri înregistrate';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'Au costat $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved EUR mai puțin decât la orele cele mai scumpe';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'Față de intervalul cel mai scump de aceeași durată, în fiecare zi';
 }

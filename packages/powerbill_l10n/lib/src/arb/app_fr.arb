@@ -581,5 +581,12 @@
   "countdownStart": "Suivre sur l'écran verrouillé",
   "countdownStop": "Arrêter le suivi",
   "countdownWaiting": "Heures creuses bientôt",
-  "countdownRunning": "Heures creuses maintenant"
+  "countdownRunning": "Heures creuses maintenant",
+  "ranIt": "Je l'ai lancé",
+  "ranItDone": "Enregistré",
+  "thisMonthTitle": "Ce mois-ci",
+  "thisMonthRuns": "{count} lancements enregistrés",
+  "thisMonthCost": "Ils ont coûté {cost} EUR",
+  "thisMonthSaved": "{saved} EUR de moins qu'aux pires heures",
+  "thisMonthBasis": "Par rapport au créneau le plus cher de même durée, chaque jour"
 }

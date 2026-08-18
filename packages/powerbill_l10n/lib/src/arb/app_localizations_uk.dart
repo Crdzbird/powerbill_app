@@ -863,6 +863,34 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get countdownRunning => 'Дешеві години зараз';
+
+  @override
+  String get ranIt => 'Я увімкнув';
+
+  @override
+  String get ranItDone => 'Записано';
+
+  @override
+  String get thisMonthTitle => 'Цього місяця';
+
+  @override
+  String thisMonthRuns(String count) {
+    return 'Записано запусків: $count';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'Вони обійшлися в $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return 'На $saved EUR менше, ніж у найгірші години';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'Порівняно з найдорожчим вікном тієї ж тривалості, щодня';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -1724,4 +1752,32 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get countdownRunning => 'Дешеві години зараз';
+
+  @override
+  String get ranIt => 'Я увімкнув';
+
+  @override
+  String get ranItDone => 'Записано';
+
+  @override
+  String get thisMonthTitle => 'Цього місяця';
+
+  @override
+  String thisMonthRuns(String count) {
+    return 'Записано запусків: $count';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'Вони обійшлися в $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return 'На $saved EUR менше, ніж у найгірші години';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'Порівняно з найдорожчим вікном тієї ж тривалості, щодня';
 }

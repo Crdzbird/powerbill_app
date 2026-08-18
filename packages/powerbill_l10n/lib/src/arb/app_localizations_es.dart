@@ -871,6 +871,34 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get countdownRunning => 'Horas baratas ahora';
+
+  @override
+  String get ranIt => 'Lo he puesto';
+
+  @override
+  String get ranItDone => 'Registrado';
+
+  @override
+  String get thisMonthTitle => 'Este mes';
+
+  @override
+  String thisMonthRuns(String count) {
+    return '$count usos registrados';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'Han costado $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved EUR menos que en las peores horas';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'Frente a la franja más cara de la misma duración, cada día';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -1740,6 +1768,34 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get countdownRunning => 'Horas baratas ahora';
+
+  @override
+  String get ranIt => 'Lo he puesto';
+
+  @override
+  String get ranItDone => 'Registrado';
+
+  @override
+  String get thisMonthTitle => 'Este mes';
+
+  @override
+  String thisMonthRuns(String count) {
+    return '$count usos registrados';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'Han costado $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved EUR menos que en las peores horas';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'Frente a la franja más cara de la misma duración, cada día';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -2609,4 +2665,32 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get countdownRunning => 'Horas baratas ahora';
+
+  @override
+  String get ranIt => 'Lo he puesto';
+
+  @override
+  String get ranItDone => 'Registrado';
+
+  @override
+  String get thisMonthTitle => 'Este mes';
+
+  @override
+  String thisMonthRuns(String count) {
+    return '$count usos registrados';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'Han costado $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved EUR menos que en las peores horas';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'Frente a la franja más cara de la misma duración, cada día';
 }

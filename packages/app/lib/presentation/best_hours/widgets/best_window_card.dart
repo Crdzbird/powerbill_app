@@ -1,7 +1,7 @@
 import 'package:app/models/extensions/price_extension.dart';
 import 'package:app/presentation/best_hours/models/appliance.dart';
-import 'package:app/presentation/best_hours/widgets/countdown_button.dart';
 import 'package:app/presentation/best_hours/widgets/paid_to_use_note.dart';
+import 'package:app/presentation/best_hours/widgets/window_actions.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:decimal/decimal.dart';
 import 'package:material_ui/material_ui.dart';
@@ -130,11 +130,11 @@ class BestWindowCard extends StatelessWidget {
                 ),
               ),
             if (_window.hasNegativePrice) const PaidToUseNote(),
-            // Last, because it acts on everything above it rather than
-            // describing any one line of it.
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: CountdownButton(window: _window, appliance: _appliance),
+            // Last, because they act on everything above them.
+            WindowActions(
+              window: _window,
+              appliance: _appliance,
+              saving: _saving,
             ),
           ],
         ),

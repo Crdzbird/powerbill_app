@@ -866,6 +866,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get countdownRunning => 'Cheap hours now';
+
+  @override
+  String get ranIt => 'I ran it';
+
+  @override
+  String get ranItDone => 'Recorded';
+
+  @override
+  String get thisMonthTitle => 'This month';
+
+  @override
+  String thisMonthRuns(String count) {
+    return '$count runs recorded';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'They came to $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved EUR less than the worst hours';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'Against the dearest slot of the same length, each day';
 }
 
 /// The translations for English (`en_EN`).
@@ -1730,6 +1758,34 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get countdownRunning => 'Cheap hours now';
+
+  @override
+  String get ranIt => 'I ran it';
+
+  @override
+  String get ranItDone => 'Recorded';
+
+  @override
+  String get thisMonthTitle => 'This month';
+
+  @override
+  String thisMonthRuns(String count) {
+    return '$count runs recorded';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'They came to $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved EUR less than the worst hours';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'Against the dearest slot of the same length, each day';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -2594,4 +2650,32 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get countdownRunning => 'Cheap hours now';
+
+  @override
+  String get ranIt => 'I ran it';
+
+  @override
+  String get ranItDone => 'Recorded';
+
+  @override
+  String get thisMonthTitle => 'This month';
+
+  @override
+  String thisMonthRuns(String count) {
+    return '$count runs recorded';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'They came to $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved EUR less than the worst hours';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'Against the dearest slot of the same length, each day';
 }

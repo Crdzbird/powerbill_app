@@ -581,5 +581,12 @@
   "countdownStart": "Följ på låsskärmen",
   "countdownStop": "Sluta följa",
   "countdownWaiting": "Billiga timmar kommer",
-  "countdownRunning": "Billiga timmar nu"
+  "countdownRunning": "Billiga timmar nu",
+  "ranIt": "Jag körde den",
+  "ranItDone": "Registrerat",
+  "thisMonthTitle": "Den här månaden",
+  "thisMonthRuns": "{count} körningar registrerade",
+  "thisMonthCost": "De kostade {cost} EUR",
+  "thisMonthSaved": "{saved} EUR mindre än de dyraste timmarna",
+  "thisMonthBasis": "Mot det dyraste tidsfönstret av samma längd, varje dag"
 }

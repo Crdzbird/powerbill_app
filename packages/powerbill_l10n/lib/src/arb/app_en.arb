@@ -522,5 +522,12 @@
   "countdownStart": "Track on lock screen",
   "countdownStop": "Stop tracking",
   "countdownWaiting": "Cheap hours coming",
-  "countdownRunning": "Cheap hours now"
+  "countdownRunning": "Cheap hours now",
+  "ranIt": "I ran it",
+  "ranItDone": "Recorded",
+  "thisMonthTitle": "This month",
+  "thisMonthRuns": "{count} runs recorded",
+  "thisMonthCost": "They came to {cost} EUR",
+  "thisMonthSaved": "{saved} EUR less than the worst hours",
+  "thisMonthBasis": "Against the dearest slot of the same length, each day"
 }

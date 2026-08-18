@@ -864,6 +864,33 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get countdownRunning => 'ساعات رخيصة الآن';
+
+  @override
+  String get ranIt => 'شغّلته';
+
+  @override
+  String get ranItDone => 'تم التسجيل';
+
+  @override
+  String get thisMonthTitle => 'هذا الشهر';
+
+  @override
+  String thisMonthRuns(String count) {
+    return '$count تشغيلات مسجلة';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'كلفت $cost يورو';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved يورو أقل من أغلى الساعات';
+  }
+
+  @override
+  String get thisMonthBasis => 'مقارنة بأغلى فترة بالمدة نفسها، كل يوم';
 }
 
 /// The translations for Arabic, as used in Saudi Arabia (`ar_SA`).
@@ -1726,4 +1753,31 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
 
   @override
   String get countdownRunning => 'ساعات رخيصة الآن';
+
+  @override
+  String get ranIt => 'شغّلته';
+
+  @override
+  String get ranItDone => 'تم التسجيل';
+
+  @override
+  String get thisMonthTitle => 'هذا الشهر';
+
+  @override
+  String thisMonthRuns(String count) {
+    return '$count تشغيلات مسجلة';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'كلفت $cost يورو';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved يورو أقل من أغلى الساعات';
+  }
+
+  @override
+  String get thisMonthBasis => 'مقارنة بأغلى فترة بالمدة نفسها، كل يوم';
 }

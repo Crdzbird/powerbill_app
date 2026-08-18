@@ -522,5 +522,12 @@
   "countdownStart": "Auf dem Sperrbildschirm verfolgen",
   "countdownStop": "Nicht mehr verfolgen",
   "countdownWaiting": "Günstige Stunden kommen",
-  "countdownRunning": "Günstige Stunden jetzt"
+  "countdownRunning": "Günstige Stunden jetzt",
+  "ranIt": "Habe ich laufen lassen",
+  "ranItDone": "Erfasst",
+  "thisMonthTitle": "Diesen Monat",
+  "thisMonthRuns": "{count} Läufe erfasst",
+  "thisMonthCost": "Sie kosteten {cost} EUR",
+  "thisMonthSaved": "{saved} EUR weniger als zu den teuersten Stunden",
+  "thisMonthBasis": "Gegenüber dem teuersten Zeitfenster gleicher Länge, pro Tag"
 }

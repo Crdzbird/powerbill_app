@@ -5,6 +5,7 @@ import 'package:app/background/live_activity.dart';
 import 'package:app/presentation/best_hours/cubit/appliances/appliances_cubit.dart';
 import 'package:app/presentation/best_hours/cubit/best_hours_cubit.dart';
 import 'package:app/presentation/best_hours/cubit/countdown/countdown_cubit.dart';
+import 'package:app/presentation/best_hours/cubit/runs/runs_cubit.dart';
 import 'package:app/presentation/best_hours/view/best_hours_view.dart';
 import 'package:app/presentation/compare/cubit/compare_cubit.dart';
 import 'package:app/presentation/compare/view/compare_view.dart';
@@ -101,6 +102,7 @@ void main() {
               // what every Android device reports, so the countdown button
               // is simply not in the tree.
               BlocProvider(create: (_) => CountdownCubit(const LiveActivity())),
+              BlocProvider(create: (_) => RunsCubit(MemoryPreferences())),
             ],
             child: const BestHoursView(),
           ),
@@ -133,6 +135,7 @@ void main() {
             BlocProvider.value(value: cubit),
             BlocProvider(create: (_) => AppliancesCubit(MemoryPreferences())),
             BlocProvider(create: (_) => CountdownCubit(const LiveActivity())),
+            BlocProvider(create: (_) => RunsCubit(MemoryPreferences())),
           ],
           child: const BestHoursView(),
         ),
@@ -276,6 +279,7 @@ void main() {
             BlocProvider.value(value: cubit),
             BlocProvider(create: (_) => AppliancesCubit(MemoryPreferences())),
             BlocProvider(create: (_) => CountdownCubit(const LiveActivity())),
+            BlocProvider(create: (_) => RunsCubit(MemoryPreferences())),
           ],
           child: const BestHoursView(),
         ),

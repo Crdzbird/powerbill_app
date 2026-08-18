@@ -522,5 +522,12 @@
   "countdownStart": "Śledź na ekranie blokady",
   "countdownStop": "Przestań śledzić",
   "countdownWaiting": "Tanie godziny nadchodzą",
-  "countdownRunning": "Tanie godziny teraz"
+  "countdownRunning": "Tanie godziny teraz",
+  "ranIt": "Uruchomiłem",
+  "ranItDone": "Zapisano",
+  "thisMonthTitle": "W tym miesiącu",
+  "thisMonthRuns": "Zapisane uruchomienia: {count}",
+  "thisMonthCost": "Kosztowały {cost} EUR",
+  "thisMonthSaved": "{saved} EUR mniej niż w najgorszych godzinach",
+  "thisMonthBasis": "W porównaniu z najdroższym oknem tej samej długości, każdego dnia"
 }

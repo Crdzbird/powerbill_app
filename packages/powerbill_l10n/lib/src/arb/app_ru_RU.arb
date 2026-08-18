@@ -522,5 +522,12 @@
   "countdownStart": "Следить на экране блокировки",
   "countdownStop": "Не следить",
   "countdownWaiting": "Скоро дешёвые часы",
-  "countdownRunning": "Дешёвые часы сейчас"
+  "countdownRunning": "Дешёвые часы сейчас",
+  "ranIt": "Я включил",
+  "ranItDone": "Записано",
+  "thisMonthTitle": "В этом месяце",
+  "thisMonthRuns": "Записано запусков: {count}",
+  "thisMonthCost": "Они обошлись в {cost} EUR",
+  "thisMonthSaved": "На {saved} EUR меньше, чем в худшие часы",
+  "thisMonthBasis": "По сравнению с самым дорогим окном той же длины, каждый день"
 }

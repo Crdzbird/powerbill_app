@@ -1651,6 +1651,48 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Cheap hours now'**
   String get countdownRunning;
+
+  /// Button recording that the recommended window was actually used
+  ///
+  /// In en_EN, this message translates to:
+  /// **'I ran it'**
+  String get ranIt;
+
+  /// The same button once the run has been recorded
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Recorded'**
+  String get ranItDone;
+
+  /// Heading of the card totalling the current month's runs
+  ///
+  /// In en_EN, this message translates to:
+  /// **'This month'**
+  String get thisMonthTitle;
+
+  /// How many runs were recorded this month
+  ///
+  /// In en_EN, this message translates to:
+  /// **'{count} runs recorded'**
+  String thisMonthRuns(String count);
+
+  /// What this month's recorded runs cost in total
+  ///
+  /// In en_EN, this message translates to:
+  /// **'They came to {cost} EUR'**
+  String thisMonthCost(String cost);
+
+  /// How much less they cost than the worst slots would have
+  ///
+  /// In en_EN, this message translates to:
+  /// **'{saved} EUR less than the worst hours'**
+  String thisMonthSaved(String saved);
+
+  /// Explains what the saving is measured against
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Against the dearest slot of the same length, each day'**
+  String get thisMonthBasis;
 }
 
 class _AppLocalizationsDelegate

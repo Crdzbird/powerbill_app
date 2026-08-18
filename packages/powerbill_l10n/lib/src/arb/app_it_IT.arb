@@ -581,5 +581,12 @@
   "countdownStart": "Segui sulla schermata di blocco",
   "countdownStop": "Smetti di seguire",
   "countdownWaiting": "Ore economiche in arrivo",
-  "countdownRunning": "Ore economiche adesso"
+  "countdownRunning": "Ore economiche adesso",
+  "ranIt": "L'ho avviato",
+  "ranItDone": "Registrato",
+  "thisMonthTitle": "Questo mese",
+  "thisMonthRuns": "{count} avvii registrati",
+  "thisMonthCost": "Sono costati {cost} EUR",
+  "thisMonthSaved": "{saved} EUR in meno delle ore peggiori",
+  "thisMonthBasis": "Rispetto alla fascia più cara di pari durata, ogni giorno"
 }

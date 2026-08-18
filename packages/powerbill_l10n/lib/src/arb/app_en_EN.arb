@@ -651,5 +651,42 @@
   "countdownRunning": "Cheap hours now",
   "@countdownRunning": {
     "description": "Lock screen headline once the cheap window has opened"
+  },
+  "ranIt": "I ran it",
+  "@ranIt": {
+    "description": "Button recording that the recommended window was actually used"
+  },
+  "ranItDone": "Recorded",
+  "@ranItDone": {
+    "description": "The same button once the run has been recorded"
+  },
+  "thisMonthTitle": "This month",
+  "@thisMonthTitle": {
+    "description": "Heading of the card totalling the current month's runs"
+  },
+  "thisMonthRuns": "{count} runs recorded",
+  "@thisMonthRuns": {
+    "description": "How many runs were recorded this month",
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "thisMonthCost": "They came to {cost} EUR",
+  "@thisMonthCost": {
+    "description": "What this month's recorded runs cost in total",
+    "placeholders": {
+      "cost": {"type": "String"}
+    }
+  },
+  "thisMonthSaved": "{saved} EUR less than the worst hours",
+  "@thisMonthSaved": {
+    "description": "How much less they cost than the worst slots would have",
+    "placeholders": {
+      "saved": {"type": "String"}
+    }
+  },
+  "thisMonthBasis": "Against the dearest slot of the same length, each day",
+  "@thisMonthBasis": {
+    "description": "Explains what the saving is measured against"
   }
 }

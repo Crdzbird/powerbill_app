@@ -581,5 +581,12 @@
   "countdownStart": "تتبع على شاشة القفل",
   "countdownStop": "إيقاف التتبع",
   "countdownWaiting": "ساعات رخيصة قادمة",
-  "countdownRunning": "ساعات رخيصة الآن"
+  "countdownRunning": "ساعات رخيصة الآن",
+  "ranIt": "شغّلته",
+  "ranItDone": "تم التسجيل",
+  "thisMonthTitle": "هذا الشهر",
+  "thisMonthRuns": "{count} تشغيلات مسجلة",
+  "thisMonthCost": "كلفت {cost} يورو",
+  "thisMonthSaved": "{saved} يورو أقل من أغلى الساعات",
+  "thisMonthBasis": "مقارنة بأغلى فترة بالمدة نفسها، كل يوم"
 }

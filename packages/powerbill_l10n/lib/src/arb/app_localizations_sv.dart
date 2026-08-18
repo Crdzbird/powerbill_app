@@ -867,6 +867,34 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get countdownRunning => 'Billiga timmar nu';
+
+  @override
+  String get ranIt => 'Jag körde den';
+
+  @override
+  String get ranItDone => 'Registrerat';
+
+  @override
+  String get thisMonthTitle => 'Den här månaden';
+
+  @override
+  String thisMonthRuns(String count) {
+    return '$count körningar registrerade';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'De kostade $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved EUR mindre än de dyraste timmarna';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'Mot det dyraste tidsfönstret av samma längd, varje dag';
 }
 
 /// The translations for Swedish, as used in Sweden (`sv_SE`).
@@ -1732,4 +1760,32 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String get countdownRunning => 'Billiga timmar nu';
+
+  @override
+  String get ranIt => 'Jag körde den';
+
+  @override
+  String get ranItDone => 'Registrerat';
+
+  @override
+  String get thisMonthTitle => 'Den här månaden';
+
+  @override
+  String thisMonthRuns(String count) {
+    return '$count körningar registrerade';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'De kostade $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved EUR mindre än de dyraste timmarna';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'Mot det dyraste tidsfönstret av samma längd, varje dag';
 }

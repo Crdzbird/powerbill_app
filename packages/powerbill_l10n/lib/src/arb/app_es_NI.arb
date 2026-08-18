@@ -522,5 +522,12 @@
   "countdownStart": "Seguir en la pantalla de bloqueo",
   "countdownStop": "Dejar de seguir",
   "countdownWaiting": "Llegan las horas baratas",
-  "countdownRunning": "Horas baratas ahora"
+  "countdownRunning": "Horas baratas ahora",
+  "ranIt": "Lo he puesto",
+  "ranItDone": "Registrado",
+  "thisMonthTitle": "Este mes",
+  "thisMonthRuns": "{count} usos registrados",
+  "thisMonthCost": "Han costado {cost} EUR",
+  "thisMonthSaved": "{saved} EUR menos que en las peores horas",
+  "thisMonthBasis": "Frente a la franja más cara de la misma duración, cada día"
 }

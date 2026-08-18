@@ -864,6 +864,34 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get countdownRunning => 'Tanie godziny teraz';
+
+  @override
+  String get ranIt => 'Uruchomiłem';
+
+  @override
+  String get ranItDone => 'Zapisano';
+
+  @override
+  String get thisMonthTitle => 'W tym miesiącu';
+
+  @override
+  String thisMonthRuns(String count) {
+    return 'Zapisane uruchomienia: $count';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'Kosztowały $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved EUR mniej niż w najgorszych godzinach';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'W porównaniu z najdroższym oknem tej samej długości, każdego dnia';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -1726,4 +1754,32 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get countdownRunning => 'Tanie godziny teraz';
+
+  @override
+  String get ranIt => 'Uruchomiłem';
+
+  @override
+  String get ranItDone => 'Zapisano';
+
+  @override
+  String get thisMonthTitle => 'W tym miesiącu';
+
+  @override
+  String thisMonthRuns(String count) {
+    return 'Zapisane uruchomienia: $count';
+  }
+
+  @override
+  String thisMonthCost(String cost) {
+    return 'Kosztowały $cost EUR';
+  }
+
+  @override
+  String thisMonthSaved(String saved) {
+    return '$saved EUR mniej niż w najgorszych godzinach';
+  }
+
+  @override
+  String get thisMonthBasis =>
+      'W porównaniu z najdroższym oknem tej samej długości, każdego dnia';
 }

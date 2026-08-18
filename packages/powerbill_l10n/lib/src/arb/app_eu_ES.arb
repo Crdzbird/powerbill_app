@@ -522,5 +522,12 @@
   "countdownStart": "Jarraitu blokeo-pantailan",
   "countdownStop": "Utzi jarraitzeari",
   "countdownWaiting": "Ordu merkeak datoz",
-  "countdownRunning": "Ordu merkeak orain"
+  "countdownRunning": "Ordu merkeak orain",
+  "ranIt": "Martxan jarri dut",
+  "ranItDone": "Erregistratuta",
+  "thisMonthTitle": "Hilabete honetan",
+  "thisMonthRuns": "{count} erabilera erregistratuta",
+  "thisMonthCost": "{cost} EUR kostatu dira",
+  "thisMonthSaved": "{saved} EUR gutxiago ordu txarrenetan baino",
+  "thisMonthBasis": "Egun bakoitzeko iraupen bereko tarterik garestienaren aldean"
 }

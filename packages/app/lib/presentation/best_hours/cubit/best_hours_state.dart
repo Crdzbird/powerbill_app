@@ -58,6 +58,9 @@ final class BestHoursLoaded extends BestHoursState {
     return delta < Decimal.zero ? Decimal.zero : delta;
   }
 
+  /// The tariff day being shown, or empty when nothing was published.
+  String get localDate => intervals.isEmpty ? '' : intervals.first.localDate;
+
   /// Whether the data covers more than the tariff day being shown.
   bool get spansTomorrow {
     final first = intervals.isEmpty ? null : intervals.first.localDate;

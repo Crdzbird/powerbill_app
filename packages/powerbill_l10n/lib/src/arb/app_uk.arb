@@ -522,5 +522,12 @@
   "countdownStart": "Стежити на екрані блокування",
   "countdownStop": "Не стежити",
   "countdownWaiting": "Скоро дешеві години",
-  "countdownRunning": "Дешеві години зараз"
+  "countdownRunning": "Дешеві години зараз",
+  "ranIt": "Я увімкнув",
+  "ranItDone": "Записано",
+  "thisMonthTitle": "Цього місяця",
+  "thisMonthRuns": "Записано запусків: {count}",
+  "thisMonthCost": "Вони обійшлися в {cost} EUR",
+  "thisMonthSaved": "На {saved} EUR менше, ніж у найгірші години",
+  "thisMonthBasis": "Порівняно з найдорожчим вікном тієї ж тривалості, щодня"
 }

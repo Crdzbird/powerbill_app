@@ -626,5 +626,7 @@
   "generationTitle": "Elnätet idag",
   "generationRenewable": "{share} förnybart",
   "generationCarbon": "{grams} per kWh",
-  "generationDaily": "För hela dagen. Timvärden publiceras inte."
+  "generationDaily": "För hela dagen. Timvärden publiceras inte.",
+  "sharePlan": "Dela planen",
+  "sharePlanBody": "{appliance}: {from} till {to}, cirka {cost} EUR"
 }

@@ -626,5 +626,7 @@
   "generationTitle": "Rețeaua azi",
   "generationRenewable": "{share} regenerabil",
   "generationCarbon": "{grams} pe kWh",
-  "generationDaily": "Pentru toată ziua. Datele orare nu sunt publicate."
+  "generationDaily": "Pentru toată ziua. Datele orare nu sunt publicate.",
+  "sharePlan": "Distribuie planul",
+  "sharePlanBody": "{appliance}: de la {from} la {to}, circa {cost} EUR"
 }

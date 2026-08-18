@@ -567,5 +567,7 @@
   "generationTitle": "Das Netz heute",
   "generationRenewable": "{share} erneuerbar",
   "generationCarbon": "{grams} pro kWh",
-  "generationDaily": "Für den ganzen Tag. Stundenwerte werden nicht veröffentlicht."
+  "generationDaily": "Für den ganzen Tag. Stundenwerte werden nicht veröffentlicht.",
+  "sharePlan": "Plan teilen",
+  "sharePlanBody": "{appliance}: {from} bis {to}, etwa {cost} EUR"
 }

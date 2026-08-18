@@ -1026,6 +1026,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get generationDaily => 'لليوم كله. لا تُنشر بيانات بالساعة.';
+
+  @override
+  String get sharePlan => 'مشاركة الخطة';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: من $from إلى $to، حوالي $cost يورو';
+  }
 }
 
 /// The translations for Arabic, as used in Saudi Arabia (`ar_SA`).
@@ -2050,4 +2058,12 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
 
   @override
   String get generationDaily => 'لليوم كله. لا تُنشر بيانات بالساعة.';
+
+  @override
+  String get sharePlan => 'مشاركة الخطة';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: من $from إلى $to، حوالي $cost يورو';
+  }
 }

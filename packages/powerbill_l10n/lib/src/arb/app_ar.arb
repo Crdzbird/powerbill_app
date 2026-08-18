@@ -626,5 +626,7 @@
   "generationTitle": "الشبكة اليوم",
   "generationRenewable": "{share} متجددة",
   "generationCarbon": "{grams} لكل كيلوواط ساعة",
-  "generationDaily": "لليوم كله. لا تُنشر بيانات بالساعة."
+  "generationDaily": "لليوم كله. لا تُنشر بيانات بالساعة.",
+  "sharePlan": "مشاركة الخطة",
+  "sharePlanBody": "{appliance}: من {from} إلى {to}، حوالي {cost} يورو"
 }

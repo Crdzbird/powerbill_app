@@ -1028,6 +1028,14 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get generationDaily =>
       'За весь день. Почасовые данные не публикуются.';
+
+  @override
+  String get sharePlan => 'Поделиться планом';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: с $from до $to, около $cost EUR';
+  }
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -2054,4 +2062,12 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
   @override
   String get generationDaily =>
       'За весь день. Почасовые данные не публикуются.';
+
+  @override
+  String get sharePlan => 'Поделиться планом';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: с $from до $to, около $cost EUR';
+  }
 }

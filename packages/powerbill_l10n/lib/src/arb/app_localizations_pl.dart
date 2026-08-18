@@ -1030,6 +1030,14 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get generationDaily =>
       'Dla całego dnia. Dane godzinowe nie są publikowane.';
+
+  @override
+  String get sharePlan => 'Udostępnij plan';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: od $from do $to, około $cost EUR';
+  }
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -2058,4 +2066,12 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
   @override
   String get generationDaily =>
       'Dla całego dnia. Dane godzinowe nie są publikowane.';
+
+  @override
+  String get sharePlan => 'Udostępnij plan';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: od $from do $to, około $cost EUR';
+  }
 }

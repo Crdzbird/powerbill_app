@@ -45,6 +45,7 @@ dependencies:
   powerbill_repository: ^0.1.0
   powerbill_ui: ^0.1.0
   remote_powerbill: ^0.1.0
+  share_plus: ^13.3.0
   shimmer: ^3.0.0
   url_launcher: ^6.3.2
   webview_flutter: ^4.13.0

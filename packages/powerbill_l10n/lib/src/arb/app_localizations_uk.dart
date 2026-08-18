@@ -1027,6 +1027,14 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get generationDaily => 'За весь день. Погодинні дані не публікуються.';
+
+  @override
+  String get sharePlan => 'Поділитися планом';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: з $from до $to, близько $cost EUR';
+  }
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -2052,4 +2060,12 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get generationDaily => 'За весь день. Погодинні дані не публікуються.';
+
+  @override
+  String get sharePlan => 'Поділитися планом';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: з $from до $to, близько $cost EUR';
+  }
 }

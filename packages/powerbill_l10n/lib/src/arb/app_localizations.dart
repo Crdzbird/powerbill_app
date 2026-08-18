@@ -1921,6 +1921,18 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'For the whole day. Hourly figures are not published.'**
   String get generationDaily;
+
+  /// Button that sends the recommended window to somebody else
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Share the plan'**
+  String get sharePlan;
+
+  /// The message sent: what to run, when, and what it costs
+  ///
+  /// In en_EN, this message translates to:
+  /// **'{appliance}: {from} to {to}, about {cost} EUR'**
+  String sharePlanBody(String appliance, String from, String to, String cost);
 }
 
 class _AppLocalizationsDelegate

@@ -567,5 +567,7 @@
   "generationTitle": "Мережа сьогодні",
   "generationRenewable": "{share} відновлюваних",
   "generationCarbon": "{grams} на кВт-год",
-  "generationDaily": "За весь день. Погодинні дані не публікуються."
+  "generationDaily": "За весь день. Погодинні дані не публікуються.",
+  "sharePlan": "Поділитися планом",
+  "sharePlanBody": "{appliance}: з {from} до {to}, близько {cost} EUR"
 }

@@ -1034,6 +1034,14 @@ class AppLocalizationsEu extends AppLocalizations {
   @override
   String get generationDaily =>
       'Egun osorako. Ez da ordukako daturik argitaratzen.';
+
+  @override
+  String get sharePlan => 'Partekatu plana';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: ${from}etatik ${to}etara, $cost EUR inguru';
+  }
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -2066,4 +2074,12 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
   @override
   String get generationDaily =>
       'Egun osorako. Ez da ordukako daturik argitaratzen.';
+
+  @override
+  String get sharePlan => 'Partekatu plana';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: ${from}etatik ${to}etara, $cost EUR inguru';
+  }
 }

@@ -872,5 +872,19 @@
   "generationDaily": "For the whole day. Hourly figures are not published.",
   "@generationDaily": {
     "description": "Says the figures cover a whole day because no hourly series is published"
+  },
+  "sharePlan": "Share the plan",
+  "@sharePlan": {
+    "description": "Button that sends the recommended window to somebody else"
+  },
+  "sharePlanBody": "{appliance}: {from} to {to}, about {cost} EUR",
+  "@sharePlanBody": {
+    "description": "The message sent: what to run, when, and what it costs",
+    "placeholders": {
+      "appliance": {"type": "String"},
+      "from": {"type": "String"},
+      "to": {"type": "String"},
+      "cost": {"type": "String"}
+    }
   }
 }

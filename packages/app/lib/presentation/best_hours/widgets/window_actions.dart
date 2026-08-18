@@ -4,6 +4,7 @@ import 'package:app/presentation/best_hours/cubit/runs/runs_cubit.dart';
 import 'package:app/presentation/best_hours/models/appliance.dart';
 import 'package:app/presentation/best_hours/models/appliance_run.dart';
 import 'package:app/presentation/best_hours/widgets/countdown_button.dart';
+import 'package:app/presentation/best_hours/widgets/share_plan_button.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -45,6 +46,11 @@ class WindowActions extends StatelessWidget {
           ),
         ),
         CountdownButton(window: window, appliance: appliance),
+        SharePlanButton(
+          window: window,
+          appliance: appliance,
+          saving: saving,
+        ),
       ],
     );
   }

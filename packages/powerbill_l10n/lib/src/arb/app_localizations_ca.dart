@@ -1032,6 +1032,14 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get generationDaily =>
       'Per a tot el dia. No es publiquen dades per hora.';
+
+  @override
+  String get sharePlan => 'Compartir el pla';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: de $from a $to, uns $cost EUR';
+  }
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -2062,6 +2070,14 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
   @override
   String get generationDaily =>
       'Per a tot el dia. No es publiquen dades per hora.';
+
+  @override
+  String get sharePlan => 'Compartir el pla';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: de $from a $to, uns $cost EUR';
+  }
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -3095,4 +3111,12 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
   @override
   String get generationDaily =>
       'Per a tot el dia. No es publiquen dades per hora.';
+
+  @override
+  String get sharePlan => 'Compartir el pla';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: de $from a $to, uns $cost EUR';
+  }
 }

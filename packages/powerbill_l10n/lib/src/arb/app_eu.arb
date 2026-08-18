@@ -567,5 +567,7 @@
   "generationTitle": "Sarea gaur",
   "generationRenewable": "{share} berriztagarria",
   "generationCarbon": "{grams} kWh bakoitzeko",
-  "generationDaily": "Egun osorako. Ez da ordukako daturik argitaratzen."
+  "generationDaily": "Egun osorako. Ez da ordukako daturik argitaratzen.",
+  "sharePlan": "Partekatu plana",
+  "sharePlanBody": "{appliance}: {from}etatik {to}etara, {cost} EUR inguru"
 }

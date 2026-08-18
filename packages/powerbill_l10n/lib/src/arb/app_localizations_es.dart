@@ -1037,6 +1037,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get generationDaily =>
       'Para todo el día. No se publican datos por hora.';
+
+  @override
+  String get sharePlan => 'Compartir el plan';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: de $from a $to, unos $cost EUR';
+  }
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -2072,6 +2080,14 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   @override
   String get generationDaily =>
       'Para todo el día. No se publican datos por hora.';
+
+  @override
+  String get sharePlan => 'Compartir el plan';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: de $from a $to, unos $cost EUR';
+  }
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -3107,4 +3123,12 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
   @override
   String get generationDaily =>
       'Para todo el día. No se publican datos por hora.';
+
+  @override
+  String get sharePlan => 'Compartir el plan';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: de $from a $to, unos $cost EUR';
+  }
 }

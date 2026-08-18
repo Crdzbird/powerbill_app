@@ -1034,6 +1034,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get generationDaily =>
       'Für den ganzen Tag. Stundenwerte werden nicht veröffentlicht.';
+
+  @override
+  String get sharePlan => 'Plan teilen';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: $from bis $to, etwa $cost EUR';
+  }
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -2066,4 +2074,12 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
   @override
   String get generationDaily =>
       'Für den ganzen Tag. Stundenwerte werden nicht veröffentlicht.';
+
+  @override
+  String get sharePlan => 'Plan teilen';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: $from bis $to, etwa $cost EUR';
+  }
 }

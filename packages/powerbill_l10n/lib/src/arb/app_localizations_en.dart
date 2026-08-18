@@ -1031,6 +1031,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get generationDaily =>
       'For the whole day. Hourly figures are not published.';
+
+  @override
+  String get sharePlan => 'Share the plan';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: $from to $to, about $cost EUR';
+  }
 }
 
 /// The translations for English (`en_EN`).
@@ -2060,6 +2068,14 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
   @override
   String get generationDaily =>
       'For the whole day. Hourly figures are not published.';
+
+  @override
+  String get sharePlan => 'Share the plan';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: $from to $to, about $cost EUR';
+  }
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -3089,4 +3105,12 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   @override
   String get generationDaily =>
       'For the whole day. Hourly figures are not published.';
+
+  @override
+  String get sharePlan => 'Share the plan';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: $from to $to, about $cost EUR';
+  }
 }

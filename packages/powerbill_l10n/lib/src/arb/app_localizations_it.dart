@@ -1038,6 +1038,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get generationDaily =>
       'Per l\'intera giornata. I dati orari non vengono pubblicati.';
+
+  @override
+  String get sharePlan => 'Condividi il piano';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: dalle $from alle $to, circa $cost EUR';
+  }
 }
 
 /// The translations for Italian, as used in Italy (`it_IT`).
@@ -2074,4 +2082,12 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
   @override
   String get generationDaily =>
       'Per l\'intera giornata. I dati orari non vengono pubblicati.';
+
+  @override
+  String get sharePlan => 'Condividi il piano';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: dalle $from alle $to, circa $cost EUR';
+  }
 }

@@ -1032,6 +1032,14 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get generationDaily => 'För hela dagen. Timvärden publiceras inte.';
+
+  @override
+  String get sharePlan => 'Dela planen';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: $from till $to, cirka $cost EUR';
+  }
 }
 
 /// The translations for Swedish, as used in Sweden (`sv_SE`).
@@ -2062,4 +2070,12 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String get generationDaily => 'För hela dagen. Timvärden publiceras inte.';
+
+  @override
+  String get sharePlan => 'Dela planen';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: $from till $to, cirka $cost EUR';
+  }
 }

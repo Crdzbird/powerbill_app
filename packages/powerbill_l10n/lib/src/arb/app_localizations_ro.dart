@@ -1033,6 +1033,14 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get generationDaily =>
       'Pentru toată ziua. Datele orare nu sunt publicate.';
+
+  @override
+  String get sharePlan => 'Distribuie planul';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: de la $from la $to, circa $cost EUR';
+  }
 }
 
 /// The translations for Romanian Moldavian Moldovan, as used in Romania (`ro_RO`).
@@ -2064,4 +2072,12 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
   @override
   String get generationDaily =>
       'Pentru toată ziua. Datele orare nu sunt publicate.';
+
+  @override
+  String get sharePlan => 'Distribuie planul';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance: de la $from la $to, circa $cost EUR';
+  }
 }

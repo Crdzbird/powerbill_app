@@ -1034,6 +1034,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get generationDaily =>
       'Pour la journée entière. Les valeurs horaires ne sont pas publiées.';
+
+  @override
+  String get sharePlan => 'Partager le plan';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance : de $from à $to, environ $cost EUR';
+  }
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -2066,4 +2074,12 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   @override
   String get generationDaily =>
       'Pour la journée entière. Les valeurs horaires ne sont pas publiées.';
+
+  @override
+  String get sharePlan => 'Partager le plan';
+
+  @override
+  String sharePlanBody(String appliance, String from, String to, String cost) {
+    return '$appliance : de $from à $to, environ $cost EUR';
+  }
 }

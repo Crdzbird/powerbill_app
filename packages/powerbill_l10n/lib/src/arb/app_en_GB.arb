@@ -567,5 +567,7 @@
   "generationTitle": "Today's grid",
   "generationRenewable": "{share} renewable",
   "generationCarbon": "{grams} per kWh",
-  "generationDaily": "For the whole day. Hourly figures are not published."
+  "generationDaily": "For the whole day. Hourly figures are not published.",
+  "sharePlan": "Share the plan",
+  "sharePlanBody": "{appliance}: {from} to {to}, about {cost} EUR"
 }

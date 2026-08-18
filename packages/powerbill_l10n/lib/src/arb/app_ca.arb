@@ -567,5 +567,7 @@
   "generationTitle": "La xarxa avui",
   "generationRenewable": "{share} renovable",
   "generationCarbon": "{grams} per kWh",
-  "generationDaily": "Per a tot el dia. No es publiquen dades per hora."
+  "generationDaily": "Per a tot el dia. No es publiquen dades per hora.",
+  "sharePlan": "Compartir el pla",
+  "sharePlanBody": "{appliance}: de {from} a {to}, uns {cost} EUR"
 }

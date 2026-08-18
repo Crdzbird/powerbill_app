@@ -38,6 +38,7 @@ extension PublishDayExtension on WidgetPublisher {
     String day,
     List<PowerbillEntity> powerbills, {
     required AppLocalizations l10n,
+    List<PowerbillEntity> tomorrow = const [],
   }) async {
     try {
       await publish(
@@ -58,6 +59,11 @@ extension PublishDayExtension on WidgetPublisher {
           emptyLabel: l10n.widgetNoData,
           // Read by the Siri answer, not by the widget.
           cheapestLabel: l10n.widgetCheapestToday,
+          // Carried so the widget can be flipped to tomorrow without waking
+          // the app. Empty until the day-ahead prices are published, which in
+          // Spain is around 20:15.
+          tomorrow: tomorrow.asWidgetIntervals,
+          tomorrowDay: day.nextDay,
           // So the iOS extension can fetch the next day itself.
           baseUrl: DartEnvs().baseUrl,
         ),
@@ -66,4 +72,28 @@ extension PublishDayExtension on WidgetPublisher {
       return;
     }
   }
+}
+
+/// Publishes [day] with tomorrow beside it, when tomorrow is banked.
+///
+/// Tomorrow is read from the cache, never fetched: if it is not there yet
+/// there is nothing to offer, and the evening fetch that lands it publishes
+/// again a moment later.
+///
+/// Takes the nullable pieces itself: the dashboard has a publisher only where
+/// there is a launcher, and localisations only once it has been built.
+Future<void> publishDayWithTomorrow(
+  WidgetPublisher? publisher,
+  String day,
+  List<PowerbillEntity> powerbills, {
+  required AppLocalizations? l10n,
+  required PowerbillRepository repository,
+}) async {
+  if (publisher == null || l10n == null) return;
+  await publisher.publishDay(
+    day,
+    powerbills,
+    l10n: l10n,
+    tomorrow: await repository.getPowerbillByDate(day.nextDay),
+  );
 }

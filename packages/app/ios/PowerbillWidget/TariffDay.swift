@@ -12,9 +12,43 @@ enum PowerbillContainer {
     /// Must match `HomeWidgetPublisher.payloadKey`.
     static let payloadKey = "powerbill_tariff_day"
 
+    /// Which day the widget is showing.
+    ///
+    /// Kept beside the payload rather than inside it, because it belongs to
+    /// the reader rather than to the data: the app republishes the day several
+    /// times a session and must not keep flipping the widget back.
+    static let showingTomorrowKey = "powerbill_widget_tomorrow"
+
     /// The stored day, or nil when nothing has been published yet.
     static func today() -> TariffDay? {
         TariffDay.load(appGroupId: appGroupId, key: payloadKey)
+    }
+
+    /// The day the widget should draw: tomorrow when it was asked for and
+    /// there is one, today otherwise.
+    ///
+    /// Falls back on its own. A request for tomorrow survives in the container
+    /// past midnight, when yesterday's tomorrow has become today and the
+    /// payload no longer carries a second day; without this the widget would
+    /// go blank until somebody pressed the button again.
+    static func showing() -> TariffDay? {
+        guard let stored = today() else { return nil }
+        guard wantsTomorrow, let tomorrow = stored.showingTomorrow() else {
+            return stored
+        }
+        return tomorrow
+    }
+
+    /// Whether tomorrow was asked for.
+    static var wantsTomorrow: Bool {
+        UserDefaults(suiteName: appGroupId)?.bool(forKey: showingTomorrowKey)
+            ?? false
+    }
+
+    /// Records which day to draw.
+    static func setWantsTomorrow(_ wanted: Bool) {
+        UserDefaults(suiteName: appGroupId)?
+            .set(wanted, forKey: showingTomorrowKey)
     }
 }
 
@@ -39,6 +73,37 @@ struct TariffDay: Codable {
     /// Where to fetch a new day from. Published by the app, which is the only
     /// side that knows which backend this build talks to.
     let api: String?
+
+    /// Tomorrow, once the day-ahead prices are published, and the day it is.
+    ///
+    /// Absent on a payload written before this existed, which is why both
+    /// decode to nil rather than failing the whole thing.
+    let tomorrow: [Slot]?
+    let tomorrowDay: String?
+
+    /// Whether there is a second day to offer.
+    var hasTomorrow: Bool { !(tomorrow ?? []).isEmpty }
+
+    /// This day again, with tomorrow's slots in front, or nil when there is no
+    /// tomorrow to show.
+    ///
+    /// The words and the origin are kept: they belong to the payload, not to
+    /// either day inside it.
+    func showingTomorrow() -> TariffDay? {
+        guard let slots = tomorrow, !slots.isEmpty else { return nil }
+        return TariffDay(
+            day: tomorrowDay ?? day,
+            unit: unit,
+            slots: slots,
+            at: at,
+            labels: labels,
+            empty: empty,
+            cheapest: cheapest,
+            api: api,
+            tomorrow: nil,
+            tomorrowDay: nil
+        )
+    }
 
     struct Slot: Codable {
         /// Start and end as milliseconds since epoch, UTC.

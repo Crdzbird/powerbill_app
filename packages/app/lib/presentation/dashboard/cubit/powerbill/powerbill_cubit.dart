@@ -22,18 +22,17 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
 
   final PowerbillRepository _powerbillRepository;
 
-  /// Publishes the day to the home-screen widgets, or null where there are
-  /// none to publish to — the tests, and any surface without a launcher.
+  /// Publishes to the home-screen widgets, or null where there are none: the
+  /// tests, and any surface without a launcher.
   final WidgetPublisher? _widgetPublisher;
 
   /// The strings the widget shows, which it cannot look up for itself.
   /// Captured when the dashboard is created, so a language change reaches the
-  /// widget the next time the dashboard opens. Only the band words lag; the
-  /// prices are right either way.
+  /// widget the next time it opens. Only the band words lag.
   final AppLocalizations? _localizations;
 
   /// Reads the current instant. Injectable so a test can decide which hour it
-  /// is instead of depending on when it happens to run.
+  /// is rather than depend on when it runs.
   final DateTime Function() _now;
 
   List<PowerbillEntity> get _powerbills => switch (state) {
@@ -45,9 +44,9 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
   ///
   /// Matches on absolute instants (`startsAt <= now < endsAt`) rather than by
   /// comparing `.hour`. The old hour-index match broke three ways: it could
-  /// not represent the 15-minute wholesale series, it misfired on Spain's
-  /// 23- and 25-hour DST days, and it compared device-local hours against
-  /// timestamps that were not in the device's zone.
+  /// not represent the 15-minute wholesale series, it misfired on Spain's 23-
+  /// and 25-hour DST days, and it compared device-local hours against
+  /// timestamps not in the device's zone.
   Future<void> checkCurrentTariff(DateTime current) async {
     final loaded = state;
     if (loaded is! PowerbillLoaded) return;
@@ -70,8 +69,7 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
   Future<List<String>> availableDays() =>
       _powerbillRepository.getAvailableDays();
 
-  /// Loads a day, going to the network only when the cache has nothing for
-  /// it.
+  /// Loads a day, going to the network only when the cache has nothing.
   ///
   /// The dashboard calls this once, when it is first built. After that:
   ///
@@ -82,8 +80,8 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
   ///   database. The date rolling over is not by itself a reason to fetch;
   ///   only the absence of data for that day is.
   ///
-  /// So the app issues at most one request per day it has never seen, and none
-  /// at all once stored. [refresh] is the exception, for pull-to-refresh.
+  /// So the app issues at most one request per day it has never seen, and
+  /// none once stored. [refresh] is the exception, for pull-to-refresh.
   @awaitNotRequired
   Future<void> fetchPowerbills({
     String? localDate,
@@ -126,12 +124,15 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
     await _publish(day, powerbills);
   }
 
-  /// Hands the day to the home-screen widgets.
-  Future<void> _publish(String day, List<PowerbillEntity> powerbills) async {
-    final l10n = _localizations;
-    if (l10n == null) return;
-    await _widgetPublisher?.publishDay(day, powerbills, l10n: l10n);
-  }
+  /// Hands the day to the home-screen widgets, and tomorrow with it.
+  Future<void> _publish(String day, List<PowerbillEntity> rows) =>
+      publishDayWithTomorrow(
+        _widgetPublisher,
+        day,
+        rows,
+        l10n: _localizations,
+        repository: _powerbillRepository,
+      );
 
   /// Whether [day] is already on screen with data.
   ///
@@ -148,9 +149,8 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
   Future<PowerbillEntity?> localCheapestPowerbillToday() =>
       _powerbillRepository.getCheapestPowerbillToday();
 
-  /// Loads one day from the cache only, never the network.
-  ///
-  /// Omitting [localDate] uses the current tariff day.
+  /// Loads one day from the cache only, never the network. Omitting
+  /// [localDate] uses the current tariff day.
   @awaitNotRequired
   Future<void> localPowerbills([String? localDate]) async {
     emit(PowerbillLoading());

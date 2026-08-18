@@ -24,7 +24,11 @@ struct PriceEntryView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
             VStack(alignment: .leading, spacing: 0) {
-                header
+                HStack(spacing: 4) {
+                    header
+                    Spacer(minLength: 2)
+                    DayToggleButton(entry: entry)
+                }
                 Spacer(minLength: 4)
                 price
                 Spacer(minLength: 6)

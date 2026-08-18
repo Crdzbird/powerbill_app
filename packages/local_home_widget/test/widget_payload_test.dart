@@ -228,4 +228,73 @@ void main() {
       expect(parseWidgetPayload(null), isNull);
     });
   });
+
+  group('the day ahead', () {
+    test('is absent until the prices are published', () {
+      final payload = build(['0.10']);
+
+      expect(payload.hasTomorrow, isFalse);
+      expect(payload.tomorrowDay, isEmpty);
+    });
+
+    test('travels beside today, banded against its own day', () {
+      // Today is flat and cheap; tomorrow is flat and dear. Banded together
+      // every hour of tomorrow would be "top" and every hour of today
+      // "cheap", which is a comparison nobody made.
+      final payload = WidgetPayloadBuilder.build(
+        day: '2026-08-02',
+        unit: '€/kWh',
+        intervals: day(['0.10', '0.10']),
+        tomorrow: day(['0.40', '0.40']),
+        tomorrowDay: '2026-08-03',
+        updatedAt: DateTime.utc(2026, 8, 1, 22),
+      );
+
+      expect(payload.hasTomorrow, isTrue);
+      expect(payload.tomorrowDay, '2026-08-03');
+      expect(
+        payload.tomorrow.map((s) => s.band).toSet(),
+        payload.slots.map((s) => s.band).toSet(),
+      );
+    });
+
+    test('names no day when there are no prices for it', () {
+      final payload = WidgetPayloadBuilder.build(
+        day: '2026-08-02',
+        unit: '€/kWh',
+        intervals: day(['0.10']),
+        tomorrowDay: '2026-08-03',
+        updatedAt: DateTime.utc(2026, 8, 1, 22),
+      );
+
+      // A date with nothing under it would put a button on the widget that
+      // turns to an empty page.
+      expect(payload.tomorrowDay, isEmpty);
+      expect(payload.hasTomorrow, isFalse);
+    });
+
+    test('survives storage', () {
+      final restored = parseWidgetPayload(
+        WidgetPayloadBuilder.build(
+          day: '2026-08-02',
+          unit: '€/kWh',
+          intervals: day(['0.10']),
+          tomorrow: day(['0.40']),
+          tomorrowDay: '2026-08-03',
+          updatedAt: DateTime.utc(2026, 8, 1, 22),
+        ).encode(),
+      )!;
+
+      expect(restored.tomorrow.single.amount, '0.40');
+      expect(restored.tomorrowDay, '2026-08-03');
+    });
+
+    test('a payload written before it reads as having none', () {
+      final restored = parseWidgetPayload(
+        '{"day":"2026-08-02","unit":"","slots":[],"at":0}',
+      )!;
+
+      expect(restored.hasTomorrow, isFalse);
+    });
+  });
 }

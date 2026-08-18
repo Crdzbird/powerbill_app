@@ -24,6 +24,8 @@
 		8BC401FD5E3B324C09053E6A /* PowerbillWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FFD7FD2D841415BC9B9ECDF7 /* PowerbillWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		8BD4BF303089348D6E5233F6 /* DayChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DE0811984C019F060E70D3C /* DayChart.swift */; };
 		90B6C80212BBBD25832017E8 /* PowerbillIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2294A8DFB00DA84E87BEC13 /* PowerbillIntents.swift */; };
+		281D7B9EA295D335FACC283B /* DayToggleButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32475FF204E9B3312C2536EE /* DayToggleButton.swift */; };
+		66663AFFAB1828A49259CBA6 /* ToggleDayIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53FD113800B1F6120034808F /* ToggleDayIntent.swift */; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
@@ -137,6 +139,8 @@
 		CB833312363AFB63BBE1D5BF /* Pods-Runner.debug-staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug-staging.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug-staging.xcconfig"; sourceTree = "<group>"; };
 		CBE13C679863857A2C2EA24F /* Pods-RunnerTests.profile-staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile-staging.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile-staging.xcconfig"; sourceTree = "<group>"; };
 		D2294A8DFB00DA84E87BEC13 /* PowerbillIntents.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillIntents.swift; sourceTree = "<group>"; };
+		32475FF204E9B3312C2536EE /* DayToggleButton.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DayToggleButton.swift; sourceTree = "<group>"; };
+		53FD113800B1F6120034808F /* ToggleDayIntent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ToggleDayIntent.swift; sourceTree = "<group>"; };
 		E787F37A12C68243D8089AD4 /* Pods-Runner.debug-development.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug-development.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug-development.xcconfig"; sourceTree = "<group>"; };
 		F2F07D75AAFE9C7F6687DBC2 /* Pods-Runner.release-staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release-staging.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release-staging.xcconfig"; sourceTree = "<group>"; };
 		F6454B0605B413790DF61030 /* Pods_Runner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -241,6 +245,8 @@
 				6C4B7E1DC38F412DAAF8A448 /* DayBanding.swift */,
 				294BBEB94B9B467C0AF79F1E /* TariffDayFetcher.swift */,
 				D2294A8DFB00DA84E87BEC13 /* PowerbillIntents.swift */,
+				32475FF204E9B3312C2536EE /* DayToggleButton.swift */,
+				53FD113800B1F6120034808F /* ToggleDayIntent.swift */,
 				4863A440CD72C03D2A4114CF /* CheapestWindowActivity.swift */,
 				99C2670BE91017E08AFD21C4 /* CheapestWindowAttributes.swift */,
 			);
@@ -659,6 +665,8 @@
 				36CB1D0466E23B32EA62F484 /* DayBanding.swift in Sources */,
 				847EF02092CF2F053C7689C8 /* TariffDayFetcher.swift in Sources */,
 				90B6C80212BBBD25832017E8 /* PowerbillIntents.swift in Sources */,
+				281D7B9EA295D335FACC283B /* DayToggleButton.swift in Sources */,
+				66663AFFAB1828A49259CBA6 /* ToggleDayIntent.swift in Sources */,
 				C6576DAE2955FA67F7B2CBBD /* CheapestWindowActivity.swift in Sources */,
 				9BC98571FF9D1E35AF3C4901 /* CheapestWindowAttributes.swift in Sources */,
 			);

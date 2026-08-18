@@ -21,6 +21,8 @@ extension WidgetPayloadCodec on WidgetPayload {
     'labels': bandLabels,
     'empty': emptyLabel,
     'cheapest': cheapestLabel,
+    'tomorrow': [for (final slot in tomorrow) slot.toJson()],
+    'tomorrow_day': tomorrowDay,
     'api': baseUrl,
   };
 }
@@ -40,6 +42,11 @@ WidgetPayload? parseWidgetPayload(String? stored) {
       updatedAt: decoded['at'] as int,
       emptyLabel: decoded['empty'] as String? ?? '',
       cheapestLabel: decoded['cheapest'] as String? ?? '',
+      tomorrowDay: decoded['tomorrow_day'] as String? ?? '',
+      tomorrow: [
+        for (final slot in (decoded['tomorrow'] as List<dynamic>? ?? []))
+          WidgetSlot.fromJson(slot as Map<String, dynamic>),
+      ],
       baseUrl: decoded['api'] as String? ?? '',
       bandLabels: {
         for (final entry in (decoded['labels'] as Map? ?? {}).entries)

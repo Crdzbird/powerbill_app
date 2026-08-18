@@ -16,6 +16,13 @@ struct PriceEntry: TimelineEntry {
     let currentIndex: Int?
     let emptyLabel: String
     let isEmpty: Bool
+    /// Whether a second day exists to flip to, and whether it is the one being
+    /// shown. Both come from the payload rather than from a clock: the button
+    /// must not offer a day that was never published.
+    var hasTomorrow: Bool = false
+    var showingTomorrow: Bool = false
+    /// The day being drawn, e.g. "2026-08-19", for the button's label.
+    var dayLabel: String = ""
 
     static func empty(at date: Date, saying message: String) -> PriceEntry {
         PriceEntry(
@@ -80,6 +87,14 @@ struct PriceProvider: TimelineProvider {
     /// wake Dart in a background isolate and reuse the real client; iOS
     /// cannot, so it does the one GET it needs and nothing more.
     private func currentDay(at now: Date) async -> TariffDay? {
+        // Tomorrow when it was asked for, and only while there is one. It is
+        // never fetched or refreshed: a day that has not started cannot run
+        // out, and the app publishes it again whenever it changes.
+        if PowerbillContainer.wantsTomorrow,
+           let tomorrow = PowerbillContainer.today()?.showingTomorrow() {
+            return tomorrow
+        }
+
         let stored = PowerbillContainer.today()
 
         // Still covering now: nothing to do, and no budget to spend.
@@ -102,7 +117,14 @@ struct PriceProvider: TimelineProvider {
     private func entries(from now: Date, in day: TariffDay?) -> [PriceEntry] {
         guard let day else { return [.empty(at: now, saying: "")] }
 
-        let upcoming = day.slots.indices.filter { day.slots[$0].endsAt > now }
+        let showing = PowerbillContainer.wantsTomorrow
+        let hasTomorrow = PowerbillContainer.today()?.hasTomorrow ?? false
+
+        // Tomorrow is drawn whole. Every hour of it is still ahead, and
+        // dropping the ones before this moment would leave it half a day.
+        let upcoming = showing
+            ? Array(day.slots.indices)
+            : day.slots.indices.filter { day.slots[$0].endsAt > now }
         guard !upcoming.isEmpty else {
             return [.empty(at: now, saying: day.empty)]
         }
@@ -120,7 +142,10 @@ struct PriceProvider: TimelineProvider {
                 slots: day.slots,
                 currentIndex: index,
                 emptyLabel: day.empty,
-                isEmpty: false
+                isEmpty: false,
+                hasTomorrow: hasTomorrow,
+                showingTomorrow: showing,
+                dayLabel: day.day
             )
         }
     }

@@ -118,7 +118,11 @@ enum TariffDayFetcher {
             labels: previous.labels,
             empty: previous.empty,
             cheapest: previous.cheapest,
-            api: previous.api
+            api: previous.api,
+            // A fetched day replaces today only. Whatever tomorrow the app
+            // last published is left alone rather than guessed at.
+            tomorrow: previous.tomorrow,
+            tomorrowDay: previous.tomorrowDay
         )
     }
 }

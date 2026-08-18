@@ -16,6 +16,8 @@ class WidgetPayload {
     required this.bandLabels,
     required this.emptyLabel,
     this.cheapestLabel = '',
+    this.tomorrow = const [],
+    this.tomorrowDay = '',
     this.baseUrl = '',
   });
 
@@ -55,6 +57,19 @@ class WidgetPayload {
   /// always talks to the same backend the app does, including a LAN address
   /// during development, without the URL being written down twice.
   final String baseUrl;
+
+  /// Tomorrow's intervals, empty until the day-ahead prices are published.
+  ///
+  /// Carried so the widget can be flipped to tomorrow without waking the app.
+  /// Spanish prices arrive around 20:15, and the evening is exactly when the
+  /// useful answer is "03:00 tonight" rather than anything left of today.
+  final List<WidgetSlot> tomorrow;
+
+  /// The day [tomorrow] belongs to, empty when there is none.
+  final String tomorrowDay;
+
+  /// Whether there is a second day to offer.
+  bool get hasTomorrow => tomorrow.isNotEmpty;
 
   /// The slot covering [instant], or null when the day does not reach it.
   WidgetSlot? slotAt(int instant) {

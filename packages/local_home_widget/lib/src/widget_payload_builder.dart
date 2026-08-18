@@ -34,14 +34,10 @@ abstract final class WidgetPayloadBuilder {
     Map<String, String> bandLabels = const {},
     String emptyLabel = '',
     String cheapestLabel = '',
+    List<IntervalInput> tomorrow = const [],
+    String tomorrowDay = '',
     String baseUrl = '',
   }) {
-    final ordered = [...intervals]
-      ..sort((a, b) => a.startsAt.compareTo(b.startsAt));
-    // Doubles from here on, and only to pick a bucket and a bar height. The
-    // amount the widget shows is still the exact string.
-    final range = ordered.isEmpty ? null : DayRange.of(ordered);
-
     return WidgetPayload(
       tariffDay: day,
       unit: unit,
@@ -49,23 +45,36 @@ abstract final class WidgetPayloadBuilder {
       bandLabels: bandLabels,
       emptyLabel: emptyLabel,
       cheapestLabel: cheapestLabel,
+      tomorrowDay: tomorrow.isEmpty ? '' : tomorrowDay,
+      // Banded against its own day, never against today's spread. A price is
+      // only cheap relative to the day it sits in, and tomorrow's range is
+      // routinely a different shape from today's.
+      tomorrow: _slots(tomorrow),
       baseUrl: baseUrl,
-      slots: [
-        for (final interval in ordered)
-          WidgetSlot(
-            // toUtc() changes the representation, never the instant, and
-            // guarantees the stored number means what the widget assumes.
-            startsAt: interval.startsAt.toUtc().millisecondsSinceEpoch,
-            endsAt: interval.endsAt.toUtc().millisecondsSinceEpoch,
-            label: interval.label,
-            amount: interval.amount,
-            band:
-                range?.bandFor(interval.value.toDouble()) ?? PriceBand.average,
-            heightPercent:
-                range?.heightFor(interval.value.toDouble()) ??
-                DayRange.minimumBar,
-          ),
-      ],
+      slots: _slots(intervals),
     );
+  }
+
+  /// One day of intervals, banded against itself.
+  static List<WidgetSlot> _slots(List<IntervalInput> intervals) {
+    final ordered = [...intervals]
+      ..sort((a, b) => a.startsAt.compareTo(b.startsAt));
+    final range = ordered.isEmpty ? null : DayRange.of(ordered);
+
+    return [
+      for (final interval in ordered)
+        WidgetSlot(
+          // toUtc() changes the representation, never the instant, and
+          // guarantees the stored number means what the widget assumes.
+          startsAt: interval.startsAt.toUtc().millisecondsSinceEpoch,
+          endsAt: interval.endsAt.toUtc().millisecondsSinceEpoch,
+          label: interval.label,
+          amount: interval.amount,
+          band: range?.bandFor(interval.value.toDouble()) ?? PriceBand.average,
+          heightPercent:
+              range?.heightFor(interval.value.toDouble()) ??
+              DayRange.minimumBar,
+        ),
+    ];
   }
 }

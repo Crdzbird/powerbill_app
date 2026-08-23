@@ -47,34 +47,43 @@ class _Body extends StatelessWidget {
     final plan = state.plan;
 
     return AdaptiveScrollView(
+      maxContentWidth: SplitBody.capFor(context),
       slivers: [
         SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-            child: Text(
-              context.l10n.chargeSubtitle,
-              style: context.textTheme.bodyMedium?.copyWith(
-                color: context.colorScheme.onSurfaceVariant,
+          // The form and the plan it produces, side by side where there is
+          // room. This is the screen that gains most from it: every field
+          // changes the answer, and on one column the answer is under the
+          // keyboard while it is being typed.
+          child: SplitBody(
+            primary: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                child: Text(
+                  context.l10n.chargeSubtitle,
+                  style: context.textTheme.bodyMedium?.copyWith(
+                    color: context.colorScheme.onSurfaceVariant,
+                  ),
+                ),
               ),
-            ),
+              ChargeInputs(state: state),
+            ],
+            secondary: [
+              if (state.intervals.isEmpty)
+                SystemState.empty(
+                  icon: Icons.cloud_off,
+                  message: context.l10n.noPricesYet,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 40,
+                  ),
+                )
+              else ...[
+                ChargeSummary(plan: plan),
+                ChargePlanList(plan: plan),
+              ],
+            ],
           ),
         ),
-        SliverToBoxAdapter(child: ChargeInputs(state: state)),
-        if (state.intervals.isEmpty)
-          SliverToBoxAdapter(
-            child: SystemState.empty(
-              icon: Icons.cloud_off,
-              message: context.l10n.noPricesYet,
-              padding: const EdgeInsets.symmetric(
-                horizontal: 24,
-                vertical: 40,
-              ),
-            ),
-          )
-        else ...[
-          SliverToBoxAdapter(child: ChargeSummary(plan: plan)),
-          SliverToBoxAdapter(child: ChargePlanList(plan: plan)),
-        ],
         const SliverToBoxAdapter(child: SizedBox(height: 24)),
       ],
     );

@@ -46,6 +46,10 @@ class ChargePlanList extends StatelessWidget {
                       slot.interval.value.asPrice,
                       TextAmountNoTax.defaultUnit,
                     ),
+              // Two lines, for the same reason as the alternatives on Best
+              // hours: the estimate beside it takes its width first and the
+              // qualifier is what a single line drops.
+              maxLines: 2,
               style: context.textTheme.labelMedium,
             ),
             trailing: Text(

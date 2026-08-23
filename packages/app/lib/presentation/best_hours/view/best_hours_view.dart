@@ -52,57 +52,57 @@ class _LoadedBody extends StatelessWidget {
       onRefresh: () =>
           context.read<BestHoursCubit>().load(appliance: state.appliance),
       child: AdaptiveScrollView(
+        maxContentWidth: SplitBody.capFor(context),
         slivers: [
-          // The subtitle and the charge link both introduce the screen, so
-          // they travel together.
-          SliverToBoxAdapter(child: BestHoursIntro(appliance: state.appliance)),
           SliverToBoxAdapter(
-            child: ApplianceSelector(
-              selected: state.appliance,
-              onSelected: context.read<BestHoursCubit>().select,
-            ),
-          ),
-          const SliverToBoxAdapter(child: SizedBox(height: 16)),
-          if (best == null)
-            SliverToBoxAdapter(
-              child: _EmptyBody(hasIntervals: state.intervals.isNotEmpty),
-            )
-          else ...[
-            SliverToBoxAdapter(
-              child: BestWindowCard(
-                window: best,
-                appliance: state.appliance,
-                saving: state.saving,
-                showTomorrowBadge:
-                    state.spansTomorrow &&
-                    best.localDate != state.intervals.first.localDate,
-              ),
-            ),
-            if (state.alternatives.isNotEmpty) ...[
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
-                  child: Text(
-                    context.l10n.otherGoodSlots,
-                    style: context.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
+            // What to run and when on the left, the runners-up and last
+            // week's savings on the right. On one column the alternatives sit
+            // below the fold, which is a poor place for the answer to "not
+            // that one, what else".
+            child: SplitBody(
+              primary: [
+                // The subtitle and the charge link both introduce the screen,
+                // so they travel together.
+                BestHoursIntro(appliance: state.appliance),
+                ApplianceSelector(
+                  selected: state.appliance,
+                  onSelected: context.read<BestHoursCubit>().select,
+                ),
+                const SizedBox(height: 16),
+                if (best == null)
+                  _EmptyBody(hasIntervals: state.intervals.isNotEmpty)
+                else
+                  BestWindowCard(
+                    window: best,
+                    appliance: state.appliance,
+                    saving: state.saving,
+                    showTomorrowBadge:
+                        state.spansTomorrow &&
+                        best.localDate != state.intervals.first.localDate,
+                  ),
+              ],
+              secondary: [
+                if (best != null && state.alternatives.isNotEmpty) ...[
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
+                    child: Text(
+                      context.l10n.otherGoodSlots,
+                      style: context.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
-                ),
-              ),
-              SliverList.builder(
-                itemCount: state.alternatives.length,
-                itemBuilder: (listContext, index) => AlternativeTile(
-                  window: state.alternatives[index],
-                  appliance: state.appliance,
-                ),
-              ),
-            ],
-          ],
-          // Under the recommendation rather than above it: what a household
-          // did last week is worth knowing, but not before what to do today.
-          SliverToBoxAdapter(
-            child: SavingsSummary(today: state.localDate),
+                  for (final window in state.alternatives)
+                    AlternativeTile(
+                      window: window,
+                      appliance: state.appliance,
+                    ),
+                ],
+                // After the recommendation, never before: what a household
+                // did last week matters less than what to do today.
+                SavingsSummary(today: state.localDate),
+              ],
+            ),
           ),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
         ],

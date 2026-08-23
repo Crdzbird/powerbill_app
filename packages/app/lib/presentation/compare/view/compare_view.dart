@@ -45,51 +45,48 @@ class _LoadedBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final comparisons = state.comparisons;
-
     return RefreshIndicator.adaptive(
       onRefresh: () =>
           context.read<CompareCubit>().load(localDate: state.localDate),
       child: AdaptiveScrollView(
+        maxContentWidth: SplitBody.capFor(context),
         slivers: [
           SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-              child: Text(
-                context.l10n.compareSourcesSubtitle,
-                style: context.textTheme.bodyMedium?.copyWith(
-                  color: context.colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ),
-          ),
-          if (comparisons.isEmpty)
-            SliverToBoxAdapter(
-              child: _EmptyBody(message: context.l10n.noDataPublished),
-            )
-          else ...[
-            SliverList.builder(
-              itemCount: comparisons.length,
-              itemBuilder: (listContext, index) =>
-                  SourceCard(comparison: comparisons[index]),
-            ),
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-                child: Text(
-                  context.l10n.compareExplainer,
-                  style: context.textTheme.bodySmall?.copyWith(
-                    color: context.colorScheme.onSurfaceVariant,
+            // Sources on the left, the two cards about something else on the
+            // right. Not the sources side by side: each carries three prices
+            // across, and a third of a tablet cannot hold three of them.
+            child: SplitBody(
+              primary: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                  child: Text(
+                    context.l10n.compareSourcesSubtitle,
+                    style: context.textTheme.bodyMedium?.copyWith(
+                      color: context.colorScheme.onSurfaceVariant,
+                    ),
                   ),
                 ),
-              ),
+                if (state.comparisons.isEmpty)
+                  _EmptyBody(message: context.l10n.noDataPublished)
+                else ...[
+                  for (final comparison in state.comparisons)
+                    SourceCard(comparison: comparison),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                    child: Text(
+                      context.l10n.compareExplainer,
+                      style: context.textTheme.bodySmall?.copyWith(
+                        color: context.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+              // The day as a whole, then the reader's own tariff rather than
+              // Spain's.
+              secondary: const [GenerationCard(), TariffVerdictCard()],
             ),
-          ],
-          // Another fact about the day as a whole, next to the prices for it.
-          const SliverToBoxAdapter(child: GenerationCard()),
-          // Last, under everything everybody sees: this one is about the
-          // reader rather than about Spain.
-          const SliverToBoxAdapter(child: TariffVerdictCard()),
+          ),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
         ],
       ),

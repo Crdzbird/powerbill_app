@@ -38,4 +38,5 @@ export 'src/widgets/platform_sliver_appbar.dart';
 export 'src/widgets/platform_snack_bar.dart';
 export 'src/widgets/platform_text_button.dart';
 export 'src/widgets/platform_tile.dart';
+export 'src/widgets/split_body.dart';
 export 'src/widgets/system_state.dart';

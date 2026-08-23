@@ -131,9 +131,9 @@ time. No ads.
 
 THE ATTACHMENT
 
-review-walkthrough.mp4 is a four minute screen recording of the tour above, in
-that order, captured on a wiped device so the first run is included. It is a
-walkthrough for review, not an App Preview.
+review-walkthrough.mp4 is a screen recording of the tour above, just under
+four minutes, in that order, captured on a device erased first so the first
+run is part of it. It is a walkthrough for review, not an App Preview.
 
 It ends with the iOS notification permission alert on screen, on purpose. The
 recording is driven automatically and that alert belongs to the system rather

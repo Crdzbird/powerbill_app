@@ -190,14 +190,18 @@ PAGES = [
      "The price this hour, and whether that is cheap, average or dear for today."),
     ("02-best-hours.png", "The cheapest time to run it",
      "The best window for a washing machine, dishwasher or dryer, and what it saves."),
+    ("06-charge.png", "And the cheapest hours to charge in",
+     "A car does not need its hours in a row, so the planner does not ask for them."),
     ("04-day-trend.png", "Every hour of the day",
      "The whole day as a chart, with the full list underneath."),
     ("03-compare.png", "Tariff against the market",
      "The regulated tariff and the wholesale market, side by side."),
-    ("07-features.png", "Everything it does",
-     "No accounts, no sign-up. Fourteen languages, and built to be read by everyone."),
     ("05-history.png", "How today compares",
      "Past days at a glance, with the month's cheapest and priciest."),
+    ("08-alerts.png", "Told when it is worth doing",
+     "Six alerts, each worked out on the phone from that day's own prices."),
+    ("09-features.png", "Everything it does",
+     "No accounts, no sign-up. Thirteen languages, and built to be read by everyone."),
 ]
 
 

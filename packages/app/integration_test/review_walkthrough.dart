@@ -35,9 +35,13 @@ void main() {
     await app.main();
     await tour.settle();
 
-    // 0. The two questions a fresh install asks, answered rather than skipped:
+    // 0. The one question a fresh install asks, answered rather than skipped:
     // a reviewer should see that nothing is counted until someone says yes.
     // Absent on a second run against the same container, hence tapIfPresent.
+    //
+    // The haptic offer is still handled here even though a first run no longer
+    // makes it. It is put on the next launch instead, and this tour runs
+    // against whatever container it is given.
     await tour.hold(6);
     if (await tour.tapIfPresent('No thanks')) await tour.hold(4);
     if (await tour.tapIfPresent('Not now')) await tour.hold(2);

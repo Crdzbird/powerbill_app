@@ -61,16 +61,3 @@ struct WatchPriceView: View {
         }
     }
 }
-
-/// The band colours, matching the phone's.
-enum WatchBands {
-    static func colour(_ band: String) -> Color {
-        switch band {
-        case "cheap": return .green
-        case "average": return .yellow
-        case "above": return .orange
-        case "top": return .red
-        default: return .primary
-        }
-    }
-}

@@ -1,7 +1,6 @@
-import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
-import 'package:app/presentation/day_trend/widgets/trend_chart.dart';
+import 'package:app/presentation/day_trend/widgets/trend_chart_pane.dart';
+import 'package:app/presentation/day_trend/widgets/trend_columns.dart';
 import 'package:app/presentation/day_trend/widgets/trend_sheet.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
@@ -21,6 +20,15 @@ class DayTrendView extends StatelessWidget {
     if (date == null) return context.l10n.energyConsumptionForecast;
     return context.l10n.today(date);
   }
+
+  /// Whether the chart and the list both fit without one covering the other.
+  ///
+  /// Width and height, for the same reason the dashboard needs both: the width
+  /// class calls a landscape phone a tablet, and 390 points of height is not
+  /// enough for a chart beside a list of twenty-four rows. The sheet is the
+  /// better answer there and stays.
+  bool _hasRoomForBoth(BuildContext context) =>
+      context.breakpoint.usesNavigationRail && context.height >= 500;
 
   /// How tall the chart should be for the current orientation.
   ///
@@ -62,36 +70,23 @@ class DayTrendView extends StatelessWidget {
                   centerTitle: true,
                   stretch: true,
                 ),
-                SliverToBoxAdapter(
-                  // fl_chart emits no semantics of its own, so to a screen
-                  // reader the chart is a silent gap between the bar and the
-                  // list. Labelled as one image that points at the list
-                  // below, which carries the same numbers in a form that can
-                  // actually be read out hour by hour.
-                  child: Semantics(
-                    label: context.l10n.a11yChart,
-                    image: true,
-                    excludeSemantics: true,
-                    child: BlocBuilder<PowerbillCubit, PowerbillState>(
-                      builder: (bContext, state) {
-                        final height = _chartHeight(bContext);
-                        return switch (state) {
-                          PowerbillLoading() || PowerbillError() =>
-                            TrendChart.shimmer(height: height),
-                          PowerbillLoaded() => TrendChart(
-                            height: height,
-                            width: bContext.width,
-                            powerbills: state.powerbills,
-                          ),
-                        };
-                      },
-                    ),
+                if (_hasRoomForBoth(context))
+                  // `hasScrollBody` is left at its default true: the list in
+                  // the right column does its own scrolling, so this must not
+                  // be measured by the intrinsic height of a thing that has
+                  // none.
+                  const SliverFillRemaining(child: TrendColumns())
+                else
+                  SliverToBoxAdapter(
+                    child: TrendChartPane(height: _chartHeight(context)),
                   ),
-                ),
               ],
             ),
           ),
-          const TrendSheet(),
+          // The sheet is the phone's answer to one viewport and two things to
+          // put in it. Where both fit side by side there is nothing for it to
+          // do but cover half the chart.
+          if (!_hasRoomForBoth(context)) const TrendSheet(),
         ],
       ),
     );

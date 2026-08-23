@@ -39,19 +39,31 @@ class _AnalyticsConsentGateState extends State<AnalyticsConsentGate> {
     });
   }
 
-  /// Both questions, in order and never at once.
+  /// Both questions, one launch apart and never at once.
   ///
-  /// Awaited rather than fired together: two sheets racing for the same
-  /// Navigator on first launch means one lands on top of the other, and the
-  /// one underneath is answered by a tap meant for the one above.
+  /// Analytics has to be put before anything is collected, so it goes on the
+  /// first run and cannot wait. The haptic cue is an offer rather than a
+  /// question, and it keeps.
   ///
-  /// Analytics first because it is about consent and has to be put before
-  /// anything is collected; the haptic offer is an accessibility feature and
-  /// keeps.
+  /// It used to follow immediately, which put two sheets between a fresh
+  /// install and the price it was opened for. The second one asks about a
+  /// feature nobody has the context for yet, since they have not seen a price
+  /// band to feel. So it waits for a launch with nothing else to ask.
+  ///
+  /// Whether this is that launch is already recorded: the analytics question
+  /// having been put before means this is not the first run. Read before
+  /// asking, because asking is what writes it.
+  ///
+  /// Both still happen once each, and the cue is still reachable from
+  /// Settings by anyone who does not wait around for the offer.
   Future<void> _askOnce() async {
     final preferences = context.read<PreferencesDataSource>();
+    final firstRun =
+        !(preferences.read<bool>(PreferencesEnum.analyticsAsked.cachedName) ??
+            false);
+
     await askAboutAnalyticsOnce(context, preferences: preferences);
-    if (!mounted) return;
+    if (firstRun || !mounted) return;
     await offerHapticCueOnce(context, preferences: preferences);
   }
 

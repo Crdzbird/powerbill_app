@@ -104,10 +104,14 @@ be checked against the screen it names.
 
 FIRST LAUNCH
 
-Two sheets appear before the dashboard. Neither blocks the app. The first asks
-about analytics, which stay off until someone accepts. The second offers the
-haptic cue. The attached recording declines both, so what follows is the app in
-its default state.
+One sheet appears before the dashboard, and it does not block the app. It asks
+about analytics, which stay off until someone accepts. The attached recording
+declines, so what follows is the app in its default state.
+
+A second sheet offers the haptic cue described in point 9, and it is held back
+to the next launch on purpose: it is an offer rather than a question, and it
+means more once the reader has seen a price band to feel. The cue can also be
+switched on at any time from Settings > Appearance.
 
 THE LOCATION PURPOSE STRINGS
 

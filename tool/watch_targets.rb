@@ -1,5 +1,20 @@
 require 'xcodeproj'
 
+# Whether the phone app carries the watch app.
+#
+# Off by default, because the watch is still being built and nobody wants an
+# unfinished app in every ipa, or the extra minutes it adds to every build.
+# The targets are still created either way, so `make watch` compiles them and
+# Xcode still shows them; Runner simply does not depend on them.
+#
+# Without the dependency, `flutter build ios --simulator` also stops demanding
+# `-d <udid>`: that requirement exists only because a watch companion means
+# there is a pair to choose.
+#
+#   ruby tool/watch_targets.rb            targets only
+#   ruby tool/watch_targets.rb --embed    and put it in the phone app
+EMBED = ARGV.include?('--embed')
+
 PROJ = 'packages/app/ios/Runner.xcodeproj'
 APP_ID = 'ni.devotion.powerbill'
 WATCH_ID = "#{APP_ID}.watchkitapp"
@@ -24,7 +39,26 @@ def drop(project, name)
       phase.files.select { |f| f.file_ref == target.product_reference }.each(&:remove_from_project)
     end
   end
+  # Removing a target does not cascade to what hangs off it. Left behind, the
+  # configurations stay in the file: unreachable, invisible to the object
+  # graph, and still text. That matters here beyond tidiness, because Flutter
+  # decides whether this is a watch build by grepping project.pbxproj for
+  # `WKCompanionAppBundleIdentifier`, and an orphan carrying it keeps every
+  # build demanding `-d <udid>` long after the target that set it is gone.
+  target.build_configuration_list&.build_configurations&.each(&:remove_from_project)
+  target.build_configuration_list&.remove_from_project
+  target.build_phases.each(&:remove_from_project)
   target.remove_from_project
+end
+
+# Anything earlier runs stranded, before this file knew to cascade.
+def sweep_orphans(project)
+  referenced = project.objects.grep(Xcodeproj::Project::Object::XCConfigurationList)
+                      .flat_map { |list| list.build_configurations.map(&:uuid) }
+  project.objects
+         .grep(Xcodeproj::Project::Object::XCBuildConfiguration)
+         .reject { |config| referenced.include?(config.uuid) }
+         .each(&:remove_from_project)
 end
 
 def drop_phase(project, target_name, phase_name)
@@ -36,6 +70,7 @@ end
 # Rerunnable: start from a clean slate so a half-made target is not compounded.
 drop(project, 'PowerbillWatch')
 drop(project, 'PowerbillComplication')
+sweep_orphans(project)
 drop_phase(project, 'Runner', 'Embed Watch Content')
 group = project.main_group.children.find { |c| c.respond_to?(:name) && c.name == 'PowerbillWatch' }
 group&.remove_from_project
@@ -72,7 +107,6 @@ settings(watch, {
   'SUPPORTED_PLATFORMS' => 'watchos watchsimulator',
   'GENERATE_INFOPLIST_FILE' => 'YES',
   'INFOPLIST_KEY_WKApplication' => 'YES',
-  'INFOPLIST_KEY_WKCompanionAppBundleIdentifier' => APP_ID,
   'INFOPLIST_KEY_CFBundleDisplayName' => 'PowerBill',
   'CURRENT_PROJECT_VERSION' => '1',
   'MARKETING_VERSION' => '1.0',
@@ -147,12 +181,25 @@ embed_ext.symbol_dst_subfolder_spec = :plug_ins
 embed_ext.add_file_reference(complication.product_reference)
 watch.add_dependency(complication)
 
-# The watch app rides inside the phone app, under Watch/.
-embed_watch = runner.new_copy_files_build_phase('Embed Watch Content')
-embed_watch.dst_subfolder_spec = '16'
-embed_watch.dst_path = '$(CONTENTS_FOLDER_PATH)/Watch'
-embed_watch.add_file_reference(watch.product_reference)
-runner.add_dependency(watch)
+# Declared only when the app really does embed it, and not merely because the
+# target exists. This is also what decides whether Flutter treats every build
+# as a watch build: `containsWatchCompanion` greps project.pbxproj for the
+# literal string before it checks anything else, and a hit is what makes
+# `flutter build ios --simulator` demand `-d <udid>`.
+if EMBED
+  watch.build_configurations.each do |config|
+    config.build_settings['INFOPLIST_KEY_WKCompanionAppBundleIdentifier'] = APP_ID
+  end
+end
+
+# The watch app rides inside the phone app, under Watch/, when asked to.
+if EMBED
+  embed_watch = runner.new_copy_files_build_phase('Embed Watch Content')
+  embed_watch.dst_subfolder_spec = '16'
+  embed_watch.dst_path = '$(CONTENTS_FOLDER_PATH)/Watch'
+  embed_watch.add_file_reference(watch.product_reference)
+  runner.add_dependency(watch)
+end
 
 # Straight after Resources, which is where Xcode's own template puts it, and
 # not at the end where `new_copy_files_build_phase` appends. Appended, it runs
@@ -160,11 +207,14 @@ runner.add_dependency(watch)
 # into a bundle those phases have already claimed as an input is a dependency
 # cycle: the build fails with "CYCLE POINT" rather than with anything that
 # names the real problem.
-runner.build_phases.delete(embed_watch)
-resources = runner.build_phases.index do |ph|
-  ph.is_a?(Xcodeproj::Project::Object::PBXResourcesBuildPhase)
+if EMBED
+  runner.build_phases.delete(embed_watch)
+  resources = runner.build_phases.index do |ph|
+    ph.is_a?(Xcodeproj::Project::Object::PBXResourcesBuildPhase)
+  end
+  runner.build_phases.insert(resources + 1, embed_watch)
 end
-runner.build_phases.insert(resources + 1, embed_watch)
 
 project.save
 puts "targets now: #{project.targets.map(&:name).inspect}"
+puts(EMBED ? 'the phone app embeds the watch app' : 'the phone app does not embed the watch app')

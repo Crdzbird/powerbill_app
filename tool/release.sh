@@ -19,7 +19,8 @@
 #
 # There is no watch platform to ask for. The watch app is a companion, not a
 # separate submission, so it has no artefact of its own and ships inside the
-# ipa. `ios` builds it, and refuses to finish if it is missing.
+# ipa. It is left out while it is being built; when the project is set to
+# embed it, `ios` refuses to finish if the ipa does not actually contain it.
 set -euo pipefail
 
 VERSION="${1:?usage: tool/release.sh <version> [ios|android|all], e.g. 1.0.0+1}"
@@ -59,23 +60,30 @@ if [[ "$PLATFORM" != android ]]; then
   # submitted separately and has no ipa: it is embedded in this one, under
   # Payload/Runner.app/Watch, and it reaches a wrist only by riding along.
   #
-  # Which is exactly why this is checked rather than assumed. The watch target
-  # is embedded by a copy phase, and a copy phase that stops running fails
-  # silently: the ipa builds, uploads and installs, and the only symptom is
-  # that nobody's watch ever offers the app. Better to fail the release here.
+  # Whether it is embedded at all is a decision made in the project, not here.
+  # It is off while the watch app is being built, so an unfinished app is not
+  # in every ipa. `tool/watch_targets.rb --embed` turns it on.
   IPA="$(find "$ROOT/packages/app/build/ios/ipa" -name '*.ipa' -print -quit 2>/dev/null || true)"
   if [[ -z "$IPA" ]]; then
     echo "no ipa was produced" >&2
     exit 1
   fi
-  if unzip -l "$IPA" | grep -q 'Payload/Runner.app/Watch/.*\.app/'; then
-    echo "==> watch app is embedded"
-    unzip -l "$IPA" | grep -oE 'Payload/Runner.app/Watch/[^/]+\.app/PlugIns/[^/]+\.appex/' |
-      sort -u | sed 's/^/    /'
+
+  PBXPROJ="$ROOT/packages/app/ios/Runner.xcodeproj/project.pbxproj"
+  if grep -q 'Embed Watch Content' "$PBXPROJ"; then
+    # Configured to embed, so the ipa had better contain it. A copy phase that
+    # stops running fails silently: the ipa builds, uploads and installs, and
+    # the only symptom is that nobody's watch ever offers the app.
+    if unzip -l "$IPA" | grep -q 'Payload/Runner.app/Watch/.*\.app/'; then
+      echo "==> watch app is embedded"
+      unzip -l "$IPA" | grep -oE 'Payload/Runner.app/Watch/[^/]+\.app/PlugIns/[^/]+\.appex/' |
+        sort -u | sed 's/^/    /'
+    else
+      echo "the project embeds a watch app and the ipa has none" >&2
+      exit 1
+    fi
   else
-    echo "the ipa carries no watch app under Payload/Runner.app/Watch" >&2
-    echo "run tool/watch_targets.rb, then build again" >&2
-    exit 1
+    echo "==> no watch app in this build (tool/watch_targets.rb --embed adds it)"
   fi
 fi
 

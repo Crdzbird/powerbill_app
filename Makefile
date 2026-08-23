@@ -66,7 +66,7 @@ LCOV_INFO    := $(COVERAGE_DIR)/lcov.info
 EXCLUDED     := '*.g.dart' '*.drift.dart' '*.freezed.dart' '*app_localizations*'
 
 .DEFAULT_GOAL := help
-.PHONY: help analyze test coverage coverage-open version release release-ios release-android apk video watch watch-targets kotlin-check clean clean-coverage
+.PHONY: help analyze test coverage coverage-open version release release-ios release-android apk video watch watch-targets watch-embed kotlin-check clean clean-coverage
 
 help: ## Show this help
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -107,7 +107,7 @@ version: ## Show the version that will be built
 release: ## Build the app bundle and the IPA at $(VERSION)
 	tool/release.sh $(VERSION)
 
-release-ios: ## Build only the IPA at $(VERSION), watch app included
+release-ios: ## Build only the IPA at $(VERSION)
 	tool/release.sh $(VERSION) ios
 
 release-android: ## Build only the app bundle at $(VERSION)
@@ -116,12 +116,18 @@ release-android: ## Build only the app bundle at $(VERSION)
 # There is deliberately no `release-watch`.
 #
 # A companion watch app is not a separate submission and has no ipa. It is
-# embedded in the iOS one at Payload/Runner.app/Watch, and `release-ios` now
-# fails rather than finishes if it is not in there, because a copy phase that
-# stops running is otherwise silent: the ipa builds, uploads, installs, and the
-# only symptom is that nobody is ever offered the app on their wrist.
+# embedded in the iOS one at Payload/Runner.app/Watch.
 #
-# The two targets below are for working on it, not for shipping it.
+# It is not embedded by default, because it is still being built and an
+# unfinished app has no business in every ipa. `watch-embed` turns it on, and
+# from then on `release-ios` fails rather than finishes if the ipa does not
+# actually contain it: a copy phase that stops running is otherwise silent, and
+# the only symptom is that nobody is ever offered the app on their wrist.
+#
+# Leaving it out also keeps ordinary builds simple. Flutter treats any project
+# mentioning WKCompanionAppBundleIdentifier as a watch build and demands
+# `-d <udid>` for every simulator build; without the embed, that key is not in
+# the project and `flutter build ios --simulator` works as it always did.
 
 watch: ## Compile the watch app and its complication against the watch SDK
 	cd $(APP)/ios && xcodebuild -project Runner.xcodeproj \
@@ -131,8 +137,11 @@ watch: ## Compile the watch app and its complication against the watch SDK
 		-target PowerbillComplication -configuration Debug-development \
 		-sdk watchsimulator build
 
-watch-targets: ## Recreate the watch Xcode targets from scratch
+watch-targets: ## Recreate the watch targets, not embedded in the phone app
 	ruby tool/watch_targets.rb
+
+watch-embed: ## Recreate them and put the watch app inside the phone app
+	ruby tool/watch_targets.rb --embed
 
 apk: ## Build a sideloadable release APK at $(VERSION)
 	tool/apk.sh $(VERSION)

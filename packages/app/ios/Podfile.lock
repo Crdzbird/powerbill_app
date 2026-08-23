@@ -107,11 +107,11 @@ PODS:
     - nanopb/encode (= 3.30910.0)
   - nanopb/decode (3.30910.0)
   - nanopb/encode (3.30910.0)
-  - onesignal_flutter (5.6.7):
+  - onesignal_flutter (5.6.8):
     - Flutter
-    - OneSignalXCFramework/OneSignal (= 5.5.5)
-    - OneSignalXCFramework/OneSignalInAppMessages (= 5.5.5)
-  - OneSignalXCFramework/OneSignal (5.5.5):
+    - OneSignalXCFramework/OneSignal (= 5.5.6)
+    - OneSignalXCFramework/OneSignalInAppMessages (= 5.5.6)
+  - OneSignalXCFramework/OneSignal (5.5.6):
     - OneSignalXCFramework/OneSignalCore
     - OneSignalXCFramework/OneSignalExtension
     - OneSignalXCFramework/OneSignalLiveActivities
@@ -119,32 +119,32 @@ PODS:
     - OneSignalXCFramework/OneSignalOSCore
     - OneSignalXCFramework/OneSignalOutcomes
     - OneSignalXCFramework/OneSignalUser
-  - OneSignalXCFramework/OneSignalCore (5.5.5)
-  - OneSignalXCFramework/OneSignalExtension (5.5.5):
+  - OneSignalXCFramework/OneSignalCore (5.5.6)
+  - OneSignalXCFramework/OneSignalExtension (5.5.6):
     - OneSignalXCFramework/OneSignalCore
     - OneSignalXCFramework/OneSignalOSCore
     - OneSignalXCFramework/OneSignalOutcomes
-  - OneSignalXCFramework/OneSignalInAppMessages (5.5.5):
+  - OneSignalXCFramework/OneSignalInAppMessages (5.5.6):
     - OneSignalXCFramework/OneSignalCore
     - OneSignalXCFramework/OneSignalNotifications
     - OneSignalXCFramework/OneSignalOSCore
     - OneSignalXCFramework/OneSignalOutcomes
     - OneSignalXCFramework/OneSignalUser
-  - OneSignalXCFramework/OneSignalLiveActivities (5.5.5):
+  - OneSignalXCFramework/OneSignalLiveActivities (5.5.6):
     - OneSignalXCFramework/OneSignalCore
     - OneSignalXCFramework/OneSignalOSCore
     - OneSignalXCFramework/OneSignalUser
-  - OneSignalXCFramework/OneSignalNotifications (5.5.5):
+  - OneSignalXCFramework/OneSignalNotifications (5.5.6):
     - OneSignalXCFramework/OneSignalCore
     - OneSignalXCFramework/OneSignalExtension
     - OneSignalXCFramework/OneSignalOSCore
     - OneSignalXCFramework/OneSignalOutcomes
-  - OneSignalXCFramework/OneSignalOSCore (5.5.5):
+  - OneSignalXCFramework/OneSignalOSCore (5.5.6):
     - OneSignalXCFramework/OneSignalCore
-  - OneSignalXCFramework/OneSignalOutcomes (5.5.5):
+  - OneSignalXCFramework/OneSignalOutcomes (5.5.6):
     - OneSignalXCFramework/OneSignalCore
     - OneSignalXCFramework/OneSignalOSCore
-  - OneSignalXCFramework/OneSignalUser (5.5.5):
+  - OneSignalXCFramework/OneSignalUser (5.5.6):
     - OneSignalXCFramework/OneSignalCore
     - OneSignalXCFramework/OneSignalNotifications
     - OneSignalXCFramework/OneSignalOSCore
@@ -246,8 +246,8 @@ SPEC CHECKSUMS:
   in_app_review: 436034b18594851a7328d7f1c2ed5ec235b79cfc
   integration_test: 252f60fa39af5e17c3aa9899d35d908a0721b573
   nanopb: fad817b59e0457d11a5dfbde799381cd727c1275
-  onesignal_flutter: 9a3ff407d3b51f5da5b8eb4440cc980103a35a24
-  OneSignalXCFramework: 48e5b7c5b51d4e67bab3405229f963efde1a3894
+  onesignal_flutter: 06409c1ba7cda3aa05d602aa30f9f92526035b46
+  OneSignalXCFramework: 9a0f33eaef7544788a2b04f067e90fe18759fdf9
   permission_handler_apple: ee2fe0fd04551b304eb002714ff067c371c822ed
   PromisesObjC: 752c3227f599e3467650e47ea36f433eeb10c273
   share_plus: 8b6f8b3447e494cca5317c8c3073de39b3600d1f

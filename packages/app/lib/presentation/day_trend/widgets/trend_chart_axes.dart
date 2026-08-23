@@ -12,11 +12,19 @@ import 'package:powerbill_l10n/powerbill_l10n.dart';
 /// read a price off the chart and few enough that they never touch.
 const _targetHorizontalLines = 5;
 
-/// Hours between labels on the time axis.
+/// Hours between labels on the time axis, by how wide the chart is.
 ///
-/// Every four hours gives seven labels across a day, which fits a phone in
-/// portrait without crowding and still lands on the times people look for.
-const _hoursBetweenLabels = 4.0;
+/// Every four hours gives seven labels across a day, which lands on the times
+/// people look for and fits a phone in portrait. It stops fitting as soon as
+/// the chart is not the whole window: the dashboard's tablet layout gives it
+/// under half, where "16:00" and "20:00" shared the same pixels.
+///
+/// The thresholds come from what is known to work rather than from label
+/// arithmetic: a phone is 390 to 402 across and has always carried seven.
+double _hoursBetweenLabels(double? width) {
+  if (width == null || !width.isFinite || width >= 360) return 4;
+  return width >= 260 ? 6 : 8;
+}
 
 /// The gap between horizontal gridlines for a range of [min] to [max].
 ///
@@ -41,8 +49,8 @@ double horizontalInterval(double min, double max) {
   return rough;
 }
 
-/// The gap between labels on the time axis.
-double verticalInterval() => _hoursBetweenLabels;
+/// The gap between labels on the time axis, for a chart [width] points wide.
+double verticalInterval([double? width]) => _hoursBetweenLabels(width);
 
 /// Prices down the left edge.
 ///
@@ -72,12 +80,12 @@ AxisTitles priceAxis(BuildContext context, double min, double max) =>
       ),
     );
 
-/// Times along the bottom.
-AxisTitles timeAxis(BuildContext context) => AxisTitles(
+/// Times along the bottom, spaced for a chart [width] points wide.
+AxisTitles timeAxis(BuildContext context, [double? width]) => AxisTitles(
   sideTitles: SideTitles(
     showTitles: true,
     reservedSize: 28,
-    interval: verticalInterval(),
+    interval: verticalInterval(width),
     getTitlesWidget: (value, meta) => SideTitleWidget(
       meta: meta,
       child: Text(

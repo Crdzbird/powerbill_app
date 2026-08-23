@@ -48,25 +48,42 @@ class CheapestToday extends StatelessWidget {
                 semanticsLabel: '',
               ),
               const SizedBox(width: PowerbillSpacing.space3),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      context.l10n.cheapestLabel,
-                      style: context.textTheme.labelMedium?.copyWith(
-                        color: context.colorScheme.onSurfaceVariant,
-                      ),
+              // The label takes the width it needs and the price takes the
+              // rest, which is the way round it has to be. With the price
+              // sized first and the label given the remainder, a column
+              // narrower than a phone's left "Cheapest" about fifty points to
+              // render in and it broke across two lines mid-word. The price
+              // is the long part and the one that can stand to be squeezed.
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.l10n.cheapestLabel,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.textTheme.labelMedium?.copyWith(
+                      color: context.colorScheme.onSurfaceVariant,
                     ),
-                    Text(period, style: context.textTheme.bodyLarge),
-                  ],
-                ),
+                  ),
+                  Text(
+                    period,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.textTheme.bodyLarge,
+                  ),
+                ],
               ),
-              TextAmountTax.amount(
-                amount: amount,
-                style: context.textTheme.titleSmall?.copyWith(
-                  color: colour,
-                  fontWeight: FontWeight.w700,
+              const SizedBox(width: PowerbillSpacing.space3),
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: TextAmountTax.amount(
+                    amount: amount,
+                    style: context.textTheme.titleSmall?.copyWith(
+                      color: colour,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                 ),
               ),
             ],

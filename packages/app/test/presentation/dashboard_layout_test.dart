@@ -3,8 +3,10 @@ library;
 
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/dashboard/view/responsive/responsive_dashboard.dart';
+import 'package:app/presentation/dashboard/view/responsive/tablet_dashboard.dart';
 import 'package:app/presentation/dashboard/widgets/lottie_loader.dart';
 import 'package:app/presentation/dashboard/widgets/price_hero.dart';
+import 'package:app/presentation/day_trend/widgets/trend_chart.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -72,8 +74,16 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         home: BlocProvider.value(
           value: cubit,
+          // Built from the view rather than from nothing. A bare
+          // `MediaQueryData` replaces the whole of it, so `size` came out as
+          // `Size.zero` however the view was configured: every layout here
+          // read the window as 0x0, which is portrait and the narrowest width
+          // class there is. The landscape cases below have therefore been
+          // rendering the portrait layout since they were written.
           child: MediaQuery(
-            data: MediaQueryData(textScaler: TextScaler.linear(textScale)),
+            data: MediaQueryData.fromView(
+              tester.view,
+            ).copyWith(textScaler: TextScaler.linear(textScale)),
             child: const Scaffold(body: ResponsiveDashboard()),
           ),
         ),
@@ -234,6 +244,40 @@ void main() {
       expect(
         tester.getSize(find.byType(LoattieLoader)).height,
         greaterThan(100),
+      );
+    });
+
+    testWidgets('a tablet gets the day beside the price', (tester) async {
+      // The point of the layout: a tablet should show more than a phone, not
+      // the same three things larger.
+      await pumpDashboard(tester, const Size(834, 1112), coveringNow: true);
+
+      expect(tester.takeException(), isNull);
+      expect(find.byType(TabletDashboard), findsOneWidget);
+      expect(find.byType(TrendChart), findsOneWidget);
+      expect(find.byType(PriceHero), findsOneWidget);
+    });
+
+    testWidgets('a landscape phone does not', (tester) async {
+      // 844 wide is a tablet by width class, which is what the navigation rail
+      // goes on. With 390 of height there is room for two columns and no room
+      // for a chart in either, so this one keeps the layout it had.
+      await pumpDashboard(tester, const Size(844, 390), coveringNow: true);
+
+      expect(tester.takeException(), isNull);
+      expect(find.byType(TabletDashboard), findsNothing);
+      expect(find.byType(LoattieLoader), findsOneWidget);
+    });
+
+    testWidgets('the tablet chart stays inside its column', (tester) async {
+      // The chart defaults to the width of the whole window, which in a
+      // two-column row is twice the room it has.
+      await pumpDashboard(tester, const Size(834, 1112), coveringNow: true);
+
+      expect(tester.takeException(), isNull);
+      expect(
+        tester.getSize(find.byType(TrendChart)).width,
+        lessThan(834 / 2),
       );
     });
 

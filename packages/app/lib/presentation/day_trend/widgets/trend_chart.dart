@@ -64,11 +64,12 @@ class TrendChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final yRange = _yRange;
+    final width = _width ?? context.width;
     final spots = _powerbills.sortByStart().toFlSpots();
     final prices = PricePositioning.of(context);
 
     return Container(
-      width: _width ?? context.width,
+      width: width,
       height: _height ?? context.height,
       margin: const EdgeInsetsDirectional.fromSTEB(8, 8, 16, 8),
       child: _shimmer
@@ -114,7 +115,7 @@ class TrendChart extends StatelessWidget {
                 lineBarsData: [_series(context, prices, spots, yRange.min)],
                 titlesData: FlTitlesData(
                   leftTitles: priceAxis(context, yRange.min, yRange.max),
-                  bottomTitles: timeAxis(context),
+                  bottomTitles: timeAxis(context, width),
                   rightTitles: const AxisTitles(),
                   topTitles: const AxisTitles(),
                 ),

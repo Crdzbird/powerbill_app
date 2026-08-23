@@ -1,6 +1,8 @@
 import 'package:app/models/extensions/build_context_extension.dart';
 import 'package:app/presentation/dashboard/view/responsive/dashboard_layouts.dart';
+import 'package:app/presentation/dashboard/view/responsive/tablet_dashboard.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:powerbill_ui/powerbill_ui.dart';
 
 /// The dashboard body, laid out for the current orientation.
 ///
@@ -17,6 +19,24 @@ import 'package:material_ui/material_ui.dart';
 /// crashed the viewport with `Null check operator used on a null value`.
 class ResponsiveDashboard extends StatelessWidget {
   const ResponsiveDashboard({super.key});
+
+  /// Whether there is room to put the day beside the price.
+  ///
+  /// Width alone does not answer it. `PowerbillBreakpoint` calls a landscape
+  /// phone a tablet, which is right for the navigation rail and wrong here:
+  /// 844 points across with 390 down has room for two columns and no room for
+  /// a chart in either of them. The height is what separates a tablet from a
+  /// phone held sideways, and 500 sits above every phone's landscape height
+  /// and below every tablet's shortest.
+  bool _hasRoomForTheDay(BuildContext context) =>
+      context.breakpoint.usesNavigationRail && context.height >= 500;
+
+  Widget _body(BuildContext context) {
+    if (_hasRoomForTheDay(context)) return const TabletDashboard();
+    return context.isPortrait
+        ? const PortraitDashboard()
+        : const LandscapeDashboard();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,9 +55,7 @@ class ResponsiveDashboard extends StatelessWidget {
               top: false,
               left: false,
               right: false,
-              child: context.isPortrait
-                  ? const PortraitDashboard()
-                  : const LandscapeDashboard(),
+              child: _body(context),
             ),
           ),
         ],

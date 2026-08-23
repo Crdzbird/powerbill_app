@@ -210,7 +210,7 @@
       }
     }
   },
-  "energyConsumptionForecast": "توقعات استهلاك الطاقة",
+  "dayPrices": "أسعار اليوم",
   "chronologicalPrice": "السعر بحسب الساعة",
   "history": "السجل",
   "historySubtitle": "تصفّح الأيام السابقة. اضغط على يوم لعرض التفاصيل كاملة.",

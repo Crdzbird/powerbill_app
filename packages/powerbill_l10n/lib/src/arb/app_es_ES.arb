@@ -209,7 +209,7 @@
       }
     }
   },
-  "energyConsumptionForecast": "Previsión de consumo energético",
+  "dayPrices": "Los precios del día",
   "chronologicalPrice": "Precio cronológico",
   "cost": "{cost}",
   "@cost": {

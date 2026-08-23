@@ -210,7 +210,7 @@
       }
     }
   },
-  "energyConsumptionForecast": "Prognos för elförbrukning",
+  "dayPrices": "Dagens priser",
   "chronologicalPrice": "Pris per timme",
   "history": "Historik",
   "historySubtitle": "Bläddra bland tidigare dagar. Tryck på en för hela uppdelningen.",

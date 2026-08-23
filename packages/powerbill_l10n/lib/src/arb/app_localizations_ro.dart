@@ -386,7 +386,7 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get energyConsumptionForecast => 'Prognoza consumului de energie';
+  String get dayPrices => 'Prețurile zilei';
 
   @override
   String get chronologicalPrice => 'Prețul pe ore';
@@ -1472,7 +1472,7 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
   }
 
   @override
-  String get energyConsumptionForecast => 'Prognoza consumului de energie';
+  String get dayPrices => 'Prețurile zilei';
 
   @override
   String get chronologicalPrice => 'Prețul pe ore';

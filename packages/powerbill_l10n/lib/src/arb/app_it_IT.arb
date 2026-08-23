@@ -210,7 +210,7 @@
       }
     }
   },
-  "energyConsumptionForecast": "Previsione dei consumi",
+  "dayPrices": "I prezzi della giornata",
   "chronologicalPrice": "Prezzo per ora",
   "history": "Cronologia",
   "historySubtitle": "Sfoglia i giorni passati. Tocca un giorno per vedere il dettaglio.",

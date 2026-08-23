@@ -210,7 +210,7 @@
       }
     }
   },
-  "energyConsumptionForecast": "Energy consumption forecast",
+  "dayPrices": "The day's prices",
   "chronologicalPrice": "Chronological price",
   "history": "History",
   "historySubtitle": "Browse past days. Tap one to see the full breakdown.",

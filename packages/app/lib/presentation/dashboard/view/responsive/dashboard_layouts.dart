@@ -36,7 +36,7 @@ class PortraitDashboard extends StatelessWidget {
           child: LoattieLoader(
             LottieEnum.lightbulb,
             loop: true,
-            label: context.l10n.energyConsumptionForecast,
+            label: context.l10n.dayPrices,
             onPressed: () => context.go(PowerbillRoutes.dayTrend.path),
           ),
         ),
@@ -64,7 +64,7 @@ class LandscapeDashboard extends StatelessWidget {
           child: LoattieLoader(
             LottieEnum.lightbulb,
             loop: true,
-            label: context.l10n.energyConsumptionForecast,
+            label: context.l10n.dayPrices,
             onPressed: () => context.go(PowerbillRoutes.dayTrend.path),
           ),
         ),

@@ -51,7 +51,7 @@ class DayChartBuilder extends StatelessWidget {
         // fl_chart emits no semantics, so without this the chart is a silent
         // gap that also happens to be a button.
         return Semantics(
-          label: bContext.l10n.energyConsumptionForecast,
+          label: bContext.l10n.dayPrices,
           button: true,
           excludeSemantics: true,
           child: GestureDetector(

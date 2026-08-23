@@ -386,7 +386,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get energyConsumptionForecast => 'توقعات استهلاك الطاقة';
+  String get dayPrices => 'أسعار اليوم';
 
   @override
   String get chronologicalPrice => 'السعر بحسب الساعة';
@@ -1471,7 +1471,7 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
   }
 
   @override
-  String get energyConsumptionForecast => 'توقعات استهلاك الطاقة';
+  String get dayPrices => 'أسعار اليوم';
 
   @override
   String get chronologicalPrice => 'السعر بحسب الساعة';

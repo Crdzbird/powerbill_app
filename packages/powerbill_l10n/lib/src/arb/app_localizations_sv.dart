@@ -386,7 +386,7 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get energyConsumptionForecast => 'Prognos för elförbrukning';
+  String get dayPrices => 'Dagens priser';
 
   @override
   String get chronologicalPrice => 'Pris per timme';
@@ -1469,7 +1469,7 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
   }
 
   @override
-  String get energyConsumptionForecast => 'Prognos för elförbrukning';
+  String get dayPrices => 'Dagens priser';
 
   @override
   String get chronologicalPrice => 'Pris per timme';

@@ -386,7 +386,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get energyConsumptionForecast => 'Prévision de consommation';
+  String get dayPrices => 'Les prix de la journée';
 
   @override
   String get chronologicalPrice => 'Prix par heure';
@@ -1471,7 +1471,7 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   }
 
   @override
-  String get energyConsumptionForecast => 'Prévision de consommation';
+  String get dayPrices => 'Les prix de la journée';
 
   @override
   String get chronologicalPrice => 'Prix par heure';

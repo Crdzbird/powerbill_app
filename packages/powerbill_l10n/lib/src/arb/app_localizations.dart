@@ -812,11 +812,11 @@ abstract class AppLocalizations {
   /// **'{time}'**
   String chartTime(DateTime time);
 
-  /// No description provided for @energyConsumptionForecast.
+  /// No description provided for @dayPrices.
   ///
   /// In en_EN, this message translates to:
-  /// **'Energy consumption forecast'**
-  String get energyConsumptionForecast;
+  /// **'The day\'s prices'**
+  String get dayPrices;
 
   /// No description provided for @chronologicalPrice.
   ///

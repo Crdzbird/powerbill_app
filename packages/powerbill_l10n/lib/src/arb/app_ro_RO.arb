@@ -210,7 +210,7 @@
       }
     }
   },
-  "energyConsumptionForecast": "Prognoza consumului de energie",
+  "dayPrices": "Prețurile zilei",
   "chronologicalPrice": "Prețul pe ore",
   "history": "Istoric",
   "historySubtitle": "Răsfoiește zilele trecute. Atinge una pentru detalii complete.",

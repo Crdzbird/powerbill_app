@@ -383,7 +383,7 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
-  String get energyConsumptionForecast => 'Previsió de consum energètic';
+  String get dayPrices => 'Els preus del dia';
 
   @override
   String get chronologicalPrice => 'Preu cronològic';
@@ -1466,7 +1466,7 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
   }
 
   @override
-  String get energyConsumptionForecast => 'Previsió de consum energètic';
+  String get dayPrices => 'Els preus del dia';
 
   @override
   String get chronologicalPrice => 'Preu cronològic';
@@ -2552,7 +2552,7 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
   }
 
   @override
-  String get energyConsumptionForecast => 'Previsió de consum energètic';
+  String get dayPrices => 'Els preus del dia';
 
   @override
   String get chronologicalPrice => 'Preu cronològic';

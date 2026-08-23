@@ -209,7 +209,7 @@
       }
     }
   },
-  "energyConsumptionForecast": "Energia kontsumoaren iragarpena",
+  "dayPrices": "Eguneko prezioak",
   "chronologicalPrice": "Prezio kronologikoa",
   "cost": "{cost}",
   "@cost": {

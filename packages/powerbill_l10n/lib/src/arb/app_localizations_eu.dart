@@ -383,7 +383,7 @@ class AppLocalizationsEu extends AppLocalizations {
   }
 
   @override
-  String get energyConsumptionForecast => 'Energia kontsumoaren iragarpena';
+  String get dayPrices => 'Eguneko prezioak';
 
   @override
   String get chronologicalPrice => 'Prezio kronologikoa';
@@ -1469,7 +1469,7 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
   }
 
   @override
-  String get energyConsumptionForecast => 'Energia kontsumoaren iragarpena';
+  String get dayPrices => 'Eguneko prezioak';
 
   @override
   String get chronologicalPrice => 'Prezio kronologikoa';

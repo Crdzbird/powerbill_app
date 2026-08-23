@@ -17,7 +17,7 @@ class DayTrendView extends StatelessWidget {
   /// heading and reads as today's prices shown again.
   String _title(BuildContext context) {
     final date = localDate?.asCalendarDate;
-    if (date == null) return context.l10n.energyConsumptionForecast;
+    if (date == null) return context.l10n.dayPrices;
     return context.l10n.today(date);
   }
 

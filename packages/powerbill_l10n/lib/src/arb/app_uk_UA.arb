@@ -209,7 +209,7 @@
       }
     }
   },
-  "energyConsumptionForecast": "Прогноз споживання енергії",
+  "dayPrices": "Ціни за день",
   "chronologicalPrice": "Хронологічна ціна",
   "cost": "{cost}",
   "@cost": {

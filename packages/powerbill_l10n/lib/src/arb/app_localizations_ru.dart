@@ -383,7 +383,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get energyConsumptionForecast => 'Прогноз потребления энергии';
+  String get dayPrices => 'Цены за день';
 
   @override
   String get chronologicalPrice => 'Хронологическая цена';
@@ -1466,7 +1466,7 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
   }
 
   @override
-  String get energyConsumptionForecast => 'Прогноз потребления энергии';
+  String get dayPrices => 'Цены за день';
 
   @override
   String get chronologicalPrice => 'Хронологическая цена';

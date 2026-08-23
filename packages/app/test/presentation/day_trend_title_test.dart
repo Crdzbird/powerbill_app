@@ -14,8 +14,8 @@ import '../helpers/repository_harness.dart';
 ///
 /// The screen is reached two ways: from the dashboard, where it is today's
 /// prices, and from the History calendar, where it is whichever day was
-/// tapped. Both used to arrive under "Energy consumption forecast", so a day
-/// from three weeks ago was indistinguishable from today.
+/// tapped. Both used to arrive under the same heading, so a day from three
+/// weeks ago was indistinguishable from today.
 void main() {
   late RepositoryHarness harness;
 
@@ -48,6 +48,6 @@ void main() {
   testWidgets('keeps the dashboard heading for today', (tester) async {
     await pumpTrend(tester, null);
 
-    expect(find.text('Energy consumption forecast'), findsOneWidget);
+    expect(find.text("The day's prices"), findsOneWidget);
   });
 }

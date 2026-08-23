@@ -26,7 +26,7 @@ enum DiscoverEntry {
   /// What the feature is called, in the app's own words.
   String title(BuildContext context) => switch (this) {
     DiscoverEntry.now => context.l10n.nowLabel,
-    DiscoverEntry.forecast => context.l10n.energyConsumptionForecast,
+    DiscoverEntry.forecast => context.l10n.dayPrices,
     DiscoverEntry.bestHours => context.l10n.bestHours,
     DiscoverEntry.compare => context.l10n.compareSources,
     DiscoverEntry.history => context.l10n.history,

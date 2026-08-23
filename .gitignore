@@ -114,3 +114,8 @@ app.*.map.json
 # Local build settings. See .env.example for what belongs in it.
 .env
 !.env.example
+
+# Xcode per-user window state, wherever the project lives. The rule above
+# only reaches projects under an ios/ directory, and the watch project is not
+# under one, so this blob was tracked and churned on every Xcode open.
+**/xcuserdata/

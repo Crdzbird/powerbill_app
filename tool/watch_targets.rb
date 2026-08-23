@@ -104,9 +104,18 @@ settings(complication, {
 })
 
 group = project.main_group.new_group('PowerbillWatch', 'PowerbillWatch')
+
+# Nested paths get a nested group, so the project navigator shows the layers
+# rather than one flat list of every file in the target.
 def add(project, group, target, names)
   names.map do |name|
-    ref = group.files.find { |f| f.path == name } || group.new_reference(name)
+    parts = name.split('/')
+    holder = parts[0..-2].reduce(group) do |parent, folder|
+      parent.children.find { |c| c.respond_to?(:name) && c.name == folder && c.is_a?(Xcodeproj::Project::Object::PBXGroup) } ||
+        parent.new_group(folder, folder)
+    end
+    leaf = parts.last
+    ref = holder.files.find { |f| f.path == leaf } || holder.new_reference(leaf)
     target.add_file_references([ref])
     ref
   end
@@ -115,6 +124,13 @@ end
 add(project, group, watch, %w[
   PowerbillWatchApp.swift WatchPriceView.swift WatchLink.swift WatchDay.swift
   WatchBands.swift
+  Domain/PriceBand.swift
+  Domain/PriceInterval.swift
+  Domain/PowerbillRepository.swift
+  Data/Local/WatchDatabase.swift
+  Data/Local/WatchSchema.swift
+  Data/Local/PowerbillStore.swift
+  Data/Local/PowerbillStore+Rows.swift
 ])
 # WatchDay is compiled into both, the way CheapestWindowAttributes is shared
 # between the phone app and its widget extension.

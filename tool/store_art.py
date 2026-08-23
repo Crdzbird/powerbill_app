@@ -72,6 +72,66 @@ def shadow(size: tuple[int, int], radius: int, blur: int, spread: int) -> Image.
     return layer.filter(ImageFilter.GaussianBlur(blur))
 
 
+def bezel(screen: Image.Image, radius: int, rim: int = 16) -> Image.Image:
+    """The screenshot inside a device body, with a lit edge.
+
+    A bare rounded screenshot reads as a rectangle of app. The rim is what
+    makes the eye see a phone, and the hairline inside it is what stops the
+    body reading as a flat black card on a dark background.
+    """
+    w, h = screen.size
+    body = Image.new("RGBA", (w + rim * 2, h + rim * 2), (0, 0, 0, 0))
+    d = ImageDraw.Draw(body)
+    d.rounded_rectangle(
+        [(0, 0), (body.width - 1, body.height - 1)],
+        radius=radius + rim,
+        fill=(14, 22, 32, 255),
+    )
+    d.rounded_rectangle(
+        [(2, 2), (body.width - 3, body.height - 3)],
+        radius=radius + rim - 2,
+        outline=(132, 166, 198, 150),
+        width=3,
+    )
+    body.alpha_composite(rounded(screen, radius), (rim, rim))
+    return body
+
+
+def glow(size: tuple[int, int], centre: tuple[int, int], spread: int, colour: tuple) -> Image.Image:
+    """A soft pool of light, for depth behind the device."""
+    w, h = size
+    small = (max(w // 6, 1), max(h // 6, 1))
+    mask = Image.new("L", small, 0)
+    cx, cy, r = centre[0] // 6, centre[1] // 6, spread // 6
+    ImageDraw.Draw(mask).ellipse([(cx - r, cy - r), (cx + r, cy + r)], fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(r // 2)).resize(size, Image.BICUBIC)
+    layer = Image.new("RGBA", size, colour + (0,))
+    layer.putalpha(mask)
+    return layer
+
+
+def tracked(draw: ImageDraw.ImageDraw, text: str, f: ImageFont.FreeTypeFont,
+            x: float, y: float, fill: tuple, track: float) -> float:
+    """Draws [text] letter by letter with [track] extra between glyphs.
+
+    Pillow has no tracking, and an eyebrow label set solid reads as a word
+    rather than as a label. Returns the width drawn.
+    """
+    for ch in text:
+        draw.text((x, y), ch, font=f, fill=fill)
+        x += draw.textlength(ch, font=f) + track
+    return x
+
+
+def eyebrow(draw: ImageDraw.ImageDraw, text: str, y: int) -> int:
+    """The small label above a headline, centred."""
+    f = font("bold", 32)
+    track = 7
+    width = sum(draw.textlength(c, font=f) + track for c in text) - track
+    tracked(draw, text, f, (W - width) / 2, y, (150, 196, 232), track)
+    return y + 58
+
+
 def wrap(draw: ImageDraw.ImageDraw, text: str, f: ImageFont.FreeTypeFont, limit: int) -> list[str]:
     lines, line = [], ""
     for word in text.split():
@@ -86,11 +146,12 @@ def wrap(draw: ImageDraw.ImageDraw, text: str, f: ImageFont.FreeTypeFont, limit:
     return lines
 
 
-def caption(draw: ImageDraw.ImageDraw, head: str, sub: str, top: int) -> int:
+def caption(draw: ImageDraw.ImageDraw, head: str, sub: str, top: int,
+            label: str | None = None) -> int:
     """Headline and supporting line, centred. Returns the y it ended at."""
     margin = 96
     limit = W - margin * 2
-    y = top
+    y = eyebrow(draw, label, top) if label else top
 
     # Largest size that neither runs to three lines nor leaves one word
     # stranded on the last, "The cheapest time to run it" set at 82 put "it"
@@ -117,24 +178,76 @@ def caption(draw: ImageDraw.ImageDraw, head: str, sub: str, top: int) -> int:
     return y
 
 
-def framed(shot: Path, head: str, sub: str, out: Path) -> None:
-    """One store screenshot: caption above, the device bleeding off the bottom."""
+def stage(head: str, sub: str, label: str | None) -> tuple[Image.Image, int]:
+    """The background and caption every page shares. Returns canvas and y."""
     canvas = gradient((W, H), BRAND, INK).convert("RGBA")
+    # A pool of light where the device will sit, so it lifts off the gradient
+    # instead of lying on it.
+    canvas.alpha_composite(glow((W, H), (W // 2, 1750), 1100, LIFT))
     draw = ImageDraw.Draw(canvas)
-    y = caption(draw, head, sub, top=150)
+    return canvas, caption(draw, head, sub, top=140, label=label)
 
-    phone_w = 1060
+
+def framed(shot: Path, head: str, sub: str, out: Path, label: str | None = None) -> None:
+    """One store screenshot: caption above, the device bleeding off the bottom."""
+    canvas, y = stage(head, sub, label)
+
+    screen_w = 1000
     device = Image.open(shot).convert("RGB")
-    device = device.resize((phone_w, round(device.height * phone_w / device.width)), Image.LANCZOS)
-    device = rounded(device, 62)
+    device = device.resize((screen_w, round(device.height * screen_w / device.width)), Image.LANCZOS)
+    device = bezel(device, 58)
 
     # Directly under the caption rather than at a fixed line: a constant left a
     # band of empty gradient under the one-line headlines and none under the
     # two-line ones, so the set did not sit still from screen to screen.
-    x = (W - phone_w) // 2
-    y += 70
-    canvas.alpha_composite(shadow(device.size, 62, 44, 10), (x - 88, y - 78))
+    x = (W - device.width) // 2
+    y += 66
+    canvas.alpha_composite(shadow(device.size, 74, 46, 12), (x - 92, y - 76))
     canvas.alpha_composite(device, (x, y))
+    canvas.convert("RGB").save(out, "PNG")
+    print(f"  {out.relative_to(ROOT)}")
+
+
+# Where the medium widget sits in a 1320x2868 home screen capture, with a
+# little air around it. Measured off the capture rather than derived from the
+# springboard grid, which changes with the device.
+WIDGET_CROP = (92, 272, 1224, 812)
+
+
+def widget_page(shot: Path, head: str, sub: str, out: Path, label: str) -> None:
+    """The home screen, with the widget lifted out of it and enlarged.
+
+    The widget is the one part of this app that works with the app closed, and
+    on a home screen at store scale it is a postage stamp among app icons. So
+    it is shown twice: in place, which is the claim, and pulled forward at a
+    size the numbers can be read at, which is the proof.
+    """
+    canvas, y = stage(head, sub, label)
+
+    # The same width as every other page, and bleeding off the bottom the same
+    # way, so the set reads as one set rather than as seven and an odd one.
+    screen_w = 1000
+    home = Image.open(shot).convert("RGB")
+    device = home.resize((screen_w, round(home.height * screen_w / home.width)), Image.LANCZOS)
+    device = bezel(device, 58)
+
+    x = (W - device.width) // 2
+    y += 66
+    canvas.alpha_composite(shadow(device.size, 74, 46, 12), (x - 92, y - 76))
+    canvas.alpha_composite(device, (x, y))
+
+    # The widget again, over the icons rather than over the widgets it is
+    # enlarging, and wider than the phone so it reads as lifted out of it
+    # rather than as another thing on the screen.
+    card = Image.open(shot).convert("RGB").crop(WIDGET_CROP)
+    card_w = 1168
+    card = card.resize((card_w, round(card.height * card_w / card.width)), Image.LANCZOS)
+    card = rounded(card, 62)
+    cx = (W - card_w) // 2
+    cy = y + round(device.height * 0.63)
+    canvas.alpha_composite(shadow(card.size, 62, 54, 18), (cx - 108, cy - 92))
+    canvas.alpha_composite(card, (cx, cy))
+
     canvas.convert("RGB").save(out, "PNG")
     print(f"  {out.relative_to(ROOT)}")
 
@@ -186,21 +299,23 @@ def banner(shots: list[Path], out: Path, size: tuple[int, int] = (2400, 1260)) -
 
 # Headlines are the app's own Features copy, trimmed to fit.
 PAGES = [
-    ("01-dashboard.png", "Know what power costs, right now",
+    ("01-dashboard.png", "NOW", "Know what power costs, right now",
      "The price this hour, and whether that is cheap, average or dear for today."),
-    ("02-best-hours.png", "The cheapest time to run it",
+    ("02-best-hours.png", "BEST HOURS", "The cheapest time to run it",
      "The best window for a washing machine, dishwasher or dryer, and what it saves."),
-    ("06-charge.png", "And the cheapest hours to charge in",
+    ("10-widget.png", "HOME SCREEN", "The price without opening anything",
+     "Two sizes and a lock screen one, each showing the shape of the whole day."),
+    ("06-charge.png", "PLAN A CHARGE", "And the cheapest hours to charge in",
      "A car does not need its hours in a row, so the planner does not ask for them."),
-    ("04-day-trend.png", "Every hour of the day",
+    ("04-day-trend.png", "THE DAY", "Every hour of the day",
      "The whole day as a chart, with the full list underneath."),
-    ("03-compare.png", "Tariff against the market",
+    ("03-compare.png", "COMPARE", "Tariff against the market",
      "The regulated tariff and the wholesale market, side by side."),
-    ("05-history.png", "How today compares",
+    ("05-history.png", "HISTORY", "How today compares",
      "Past days at a glance, with the month's cheapest and priciest."),
-    ("08-alerts.png", "Told when it is worth doing",
+    ("08-alerts.png", "ALERTS", "Told when it is worth doing",
      "Six alerts, each worked out on the phone from that day's own prices."),
-    ("09-features.png", "Everything it does",
+    ("09-features.png", "ALL OF IT", "Everything it does",
      "No accounts, no sign-up. Thirteen languages, and built to be read by everyone."),
 ]
 
@@ -212,12 +327,14 @@ def main() -> None:
     out_banners.mkdir(parents=True, exist_ok=True)
 
     print("App Store screenshots (1320x2868)")
-    for i, (name, head, sub) in enumerate(PAGES, start=1):
+    for i, (name, label, head, sub) in enumerate(PAGES, start=1):
         source = SHOTS / name
         if not source.exists():
             print(f"  skipped {name}: not captured")
             continue
-        framed(source, head, sub, out_shots / f"{i:02d}-{source.stem.split('-', 1)[1]}.png")
+        out = out_shots / f"{i:02d}-{source.stem.split('-', 1)[1]}.png"
+        draw_page = widget_page if name == "10-widget.png" else framed
+        draw_page(source, head, sub, out, label)
 
     print("Banners")
     trio = [SHOTS / n for n in ("02-best-hours.png", "01-dashboard.png", "04-day-trend.png")]

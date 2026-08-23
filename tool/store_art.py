@@ -34,7 +34,7 @@ PAPER = (248, 249, 255)
 # so this is a global the generator sets rather than a constant: every helper
 # below already measures against it, and threading a size through all of them
 # to change it twice per run would be worse.
-W, H = 1320, 2868
+W, H = 1284, 2778
 SCALE = 1.0
 
 
@@ -359,6 +359,14 @@ PAGES = [
 ]
 
 
+# The iPhone slot, which App Store Connect states as 1242x2688 or 1284x2778
+# (and their landscape twins). 1320x2868 is the 6.9 inch size and it is
+# rejected outright by the slot this listing uploads to: "The dimensions of one
+# or more screenshots are wrong." The captures stay 1320x2868, because that is
+# what the simulator produces; only the canvas they are drawn on changes, and
+# every size in this file scales with it.
+IPHONE = (1284, 2778)
+
 # The 13 inch iPad, which is the only iPad size App Store Connect insists on.
 IPAD = (2064, 2752)
 
@@ -392,7 +400,8 @@ def main() -> None:
     out_shots.mkdir(parents=True, exist_ok=True)
     out_banners.mkdir(parents=True, exist_ok=True)
 
-    print("App Store screenshots (1320x2868)")
+    set_canvas(*IPHONE)
+    print(f"App Store screenshots ({IPHONE[0]}x{IPHONE[1]})")
     for i, (name, label, head, sub) in enumerate(PAGES, start=1):
         source = SHOTS / name
         if not source.exists():
@@ -416,7 +425,7 @@ def main() -> None:
             widget_page(source, head, sub, out, label, crop=IPAD_WIDGET_CROP)
         else:
             framed(source, head, sub, out, label)
-    set_canvas(1320, 2868)
+    set_canvas(*IPHONE)
 
     print("Banners")
     trio = [SHOTS / n for n in ("02-best-hours.png", "01-dashboard.png", "04-day-trend.png")]

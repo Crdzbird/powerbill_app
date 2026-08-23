@@ -16,6 +16,10 @@
 # Usage: tool/release.sh <version> [ios|android|all]
 #        tool/release.sh 1.0.0+1            both
 #        tool/release.sh 1.0.0+1 ios        the ipa alone
+#
+# There is no watch platform to ask for. The watch app is a companion, not a
+# separate submission, so it has no artefact of its own and ships inside the
+# ipa. `ios` builds it, and refuses to finish if it is missing.
 set -euo pipefail
 
 VERSION="${1:?usage: tool/release.sh <version> [ios|android|all], e.g. 1.0.0+1}"
@@ -50,6 +54,29 @@ if [[ "$PLATFORM" != android ]]; then
   flutter build ipa --release --flavor production -t lib/main_production.dart \
     --obfuscate --split-debug-info="$SYMBOLS/ios" \
     "${VERSION_ARGS[@]}" "${DEFINES[@]}"
+
+  # The watch app has no artefact of its own. A companion watch app is not
+  # submitted separately and has no ipa: it is embedded in this one, under
+  # Payload/Runner.app/Watch, and it reaches a wrist only by riding along.
+  #
+  # Which is exactly why this is checked rather than assumed. The watch target
+  # is embedded by a copy phase, and a copy phase that stops running fails
+  # silently: the ipa builds, uploads and installs, and the only symptom is
+  # that nobody's watch ever offers the app. Better to fail the release here.
+  IPA="$(find "$ROOT/packages/app/build/ios/ipa" -name '*.ipa' -print -quit 2>/dev/null || true)"
+  if [[ -z "$IPA" ]]; then
+    echo "no ipa was produced" >&2
+    exit 1
+  fi
+  if unzip -l "$IPA" | grep -q 'Payload/Runner.app/Watch/.*\.app/'; then
+    echo "==> watch app is embedded"
+    unzip -l "$IPA" | grep -oE 'Payload/Runner.app/Watch/[^/]+\.app/PlugIns/[^/]+\.appex/' |
+      sort -u | sed 's/^/    /'
+  else
+    echo "the ipa carries no watch app under Payload/Runner.app/Watch" >&2
+    echo "run tool/watch_targets.rb, then build again" >&2
+    exit 1
+  fi
 fi
 
 echo

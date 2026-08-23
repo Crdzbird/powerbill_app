@@ -66,7 +66,7 @@ LCOV_INFO    := $(COVERAGE_DIR)/lcov.info
 EXCLUDED     := '*.g.dart' '*.drift.dart' '*.freezed.dart' '*app_localizations*'
 
 .DEFAULT_GOAL := help
-.PHONY: help analyze test coverage coverage-open version release release-ios release-android apk video kotlin-check clean clean-coverage
+.PHONY: help analyze test coverage coverage-open version release release-ios release-android apk video watch watch-targets kotlin-check clean clean-coverage
 
 help: ## Show this help
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -107,11 +107,32 @@ version: ## Show the version that will be built
 release: ## Build the app bundle and the IPA at $(VERSION)
 	tool/release.sh $(VERSION)
 
-release-ios: ## Build only the IPA at $(VERSION)
+release-ios: ## Build only the IPA at $(VERSION), watch app included
 	tool/release.sh $(VERSION) ios
 
 release-android: ## Build only the app bundle at $(VERSION)
 	tool/release.sh $(VERSION) android
+
+# There is deliberately no `release-watch`.
+#
+# A companion watch app is not a separate submission and has no ipa. It is
+# embedded in the iOS one at Payload/Runner.app/Watch, and `release-ios` now
+# fails rather than finishes if it is not in there, because a copy phase that
+# stops running is otherwise silent: the ipa builds, uploads, installs, and the
+# only symptom is that nobody is ever offered the app on their wrist.
+#
+# The two targets below are for working on it, not for shipping it.
+
+watch: ## Compile the watch app and its complication against the watch SDK
+	cd $(APP)/ios && xcodebuild -project Runner.xcodeproj \
+		-target PowerbillWatch -configuration Debug-development \
+		-sdk watchsimulator build
+	cd $(APP)/ios && xcodebuild -project Runner.xcodeproj \
+		-target PowerbillComplication -configuration Debug-development \
+		-sdk watchsimulator build
+
+watch-targets: ## Recreate the watch Xcode targets from scratch
+	ruby tool/watch_targets.rb
 
 apk: ## Build a sideloadable release APK at $(VERSION)
 	tool/apk.sh $(VERSION)

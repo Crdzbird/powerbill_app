@@ -4,6 +4,7 @@ library;
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/dashboard/view/responsive/responsive_dashboard.dart';
 import 'package:app/presentation/dashboard/view/responsive/tablet_dashboard.dart';
+import 'package:app/presentation/dashboard/widget_builder/day_chart_builder.dart';
 import 'package:app/presentation/dashboard/widgets/lottie_loader.dart';
 import 'package:app/presentation/dashboard/widgets/price_hero.dart';
 import 'package:app/presentation/day_trend/widgets/trend_chart.dart';
@@ -267,6 +268,22 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.byType(TabletDashboard), findsNothing);
       expect(find.byType(LoattieLoader), findsOneWidget);
+    });
+
+    testWidgets('tapping the tablet chart opens the day', (tester) async {
+      // The chart is the tablet layout's way through to the full screen, and
+      // fl_chart installs recognisers of its own that win against a detector
+      // wrapped around it. Without something to stop them the tap did nothing.
+      await pumpDashboard(tester, const Size(834, 1112), coveringNow: true);
+
+      expect(
+        find.descendant(
+          of: find.byType(DayChartBuilder),
+          matching: find.byType(IgnorePointer),
+        ),
+        findsWidgets,
+        reason: 'the chart would swallow the tap',
+      );
     });
 
     testWidgets('the tablet chart stays inside its column', (tester) async {

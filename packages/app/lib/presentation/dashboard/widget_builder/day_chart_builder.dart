@@ -55,8 +55,22 @@ class DayChartBuilder extends StatelessWidget {
           button: true,
           excludeSemantics: true,
           child: GestureDetector(
+            // Opaque, not the default. The default defers the hit test to the
+            // child, and the child below is deliberately transparent to
+            // pointers, so between the two of them nothing was hit at all.
+            behavior: HitTestBehavior.opaque,
             onTap: () => bContext.go(PowerbillRoutes.dayTrend.path),
-            child: SizedBox(height: height, child: chart),
+            child: SizedBox(
+              height: height,
+              // The chart claims the gesture otherwise. fl_chart installs its
+              // own recognisers for touching a point and for pinching to
+              // scale, and they win against a detector wrapped around it, so
+              // the tap through to the full screen did nothing at all. None of
+              // that interaction is wanted here: this is a preview of the day,
+              // and everything you can do with it lives on the other side of
+              // the tap.
+              child: IgnorePointer(child: chart),
+            ),
           ),
         );
       },

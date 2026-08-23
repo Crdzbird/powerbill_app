@@ -7,10 +7,14 @@ import 'package:app/presentation/best_hours/cubit/best_hours_cubit.dart';
 import 'package:app/presentation/best_hours/cubit/countdown/countdown_cubit.dart';
 import 'package:app/presentation/best_hours/cubit/runs/runs_cubit.dart';
 import 'package:app/presentation/best_hours/view/best_hours_view.dart';
+import 'package:app/presentation/charge/cubit/charge_cubit.dart';
+import 'package:app/presentation/charge/view/charge_view.dart';
 import 'package:app/presentation/compare/cubit/compare_cubit.dart';
 import 'package:app/presentation/compare/cubit/verdict/tariff_verdict_cubit.dart';
 import 'package:app/presentation/compare/view/compare_view.dart';
 import 'package:app/presentation/dashboard/cubit/generation/generation_cubit.dart';
+import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
+import 'package:app/presentation/day_trend/day_trend_view.dart';
 import 'package:app/presentation/history/cubit/history_cubit.dart';
 import 'package:app/presentation/history/view/history_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -31,6 +35,16 @@ const _viewports = <String, Size>{
   'small landscape phone': Size(667, 375),
   'portrait tablet': Size(834, 1112),
   'landscape tablet': Size(1280, 800),
+  // The 11 inch iPad, whose portrait width is the narrowest a two-column
+  // layout is ever asked to divide once the navigation rail has taken its
+  // share. Splitting that gave columns narrower than a phone, which is where
+  // the source headings first overflowed.
+  'ipad portrait': Size(820, 1180),
+  'ipad landscape': Size(1180, 820),
+  // And the 13 inch, where every column is at its widest and the caps are the
+  // only thing stopping a line of text running the whole way across.
+  'ipad pro portrait': Size(1024, 1366),
+  'ipad pro landscape': Size(1366, 1024),
 };
 
 Widget _wrap(Widget child) => MaterialApp(
@@ -269,6 +283,66 @@ void main() {
         // A real sliver, not a shrink-wrapped GridView inside a list.
         expect(find.byType(SliverGrid), findsOneWidget);
         expect(find.byType(GridView), findsNothing);
+      });
+    }
+  });
+
+  group('Day trend', () {
+    for (final entry in _viewports.entries) {
+      testWidgets('lays out on a ${entry.key}', (tester) async {
+        // Two layouts, and the switch between them is the point: a phone puts
+        // the list on a sheet over the chart, a tablet puts it alongside. Both
+        // have to survive every size, including the landscape phone that is a
+        // tablet by width and has no height to give a chart.
+        late RepositoryHarness harness;
+        late PowerbillCubit cubit;
+
+        await tester.runAsync(() async {
+          harness = RepositoryHarness();
+          await harness.seed(
+            intervalsFrom(
+              [for (var hour = 0; hour < 24; hour++) '0.${10 + hour}000'],
+              from: DateTime(2026, 8, 2),
+            ),
+          );
+          cubit = PowerbillCubit(harness.repository);
+          await cubit.localPowerbills('2026-08-02');
+        });
+        addTearDown(() => tester.runAsync(harness.close));
+
+        await expectLaysOut(
+          tester,
+          BlocProvider.value(value: cubit, child: const DayTrendView()),
+          entry.value,
+        );
+      });
+    }
+  });
+
+  group('Charge', () {
+    for (final entry in _viewports.entries) {
+      testWidgets('lays out on a ${entry.key}', (tester) async {
+        late RepositoryHarness harness;
+        late ChargeCubit cubit;
+
+        await tester.runAsync(() async {
+          harness = RepositoryHarness();
+          await harness.seed(
+            intervalsFrom(
+              [for (var hour = 0; hour < 24; hour++) '0.${10 + hour}000'],
+              from: DateTime(2026, 8, 2),
+            ),
+          );
+          cubit = ChargeCubit(harness.repository);
+          await cubit.load(now: DateTime(2026, 8, 2));
+        });
+        addTearDown(() => tester.runAsync(harness.close));
+
+        await expectLaysOut(
+          tester,
+          BlocProvider.value(value: cubit, child: const ChargeView()),
+          entry.value,
+        );
       });
     }
   });

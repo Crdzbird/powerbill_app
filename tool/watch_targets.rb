@@ -131,6 +131,8 @@ add(project, group, watch, %w[
   Data/Local/WatchSchema.swift
   Data/Local/PowerbillStore.swift
   Data/Local/PowerbillStore+Rows.swift
+  Data/Sync/SyncEnvelope.swift
+  Data/Sync/PhoneSync.swift
 ])
 # WatchDay is compiled into both, the way CheapestWindowAttributes is shared
 # between the phone app and its widget extension.

@@ -7,60 +7,69 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0846EE327E8D9AED4393D6B1 /* WatchDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38D0F69664328FF1328BAB4E /* WatchDay.swift */; };
 		0C13916632FDDEBD8B8FD1FF /* TariffDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D307F238D1CFFD5DAA11DF3 /* TariffDay.swift */; };
 		11A5C6E24037EE330F649ECB /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F6454B0605B413790DF61030 /* Pods_Runner.framework */; };
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
 		1D1635E4320B9EDDBF8D8DB1 /* PowerbillWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57DEAE723626CBF364F0E061 /* PowerbillWidget.swift */; };
 		20EE8C5F2870E536919D4F19 /* WatchDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50DECEFE9085701B53146105 /* WatchDay.swift */; };
-		2808F1405B1C40054484A253 /* WatchBands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64EB7F2F0204E3EE25F56D24 /* WatchBands.swift */; };
 		281D7B9EA295D335FACC283B /* DayToggleButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32475FF204E9B3312C2536EE /* DayToggleButton.swift */; };
 		2A76D11AEB151232332D3ECA /* LiveActivityBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9C012ACF34E198E8A6D4BA5 /* LiveActivityBridge.swift */; };
 		2AF6FDBFB0FC71F09EE4F082 /* PowerbillStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 084730B2BF1A397745366F16 /* PowerbillStore.swift */; };
-		2E8C3856E1AAC587D245FC95 /* PowerbillComplication.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 04F208B2E6FF08711BF8B5AD /* PowerbillComplication.appex */; };
+		2D4C73DBC8FAD121F4A06716 /* PowerbillRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18CD40BDBB4804363BD4BF4A /* PowerbillRepository.swift */; };
+		2F58B455EAA52CC9B9CF0B8D /* PowerbillWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31F2620480A9DCA640F83A76 /* PowerbillWatchApp.swift */; };
+		32862806B6AEE789DAC9B924 /* PhoneSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 835B8D7B9CB9C14D75245F30 /* PhoneSync.swift */; };
 		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
 		36CB1D0466E23B32EA62F484 /* DayBanding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C4B7E1DC38F412DAAF8A448 /* DayBanding.swift */; };
 		37B5A9F05E72CBBED76A084F /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2DB51EF08EB38F56D3A5D60 /* Foundation.framework */; };
 		3A07D835E78B9EFE69EDFD5B /* PowerbillComplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78054BD6FBF1CF3DA2056EEC /* PowerbillComplication.swift */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
 		3C232E5CC33CFCD9E0481613 /* WatchPriceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79F620267076788FC0F71303 /* WatchPriceView.swift */; };
+		46094B3133B7122E2C8228CA /* WatchSchema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 855C5D9C814D850A52B21F96 /* WatchSchema.swift */; };
+		46B2E2ACE6156F9869A5B535 /* PowerbillComplication.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3800D77DEEF5067B939872D8 /* PowerbillComplication.appex */; };
 		52D7ACCB6BF63BC3055A25CA /* PowerbillWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59A26E94B87D99CC7E132910 /* PowerbillWatchApp.swift */; };
 		57112471CB7613ABA5EB7271 /* PowerbillRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 723BEDB1FD7C6E77639178B1 /* PowerbillRepository.swift */; };
+		5B326BAF48ECD2EB23AD2E61 /* WatchDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CED95346FC1FB9C6CA352D3 /* WatchDay.swift */; };
 		628EDC49623813E4A5339FE4 /* ComplicationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6EC3146968D3D3BF8007192 /* ComplicationView.swift */; };
 		631E5C34461A490AA4720B30 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 43C18959D19F41A8AFDA91EE /* PrivacyInfo.xcprivacy */; };
 		66663AFFAB1828A49259CBA6 /* ToggleDayIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53FD113800B1F6120034808F /* ToggleDayIntent.swift */; };
-		67DEA8F7256E3FFB9026BF0C /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2DB51EF08EB38F56D3A5D60 /* Foundation.framework */; };
+		683EAF80EBB3FAB2464AA72A /* PriceBand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03988F002F5B2F706AC53956 /* PriceBand.swift */; };
 		68C00AC24820C9DC3C551EE8 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 45BFF1A0EE8A7247F68E46C6 /* GoogleService-Info.plist */; };
 		6B83AE0FD72756971B6861D3 /* WatchLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59BAA9454F1C5D2452C21DD6 /* WatchLink.swift */; };
+		6F0BA7C530E8F17E37955B24 /* PriceInterval.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEEB398E222A10904E13A42C /* PriceInterval.swift */; };
+		6F2DCA2C22998D2B212CD307 /* PowerbillComplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFCAC21D26E9CED3BEC81449 /* PowerbillComplication.swift */; };
 		7371B12190B03273B4D09BCF /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 47451871944C54E0E4F041E5 /* Foundation.framework */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
+		7C2A88038CEBE7F1EC2AA2C7 /* WatchBands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99D6CBF272C36046B970ADF6 /* WatchBands.swift */; };
 		847EF02092CF2F053C7689C8 /* TariffDayFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 294BBEB94B9B467C0AF79F1E /* TariffDayFetcher.swift */; };
+		85D3EFA0B64D9C947F336721 /* PowerbillWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = B0409EDF8C14E2A3BC87C90B /* PowerbillWatch.app */; };
 		8BC401FD5E3B324C09053E6A /* PowerbillWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FFD7FD2D841415BC9B9ECDF7 /* PowerbillWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		8BD4BF303089348D6E5233F6 /* DayChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DE0811984C019F060E70D3C /* DayChart.swift */; };
+		8C90691C5096778866A16FAC /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2DB51EF08EB38F56D3A5D60 /* Foundation.framework */; };
 		90B6C80212BBBD25832017E8 /* PowerbillIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2294A8DFB00DA84E87BEC13 /* PowerbillIntents.swift */; };
-		90B7220AF7B080AD9B711057 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2DB51EF08EB38F56D3A5D60 /* Foundation.framework */; };
-		91749870C9DEEEFEE0002C99 /* ComplicationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 434D6BB64B1BCD093F30AEFC /* ComplicationView.swift */; };
-		96E03136E3083EBA41FB01B5 /* WatchLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 075B0C66EB922D72DC39CA2F /* WatchLink.swift */; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		98014E48E6A41586BAEFE442 /* PowerbillStore+Rows.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E9E5ABE57DF28B6C79C5F7F /* PowerbillStore+Rows.swift */; };
-		9ABE32415CBBB45B0BA0AEED /* WatchBands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64EB7F2F0204E3EE25F56D24 /* WatchBands.swift */; };
 		9BC98571FF9D1E35AF3C4901 /* CheapestWindowAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99C2670BE91017E08AFD21C4 /* CheapestWindowAttributes.swift */; };
-		9E712558A33665E566374BED /* WatchPriceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC3D49AD723E662BA33DE30B /* WatchPriceView.swift */; };
+		9EA1939DED54CDD04840F9F3 /* WatchDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CED95346FC1FB9C6CA352D3 /* WatchDay.swift */; };
 		9EA2567590E5371DF9936F96 /* WatchBands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 546C336E356DB0D0124D9DE9 /* WatchBands.swift */; };
 		A0BBEBE12837AD6C852BE650 /* CheapestWindowAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99C2670BE91017E08AFD21C4 /* CheapestWindowAttributes.swift */; };
 		A75814D33676A5582B76CEA9 /* WatchBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2F3945BEB6EE84AB568E876 /* WatchBridge.swift */; };
+		A9E5EABC0F2ECDBAE82ACA32 /* PowerbillStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39803EC8B3FDB3C9F0EE6CC6 /* PowerbillStore.swift */; };
+		AADDB7BA23B5C2B9C7027854 /* PowerbillStore+Rows.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBF3B6C11153BD983FA27100 /* PowerbillStore+Rows.swift */; };
+		B2E6B3A376134A2738CE1F41 /* WatchLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF88BE94AF5AE6D66E167EA0 /* WatchLink.swift */; };
 		BC6DED87BFFFA6B04DEBA4FB /* PriceBand.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED3D880D1A5A4E45A84140A0 /* PriceBand.swift */; };
-		BF7B4EAC2CEB9DCDA8160980 /* WatchDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38D0F69664328FF1328BAB4E /* WatchDay.swift */; };
-		C50474E6382FB42EEB694C4C /* PowerbillComplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = D039EA13522812C0694D458B /* PowerbillComplication.swift */; };
+		BDBF623F1D81CAE9530E5FEC /* SyncEnvelope.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F3847581ECA8ED0B98658D2 /* SyncEnvelope.swift */; };
 		C583D4B290266F6F30CCF1A1 /* WatchDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50DECEFE9085701B53146105 /* WatchDay.swift */; };
 		C5E19D140DA71F511F2E8FC6 /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E1F430BA189EC3AB62A4EAB /* Keychain.swift */; };
 		C6576DAE2955FA67F7B2CBBD /* CheapestWindowActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4863A440CD72C03D2A4114CF /* CheapestWindowActivity.swift */; };
 		C8B9F37DF155839BF0540271 /* PowerbillComplication.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D1E299A4004B9D85886BFED5 /* PowerbillComplication.appex */; };
-		D93E61139B0912FE89AF4E81 /* PowerbillWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8048E33B43BB48BBCB0B1D9 /* PowerbillWatchApp.swift */; };
+		CB782EA76D93C44C6C260DD0 /* WatchPriceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02518C8EC28EC373BCFD5450 /* WatchPriceView.swift */; };
+		CDB0789DCAE98CA9D123B7C6 /* WatchBands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99D6CBF272C36046B970ADF6 /* WatchBands.swift */; };
+		D1126D261079E7E669D990C6 /* WatchDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45E5360FD3866A64DA36D006 /* WatchDatabase.swift */; };
 		D9CE72476896F82F093A21CF /* WatchBands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 546C336E356DB0D0124D9DE9 /* WatchBands.swift */; };
+		DAF8F212E850E6FBC4D5E4D0 /* ComplicationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3E19685DA6D7A811AB8B23C /* ComplicationView.swift */; };
 		DE49F890590493EF601AE854 /* IsCheapNowIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4868413CFD4AA29D5E7979C5 /* IsCheapNowIntent.swift */; };
 		E0B679389E8E0BC0EC497205 /* WatchSchema.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7F7099CC151EB3C6949A9FE /* WatchSchema.swift */; };
 		E53EBD65A67A35FC2D7539D6 /* AppAttestBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3148B4BC7A55B4DE248F288 /* AppAttestBridge.swift */; };
@@ -70,9 +79,9 @@
 		ED858ACDED0AFAC14C7F040A /* PriceEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 259927137AC672976CB9E9F7 /* PriceEntryView.swift */; };
 		F0C5040B9DC765AD303AB480 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C48A5316F96622306D1CC3EB /* PrivacyInfo.xcprivacy */; };
 		F71FF26DAFB53E4CFF15A034 /* Pods_RunnerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7851D62255B4ACADFE05681F /* Pods_RunnerTests.framework */; };
+		F9BFF8A4D1C24A592BCEBE0B /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2DB51EF08EB38F56D3A5D60 /* Foundation.framework */; };
 		FC6EF6BD2DBA25D30012EFE6 /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FC6EF6B62DBA25D30012EFE6 /* OneSignalNotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		FC6EF6CD2DBA2A740012EFE6 /* OneSignalExtension in Frameworks */ = {isa = PBXBuildFile; productRef = FC6EF6CC2DBA2A740012EFE6 /* OneSignalExtension */; };
-		FF6413A0A2329F95B3DD054D /* PowerbillWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 9C537EFF491F983A294CF21B /* PowerbillWatch.app */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -82,13 +91,6 @@
 			proxyType = 1;
 			remoteGlobalIDString = 97C146ED1CF9000F007C117D;
 			remoteInfo = Runner;
-		};
-		3D1185F778EFBFE9C381FC1B /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = CB14274C82A7CF99CCD30F90;
-			remoteInfo = PowerbillComplication;
 		};
 		9B52976027A56646C3FADEF6 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -104,11 +106,18 @@
 			remoteGlobalIDString = F30473659F90322351D61122;
 			remoteInfo = PowerbillWidget;
 		};
-		EABBE40E00184577E9193577 /* PBXContainerItemProxy */ = {
+		C5046915B04A61414733305C /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 8DDFE64DCAA70EEE97FCC57B;
+			remoteGlobalIDString = 51AFF7F7657C4F34A348AE82;
+			remoteInfo = PowerbillComplication;
+		};
+		E662F0456B2D09058747B975 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 639B6B7520EBE6860ADEB6C9;
 			remoteInfo = PowerbillWatch;
 		};
 		FC6EF6BB2DBA25D30012EFE6 /* PBXContainerItemProxy */ = {
@@ -121,13 +130,13 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		1AC88884E87DF06A2B8E1CC1 /* Embed Watch Content */ = {
+		000FABC8425D1FE404A8EE57 /* Embed Watch Content */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
 			dstSubfolderSpec = 16;
 			files = (
-				FF6413A0A2329F95B3DD054D /* PowerbillWatch.app in Embed Watch Content */,
+				85D3EFA0B64D9C947F336721 /* PowerbillWatch.app in Embed Watch Content */,
 			);
 			name = "Embed Watch Content";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -142,13 +151,13 @@
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		D1585E9C48B8C8410538473F /* Embed Foundation Extensions */ = {
+		9B136C1F1F0B5533B4C3DD28 /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				C8B9F37DF155839BF0540271 /* PowerbillComplication.appex in Embed Foundation Extensions */,
+				46B2E2ACE6156F9869A5B535 /* PowerbillComplication.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -168,29 +177,33 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		02518C8EC28EC373BCFD5450 /* WatchPriceView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchPriceView.swift; sourceTree = "<group>"; };
+		03988F002F5B2F706AC53956 /* PriceBand.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceBand.swift; sourceTree = "<group>"; };
 		04DE9564001E9ED7A4B66CCB /* Pods-RunnerTests.debug-development.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug-development.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug-development.xcconfig"; sourceTree = "<group>"; };
 		04F208B2E6FF08711BF8B5AD /* PowerbillComplication.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PowerbillComplication.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		075B0C66EB922D72DC39CA2F /* WatchLink.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchLink.swift; sourceTree = "<group>"; };
 		084730B2BF1A397745366F16 /* PowerbillStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillStore.swift; sourceTree = "<group>"; };
 		08896A0CA540F40A031056B8 /* Pods-Runner.release-development.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release-development.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release-development.xcconfig"; sourceTree = "<group>"; };
 		10CA8FBC36F7630C0ACF4ECD /* Pods-Runner.profile-production.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile-production.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile-production.xcconfig"; sourceTree = "<group>"; };
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
 		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
 		168C26748FF1847E09E31977 /* Pods-Runner.debug-production.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug-production.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug-production.xcconfig"; sourceTree = "<group>"; };
+		18CD40BDBB4804363BD4BF4A /* PowerbillRepository.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillRepository.swift; sourceTree = "<group>"; };
 		23721E3A51762444833EE5FC /* Pods-RunnerTests.release-staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release-staging.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release-staging.xcconfig"; sourceTree = "<group>"; };
 		259927137AC672976CB9E9F7 /* PriceEntryView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceEntryView.swift; sourceTree = "<group>"; };
 		27836A5BBBF1FE53A0430CB7 /* WatchDatabase.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchDatabase.swift; sourceTree = "<group>"; };
 		293D37DB127949AF1EC4ADFC /* Pods-Runner.release-production.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release-production.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release-production.xcconfig"; sourceTree = "<group>"; };
 		294BBEB94B9B467C0AF79F1E /* TariffDayFetcher.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TariffDayFetcher.swift; sourceTree = "<group>"; };
+		31F2620480A9DCA640F83A76 /* PowerbillWatchApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillWatchApp.swift; sourceTree = "<group>"; };
 		32475FF204E9B3312C2536EE /* DayToggleButton.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DayToggleButton.swift; sourceTree = "<group>"; };
 		331C807B294A618700263BE5 /* RunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerTests.swift; sourceTree = "<group>"; };
 		331C8081294A63A400263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		38D0F69664328FF1328BAB4E /* WatchDay.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchDay.swift; sourceTree = "<group>"; };
+		3800D77DEEF5067B939872D8 /* PowerbillComplication.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PowerbillComplication.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		39803EC8B3FDB3C9F0EE6CC6 /* PowerbillStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillStore.swift; sourceTree = "<group>"; };
 		3B1171B30CCAB158E45D8BDB /* PowerbillWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PowerbillWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
-		434D6BB64B1BCD093F30AEFC /* ComplicationView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ComplicationView.swift; sourceTree = "<group>"; };
 		43C18959D19F41A8AFDA91EE /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		45BFF1A0EE8A7247F68E46C6 /* GoogleService-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "Runner/GoogleService-Info.plist"; sourceTree = "<group>"; };
+		45E5360FD3866A64DA36D006 /* WatchDatabase.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchDatabase.swift; sourceTree = "<group>"; };
 		4678D253E4A434BE7C1D8887 /* Pods-RunnerTests.profile-development.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile-development.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile-development.xcconfig"; sourceTree = "<group>"; };
 		47451871944C54E0E4F041E5 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		4863A440CD72C03D2A4114CF /* CheapestWindowActivity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CheapestWindowActivity.swift; sourceTree = "<group>"; };
@@ -203,7 +216,6 @@
 		59BAA9454F1C5D2452C21DD6 /* WatchLink.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchLink.swift; sourceTree = "<group>"; };
 		5DE0811984C019F060E70D3C /* DayChart.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DayChart.swift; sourceTree = "<group>"; };
 		5FAB61A6DE14A86D2F07C75E /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		64EB7F2F0204E3EE25F56D24 /* WatchBands.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchBands.swift; sourceTree = "<group>"; };
 		6C4B7E1DC38F412DAAF8A448 /* DayBanding.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DayBanding.swift; sourceTree = "<group>"; };
 		6FF795353F4F1038E9D52E68 /* Pods-RunnerTests.debug-production.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug-production.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug-production.xcconfig"; sourceTree = "<group>"; };
 		723BEDB1FD7C6E77639178B1 /* PowerbillRepository.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillRepository.swift; sourceTree = "<group>"; };
@@ -214,7 +226,11 @@
 		78E0A7A72DC9AD7400C4905E /* FlutterGeneratedPluginSwiftPackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = FlutterGeneratedPluginSwiftPackage; path = Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage; sourceTree = "<group>"; };
 		79F620267076788FC0F71303 /* WatchPriceView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchPriceView.swift; sourceTree = "<group>"; };
 		7AFA3C8E1D35360C0083082E /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Release.xcconfig; path = Flutter/Release.xcconfig; sourceTree = "<group>"; };
+		7CED95346FC1FB9C6CA352D3 /* WatchDay.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchDay.swift; sourceTree = "<group>"; };
 		7E9E5ABE57DF28B6C79C5F7F /* PowerbillStore+Rows.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "PowerbillStore+Rows.swift"; sourceTree = "<group>"; };
+		7F3847581ECA8ED0B98658D2 /* SyncEnvelope.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncEnvelope.swift; sourceTree = "<group>"; };
+		835B8D7B9CB9C14D75245F30 /* PhoneSync.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhoneSync.swift; sourceTree = "<group>"; };
+		855C5D9C814D850A52B21F96 /* WatchSchema.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchSchema.swift; sourceTree = "<group>"; };
 		900700AEDDB7AAD293CE3630 /* Pods-RunnerTests.debug-staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug-staging.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug-staging.xcconfig"; sourceTree = "<group>"; };
 		93CD2A8F8C9F75813DC67838 /* Pods-RunnerTests.release-development.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release-development.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release-development.xcconfig"; sourceTree = "<group>"; };
 		96BB9D0E357AD622A87DE868 /* PriceInterval.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceInterval.swift; sourceTree = "<group>"; };
@@ -226,30 +242,34 @@
 		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		99C2670BE91017E08AFD21C4 /* CheapestWindowAttributes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CheapestWindowAttributes.swift; sourceTree = "<group>"; };
+		99D6CBF272C36046B970ADF6 /* WatchBands.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchBands.swift; sourceTree = "<group>"; };
 		9C537EFF491F983A294CF21B /* PowerbillWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PowerbillWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9D307F238D1CFFD5DAA11DF3 /* TariffDay.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TariffDay.swift; sourceTree = "<group>"; };
 		9E1F430BA189EC3AB62A4EAB /* Keychain.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
 		A2DB51EF08EB38F56D3A5D60 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS11.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		AF88BE94AF5AE6D66E167EA0 /* WatchLink.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchLink.swift; sourceTree = "<group>"; };
+		B0409EDF8C14E2A3BC87C90B /* PowerbillWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PowerbillWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B0B751DD10C9F30DB8AE1B3F /* Pods-Runner.profile-development.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile-development.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile-development.xcconfig"; sourceTree = "<group>"; };
 		B2F3945BEB6EE84AB568E876 /* WatchBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchBridge.swift; sourceTree = "<group>"; };
 		B3148B4BC7A55B4DE248F288 /* AppAttestBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppAttestBridge.swift; sourceTree = "<group>"; };
 		B57C510500249D44824A1735 /* Pods-Runner.profile-staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile-staging.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile-staging.xcconfig"; sourceTree = "<group>"; };
-		BC3D49AD723E662BA33DE30B /* WatchPriceView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchPriceView.swift; sourceTree = "<group>"; };
 		C48A5316F96622306D1CC3EB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		C66AE62B2D7F773B1D8618D2 /* Pods-RunnerTests.profile-production.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile-production.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile-production.xcconfig"; sourceTree = "<group>"; };
 		CB833312363AFB63BBE1D5BF /* Pods-Runner.debug-staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug-staging.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug-staging.xcconfig"; sourceTree = "<group>"; };
 		CBE13C679863857A2C2EA24F /* Pods-RunnerTests.profile-staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile-staging.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile-staging.xcconfig"; sourceTree = "<group>"; };
-		D039EA13522812C0694D458B /* PowerbillComplication.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillComplication.swift; sourceTree = "<group>"; };
 		D1E299A4004B9D85886BFED5 /* PowerbillComplication.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PowerbillComplication.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		D2294A8DFB00DA84E87BEC13 /* PowerbillIntents.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillIntents.swift; sourceTree = "<group>"; };
 		D7F7099CC151EB3C6949A9FE /* WatchSchema.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchSchema.swift; sourceTree = "<group>"; };
+		DFCAC21D26E9CED3BEC81449 /* PowerbillComplication.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillComplication.swift; sourceTree = "<group>"; };
 		E787F37A12C68243D8089AD4 /* Pods-Runner.debug-development.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug-development.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug-development.xcconfig"; sourceTree = "<group>"; };
 		ED3D880D1A5A4E45A84140A0 /* PriceBand.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceBand.swift; sourceTree = "<group>"; };
+		EEEB398E222A10904E13A42C /* PriceInterval.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceInterval.swift; sourceTree = "<group>"; };
 		F2F07D75AAFE9C7F6687DBC2 /* Pods-Runner.release-staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release-staging.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release-staging.xcconfig"; sourceTree = "<group>"; };
+		F3E19685DA6D7A811AB8B23C /* ComplicationView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ComplicationView.swift; sourceTree = "<group>"; };
 		F6454B0605B413790DF61030 /* Pods_Runner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		F6EC3146968D3D3BF8007192 /* ComplicationView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ComplicationView.swift; sourceTree = "<group>"; };
-		F8048E33B43BB48BBCB0B1D9 /* PowerbillWatchApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillWatchApp.swift; sourceTree = "<group>"; };
 		F9C012ACF34E198E8A6D4BA5 /* LiveActivityBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveActivityBridge.swift; sourceTree = "<group>"; };
+		FBF3B6C11153BD983FA27100 /* PowerbillStore+Rows.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "PowerbillStore+Rows.swift"; sourceTree = "<group>"; };
 		FC6EF6B12DBA23B00012EFE6 /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
 		FC6EF6B62DBA25D30012EFE6 /* OneSignalNotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OneSignalNotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		FEE1054386AEA0409D77E774 /* PowerbillWidget.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = PowerbillWidget.entitlements; sourceTree = "<group>"; };
@@ -291,22 +311,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		6EA14C85A7DE45F2356BD26F /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				37B5A9F05E72CBBED76A084F /* Foundation.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		71E36F6321B2C5CFFAA57AA3 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				E8B72E84DAF8A8866A0BCBA5 /* Foundation.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		97C146EB1CF9000F007C117D /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -321,6 +325,22 @@
 			buildActionMask = 2147483647;
 			files = (
 				7371B12190B03273B4D09BCF /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D946892989E09CC3A5C6292A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F9BFF8A4D1C24A592BCEBE0B /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F64B08E69142407DE2BACC40 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8C90691C5096778866A16FAC /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -345,6 +365,16 @@
 			path = Attest;
 			sourceTree = "<group>";
 		};
+		05957A1B72DE7112F0300C45 /* Sync */ = {
+			isa = PBXGroup;
+			children = (
+				7F3847581ECA8ED0B98658D2 /* SyncEnvelope.swift */,
+				835B8D7B9CB9C14D75245F30 /* PhoneSync.swift */,
+			);
+			name = Sync;
+			path = Sync;
+			sourceTree = "<group>";
+		};
 		092F785130F95D4567887437 /* Watch */ = {
 			isa = PBXGroup;
 			children = (
@@ -361,6 +391,18 @@
 				D7F7099CC151EB3C6949A9FE /* WatchSchema.swift */,
 				084730B2BF1A397745366F16 /* PowerbillStore.swift */,
 				7E9E5ABE57DF28B6C79C5F7F /* PowerbillStore+Rows.swift */,
+			);
+			name = Local;
+			path = Local;
+			sourceTree = "<group>";
+		};
+		21D27C049C207FCCD4178EAC /* Local */ = {
+			isa = PBXGroup;
+			children = (
+				45E5360FD3866A64DA36D006 /* WatchDatabase.swift */,
+				855C5D9C814D850A52B21F96 /* WatchSchema.swift */,
+				39803EC8B3FDB3C9F0EE6CC6 /* PowerbillStore.swift */,
+				FBF3B6C11153BD983FA27100 /* PowerbillStore+Rows.swift */,
 			);
 			name = Local;
 			path = Local;
@@ -431,41 +473,14 @@
 			path = LiveActivity;
 			sourceTree = "<group>";
 		};
-		5B46A3F936D97E16AA91F834 /* PowerbillWatch */ = {
+		6B5CD033604E8F26C5BB8C44 /* Data */ = {
 			isa = PBXGroup;
 			children = (
-				59A26E94B87D99CC7E132910 /* PowerbillWatchApp.swift */,
-				79F620267076788FC0F71303 /* WatchPriceView.swift */,
-				59BAA9454F1C5D2452C21DD6 /* WatchLink.swift */,
-				50DECEFE9085701B53146105 /* WatchDay.swift */,
-				546C336E356DB0D0124D9DE9 /* WatchBands.swift */,
-				8556174487FEDA6089599D0A /* Domain */,
-				6447FC76AC26BE245998D05F /* Data */,
-				78054BD6FBF1CF3DA2056EEC /* PowerbillComplication.swift */,
-				F6EC3146968D3D3BF8007192 /* ComplicationView.swift */,
-			);
-			name = PowerbillWatch;
-			path = PowerbillWatch;
-			sourceTree = "<group>";
-		};
-		6447FC76AC26BE245998D05F /* Data */ = {
-			isa = PBXGroup;
-			children = (
-				1356912F0B351CA17639083E /* Local */,
+				21D27C049C207FCCD4178EAC /* Local */,
+				05957A1B72DE7112F0300C45 /* Sync */,
 			);
 			name = Data;
 			path = Data;
-			sourceTree = "<group>";
-		};
-		8556174487FEDA6089599D0A /* Domain */ = {
-			isa = PBXGroup;
-			children = (
-				ED3D880D1A5A4E45A84140A0 /* PriceBand.swift */,
-				96BB9D0E357AD622A87DE868 /* PriceInterval.swift */,
-				723BEDB1FD7C6E77639178B1 /* PowerbillRepository.swift */,
-			);
-			name = Domain;
-			path = Domain;
 			sourceTree = "<group>";
 		};
 		9740EEB11CF90186004384FC /* Flutter */ = {
@@ -492,7 +507,7 @@
 				45BFF1A0EE8A7247F68E46C6 /* GoogleService-Info.plist */,
 				F5BA772568FB9C5606512A1D /* Frameworks */,
 				418F4D19AE0A1831A5A8095E /* PowerbillWidget */,
-				5B46A3F936D97E16AA91F834 /* PowerbillWatch */,
+				BFCCD55EEA7FBC0B43A69338 /* PowerbillWatch */,
 			);
 			sourceTree = "<group>";
 		};
@@ -507,6 +522,8 @@
 				04F208B2E6FF08711BF8B5AD /* PowerbillComplication.appex */,
 				9C537EFF491F983A294CF21B /* PowerbillWatch.app */,
 				D1E299A4004B9D85886BFED5 /* PowerbillComplication.appex */,
+				B0409EDF8C14E2A3BC87C90B /* PowerbillWatch.app */,
+				3800D77DEEF5067B939872D8 /* PowerbillComplication.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -529,6 +546,34 @@
 				092F785130F95D4567887437 /* Watch */,
 			);
 			path = Runner;
+			sourceTree = "<group>";
+		};
+		9B416B218DF2F9517D1E2461 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				03988F002F5B2F706AC53956 /* PriceBand.swift */,
+				EEEB398E222A10904E13A42C /* PriceInterval.swift */,
+				18CD40BDBB4804363BD4BF4A /* PowerbillRepository.swift */,
+			);
+			name = Domain;
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		BFCCD55EEA7FBC0B43A69338 /* PowerbillWatch */ = {
+			isa = PBXGroup;
+			children = (
+				31F2620480A9DCA640F83A76 /* PowerbillWatchApp.swift */,
+				02518C8EC28EC373BCFD5450 /* WatchPriceView.swift */,
+				AF88BE94AF5AE6D66E167EA0 /* WatchLink.swift */,
+				7CED95346FC1FB9C6CA352D3 /* WatchDay.swift */,
+				99D6CBF272C36046B970ADF6 /* WatchBands.swift */,
+				9B416B218DF2F9517D1E2461 /* Domain */,
+				6B5CD033604E8F26C5BB8C44 /* Data */,
+				DFCAC21D26E9CED3BEC81449 /* PowerbillComplication.swift */,
+				F3E19685DA6D7A811AB8B23C /* ComplicationView.swift */,
+			);
+			name = PowerbillWatch;
+			path = PowerbillWatch;
 			sourceTree = "<group>";
 		};
 		F5BA772568FB9C5606512A1D /* Frameworks */ = {
@@ -561,23 +606,6 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		0AFA9B5047EFF2E3D7408005 /* PowerbillComplication */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 8D1C0D3E541164C53E614FB1 /* Build configuration list for PBXNativeTarget "PowerbillComplication" */;
-			buildPhases = (
-				F985BFF8EDC3E54D7C17E115 /* Sources */,
-				6EA14C85A7DE45F2356BD26F /* Frameworks */,
-				A6047F1A5309AD22BD10CB35 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = PowerbillComplication;
-			productName = PowerbillComplication;
-			productReference = D1E299A4004B9D85886BFED5 /* PowerbillComplication.appex */;
-			productType = "com.apple.product-type.app-extension";
-		};
 		331C8080294A63A400263BE5 /* RunnerTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 331C8087294A63A400263BE5 /* Build configuration list for PBXNativeTarget "RunnerTests" */;
@@ -597,23 +625,40 @@
 			productReference = 331C8081294A63A400263BE5 /* RunnerTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		8DDFE64DCAA70EEE97FCC57B /* PowerbillWatch */ = {
+		51AFF7F7657C4F34A348AE82 /* PowerbillComplication */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 462320B1D10106484AE2DC3B /* Build configuration list for PBXNativeTarget "PowerbillWatch" */;
+			buildConfigurationList = 4AA6A30B2CE31CD3EB3A3FFD /* Build configuration list for PBXNativeTarget "PowerbillComplication" */;
 			buildPhases = (
-				9B19FEBBF2C3693ED0E2AC6F /* Sources */,
-				71E36F6321B2C5CFFAA57AA3 /* Frameworks */,
-				4ECC8C2B228E41EE810D2AED /* Resources */,
-				D1585E9C48B8C8410538473F /* Embed Foundation Extensions */,
+				BF727C97899532B0335A958A /* Sources */,
+				D946892989E09CC3A5C6292A /* Frameworks */,
+				8D87B583C025BF77C878631F /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				7EE5891977532BC451AFA9F6 /* PBXTargetDependency */,
+			);
+			name = PowerbillComplication;
+			productName = PowerbillComplication;
+			productReference = 3800D77DEEF5067B939872D8 /* PowerbillComplication.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		639B6B7520EBE6860ADEB6C9 /* PowerbillWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3AD4DC8CD48FF9024440CD64 /* Build configuration list for PBXNativeTarget "PowerbillWatch" */;
+			buildPhases = (
+				029F983ED36925B854C40CE1 /* Sources */,
+				F64B08E69142407DE2BACC40 /* Frameworks */,
+				19C5BBB90F7A57E79D6F30C0 /* Resources */,
+				9B136C1F1F0B5533B4C3DD28 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B775D312539C1D8561F25265 /* PBXTargetDependency */,
 			);
 			name = PowerbillWatch;
 			productName = PowerbillWatch;
-			productReference = 9C537EFF491F983A294CF21B /* PowerbillWatch.app */;
+			productReference = B0409EDF8C14E2A3BC87C90B /* PowerbillWatch.app */;
 			productType = "com.apple.product-type.application";
 		};
 		97C146ED1CF9000F007C117D /* Runner */ = {
@@ -625,7 +670,7 @@
 				97C146EA1CF9000F007C117D /* Sources */,
 				97C146EB1CF9000F007C117D /* Frameworks */,
 				97C146EC1CF9000F007C117D /* Resources */,
-				1AC88884E87DF06A2B8E1CC1 /* Embed Watch Content */,
+				000FABC8425D1FE404A8EE57 /* Embed Watch Content */,
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
 				FC6EF6C92DBA25D30012EFE6 /* Embed Foundation Extensions */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
@@ -637,7 +682,7 @@
 			dependencies = (
 				FC6EF6BC2DBA25D30012EFE6 /* PBXTargetDependency */,
 				4FF72F54E6B176CEAF77840D /* PBXTargetDependency */,
-				A47779827EDA4474AD5024A0 /* PBXTargetDependency */,
+				1913B31E4FE42564F56800FE /* PBXTargetDependency */,
 			);
 			name = Runner;
 			packageProductDependencies = (
@@ -732,21 +777,21 @@
 				331C8080294A63A400263BE5 /* RunnerTests */,
 				FC6EF6B52DBA25D30012EFE6 /* OneSignalNotificationServiceExtension */,
 				F30473659F90322351D61122 /* PowerbillWidget */,
-				8DDFE64DCAA70EEE97FCC57B /* PowerbillWatch */,
-				0AFA9B5047EFF2E3D7408005 /* PowerbillComplication */,
+				639B6B7520EBE6860ADEB6C9 /* PowerbillWatch */,
+				51AFF7F7657C4F34A348AE82 /* PowerbillComplication */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		331C807F294A63A400263BE5 /* Resources */ = {
+		19C5BBB90F7A57E79D6F30C0 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		4ECC8C2B228E41EE810D2AED /* Resources */ = {
+		331C807F294A63A400263BE5 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -761,6 +806,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8D87B583C025BF77C878631F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		97C146EC1CF9000F007C117D /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -771,13 +823,6 @@
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
 				68C00AC24820C9DC3C551EE8 /* GoogleService-Info.plist in Resources */,
 				F0C5040B9DC765AD303AB480 /* PrivacyInfo.xcprivacy in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		A6047F1A5309AD22BD10CB35 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -903,6 +948,27 @@
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		029F983ED36925B854C40CE1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2F58B455EAA52CC9B9CF0B8D /* PowerbillWatchApp.swift in Sources */,
+				CB782EA76D93C44C6C260DD0 /* WatchPriceView.swift in Sources */,
+				B2E6B3A376134A2738CE1F41 /* WatchLink.swift in Sources */,
+				5B326BAF48ECD2EB23AD2E61 /* WatchDay.swift in Sources */,
+				7C2A88038CEBE7F1EC2AA2C7 /* WatchBands.swift in Sources */,
+				683EAF80EBB3FAB2464AA72A /* PriceBand.swift in Sources */,
+				6F0BA7C530E8F17E37955B24 /* PriceInterval.swift in Sources */,
+				2D4C73DBC8FAD121F4A06716 /* PowerbillRepository.swift in Sources */,
+				D1126D261079E7E669D990C6 /* WatchDatabase.swift in Sources */,
+				46094B3133B7122E2C8228CA /* WatchSchema.swift in Sources */,
+				A9E5EABC0F2ECDBAE82ACA32 /* PowerbillStore.swift in Sources */,
+				AADDB7BA23B5C2B9C7027854 /* PowerbillStore+Rows.swift in Sources */,
+				BDBF623F1D81CAE9530E5FEC /* SyncEnvelope.swift in Sources */,
+				32862806B6AEE789DAC9B924 /* PhoneSync.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		159D7C0655EFF5954D202219 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -944,33 +1010,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		9B19FEBBF2C3693ED0E2AC6F /* Sources */ = {
+		BF727C97899532B0335A958A /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				52D7ACCB6BF63BC3055A25CA /* PowerbillWatchApp.swift in Sources */,
-				3C232E5CC33CFCD9E0481613 /* WatchPriceView.swift in Sources */,
-				6B83AE0FD72756971B6861D3 /* WatchLink.swift in Sources */,
-				C583D4B290266F6F30CCF1A1 /* WatchDay.swift in Sources */,
-				9EA2567590E5371DF9936F96 /* WatchBands.swift in Sources */,
-				BC6DED87BFFFA6B04DEBA4FB /* PriceBand.swift in Sources */,
-				E5DC2959A801436289FF8DB9 /* PriceInterval.swift in Sources */,
-				57112471CB7613ABA5EB7271 /* PowerbillRepository.swift in Sources */,
-				E8A333A1244ADF3147EE3116 /* WatchDatabase.swift in Sources */,
-				E0B679389E8E0BC0EC497205 /* WatchSchema.swift in Sources */,
-				2AF6FDBFB0FC71F09EE4F082 /* PowerbillStore.swift in Sources */,
-				98014E48E6A41586BAEFE442 /* PowerbillStore+Rows.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		F985BFF8EDC3E54D7C17E115 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				3A07D835E78B9EFE69EDFD5B /* PowerbillComplication.swift in Sources */,
-				628EDC49623813E4A5339FE4 /* ComplicationView.swift in Sources */,
-				20EE8C5F2870E536919D4F19 /* WatchDay.swift in Sources */,
-				D9CE72476896F82F093A21CF /* WatchBands.swift in Sources */,
+				6F2DCA2C22998D2B212CD307 /* PowerbillComplication.swift in Sources */,
+				DAF8F212E850E6FBC4D5E4D0 /* ComplicationView.swift in Sources */,
+				9EA1939DED54CDD04840F9F3 /* WatchDay.swift in Sources */,
+				CDB0789DCAE98CA9D123B7C6 /* WatchBands.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -984,6 +1031,12 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		1913B31E4FE42564F56800FE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = PowerbillWatch;
+			target = 639B6B7520EBE6860ADEB6C9 /* PowerbillWatch */;
+			targetProxy = E662F0456B2D09058747B975 /* PBXContainerItemProxy */;
+		};
 		331C8086294A63A400263BE5 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 97C146ED1CF9000F007C117D /* Runner */;
@@ -995,17 +1048,11 @@
 			target = F30473659F90322351D61122 /* PowerbillWidget */;
 			targetProxy = C1042404889C028EB273F23E /* PBXContainerItemProxy */;
 		};
-		7EE5891977532BC451AFA9F6 /* PBXTargetDependency */ = {
+		B775D312539C1D8561F25265 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = PowerbillComplication;
-			target = 0AFA9B5047EFF2E3D7408005 /* PowerbillComplication */;
-			targetProxy = 9B52976027A56646C3FADEF6 /* PBXContainerItemProxy */;
-		};
-		A47779827EDA4474AD5024A0 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = PowerbillWatch;
-			target = 8DDFE64DCAA70EEE97FCC57B /* PowerbillWatch */;
-			targetProxy = EABBE40E00184577E9193577 /* PBXContainerItemProxy */;
+			target = 51AFF7F7657C4F34A348AE82 /* PowerbillComplication */;
+			targetProxy = C5046915B04A61414733305C /* PBXContainerItemProxy */;
 		};
 		FC6EF6BC2DBA25D30012EFE6 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -1193,6 +1240,29 @@
 			};
 			name = "Debug-development";
 		};
+		08565EA00878760F5693338A /* Profile-staging */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
+				INFOPLIST_KEY_NSExtensionPointIdentifier = "com.apple.widgetkit-extension";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.watchkitapp.complication;
+				PRODUCT_NAME = PowerbillComplication;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = "Profile-staging";
+		};
 		0BE93BC47F1E81814C2572E6 /* Release-production */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1215,6 +1285,64 @@
 				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
 			name = "Release-production";
+		};
+		138DA147ED921C82EDAA443D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SDKROOT = watchos;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		188CF19EB560FC24FF364A20 /* Debug-staging */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
+				INFOPLIST_KEY_NSExtensionPointIdentifier = "com.apple.widgetkit-extension";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.watchkitapp.complication;
+				PRODUCT_NAME = PowerbillComplication;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = "Debug-staging";
+		};
+		2C63B9316F153B35CEC9EC40 /* Profile-production */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = ni.devotion.powerbill;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.watchkitapp;
+				PRODUCT_NAME = PowerBill;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = "Profile-production";
 		};
 		30303779B7F3BAE8D5293B6B /* Profile-staging */ = {
 			isa = XCBuildConfiguration;
@@ -1292,58 +1420,18 @@
 			};
 			name = "Profile-staging";
 		};
-		32B2DBB6E87F88050F8079E5 /* Debug */ = {
+		31A278D580F078F060C364ED /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				SDKROOT = watchos;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = Debug;
-		};
-		389E7E47F7A7880149DCB696 /* Release-staging */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
-				INFOPLIST_KEY_NSExtensionPointIdentifier = "com.apple.widgetkit-extension";
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.watchkitapp.complication;
-				PRODUCT_NAME = PowerbillComplication;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
-				SUPPORTED_PLATFORMS = "watchos watchsimulator";
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
-				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 4;
 				VALIDATE_PRODUCT = YES;
 				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
-			name = "Release-staging";
-		};
-		39B8CBF0FD6405DACAD5E3BE /* Debug-staging */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
-				INFOPLIST_KEY_NSExtensionPointIdentifier = "com.apple.widgetkit-extension";
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.watchkitapp.complication;
-				PRODUCT_NAME = PowerbillComplication;
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SUPPORTED_PLATFORMS = "watchos watchsimulator";
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = "Debug-staging";
+			name = Release;
 		};
 		39DA2B00A818E770B5D96A40 /* Debug-production */ = {
 			isa = XCBuildConfiguration;
@@ -1366,51 +1454,6 @@
 				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
 			name = "Debug-production";
-		};
-		3BCF06E2CC0BF4046DD8DECF /* Debug-development */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
-				INFOPLIST_KEY_NSExtensionPointIdentifier = "com.apple.widgetkit-extension";
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.watchkitapp.complication;
-				PRODUCT_NAME = PowerbillComplication;
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SUPPORTED_PLATFORMS = "watchos watchsimulator";
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = "Debug-development";
-		};
-		3C3BD54453AD4FF5A40F3B60 /* Profile-production */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
-				INFOPLIST_KEY_NSExtensionPointIdentifier = "com.apple.widgetkit-extension";
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.watchkitapp.complication;
-				PRODUCT_NAME = PowerbillComplication;
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SUPPORTED_PLATFORMS = "watchos watchsimulator";
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				VALIDATE_PRODUCT = YES;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = "Profile-production";
 		};
 		3C9C55192B07AC99000E5FCD /* Debug-production */ = {
 			isa = XCBuildConfiguration;
@@ -2306,7 +2349,7 @@
 			};
 			name = "Profile-staging";
 		};
-		4571DFC93ABA642B5078EE98 /* Debug-production */ = {
+		4E2469DA2918B0E980DBC1BF /* Debug-production */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -2331,29 +2374,6 @@
 				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
 			name = "Debug-production";
-		};
-		4C1EFF6FD0E9413642638E4A /* Release-production */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
-				INFOPLIST_KEY_NSExtensionPointIdentifier = "com.apple.widgetkit-extension";
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.watchkitapp.complication;
-				PRODUCT_NAME = PowerbillComplication;
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SUPPORTED_PLATFORMS = "watchos watchsimulator";
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				VALIDATE_PRODUCT = YES;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = "Release-production";
 		};
 		519EF914524571114A103958 /* Profile-development */ = {
 			isa = XCBuildConfiguration;
@@ -2405,6 +2425,14 @@
 			};
 			name = "Profile-development";
 		};
+		53E124C3CCD9ABD0E037FCFD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SDKROOT = watchos;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
 		575E38FB5250F567822C42FD /* Release-development */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -2432,7 +2460,7 @@
 			};
 			name = "Release-development";
 		};
-		58CB56E696F02F84ACCFE14B /* Profile-development */ = {
+		598174C7E14DEC0712BB0FD2 /* Debug-development */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -2451,13 +2479,12 @@
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "watchos watchsimulator";
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 4;
-				VALIDATE_PRODUCT = YES;
 				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
-			name = "Profile-development";
+			name = "Debug-development";
 		};
 		5A2A8F647BAEB62EC717BD6E /* Release-staging */ = {
 			isa = XCBuildConfiguration;
@@ -2535,6 +2562,45 @@
 			};
 			name = "Release-staging";
 		};
+		5D102BF9E0629F0A2D15C739 /* Release-development */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = ni.devotion.powerbill;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.watchkitapp;
+				PRODUCT_NAME = PowerBill;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = "Release-development";
+		};
+		6248CDBF5B5CFFF21AE6E10F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
 		6A64B0491AFB14DD242CCAAC /* Debug-staging */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -2587,7 +2653,7 @@
 			};
 			name = "Debug-development";
 		};
-		7719D119473EBB828E594D3B /* Release-development */ = {
+		72D6548442964AF6F713B52A /* Release-staging */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -2612,7 +2678,7 @@
 				VALIDATE_PRODUCT = YES;
 				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
-			name = "Release-development";
+			name = "Release-staging";
 		};
 		7766BCE869D7717771F8CB94 /* Profile-staging */ = {
 			isa = XCBuildConfiguration;
@@ -2637,7 +2703,7 @@
 			};
 			name = "Profile-staging";
 		};
-		8645A8442FD7FB1E58BAC4D1 /* Debug-staging */ = {
+		8508533D5654DEB0DAB5FA3E /* Profile-staging */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -2656,12 +2722,40 @@
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "watchos watchsimulator";
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
 				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
-			name = "Debug-staging";
+			name = "Profile-staging";
+		};
+		85D3457D5F1C7C2F7A313FC0 /* Release-production */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = ni.devotion.powerbill;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.watchkitapp;
+				PRODUCT_NAME = PowerBill;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = "Release-production";
 		};
 		88094B46FD73EB54811A5F6B /* Release-production */ = {
 			isa = XCBuildConfiguration;
@@ -2762,7 +2856,29 @@
 			};
 			name = "Release-staging";
 		};
-		8AC7CD77DDB757EF5EA3C4E8 /* Release-development */ = {
+		8EAB40609303B6FE816D4BC0 /* Debug-development */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
+				INFOPLIST_KEY_NSExtensionPointIdentifier = "com.apple.widgetkit-extension";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.watchkitapp.complication;
+				PRODUCT_NAME = PowerbillComplication;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = "Debug-development";
+		};
+		93761E0327F284022A94BC69 /* Profile-production */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
@@ -2783,61 +2899,7 @@
 				VALIDATE_PRODUCT = YES;
 				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
-			name = "Release-development";
-		};
-		8E95E1043D6B6E44059F6294 /* Profile-production */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
-				INFOPLIST_KEY_WKApplication = YES;
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = ni.devotion.powerbill;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.watchkitapp;
-				PRODUCT_NAME = PowerBill;
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SUPPORTED_PLATFORMS = "watchos watchsimulator";
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				VALIDATE_PRODUCT = YES;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
 			name = "Profile-production";
-		};
-		93FEC2C0FC309D5D522BE2EB /* Release-staging */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
-				INFOPLIST_KEY_WKApplication = YES;
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = ni.devotion.powerbill;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.watchkitapp;
-				PRODUCT_NAME = PowerBill;
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SUPPORTED_PLATFORMS = "watchos watchsimulator";
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				VALIDATE_PRODUCT = YES;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = "Release-staging";
 		};
 		94B7C07D793F250D2569A73B /* Release-development */ = {
 			isa = XCBuildConfiguration;
@@ -2862,7 +2924,7 @@
 			};
 			name = "Release-development";
 		};
-		9629C062421AE2BE8BE6EE4D /* Profile-development */ = {
+		95F5BFE7E863CE302CC8844E /* Release-production */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
@@ -2883,7 +2945,7 @@
 				VALIDATE_PRODUCT = YES;
 				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
-			name = "Profile-development";
+			name = "Release-production";
 		};
 		96BC64A1E49CCFA01C7987DF /* Debug-staging */ = {
 			isa = XCBuildConfiguration;
@@ -2967,77 +3029,6 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = "Debug-staging";
-		};
-		9B970D3040DDBC4B2682B765 /* Profile-staging */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
-				INFOPLIST_KEY_NSExtensionPointIdentifier = "com.apple.widgetkit-extension";
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.watchkitapp.complication;
-				PRODUCT_NAME = PowerbillComplication;
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SUPPORTED_PLATFORMS = "watchos watchsimulator";
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				VALIDATE_PRODUCT = YES;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = "Profile-staging";
-		};
-		9C06A527414197AAF7330DD9 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				SDKROOT = watchos;
-				VALIDATE_PRODUCT = YES;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = Release;
-		};
-		9EEEA975D2AABCDDA7F8669C /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = Debug;
-		};
-		9F31A5C003A09D30D96F3B66 /* Release-production */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
-				INFOPLIST_KEY_WKApplication = YES;
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = ni.devotion.powerbill;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.watchkitapp;
-				PRODUCT_NAME = PowerBill;
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SUPPORTED_PLATFORMS = "watchos watchsimulator";
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				VALIDATE_PRODUCT = YES;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = "Release-production";
 		};
 		A812F57522978E38DE44AE75 /* Release-development */ = {
 			isa = XCBuildConfiguration;
@@ -3164,6 +3155,32 @@
 			};
 			name = "Profile-staging";
 		};
+		C05EF76359BC79EEB1BEF24A /* Debug-staging */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = ni.devotion.powerbill;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.watchkitapp;
+				PRODUCT_NAME = PowerBill;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = "Debug-staging";
+		};
 		C323DD692A62C65C6AE4F8CD /* Release-staging */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -3191,7 +3208,7 @@
 			};
 			name = "Release-staging";
 		};
-		C431C4D4E52971E9455EE564 /* Debug-production */ = {
+		C7D2E8B215165E4669CE9D0E /* Release-staging */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
@@ -3206,25 +3223,13 @@
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "watchos watchsimulator";
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = "Debug-production";
-		};
-		C657B6283D90DCDB2964A0CD /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = 4;
 				VALIDATE_PRODUCT = YES;
 				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
-			name = Release;
+			name = "Release-staging";
 		};
 		C9CD14E239C61B13F496F65C /* Debug-development */ = {
 			isa = XCBuildConfiguration;
@@ -3296,6 +3301,33 @@
 				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
 			name = "Debug-production";
+		};
+		D052D5EBDBEA8924B1EAB489 /* Profile-development */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = ni.devotion.powerbill;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.watchkitapp;
+				PRODUCT_NAME = PowerBill;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = "Profile-development";
 		};
 		D59B0CBE1C02DB9D17932AB2 /* Profile-production */ = {
 			isa = XCBuildConfiguration;
@@ -3407,6 +3439,29 @@
 			};
 			name = "Debug-production";
 		};
+		DC12BDEBBBD5A4EA646F75B0 /* Release-development */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
+				INFOPLIST_KEY_NSExtensionPointIdentifier = "com.apple.widgetkit-extension";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.watchkitapp.complication;
+				PRODUCT_NAME = PowerbillComplication;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = "Release-development";
+		};
 		DD7F45B720E31C71AD545A41 /* Profile-production */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -3483,6 +3538,28 @@
 			};
 			name = "Profile-production";
 		};
+		E08D3D0EE4AD29F9FE7C27D5 /* Debug-production */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
+				INFOPLIST_KEY_NSExtensionPointIdentifier = "com.apple.widgetkit-extension";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.watchkitapp.complication;
+				PRODUCT_NAME = PowerbillComplication;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = "Debug-production";
+		};
 		E6453AA92CCD80E8C32F30AC /* Release-production */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -3509,59 +3586,6 @@
 				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
 			name = "Release-production";
-		};
-		E99D8253A9CD450BA213542C /* Profile-staging */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
-				INFOPLIST_KEY_WKApplication = YES;
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = ni.devotion.powerbill;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.watchkitapp;
-				PRODUCT_NAME = PowerBill;
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SUPPORTED_PLATFORMS = "watchos watchsimulator";
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				VALIDATE_PRODUCT = YES;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = "Profile-staging";
-		};
-		F5A6F2F94C2A3CE8F898E880 /* Debug-development */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
-				INFOPLIST_KEY_WKApplication = YES;
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = ni.devotion.powerbill;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.watchkitapp;
-				PRODUCT_NAME = PowerBill;
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SUPPORTED_PLATFORMS = "watchos watchsimulator";
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = "Debug-development";
 		};
 		FC6EF6C02DBA25D30012EFE6 /* Debug-production */ = {
 			isa = XCBuildConfiguration;
@@ -4268,6 +4292,29 @@
 			};
 			name = "Profile-development";
 		};
+		FFCB25BFA44F8AF53E94AE81 /* Profile-development */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
+				INFOPLIST_KEY_NSExtensionPointIdentifier = "com.apple.widgetkit-extension";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.watchkitapp.complication;
+				PRODUCT_NAME = PowerbillComplication;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = "Profile-development";
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -4287,34 +4334,34 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = "Release-production";
 		};
-		462320B1D10106484AE2DC3B /* Build configuration list for PBXNativeTarget "PowerbillWatch" */ = {
+		3AD4DC8CD48FF9024440CD64 /* Build configuration list for PBXNativeTarget "PowerbillWatch" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				CFEB6CC9703FC45AFED6FCCF /* Debug-production */,
-				6A64B0491AFB14DD242CCAAC /* Debug-staging */,
-				6EFFB8ACF45DD83C87EA4671 /* Debug-development */,
-				E6453AA92CCD80E8C32F30AC /* Release-production */,
-				C323DD692A62C65C6AE4F8CD /* Release-staging */,
-				575E38FB5250F567822C42FD /* Release-development */,
-				D59B0CBE1C02DB9D17932AB2 /* Profile-production */,
-				BC7ECB7FB011A68B216499DF /* Profile-staging */,
-				5271A2348963342CFCAA4182 /* Profile-development */,
+				4E2469DA2918B0E980DBC1BF /* Debug-production */,
+				C05EF76359BC79EEB1BEF24A /* Debug-staging */,
+				598174C7E14DEC0712BB0FD2 /* Debug-development */,
+				85D3457D5F1C7C2F7A313FC0 /* Release-production */,
+				72D6548442964AF6F713B52A /* Release-staging */,
+				5D102BF9E0629F0A2D15C739 /* Release-development */,
+				2C63B9316F153B35CEC9EC40 /* Profile-production */,
+				8508533D5654DEB0DAB5FA3E /* Profile-staging */,
+				D052D5EBDBEA8924B1EAB489 /* Profile-development */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		8D1C0D3E541164C53E614FB1 /* Build configuration list for PBXNativeTarget "PowerbillComplication" */ = {
+		4AA6A30B2CE31CD3EB3A3FFD /* Build configuration list for PBXNativeTarget "PowerbillComplication" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				39DA2B00A818E770B5D96A40 /* Debug-production */,
-				ABE361552A81A902F83DED03 /* Debug-staging */,
-				C9CD14E239C61B13F496F65C /* Debug-development */,
-				0BE93BC47F1E81814C2572E6 /* Release-production */,
-				882B2358C269BF7519F7C375 /* Release-staging */,
-				94B7C07D793F250D2569A73B /* Release-development */,
-				CD581816D25D12686AAFD93F /* Profile-production */,
-				7766BCE869D7717771F8CB94 /* Profile-staging */,
-				519EF914524571114A103958 /* Profile-development */,
+				E08D3D0EE4AD29F9FE7C27D5 /* Debug-production */,
+				188CF19EB560FC24FF364A20 /* Debug-staging */,
+				8EAB40609303B6FE816D4BC0 /* Debug-development */,
+				95F5BFE7E863CE302CC8844E /* Release-production */,
+				C7D2E8B215165E4669CE9D0E /* Release-staging */,
+				DC12BDEBBBD5A4EA646F75B0 /* Release-development */,
+				93761E0327F284022A94BC69 /* Profile-production */,
+				08565EA00878760F5693338A /* Profile-staging */,
+				FFCB25BFA44F8AF53E94AE81 /* Profile-development */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

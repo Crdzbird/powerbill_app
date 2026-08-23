@@ -53,3 +53,15 @@ extension NullablePriceFormatting on Decimal? {
     return value == null ? placeholder : value.asPrice;
   }
 }
+
+/// Display formatting for quantities that are not money.
+extension QuantityFormatting on Decimal {
+  /// Two decimal places, without the trailing zeros.
+  ///
+  /// For kWh. The charge planner buys whole minutes and rounds the last one
+  /// up, so a 20 kWh target is met by a plan delivering 20.0033333333, and
+  /// printing a `Decimal` prints every digit of it. Two places is finer than
+  /// any charger acts on, and `Decimal` normalises away what is left, so a
+  /// round number still reads as one.
+  String get forDisplay => round(scale: 2).toString();
+}

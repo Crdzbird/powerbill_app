@@ -96,6 +96,29 @@ void main() {
     }
   });
 
+  testWidgets('says what it delivers in kWh, not in float noise', (
+    tester,
+  ) async {
+    // The last slot is charged for whole minutes rounded up, so a plan meets a
+    // round target by delivering a hair over it. Printed exactly, that reached
+    // the screen as "Delivers 20.0033333333 kWh".
+    await pump(tester);
+
+    final delivers = tester
+        .widgetList<Text>(find.byType(Text))
+        .map((text) => text.data)
+        .whereType<String>()
+        .firstWhere(
+          (label) => label.contains('kWh') && label.contains('eliver'),
+        );
+
+    expect(
+      delivers,
+      isNot(matches(RegExp(r'\.\d{3,}'))),
+      reason: 'no more than two decimals belong on a kWh figure',
+    );
+  });
+
   testWidgets('no prices is said rather than shown as a free charge', (
     tester,
   ) async {

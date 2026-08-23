@@ -33,7 +33,11 @@ class ChargeSummary extends StatelessWidget {
               ),
             ),
             Text(
-              context.l10n.chargeDelivers(plan.energy.toString()),
+              // Rounded for reading. The last slot is charged for whole
+              // minutes rounded up, so the plan usually delivers a hair more
+              // than was asked for, and printed exactly that reached the
+              // screen as "20.0033333333 kWh".
+              context.l10n.chargeDelivers(plan.energy.forDisplay),
               style: context.textTheme.bodyMedium?.copyWith(
                 color: context.colorScheme.onPrimaryContainer,
               ),
@@ -53,7 +57,7 @@ class ChargeSummary extends StatelessWidget {
             // admits the deadline arrives first.
             if (plan.isShort && plan.target > Decimal.zero)
               Text(
-                context.l10n.chargeShort(plan.shortfall.toString()),
+                context.l10n.chargeShort(plan.shortfall.forDisplay),
                 style: context.textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.w700,
                   color: context.colorScheme.error,

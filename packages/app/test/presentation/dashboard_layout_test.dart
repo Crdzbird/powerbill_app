@@ -286,15 +286,38 @@ void main() {
       );
     });
 
-    testWidgets('the tablet chart stays inside its column', (tester) async {
-      // The chart defaults to the width of the whole window, which in a
-      // two-column row is twice the room it has.
+    testWidgets('a portrait tablet gets a wide chart, not a tall one', (
+      tester,
+    ) async {
+      // This was two columns and looked wrong: a curve read left to right was
+      // squeezed into 260 points against 340, and the pair floated in the
+      // middle of a screen three times their height. A tall screen wants the
+      // day under the price.
       await pumpDashboard(tester, const Size(834, 1112), coveringNow: true);
 
+      final chart = tester.getSize(find.byType(TrendChart));
       expect(tester.takeException(), isNull);
       expect(
+        chart.width,
+        greaterThan(chart.height),
+        reason: 'a day is read left to right',
+      );
+      expect(chart.width, greaterThan(834 / 2));
+    });
+
+    testWidgets('a landscape tablet puts the day beside the price', (
+      tester,
+    ) async {
+      // Wide and short is the shape that wants columns, and there the chart
+      // has to stay inside its own: left alone it takes the width of the whole
+      // window, which is more than twice the room it has.
+      await pumpDashboard(tester, const Size(1112, 834), coveringNow: true);
+
+      expect(tester.takeException(), isNull);
+      expect(find.byType(TabletDashboard), findsOneWidget);
+      expect(
         tester.getSize(find.byType(TrendChart)).width,
-        lessThan(834 / 2),
+        lessThan(1112 / 2),
       );
     });
 

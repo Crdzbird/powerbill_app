@@ -1,4 +1,5 @@
 import 'package:app/main_development.dart' as app;
+import 'package:app/presentation/dashboard/widgets/lottie_loader.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -15,6 +16,15 @@ import 'tour.dart';
 /// Scripted because it will be re-recorded. The 4.2 answer is still being
 /// built, and every time a screen changes the video is stale; doing this by
 /// hand means an uneven tour that nobody wants to redo.
+///
+/// The order is an argument, not a menu. Each screen answers the objection
+/// that the last one leaves open: a price is only a number, so here is what to
+/// do about it; a recommendation is only a claim, so here is the tariff it
+/// came from; a day is only today, so here is the month behind it.
+///
+/// Navigation between sections is by tab rather than by back button. Half of
+/// these screens are pushed and half replace the branch, and a tab is the one
+/// affordance that means the same thing from either.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -36,22 +46,59 @@ void main() {
     // last time and read as a web page.
     await tour.hold(5);
 
-    // 2. The cheapest window to run something in, which is the answer a price
-    // on its own does not give.
+    // 2. The whole day as a chart, and every interval under it with tax and
+    // without. The animation is the way through, and carries no text.
+    await tour.tapWidget(find.byType(LoattieLoader), 'the day chart');
+    await tour.hold(7);
+    // Back rather than the tab. The dashboard reaches this by replacing its
+    // branch, so tapping the tab again returns to the chart rather than to the
+    // dashboard, and the calendar this tour needs next is not on it.
+    await tour.back();
+
+    // 3. The cheapest window to run something in, which is the answer a price
+    // on its own does not give. Three loads, because the window moves with the
+    // load: the point is that this is computed here and not published
+    // anywhere.
     await tour.tapText('Best hours');
     await tour.hold(6);
+    await tour.tapText('Dishwasher');
+    await tour.hold(5);
+    // The loads are a horizontal list and the car is off the right edge, so it
+    // has to be scrolled in before it can be tapped. Worth showing anyway:
+    // a reviewer should see that the row goes on past what fits.
+    await tour.scrollTo(
+      'Electric car',
+      scrollable: tour.rowHolding('Dishwasher'),
+    );
+    await tour.hold(2);
+    await tour.tapText('Electric car');
+    await tour.hold(5);
 
-    // 3. The regulated tariff against the wholesale market.
+    // 4. And the one load whose hours do not have to be in a row. A car
+    // stopped halfway through a charge is halfway charged, so the planner
+    // solves a different problem to the one above it.
+    await tour.tapText('Plan a charge');
+    await tour.hold(8);
+
+    // 5. The regulated tariff against the wholesale market, which is where the
+    // recommendation above got its numbers.
     await tour.tapText('Compare');
-    await tour.hold(6);
+    await tour.hold(8);
 
-    // 4. Ten days of published prices. This was empty at the last submission.
+    // 6. Every published day, and one of them opened. This screen returned
+    // nothing at the last submission.
     await tour.tapText('PowerBill');
     await tour.tapIcon(Icons.calendar_month);
     await tour.hold(7);
-    await tour.back();
+    // A day early in the month, which the published window reaches for most of
+    // it. On a day it does not, the cell is not tappable and the tour simply
+    // stays on the calendar, which is still the screen being shown.
+    await tour.tapIfPresent('9');
+    await tour.hold(6);
+    await tour.backUntilIcon(Icons.settings);
 
-    // 5. What the app claims to do, so the claims can be checked against 1-4.
+    // 7. What the app claims to do, so the claims can be checked against the
+    // screens above rather than taken on trust.
     await tour.tapIcon(Icons.settings);
     await tour.tapText('Features');
     await tour.hold(8);
@@ -59,14 +106,20 @@ void main() {
     await tour.hold(6);
     await tour.back();
 
-    // 6. The price alerts, worked out on the device from the day above.
+    // 8. Which published series the prices come from. Spain has two, and the
+    // app does not quietly pick one.
+    await tour.tapText('PVPC series');
+    await tour.hold(6);
+    await tour.back();
+
+    // 9. The price alerts, worked out on the device from the day above.
     //
     // Last, and it has to be last. Switching one on asks iOS for permission,
     // and that alert cannot be answered from here: `simctl privacy` has no
     // notifications service, and the alert is the app's own modal rather than
     // anything in the Flutter view. So this is where the tour stops, on
-    // purpose, with the ask on screen — which is the right place for a
-    // reviewer to stop watching anyway.
+    // purpose, with the ask on screen, which is the right place for a reviewer
+    // to stop watching anyway.
     await tour.scrollTo('Cheapest hour');
     await tour.hold(5);
     await tour.tapAndLeave('Cheapest hour', 6);

@@ -83,6 +83,17 @@ final class Tour {
     return true;
   }
 
+  /// Taps [target], failing if it is not on screen.
+  ///
+  /// For the things a tour has to reach that carry no text of their own: the
+  /// dashboard's animation is the way through to the chart, and all it offers
+  /// a finder is its own type.
+  Future<void> tapWidget(Finder target, String what) async {
+    expect(target, findsWidgets, reason: 'the tour expects $what here');
+    await _tester.tap(target.first, warnIfMissed: false);
+    await settle();
+  }
+
   /// Taps [icon], failing if it is not on screen.
   Future<void> tapIcon(IconData icon) async {
     final target = find.byIcon(icon).first;
@@ -105,14 +116,29 @@ final class Tour {
   }
 
   /// Scrolls until [label] is on screen.
-  Future<void> scrollTo(String label) async {
+  ///
+  /// [scrollable] picks which one to move on a screen with more than one, and
+  /// the axis comes from the scrollable itself. Best hours needs it: the loads
+  /// are a horizontal list inside a vertical page, there has never been room
+  /// for all five, and the last of them is off the right edge until something
+  /// scrolls it in.
+  /// The target is deliberately not narrowed with `.first`. This polls the
+  /// finder until it hits, and `.first` on a finder matching nothing throws
+  /// rather than reporting nothing, so narrowing it here turns "not scrolled
+  /// into view yet", the normal state on the first pass, into a crash.
+  Future<void> scrollTo(String label, {Finder? scrollable}) async {
     await _tester.scrollUntilVisible(
-      find.text(label).first,
+      find.text(label),
       200,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: scrollable ?? find.byType(Scrollable).first,
     );
     await settle();
   }
+
+  /// The scrollable [label] sits inside, for [scrollTo].
+  Finder rowHolding(String label) => find
+      .ancestor(of: find.text(label), matching: find.byType(Scrollable))
+      .first;
 
   /// Goes back, whichever affordance the screen offers.
   ///
@@ -120,6 +146,32 @@ final class Tour {
   /// finds none: the shared bar puts a Material [BackButton] inside the
   /// Cupertino one, and History supplies a chevron of its own.
   Future<void> back() async {
+    if (await _stepBack()) return;
+    fail('the tour found nothing to go back with');
+  }
+
+  /// Goes back until [icon] is on screen.
+  ///
+  /// The way home from anywhere. Tapping a tab that is already selected does
+  /// not pop the branch under it, so a screen pushed from the dashboard is
+  /// still there when the dashboard's tab is tapped, and the tour reaches for
+  /// something that went with it. How many pushes are on the stack is not
+  /// always known either: the calendar opens a day only where that day
+  /// published prices.
+  Future<void> backUntilIcon(IconData icon, {int limit = 3}) async {
+    for (var i = 0; i <= limit; i++) {
+      if (find.byIcon(icon).evaluate().isNotEmpty) return;
+      if (!await _stepBack()) break;
+    }
+    expect(
+      find.byIcon(icon),
+      findsWidgets,
+      reason: 'the tour could not get back to $icon',
+    );
+  }
+
+  /// Presses whichever back affordance the screen offers, if it offers one.
+  Future<bool> _stepBack() async {
     for (final candidate in [
       find.byType(BackButton),
       find.byIcon(Icons.chevron_left),
@@ -127,8 +179,8 @@ final class Tour {
       if (candidate.evaluate().isEmpty) continue;
       await _tester.tap(candidate.first, warnIfMissed: false);
       await settle();
-      return;
+      return true;
     }
-    fail('the tour found nothing to go back with');
+    return false;
   }
 }

@@ -30,7 +30,29 @@ BRAND = (48, 96, 128)
 LIFT = (74, 134, 172)
 PAPER = (248, 249, 255)
 
+# The canvas being drawn. Both store slots are generated from the same code,
+# so this is a global the generator sets rather than a constant: every helper
+# below already measures against it, and threading a size through all of them
+# to change it twice per run would be worse.
 W, H = 1320, 2868
+SCALE = 1.0
+
+
+def set_canvas(width: int, height: int) -> None:
+    """Points the drawing at one of the two store sizes.
+
+    SCALE is against the 6.9 inch phone, which every size in this file was
+    picked on. An iPad page drawn with the phone's type would have a headline
+    two thirds the size it should be.
+    """
+    global W, H, SCALE
+    W, H = width, height
+    SCALE = width / 1320
+
+
+def px(value: float) -> int:
+    """A size chosen on the phone canvas, at the current one."""
+    return round(value * SCALE)
 
 
 def font(weight: str, size: int) -> ImageFont.FreeTypeFont:
@@ -125,11 +147,11 @@ def tracked(draw: ImageDraw.ImageDraw, text: str, f: ImageFont.FreeTypeFont,
 
 def eyebrow(draw: ImageDraw.ImageDraw, text: str, y: int) -> int:
     """The small label above a headline, centred."""
-    f = font("bold", 32)
-    track = 7
+    f = font("bold", px(32))
+    track = px(7)
     width = sum(draw.textlength(c, font=f) + track for c in text) - track
     tracked(draw, text, f, (W - width) / 2, y, (150, 196, 232), track)
-    return y + 58
+    return y + px(58)
 
 
 def wrap(draw: ImageDraw.ImageDraw, text: str, f: ImageFont.FreeTypeFont, limit: int) -> list[str]:
@@ -149,7 +171,7 @@ def wrap(draw: ImageDraw.ImageDraw, text: str, f: ImageFont.FreeTypeFont, limit:
 def caption(draw: ImageDraw.ImageDraw, head: str, sub: str, top: int,
             label: str | None = None) -> int:
     """Headline and supporting line, centred. Returns the y it ended at."""
-    margin = 96
+    margin = px(96)
     limit = W - margin * 2
     y = eyebrow(draw, label, top) if label else top
 
@@ -160,7 +182,7 @@ def caption(draw: ImageDraw.ImageDraw, head: str, sub: str, top: int,
     def fits(lines: list[str]) -> bool:
         return len(lines) <= 2 and not (len(lines) == 2 and len(lines[-1].split()) == 1)
 
-    for size in (82, 74, 66, 60):
+    for size in (px(82), px(74), px(66), px(60)):
         f_head = font("black", size)
         lines = wrap(draw, head, f_head, limit)
         if fits(lines):
@@ -169,12 +191,12 @@ def caption(draw: ImageDraw.ImageDraw, head: str, sub: str, top: int,
         w = draw.textlength(line, font=f_head)
         draw.text(((W - w) / 2, y), line, font=f_head, fill=PAPER)
         y += round(size * 1.17)
-    y += 18
-    f_sub = font("regular", 44)
-    for line in wrap(draw, sub, f_sub, limit - 60):
+    y += px(18)
+    f_sub = font("regular", px(44))
+    for line in wrap(draw, sub, f_sub, limit - px(60)):
         w = draw.textlength(line, font=f_sub)
         draw.text(((W - w) / 2, y), line, font=f_sub, fill=(214, 228, 240))
-        y += 58
+        y += px(58)
     return y
 
 
@@ -183,26 +205,31 @@ def stage(head: str, sub: str, label: str | None) -> tuple[Image.Image, int]:
     canvas = gradient((W, H), BRAND, INK).convert("RGBA")
     # A pool of light where the device will sit, so it lifts off the gradient
     # instead of lying on it.
-    canvas.alpha_composite(glow((W, H), (W // 2, 1750), 1100, LIFT))
+    canvas.alpha_composite(glow((W, H), (W // 2, px(1750)), px(1100), LIFT))
     draw = ImageDraw.Draw(canvas)
-    return canvas, caption(draw, head, sub, top=140, label=label)
+    return canvas, caption(draw, head, sub, top=px(140), label=label)
 
 
 def framed(shot: Path, head: str, sub: str, out: Path, label: str | None = None) -> None:
     """One store screenshot: caption above, the device bleeding off the bottom."""
     canvas, y = stage(head, sub, label)
 
-    screen_w = 1000
+    # A fraction of the canvas rather than a number of points: the two store
+    # sizes have very different shapes, and 1000 of 1320 is a phone filling its
+    # page while 1000 of 2064 is a phone lost on one.
+    screen_w = round(W * 0.758)
     device = Image.open(shot).convert("RGB")
     device = device.resize((screen_w, round(device.height * screen_w / device.width)), Image.LANCZOS)
-    device = bezel(device, 58)
+    device = bezel(device, px(58), rim=max(px(16), 8))
 
     # Directly under the caption rather than at a fixed line: a constant left a
     # band of empty gradient under the one-line headlines and none under the
     # two-line ones, so the set did not sit still from screen to screen.
     x = (W - device.width) // 2
-    y += 66
-    canvas.alpha_composite(shadow(device.size, 74, 46, 12), (x - 92, y - 76))
+    y += px(66)
+    canvas.alpha_composite(
+        shadow(device.size, px(74), px(46), px(12)), (x - px(92), y - px(76))
+    )
     canvas.alpha_composite(device, (x, y))
     canvas.convert("RGB").save(out, "PNG")
     print(f"  {out.relative_to(ROOT)}")
@@ -214,7 +241,8 @@ def framed(shot: Path, head: str, sub: str, out: Path, label: str | None = None)
 WIDGET_CROP = (92, 272, 1224, 812)
 
 
-def widget_page(shot: Path, head: str, sub: str, out: Path, label: str) -> None:
+def widget_page(shot: Path, head: str, sub: str, out: Path, label: str,
+                crop: tuple[int, int, int, int] = WIDGET_CROP) -> None:
     """The home screen, with the widget lifted out of it and enlarged.
 
     The widget is the one part of this app that works with the app closed, and
@@ -226,26 +254,37 @@ def widget_page(shot: Path, head: str, sub: str, out: Path, label: str) -> None:
 
     # The same width as every other page, and bleeding off the bottom the same
     # way, so the set reads as one set rather than as seven and an odd one.
-    screen_w = 1000
+    screen_w = round(W * 0.758)
     home = Image.open(shot).convert("RGB")
     device = home.resize((screen_w, round(home.height * screen_w / home.width)), Image.LANCZOS)
-    device = bezel(device, 58)
+    device = bezel(device, px(58), rim=max(px(16), 8))
 
     x = (W - device.width) // 2
-    y += 66
-    canvas.alpha_composite(shadow(device.size, 74, 46, 12), (x - 92, y - 76))
+    y += px(66)
+    canvas.alpha_composite(
+        shadow(device.size, px(74), px(46), px(12)), (x - px(92), y - px(76))
+    )
     canvas.alpha_composite(device, (x, y))
 
     # The widget again, over the icons rather than over the widgets it is
     # enlarging, and wider than the phone so it reads as lifted out of it
     # rather than as another thing on the screen.
-    card = Image.open(shot).convert("RGB").crop(WIDGET_CROP)
-    card_w = 1168
+    card = Image.open(shot).convert("RGB").crop(crop)
+    card_w = round(W * 0.885)
     card = card.resize((card_w, round(card.height * card_w / card.width)), Image.LANCZOS)
-    card = rounded(card, 62)
+    card = rounded(card, px(62))
     cx = (W - card_w) // 2
-    cy = y + round(device.height * 0.63)
-    canvas.alpha_composite(shadow(card.size, 62, 54, 18), (cx - 108, cy - 92))
+    # Over the icons on a phone, and clamped so it stays on the canvas. The
+    # two store sizes have different shapes: a fraction of the device height
+    # that sits the card nicely over a tall phone runs it off the bottom of a
+    # squarer tablet page, taking half the price with it.
+    cy = min(
+        y + round(device.height * 0.63),
+        H - card.height - px(44),
+    )
+    canvas.alpha_composite(
+        shadow(card.size, px(62), px(54), px(18)), (cx - px(108), cy - px(92))
+    )
     canvas.alpha_composite(card, (cx, cy))
 
     canvas.convert("RGB").save(out, "PNG")
@@ -320,6 +359,33 @@ PAGES = [
 ]
 
 
+# The 13 inch iPad, which is the only iPad size App Store Connect insists on.
+IPAD = (2064, 2752)
+
+# Where the medium widget sits in an iPad home screen capture. Found by
+# scanning for the card rather than measured by eye, then given a little air.
+IPAD_WIDGET_CROP = (276, 104, 994, 430)
+
+IPAD_PAGES = [
+    ("01-dashboard.png", "NOW", "Know what power costs, right now",
+     "The price this hour, and the whole day beside it."),
+    ("02-best-hours.png", "BEST HOURS", "The cheapest time to run it",
+     "The best window for a washing machine, dishwasher or dryer, and what it saves."),
+    ("10-widget.png", "HOME SCREEN", "The price without opening anything",
+     "Two sizes and a lock screen one, each showing the shape of the whole day."),
+    ("04-day-trend.png", "THE DAY", "Every hour, and the chart beside it",
+     "Twenty-two hours readable at once, with no sheet to drag."),
+    ("03-compare.png", "COMPARE", "Tariff against the market",
+     "The regulated tariff and the wholesale market, side by side."),
+    ("05-history.png", "HISTORY", "How today compares",
+     "Past days at a glance, with the month's cheapest and priciest."),
+    ("06-settings.png", "SETTINGS", "Everything in reach",
+     "Two columns on a tablet, so nothing worth changing is below the fold."),
+    ("07-features.png", "ALL OF IT", "Everything it does",
+     "No accounts, no sign-up. Thirteen languages, and built to be read by everyone."),
+]
+
+
 def main() -> None:
     out_shots = ROOT / "store/appstore"
     out_banners = ROOT / "store/banners"
@@ -335,6 +401,22 @@ def main() -> None:
         out = out_shots / f"{i:02d}-{source.stem.split('-', 1)[1]}.png"
         draw_page = widget_page if name == "10-widget.png" else framed
         draw_page(source, head, sub, out, label)
+
+    print(f"iPad screenshots ({IPAD[0]}x{IPAD[1]})")
+    set_canvas(*IPAD)
+    out_ipad = ROOT / "store/ipad-appstore"
+    out_ipad.mkdir(parents=True, exist_ok=True)
+    for i, (name, label, head, sub) in enumerate(IPAD_PAGES, start=1):
+        source = ROOT / "store/ipad" / name
+        if not source.exists():
+            print(f"  skipped {name}: not captured")
+            continue
+        out = out_ipad / f"{i:02d}-{source.stem.split('-', 1)[1]}.png"
+        if name == "10-widget.png":
+            widget_page(source, head, sub, out, label, crop=IPAD_WIDGET_CROP)
+        else:
+            framed(source, head, sub, out, label)
+    set_canvas(1320, 2868)
 
     print("Banners")
     trio = [SHOTS / n for n in ("02-best-hours.png", "01-dashboard.png", "04-day-trend.png")]

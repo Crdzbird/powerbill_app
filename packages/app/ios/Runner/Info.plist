@@ -54,10 +54,6 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>PowerBill never asks for or uses your location. This entry exists only because the notification service bundled with the app includes a location component that PowerBill does not enable.</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>PowerBill never asks for or uses your location. This entry exists only because the notification service bundled with the app includes a location component that PowerBill does not enable.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

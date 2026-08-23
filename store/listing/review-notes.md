@@ -113,19 +113,13 @@ to the next launch on purpose: it is an offer rather than a question, and it
 means more once the reader has seen a price band to feel. The cue can also be
 switched on at any time from Settings > Appearance.
 
-THE LOCATION PURPOSE STRINGS
-
-PowerBill never requests location and no code path in the app asks for it.
-NSLocationWhenInUseUsageDescription and
-NSLocationAlwaysAndWhenInUseUsageDescription are present only because the
-bundled notification SDK links a location component that this app does not
-enable, and the binary is rejected without them. The strings themselves say
-exactly that.
-
 DATA AND PRIVACY
 
 Prices come from Red Electrica's public REData service. The app has no
-accounts and collects no name, email address or location. Analytics are off
+accounts and collects no name, email address or location. It links no location
+component at all: earlier builds carried a location purpose string because the
+bundled notification SDK pulled one in, and that component is now excluded, so
+the strings are gone with it. Analytics are off
 until someone says otherwise and can be turned off again in Settings at any
 time. No ads.
 

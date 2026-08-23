@@ -42,22 +42,23 @@ if [[ -f "$POWERBILL_ENV_FILE" ]]; then
   done < "$POWERBILL_ENV_FILE"
 fi
 
-# ONESIGNAL_DISABLE_LOCATION is deliberately NOT set here.
+# ONESIGNAL_DISABLE_LOCATION is deliberately NOT set here. It is set in
+# ios/Podfile instead, and this note says why the difference matters.
 #
-# The onesignal_flutter package reads it in its Package.swift and drops
-# OneSignalLocation when it is true, which is exactly what ITMS-90683 wants,
-# and it does work: `swift package dump-package` returns the graph without
-# OneSignalLocation. It does not survive an Xcode build. Xcode evaluates
-# SwiftPM manifests in a sandbox that scrubs the environment, so
-# `Context.environment` never sees it however the build is launched.
+# The onesignal_flutter package reads it twice, in two integrations. In
+# Package.swift it drops OneSignalLocation when true, and `swift package
+# dump-package` returns the graph without it, but that does not survive an
+# Xcode build: Xcode evaluates SwiftPM manifests in a sandbox that scrubs the
+# environment, so `Context.environment` never sees it however the build is
+# launched. Verified rather than assumed, with every cache and the output
+# bundle removed.
 #
-# Verified rather than assumed: exported, with the project SPM cache, the
-# global SwiftPM manifest cache, Package.resolved and the whole output bundle
-# removed, OneSignalLocation.framework is still in the built app.
-#
-# So the purpose string in Info.plist is what answers the warning instead. If
-# OneSignal ever ships this as a package trait, or Xcode stops scrubbing, this
-# is the line that becomes worth adding back.
+# The podspec reads the same variable, and that one works, because `pod
+# install` runs in an ordinary shell. Setting it there drops the component
+# from Podfile.lock, from the Pods project and from the built app, which is
+# what the purpose strings used to have to explain. So a build-time define
+# here would be the wrong place for it: it has to be true when CocoaPods
+# resolves, not when Flutter compiles.
 
 # Everything the build should not carry in source comes from the environment.
 # A missing one fails here rather than producing a binary pointed nowhere.

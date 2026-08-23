@@ -5,46 +5,48 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// The purpose strings that answer ITMS-90683.
+/// That the app links no location component, and so needs no purpose string.
 ///
-/// The app never asks for a location and never reads one. OneSignal's SDK
-/// links a location component, and App Store validation reads the linked
-/// binary rather than the code that runs: an app that references the API needs
-/// a purpose string whether or not it calls it, and the upload is rejected
-/// without one.
+/// It never asks for a location and never reads one. It used to ship two
+/// purpose strings anyway, because App Store validation reads the linked
+/// binary rather than the code that runs, and OneSignal's umbrella subspec
+/// pulls a location component in whether or not anything calls it. ITMS-90683
+/// is the rejection that arrives when it is linked and unexplained.
 ///
-/// `ONESIGNAL_DISABLE_LOCATION` is the other way out and does not work here —
-/// `tool/defines.sh` records why. So these two keys are the answer, and this
-/// test is here because the rejection arrives days later, from a machine, long
-/// after whoever removed the key has moved on.
+/// `ONESIGNAL_DISABLE_LOCATION` drops it, and the Podfile sets it so that no
+/// one has to remember to export it. Note that the same variable does nothing
+/// in `Package.swift`: Xcode evaluates SwiftPM manifests in a sandbox that
+/// scrubs the environment, which is the dead end recorded in tool/defines.sh.
+/// This is the CocoaPods path, evaluated by `pod install` in an ordinary
+/// shell.
+///
+/// Two things are asserted, because either one alone can be true while the
+/// app is wrong. A `pod install` run against a Podfile that lost the flag
+/// relinks the component while the plist still says nothing, which is the
+/// rejection. Strings restored without the component is merely untidy, but it
+/// is also the state this replaced and worth not drifting back into.
 void main() {
-  late String plist;
+  test('the location component is not linked', () {
+    final lock = File('ios/Podfile.lock');
+    expect(lock.existsSync(), isTrue, reason: 'run this from packages/app');
 
-  setUpAll(() {
-    final file = File('ios/Runner/Info.plist');
-    expect(file.existsSync(), isTrue, reason: 'run this from packages/app');
-    plist = file.readAsStringSync();
+    expect(
+      lock.readAsStringSync(),
+      isNot(contains('OneSignalLocation')),
+      reason:
+          'the Podfile lost ONESIGNAL_DISABLE_LOCATION, or a pod install ran '
+          'without it. Restore the flag rather than the purpose strings.',
+    );
   });
 
-  /// Both keys, not one. The submission that was rejected carried
-  /// `WhenInUse` alone, and validation asked for `AlwaysAndWhenInUse` by name.
-  for (final key in const [
-    'NSLocationWhenInUseUsageDescription',
-    'NSLocationAlwaysAndWhenInUseUsageDescription',
-  ]) {
-    test('$key carries a purpose string', () {
-      final match = RegExp(
-        '<key>$key</key>\\s*<string>([^<]*)</string>',
-      ).firstMatch(plist);
+  test('no location purpose string is carried', () {
+    final plist = File('ios/Runner/Info.plist');
+    expect(plist.existsSync(), isTrue, reason: 'run this from packages/app');
 
-      expect(match, isNotNull, reason: '$key has gone from Info.plist');
-      // An empty string is a key Apple still rejects, and a short one reads as
-      // a placeholder to whoever reviews it.
-      expect(
-        match!.group(1)!.trim().length,
-        greaterThan(40),
-        reason: '$key needs a sentence saying why, not a word',
-      );
-    });
-  }
+    expect(
+      plist.readAsStringSync(),
+      isNot(contains('NSLocation')),
+      reason: 'nothing in the app uses location, so nothing should explain it',
+    );
+  });
 }

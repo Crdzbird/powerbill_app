@@ -10,17 +10,20 @@ import 'package:local_isolate/src/isolate_runner.dart';
 /// ## Why persistence, when [ComputeIsolateRunner] already hops
 ///
 /// The hop [ComputeIsolateRunner] makes is paid per call: a spawn, a
-/// teardown, and the scheduling in between — several milliseconds even when
-/// the task itself is microseconds. That is invisible for one call and
-/// crushing for ten thousand. Measured on a real workload (quick-hashing
-/// small files for a dedupe pipeline): per-call `Isolate.run` managed ~140
-/// files/s on a Pixel 7 Pro and ~6.5k/s on a desktop; the same calls
-/// through one persistent worker ran 4.5× faster on the desktop, and the
-/// on-device gap is wider because the spawn is a larger share of each call.
+/// teardown, and the scheduling in between — measured at roughly a tenth of
+/// a millisecond per call. Irrelevant for one call; real money when the
+/// same kind of work repeats thousands of times over cheap I/O: on a
+/// desktop, quick-hashing 3000 small files ran 4.7× faster through one
+/// persistent worker (6.6k → 30.9k files/s) because the per-call overhead
+/// was most of each call.
 ///
-/// So: reach for this runner when the *same kind* of work repeats many
-/// times. For occasional heavy work, [ComputeIsolateRunner] is simpler and
-/// leaves no isolate behind.
+/// The honest counterexample, from an on-device A/B on a Pixel 7 Pro over
+/// the same corpus: ~136 files/s with per-call spawns, ~129 files/s with
+/// the worker — no difference, because each file cost ~7 ms in Android's
+/// scoped-storage FUSE layer and the 0.1 ms hop never mattered. Persistence
+/// removes overhead; it cannot speed up the work itself. When the task is
+/// I/O-bound on a slow filesystem, the lever is concurrency (several tasks
+/// in flight), not this runner alone.
 ///
 /// [run] keeps the transfer-cost threshold — persistence removes the spawn,
 /// not the copy, and for a small payload the copy still costs more than the

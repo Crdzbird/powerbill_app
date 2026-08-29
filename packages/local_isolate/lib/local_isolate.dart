@@ -4,3 +4,4 @@ library;
 export 'src/compute_isolate_runner.dart';
 export 'src/inline_isolate_runner.dart';
 export 'src/isolate_runner.dart';
+export 'src/worker_isolate_runner.dart';

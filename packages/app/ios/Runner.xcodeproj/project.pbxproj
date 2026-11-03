@@ -26,7 +26,6 @@
 		589BB7F3AC00E03CCEE2D728 /* SyncEnvelope.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D762A7EF51A8FDE4B7DFDDE /* SyncEnvelope.swift */; };
 		5B52C1B57AF7F0EA1BE05D5E /* PowerbillComplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = F734676A6C7CB9131481D81D /* PowerbillComplication.swift */; };
 		5E0877E05EF4FEF9B330821C /* WatchBands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 856B868FCA711BD2C1759683 /* WatchBands.swift */; };
-		5EAF1803D574AA6B2CE52B11 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2DB51EF08EB38F56D3A5D60 /* Foundation.framework */; };
 		631E5C34461A490AA4720B30 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 43C18959D19F41A8AFDA91EE /* PrivacyInfo.xcprivacy */; };
 		66663AFFAB1828A49259CBA6 /* ToggleDayIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53FD113800B1F6120034808F /* ToggleDayIntent.swift */; };
 		68C00AC24820C9DC3C551EE8 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 45BFF1A0EE8A7247F68E46C6 /* GoogleService-Info.plist */; };
@@ -46,14 +45,12 @@
 		A0BBEBE12837AD6C852BE650 /* CheapestWindowAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99C2670BE91017E08AFD21C4 /* CheapestWindowAttributes.swift */; };
 		A75814D33676A5582B76CEA9 /* WatchBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2F3945BEB6EE84AB568E876 /* WatchBridge.swift */; };
 		A794EC8912E6B02482CCE8C1 /* WatchDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E0E36E12846DE52B9CA9F37 /* WatchDay.swift */; };
-		AD0278CA14F640D3ADFE65B2 /* PowerbillComplication.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AEDAA0B3967099792E9B27C9 /* PowerbillComplication.appex */; };
 		AD30AA0B7E44D8FAB4B230BF /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2DB51EF08EB38F56D3A5D60 /* Foundation.framework */; };
 		AD95B4A2B899CB133FC82A30 /* WatchDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E0E36E12846DE52B9CA9F37 /* WatchDay.swift */; };
 		ADA78E6B9A5E49141F5ED051 /* WatchDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2955ACA3DA37A81028FFF3FF /* WatchDatabase.swift */; };
 		C5E19D140DA71F511F2E8FC6 /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E1F430BA189EC3AB62A4EAB /* Keychain.swift */; };
 		C6576DAE2955FA67F7B2CBBD /* CheapestWindowActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4863A440CD72C03D2A4114CF /* CheapestWindowActivity.swift */; };
 		D9639770BBE7E07659EB36B1 /* WatchBands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 856B868FCA711BD2C1759683 /* WatchBands.swift */; };
-		DE44357D2107238BBB379647 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2DB51EF08EB38F56D3A5D60 /* Foundation.framework */; };
 		DE49F890590493EF601AE854 /* IsCheapNowIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4868413CFD4AA29D5E7979C5 /* IsCheapNowIntent.swift */; };
 		E53EBD65A67A35FC2D7539D6 /* AppAttestBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3148B4BC7A55B4DE248F288 /* AppAttestBridge.swift */; };
 		E87DB095D37594FA247C8C2F /* PowerbillRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6403956843FCEE73A0C602F /* PowerbillRepository.swift */; };
@@ -74,13 +71,6 @@
 			proxyType = 1;
 			remoteGlobalIDString = 97C146ED1CF9000F007C117D;
 			remoteInfo = Runner;
-		};
-		3A7CED58FE3942D1D4D7C38A /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 6B4DC4328A10B83987EBA8E7;
-			remoteInfo = PowerbillComplication;
 		};
 		5E849A398CBEC35074152BAB /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -150,23 +140,18 @@
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
 		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
 		168C26748FF1847E09E31977 /* Pods-Runner.debug-production.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug-production.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug-production.xcconfig"; sourceTree = "<group>"; };
-		1D2FB513B638ED35CD84A137 /* PowerbillWatchApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillWatchApp.swift; sourceTree = "<group>"; };
 		1E0E36E12846DE52B9CA9F37 /* WatchDay.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchDay.swift; sourceTree = "<group>"; };
-		1F0A43FDD14A99D83FECD3E8 /* PowerbillStore+Rows.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "PowerbillStore+Rows.swift"; sourceTree = "<group>"; };
 		23721E3A51762444833EE5FC /* Pods-RunnerTests.release-staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release-staging.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release-staging.xcconfig"; sourceTree = "<group>"; };
-		2521B5802B34A260EF0AB329 /* PhoneSync.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhoneSync.swift; sourceTree = "<group>"; };
 		259927137AC672976CB9E9F7 /* PriceEntryView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceEntryView.swift; sourceTree = "<group>"; };
 		293D37DB127949AF1EC4ADFC /* Pods-Runner.release-production.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release-production.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release-production.xcconfig"; sourceTree = "<group>"; };
 		294BBEB94B9B467C0AF79F1E /* TariffDayFetcher.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TariffDayFetcher.swift; sourceTree = "<group>"; };
 		2955ACA3DA37A81028FFF3FF /* WatchDatabase.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchDatabase.swift; sourceTree = "<group>"; };
 		2D55BBF29CCE1E1D7120FF17 /* PowerbillStore+Rows.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "PowerbillStore+Rows.swift"; sourceTree = "<group>"; };
-		2EFF391B9371AC42EE5C2AD4 /* SyncEnvelope.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncEnvelope.swift; sourceTree = "<group>"; };
 		32475FF204E9B3312C2536EE /* DayToggleButton.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DayToggleButton.swift; sourceTree = "<group>"; };
 		331C807B294A618700263BE5 /* RunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerTests.swift; sourceTree = "<group>"; };
 		331C8081294A63A400263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3800D77DEEF5067B939872D8 /* PowerbillComplication.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PowerbillComplication.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		3910A38C9287929A4F1099AE /* PriceBand.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceBand.swift; sourceTree = "<group>"; };
-		39C8E1871F6650265E2313D1 /* PowerbillRepository.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillRepository.swift; sourceTree = "<group>"; };
 		3B1171B30CCAB158E45D8BDB /* PowerbillWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PowerbillWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
 		3BF0CB050DA327A9292DDBE1 /* ComplicationView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ComplicationView.swift; sourceTree = "<group>"; };
@@ -174,17 +159,13 @@
 		45BFF1A0EE8A7247F68E46C6 /* GoogleService-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "Runner/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		4678D253E4A434BE7C1D8887 /* Pods-RunnerTests.profile-development.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile-development.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile-development.xcconfig"; sourceTree = "<group>"; };
 		47451871944C54E0E4F041E5 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
-		474F9C47786797086429CE27 /* WatchDatabase.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchDatabase.swift; sourceTree = "<group>"; };
 		4863A440CD72C03D2A4114CF /* CheapestWindowActivity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CheapestWindowActivity.swift; sourceTree = "<group>"; };
 		4868413CFD4AA29D5E7979C5 /* IsCheapNowIntent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = IsCheapNowIntent.swift; sourceTree = "<group>"; };
 		4D762A7EF51A8FDE4B7DFDDE /* SyncEnvelope.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncEnvelope.swift; sourceTree = "<group>"; };
-		5195F4CFA5B346A2AD6DBA67 /* PowerbillStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillStore.swift; sourceTree = "<group>"; };
 		53FD113800B1F6120034808F /* ToggleDayIntent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ToggleDayIntent.swift; sourceTree = "<group>"; };
-		57A4AA4B80A6D6D580552BEF /* ComplicationView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ComplicationView.swift; sourceTree = "<group>"; };
 		57DEAE723626CBF364F0E061 /* PowerbillWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillWidget.swift; sourceTree = "<group>"; };
 		5DE0811984C019F060E70D3C /* DayChart.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DayChart.swift; sourceTree = "<group>"; };
 		5FAB61A6DE14A86D2F07C75E /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		6367BAFE82AA6311FA129EA1 /* WatchLink.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchLink.swift; sourceTree = "<group>"; };
 		69D74B0B027C8EA2072F4872 /* PriceInterval.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceInterval.swift; sourceTree = "<group>"; };
 		6C4B7E1DC38F412DAAF8A448 /* DayBanding.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DayBanding.swift; sourceTree = "<group>"; };
 		6FF795353F4F1038E9D52E68 /* Pods-RunnerTests.debug-production.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug-production.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug-production.xcconfig"; sourceTree = "<group>"; };
@@ -195,9 +176,7 @@
 		78E0A7A72DC9AD7400C4905E /* FlutterGeneratedPluginSwiftPackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = FlutterGeneratedPluginSwiftPackage; path = Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage; sourceTree = "<group>"; };
 		7AFA3C8E1D35360C0083082E /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Release.xcconfig; path = Flutter/Release.xcconfig; sourceTree = "<group>"; };
 		7B28EE5B804E6CAD49B46B92 /* PowerbillComplication.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PowerbillComplication.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		84522D62010FBA63E2F2443F /* WatchBands.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchBands.swift; sourceTree = "<group>"; };
 		856B868FCA711BD2C1759683 /* WatchBands.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchBands.swift; sourceTree = "<group>"; };
-		890A94BA06644A69E6275946 /* PowerbillComplication.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillComplication.swift; sourceTree = "<group>"; };
 		900700AEDDB7AAD293CE3630 /* Pods-RunnerTests.debug-staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug-staging.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug-staging.xcconfig"; sourceTree = "<group>"; };
 		90878AFE0E97B7F777B118BB /* WatchSchema.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchSchema.swift; sourceTree = "<group>"; };
 		93CD2A8F8C9F75813DC67838 /* Pods-RunnerTests.release-development.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release-development.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release-development.xcconfig"; sourceTree = "<group>"; };
@@ -216,8 +195,6 @@
 		9E1F430BA189EC3AB62A4EAB /* Keychain.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
 		9F66DCD551EA7B66E5DA603B /* PowerbillWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PowerbillWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A2DB51EF08EB38F56D3A5D60 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS11.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
-		A5BD21A20734D650316915E7 /* WatchDay.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchDay.swift; sourceTree = "<group>"; };
-		A82BB554151579EEDCF64CCE /* WatchPriceView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchPriceView.swift; sourceTree = "<group>"; };
 		AEDAA0B3967099792E9B27C9 /* PowerbillComplication.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PowerbillComplication.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		B0409EDF8C14E2A3BC87C90B /* PowerbillWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PowerbillWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B0B751DD10C9F30DB8AE1B3F /* Pods-Runner.profile-development.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile-development.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile-development.xcconfig"; sourceTree = "<group>"; };
@@ -233,15 +210,12 @@
 		D1E299A4004B9D85886BFED5 /* PowerbillComplication.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PowerbillComplication.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		D2294A8DFB00DA84E87BEC13 /* PowerbillIntents.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillIntents.swift; sourceTree = "<group>"; };
 		DA5108984A854046B24D0696 /* PhoneSync.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhoneSync.swift; sourceTree = "<group>"; };
-		E56744E0155189140FE51905 /* PriceBand.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceBand.swift; sourceTree = "<group>"; };
 		E6403956843FCEE73A0C602F /* PowerbillRepository.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillRepository.swift; sourceTree = "<group>"; };
 		E787F37A12C68243D8089AD4 /* Pods-Runner.debug-development.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug-development.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug-development.xcconfig"; sourceTree = "<group>"; };
 		E8F6CB66858E9DDE74CDD21E /* PowerbillWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PowerbillWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		E99C008F4C1B79797FAA79F2 /* PriceInterval.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceInterval.swift; sourceTree = "<group>"; };
 		F2F07D75AAFE9C7F6687DBC2 /* Pods-Runner.release-staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release-staging.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release-staging.xcconfig"; sourceTree = "<group>"; };
 		F6454B0605B413790DF61030 /* Pods_Runner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		F734676A6C7CB9131481D81D /* PowerbillComplication.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillComplication.swift; sourceTree = "<group>"; };
-		F9ADAECF19AE9AB3D6CD6B5C /* WatchSchema.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchSchema.swift; sourceTree = "<group>"; };
 		F9C012ACF34E198E8A6D4BA5 /* LiveActivityBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveActivityBridge.swift; sourceTree = "<group>"; };
 		FC6EF6B12DBA23B00012EFE6 /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
 		FC6EF6B62DBA25D30012EFE6 /* OneSignalNotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OneSignalNotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -533,16 +507,6 @@
 			path = Runner;
 			sourceTree = "<group>";
 		};
-		B4EE12AFCFF0D8F8FB587163 /* Sync */ = {
-			isa = PBXGroup;
-			children = (
-				2EFF391B9371AC42EE5C2AD4 /* SyncEnvelope.swift */,
-				2521B5802B34A260EF0AB329 /* PhoneSync.swift */,
-			);
-			name = Sync;
-			path = Sync;
-			sourceTree = "<group>";
-		};
 		C78CDDFFCE2F163044068172 /* Data */ = {
 			isa = PBXGroup;
 			children = (
@@ -551,18 +515,6 @@
 			);
 			name = Data;
 			path = Data;
-			sourceTree = "<group>";
-		};
-		E4203ADD6F818C0B176B0CBB /* Local */ = {
-			isa = PBXGroup;
-			children = (
-				474F9C47786797086429CE27 /* WatchDatabase.swift */,
-				F9ADAECF19AE9AB3D6CD6B5C /* WatchSchema.swift */,
-				5195F4CFA5B346A2AD6DBA67 /* PowerbillStore.swift */,
-				1F0A43FDD14A99D83FECD3E8 /* PowerbillStore+Rows.swift */,
-			);
-			name = Local;
-			path = Local;
 			sourceTree = "<group>";
 		};
 		F5BA772568FB9C5606512A1D /* Frameworks */ = {
@@ -626,8 +578,6 @@
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
 				FC6EF6C92DBA25D30012EFE6 /* Embed Foundation Extensions */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
-				DC2BA8AF452F05AE9A1DB1CF /* [CP] Embed Pods Frameworks */,
-				84D7C28669C18A782EF41A6B /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -839,23 +789,6 @@
 			shellPath = /bin/sh;
 			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" embed_and_thin";
 		};
-		84D7C28669C18A782EF41A6B /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
 		866B5387CFA26B6592A47029 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -892,23 +825,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" build";
-		};
-		DC2BA8AF452F05AE9A1DB1CF /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
 		};
 		F6946909CE76329971AE10D1 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -1269,15 +1185,6 @@
 			};
 			name = "Debug-development";
 		};
-		21984C938E8ADEF4A4454FA1 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				SDKROOT = watchos;
-				VALIDATE_PRODUCT = YES;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = Release;
-		};
 		2439EDA639DCE6EC4D5372CB /* Release-production */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1376,14 +1283,6 @@
 				VALIDATE_PRODUCT = YES;
 			};
 			name = "Profile-staging";
-		};
-		395E5624942931C72FBA9B12 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				SDKROOT = watchos;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = Debug;
 		};
 		3C9C55192B07AC99000E5FCD /* Debug-production */ = {
 			isa = XCBuildConfiguration;
@@ -2501,19 +2400,6 @@
 			};
 			name = "Release-production";
 		};
-		86E68C6469365E1002C6C0A9 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = 4;
-				VALIDATE_PRODUCT = YES;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = Release;
-		};
 		88094B46FD73EB54811A5F6B /* Release-production */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -2694,18 +2580,6 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = "Debug-staging";
-		};
-		9855AA3340F9EFA6C7907964 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = Debug;
 		};
 		9C2E2DBA51E48CF43F9030A6 /* Debug-staging */ = {
 			isa = XCBuildConfiguration;
@@ -3972,8 +3846,8 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/OneSignal/OneSignal-XCFramework";
 			requirement = {
-				kind = exactVersion;
-				version = 5.5.5;
+				kind = upToNextMinorVersion;
+				minimumVersion = 5.5.5;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

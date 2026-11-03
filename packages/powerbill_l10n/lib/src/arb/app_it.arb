@@ -532,6 +532,45 @@
       }
     }
   },
+  "unitWithTax": "{unit} (IVA incl.)",
+  "@unitWithTax": {
+    "description": "The unit every price on the screen is in, stated once with the tax qualifier.",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "unitNoTax": "{unit} (IVA escl.)",
+  "@unitNoTax": {
+    "description": "The unit a column of pre-tax prices is in, stated once in the list header.",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yDayRange": "Oggi da {low} a {high}",
+  "@a11yDayRange": {
+    "description": "The ends of the day's price scale, for a screen reader.",
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "nowWithPeriod": "Ora, {period}",
+  "@nowWithPeriod": {
+    "description": "The caption above the price: that it is the price now, and the interval it belongs to.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
   "pricesExcludeTax": "I prezzi mostrati sono al netto delle imposte.",
   "@pricesExcludeTax": {
     "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."

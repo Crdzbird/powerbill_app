@@ -10,6 +10,9 @@ final Decimal _iva = Decimal.parse('1.21');
 /// How many decimals prices are published to.
 const _priceScale = 5;
 
+/// How many a price set at headline size carries.
+const _headlineScale = 3;
+
 /// Display formatting for prices.
 ///
 /// Everything here starts from a [Decimal] and ends at a [String]. Prices
@@ -39,6 +42,15 @@ extension PriceFormatting on Decimal {
   /// wholesale series regularly goes below zero when Spanish solar output is
   /// high, and that is real information, not an error to hide.
   String get asPrice => toStringAsFixed(_priceScale);
+
+  /// Three decimals, for a figure set large or used as a scale label.
+  ///
+  /// Five decimals is what the market publishes and what the hourly list
+  /// shows. Set at display size it is false precision: the last two digits are
+  /// hundred-thousandths of a euro, nobody reads them, and they make the
+  /// number wide enough to need shrinking to fit. Tenths of a cent is as fine
+  /// as a headline can be acted on.
+  String get asRoundedPrice => toStringAsFixed(_headlineScale);
 }
 
 /// Display formatting for prices that may be absent.

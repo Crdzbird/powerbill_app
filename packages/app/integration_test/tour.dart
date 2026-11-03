@@ -150,6 +150,16 @@ final class Tour {
     fail('the tour found nothing to go back with');
   }
 
+  /// Dismisses a modal sheet by tapping the barrier above it.
+  ///
+  /// Not [back]: a sheet offers no back affordance, so the tour would look
+  /// for one, find none and fail. The barrier is whatever is left of the
+  /// screen above the sheet, and these sheets leave a strip of it.
+  Future<void> dismissSheet() async {
+    await _tester.tapAt(const Offset(20, 20));
+    await settle();
+  }
+
   /// Goes back until [icon] is on screen.
   ///
   /// The way home from anywhere. Tapping a tab that is already selected does

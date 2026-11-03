@@ -19,8 +19,7 @@ class FadingEdgeScrollView extends StatefulWidget {
          ' gradientFractionOnEnd must be between 0 and 1',
        );
 
-  /// Constructor for creating [FadingEdgeScrollView] with [ScrollView] as child
-  /// child must have [ScrollView.controller] set
+  /// With a [ScrollView], which must have its controller set.
   factory FadingEdgeScrollView.fromScrollView({
     required ScrollView child,
     Key? key,
@@ -43,9 +42,7 @@ class FadingEdgeScrollView extends StatefulWidget {
     );
   }
 
-  /// Constructor for creating [FadingEdgeScrollView] with a
-  /// [SingleChildScrollView] as child.
-  /// child must have [SingleChildScrollView.controller] set
+  /// With a [SingleChildScrollView], which must have its controller set.
   factory FadingEdgeScrollView.fromSingleChildScrollView({
     required SingleChildScrollView child,
     Key? key,
@@ -68,8 +65,7 @@ class FadingEdgeScrollView extends StatefulWidget {
     );
   }
 
-  /// Constructor for creating [FadingEdgeScrollView] with [PageView] as child
-  /// child must have [PageView.controller] set
+  /// With a [PageView], which must have its controller set.
   factory FadingEdgeScrollView.fromPageView({
     required PageView child,
     Key? key,
@@ -116,8 +112,7 @@ class FadingEdgeScrollView extends StatefulWidget {
     );
   }
 
-  /// Constructor for creating [FadingEdgeScrollView] with [ScrollView] as child
-  /// child must have [ScrollView.controller] set
+  /// With a [ListWheelScrollView], which must have its controller set.
   factory FadingEdgeScrollView.fromListWheelScrollView({
     required ListWheelScrollView child,
     Key? key,
@@ -143,32 +138,20 @@ class FadingEdgeScrollView extends StatefulWidget {
   /// child widget
   final Widget child;
 
-  /// scroll controller of child widget
-  ///
-  /// Look for more documentation at [ScrollView.controller]
+  /// The child's scroll controller. See [ScrollView.controller].
   final ScrollController scrollController;
 
-  /// Whether the scroll view scrolls in the reading direction.
-  ///
-  /// Look for more documentation at [ScrollView.reverse]
+  /// Whether the child scrolls in the reading direction.
   final bool reverse;
 
-  /// The axis along which child view scrolls
-  ///
-  /// Look for more documentation at [ScrollView.scrollDirection]
+  /// The axis the child scrolls along.
   final Axis scrollDirection;
 
-  /// what part of screen on start half should be covered by the fading
-  /// edge gradient
-  /// [gradientFractionOnStart] must be 0 <= [gradientFractionOnStart] <= 1
-  /// 0 means no gradient,
-  /// 1 means gradients on start half of widget fully covers it
+  /// How much of the leading half the fade covers, 0 to 1. Zero is no fade,
+  /// one covers that half entirely.
   final double gradientFractionOnStart;
 
-  /// what part of screen on end half should be covered by fading edge gradient
-  /// [gradientFractionOnEnd] must be 0 <= [gradientFractionOnEnd] <= 1
-  /// 0 means no gradient,
-  /// 1 means gradients on start half of widget fully covers it
+  /// The same for the trailing half.
   final double gradientFractionOnEnd;
 
   @override
@@ -179,13 +162,27 @@ class FadingEdgeScrollViewState extends State<FadingEdgeScrollView>
     with WidgetsBindingObserver {
   late ScrollController _controller;
   _ScrollState _scrollState = _ScrollState.notScrollable;
-  int lastScrollViewListLength = 0;
+
+  /// Whether the trailing edge currently fades, for a test to assert. A
+  /// shader mask leaves nothing in the tree to look for, so without this the
+  /// only check available is that it did not throw, which is how the fade
+  /// came to be missing at rest for as long as it was.
+  ///
+  /// It was missing because the state starts at `notScrollable`, which draws
+  /// no gradient, and every path that recomputes it needs a position with
+  /// dimensions. The first frame has none, so the early return fired and
+  /// nothing asked again: an overflowing row sat hard-clipped until it was
+  /// scrolled, which is the one moment the fade was there to invite. The
+  /// post-frame callback in `initState` is what asks again.
+  bool get fadesAtEnd => _scrollState.isShowGradientAtEnd;
 
   @override
   void initState() {
     super.initState();
     _controller = widget.scrollController;
     _controller.addListener(_updateScrollState);
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => _updateScrollState());
 
     WidgetsBinding.instance.addObserver(this);
   }
@@ -203,7 +200,6 @@ class FadingEdgeScrollViewState extends State<FadingEdgeScrollView>
   @override
   void didChangeMetrics() {
     super.didChangeMetrics();
-    // Add the shading or remove it when the screen resize (web/desktop) or mobile is rotated
     _updateScrollState();
   }
 
@@ -214,14 +210,10 @@ class FadingEdgeScrollViewState extends State<FadingEdgeScrollView>
       textDirection: Directionality.of(context),
     ),
     blendMode: BlendMode.dstIn,
-    // Catching ScrollMetricsNotifications from the Scrollable child.
-    // This way we get notified if the size of the underlying list changes.
-    // We then re-evaluate if Gradient should be shown.
     child: NotificationListener<ScrollMetricsNotification>(
       child: widget.child,
       onNotification: (_) {
         _updateScrollState();
-        // Enable notification to still bubble up.
         return false;
       },
     ),
@@ -272,7 +264,7 @@ class FadingEdgeScrollViewState extends State<FadingEdgeScrollView>
   ];
 
   void _updateScrollState() {
-    if (!_controllerIsReady) {
+    if (!mounted || !_controllerIsReady) {
       return;
     }
 

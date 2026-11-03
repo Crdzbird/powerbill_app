@@ -1,9 +1,9 @@
 import 'package:app/models/extensions/widget_extension.dart';
-import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
-import 'package:app/presentation/dashboard/widgets/text_amount_tax.dart';
 import 'package:app/presentation/dashboard/widgets/time_period.dart';
+import 'package:app/presentation/day_trend/widgets/trend_figure.dart';
 import 'package:app/presentation/day_trend/widgets/trend_price_bar.dart';
 import 'package:app/presentation/day_trend/widgets/trend_row_tile.dart';
+import 'package:decimal/decimal.dart';
 import 'package:local_powerbill/local_powerbill.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
@@ -13,7 +13,7 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 /// The band is the point of the row. A column of twenty-four numbers answers
 /// "what does 14:00 cost" but not "when should I run the washing machine",
 /// which is the question people open this screen with.
-class TrendRow extends StatelessWidget {
+final class TrendRow extends StatelessWidget {
   const TrendRow({
     required this.powerbill,
     required this.band,
@@ -48,7 +48,16 @@ class TrendRow extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisAlignment: MainAxisAlignment.center,
           spacing: 5,
-          children: [TextAmountTax.shimmer(), TextAmountNoTax.shimmer()],
+          children: [
+            TrendFigure(
+              price: Decimal.zero,
+              style: context.textTheme.labelMedium,
+            ),
+            TrendFigure(
+              price: Decimal.zero,
+              style: context.textTheme.labelSmall,
+            ),
+          ],
         ),
       ).shimmer(context);
     }

@@ -13,7 +13,8 @@ enum KeyEnum {
   addWidgetKey(Key('addWidget')),
   applianceEditorKey(Key('applianceEditor')),
   contractKey(Key('contract')),
-  priceSeriesKey(Key('priceSeries'));
+  priceSeriesKey(Key('priceSeries')),
+  dayPricesKey(Key('dayPrices'));
 
   const KeyEnum(this.key);
   final Key key;

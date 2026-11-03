@@ -1,5 +1,6 @@
 import 'package:app/models/extensions/build_context_extension.dart';
-import 'package:app/presentation/dashboard/view/responsive/dashboard_layouts.dart';
+import 'package:app/presentation/dashboard/view/responsive/landscape_dashboard.dart';
+import 'package:app/presentation/dashboard/view/responsive/portrait_dashboard.dart';
 import 'package:app/presentation/dashboard/view/responsive/tablet_dashboard.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
@@ -17,22 +18,31 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 /// measurable. That is why `MarqueeText` must not reintroduce the
 /// `LayoutBuilder` it used to build: it made the screen unmeasurable and
 /// crashed the viewport with `Null check operator used on a null value`.
+///
+/// The bottom inset goes inside the sliver rather than around it, so the box
+/// still fills the viewport and the column centres in what is left once the
+/// frosted bar's strip is out. Around it, the content would centre on the
+/// middle of the screen instead of the middle of what you can see. Zero when
+/// the bar reserves its own strip.
 class ResponsiveDashboard extends StatelessWidget {
   const ResponsiveDashboard({super.key});
 
-  /// Whether there is room to put the day beside the price.
+  /// Whether this is a tablet rather than a phone held sideways.
   ///
   /// Width alone does not answer it. `PowerbillBreakpoint` calls a landscape
   /// phone a tablet, which is right for the navigation rail and wrong here:
-  /// 844 points across with 390 down has room for two columns and no room for
-  /// a chart in either of them. The height is what separates a tablet from a
-  /// phone held sideways, and 500 sits above every phone's landscape height
-  /// and below every tablet's shortest.
-  bool _hasRoomForTheDay(BuildContext context) =>
+  /// 844 points across with 390 down is two columns of a screen with no
+  /// height to spend in either. The height is what separates the two, and 500
+  /// sits above every phone's landscape height and below every tablet's
+  /// shortest.
+  ///
+  /// Every layout carries the day's curve now. What a tablet buys is room to
+  /// put the hourly detail beside it rather than a tap away.
+  bool _isTablet(BuildContext context) =>
       context.breakpoint.usesNavigationRail && context.height >= 500;
 
   Widget _body(BuildContext context) {
-    if (_hasRoomForTheDay(context)) return const TabletDashboard();
+    if (_isTablet(context)) return const TabletDashboard();
     return context.isPortrait
         ? const PortraitDashboard()
         : const LandscapeDashboard();
@@ -46,11 +56,6 @@ class ResponsiveDashboard extends StatelessWidget {
         slivers: [
           SliverFillRemaining(
             hasScrollBody: false,
-            // Bottom inset inside the sliver rather than around it: the box
-            // still fills the viewport and the column centres in what is left
-            // once the frosted bar's strip is out. Around it, the content
-            // would centre on the middle of the screen instead of the middle
-            // of what you can see. Zero when the bar reserves its own strip.
             child: SafeArea(
               top: false,
               left: false,

@@ -772,6 +772,26 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String unitWithTax(String unit) {
+    return '$unit (z VAT)';
+  }
+
+  @override
+  String unitNoTax(String unit) {
+    return '$unit (bez VAT)';
+  }
+
+  @override
+  String a11yDayRange(String low, String high) {
+    return 'Dziś od $low do $high';
+  }
+
+  @override
+  String nowWithPeriod(String period) {
+    return 'Teraz, $period';
+  }
+
+  @override
   String get pricesExcludeTax => 'Podane ceny nie zawierają podatku.';
 
   @override
@@ -1854,6 +1874,26 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
   @override
   String costRenderedNoTax(String price) {
     return '$price (bez VAT)';
+  }
+
+  @override
+  String unitWithTax(String unit) {
+    return '$unit (z VAT)';
+  }
+
+  @override
+  String unitNoTax(String unit) {
+    return '$unit (bez VAT)';
+  }
+
+  @override
+  String a11yDayRange(String low, String high) {
+    return 'Dziś od $low do $high';
+  }
+
+  @override
+  String nowWithPeriod(String period) {
+    return 'Teraz, $period';
   }
 
   @override

@@ -31,6 +31,16 @@ void main() {
     );
   });
 
+  testWidgets('the fill is as tall as the track', (tester) async {
+    // It was not, for as long as the bar existed. The filled box is a
+    // non-positioned child of a loose Stack, so without a heightFactor it is
+    // offered zero to four points and takes zero: every row and the
+    // dashboard drew an empty grey track and no value at all. Every
+    // assertion here measured width, which is why nothing caught it.
+    final size = await barSize(tester, 0.5);
+    expect(size.height, greaterThan(0), reason: 'the fill is invisible');
+  });
+
   testWidgets('a dearer hour draws a longer bar', (tester) async {
     final cheap = await barSize(tester, 0.1);
     final dear = await barSize(tester, 0.9);

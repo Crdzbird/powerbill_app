@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 
 /// Shows the day's cheapest hour once there is one.
-class CheapestTodayBuilder extends StatelessWidget {
+final class CheapestTodayBuilder extends StatelessWidget {
   const CheapestTodayBuilder({super.key});
 
   @override
@@ -18,6 +18,7 @@ class CheapestTodayBuilder extends StatelessWidget {
 
         return CheapestToday(
           amount: cheapest.value,
+          taxed: cheapest.valueWithTax,
           period: cheapest.displayRange,
         );
       },

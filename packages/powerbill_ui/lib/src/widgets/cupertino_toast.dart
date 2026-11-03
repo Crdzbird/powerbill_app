@@ -1,19 +1,17 @@
 import 'dart:async';
 
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:powerbill_ui/src/glass/glass.dart';
-import 'package:powerbill_ui/src/tokens/powerbill_radius.dart';
+import 'package:powerbill_ui/src/tokens/powerbill_motion.dart';
 import 'package:powerbill_ui/src/tokens/powerbill_spacing.dart';
+import 'package:powerbill_ui/src/widgets/toast_capsule.dart';
 
 /// The transient message iOS never gave us a widget for.
 ///
 /// A capsule that rises from the bottom, holds, and fades. Not a snack bar
-/// with rounded corners: no action slot and no dismiss affordance, because the
-/// iOS convention for "that happened" is something you read and ignore, and
-/// anything needing an answer is an alert or an action sheet.
-///
+/// with rounded corners: no action slot and no dismiss affordance, because
+/// the iOS convention for "that happened" is something you read and ignore.
 /// Shown through an overlay rather than a messenger, so the caller must have
-/// captured the glass decision. `PlatformSnackBar` does that.
+/// captured the glass decision; `PlatformSnackBar` does that.
 class CupertinoToast extends StatefulWidget {
   const CupertinoToast({
     required this.content,
@@ -41,14 +39,28 @@ class CupertinoToast extends StatefulWidget {
 
 class _CupertinoToastState extends State<CupertinoToast>
     with SingleTickerProviderStateMixin {
-  late final _in = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 260),
-  );
+  late final _in = AnimationController(vsync: this);
+  bool _started = false;
 
+  /// Whether the reader has asked for less movement.
+  bool get _still => MediaQuery.disableAnimationsOf(context);
+
+  /// Starts here rather than in `initState`, which cannot read a MediaQuery:
+  /// the duration depends on [_still], and `forward` reads it once, when it
+  /// is called.
+  ///
+  /// Under Reduce Motion the slide is dropped and only the fade is left: the
+  /// slide says where the toast came from, and that is exactly the part the
+  /// setting asks to leave out. The bottom clears the home indicator and a
+  /// tab bar if there is one.
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    _in.duration = _still
+        ? PowerbillMotion.reducedMotionMax
+        : PowerbillMotion.base;
     unawaited(_run());
   }
 
@@ -69,30 +81,18 @@ class _CupertinoToastState extends State<CupertinoToast>
 
   @override
   Widget build(BuildContext context) {
-    final curve = CurvedAnimation(parent: _in, curve: Curves.easeOutCubic);
-    final slide = Tween(begin: const Offset(0, .4), end: Offset.zero);
+    final curve = CurvedAnimation(parent: _in, curve: PowerbillMotion.easeSoft);
+    final from = _still ? Offset.zero : const Offset(0, .4);
+    final slide = Tween(begin: from, end: Offset.zero);
     return Positioned(
       left: PowerbillSpacing.space4,
       right: PowerbillSpacing.space4,
-      // Clear of the home indicator and of a tab bar if there is one.
       bottom: MediaQuery.paddingOf(context).bottom + PowerbillSpacing.space6,
       child: FadeTransition(
         opacity: curve,
         child: SlideTransition(
           position: slide.animate(curve),
-          child: Glass(
-            glass: widget.glass,
-            radius: PowerbillRadius.full,
-            padding: const EdgeInsets.symmetric(
-              horizontal: PowerbillSpacing.space5,
-              vertical: PowerbillSpacing.space3,
-            ),
-            child: DefaultTextStyle(
-              textAlign: TextAlign.center,
-              style: CupertinoTheme.of(context).textTheme.textStyle,
-              child: widget.content,
-            ),
-          ),
+          child: ToastCapsule(content: widget.content, glass: widget.glass),
         ),
       ),
     );

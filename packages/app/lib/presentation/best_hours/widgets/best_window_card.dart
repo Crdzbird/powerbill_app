@@ -1,4 +1,6 @@
+import 'package:app/models/extensions/ltr_isolate.dart';
 import 'package:app/models/extensions/price_extension.dart';
+import 'package:app/models/extensions/rounded_price.dart';
 import 'package:app/presentation/best_hours/models/appliance.dart';
 import 'package:app/presentation/best_hours/widgets/paid_to_use_note.dart';
 import 'package:app/presentation/best_hours/widgets/window_actions.dart';
@@ -18,8 +20,14 @@ String formatSpan(BuildContext context, Duration span) {
   return context.l10n.durationHours(text);
 }
 
-/// The headline recommendation.
-class BestWindowCard extends StatelessWidget {
+/// The headline recommendation: what to run, when to start it, and what it
+/// costs, on the window's own pre-rendered wall clock printed as-is. The
+/// average and its label are both flexible, because 320 points fits no fixed
+/// label beside a price, and the estimate under them is not in a Row at all:
+/// one child that cannot shrink overflowed the same width. The saving appears
+/// only when there is a difference to report, and the actions come last
+/// because they act on everything above them.
+final class BestWindowCard extends StatelessWidget {
   const BestWindowCard({
     required this._window,
     required this._appliance,
@@ -50,7 +58,6 @@ class BestWindowCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    // The window's own pre-rendered wall clock, printed as-is.
                     context.l10n.recommendedSlot(_window.startLabel),
                     style: context.textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.w700,
@@ -76,8 +83,6 @@ class BestWindowCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                // Both halves flexible: 320pt has no room for a fixed label
-                // beside a price.
                 Flexible(
                   child: Text(
                     context.l10n.averagePriceLabel,
@@ -88,10 +93,9 @@ class BestWindowCard extends StatelessWidget {
                 ),
                 Flexible(
                   child: Text(
-                    context.l10n.costWithTaxExempt(
-                      _window.averagePrice.asPrice,
-                      TextAmountNoTax.defaultUnit,
-                    ),
+                    '${_window.averagePrice.preciseIn(context)} '
+                            '${TextAmountNoTax.defaultUnit}'
+                        .ltrIsolated,
                     textAlign: TextAlign.end,
                     style: context.textTheme.labelLarge?.copyWith(
                       fontWeight: FontWeight.w700,
@@ -101,7 +105,6 @@ class BestWindowCard extends StatelessWidget {
                 ),
               ],
             ),
-            // Not in a Row: one child that cannot shrink overflowed 320pt.
             Text(
               context.l10n.estimatedCost(
                 _window.costFor(_appliance.watts).asPrice,
@@ -119,8 +122,6 @@ class BestWindowCard extends StatelessWidget {
                 ),
               ),
             ),
-            // Only shown when there is a real difference to report; a flat day
-            // yields zero and claiming a saving would be noise.
             if (saving != null && saving > Decimal.zero)
               Text(
                 context.l10n.savingVersusWorst(saving.asPrice),
@@ -130,7 +131,6 @@ class BestWindowCard extends StatelessWidget {
                 ),
               ),
             if (_window.hasNegativePrice) const PaidToUseNote(),
-            // Last, because they act on everything above them.
             WindowActions(
               window: _window,
               appliance: _appliance,

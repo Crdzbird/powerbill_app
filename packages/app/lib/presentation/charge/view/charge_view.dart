@@ -1,6 +1,7 @@
 import 'package:app/presentation/charge/cubit/charge_cubit.dart';
 import 'package:app/presentation/charge/widgets/charge_inputs.dart';
 import 'package:app/presentation/charge/widgets/charge_plan_list.dart';
+import 'package:app/presentation/charge/widgets/charge_skeleton.dart';
 import 'package:app/presentation/charge/widgets/charge_summary.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,13 +9,21 @@ import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
 /// Planning a car charge across the cheapest hours of the night.
-class ChargeView extends StatelessWidget {
+/// The cheapest hours to put a given amount of energy into a car.
+///
+/// The body extends behind the frosted bar, or it stops at the pane and the
+/// glass frosts a blank strip.
+///
+/// The form and the plan it produces sit side by side where there is room.
+/// This is the screen that gains most from the split: every field changes the
+/// answer, and on one column the answer is under the keyboard while it is
+/// being typed.
+final class ChargeView extends StatelessWidget {
   const ChargeView({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Or the body stops at the pane and the glass frosts a blank strip.
       extendBodyBehindAppBar: GlassScope.isActiveIn(context),
       appBar: GlassAppBar(
         centerTitle: true,
@@ -27,9 +36,7 @@ class ChargeView extends StatelessWidget {
       ),
       body: BlocBuilder<ChargeCubit, ChargeState>(
         builder: (bContext, state) => switch (state) {
-          ChargeLoading() => const Center(
-            child: CircularProgressIndicator.adaptive(),
-          ),
+          ChargeLoading() => const ChargeSkeleton(),
           ChargeReady() => _Body(state: state),
         },
       ),
@@ -50,10 +57,6 @@ class _Body extends StatelessWidget {
       maxContentWidth: SplitBody.capFor(context),
       slivers: [
         SliverToBoxAdapter(
-          // The form and the plan it produces, side by side where there is
-          // room. This is the screen that gains most from it: every field
-          // changes the answer, and on one column the answer is under the
-          // keyboard while it is being typed.
           child: SplitBody(
             primary: [
               Padding(

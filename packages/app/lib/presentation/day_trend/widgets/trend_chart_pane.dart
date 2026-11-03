@@ -9,6 +9,15 @@ import 'package:powerbill_l10n/powerbill_l10n.dart';
 /// Its own widget because both layouts of that screen draw it: the phone one
 /// above a sheet that drags up over it, and the wide one beside the list
 /// rather than under it.
+///
+/// fl_chart emits no semantics of its own, so to a screen reader the chart is
+/// a silent gap. It is labelled as one image pointing at the list, which
+/// carries the same numbers in a form that can be read out hour by hour.
+///
+/// The width is measured rather than read off the window: the chart spaces
+/// its own time axis by how wide it is, and in the wide layout it has half a
+/// window, where told the window's width it crowds seven labels into room
+/// for four.
 class TrendChartPane extends StatelessWidget {
   const TrendChartPane({this.height, super.key});
 
@@ -18,18 +27,10 @@ class TrendChartPane extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // fl_chart emits no semantics of its own, so to a screen reader the chart
-    // is a silent gap between the bar and the list. Labelled as one image that
-    // points at the list, which carries the same numbers in a form that can
-    // actually be read out hour by hour.
     return Semantics(
       label: context.l10n.a11yChart,
       image: true,
       excludeSemantics: true,
-      // Measured rather than read off the window. The chart sizes its own
-      // time axis by how wide it is, and in the wide layout it has half a
-      // window rather than one: told the window's width it spaces seven
-      // labels into a space that fits four.
       child: LayoutBuilder(
         builder: (lContext, constraints) =>
             BlocBuilder<PowerbillCubit, PowerbillState>(
@@ -44,6 +45,7 @@ class TrendChartPane extends StatelessWidget {
                     height: drawn,
                     width: constraints.maxWidth,
                     powerbills: state.powerbills,
+                    current: state.currentPowerbill,
                   ),
                 };
               },

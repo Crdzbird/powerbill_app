@@ -1,12 +1,20 @@
 import 'package:app/models/day_shape.dart';
-import 'package:app/models/extensions/widget_extension.dart';
+import 'package:app/presentation/day_trend/widgets/trend_header.dart';
 import 'package:app/presentation/day_trend/widgets/trend_row.dart';
 import 'package:local_powerbill/local_powerbill.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
-class TrendGrid extends StatelessWidget {
+/// The day's intervals, one row each.
+///
+/// Content rather than chrome, so it asks for the glass material explicitly
+/// instead of inheriting it; see `GlassScope.resolve`. Off, it is the same
+/// rounded `surfaceContainer` box it has always been.
+///
+/// No separators between rows: every row carries a bar, and a bar every few
+/// pixels already gives the list its rhythm, so a rule between each pair on
+/// top of that was one line too many.
+final class TrendGrid extends StatelessWidget {
   const TrendGrid({
     super.key,
     this._powerbills = const [],
@@ -27,30 +35,14 @@ class TrendGrid extends StatelessWidget {
     child: SizedBox(height: MediaQuery.paddingOf(context).bottom),
   );
 
-  /// The list's title; the shimmer was all the two sliver lists disagreed on.
-  Widget _header(BuildContext context) {
-    final title = Text(
-      context.l10n.chronologicalPrice,
-      style: context.textTheme.titleMedium?.copyWith(
-        fontWeight: FontWeight.w700,
-      ),
-      textAlign: TextAlign.center,
-    );
-    return SliverPadding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
-      sliver: SliverToBoxAdapter(
-        child: _shimmer ? title.shimmer(context) : title,
-      ),
-    );
-  }
+  /// The list's title and the unit its two columns are in; the shimmer was
+  /// all the two sliver lists disagreed on.
+  Widget get _header =>
+      SliverToBoxAdapter(child: TrendHeader(shimmer: _shimmer));
 
   @override
   Widget build(BuildContext context) {
     final shape = dayShapeOf(_powerbills);
-    // Content rather than chrome, so it asks for the material explicitly
-    // instead of inheriting it — see `GlassScope.resolve`. Off, this is the
-    // same rounded `surfaceContainer` box it has always been; the 15 it used
-    // to hardcode is now the radius token nearest to it.
     return Glass(
       glass: true,
       glassByDefault: false,
@@ -59,7 +51,7 @@ class TrendGrid extends StatelessWidget {
         semanticChildCount: _shimmer ? 5 : _powerbills.length,
         slivers: _shimmer
             ? [
-                _header(context),
+                _header,
                 SliverList.separated(
                   itemCount: 5,
                   separatorBuilder: (_, _) =>
@@ -69,10 +61,7 @@ class TrendGrid extends StatelessWidget {
                 _bottomInset(context),
               ]
             : [
-                _header(context),
-                // No separators any more. Every row carries a bar, and a bar
-                // every few pixels already gives the list its rhythm — a rule
-                // between each pair on top of that was one line too many.
+                _header,
                 SliverList.builder(
                   itemCount: _powerbills.length,
                   itemBuilder: (sContext, index) {

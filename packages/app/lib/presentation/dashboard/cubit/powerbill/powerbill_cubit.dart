@@ -42,18 +42,15 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
 
   /// Re-resolves which interval is playing at [current].
   ///
-  /// Matches on absolute instants (`startsAt <= now < endsAt`) rather than by
-  /// comparing `.hour`. The old hour-index match broke three ways: it could
-  /// not represent the 15-minute wholesale series, it misfired on Spain's 23-
-  /// and 25-hour DST days, and it compared device-local hours against
-  /// timestamps not in the device's zone.
+  /// Matches on absolute instants (`startsAt <= now < endsAt`) rather than on
+  /// `.hour`. The old hour-index match could not represent the 15-minute
+  /// wholesale series, misfired on Spain's 23- and 25-hour DST days, and
+  /// compared device-local hours against timestamps not in that zone.
   Future<void> checkCurrentTariff(DateTime current) async {
     final loaded = state;
     if (loaded is! PowerbillLoaded) return;
 
     final match = _powerbills.currentAt(current);
-    // Nothing to do if the same interval is still current — emitting here
-    // would rebuild the dashboard on every timer tick.
     if (match == loaded.currentPowerbill) return;
 
     emit(
@@ -88,7 +85,6 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
     bool refresh = false,
     String? source,
   }) async {
-    // Cache-first, so this is a local read once anything is stored.
     final day = localDate ?? await _powerbillRepository.currentTariffDay();
 
     if (!refresh && _isAlreadyShowing(day)) return;
@@ -118,7 +114,7 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
       PowerbillLoaded(
         powerbills: powerbills,
         currentPowerbill: powerbills.currentAt(_now()),
-        cheapestPowerbill: await localCheapestPowerbillToday(),
+        cheapestPowerbill: powerbills.cheapestBill,
       ),
     );
     await _publish(day, powerbills);
@@ -145,12 +141,8 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
         current.localDate == day;
   }
 
-  /// The cheapest cached interval of the most recent cached day.
-  Future<PowerbillEntity?> localCheapestPowerbillToday() =>
-      _powerbillRepository.getCheapestPowerbillToday();
-
-  /// Loads one day from the cache only, never the network. Omitting
-  /// [localDate] uses the current tariff day.
+  /// Loads one day from the cache only, never the network. Without
+  /// [localDate] it uses the current tariff day.
   @awaitNotRequired
   Future<void> localPowerbills([String? localDate]) async {
     emit(PowerbillLoading());
@@ -163,12 +155,17 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
       _emitLoaded(await _powerbillRepository.getPowerbillByDate(day));
 
   /// Emits [powerbills] and hands them to the home-screen widgets.
+  ///
+  /// The cheapest interval comes from the rows being emitted, not from the
+  /// database's "cheapest of the most recent cached day": once tomorrow is
+  /// cached that day is tomorrow, so from the evening on the dashboard put
+  /// tomorrow's cheapest hour under today's curve, outside its own scale.
   Future<void> _emitLoaded(List<PowerbillEntity> powerbills) async {
     emit(
       PowerbillLoaded(
         powerbills: powerbills,
         currentPowerbill: powerbills.currentAt(_now()),
-        cheapestPowerbill: await localCheapestPowerbillToday(),
+        cheapestPowerbill: powerbills.cheapestBill,
       ),
     );
     await _publish(powerbills.firstOrNull?.localDate ?? '', powerbills);

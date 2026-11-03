@@ -775,6 +775,26 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
+  String unitWithTax(String unit) {
+    return '$unit (amb IVA)';
+  }
+
+  @override
+  String unitNoTax(String unit) {
+    return '$unit (sense IVA)';
+  }
+
+  @override
+  String a11yDayRange(String low, String high) {
+    return 'Avui va de $low a $high';
+  }
+
+  @override
+  String nowWithPeriod(String period) {
+    return 'Ara, $period';
+  }
+
+  @override
   String get pricesExcludeTax => 'Els preus mostrats no inclouen impostos.';
 
   @override
@@ -1855,6 +1875,26 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
   @override
   String costRenderedNoTax(String price) {
     return '$price (sense IVA)';
+  }
+
+  @override
+  String unitWithTax(String unit) {
+    return '$unit (amb IVA)';
+  }
+
+  @override
+  String unitNoTax(String unit) {
+    return '$unit (sense IVA)';
+  }
+
+  @override
+  String a11yDayRange(String low, String high) {
+    return 'Avui va de $low a $high';
+  }
+
+  @override
+  String nowWithPeriod(String period) {
+    return 'Ara, $period';
   }
 
   @override
@@ -2941,6 +2981,26 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
   @override
   String costRenderedNoTax(String price) {
     return '$price (excl. impostos)';
+  }
+
+  @override
+  String unitWithTax(String unit) {
+    return '$unit (incl. impostos)';
+  }
+
+  @override
+  String unitNoTax(String unit) {
+    return '$unit (excl. impostos)';
+  }
+
+  @override
+  String a11yDayRange(String low, String high) {
+    return 'Hui va de $low a $high';
+  }
+
+  @override
+  String nowWithPeriod(String period) {
+    return 'Ara, $period';
   }
 
   @override

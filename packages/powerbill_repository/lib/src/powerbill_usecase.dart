@@ -29,22 +29,27 @@ class PowerbillUsecase extends PowerbillRepository {
   /// The series to read and fetch, or null for the server's default.
   String? get _code => _selection.code;
 
+  /// Cache first, and usually last: the interval covering this instant
+  /// already carries the tariff day it belongs to, and that string came from
+  /// the API, so a device that has ever synced gets the right answer with no
+  /// network call and keeps getting it offline.
+  ///
+  /// With nothing covering now the backend is asked, which knows the
+  /// publication zone, and that warms the cache so the next call takes the
+  /// first branch. Offline with an empty cache the device's own date is all
+  /// that is left: right for users in Spain, which is everyone this app is
+  /// for, and what the app did before this method existed, so a floor rather
+  /// than a regression.
   @override
   Future<String> currentTariffDay({DateTime? now}) async {
     final instant = now ?? DateTime.now();
 
-    // Cache first, and usually last. The interval covering this instant
-    // already carries the tariff day it belongs to, and that string came from
-    // the API — so a device that has ever synced gets the right answer with no
-    // network call, and keeps getting it offline.
     final cached = await _powerbillDao.getPowerbillAt(
       instant,
       sourceCode: _code,
     );
     if (cached != null && cached.localDate.isNotEmpty) return cached.localDate;
 
-    // Nothing covering now. Ask the backend, which knows the publication zone.
-    // This also warms the cache, so the next call takes the branch above.
     final result = await _powerbillApiClient.fetchCurrentPrice();
     final row = result.$2?.data;
     if (row != null && row.localDate.isNotEmpty) {
@@ -52,10 +57,6 @@ class PowerbillUsecase extends PowerbillRepository {
       return row.localDate;
     }
 
-    // Offline with an empty cache, or nothing ingested yet. The device's own
-    // date is the only thing left; it is right for users in Spain, which is
-    // everyone this app is for, and it is what the app did before this method
-    // existed — so this is a floor, not a regression.
     return instant.asLocalDate;
   }
 
@@ -114,6 +115,17 @@ class PowerbillUsecase extends PowerbillRepository {
   }
 
   @override
+  /// Nothing to ask when the span is already closed; see `isSettledRange`.
+  ///
+  /// Asked for without bounds and answered from the database. This used to
+  /// send `start` and `end` around the month; measured against the live API
+  /// those select an hourly instant rather than a span, so 2020 to 2030
+  /// returned zero rows and History rendered "no prices published" over a
+  /// server that had them. Unbounded, the same endpoint returns everything it
+  /// holds, and the cache keeps what the server has since dropped.
+  ///
+  /// A failed refresh is not a failed read: whatever was banked still stands,
+  /// and only an empty cache makes the error the user's problem.
   Future<(ApiError?, List<PowerbillEntity>?)> fetchRange({
     required String fromLocalDate,
     required String toLocalDate,
@@ -128,23 +140,14 @@ class PowerbillUsecase extends PowerbillRepository {
       );
     }
 
-    // Nothing to ask when the span is already closed. See `isSettledRange`.
     if (await _settledRows(fromLocalDate, toLocalDate) case final rows?) {
       return (null, rows);
     }
 
-    // Asked for without bounds, and answered from the database. This used to
-    // send `start` and `end` around the month; measured against the live API
-    // those select an hourly instant, not a span, so 2020 to 2030 returned
-    // zero rows and History rendered "no prices published" over a server that
-    // had them. Unbounded, the same endpoint returns everything it holds, and
-    // the cache keeps what the server has since dropped.
     final result = await _powerbillApiClient.fetchPowerbills(
       source: source ?? _code,
     );
 
-    // A failed refresh is not a failed read. Whatever was banked still stands,
-    // and only an empty cache makes the error the user's problem.
     if (result.$1 case final error?) {
       final cached = await _powerbillDao.getPowerbillsByDateRange(
         fromLocalDate,
@@ -183,10 +186,6 @@ class PowerbillUsecase extends PowerbillRepository {
       _powerbillDao.countForDate(localDate, sourceCode: _code);
 
   @override
-  Future<PowerbillEntity?> getCheapestPowerbillToday() =>
-      _powerbillDao.getCheapestPowerbillToday(sourceCode: _code);
-
-  @override
   Future<List<String>> getAvailableDays() => _powerbillDao.getUniqueDates();
 
   @override
@@ -199,9 +198,6 @@ class PowerbillUsecase extends PowerbillRepository {
       return (null, entity);
     }
 
-    // Offline, or nothing ingested yet. Scan the cache for an interval that
-    // covers this instant — an absolute comparison, so it is right whatever
-    // the device's timezone is.
     final cached = await _powerbillDao.getPowerbillAt(DateTime.now());
     if (cached != null) return (null, cached);
     return (result.$1, null);
@@ -221,9 +217,6 @@ class PowerbillUsecase extends PowerbillRepository {
 
   @override
   Future<(ApiError?, GenerationMix?)> generationMix(String localDate) async {
-    // Not cached. It is one small object a day, it is the same for everybody
-    // in the country, and the day it describes goes on being revised while it
-    // is still today.
     final result = await _powerbillApiClient.fetchGenerationMix(
       date: _asCalendarDay(localDate),
     );

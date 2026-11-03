@@ -776,6 +776,26 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String unitWithTax(String unit) {
+    return '$unit (TTC)';
+  }
+
+  @override
+  String unitNoTax(String unit) {
+    return '$unit (HT)';
+  }
+
+  @override
+  String a11yDayRange(String low, String high) {
+    return 'De $low à $high sur la journée';
+  }
+
+  @override
+  String nowWithPeriod(String period) {
+    return 'Maintenant, $period';
+  }
+
+  @override
   String get pricesExcludeTax => 'Les prix affichés sont hors taxes.';
 
   @override
@@ -1858,6 +1878,26 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   @override
   String costRenderedNoTax(String price) {
     return '$price (HT)';
+  }
+
+  @override
+  String unitWithTax(String unit) {
+    return '$unit (TTC)';
+  }
+
+  @override
+  String unitNoTax(String unit) {
+    return '$unit (HT)';
+  }
+
+  @override
+  String a11yDayRange(String low, String high) {
+    return 'De $low à $high sur la journée';
+  }
+
+  @override
+  String nowWithPeriod(String period) {
+    return 'Maintenant, $period';
   }
 
   @override

@@ -1,32 +1,41 @@
 import 'package:app/presentation/dashboard/widgets/band_haptics.dart';
+import 'package:app/presentation/dashboard/widgets/band_headline.dart';
+import 'package:app/presentation/dashboard/widgets/band_scale.dart';
+import 'package:app/presentation/dashboard/widgets/price_figure.dart';
 import 'package:app/presentation/dashboard/widgets/price_spoken.dart';
-import 'package:app/presentation/dashboard/widgets/price_verdict.dart';
-import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
-import 'package:app/presentation/dashboard/widgets/text_amount_tax.dart';
 import 'package:decimal/decimal.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
-/// What power costs right now, and whether that is good.
+/// Whether to use power right now, and what it costs if you do.
 ///
-/// The dashboard used to answer only the first half: two prices at the same
-/// weight and a lightbulb, leaving *should I put the washing on* to be worked
-/// out from twenty-four rows one screen away.
-class PriceHero extends StatelessWidget {
+/// That is the order, and it is the inversion this screen needed. It used to
+/// lead with `0.03395 EUR/kWh (incl. tax)` at display size and put "Low"
+/// underneath at a third the size, so the largest type on the first screen
+/// was spent on five decimals nobody acts on and the judgement everybody
+/// opens the app for was a footnote to it.
+///
+/// Four lines, each answering the next question: when, whether, how much, and
+/// how that compares with the rest of the day. The gap before the scale is
+/// wider because it is a different kind of thing from the figures above it,
+/// and the haptic cue is a long press rather than a tap, or a buzzing target
+/// would fire on every scroll touch.
+final class PriceHero extends StatelessWidget {
+  /// Creates the hero.
   const PriceHero({
     required this.amount,
-    required this.amountLabel,
     required this.taxed,
     required this.period,
     required this.band,
     required this.position,
+    required this.low,
+    required this.high,
     super.key,
   });
 
-  /// The pre-tax price and the API's rendering of it, shown verbatim or empty.
+  /// The pre-tax price of the current interval, exact.
   final Decimal amount;
-  final String amountLabel;
 
   /// The server's taxed figure, or null when the client must work one out.
   final Decimal? taxed;
@@ -38,17 +47,21 @@ class PriceHero extends StatelessWidget {
   final PriceBand band;
   final double position;
 
+  /// The cheapest and dearest prices of the day, which the scale is drawn
+  /// between.
+  final Decimal low;
+  final Decimal high;
+
   @override
   Widget build(BuildContext context) {
     final colour = PricePositioning.of(context)(band);
 
     return Semantics(
-      label: spokenPrice(context, amount, band),
+      label: spokenPrice(context, amount, band, taxed: taxed),
       hint: context.l10n.bandHapticHint,
       excludeSemantics: true,
       onLongPress: () => _feel(context),
       child: GestureDetector(
-        // Long press: a buzzing tap target would fire on every scroll touch.
         onLongPress: () => _feel(context),
         child: Padding(
           padding: const EdgeInsets.symmetric(
@@ -56,38 +69,24 @@ class PriceHero extends StatelessWidget {
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
+            spacing: PowerbillSpacing.space2,
             children: [
               Text(
-                '${context.l10n.nowLabel} · $period',
+                context.l10n.nowWithPeriod(period),
                 style: context.textTheme.labelMedium?.copyWith(
                   color: context.colorScheme.onSurfaceVariant,
                   letterSpacing: 0.6,
                 ),
               ),
+              BandHeadline(band: band, colour: colour),
+              PriceFigure(amount: amount, taxed: taxed),
               const SizedBox(height: PowerbillSpacing.space2),
-              // The string carries its own unit and "(incl. tax)", so it runs
-              // off a narrow phone in wordier locales. Scaled, not clipped:
-              // a price missing digits is worse than a smaller one.
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: TextAmountTax.amount(
-                  amount: amount,
-                  taxed: taxed,
-                  style: context.textTheme.displaySmall?.copyWith(
-                    color: colour,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
+              BandScale(
+                position: position,
+                colour: colour,
+                low: low,
+                high: high,
               ),
-              TextAmountNoTax.amount(
-                amount: amount,
-                label: amountLabel,
-                style: context.textTheme.labelMedium?.copyWith(
-                  color: context.colorScheme.onSurfaceVariant,
-                ),
-              ),
-              const SizedBox(height: PowerbillSpacing.space4),
-              PriceVerdict(band: band, colour: colour, position: position),
             ],
           ),
         ),
@@ -95,6 +94,7 @@ class PriceHero extends StatelessWidget {
     );
   }
 
+  /// Taps today's band out in Morse, when the cue is switched on.
   Future<void> _feel(BuildContext context) =>
       BandHaptics.playIfEnabled(context, band);
 }

@@ -28,13 +28,14 @@ void main() {
         host(
           PriceHero(
             amount: Decimal.parse('0.23052'),
-            amountLabel: '0,23052 €/kWh',
             // No server figure, so the fallback arithmetic runs. That is the
             // path every row cached before the API sent one still takes.
             taxed: null,
             period: '18-19h',
             band: PriceBand.average,
             position: 0.5,
+            low: Decimal.parse('0.11490'),
+            high: Decimal.parse('0.29310'),
           ),
         ),
       );
@@ -65,13 +66,14 @@ void main() {
         host(
           PriceHero(
             amount: Decimal.parse('0.23052'),
-            amountLabel: '0,23052 €/kWh',
             // No server figure, so the fallback arithmetic runs. That is the
             // path every row cached before the API sent one still takes.
             taxed: null,
             period: '18-19h',
             band: PriceBand.average,
             position: 0.5,
+            low: Decimal.parse('0.11490'),
+            high: Decimal.parse('0.29310'),
           ),
         ),
       );
@@ -83,9 +85,14 @@ void main() {
         PriceBand.average,
       );
 
-      // The announcement carries the tax-inclusive figure, which is the one
-      // rendered largest — so the two agree on which number matters.
-      expect(spoken, contains('0.27893'));
+      // The announcement carries the tax-inclusive figure at the same three
+      // decimals the screen shows it to, so what is read out is the number on
+      // display and not a longer one.
+      // A comma, because the host is in Spanish and that is how Spanish
+      // writes a decimal. The separator comes from the locale and the
+      // rounding from the exact Decimal.
+      expect(spoken, contains('0,279'));
+      expect(spoken, isNot(contains('0.27893')));
       expect(spoken, isNot(isEmpty));
     });
   });

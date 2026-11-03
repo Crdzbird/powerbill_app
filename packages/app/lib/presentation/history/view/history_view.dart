@@ -1,5 +1,6 @@
 import 'package:app/presentation/history/cubit/history_cubit.dart';
 import 'package:app/presentation/history/widgets/history_legend.dart';
+import 'package:app/presentation/history/widgets/history_skeleton.dart';
 import 'package:app/presentation/history/widgets/month_grid.dart';
 import 'package:app/presentation/history/widgets/month_summary.dart';
 import 'package:app/presentation/router/powerbill_routes.dart';
@@ -10,14 +11,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
-class HistoryView extends StatelessWidget {
+/// Every published day as a calendar, shaded by price. The body extends
+/// behind the frosted bar so the grid scrolls under the pane on a short
+/// screen or a six-row month; without it the Scaffold reserves the strip and
+/// the grid stops at it.
+final class HistoryView extends StatelessWidget {
   const HistoryView({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // The grid scrolls under the pane on a short screen or a six-row month.
-      // Without this the Scaffold reserves the strip and the grid stops at it.
       extendBodyBehindAppBar: GlassScope.isActiveIn(context),
       appBar: GlassAppBar(
         centerTitle: true,
@@ -30,9 +33,7 @@ class HistoryView extends StatelessWidget {
       ),
       body: BlocBuilder<HistoryCubit, HistoryState>(
         builder: (bContext, state) => switch (state) {
-          HistoryLoading() => const Center(
-            child: CircularProgressIndicator.adaptive(),
-          ),
+          HistoryLoading() => const HistorySkeleton(),
           HistoryError() => _ErrorBody(state: state),
           HistoryLoaded() => _LoadedBody(state: state),
         },
@@ -83,6 +84,8 @@ class _LoadedBody extends StatelessWidget {
   }
 }
 
+/// The month and year in the active locale, between its two chevrons. `dir`
+/// stays untyped because intl exports a colliding `TextDirection`.
 class _MonthHeader extends StatelessWidget {
   const _MonthHeader({required this.state});
 
@@ -90,8 +93,6 @@ class _MonthHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Month and year in the active locale, which has no timezone. `dir` stays
-    // untyped — intl exports a colliding TextDirection.
     final dir = Directionality.of(context);
     final label = DateFormat.yMMMM(
       context.locale.toLanguageTag(),
@@ -147,7 +148,6 @@ class _ErrorBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SystemState(
-      // A 400 is the caller's fault — branch on the code, not the message.
       message: state.isUserError
           ? context.l10n.badRequest
           : context.l10n.somethingWentWrong,

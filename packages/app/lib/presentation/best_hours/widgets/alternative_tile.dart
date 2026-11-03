@@ -1,4 +1,6 @@
+import 'package:app/models/extensions/ltr_isolate.dart';
 import 'package:app/models/extensions/price_extension.dart';
+import 'package:app/models/extensions/rounded_price.dart';
 import 'package:app/presentation/best_hours/models/appliance.dart';
 import 'package:app/presentation/best_hours/widgets/best_window_card.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
@@ -33,19 +35,12 @@ class AlternativeTile extends StatelessWidget {
         context.l10n.slotRange(window.startLabel, window.endLabel),
         style: context.textTheme.bodyLarge,
       ),
-      // Two lines rather than one, because the third thing it has to say is
-      // whether the price includes tax and that is the part a single line
-      // drops. The estimate beside it takes its width first, so the room left
-      // over is about 330 points on a small phone and the same again in a
-      // column of the tablet layout: enough for the span and the price, not
-      // enough for the qualifier after them.
       subtitle: Text(
-        '${formatSpan(context, window.span)}  ·  '
-        '${context.l10n.costWithTaxExempt(
-          window.averagePrice.asPrice,
-          TextAmountNoTax.defaultUnit,
-        )}',
-        maxLines: 2,
+        '${formatSpan(context, window.span)}, '
+        '${'${window.averagePrice.preciseIn(context)} '
+            '${TextAmountNoTax.defaultUnit}'.ltrIsolated}',
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
         style: context.textTheme.labelMedium,
       ),
       trailing: Text(

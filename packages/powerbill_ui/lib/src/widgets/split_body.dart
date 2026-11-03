@@ -64,11 +64,12 @@ class SplitBody extends StatelessWidget {
           ),
   );
 
+  /// The two columns, top-aligned rather than stretched: they are different
+  /// lengths and neither should be padded out to match the other.
   Widget _twoColumns(BuildContext context) {
     return Row(
-      // Top rather than stretch: the two columns are different lengths and
-      // neither should be padded out to match the other.
       crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: context.layout.gutter,
       children: [
         Expanded(
           child: Column(
@@ -76,7 +77,6 @@ class SplitBody extends StatelessWidget {
             children: primary,
           ),
         ),
-        SizedBox(width: context.layout.gutter),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

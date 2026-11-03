@@ -61,6 +61,16 @@ final class PowerbillLayout {
   /// square.
   static const double readableWidth = 720;
 
+  /// The widest a row with a label at one end and a figure at the other still
+  /// reads as one row.
+  ///
+  /// [readableWidth] is a measure for reading prose and is the wrong one
+  /// here: a line of text at 720 is fine, while a switch 700 points from the
+  /// label it belongs to is a journey, which is the complaint the iPad audit
+  /// opened with. About a phone and a half, which is also what Settings'
+  /// two columns come out at on a 10.9 inch iPad.
+  static const double rowWidth = 480;
+
   /// Screen edge margin.
   final double margin;
 

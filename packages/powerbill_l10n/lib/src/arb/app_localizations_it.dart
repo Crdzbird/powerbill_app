@@ -778,6 +778,26 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String unitWithTax(String unit) {
+    return '$unit (IVA incl.)';
+  }
+
+  @override
+  String unitNoTax(String unit) {
+    return '$unit (IVA escl.)';
+  }
+
+  @override
+  String a11yDayRange(String low, String high) {
+    return 'Oggi da $low a $high';
+  }
+
+  @override
+  String nowWithPeriod(String period) {
+    return 'Ora, $period';
+  }
+
+  @override
   String get pricesExcludeTax =>
       'I prezzi mostrati sono al netto delle imposte.';
 
@@ -1864,6 +1884,26 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
   @override
   String costRenderedNoTax(String price) {
     return '$price (IVA escl.)';
+  }
+
+  @override
+  String unitWithTax(String unit) {
+    return '$unit (IVA incl.)';
+  }
+
+  @override
+  String unitNoTax(String unit) {
+    return '$unit (IVA escl.)';
+  }
+
+  @override
+  String a11yDayRange(String low, String high) {
+    return 'Oggi da $low a $high';
+  }
+
+  @override
+  String nowWithPeriod(String period) {
+    return 'Ora, $period';
   }
 
   @override

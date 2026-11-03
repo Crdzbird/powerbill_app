@@ -1,6 +1,5 @@
-import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
-import 'package:app/presentation/dashboard/widgets/text_amount_tax.dart';
 import 'package:app/presentation/dashboard/widgets/time_period.dart';
+import 'package:app/presentation/day_trend/widgets/trend_row_prices.dart';
 import 'package:local_powerbill/local_powerbill.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
@@ -9,7 +8,24 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 ///
 /// Split from `TrendRow` because the row is now that plus a bar, and the two
 /// have nothing to say to each other beyond the colour they share.
-class TrendRowTile extends StatelessWidget {
+///
+/// The figures carry no unit and no tax qualifier. `TrendHeader` says both
+/// once, above the columns they belong to, and the row underneath is numbers.
+///
+/// The glyph carries the band and the colour reinforces it, so the row still
+/// reads on a greyscale screen and under every colour-vision correction the
+/// app offers. The hour is the publisher's own label rendered verbatim, so a
+/// Madrid 12:00-13:00 tariff reads "12-13h" on a phone set to London too.
+///
+/// ## Why this is a Row and not a tile
+///
+/// It was a `PlatformTile`, which lays its trailing widget out at whatever
+/// width that widget asks for and asserts when the answer is wider than the
+/// tile. Two five-decimal figures at four times the text size are wider than
+/// a phone, so at the accessibility sizes the whole list threw instead of
+/// rendering. Nothing in the row is tappable, so the tile was buying padding
+/// and a minimum height; a Row buys those too and bounds both halves.
+final class TrendRowTile extends StatelessWidget {
   /// Creates the tile.
   const TrendRowTile({
     required this.bill,
@@ -29,47 +45,32 @@ class TrendRowTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PlatformTile(
-      // The glyph carries the meaning and the colour reinforces it, so the
-      // row still reads on a greyscale screen and under every colour-vision
-      // correction the app offers.
-      leading: Text(
-        band.glyph,
-        style: context.textTheme.titleMedium?.copyWith(
-          color: colour,
-          fontWeight: FontWeight.w700,
-        ),
-        semanticsLabel: '',
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: PowerbillSpacing.space4,
+        vertical: PowerbillSpacing.space3,
       ),
-      // The publisher's own label, rendered verbatim. No reformatting, so a
-      // Madrid 12:00-13:00 tariff reads "12-13h" on a phone set to London or
-      // New York too.
-      title: TimePeriod.period(
-        label: bill.displayRange,
-        style: context.textTheme.labelSmall,
-      ),
-      trailing: Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        mainAxisAlignment: MainAxisAlignment.center,
-        spacing: 5,
+      child: Row(
+        spacing: PowerbillSpacing.space3,
         children: [
-          // What you actually pay, first and in the band's colour. The
-          // pre-tax figure is the one nobody is billed for, so it sits under
-          // it and quieter rather than beside it and equal.
-          TextAmountTax.amount(
-            amount: bill.value,
-            taxed: bill.valueWithTax,
-            style: context.textTheme.labelMedium?.copyWith(
+          Text(
+            band.glyph,
+            style: context.textTheme.titleMedium?.copyWith(
               color: colour,
               fontWeight: FontWeight.w700,
             ),
+            semanticsLabel: '',
           ),
-          TextAmountNoTax.amount(
-            label: bill.amountLabel,
-            amount: bill.value,
-            style: context.textTheme.labelSmall?.copyWith(
-              color: context.colorScheme.onSurfaceVariant,
+          Expanded(
+            flex: 2,
+            child: TimePeriod.period(
+              label: bill.displayRange,
+              style: context.textTheme.labelSmall,
             ),
+          ),
+          Expanded(
+            flex: 3,
+            child: TrendRowPrices(bill: bill, colour: colour),
           ),
         ],
       ),

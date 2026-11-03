@@ -1,5 +1,5 @@
 import 'package:app/main_development.dart' as app;
-import 'package:app/presentation/dashboard/widgets/lottie_loader.dart';
+import 'package:app/presentation/dashboard/widget_builder/day_chart_builder.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -50,14 +50,13 @@ void main() {
     // last time and read as a web page.
     await tour.hold(5);
 
-    // 2. The whole day as a chart, and every interval under it with tax and
-    // without. The animation is the way through, and carries no text.
-    await tour.tapWidget(find.byType(LoattieLoader), 'the day chart');
+    // 2. Every interval of the day with tax and without, on a sheet over the
+    // curve. The curve on the dashboard is the way through, and carries no
+    // text.
+    await tour.tapWidget(find.byType(DayChartBuilder), 'the day chart');
     await tour.hold(7);
-    // Back rather than the tab. The dashboard reaches this by replacing its
-    // branch, so tapping the tab again returns to the chart rather than to the
-    // dashboard, and the calendar this tour needs next is not on it.
-    await tour.back();
+    // The sheet has no back button, so the tour taps the barrier above it.
+    await tour.dismissSheet();
 
     // 3. The cheapest window to run something in, which is the answer a price
     // on its own does not give. Three loads, because the window moves with the

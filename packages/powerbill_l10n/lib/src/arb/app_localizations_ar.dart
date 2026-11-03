@@ -774,6 +774,26 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String unitWithTax(String unit) {
+    return '$unit (شامل الضريبة)';
+  }
+
+  @override
+  String unitNoTax(String unit) {
+    return '$unit (بدون ضريبة)';
+  }
+
+  @override
+  String a11yDayRange(String low, String high) {
+    return 'اليوم من $low إلى $high';
+  }
+
+  @override
+  String nowWithPeriod(String period) {
+    return 'الآن، $period';
+  }
+
+  @override
   String get pricesExcludeTax => 'الأسعار المعروضة بدون ضريبة.';
 
   @override
@@ -1856,6 +1876,26 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
   @override
   String costRenderedNoTax(String price) {
     return '$price (بدون ضريبة)';
+  }
+
+  @override
+  String unitWithTax(String unit) {
+    return '$unit (شامل الضريبة)';
+  }
+
+  @override
+  String unitNoTax(String unit) {
+    return '$unit (بدون ضريبة)';
+  }
+
+  @override
+  String a11yDayRange(String low, String high) {
+    return 'اليوم من $low إلى $high';
+  }
+
+  @override
+  String nowWithPeriod(String period) {
+    return 'الآن، $period';
   }
 
   @override

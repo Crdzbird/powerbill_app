@@ -772,6 +772,26 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String unitWithTax(String unit) {
+    return '$unit (з ПДВ)';
+  }
+
+  @override
+  String unitNoTax(String unit) {
+    return '$unit (без ПДВ)';
+  }
+
+  @override
+  String a11yDayRange(String low, String high) {
+    return 'Сьогодні від $low до $high';
+  }
+
+  @override
+  String nowWithPeriod(String period) {
+    return 'Зараз, $period';
+  }
+
+  @override
   String get pricesExcludeTax => 'Наведені ціни без податку.';
 
   @override
@@ -1851,6 +1871,26 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
   @override
   String costRenderedNoTax(String price) {
     return '$price (без ПДВ)';
+  }
+
+  @override
+  String unitWithTax(String unit) {
+    return '$unit (з ПДВ)';
+  }
+
+  @override
+  String unitNoTax(String unit) {
+    return '$unit (без ПДВ)';
+  }
+
+  @override
+  String a11yDayRange(String low, String high) {
+    return 'Сьогодні від $low до $high';
+  }
+
+  @override
+  String nowWithPeriod(String period) {
+    return 'Зараз, $period';
   }
 
   @override

@@ -776,6 +776,26 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String unitWithTax(String unit) {
+    return '$unit (cu TVA)';
+  }
+
+  @override
+  String unitNoTax(String unit) {
+    return '$unit (fără TVA)';
+  }
+
+  @override
+  String a11yDayRange(String low, String high) {
+    return 'Azi de la $low la $high';
+  }
+
+  @override
+  String nowWithPeriod(String period) {
+    return 'Acum, $period';
+  }
+
+  @override
   String get pricesExcludeTax => 'Prețurile afișate nu includ taxele.';
 
   @override
@@ -1859,6 +1879,26 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
   @override
   String costRenderedNoTax(String price) {
     return '$price (fără TVA)';
+  }
+
+  @override
+  String unitWithTax(String unit) {
+    return '$unit (cu TVA)';
+  }
+
+  @override
+  String unitNoTax(String unit) {
+    return '$unit (fără TVA)';
+  }
+
+  @override
+  String a11yDayRange(String low, String high) {
+    return 'Azi de la $low la $high';
+  }
+
+  @override
+  String nowWithPeriod(String period) {
+    return 'Acum, $period';
   }
 
   @override

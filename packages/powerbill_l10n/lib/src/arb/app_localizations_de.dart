@@ -775,6 +775,26 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String unitWithTax(String unit) {
+    return '$unit (inkl. MwSt.)';
+  }
+
+  @override
+  String unitNoTax(String unit) {
+    return '$unit (exkl. MwSt.)';
+  }
+
+  @override
+  String a11yDayRange(String low, String high) {
+    return 'Heute von $low bis $high';
+  }
+
+  @override
+  String nowWithPeriod(String period) {
+    return 'Jetzt, $period';
+  }
+
+  @override
   String get pricesExcludeTax =>
       'Die angezeigten Preise verstehen sich ohne Steuern.';
 
@@ -1857,6 +1877,26 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
   @override
   String costRenderedNoTax(String price) {
     return '$price (exkl. MwSt.)';
+  }
+
+  @override
+  String unitWithTax(String unit) {
+    return '$unit (inkl. MwSt.)';
+  }
+
+  @override
+  String unitNoTax(String unit) {
+    return '$unit (exkl. MwSt.)';
+  }
+
+  @override
+  String a11yDayRange(String low, String high) {
+    return 'Heute von $low bis $high';
+  }
+
+  @override
+  String nowWithPeriod(String period) {
+    return 'Jetzt, $period';
   }
 
   @override

@@ -776,6 +776,26 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String unitWithTax(String unit) {
+    return '$unit (inkl. moms)';
+  }
+
+  @override
+  String unitNoTax(String unit) {
+    return '$unit (exkl. moms)';
+  }
+
+  @override
+  String a11yDayRange(String low, String high) {
+    return 'I dag från $low till $high';
+  }
+
+  @override
+  String nowWithPeriod(String period) {
+    return 'Nu, $period';
+  }
+
+  @override
   String get pricesExcludeTax => 'Priserna visas exklusive moms.';
 
   @override
@@ -1856,6 +1876,26 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
   @override
   String costRenderedNoTax(String price) {
     return '$price (exkl. moms)';
+  }
+
+  @override
+  String unitWithTax(String unit) {
+    return '$unit (inkl. moms)';
+  }
+
+  @override
+  String unitNoTax(String unit) {
+    return '$unit (exkl. moms)';
+  }
+
+  @override
+  String a11yDayRange(String low, String high) {
+    return 'I dag från $low till $high';
+  }
+
+  @override
+  String nowWithPeriod(String period) {
+    return 'Nu, $period';
   }
 
   @override

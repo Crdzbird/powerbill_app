@@ -65,6 +65,11 @@ import 'package:flutter_test/flutter_test.dart';
 /// the dashboard's cubit from a route it is not under and took the repository
 /// instead. There is nothing in it to shorten that would not make it worse to
 /// read.
+///
+/// `trend_chart.dart` came down from 192 to 125 when the series, the ramp,
+/// the now marker and the chrome moved to files of their own. The entry is
+/// tightened to what it measures rather than left where it was, which is the
+/// only way the list ratchets rather than drifts.
 void main() {
   const maxLines = 100;
 
@@ -82,7 +87,7 @@ void main() {
     'packages/app/lib/presentation/compare/view/compare_view.dart': 131,
     'packages/app/lib/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart':
         176,
-    'packages/app/lib/presentation/day_trend/widgets/trend_chart.dart': 192,
+    'packages/app/lib/presentation/day_trend/widgets/trend_chart.dart': 125,
     'packages/app/lib/presentation/history/cubit/history_state.dart': 115,
     'packages/app/lib/presentation/history/view/history_view.dart': 161,
     'packages/app/lib/presentation/history/widgets/month_grid.dart': 208,
@@ -114,9 +119,9 @@ void main() {
     'packages/local_powerbill/lib/src/extension/powerbill_list_entity_extension.dart':
         129,
     'packages/local_powerbill/lib/src/planner/price_window.dart': 164,
-    'packages/powerbill_repository/lib/src/powerbill_repository.dart': 128,
-    'packages/powerbill_repository/lib/src/powerbill_usecase.dart': 284,
-    'packages/powerbill_ui/lib/src/widgets/fading_edge_scrollview.dart': 314,
+    'packages/powerbill_repository/lib/src/powerbill_repository.dart': 125,
+    'packages/powerbill_repository/lib/src/powerbill_usecase.dart': 280,
+    'packages/powerbill_ui/lib/src/widgets/fading_edge_scrollview.dart': 309,
     'packages/powerbill_ui/lib/src/widgets/marquee_text.dart': 270,
     'packages/powerbill_ui/lib/src/widgets/platform_elevated_button.dart': 287,
     'packages/powerbill_ui/lib/src/widgets/platform_outline_button.dart': 291,

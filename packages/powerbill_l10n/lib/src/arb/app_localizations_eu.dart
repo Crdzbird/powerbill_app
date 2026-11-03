@@ -774,6 +774,26 @@ class AppLocalizationsEu extends AppLocalizations {
   }
 
   @override
+  String unitWithTax(String unit) {
+    return '$unit (BEZa barne)';
+  }
+
+  @override
+  String unitNoTax(String unit) {
+    return '$unit (BEZa gabe)';
+  }
+
+  @override
+  String a11yDayRange(String low, String high) {
+    return 'Gaur $low eta $high artean dago';
+  }
+
+  @override
+  String nowWithPeriod(String period) {
+    return 'Orain, $period';
+  }
+
+  @override
   String get pricesExcludeTax =>
       'Erakutsitako prezioek ez dituzte zergak barne.';
 
@@ -1857,6 +1877,26 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
   @override
   String costRenderedNoTax(String price) {
     return '$price (BEZa gabe)';
+  }
+
+  @override
+  String unitWithTax(String unit) {
+    return '$unit (BEZa barne)';
+  }
+
+  @override
+  String unitNoTax(String unit) {
+    return '$unit (BEZa gabe)';
+  }
+
+  @override
+  String a11yDayRange(String low, String high) {
+    return 'Gaur $low eta $high artean dago';
+  }
+
+  @override
+  String nowWithPeriod(String period) {
+    return 'Orain, $period';
   }
 
   @override

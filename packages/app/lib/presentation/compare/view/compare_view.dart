@@ -1,4 +1,5 @@
 import 'package:app/presentation/compare/cubit/compare_cubit.dart';
+import 'package:app/presentation/compare/widgets/compare_skeleton.dart';
 import 'package:app/presentation/compare/widgets/source_card.dart';
 import 'package:app/presentation/compare/widgets/tariff_verdict_card.dart';
 import 'package:app/presentation/dashboard/widgets/generation_card.dart';
@@ -7,14 +8,21 @@ import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
-class CompareView extends StatelessWidget {
+/// The regulated tariff against the wholesale market.
+///
+/// The body extends behind the frosted bar, or there is nothing to refract
+/// and the glass frosts a blank strip.
+///
+/// Sources on the left, the two cards about something else on the right: the
+/// day as a whole, then the reader's own tariff rather than Spain's. Not the
+/// sources side by side, which the iPad audit asked for: each carries three
+/// prices across, and a third of a tablet cannot hold three of them.
+final class CompareView extends StatelessWidget {
   const CompareView({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Nothing to refract otherwise: the body would stop at the pane's
-      // lower edge and the glass would frost a blank strip.
       extendBodyBehindAppBar: GlassScope.isActiveIn(context),
       appBar: GlassAppBar(
         centerTitle: true,
@@ -27,9 +35,7 @@ class CompareView extends StatelessWidget {
       ),
       body: BlocBuilder<CompareCubit, CompareState>(
         builder: (bContext, state) => switch (state) {
-          CompareLoading() => const Center(
-            child: CircularProgressIndicator.adaptive(),
-          ),
+          CompareLoading() => const CompareSkeleton(),
           CompareError() => _ErrorBody(state: state),
           CompareLoaded() => _LoadedBody(state: state),
         },
@@ -52,9 +58,6 @@ class _LoadedBody extends StatelessWidget {
         maxContentWidth: SplitBody.capFor(context),
         slivers: [
           SliverToBoxAdapter(
-            // Sources on the left, the two cards about something else on the
-            // right. Not the sources side by side: each carries three prices
-            // across, and a third of a tablet cannot hold three of them.
             child: SplitBody(
               primary: [
                 Padding(
@@ -82,8 +85,6 @@ class _LoadedBody extends StatelessWidget {
                   ),
                 ],
               ],
-              // The day as a whole, then the reader's own tariff rather than
-              // Spain's.
               secondary: const [GenerationCard(), TariffVerdictCard()],
             ),
           ),
@@ -117,7 +118,6 @@ class _ErrorBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SystemState(
-      // A 400 is the caller's fault: branch on the code, never the message.
       message: state.isUserError
           ? context.l10n.badRequest
           : context.l10n.somethingWentWrong,

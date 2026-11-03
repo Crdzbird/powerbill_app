@@ -1478,6 +1478,30 @@ abstract class AppLocalizations {
   /// **'{price} (excl. tax)'**
   String costRenderedNoTax(String price);
 
+  /// The unit every price on the screen is in, stated once with the tax qualifier.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'{unit} (incl. tax)'**
+  String unitWithTax(String unit);
+
+  /// The unit a column of pre-tax prices is in, stated once in the list header.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'{unit} (excl. tax)'**
+  String unitNoTax(String unit);
+
+  /// The ends of the day's price scale, for a screen reader.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Today runs from {low} to {high}'**
+  String a11yDayRange(String low, String high);
+
+  /// The caption above the price: that it is the price now, and the interval it belongs to.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Now, {period}'**
+  String nowWithPeriod(String period);
+
   /// Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax.
   ///
   /// In en_EN, this message translates to:

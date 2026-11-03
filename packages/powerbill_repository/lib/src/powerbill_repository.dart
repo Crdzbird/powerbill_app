@@ -68,9 +68,6 @@ sealed class PowerbillRepository {
   /// the Spanish DST days have 23 and 25.
   Future<int> countForDate(String localDate);
 
-  /// The cheapest cached interval of the most recent cached day.
-  Future<PowerbillEntity?> getCheapestPowerbillToday();
-
   /// Every cached day, oldest first, as `yyyy-MM-dd` strings.
   Future<List<String>> getAvailableDays();
 

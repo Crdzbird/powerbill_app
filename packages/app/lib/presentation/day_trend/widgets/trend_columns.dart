@@ -1,7 +1,5 @@
-import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/day_trend/widgets/trend_chart_pane.dart';
-import 'package:app/presentation/day_trend/widgets/trend_grid.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:app/presentation/day_trend/widgets/trend_grid_builder.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
@@ -15,7 +13,7 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 ///
 /// Both halves are given the same height by the row, so the chart fills its
 /// side and the list scrolls on its own.
-class TrendColumns extends StatelessWidget {
+final class TrendColumns extends StatelessWidget {
   const TrendColumns({super.key});
 
   @override
@@ -23,17 +21,10 @@ class TrendColumns extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: context.layout.margin),
       child: Row(
-        children: [
-          const Expanded(child: TrendChartPane()),
-          SizedBox(width: context.layout.gutter),
-          Expanded(
-            child: BlocBuilder<PowerbillCubit, PowerbillState>(
-              builder: (bContext, state) => switch (state) {
-                PowerbillLoading() || PowerbillError() => TrendGrid.shimmer(),
-                PowerbillLoaded() => TrendGrid(powerbills: state.powerbills),
-              },
-            ),
-          ),
+        spacing: context.layout.gutter,
+        children: const [
+          Expanded(child: TrendChartPane()),
+          Expanded(child: TrendGridBuilder()),
         ],
       ),
     );

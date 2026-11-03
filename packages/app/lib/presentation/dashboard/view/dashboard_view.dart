@@ -1,7 +1,7 @@
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/dashboard/view/responsive/responsive_dashboard.dart';
 import 'package:app/presentation/dashboard/widget_builder/date_builder.dart';
-import 'package:app/presentation/dashboard/widgets/date_timer.dart';
+import 'package:app/presentation/dashboard/widgets/tariff_ticker.dart';
 import 'package:app/presentation/router/powerbill_routes.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -9,7 +9,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
-class DashboardView extends StatelessWidget {
+/// The first screen: the tariff day in the bar, the day itself below it.
+///
+/// The bar carries the date and nothing else. It used to carry a running
+/// clock under it, which is what `TariffTicker` is now for: the tick is still
+/// needed, the seconds were not.
+///
+/// History and Settings are pushed rather than gone to. Both are top-level
+/// routes, so `go` would replace the stack with a single entry and Android's
+/// back gesture would exit the app instead of returning here.
+final class DashboardView extends StatelessWidget {
   const DashboardView({super.key});
 
   @override
@@ -23,20 +32,7 @@ class DashboardView extends StatelessWidget {
               context.read<PowerbillCubit>().fetchPowerbills(refresh: true),
         ),
         centerTitle: true,
-        // The clock used to be bottom-aligned in `flexibleSpace`, which put it
-        // against the bar's lower edge. Inside a rounded pane that edge is a
-        // curve, so it now sits under the date as a second title line and the
-        // pair centres together.
-        title: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const DateBuilder(),
-            DateTimer(
-              onTick: (current) =>
-                  context.read<PowerbillCubit>().checkCurrentTariff(current),
-            ),
-          ],
-        ),
+        title: const DateBuilder(),
         actions: [
           PlatformIconButton(
             tooltip: context.l10n.history,
@@ -46,14 +42,15 @@ class DashboardView extends StatelessWidget {
           PlatformIconButton(
             tooltip: context.l10n.settings,
             child: const Icon(Icons.settings),
-            // push, not go: settings is a top-level route, so `go` would
-            // replace the stack with a single entry and Android's back
-            // gesture would exit the app instead of returning here.
             onPressed: () => context.push(PowerbillRoutes.settings.path),
           ),
         ],
       ),
-      body: const ResponsiveDashboard(),
+      body: TariffTicker(
+        onTick: (current) =>
+            context.read<PowerbillCubit>().checkCurrentTariff(current),
+        child: const ResponsiveDashboard(),
+      ),
     );
   }
 }

@@ -1104,6 +1104,24 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get digestHint => 'У неділю ввечері, що ви вмикали';
+
+  @override
+  String get updateTitle => 'Доступна нова версія';
+
+  @override
+  String get updateBody =>
+      'Ця версія вже не найновіша. Оновлення принесе останні виправлення та покращення.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Версія $version';
+  }
+
+  @override
+  String get updateNow => 'Оновити';
+
+  @override
+  String get updateLater => 'Пізніше';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -2206,4 +2224,22 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get digestHint => 'У неділю ввечері, що ви вмикали';
+
+  @override
+  String get updateTitle => 'Доступна нова версія';
+
+  @override
+  String get updateBody =>
+      'Ця версія вже не найновіша. Оновлення принесе останні виправлення та покращення.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Версія $version';
+  }
+
+  @override
+  String get updateNow => 'Оновити';
+
+  @override
+  String get updateLater => 'Пізніше';
 }

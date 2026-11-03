@@ -676,5 +676,10 @@
   "digestBody": "{count, plural, one{{count} avvio, {cost} EUR.} other{{count} avvii, {cost} EUR.}}",
   "digestStreak": "{days} giorni di fila.",
   "digestSwitch": "Riepilogo settimanale",
-  "digestHint": "La domenica sera, cosa hai avviato"
+  "digestHint": "La domenica sera, cosa hai avviato",
+  "updateTitle": "È disponibile una nuova versione",
+  "updateBody": "Questa versione non è più la più recente. Aggiornando ottieni le ultime correzioni e migliorie.",
+  "updateVersion": "Versione {version}",
+  "updateNow": "Aggiorna",
+  "updateLater": "Più tardi"
 }

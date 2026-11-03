@@ -14,7 +14,8 @@ enum KeyEnum {
   applianceEditorKey(Key('applianceEditor')),
   contractKey(Key('contract')),
   priceSeriesKey(Key('priceSeries')),
-  dayPricesKey(Key('dayPrices'));
+  dayPricesKey(Key('dayPrices')),
+  updateKey(Key('update'));
 
   const KeyEnum(this.key);
   final Key key;

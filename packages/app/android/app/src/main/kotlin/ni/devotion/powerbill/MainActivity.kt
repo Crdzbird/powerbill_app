@@ -18,5 +18,11 @@ class MainActivity : FlutterActivity() {
                 result,
             )
         }
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            AppUpdateBridge.channelName(),
+        ).setMethodCallHandler { call, result ->
+            AppUpdateBridge.handle(this, call.method, result)
+        }
     }
 }

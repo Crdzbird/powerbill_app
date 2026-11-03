@@ -1,7 +1,8 @@
 @TestOn('vm')
 library;
 
-import 'package:app/presentation/consent/analytics_consent_gate.dart';
+import 'package:app/background/no_release_lookup.dart';
+import 'package:app/presentation/launch/launch_prompt_gate.dart';
 import 'package:app/presentation/settings/cubit/gdpr/gdpr_cubit.dart';
 import 'package:app/presentation/settings/cubit/haptic/haptic_cues_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,7 +18,8 @@ import 'package:powerbill_l10n/powerbill_l10n.dart';
 ///
 /// One thing, and it is the one with a legal reason to be first. The haptic
 /// cue used to follow it immediately, so an install opened two sheets deep
-/// over a dashboard nobody had read yet.
+/// over a dashboard nobody had read yet. The update offer queues behind both,
+/// and answers nothing here, which is what `NoReleaseLookup` is for.
 /// Only the SDK is faked, in the same way `gdpr_cubit_test` does it: the
 /// datasources are sealed, and sealing forbids subtyping rather than use.
 class _MockAnalytics extends Mock implements FirebaseAnalytics {}
@@ -64,7 +66,10 @@ void main() {
           locale: Locale('en'),
           localizationsDelegates: powerbillLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: AnalyticsConsentGate(child: Scaffold(body: SizedBox())),
+          home: LaunchPromptGate(
+            lookup: NoReleaseLookup(),
+            child: Scaffold(body: SizedBox()),
+          ),
         ),
       ),
     );

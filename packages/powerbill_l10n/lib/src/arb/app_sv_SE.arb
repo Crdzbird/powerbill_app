@@ -676,5 +676,10 @@
   "digestBody": "{count, plural, one{{count} körning, {cost} EUR.} other{{count} körningar, {cost} EUR.}}",
   "digestStreak": "{days} dagar i rad.",
   "digestSwitch": "Veckosammanfattning",
-  "digestHint": "På söndagskvällen, vad du har kört"
+  "digestHint": "På söndagskvällen, vad du har kört",
+  "updateTitle": "En ny version finns tillgänglig",
+  "updateBody": "Den här versionen är inte längre den senaste. Uppdateringen ger de senaste rättningarna och förbättringarna.",
+  "updateVersion": "Version {version}",
+  "updateNow": "Uppdatera",
+  "updateLater": "Senare"
 }

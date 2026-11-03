@@ -2011,6 +2011,36 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'A Sunday evening look at what you ran'**
   String get digestHint;
+
+  /// Heading of the sheet offering a newer release
+  ///
+  /// In en_EN, this message translates to:
+  /// **'A new version is available'**
+  String get updateTitle;
+
+  /// Why updating is worth doing, on the update sheet
+  ///
+  /// In en_EN, this message translates to:
+  /// **'This build is no longer the newest one. Updating brings the latest fixes and corrections.'**
+  String get updateBody;
+
+  /// Which release the store is offering. Omitted on Android, where Play reports a version code rather than a name
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Version {version}'**
+  String updateVersion(String version);
+
+  /// Button that starts the update
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Update'**
+  String get updateNow;
+
+  /// Button that dismisses the update offer for this release
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Later'**
+  String get updateLater;
 }
 
 class _AppLocalizationsDelegate

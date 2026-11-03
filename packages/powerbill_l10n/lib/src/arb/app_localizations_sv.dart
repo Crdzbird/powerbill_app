@@ -1105,6 +1105,24 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get digestHint => 'På söndagskvällen, vad du har kört';
+
+  @override
+  String get updateTitle => 'En ny version finns tillgänglig';
+
+  @override
+  String get updateBody =>
+      'Den här versionen är inte längre den senaste. Uppdateringen ger de senaste rättningarna och förbättringarna.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get updateNow => 'Uppdatera';
+
+  @override
+  String get updateLater => 'Senare';
 }
 
 /// The translations for Swedish, as used in Sweden (`sv_SE`).
@@ -2208,4 +2226,22 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String get digestHint => 'På söndagskvällen, vad du har kört';
+
+  @override
+  String get updateTitle => 'En ny version finns tillgänglig';
+
+  @override
+  String get updateBody =>
+      'Den här versionen är inte längre den senaste. Uppdateringen ger de senaste rättningarna och förbättringarna.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get updateNow => 'Uppdatera';
+
+  @override
+  String get updateLater => 'Senare';
 }

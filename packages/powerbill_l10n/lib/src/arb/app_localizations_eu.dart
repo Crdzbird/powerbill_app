@@ -1108,6 +1108,24 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get digestHint => 'Igande arratsaldean, zer erabili duzun';
+
+  @override
+  String get updateTitle => 'Bertsio berri bat dago eskuragarri';
+
+  @override
+  String get updateBody =>
+      'Bertsio hau ez da jada berriena. Eguneratzean azken konponketak eta hobekuntzak lortuko dituzu.';
+
+  @override
+  String updateVersion(String version) {
+    return '$version bertsioa';
+  }
+
+  @override
+  String get updateNow => 'Eguneratu';
+
+  @override
+  String get updateLater => 'Geroago';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -2214,4 +2232,22 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get digestHint => 'Igande arratsaldean, zer erabili duzun';
+
+  @override
+  String get updateTitle => 'Bertsio berri bat dago eskuragarri';
+
+  @override
+  String get updateBody =>
+      'Bertsio hau ez da jada berriena. Eguneratzean azken konponketak eta hobekuntzak lortuko dituzu.';
+
+  @override
+  String updateVersion(String version) {
+    return '$version bertsioa';
+  }
+
+  @override
+  String get updateNow => 'Eguneratu';
+
+  @override
+  String get updateLater => 'Geroago';
 }

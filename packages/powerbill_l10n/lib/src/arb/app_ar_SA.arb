@@ -676,5 +676,10 @@
   "digestBody": "{count, plural, zero{لا تشغيلات، {cost} يورو.} one{تشغيل واحد، {cost} يورو.} two{تشغيلان، {cost} يورو.} few{{count} تشغيلات، {cost} يورو.} many{{count} تشغيلاً، {cost} يورو.} other{{count} تشغيل، {cost} يورو.}}",
   "digestStreak": "{days} أيام متتالية.",
   "digestSwitch": "الملخص الأسبوعي",
-  "digestHint": "مساء الأحد، ما الذي شغّلته"
+  "digestHint": "مساء الأحد، ما الذي شغّلته",
+  "updateTitle": "تتوفر نسخة جديدة",
+  "updateBody": "هذه النسخة لم تعد الأحدث. التحديث يجلب أحدث الإصلاحات والتحسينات.",
+  "updateVersion": "النسخة {version}",
+  "updateNow": "تحديث",
+  "updateLater": "لاحقًا"
 }

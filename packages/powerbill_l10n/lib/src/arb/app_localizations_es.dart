@@ -1111,6 +1111,24 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get digestHint =>
       'Un repaso el domingo por la tarde a lo que has puesto';
+
+  @override
+  String get updateTitle => 'Hay una versión nueva';
+
+  @override
+  String get updateBody =>
+      'Esta versión ya no es la más reciente. Al actualizar obtienes las últimas correcciones y mejoras.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Versión $version';
+  }
+
+  @override
+  String get updateNow => 'Actualizar';
+
+  @override
+  String get updateLater => 'Más tarde';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -2220,6 +2238,24 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   @override
   String get digestHint =>
       'Un repaso el domingo por la tarde a lo que has puesto';
+
+  @override
+  String get updateTitle => 'Hay una versión nueva';
+
+  @override
+  String get updateBody =>
+      'Esta versión ya no es la más reciente. Al actualizar obtienes las últimas correcciones y mejoras.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Versión $version';
+  }
+
+  @override
+  String get updateNow => 'Actualizar';
+
+  @override
+  String get updateLater => 'Más tarde';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -3329,4 +3365,22 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
   @override
   String get digestHint =>
       'Un repaso el domingo por la tarde a lo que has puesto';
+
+  @override
+  String get updateTitle => 'Hay una versión nueva';
+
+  @override
+  String get updateBody =>
+      'Esta versión ya no es la más reciente. Al actualizar obtienes las últimas correcciones y mejoras.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Versión $version';
+  }
+
+  @override
+  String get updateNow => 'Actualizar';
+
+  @override
+  String get updateLater => 'Más tarde';
 }

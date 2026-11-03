@@ -617,5 +617,10 @@
   "digestBody": "{count, plural, one{{count} uruchomienie, {cost} EUR.} few{{count} uruchomienia, {cost} EUR.} many{{count} uruchomień, {cost} EUR.} other{{count} uruchomienia, {cost} EUR.}}",
   "digestStreak": "{days} dni z rzędu.",
   "digestSwitch": "Podsumowanie tygodnia",
-  "digestHint": "W niedzielę wieczorem, co uruchomiłeś"
+  "digestHint": "W niedzielę wieczorem, co uruchomiłeś",
+  "updateTitle": "Dostępna jest nowa wersja",
+  "updateBody": "Ta wersja nie jest już najnowsza. Aktualizacja przynosi najnowsze poprawki i ulepszenia.",
+  "updateVersion": "Wersja {version}",
+  "updateNow": "Aktualizuj",
+  "updateLater": "Później"
 }

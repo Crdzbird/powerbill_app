@@ -1105,6 +1105,24 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get digestHint => 'В воскресенье вечером, что вы включали';
+
+  @override
+  String get updateTitle => 'Доступна новая версия';
+
+  @override
+  String get updateBody =>
+      'Эта сборка больше не самая новая. Обновление принесёт последние исправления и улучшения.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Версия $version';
+  }
+
+  @override
+  String get updateNow => 'Обновить';
+
+  @override
+  String get updateLater => 'Позже';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -2208,4 +2226,22 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get digestHint => 'В воскресенье вечером, что вы включали';
+
+  @override
+  String get updateTitle => 'Доступна новая версия';
+
+  @override
+  String get updateBody =>
+      'Эта сборка больше не самая новая. Обновление принесёт последние исправления и улучшения.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Версия $version';
+  }
+
+  @override
+  String get updateNow => 'Обновить';
+
+  @override
+  String get updateLater => 'Позже';
 }

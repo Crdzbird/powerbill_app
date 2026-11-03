@@ -617,5 +617,10 @@
   "digestBody": "{count, plural, one{{count} uso, {cost} EUR.} other{{count} usos, {cost} EUR.}}",
   "digestStreak": "{days} días seguidos.",
   "digestSwitch": "Resumen semanal",
-  "digestHint": "Un repaso el domingo por la tarde a lo que has puesto"
+  "digestHint": "Un repaso el domingo por la tarde a lo que has puesto",
+  "updateTitle": "Hay una versión nueva",
+  "updateBody": "Esta versión ya no es la más reciente. Al actualizar obtienes las últimas correcciones y mejoras.",
+  "updateVersion": "Versión {version}",
+  "updateNow": "Actualizar",
+  "updateLater": "Más tarde"
 }

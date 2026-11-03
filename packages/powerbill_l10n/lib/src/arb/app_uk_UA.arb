@@ -617,5 +617,10 @@
   "digestBody": "{count, plural, one{{count} запуск, {cost} EUR.} few{{count} запуски, {cost} EUR.} many{{count} запусків, {cost} EUR.} other{{count} запуску, {cost} EUR.}}",
   "digestStreak": "{days} днів поспіль.",
   "digestSwitch": "Підсумки тижня",
-  "digestHint": "У неділю ввечері, що ви вмикали"
+  "digestHint": "У неділю ввечері, що ви вмикали",
+  "updateTitle": "Доступна нова версія",
+  "updateBody": "Ця версія вже не найновіша. Оновлення принесе останні виправлення та покращення.",
+  "updateVersion": "Версія {version}",
+  "updateNow": "Оновити",
+  "updateLater": "Пізніше"
 }

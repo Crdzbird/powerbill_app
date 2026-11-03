@@ -617,5 +617,10 @@
   "digestBody": "{count, plural, one{{count} run, {cost} EUR.} other{{count} runs, {cost} EUR.}}",
   "digestStreak": "{days} days in a row.",
   "digestSwitch": "Weekly summary",
-  "digestHint": "A Sunday evening look at what you ran"
+  "digestHint": "A Sunday evening look at what you ran",
+  "updateTitle": "A new version is available",
+  "updateBody": "This build is no longer the newest one. Updating brings the latest fixes and corrections.",
+  "updateVersion": "Version {version}",
+  "updateNow": "Update",
+  "updateLater": "Later"
 }

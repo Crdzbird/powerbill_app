@@ -1105,6 +1105,24 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get digestHint => 'Un repàs el diumenge a la tarda al que has posat';
+
+  @override
+  String get updateTitle => 'Hi ha una versió nova';
+
+  @override
+  String get updateBody =>
+      'Aquesta versió ja no és la més recent. En actualitzar obtindràs les últimes correccions i millores.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Versió $version';
+  }
+
+  @override
+  String get updateNow => 'Actualitzar';
+
+  @override
+  String get updateLater => 'Més tard';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -2208,6 +2226,24 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get digestHint => 'Un repàs el diumenge a la tarda al que has posat';
+
+  @override
+  String get updateTitle => 'Hi ha una versió nova';
+
+  @override
+  String get updateBody =>
+      'Aquesta versió ja no és la més recent. En actualitzar obtindràs les últimes correccions i millores.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Versió $version';
+  }
+
+  @override
+  String get updateNow => 'Actualitzar';
+
+  @override
+  String get updateLater => 'Més tard';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -3314,4 +3350,22 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get digestHint => 'Un repàs el diumenge a la tarda al que has posat';
+
+  @override
+  String get updateTitle => 'Hi ha una versió nova';
+
+  @override
+  String get updateBody =>
+      'Aquesta versió ja no és la més recent. En actualitzar obtindràs les últimes correccions i millores.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Versió $version';
+  }
+
+  @override
+  String get updateNow => 'Actualitzar';
+
+  @override
+  String get updateLater => 'Més tard';
 }

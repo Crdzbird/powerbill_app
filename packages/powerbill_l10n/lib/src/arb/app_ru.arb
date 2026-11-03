@@ -617,5 +617,10 @@
   "digestBody": "{count, plural, one{{count} запуск, {cost} EUR.} few{{count} запуска, {cost} EUR.} many{{count} запусков, {cost} EUR.} other{{count} запуска, {cost} EUR.}}",
   "digestStreak": "{days} дней подряд.",
   "digestSwitch": "Итоги недели",
-  "digestHint": "В воскресенье вечером, что вы включали"
+  "digestHint": "В воскресенье вечером, что вы включали",
+  "updateTitle": "Доступна новая версия",
+  "updateBody": "Эта сборка больше не самая новая. Обновление принесёт последние исправления и улучшения.",
+  "updateVersion": "Версия {version}",
+  "updateNow": "Обновить",
+  "updateLater": "Позже"
 }

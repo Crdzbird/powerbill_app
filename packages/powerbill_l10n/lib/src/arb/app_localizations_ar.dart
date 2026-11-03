@@ -1107,6 +1107,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get digestHint => 'مساء الأحد، ما الذي شغّلته';
+
+  @override
+  String get updateTitle => 'تتوفر نسخة جديدة';
+
+  @override
+  String get updateBody =>
+      'هذه النسخة لم تعد الأحدث. التحديث يجلب أحدث الإصلاحات والتحسينات.';
+
+  @override
+  String updateVersion(String version) {
+    return 'النسخة $version';
+  }
+
+  @override
+  String get updateNow => 'تحديث';
+
+  @override
+  String get updateLater => 'لاحقًا';
 }
 
 /// The translations for Arabic, as used in Saudi Arabia (`ar_SA`).
@@ -2212,4 +2230,22 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
 
   @override
   String get digestHint => 'مساء الأحد، ما الذي شغّلته';
+
+  @override
+  String get updateTitle => 'تتوفر نسخة جديدة';
+
+  @override
+  String get updateBody =>
+      'هذه النسخة لم تعد الأحدث. التحديث يجلب أحدث الإصلاحات والتحسينات.';
+
+  @override
+  String updateVersion(String version) {
+    return 'النسخة $version';
+  }
+
+  @override
+  String get updateNow => 'تحديث';
+
+  @override
+  String get updateLater => 'لاحقًا';
 }

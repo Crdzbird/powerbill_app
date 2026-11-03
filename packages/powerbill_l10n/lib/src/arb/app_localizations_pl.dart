@@ -1107,6 +1107,24 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get digestHint => 'W niedzielę wieczorem, co uruchomiłeś';
+
+  @override
+  String get updateTitle => 'Dostępna jest nowa wersja';
+
+  @override
+  String get updateBody =>
+      'Ta wersja nie jest już najnowsza. Aktualizacja przynosi najnowsze poprawki i ulepszenia.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Wersja $version';
+  }
+
+  @override
+  String get updateNow => 'Aktualizuj';
+
+  @override
+  String get updateLater => 'Później';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -2212,4 +2230,22 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get digestHint => 'W niedzielę wieczorem, co uruchomiłeś';
+
+  @override
+  String get updateTitle => 'Dostępna jest nowa wersja';
+
+  @override
+  String get updateBody =>
+      'Ta wersja nie jest już najnowsza. Aktualizacja przynosi najnowsze poprawki i ulepszenia.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Wersja $version';
+  }
+
+  @override
+  String get updateNow => 'Aktualizuj';
+
+  @override
+  String get updateLater => 'Później';
 }

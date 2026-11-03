@@ -1,4 +1,5 @@
-import 'package:app/presentation/consent/analytics_consent_gate.dart';
+import 'package:app/presentation/launch/launch_lookup.dart';
+import 'package:app/presentation/launch/launch_prompt_gate.dart';
 import 'package:app/presentation/powerbill_tabholder/widget/powerbill_body.dart';
 import 'package:app/presentation/powerbill_tabholder/widget/powerbill_nav_bar.dart';
 import 'package:go_router/go_router.dart';
@@ -16,7 +17,8 @@ class PowerbillView extends StatelessWidget {
   Widget build(BuildContext context) {
     // Above the tabs and below the providers: the first place with a
     // Navigator under it that is not a screen tested in isolation.
-    return AnalyticsConsentGate(
+    return LaunchPromptGate(
+      lookup: launchLookup(context),
       child: Scaffold(
         // Glass shows you what is behind it, so there has to *be* something
         // behind it. Without this the Scaffold reserves the bar's strip and

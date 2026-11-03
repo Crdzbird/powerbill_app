@@ -617,5 +617,10 @@
   "digestBody": "{count, plural, one{erabilera {count}, {cost} EUR.} other{{count} erabilera, {cost} EUR.}}",
   "digestStreak": "{days} egun jarraian.",
   "digestSwitch": "Asteko laburpena",
-  "digestHint": "Igande arratsaldean, zer erabili duzun"
+  "digestHint": "Igande arratsaldean, zer erabili duzun",
+  "updateTitle": "Bertsio berri bat dago eskuragarri",
+  "updateBody": "Bertsio hau ez da jada berriena. Eguneratzean azken konponketak eta hobekuntzak lortuko dituzu.",
+  "updateVersion": "{version} bertsioa",
+  "updateNow": "Eguneratu",
+  "updateLater": "Geroago"
 }

@@ -1107,6 +1107,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get digestHint => 'Le dimanche soir, ce que vous avez lancé';
+
+  @override
+  String get updateTitle => 'Une nouvelle version est disponible';
+
+  @override
+  String get updateBody =>
+      'Cette version n\'est plus la plus récente. La mise à jour apporte les derniers correctifs et améliorations.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get updateNow => 'Mettre à jour';
+
+  @override
+  String get updateLater => 'Plus tard';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -2212,4 +2230,22 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get digestHint => 'Le dimanche soir, ce que vous avez lancé';
+
+  @override
+  String get updateTitle => 'Une nouvelle version est disponible';
+
+  @override
+  String get updateBody =>
+      'Cette version n\'est plus la plus récente. La mise à jour apporte les derniers correctifs et améliorations.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get updateNow => 'Mettre à jour';
+
+  @override
+  String get updateLater => 'Plus tard';
 }

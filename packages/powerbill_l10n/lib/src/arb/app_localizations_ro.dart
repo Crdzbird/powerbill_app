@@ -1108,6 +1108,24 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get digestHint => 'Duminică seara, ce ai pornit';
+
+  @override
+  String get updateTitle => 'O versiune nouă este disponibilă';
+
+  @override
+  String get updateBody =>
+      'Această versiune nu mai este cea mai recentă. Actualizarea aduce ultimele corecturi și îmbunătățiri.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Versiunea $version';
+  }
+
+  @override
+  String get updateNow => 'Actualizează';
+
+  @override
+  String get updateLater => 'Mai târziu';
 }
 
 /// The translations for Romanian Moldavian Moldovan, as used in Romania (`ro_RO`).
@@ -2214,4 +2232,22 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String get digestHint => 'Duminică seara, ce ai pornit';
+
+  @override
+  String get updateTitle => 'O versiune nouă este disponibilă';
+
+  @override
+  String get updateBody =>
+      'Această versiune nu mai este cea mai recentă. Actualizarea aduce ultimele corecturi și îmbunătățiri.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Versiunea $version';
+  }
+
+  @override
+  String get updateNow => 'Actualizează';
+
+  @override
+  String get updateLater => 'Mai târziu';
 }

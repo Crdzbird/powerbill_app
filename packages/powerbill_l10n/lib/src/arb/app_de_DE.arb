@@ -617,5 +617,10 @@
   "digestBody": "{count, plural, one{{count} Lauf, {cost} EUR.} other{{count} Läufe, {cost} EUR.}}",
   "digestStreak": "{days} Tage in Folge.",
   "digestSwitch": "Wochenrückblick",
-  "digestHint": "Sonntagabends, was du hast laufen lassen"
+  "digestHint": "Sonntagabends, was du hast laufen lassen",
+  "updateTitle": "Eine neue Version ist verfügbar",
+  "updateBody": "Diese Version ist nicht mehr die neueste. Mit dem Update erhältst du die aktuellen Korrekturen und Verbesserungen.",
+  "updateVersion": "Version {version}",
+  "updateNow": "Aktualisieren",
+  "updateLater": "Später"
 }

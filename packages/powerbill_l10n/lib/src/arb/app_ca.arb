@@ -617,5 +617,10 @@
   "digestBody": "{count, plural, one{{count} ús, {cost} EUR.} other{{count} usos, {cost} EUR.}}",
   "digestStreak": "{days} dies seguits.",
   "digestSwitch": "Resum setmanal",
-  "digestHint": "Un repàs el diumenge a la tarda al que has posat"
+  "digestHint": "Un repàs el diumenge a la tarda al que has posat",
+  "updateTitle": "Hi ha una versió nova",
+  "updateBody": "Aquesta versió ja no és la més recent. En actualitzar obtindràs les últimes correccions i millores.",
+  "updateVersion": "Versió {version}",
+  "updateNow": "Actualitzar",
+  "updateLater": "Més tard"
 }

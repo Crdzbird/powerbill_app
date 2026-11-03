@@ -1111,6 +1111,24 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get digestHint => 'La domenica sera, cosa hai avviato';
+
+  @override
+  String get updateTitle => 'È disponibile una nuova versione';
+
+  @override
+  String get updateBody =>
+      'Questa versione non è più la più recente. Aggiornando ottieni le ultime correzioni e migliorie.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Versione $version';
+  }
+
+  @override
+  String get updateNow => 'Aggiorna';
+
+  @override
+  String get updateLater => 'Più tardi';
 }
 
 /// The translations for Italian, as used in Italy (`it_IT`).
@@ -2220,4 +2238,22 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
 
   @override
   String get digestHint => 'La domenica sera, cosa hai avviato';
+
+  @override
+  String get updateTitle => 'È disponibile una nuova versione';
+
+  @override
+  String get updateBody =>
+      'Questa versione non è più la più recente. Aggiornando ottieni le ultime correzioni e migliorie.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Versione $version';
+  }
+
+  @override
+  String get updateNow => 'Aggiorna';
+
+  @override
+  String get updateLater => 'Più tardi';
 }

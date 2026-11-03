@@ -676,5 +676,10 @@
   "digestBody": "{count, plural, one{{count} pornire, {cost} EUR.} few{{count} porniri, {cost} EUR.} other{{count} de porniri, {cost} EUR.}}",
   "digestStreak": "{days} zile la rând.",
   "digestSwitch": "Rezumat săptămânal",
-  "digestHint": "Duminică seara, ce ai pornit"
+  "digestHint": "Duminică seara, ce ai pornit",
+  "updateTitle": "O versiune nouă este disponibilă",
+  "updateBody": "Această versiune nu mai este cea mai recentă. Actualizarea aduce ultimele corecturi și îmbunătățiri.",
+  "updateVersion": "Versiunea {version}",
+  "updateNow": "Actualizează",
+  "updateLater": "Mai târziu"
 }

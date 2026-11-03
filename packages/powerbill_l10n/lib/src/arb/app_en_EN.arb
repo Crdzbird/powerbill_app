@@ -1024,5 +1024,31 @@
   "digestHint": "A Sunday evening look at what you ran",
   "@digestHint": {
     "description": "Explains when the weekly summary arrives and what it covers"
+  },
+  "updateTitle": "A new version is available",
+  "@updateTitle": {
+    "description": "Heading of the sheet offering a newer release"
+  },
+  "updateBody": "This build is no longer the newest one. Updating brings the latest fixes and corrections.",
+  "@updateBody": {
+    "description": "Why updating is worth doing, on the update sheet"
+  },
+  "updateVersion": "Version {version}",
+  "@updateVersion": {
+    "description": "Which release the store is offering. Omitted on Android, where Play reports a version code rather than a name",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "1.2.3"
+      }
+    }
+  },
+  "updateNow": "Update",
+  "@updateNow": {
+    "description": "Button that starts the update"
+  },
+  "updateLater": "Later",
+  "@updateLater": {
+    "description": "Button that dismisses the update offer for this release"
   }
 }

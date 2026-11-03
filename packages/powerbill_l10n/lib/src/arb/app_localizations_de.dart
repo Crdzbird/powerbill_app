@@ -1107,6 +1107,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get digestHint => 'Sonntagabends, was du hast laufen lassen';
+
+  @override
+  String get updateTitle => 'Eine neue Version ist verfügbar';
+
+  @override
+  String get updateBody =>
+      'Diese Version ist nicht mehr die neueste. Mit dem Update erhältst du die aktuellen Korrekturen und Verbesserungen.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get updateNow => 'Aktualisieren';
+
+  @override
+  String get updateLater => 'Später';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -2212,4 +2230,22 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get digestHint => 'Sonntagabends, was du hast laufen lassen';
+
+  @override
+  String get updateTitle => 'Eine neue Version ist verfügbar';
+
+  @override
+  String get updateBody =>
+      'Diese Version ist nicht mehr die neueste. Mit dem Update erhältst du die aktuellen Korrekturen und Verbesserungen.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get updateNow => 'Aktualisieren';
+
+  @override
+  String get updateLater => 'Später';
 }

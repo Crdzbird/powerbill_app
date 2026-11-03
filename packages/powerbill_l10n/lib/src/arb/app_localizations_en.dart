@@ -1104,6 +1104,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get digestHint => 'A Sunday evening look at what you ran';
+
+  @override
+  String get updateTitle => 'A new version is available';
+
+  @override
+  String get updateBody =>
+      'This build is no longer the newest one. Updating brings the latest fixes and corrections.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get updateNow => 'Update';
+
+  @override
+  String get updateLater => 'Later';
 }
 
 /// The translations for English (`en_EN`).
@@ -2206,6 +2224,24 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get digestHint => 'A Sunday evening look at what you ran';
+
+  @override
+  String get updateTitle => 'A new version is available';
+
+  @override
+  String get updateBody =>
+      'This build is no longer the newest one. Updating brings the latest fixes and corrections.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get updateNow => 'Update';
+
+  @override
+  String get updateLater => 'Later';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -3308,4 +3344,22 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get digestHint => 'A Sunday evening look at what you ran';
+
+  @override
+  String get updateTitle => 'A new version is available';
+
+  @override
+  String get updateBody =>
+      'This build is no longer the newest one. Updating brings the latest fixes and corrections.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get updateNow => 'Update';
+
+  @override
+  String get updateLater => 'Later';
 }

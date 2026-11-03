@@ -1,2 +1,0 @@
-/Users/crdzbird/flutterApps/power_bill/packages/app/android/app/.cxx/RelWithDebInfo/96i6g4l1/arm64-v8a/CMakeFiles/edit_cache.dir
-/Users/crdzbird/flutterApps/power_bill/packages/app/android/app/.cxx/RelWithDebInfo/96i6g4l1/arm64-v8a/CMakeFiles/rebuild_cache.dir

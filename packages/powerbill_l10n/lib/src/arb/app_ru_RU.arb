@@ -622,5 +622,15 @@
   "updateBody": "Эта сборка больше не самая новая. Обновление принесёт последние исправления и улучшения.",
   "updateVersion": "Версия {version}",
   "updateNow": "Обновить",
-  "updateLater": "Позже"
+  "updateLater": "Позже",
+  "tomorrowAverageLabel": "Завтра в среднем",
+  "tomorrowPendingValue": "После {time}",
+  "tomorrowPendingDetail": "Когда опубликуют цены на завтра",
+  "tomorrowBelow": "На {percent}% дешевле, чем сегодня",
+  "tomorrowAbove": "На {percent}% дороже, чем сегодня",
+  "tomorrowLevel": "Примерно как сегодня",
+  "tomorrowCheapestAt": "Дешевле всего: {period}",
+  "windowCostLabel": "Обойдётся примерно в",
+  "windowSavingLabel": "Экономия примерно",
+  "windowSavingDetail": "по сравнению с самым дорогим временем"
 }

@@ -1,5 +1,6 @@
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/dashboard/view/responsive/responsive_dashboard.dart';
+import 'package:app/presentation/dashboard/widget_builder/band_wash_builder.dart';
 import 'package:app/presentation/dashboard/widget_builder/date_builder.dart';
 import 'package:app/presentation/dashboard/widgets/tariff_ticker.dart';
 import 'package:app/presentation/router/powerbill_routes.dart';
@@ -23,33 +24,36 @@ final class DashboardView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: GlassAppBar(
-        leading: PlatformIconButton(
-          tooltip: context.l10n.a11yRefresh,
-          child: const Icon(Icons.refresh),
-          onPressed: () =>
-              context.read<PowerbillCubit>().fetchPowerbills(refresh: true),
+    return BandWashBuilder(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: GlassAppBar(
+          leading: PlatformIconButton(
+            tooltip: context.l10n.a11yRefresh,
+            child: const Icon(Icons.refresh),
+            onPressed: () =>
+                context.read<PowerbillCubit>().fetchPowerbills(refresh: true),
+          ),
+          centerTitle: true,
+          title: const DateBuilder(),
+          actions: [
+            PlatformIconButton(
+              tooltip: context.l10n.history,
+              child: const Icon(Icons.calendar_month),
+              onPressed: () => context.push(PowerbillRoutes.history.path),
+            ),
+            PlatformIconButton(
+              tooltip: context.l10n.settings,
+              child: const Icon(Icons.settings),
+              onPressed: () => context.push(PowerbillRoutes.settings.path),
+            ),
+          ],
         ),
-        centerTitle: true,
-        title: const DateBuilder(),
-        actions: [
-          PlatformIconButton(
-            tooltip: context.l10n.history,
-            child: const Icon(Icons.calendar_month),
-            onPressed: () => context.push(PowerbillRoutes.history.path),
-          ),
-          PlatformIconButton(
-            tooltip: context.l10n.settings,
-            child: const Icon(Icons.settings),
-            onPressed: () => context.push(PowerbillRoutes.settings.path),
-          ),
-        ],
-      ),
-      body: TariffTicker(
-        onTick: (current) =>
-            context.read<PowerbillCubit>().checkCurrentTariff(current),
-        child: const ResponsiveDashboard(),
+        body: TariffTicker(
+          onTick: (current) =>
+              context.read<PowerbillCubit>().checkCurrentTariff(current),
+          child: const ResponsiveDashboard(),
+        ),
       ),
     );
   }

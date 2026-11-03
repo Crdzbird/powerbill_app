@@ -1123,6 +1123,44 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get updateLater => 'Senare';
+
+  @override
+  String get tomorrowAverageLabel => 'I morgon, i snitt';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'Efter $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail => 'När morgondagens priser publiceras';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return '$percent % billigare än i dag';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return '$percent % dyrare än i dag';
+  }
+
+  @override
+  String get tomorrowLevel => 'Ungefär som i dag';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Billigast: $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Kostar ungefär';
+
+  @override
+  String get windowSavingLabel => 'Sparar ungefär';
+
+  @override
+  String get windowSavingDetail => 'jämfört med den dyraste perioden';
 }
 
 /// The translations for Swedish, as used in Sweden (`sv_SE`).
@@ -2244,4 +2282,42 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String get updateLater => 'Senare';
+
+  @override
+  String get tomorrowAverageLabel => 'I morgon, i snitt';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'Efter $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail => 'När morgondagens priser publiceras';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return '$percent % billigare än i dag';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return '$percent % dyrare än i dag';
+  }
+
+  @override
+  String get tomorrowLevel => 'Ungefär som i dag';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Billigast: $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Kostar ungefär';
+
+  @override
+  String get windowSavingLabel => 'Sparar ungefär';
+
+  @override
+  String get windowSavingDetail => 'jämfört med den dyraste perioden';
 }

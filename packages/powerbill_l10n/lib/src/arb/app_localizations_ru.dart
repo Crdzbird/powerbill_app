@@ -1123,6 +1123,44 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get updateLater => 'Позже';
+
+  @override
+  String get tomorrowAverageLabel => 'Завтра в среднем';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'После $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail => 'Когда опубликуют цены на завтра';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return 'На $percent% дешевле, чем сегодня';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return 'На $percent% дороже, чем сегодня';
+  }
+
+  @override
+  String get tomorrowLevel => 'Примерно как сегодня';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Дешевле всего: $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Обойдётся примерно в';
+
+  @override
+  String get windowSavingLabel => 'Экономия примерно';
+
+  @override
+  String get windowSavingDetail => 'по сравнению с самым дорогим временем';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -2244,4 +2282,42 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get updateLater => 'Позже';
+
+  @override
+  String get tomorrowAverageLabel => 'Завтра в среднем';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'После $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail => 'Когда опубликуют цены на завтра';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return 'На $percent% дешевле, чем сегодня';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return 'На $percent% дороже, чем сегодня';
+  }
+
+  @override
+  String get tomorrowLevel => 'Примерно как сегодня';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Дешевле всего: $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Обойдётся примерно в';
+
+  @override
+  String get windowSavingLabel => 'Экономия примерно';
+
+  @override
+  String get windowSavingDetail => 'по сравнению с самым дорогим временем';
 }

@@ -82,7 +82,12 @@ void main() {
     );
     final top = tester.getTopLeft(find.byType(SkeletonCard).first).dy;
 
-    // 12 above, a 20 point line of `bodyMedium`, 4 below.
-    expect(top, 36);
+    expect(
+      top,
+      54,
+      reason:
+          '12 above, a 20 point bodyMedium line, 2 between, the 16 point '
+          'tax note in labelSmall, 4 below',
+    );
   });
 }

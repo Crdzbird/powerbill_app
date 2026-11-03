@@ -681,5 +681,15 @@
   "updateBody": "Cette version n'est plus la plus récente. La mise à jour apporte les derniers correctifs et améliorations.",
   "updateVersion": "Version {version}",
   "updateNow": "Mettre à jour",
-  "updateLater": "Plus tard"
+  "updateLater": "Plus tard",
+  "tomorrowAverageLabel": "Demain, en moyenne",
+  "tomorrowPendingValue": "Après {time}",
+  "tomorrowPendingDetail": "Dès la publication des prix du lendemain",
+  "tomorrowBelow": "{percent} % moins cher qu'aujourd'hui",
+  "tomorrowAbove": "{percent} % plus cher qu'aujourd'hui",
+  "tomorrowLevel": "À peu près comme aujourd'hui",
+  "tomorrowCheapestAt": "Le moins cher : {period}",
+  "windowCostLabel": "Coûte environ",
+  "windowSavingLabel": "Économise environ",
+  "windowSavingDetail": "par rapport au créneau le plus cher"
 }

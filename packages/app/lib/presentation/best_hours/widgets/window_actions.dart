@@ -4,7 +4,6 @@ import 'package:app/presentation/best_hours/cubit/runs/runs_cubit.dart';
 import 'package:app/presentation/best_hours/models/appliance.dart';
 import 'package:app/presentation/best_hours/models/appliance_run.dart';
 import 'package:app/presentation/best_hours/widgets/countdown_button.dart';
-import 'package:app/presentation/best_hours/widgets/share_plan_button.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,6 +16,10 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 /// Two things, and they are the whole difference between a page that tells you
 /// a price and an app that is part of a household: put it on the lock screen,
 /// and say afterwards that you actually did it.
+///
+/// Wrapped, not a Row: in German "Track on lock screen" is "Auf dem
+/// Sperrbildschirm verfolgen", and a Row overflowed a 390 point phone. What
+/// does not fit goes to a second line, at any text scale and in any language.
 class WindowActions extends StatelessWidget {
   const WindowActions({
     required this.window,
@@ -33,11 +36,6 @@ class WindowActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Wrapped, not a Row. Three labelled actions do not fit across a 390pt
-    // phone in English and are further from fitting in German, where "Track on
-    // lock screen" is "Auf dem Sperrbildschirm verfolgen". A Row overflowed by
-    // 41 pixels on an iPhone 17 Pro; this puts what does not fit on a second
-    // line instead, at any text scale and in any of the thirteen languages.
     return Wrap(
       alignment: WrapAlignment.end,
       crossAxisAlignment: WrapCrossAlignment.center,
@@ -53,11 +51,6 @@ class WindowActions extends StatelessWidget {
           ),
         ),
         CountdownButton(window: window, appliance: appliance),
-        SharePlanButton(
-          window: window,
-          appliance: appliance,
-          saving: saving,
-        ),
       ],
     );
   }

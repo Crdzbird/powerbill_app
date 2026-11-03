@@ -1129,6 +1129,45 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get updateLater => 'Más tarde';
+
+  @override
+  String get tomorrowAverageLabel => 'Mañana, de media';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'Después de las $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail =>
+      'Cuando se publiquen los precios del día siguiente';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return '$percent % más barato que hoy';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return '$percent % más caro que hoy';
+  }
+
+  @override
+  String get tomorrowLevel => 'Más o menos como hoy';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Más barato: $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Cuesta unos';
+
+  @override
+  String get windowSavingLabel => 'Ahorras unos';
+
+  @override
+  String get windowSavingDetail => 'frente a la franja más cara';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -2256,6 +2295,45 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get updateLater => 'Más tarde';
+
+  @override
+  String get tomorrowAverageLabel => 'Mañana, de media';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'Después de las $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail =>
+      'Cuando se publiquen los precios del día siguiente';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return '$percent % más barato que hoy';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return '$percent % más caro que hoy';
+  }
+
+  @override
+  String get tomorrowLevel => 'Más o menos como hoy';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Más barato: $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Cuesta unos';
+
+  @override
+  String get windowSavingLabel => 'Ahorras unos';
+
+  @override
+  String get windowSavingDetail => 'frente a la franja más cara';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -3383,4 +3461,43 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get updateLater => 'Más tarde';
+
+  @override
+  String get tomorrowAverageLabel => 'Mañana, de media';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'Después de las $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail =>
+      'Cuando se publiquen los precios del día siguiente';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return '$percent % más barato que hoy';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return '$percent % más caro que hoy';
+  }
+
+  @override
+  String get tomorrowLevel => 'Más o menos como hoy';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Más barato: $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Cuesta unos';
+
+  @override
+  String get windowSavingLabel => 'Ahorras unos';
+
+  @override
+  String get windowSavingDetail => 'frente a la franja más cara';
 }

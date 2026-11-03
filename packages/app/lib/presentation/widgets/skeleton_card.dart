@@ -33,16 +33,21 @@ final class SkeletonCard extends StatelessWidget {
     PowerbillSpacing.space2,
   );
 
+  /// Outlined, not filled. A shimmer recolours every opaque pixel under it,
+  /// so a filled card came out as one solid slab with its placeholder lines
+  /// lost inside it, which is a block rather than the shape of a card.
   @override
-  Widget build(BuildContext context) => PlatformCard(
+  Widget build(BuildContext context) => Container(
     margin: margin,
-    child: Padding(
-      padding: const EdgeInsets.all(PowerbillSpacing.space4),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: spacing,
-        children: children,
-      ),
+    padding: const EdgeInsets.all(PowerbillSpacing.space4),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(PowerbillRadius.xl),
+      border: Border.all(color: context.colorScheme.outlineVariant, width: 1.5),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: spacing,
+      children: children,
     ),
   );
 }

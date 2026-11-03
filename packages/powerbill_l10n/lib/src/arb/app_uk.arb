@@ -622,5 +622,15 @@
   "updateBody": "Ця версія вже не найновіша. Оновлення принесе останні виправлення та покращення.",
   "updateVersion": "Версія {version}",
   "updateNow": "Оновити",
-  "updateLater": "Пізніше"
+  "updateLater": "Пізніше",
+  "tomorrowAverageLabel": "Завтра в середньому",
+  "tomorrowPendingValue": "Після {time}",
+  "tomorrowPendingDetail": "Коли опублікують ціни на завтра",
+  "tomorrowBelow": "На {percent}% дешевше, ніж сьогодні",
+  "tomorrowAbove": "На {percent}% дорожче, ніж сьогодні",
+  "tomorrowLevel": "Приблизно як сьогодні",
+  "tomorrowCheapestAt": "Найдешевше: {period}",
+  "windowCostLabel": "Коштуватиме приблизно",
+  "windowSavingLabel": "Заощадите приблизно",
+  "windowSavingDetail": "порівняно з найдорожчим часом"
 }

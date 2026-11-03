@@ -1,4 +1,5 @@
 import 'package:app/models/extensions/build_context_extension.dart';
+import 'package:app/presentation/dashboard/cubit/tomorrow/tomorrow_scope.dart';
 import 'package:app/presentation/dashboard/view/responsive/landscape_dashboard.dart';
 import 'package:app/presentation/dashboard/view/responsive/portrait_dashboard.dart';
 import 'package:app/presentation/dashboard/view/responsive/tablet_dashboard.dart';
@@ -50,20 +51,22 @@ class ResponsiveDashboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SelectionArea(
-      selectionControls: context.textSelectionControls,
-      child: CustomScrollView(
-        slivers: [
-          SliverFillRemaining(
-            hasScrollBody: false,
-            child: SafeArea(
-              top: false,
-              left: false,
-              right: false,
-              child: _body(context),
+    return TomorrowScope(
+      child: SelectionArea(
+        selectionControls: context.textSelectionControls,
+        child: CustomScrollView(
+          slivers: [
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: SafeArea(
+                top: false,
+                left: false,
+                right: false,
+                child: _body(context),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

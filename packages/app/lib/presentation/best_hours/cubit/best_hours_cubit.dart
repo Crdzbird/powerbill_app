@@ -21,12 +21,18 @@ final class BestHoursCubit extends Cubit<BestHoursState> {
   final PowerbillRepository _powerbillRepository;
 
   /// Loads the day and ranks the windows for [appliance].
+  ///
+  /// The day is the publication zone's, not the device's. Tomorrow is
+  /// prefetched first, once the evening has published it: `futureIntervals`
+  /// appends it only if something already cached it, and an evening visit
+  /// that found nothing met "not enough published hours left" over prices
+  /// the server was holding. The prefetch is a no-op before the publication
+  /// hour and once the day is stored, so asking costs a clock read.
   @awaitNotRequired
   Future<void> load({Appliance? appliance, DateTime? now}) async {
     final chosen = appliance ?? Appliance.initial;
     emit(const BestHoursLoading());
 
-    // The publication zone's day, not the device's.
     final today = await _powerbillRepository.currentTariffDay(now: now);
     final cached = await _powerbillRepository.recordsExist(today);
 
@@ -39,33 +45,27 @@ final class BestHoursCubit extends Cubit<BestHoursState> {
       }
     }
 
-    // Tomorrow, once the evening has published it.
-    //
-    // `futureIntervals` appends tomorrow, but only if something has already
-    // put it in the cache, and this screen cannot assume anything has.
-    // `EveningPrefetchGate` is a best-effort sweep of the session, not a
-    // precondition of opening a tab. On a device where it had not landed, an
-    // evening visit met "not enough published hours left today" on the one
-    // screen that is the reason to open the app, over prices the server was
-    // already holding.
-    //
-    // This is the gate's own call, which no-ops before the publication hour
-    // and again once the day is stored, so the cost of asking here is a
-    // clock read on every load and one request on the first evening load.
     await EveningPrefetch(_powerbillRepository).run(now: now);
 
     final intervals = await _powerbillRepository.futureIntervals(
       today,
       now: now,
     );
-    emit(_rank(appliance: chosen, intervals: intervals));
+    final whole = await _powerbillRepository.getPowerbillByDate(today);
+    emit(_rank(appliance: chosen, intervals: intervals, wholeDay: whole));
   }
 
   /// Re-ranks for a different load. Pure computation, no I/O.
   void select(Appliance appliance) {
     final loaded = state;
     if (loaded is! BestHoursLoaded) return;
-    emit(_rank(appliance: appliance, intervals: loaded.intervals));
+    emit(
+      _rank(
+        appliance: appliance,
+        intervals: loaded.intervals,
+        wholeDay: loaded.wholeDay,
+      ),
+    );
   }
 
   /// Falls back to the first of the five when the selected load is deleted.
@@ -82,9 +82,11 @@ final class BestHoursCubit extends Cubit<BestHoursState> {
   BestHoursLoaded _rank({
     required Appliance appliance,
     required List<PowerbillEntity> intervals,
+    List<PowerbillEntity> wholeDay = const [],
   }) => BestHoursLoaded(
     appliance: appliance,
     intervals: intervals,
+    wholeDay: wholeDay,
     windows: intervals.cheapestWindows(appliance.duration),
     dearest: intervals.dearestWindow(appliance.duration),
   );

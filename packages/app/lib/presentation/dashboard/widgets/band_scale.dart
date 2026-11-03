@@ -1,6 +1,6 @@
 import 'package:app/models/extensions/rounded_price.dart';
 import 'package:app/presentation/dashboard/widgets/band_scale_end.dart';
-import 'package:app/presentation/day_trend/widgets/trend_price_bar.dart';
+import 'package:app/presentation/dashboard/widgets/day_scale_bar.dart';
 import 'package:decimal/decimal.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
@@ -48,13 +48,18 @@ final class BandScale extends StatelessWidget {
   /// The current band's colour, resolved once by the parent.
   final Color colour;
 
-  /// The cheapest and dearest prices of the day, pre-tax and exact.
+  /// The cheapest and dearest prices of the day, taxed and exact.
   final Decimal low;
   final Decimal high;
 
+  /// The bar's share of the row against one for each end. The ends are loose
+  /// flexes, so an equal share left the bar a third of the row and the rest
+  /// of it empty past the right-hand label.
+  static const int _barFlex = 6;
+
   @override
   Widget build(BuildContext context) {
-    final style = context.textTheme.labelSmall?.copyWith(
+    final style = context.textTheme.labelMedium?.copyWith(
       color: context.colorScheme.onSurfaceVariant,
       fontFeatures: const [FontFeature.tabularFigures()],
     );
@@ -70,13 +75,8 @@ final class BandScale extends StatelessWidget {
         children: [
           BandScaleEnd(label: low.roundedIn(context), style: style),
           Expanded(
-            child: TrendPriceBar(
-              fraction: position,
-              colour: colour,
-              padding: const EdgeInsets.symmetric(
-                horizontal: PowerbillSpacing.space2,
-              ),
-            ),
+            flex: _barFlex,
+            child: DayScaleBar(fraction: position, colour: colour),
           ),
           BandScaleEnd(label: high.roundedIn(context), style: style),
         ],

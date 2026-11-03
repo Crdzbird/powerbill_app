@@ -12,6 +12,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
+import 'package:powerbill_repository/powerbill_repository.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
 import '../helpers/repository_harness.dart';
@@ -73,25 +74,29 @@ void main() {
         locale: const Locale('en'),
         localizationsDelegates: powerbillLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: BlocProvider.value(
-          value: cubit,
-          // Built from the view rather than from nothing. A bare
-          // `MediaQueryData` replaces the whole of it, so `size` came out as
-          // `Size.zero` however the view was configured: every layout here
-          // read the window as 0x0, which is portrait and the narrowest width
-          // class there is. The landscape cases below have therefore been
-          // rendering the portrait layout since they were written.
-          child: MediaQuery(
-            data: MediaQueryData.fromView(
-              tester.view,
-            ).copyWith(textScaler: TextScaler.linear(textScale)),
-            child: const Scaffold(body: ResponsiveDashboard()),
+        home: RepositoryProvider<PowerbillRepository>.value(
+          value: harness.repository,
+          child: BlocProvider.value(
+            value: cubit,
+            // Built from the view rather than from nothing. A bare
+            // `MediaQueryData` replaces the whole of it, so `size` came out as
+            // `Size.zero` however the view was configured: every layout here
+            // read the window as 0x0, which is portrait and the narrowest width
+            // class there is. The landscape cases below have therefore been
+            // rendering the portrait layout since they were written.
+            child: MediaQuery(
+              data: MediaQueryData.fromView(
+                tester.view,
+              ).copyWith(textScaler: TextScaler.linear(textScale)),
+              child: const Scaffold(body: ResponsiveDashboard()),
+            ),
           ),
         ),
       ),
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
+    await tester.pump(const Duration(seconds: 1));
   }
 
   Widget host(Widget body) => MaterialApp(home: Scaffold(body: body));

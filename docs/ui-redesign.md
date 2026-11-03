@@ -232,14 +232,67 @@ screen rather than from the document.
     No entrances on load were found to remove. The splash fades in, which is
     the one screen that is allowed to.
 
+### P4, atmosphere (done)
+
+After P3 the screens were correct and still read as plain. Of three directions
+offered (draw more of the data, add atmosphere, or an instrument with a dial),
+atmosphere was chosen. It deliberately overrides two rules this document set
+before it, and the guardrails below are rewritten to say where the new line
+is.
+
+15. **The band washes the dashboard.** The current band's colour fades down
+    from behind the frosted bar, lifted to a light shade of its hue so the
+    peak's maroon reads as warning rather than grey. It is gone before the
+    chart starts, it crossfades only when the band changes, and the word and
+    glyph still carry the verdict on their own.
+
+16. **The curve is filled by band.** Each interval is filled in its own
+    band's colour, so the fill and the stroke agree by construction. The
+    current hour is filled more strongly and the now dot carries a halo. The
+    stroke's ramp is now laid over the whole chart: fl_chart's default box is
+    the spots' extent, sixteen percent shorter than the range the ramp's stops
+    were computed against, so every band boundary on the line had been drawn
+    slightly above its price.
+
+17. **The price counts up** when it arrives and when the hour turns, and on
+    nothing else. Every frame is formatted by the same rounding the settled
+    figure uses, and under Reduce Motion it does not count.
+
+18. **The hero scale is a real scale.** A track, a fill that strengthens
+    towards now and a glowing knob, across the row. It had been a third of
+    the row wide: its ends were loose flexes given an equal share.
+
+19. **Two tiles under the curve.** The cheapest hour, and tomorrow: its
+    average against today's once the day-ahead prices are cached, and when
+    they will be before that. Tomorrow was already being cached for the home
+    screen widget and never reached the screen.
+
+20. **Best hours draws its slot.** The day's curve with the recommended slot
+    lit in its own colours and the rest thinned, on a card washed in the
+    slot's band. Banded against the whole day, as the dashboard is: banded
+    against what was left of it, 22:00 came out cheap at six in the evening.
+    Cost and saving are figures in cents rather than five-decimal sentences.
+
+21. **Compare draws one axis.** Each source is a span from its cheapest to its
+    dearest with the average marked, all against the same axis, so the
+    wholesale market's reach is visible before a figure is read. Three
+    decimals, the unit once per card, the tax note once per screen.
+
+22. **Loading reads as loading.** The shimmer was the brand blue and filled
+    every card solid. It is the neutral surface ramp now, and placeholder
+    cards are outlined so the shape inside them shows.
+
 ## What not to do
 
-The temptation with a "thin" rejection is to add surface. Resist it.
+The temptation with a "thin" rejection is to add surface. P4 added some, so
+the line it drew is worth stating.
 
-No gradients behind content, no glass over anything being read, no icon chips
-in tinted squares, no rainbow charts, no second accent colour. The existing
-glass system is already correctly scoped to chrome and should stay that way.
-Do not animate a price for style.
+Colour behind content only where it is the verdict itself, only at a strength
+that leaves type legible, and never as the only channel. No glass over
+anything being read: the dashboard's tiles and the Compare cards are raised
+surfaces, not glass, because the shader budget is spent on the bars. No icon
+chips in tinted squares, no second accent colour, and no colour on a chart
+that does not mean a band. A price moves only to show a real change of value.
 
 ## The signature element
 

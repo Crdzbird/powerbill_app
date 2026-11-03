@@ -1129,6 +1129,44 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get updateLater => 'Più tardi';
+
+  @override
+  String get tomorrowAverageLabel => 'Domani, in media';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'Dopo le $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail => 'Quando escono i prezzi del giorno dopo';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return '$percent% in meno di oggi';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return '$percent% in più di oggi';
+  }
+
+  @override
+  String get tomorrowLevel => 'Più o meno come oggi';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Più economico: $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Costa circa';
+
+  @override
+  String get windowSavingLabel => 'Risparmi circa';
+
+  @override
+  String get windowSavingDetail => 'rispetto alla fascia più cara';
 }
 
 /// The translations for Italian, as used in Italy (`it_IT`).
@@ -2256,4 +2294,42 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
 
   @override
   String get updateLater => 'Più tardi';
+
+  @override
+  String get tomorrowAverageLabel => 'Domani, in media';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'Dopo le $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail => 'Quando escono i prezzi del giorno dopo';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return '$percent% in meno di oggi';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return '$percent% in più di oggi';
+  }
+
+  @override
+  String get tomorrowLevel => 'Più o meno come oggi';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Più economico: $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Costa circa';
+
+  @override
+  String get windowSavingLabel => 'Risparmi circa';
+
+  @override
+  String get windowSavingDetail => 'rispetto alla fascia più cara';
 }

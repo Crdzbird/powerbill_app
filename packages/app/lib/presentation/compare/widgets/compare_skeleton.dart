@@ -26,10 +26,16 @@ final class CompareSkeleton extends StatelessWidget {
         SliverToBoxAdapter(
           child: SplitBody(
             primary: [
-              const SkeletonLine(
-                widthFactor: 0.75,
-                height: 20,
+              const Padding(
                 padding: EdgeInsets.fromLTRB(16, 12, 16, 4),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 2,
+                  children: [
+                    SkeletonLine(widthFactor: 0.75, height: 20),
+                    SkeletonLine(widthFactor: 0.45, height: 16),
+                  ],
+                ),
               ),
               for (var source = 0; source < _sources; source++)
                 const SkeletonCard(
@@ -37,9 +43,8 @@ final class CompareSkeleton extends StatelessWidget {
                   children: [
                     SkeletonLine(widthFactor: 0.55, height: 20),
                     SkeletonLine(widthFactor: 0.4, height: 16),
-                    SkeletonBlock(height: 4),
-                    SkeletonRow(height: 41),
-                    SkeletonLine(widthFactor: 0.45, height: 16),
+                    SkeletonLine(height: 18),
+                    SkeletonRow(height: 37),
                   ],
                 ),
               const SkeletonLine(

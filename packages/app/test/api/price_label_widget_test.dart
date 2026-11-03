@@ -34,21 +34,29 @@ void main() {
       expect(find.textContaining('0.23052'), findsNothing);
     });
 
-    testWidgets('is not given a second unit', (tester) async {
+    testWidgets('a compared figure is set at three decimals', (tester) async {
       await tester.pumpWidget(
         host(
           SourceMetric(
             label: 'Media',
             value: Decimal.parse('0.13208'),
-            valueLabel: '0,13208 €/kWh',
             unit: 'EUR/kWh',
+            emphasised: true,
           ),
         ),
       );
 
-      // The label carries its own, so the unit line underneath is dropped.
-      expect(find.text('0,13208 €/kWh'), findsOneWidget);
-      expect(find.text('EUR/kWh'), findsNothing);
+      expect(
+        find.textContaining('0,132'),
+        findsOneWidget,
+        reason: 'three decimals, in the separator of the language on screen',
+      );
+      expect(find.textContaining('0,13208'), findsNothing);
+      expect(
+        find.text('EUR/kWh'),
+        findsOneWidget,
+        reason: 'the unit once, under the average',
+      );
     });
 
     testWidgets('falls back to formatting when absent', (tester) async {
@@ -76,7 +84,7 @@ void main() {
 
       // "nothing published" — never 0 €/kWh, and never a unit on its own,
       // which reads as a price of zero to anyone skimming.
-      expect(find.text('—'), findsOneWidget);
+      expect(find.text('-'), findsOneWidget);
       expect(find.text('EUR/kWh'), findsNothing);
       expect(find.textContaining('0,00'), findsNothing);
     });

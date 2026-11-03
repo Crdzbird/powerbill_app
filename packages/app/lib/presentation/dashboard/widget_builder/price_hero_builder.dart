@@ -1,11 +1,11 @@
 import 'package:app/models/day_shape.dart';
 import 'package:app/models/taxed_range.dart';
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
+import 'package:app/presentation/dashboard/widget_builder/current_band.dart';
 import 'package:app/presentation/dashboard/widgets/price_hero.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
-import 'package:powerbill_ui/powerbill_ui.dart';
 
 /// Feeds [PriceHero] the current hour and the day it sits in.
 ///
@@ -35,21 +35,16 @@ final class PriceHeroBuilder extends StatelessWidget {
         final current = state.currentPowerbill;
         final shape = dayShapeOf(state.powerbills);
         final range = taxedRangeOf(state.powerbills);
+        final band = currentBandOf(state);
         if (current == null || shape == null) return const _Placeholder();
-        if (range == null) return const _Placeholder();
+        if (range == null || band == null) return const _Placeholder();
 
-        final value = current.value.toDouble();
         return PriceHero(
           amount: current.value,
           taxed: current.valueWithTax,
           period: current.displayRange,
-          band: PriceBand.of(
-            value,
-            min: shape.min,
-            max: shape.max,
-            average: shape.average,
-          ),
-          position: positionIn(shape, value),
+          band: band,
+          position: positionIn(shape, current.value.toDouble()),
           low: range.low,
           high: range.high,
         );

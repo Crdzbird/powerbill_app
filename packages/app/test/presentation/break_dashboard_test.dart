@@ -62,6 +62,7 @@ void main() {
       ),
     );
     await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
   }
 
   group('a day that goes below zero', () {

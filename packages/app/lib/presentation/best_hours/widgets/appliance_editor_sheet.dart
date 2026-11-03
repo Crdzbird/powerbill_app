@@ -2,7 +2,7 @@ import 'package:app/presentation/best_hours/cubit/appliances/appliances_cubit.da
 import 'package:app/presentation/best_hours/models/appliance.dart';
 import 'package:app/presentation/best_hours/models/appliance_store.dart';
 import 'package:app/presentation/best_hours/widgets/appliance_editor_fields.dart';
-import 'package:app/presentation/best_hours/widgets/best_window_card.dart';
+import 'package:app/presentation/best_hours/widgets/window_span.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
@@ -13,6 +13,10 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 /// Three answers, because three is what the estimate needs: a name, a draw in
 /// watts, and how long it runs. The five the app ships assume a typical
 /// machine, and a typical machine is nobody's.
+///
+/// It scrolls, and pads itself above the keyboard: the sheet sizes itself to
+/// its content, and that content plus a keyboard is taller than a small
+/// phone, with the Save button underneath.
 class ApplianceEditorSheet extends StatefulWidget {
   const ApplianceEditorSheet({super.key});
 
@@ -53,14 +57,11 @@ class _ApplianceEditorSheetState extends State<ApplianceEditorSheet> {
   Widget build(BuildContext context) {
     final draft = _draft;
 
-    // Scrollable, because the sheet sizes itself to its content and its
-    // content plus a keyboard is taller than a small phone.
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
         PowerbillSpacing.space4,
         PowerbillSpacing.space4,
         PowerbillSpacing.space4,
-        // Above the keyboard, which covers the Save button without it.
         PowerbillSpacing.space4 + MediaQuery.viewInsetsOf(context).bottom,
       ),
       child: Column(

@@ -40,6 +40,11 @@ extension RoundedPrice on Decimal {
   /// decimal separator. For the hourly list, which is where precision belongs.
   String preciseIn(BuildContext context) =>
       asPrice.replaceFirst('.', _separator(context));
+
+  /// This amount of money at two decimals, with the locale's separator. For
+  /// what running something costs, which is euros and cents and nothing finer.
+  String moneyIn(BuildContext context) =>
+      toStringAsFixed(2).replaceFirst('.', _separator(context));
 }
 
 String _separator(BuildContext context) {

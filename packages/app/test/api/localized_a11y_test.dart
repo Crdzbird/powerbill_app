@@ -103,19 +103,21 @@ void main() {
     ) async {
       await tester.pumpWidget(
         host(
-          const SourceMetric(
+          SourceMetric(
             label: 'المتوسط',
-            value: null,
-            valueLabel: '0,13208 €/kWh',
+            value: Decimal.parse('0.13208'),
             unit: 'EUR/kWh',
           ),
           locale: const Locale('ar'),
         ),
       );
 
-      // The label is a number and a unit, not Arabic text: it stays
-      // left-to-right internally while the column around it mirrors.
-      expect(find.text('0,13208 €/kWh'), findsOneWidget);
+      final figure = tester.widget<Text>(find.textContaining('132'));
+      expect(
+        figure.data,
+        startsWith(String.fromCharCode(0x2066)),
+        reason: 'a number is fenced left to right while the column mirrors',
+      );
       expect(
         Directionality.of(tester.element(find.byType(SourceMetric))),
         TextDirection.rtl,

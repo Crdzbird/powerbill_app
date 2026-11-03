@@ -1123,6 +1123,45 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get updateLater => 'Més tard';
+
+  @override
+  String get tomorrowAverageLabel => 'Demà, de mitjana';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'Després de les $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail =>
+      'Quan es publiquin els preus de l\'endemà';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return '$percent % més barat que avui';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return '$percent % més car que avui';
+  }
+
+  @override
+  String get tomorrowLevel => 'Més o menys com avui';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Més barat: $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Costa uns';
+
+  @override
+  String get windowSavingLabel => 'Estalvies uns';
+
+  @override
+  String get windowSavingDetail => 'respecte a la franja més cara';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -2244,6 +2283,45 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get updateLater => 'Més tard';
+
+  @override
+  String get tomorrowAverageLabel => 'Demà, de mitjana';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'Després de les $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail =>
+      'Quan es publiquin els preus de l\'endemà';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return '$percent % més barat que avui';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return '$percent % més car que avui';
+  }
+
+  @override
+  String get tomorrowLevel => 'Més o menys com avui';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Més barat: $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Costa uns';
+
+  @override
+  String get windowSavingLabel => 'Estalvies uns';
+
+  @override
+  String get windowSavingDetail => 'respecte a la franja més cara';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -3368,4 +3446,43 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get updateLater => 'Més tard';
+
+  @override
+  String get tomorrowAverageLabel => 'Demà, de mitjana';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'Després de les $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail =>
+      'Quan es publiquin els preus de l\'endemà';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return '$percent % més barat que avui';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return '$percent % més car que avui';
+  }
+
+  @override
+  String get tomorrowLevel => 'Més o menys com avui';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Més barat: $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Costa uns';
+
+  @override
+  String get windowSavingLabel => 'Estalvies uns';
+
+  @override
+  String get windowSavingDetail => 'respecte a la franja més cara';
 }

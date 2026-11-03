@@ -1,6 +1,7 @@
 import 'package:app/models/extensions/ltr_isolate.dart';
 import 'package:app/models/extensions/price_extension.dart';
 import 'package:app/models/extensions/rounded_price.dart';
+import 'package:app/presentation/dashboard/widgets/count_up_price.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:decimal/decimal.dart';
 import 'package:material_ui/material_ui.dart';
@@ -40,7 +41,6 @@ final class PriceFigure extends StatelessWidget {
     final caption = context.textTheme.labelMedium?.copyWith(
       color: context.colorScheme.onSurfaceVariant,
     );
-    final figure = (taxed ?? amount.withIva).roundedIn(context);
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -48,11 +48,11 @@ final class PriceFigure extends StatelessWidget {
       children: [
         FittedBox(
           fit: BoxFit.scaleDown,
-          child: Text(
-            figure.ltrIsolated,
-            style: context.textTheme.headlineMedium?.copyWith(
+          child: CountUpPrice(
+            amount: taxed ?? amount.withIva,
+            style: context.textTheme.headlineLarge?.copyWith(
               fontWeight: FontWeight.w700,
-              fontFeatures: const [FontFeature.tabularFigures()],
+              height: 1.1,
             ),
           ),
         ),

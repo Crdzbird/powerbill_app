@@ -5,6 +5,10 @@ import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
 /// Cheapest, average and dearest for one series, side by side.
+///
+/// Top-aligned, so the three labels sit on one line although only the average
+/// carries the unit under it. Each column is expanded so the three share the
+/// width rather than overflowing a 390 point phone at their intrinsic size.
 class SourceMetricsRow extends StatelessWidget {
   const SourceMetricsRow({required this.comparison, super.key});
 
@@ -15,18 +19,13 @@ class SourceMetricsRow extends StatelessWidget {
     final stats = comparison.stats;
 
     return Row(
-      // A gap between the columns, or the unit of one runs into the value of
-      // the next and `€/kWh0.34502` reads as one token.
+      crossAxisAlignment: CrossAxisAlignment.start,
       spacing: PowerbillSpacing.space2,
       children: [
-        // Expanded so three metrics share the width instead of
-        // claiming their intrinsic size and overflowing a 390pt
-        // phone.
         Expanded(
           child: SourceMetric(
             label: context.l10n.cheapestLabel,
             value: stats.min,
-            valueLabel: stats.minLabel,
             unit: comparison.unit,
           ),
         ),
@@ -34,7 +33,6 @@ class SourceMetricsRow extends StatelessWidget {
           child: SourceMetric(
             label: context.l10n.averagePriceLabel,
             value: stats.average,
-            valueLabel: stats.averageLabel,
             unit: comparison.unit,
             emphasised: true,
           ),
@@ -43,7 +41,6 @@ class SourceMetricsRow extends StatelessWidget {
           child: SourceMetric(
             label: context.l10n.dearestLabel,
             value: stats.max,
-            valueLabel: stats.maxLabel,
             unit: comparison.unit,
           ),
         ),

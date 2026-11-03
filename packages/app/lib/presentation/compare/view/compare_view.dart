@@ -1,4 +1,6 @@
 import 'package:app/presentation/compare/cubit/compare_cubit.dart';
+import 'package:app/presentation/compare/widgets/compare_axis.dart';
+import 'package:app/presentation/compare/widgets/compare_header.dart';
 import 'package:app/presentation/compare/widgets/compare_skeleton.dart';
 import 'package:app/presentation/compare/widgets/source_card.dart';
 import 'package:app/presentation/compare/widgets/tariff_verdict_card.dart';
@@ -51,6 +53,7 @@ class _LoadedBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final axis = compareAxis(state.comparisons);
     return RefreshIndicator.adaptive(
       onRefresh: () =>
           context.read<CompareCubit>().load(localDate: state.localDate),
@@ -60,20 +63,12 @@ class _LoadedBody extends StatelessWidget {
           SliverToBoxAdapter(
             child: SplitBody(
               primary: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-                  child: Text(
-                    context.l10n.compareSourcesSubtitle,
-                    style: context.textTheme.bodyMedium?.copyWith(
-                      color: context.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ),
+                const CompareHeader(),
                 if (state.comparisons.isEmpty)
                   _EmptyBody(message: context.l10n.noDataPublished)
                 else ...[
                   for (final comparison in state.comparisons)
-                    SourceCard(comparison: comparison),
+                    SourceCard(comparison: comparison, axis: axis),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                     child: Text(

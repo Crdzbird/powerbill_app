@@ -24,8 +24,17 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 /// Nothing is drawn for a day that does not contain now. Browsing back through
 /// the calendar, [current] is null and a marker would be a claim about a day
 /// that has already finished.
-ExtraLinesData nowMarker(BuildContext context, PowerbillEntity? current) {
+///
+/// The label goes to whichever end of the line the curve is not at. Pinned to
+/// the top, it sat on the curve every evening the current hour was the
+/// day's peak, which is the hour people are most likely to be looking.
+ExtraLinesData nowMarker(
+  BuildContext context,
+  PowerbillEntity? current, [
+  ({double min, double max}) range = (min: 0, max: 1),
+]) {
   if (current == null) return const ExtraLinesData();
+  final high = current.value.toDouble() > (range.min + range.max) / 2;
 
   return ExtraLinesData(
     verticalLines: [
@@ -36,8 +45,10 @@ ExtraLinesData nowMarker(BuildContext context, PowerbillEntity? current) {
         dashArray: const [4, 4],
         label: VerticalLineLabel(
           show: true,
-          alignment: Alignment.topCenter,
-          padding: const EdgeInsets.only(bottom: 4),
+          alignment: high ? Alignment.bottomCenter : Alignment.topCenter,
+          padding: high
+              ? const EdgeInsets.only(top: 4)
+              : const EdgeInsets.only(bottom: 4),
           labelResolver: (_) => context.l10n.nowLabel,
           style: context.textTheme.labelSmall?.copyWith(
             color: context.colorScheme.onSurfaceVariant,

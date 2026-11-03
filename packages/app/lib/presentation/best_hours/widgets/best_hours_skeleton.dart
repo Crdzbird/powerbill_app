@@ -2,6 +2,7 @@ import 'package:app/models/extensions/widget_extension.dart';
 import 'package:app/presentation/best_hours/widgets/appliance_chips_skeleton.dart';
 import 'package:app/presentation/widgets/skeleton_card.dart';
 import 'package:app/presentation/widgets/skeleton_line.dart';
+import 'package:app/presentation/widgets/skeleton_row.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
@@ -38,12 +39,14 @@ final class BestHoursSkeleton extends StatelessWidget {
               SplitBody(
                 primary: [
                   SkeletonCard(
+                    margin: EdgeInsets.symmetric(horizontal: 16),
                     children: [
-                      SkeletonLine(widthFactor: 0.6, height: 28),
-                      SkeletonLine(widthFactor: 0.45, height: 11),
-                      SkeletonLine(widthFactor: 0.9),
-                      SkeletonLine(widthFactor: 0.7, height: 18),
-                      SkeletonLine(widthFactor: 0.5, height: 11),
+                      SkeletonLine(widthFactor: 0.6, height: 32),
+                      SkeletonLine(widthFactor: 0.45, height: 16),
+                      SkeletonLine(height: 158),
+                      SkeletonRow(cells: 2, height: 88),
+                      SkeletonLine(height: 16),
+                      SkeletonLine(widthFactor: 0.6, height: 48),
                     ],
                   ),
                 ],

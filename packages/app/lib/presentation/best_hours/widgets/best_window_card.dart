@@ -1,35 +1,30 @@
-import 'package:app/models/extensions/ltr_isolate.dart';
-import 'package:app/models/extensions/price_extension.dart';
-import 'package:app/models/extensions/rounded_price.dart';
+import 'package:app/models/day_shape.dart';
 import 'package:app/presentation/best_hours/models/appliance.dart';
 import 'package:app/presentation/best_hours/widgets/paid_to_use_note.dart';
+import 'package:app/presentation/best_hours/widgets/share_plan_button.dart';
 import 'package:app/presentation/best_hours/widgets/window_actions.dart';
-import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
+import 'package:app/presentation/best_hours/widgets/window_card_surface.dart';
+import 'package:app/presentation/best_hours/widgets/window_curve.dart';
+import 'package:app/presentation/best_hours/widgets/window_headline.dart';
+import 'package:app/presentation/best_hours/widgets/window_worth.dart';
 import 'package:decimal/decimal.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
-/// Formats a window's length as a short `2h` / `1.5h` string.
-String formatSpan(BuildContext context, Duration span) {
-  final hours = span.inMinutes / 60;
-  final text = hours == hours.roundToDouble()
-      ? hours.toStringAsFixed(0)
-      : hours.toStringAsFixed(1);
-  return context.l10n.durationHours(text);
-}
-
-/// The headline recommendation: what to run, when to start it, and what it
-/// costs, on the window's own pre-rendered wall clock printed as-is. The
-/// average and its label are both flexible, because 320 points fits no fixed
-/// label beside a price, and the estimate under them is not in a Row at all:
-/// one child that cannot shrink overflowed the same width. The saving appears
-/// only when there is a difference to report, and the actions come last
-/// because they act on everything above them.
+/// The headline recommendation: when to start, where that sits in the day,
+/// and what it is worth.
+///
+/// Four layers, read top to bottom: the instruction, the day's curve with the
+/// slot lit so the reader can see why, the two figures the slot is worth in
+/// cents, and the average it rests on. The actions come last because they
+/// act on everything above them. Prices here exclude tax, as the screen's
+/// intro says, and are set at three decimals like every other figure that is
+/// not the hourly list.
 final class BestWindowCard extends StatelessWidget {
   const BestWindowCard({
     required this._window,
+    required this._day,
     required this._appliance,
     required this._saving,
     required this._showTomorrowBadge,
@@ -37,107 +32,58 @@ final class BestWindowCard extends StatelessWidget {
   });
 
   final PriceWindow _window;
+
+  /// Every interval of the slot's day, for the curve and for its band.
+  final List<PowerbillEntity> _day;
   final Appliance _appliance;
   final Decimal? _saving;
   final bool _showTomorrowBadge;
 
+  PriceBand get _band {
+    final shape = dayShapeOf(_day);
+    if (shape == null) return PriceBand.cheap;
+    return PriceBand.of(
+      _window.averagePrice.toDouble(),
+      min: shape.min,
+      max: shape.max,
+      average: shape.average,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final saving = _saving;
+    final prices = PricePositioning.of(context);
 
-    return PlatformCard(
+    return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
-      color: context.colorScheme.primaryContainer,
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 8,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    context.l10n.recommendedSlot(_window.startLabel),
-                    style: context.textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: context.colorScheme.onPrimaryContainer,
-                    ),
-                  ),
-                ),
-                if (_showTomorrowBadge)
-                  Chip(
-                    label: Text(context.l10n.tomorrowBadge),
-                    visualDensity: VisualDensity.compact,
-                  ),
-              ],
-            ),
-            Text(
-              '${context.l10n.slotRange(_window.startLabel, _window.endLabel)}'
-              '  ·  ${formatSpan(context, _window.span)}',
-              style: context.textTheme.bodyMedium?.copyWith(
-                color: context.colorScheme.onPrimaryContainer,
-              ),
-            ),
-            const PlatformDivider(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Flexible(
-                  child: Text(
-                    context.l10n.averagePriceLabel,
-                    style: context.textTheme.labelLarge?.copyWith(
-                      color: context.colorScheme.onPrimaryContainer,
-                    ),
-                  ),
-                ),
-                Flexible(
-                  child: Text(
-                    '${_window.averagePrice.preciseIn(context)} '
-                            '${TextAmountNoTax.defaultUnit}'
-                        .ltrIsolated,
-                    textAlign: TextAlign.end,
-                    style: context.textTheme.labelLarge?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: context.colorScheme.onPrimaryContainer,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            Text(
-              context.l10n.estimatedCost(
-                _window.costFor(_appliance.watts).asPrice,
-              ),
-              style: context.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-                color: context.colorScheme.onPrimaryContainer,
-              ),
-            ),
-            Text(
-              context.l10n.assumesPower('${_appliance.watts}'),
-              style: context.textTheme.labelSmall?.copyWith(
-                color: context.colorScheme.onPrimaryContainer.withValues(
-                  alpha: 0.7,
-                ),
-              ),
-            ),
-            if (saving != null && saving > Decimal.zero)
-              Text(
-                context.l10n.savingVersusWorst(saving.asPrice),
-                style: context.textTheme.bodySmall?.copyWith(
-                  color: context.colorScheme.onPrimaryContainer,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            if (_window.hasNegativePrice) const PaidToUseNote(),
-            WindowActions(
+      padding: const EdgeInsets.all(20),
+      decoration: windowCardSurface(context, prices(_band)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 12,
+        children: [
+          WindowHeadline(
+            window: _window,
+            tomorrow: _showTomorrowBadge,
+            trailing: SharePlanButton(
               window: _window,
               appliance: _appliance,
               saving: _saving,
             ),
-          ],
-        ),
+          ),
+          WindowCurve(day: _day, window: _window),
+          WindowWorth(
+            window: _window,
+            appliance: _appliance,
+            saving: _saving,
+          ),
+          if (_window.hasNegativePrice) const PaidToUseNote(),
+          WindowActions(
+            window: _window,
+            appliance: _appliance,
+            saving: _saving,
+          ),
+        ],
       ),
     );
   }

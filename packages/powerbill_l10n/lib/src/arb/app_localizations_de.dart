@@ -1125,6 +1125,45 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get updateLater => 'Später';
+
+  @override
+  String get tomorrowAverageLabel => 'Morgen im Schnitt';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'Ab $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail =>
+      'Sobald die Preise für morgen veröffentlicht sind';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return '$percent % günstiger als heute';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return '$percent % teurer als heute';
+  }
+
+  @override
+  String get tomorrowLevel => 'Etwa wie heute';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Am günstigsten: $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Kostet etwa';
+
+  @override
+  String get windowSavingLabel => 'Spart etwa';
+
+  @override
+  String get windowSavingDetail => 'gegenüber dem teuersten Zeitraum';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -2248,4 +2287,43 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get updateLater => 'Später';
+
+  @override
+  String get tomorrowAverageLabel => 'Morgen im Schnitt';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'Ab $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail =>
+      'Sobald die Preise für morgen veröffentlicht sind';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return '$percent % günstiger als heute';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return '$percent % teurer als heute';
+  }
+
+  @override
+  String get tomorrowLevel => 'Etwa wie heute';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Am günstigsten: $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Kostet etwa';
+
+  @override
+  String get windowSavingLabel => 'Spart etwa';
+
+  @override
+  String get windowSavingDetail => 'gegenüber dem teuersten Zeitraum';
 }

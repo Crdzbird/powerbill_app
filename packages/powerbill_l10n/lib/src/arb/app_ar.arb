@@ -681,5 +681,15 @@
   "updateBody": "هذه النسخة لم تعد الأحدث. التحديث يجلب أحدث الإصلاحات والتحسينات.",
   "updateVersion": "النسخة {version}",
   "updateNow": "تحديث",
-  "updateLater": "لاحقًا"
+  "updateLater": "لاحقًا",
+  "tomorrowAverageLabel": "غدًا، في المتوسط",
+  "tomorrowPendingValue": "بعد {time}",
+  "tomorrowPendingDetail": "عند نشر أسعار اليوم التالي",
+  "tomorrowBelow": "أرخص من اليوم بنسبة {percent}٪",
+  "tomorrowAbove": "أغلى من اليوم بنسبة {percent}٪",
+  "tomorrowLevel": "مثل اليوم تقريبًا",
+  "tomorrowCheapestAt": "الأرخص: {period}",
+  "windowCostLabel": "التكلفة تقريبًا",
+  "windowSavingLabel": "توفير تقريبًا",
+  "windowSavingDetail": "مقارنة بأغلى فترة"
 }

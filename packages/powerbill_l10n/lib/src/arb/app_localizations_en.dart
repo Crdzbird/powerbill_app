@@ -1122,6 +1122,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateLater => 'Later';
+
+  @override
+  String get tomorrowAverageLabel => 'Tomorrow, on average';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'After $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail => 'When the day-ahead prices are published';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return '$percent% below today';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return '$percent% above today';
+  }
+
+  @override
+  String get tomorrowLevel => 'About the same as today';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Cheapest at $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Costs about';
+
+  @override
+  String get windowSavingLabel => 'Saves about';
+
+  @override
+  String get windowSavingDetail => 'against the priciest slot';
 }
 
 /// The translations for English (`en_EN`).
@@ -2242,6 +2280,44 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get updateLater => 'Later';
+
+  @override
+  String get tomorrowAverageLabel => 'Tomorrow, on average';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'After $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail => 'When the day-ahead prices are published';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return '$percent% below today';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return '$percent% above today';
+  }
+
+  @override
+  String get tomorrowLevel => 'About the same as today';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Cheapest at $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Costs about';
+
+  @override
+  String get windowSavingLabel => 'Saves about';
+
+  @override
+  String get windowSavingDetail => 'against the priciest slot';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -3362,4 +3438,42 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get updateLater => 'Later';
+
+  @override
+  String get tomorrowAverageLabel => 'Tomorrow, on average';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'After $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail => 'When the day-ahead prices are published';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return '$percent% below today';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return '$percent% above today';
+  }
+
+  @override
+  String get tomorrowLevel => 'About the same as today';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Cheapest at $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Costs about';
+
+  @override
+  String get windowSavingLabel => 'Saves about';
+
+  @override
+  String get windowSavingDetail => 'against the priciest slot';
 }

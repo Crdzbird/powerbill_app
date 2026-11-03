@@ -17,13 +17,13 @@ final class BestHoursLoaded extends BestHoursState {
     this.windows = const [],
     this.dearest,
     this.intervals = const [],
+    this.wholeDay = const [],
   });
 
   /// The load currently selected, whether one of the five or somebody's own.
   final Appliance appliance;
 
-  /// The cheapest non-overlapping options, cheapest first. Empty when the
-  /// cached data cannot contain a window that long.
+  /// The cheapest non-overlapping options, cheapest first, or none.
   final List<PriceWindow> windows;
 
   /// The worst slot of the same length, for the "instead of" comparison.
@@ -32,6 +32,10 @@ final class BestHoursLoaded extends BestHoursState {
   /// Every interval the search ran over — today, plus tomorrow when it has
   /// already been published.
   final List<PowerbillEntity> intervals;
+
+  /// All of today, gone hours included, so a slot is banded as the dashboard
+  /// bands it: against what was left, 22:00 came out cheap at six o'clock.
+  final List<PowerbillEntity> wholeDay;
 
   /// The recommended slot, or null when none is long enough.
   PriceWindow? get best => windows.isEmpty ? null : windows.first;
@@ -47,9 +51,7 @@ final class BestHoursLoaded extends BestHoursState {
   Decimal? get dearestCost => dearest?.costFor(appliance.watts);
 
   /// How much running at [best] saves against the worst slot of the day.
-  ///
-  /// Null when there is nothing to compare against, and never negative — if
-  /// the day is flat the saving is simply zero.
+  /// Null with nothing to compare against, and zero rather than negative.
   Decimal? get saving {
     final cheap = bestCost;
     final expensive = dearestCost;
@@ -57,6 +59,13 @@ final class BestHoursLoaded extends BestHoursState {
     final delta = expensive - cheap;
     return delta < Decimal.zero ? Decimal.zero : delta;
   }
+
+  /// The whole day [w] falls on, to draw it in place. Tomorrow's is whole
+  /// already, since none of it has happened.
+  List<PowerbillEntity> dayOf(PriceWindow w) =>
+      wholeDay.isNotEmpty && wholeDay.first.localDate == w.localDate
+      ? wholeDay
+      : intervals.where((i) => i.localDate == w.localDate).toList();
 
   /// The tariff day being shown, or empty when nothing was published.
   String get localDate => intervals.isEmpty ? '' : intervals.first.localDate;
@@ -67,20 +76,14 @@ final class BestHoursLoaded extends BestHoursState {
     return first != null && intervals.any((i) => i.localDate != first);
   }
 
-  BestHoursLoaded copyWith({
-    Appliance? appliance,
-    List<PriceWindow>? windows,
-    PriceWindow? dearest,
-    List<PowerbillEntity>? intervals,
-  }) => BestHoursLoaded(
-    appliance: appliance ?? this.appliance,
-    windows: windows ?? this.windows,
-    dearest: dearest ?? this.dearest,
-    intervals: intervals ?? this.intervals,
-  );
-
   @override
-  List<Object?> get props => [appliance, windows, dearest, intervals];
+  List<Object?> get props => [
+    appliance,
+    windows,
+    dearest,
+    intervals,
+    wholeDay,
+  ];
 }
 
 final class BestHoursError extends BestHoursState {

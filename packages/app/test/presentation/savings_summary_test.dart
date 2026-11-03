@@ -72,6 +72,8 @@ void main() {
   testWidgets('recording a run totals it, and stores it', (tester) async {
     await pump(tester);
 
+    await tester.ensureVisible(find.text('I ran it'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('I ran it'));
     await tester.pumpAndSettle();
 
@@ -95,6 +97,8 @@ void main() {
   testWidgets('the same window cannot be counted twice', (tester) async {
     await pump(tester);
 
+    await tester.ensureVisible(find.text('I ran it'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('I ran it'));
     await tester.pumpAndSettle();
 

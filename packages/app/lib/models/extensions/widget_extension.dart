@@ -20,10 +20,8 @@ extension WidgetExtension on Widget {
       return Opacity(opacity: _placeholderOpacity, child: this);
     }
     return Shimmer.fromColors(
-      baseColor: context.theme.colorScheme.primary,
-      highlightColor: context.theme.colorScheme.secondary.withValues(
-        alpha: 0.2,
-      ),
+      baseColor: context.theme.colorScheme.surfaceContainerHighest,
+      highlightColor: context.theme.colorScheme.surfaceContainerLow,
       child: this,
     );
   }

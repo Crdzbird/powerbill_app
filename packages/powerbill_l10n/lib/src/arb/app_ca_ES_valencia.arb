@@ -622,5 +622,15 @@
   "updateBody": "Aquesta versió ja no és la més recent. En actualitzar obtindràs les últimes correccions i millores.",
   "updateVersion": "Versió {version}",
   "updateNow": "Actualitzar",
-  "updateLater": "Més tard"
+  "updateLater": "Més tard",
+  "tomorrowAverageLabel": "Demà, de mitjana",
+  "tomorrowPendingValue": "Després de les {time}",
+  "tomorrowPendingDetail": "Quan es publiquin els preus de l'endemà",
+  "tomorrowBelow": "{percent} % més barat que avui",
+  "tomorrowAbove": "{percent} % més car que avui",
+  "tomorrowLevel": "Més o menys com avui",
+  "tomorrowCheapestAt": "Més barat: {period}",
+  "windowCostLabel": "Costa uns",
+  "windowSavingLabel": "Estalvies uns",
+  "windowSavingDetail": "respecte a la franja més cara"
 }

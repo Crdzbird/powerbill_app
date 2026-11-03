@@ -1050,5 +1050,69 @@
   "updateLater": "Later",
   "@updateLater": {
     "description": "Button that dismisses the update offer for this release"
+  },
+  "tomorrowAverageLabel": "Tomorrow, on average",
+  "@tomorrowAverageLabel": {
+    "description": "Label on the dashboard tile showing tomorrow's average price"
+  },
+  "tomorrowPendingValue": "After {time}",
+  "@tomorrowPendingValue": {
+    "description": "Shown on the tomorrow tile before the day-ahead prices are out; time is when they usually are",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "20:15"
+      }
+    }
+  },
+  "tomorrowPendingDetail": "When the day-ahead prices are published",
+  "@tomorrowPendingDetail": {
+    "description": "Explains the pending time on the tomorrow tile"
+  },
+  "tomorrowBelow": "{percent}% below today",
+  "@tomorrowBelow": {
+    "description": "Tomorrow's average is this many percent cheaper than today's",
+    "placeholders": {
+      "percent": {
+        "type": "String",
+        "example": "12"
+      }
+    }
+  },
+  "tomorrowAbove": "{percent}% above today",
+  "@tomorrowAbove": {
+    "description": "Tomorrow's average is this many percent dearer than today's",
+    "placeholders": {
+      "percent": {
+        "type": "String",
+        "example": "8"
+      }
+    }
+  },
+  "tomorrowLevel": "About the same as today",
+  "@tomorrowLevel": {
+    "description": "Tomorrow's average is within a percent or two of today's"
+  },
+  "tomorrowCheapestAt": "Cheapest at {period}",
+  "@tomorrowCheapestAt": {
+    "description": "Tomorrow's cheapest interval, when no comparison with today can be made",
+    "placeholders": {
+      "period": {
+        "type": "String",
+        "example": "14-15h"
+      }
+    }
+  },
+  "windowCostLabel": "Costs about",
+  "@windowCostLabel": {
+    "description": "Label over what running the appliance in the recommended slot costs"
+  },
+  "windowSavingLabel": "Saves about",
+  "@windowSavingLabel": {
+    "description": "Label over what the recommended slot saves"
+  },
+  "windowSavingDetail": "against the priciest slot",
+  "@windowSavingDetail": {
+    "description": "What the saving is measured against"
   }
 }

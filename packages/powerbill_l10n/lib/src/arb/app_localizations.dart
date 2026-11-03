@@ -2041,6 +2041,66 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Later'**
   String get updateLater;
+
+  /// Label on the dashboard tile showing tomorrow's average price
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Tomorrow, on average'**
+  String get tomorrowAverageLabel;
+
+  /// Shown on the tomorrow tile before the day-ahead prices are out; time is when they usually are
+  ///
+  /// In en_EN, this message translates to:
+  /// **'After {time}'**
+  String tomorrowPendingValue(String time);
+
+  /// Explains the pending time on the tomorrow tile
+  ///
+  /// In en_EN, this message translates to:
+  /// **'When the day-ahead prices are published'**
+  String get tomorrowPendingDetail;
+
+  /// Tomorrow's average is this many percent cheaper than today's
+  ///
+  /// In en_EN, this message translates to:
+  /// **'{percent}% below today'**
+  String tomorrowBelow(String percent);
+
+  /// Tomorrow's average is this many percent dearer than today's
+  ///
+  /// In en_EN, this message translates to:
+  /// **'{percent}% above today'**
+  String tomorrowAbove(String percent);
+
+  /// Tomorrow's average is within a percent or two of today's
+  ///
+  /// In en_EN, this message translates to:
+  /// **'About the same as today'**
+  String get tomorrowLevel;
+
+  /// Tomorrow's cheapest interval, when no comparison with today can be made
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Cheapest at {period}'**
+  String tomorrowCheapestAt(String period);
+
+  /// Label over what running the appliance in the recommended slot costs
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Costs about'**
+  String get windowCostLabel;
+
+  /// Label over what the recommended slot saves
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Saves about'**
+  String get windowSavingLabel;
+
+  /// What the saving is measured against
+  ///
+  /// In en_EN, this message translates to:
+  /// **'against the priciest slot'**
+  String get windowSavingDetail;
 }
 
 class _AppLocalizationsDelegate

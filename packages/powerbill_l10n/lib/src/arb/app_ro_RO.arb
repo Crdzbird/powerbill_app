@@ -681,5 +681,15 @@
   "updateBody": "Această versiune nu mai este cea mai recentă. Actualizarea aduce ultimele corecturi și îmbunătățiri.",
   "updateVersion": "Versiunea {version}",
   "updateNow": "Actualizează",
-  "updateLater": "Mai târziu"
+  "updateLater": "Mai târziu",
+  "tomorrowAverageLabel": "Mâine, în medie",
+  "tomorrowPendingValue": "După ora {time}",
+  "tomorrowPendingDetail": "Când se publică prețurile pentru a doua zi",
+  "tomorrowBelow": "Cu {percent}% mai ieftin decât azi",
+  "tomorrowAbove": "Cu {percent}% mai scump decât azi",
+  "tomorrowLevel": "Cam la fel ca azi",
+  "tomorrowCheapestAt": "Cel mai ieftin: {period}",
+  "windowCostLabel": "Costă aproximativ",
+  "windowSavingLabel": "Economisești aproximativ",
+  "windowSavingDetail": "față de intervalul cel mai scump"
 }

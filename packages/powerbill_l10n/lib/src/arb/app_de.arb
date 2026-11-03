@@ -622,5 +622,15 @@
   "updateBody": "Diese Version ist nicht mehr die neueste. Mit dem Update erhältst du die aktuellen Korrekturen und Verbesserungen.",
   "updateVersion": "Version {version}",
   "updateNow": "Aktualisieren",
-  "updateLater": "Später"
+  "updateLater": "Später",
+  "tomorrowAverageLabel": "Morgen im Schnitt",
+  "tomorrowPendingValue": "Ab {time}",
+  "tomorrowPendingDetail": "Sobald die Preise für morgen veröffentlicht sind",
+  "tomorrowBelow": "{percent} % günstiger als heute",
+  "tomorrowAbove": "{percent} % teurer als heute",
+  "tomorrowLevel": "Etwa wie heute",
+  "tomorrowCheapestAt": "Am günstigsten: {period}",
+  "windowCostLabel": "Kostet etwa",
+  "windowSavingLabel": "Spart etwa",
+  "windowSavingDetail": "gegenüber dem teuersten Zeitraum"
 }

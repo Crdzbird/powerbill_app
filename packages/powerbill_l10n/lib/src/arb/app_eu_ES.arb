@@ -622,5 +622,15 @@
   "updateBody": "Bertsio hau ez da jada berriena. Eguneratzean azken konponketak eta hobekuntzak lortuko dituzu.",
   "updateVersion": "{version} bertsioa",
   "updateNow": "Eguneratu",
-  "updateLater": "Geroago"
+  "updateLater": "Geroago",
+  "tomorrowAverageLabel": "Bihar, batez beste",
+  "tomorrowPendingValue": "{time} ondoren",
+  "tomorrowPendingDetail": "Hurrengo eguneko prezioak argitaratzean",
+  "tomorrowBelow": "Gaur baino % {percent} merkeago",
+  "tomorrowAbove": "Gaur baino % {percent} garestiago",
+  "tomorrowLevel": "Gaur bezalatsu",
+  "tomorrowCheapestAt": "Merkeena: {period}",
+  "windowCostLabel": "Gutxi gorabeherako kostua",
+  "windowSavingLabel": "Gutxi gorabeherako aurrezpena",
+  "windowSavingDetail": "franja garestienaren aldean"
 }

@@ -622,5 +622,15 @@
   "updateBody": "This build is no longer the newest one. Updating brings the latest fixes and corrections.",
   "updateVersion": "Version {version}",
   "updateNow": "Update",
-  "updateLater": "Later"
+  "updateLater": "Later",
+  "tomorrowAverageLabel": "Tomorrow, on average",
+  "tomorrowPendingValue": "After {time}",
+  "tomorrowPendingDetail": "When the day-ahead prices are published",
+  "tomorrowBelow": "{percent}% below today",
+  "tomorrowAbove": "{percent}% above today",
+  "tomorrowLevel": "About the same as today",
+  "tomorrowCheapestAt": "Cheapest at {period}",
+  "windowCostLabel": "Costs about",
+  "windowSavingLabel": "Saves about",
+  "windowSavingDetail": "against the priciest slot"
 }

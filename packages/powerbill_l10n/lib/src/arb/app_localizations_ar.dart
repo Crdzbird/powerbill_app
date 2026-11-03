@@ -1125,6 +1125,44 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get updateLater => 'لاحقًا';
+
+  @override
+  String get tomorrowAverageLabel => 'غدًا، في المتوسط';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'بعد $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail => 'عند نشر أسعار اليوم التالي';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return 'أرخص من اليوم بنسبة $percent٪';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return 'أغلى من اليوم بنسبة $percent٪';
+  }
+
+  @override
+  String get tomorrowLevel => 'مثل اليوم تقريبًا';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'الأرخص: $period';
+  }
+
+  @override
+  String get windowCostLabel => 'التكلفة تقريبًا';
+
+  @override
+  String get windowSavingLabel => 'توفير تقريبًا';
+
+  @override
+  String get windowSavingDetail => 'مقارنة بأغلى فترة';
 }
 
 /// The translations for Arabic, as used in Saudi Arabia (`ar_SA`).
@@ -2248,4 +2286,42 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
 
   @override
   String get updateLater => 'لاحقًا';
+
+  @override
+  String get tomorrowAverageLabel => 'غدًا، في المتوسط';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'بعد $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail => 'عند نشر أسعار اليوم التالي';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return 'أرخص من اليوم بنسبة $percent٪';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return 'أغلى من اليوم بنسبة $percent٪';
+  }
+
+  @override
+  String get tomorrowLevel => 'مثل اليوم تقريبًا';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'الأرخص: $period';
+  }
+
+  @override
+  String get windowCostLabel => 'التكلفة تقريبًا';
+
+  @override
+  String get windowSavingLabel => 'توفير تقريبًا';
+
+  @override
+  String get windowSavingDetail => 'مقارنة بأغلى فترة';
 }

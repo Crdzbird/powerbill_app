@@ -1126,6 +1126,44 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get updateLater => 'Geroago';
+
+  @override
+  String get tomorrowAverageLabel => 'Bihar, batez beste';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return '$time ondoren';
+  }
+
+  @override
+  String get tomorrowPendingDetail => 'Hurrengo eguneko prezioak argitaratzean';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return 'Gaur baino % $percent merkeago';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return 'Gaur baino % $percent garestiago';
+  }
+
+  @override
+  String get tomorrowLevel => 'Gaur bezalatsu';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Merkeena: $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Gutxi gorabeherako kostua';
+
+  @override
+  String get windowSavingLabel => 'Gutxi gorabeherako aurrezpena';
+
+  @override
+  String get windowSavingDetail => 'franja garestienaren aldean';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -2250,4 +2288,42 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get updateLater => 'Geroago';
+
+  @override
+  String get tomorrowAverageLabel => 'Bihar, batez beste';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return '$time ondoren';
+  }
+
+  @override
+  String get tomorrowPendingDetail => 'Hurrengo eguneko prezioak argitaratzean';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return 'Gaur baino % $percent merkeago';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return 'Gaur baino % $percent garestiago';
+  }
+
+  @override
+  String get tomorrowLevel => 'Gaur bezalatsu';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Merkeena: $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Gutxi gorabeherako kostua';
+
+  @override
+  String get windowSavingLabel => 'Gutxi gorabeherako aurrezpena';
+
+  @override
+  String get windowSavingDetail => 'franja garestienaren aldean';
 }

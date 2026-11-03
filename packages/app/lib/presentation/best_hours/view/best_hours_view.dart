@@ -14,11 +14,9 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 /// extends behind the frosted bar, or it stops at the pane and the glass
 /// frosts a blank strip.
 ///
-/// The picker sits above the split because it is for the whole screen: in
-/// the left column a tablet showed fewer chips than a phone. Below it, what
-/// to run on the left, the runners-up and last week's savings on the right,
-/// savings last because last week matters less than today. On one column the
-/// alternatives fall below the fold, a poor place for "what else".
+/// The picker sits above the split because it is for the whole screen. Below
+/// it, what to run on the left, the runners-up and last week's savings on the
+/// right, savings last because last week matters less than today.
 final class BestHoursView extends StatelessWidget {
   const BestHoursView({super.key});
 
@@ -77,6 +75,7 @@ class _LoadedBody extends StatelessWidget {
                 else
                   BestWindowCard(
                     window: best,
+                    day: state.dayOf(best),
                     appliance: state.appliance,
                     saving: state.saving,
                     showTomorrowBadge:
@@ -99,6 +98,7 @@ class _LoadedBody extends StatelessWidget {
                     AlternativeTile(
                       window: window,
                       appliance: state.appliance,
+                      day: state.dayOf(window),
                     ),
                 ],
                 SavingsSummary(today: state.localDate),

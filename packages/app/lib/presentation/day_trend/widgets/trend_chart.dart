@@ -5,6 +5,7 @@ import 'package:app/presentation/day_trend/widgets/trend_chart_axes.dart';
 import 'package:app/presentation/day_trend/widgets/trend_chart_chrome.dart';
 import 'package:app/presentation/day_trend/widgets/trend_now_marker.dart';
 import 'package:app/presentation/day_trend/widgets/trend_series.dart';
+import 'package:app/presentation/day_trend/widgets/trend_y_range.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:local_powerbill/local_powerbill.dart';
 import 'package:material_ui/material_ui.dart';
@@ -31,6 +32,7 @@ final class TrendChart extends StatelessWidget {
     this._width,
     this._height,
     this._shimmer = false,
+    this._window,
   });
 
   factory TrendChart.shimmer({double? width, double? height}) =>
@@ -45,32 +47,16 @@ final class TrendChart extends StatelessWidget {
   final double? _height;
   final bool _shimmer;
 
+  /// A span of the day to light up, in fractional hours, for a screen that is
+  /// recommending it.
+  final ({double from, double to})? _window;
+
   /// How far the axis labels follow the reader's text size.
   static const double _maxAxisScale = 1.5;
 
-  /// The chart's y-range, in `double` because fl_chart plots in one, and
-  /// converted from the exact `Decimal` prices at this last step only: these
-  /// are pixel bounds, not stored values.
-  ///
-  /// Nothing clamps at zero: the wholesale series goes below zero when
-  /// Spanish solar output is high, and a floor would hide every negative
-  /// hour. A flat day gives `minY == maxY`, a degenerate strip, so that range
-  /// is padded too, and there is headroom either way.
-  ({double min, double max}) get _yRange {
-    final low = _powerbills.lowestAmount?.toDouble();
-    final high = _powerbills.highestAmount?.toDouble();
-    if (low == null || high == null) return (min: 0, max: 1);
-    if (low == high) {
-      final pad = low == 0 ? 0.01 : low.abs() * 0.1;
-      return (min: low - pad, max: high + pad);
-    }
-    final headroom = (high - low) * 0.08;
-    return (min: low - headroom, max: high + headroom);
-  }
-
   @override
   Widget build(BuildContext context) {
-    final yRange = _yRange;
+    final yRange = trendYRange(_powerbills);
     final width = _width ?? context.width;
     final spots = _powerbills.sortByStart().toFlSpots();
 
@@ -99,7 +85,7 @@ final class TrendChart extends StatelessWidget {
                     horizontalInterval(yRange.min, yRange.max),
                   ),
                   lineTouchData: trendTouch(context),
-                  extraLinesData: nowMarker(context, _current),
+                  extraLinesData: nowMarker(context, _current, yRange),
                   lineBarsData: [
                     priceSeries(
                       context,
@@ -108,6 +94,7 @@ final class TrendChart extends StatelessWidget {
                       maxY: yRange.max,
                       shape: dayShapeOf(_powerbills),
                       now: nowSpot(_current),
+                      window: _window,
                     ),
                   ],
                   titlesData: FlTitlesData(

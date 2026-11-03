@@ -1125,6 +1125,45 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get updateLater => 'Plus tard';
+
+  @override
+  String get tomorrowAverageLabel => 'Demain, en moyenne';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'Après $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail =>
+      'Dès la publication des prix du lendemain';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return '$percent % moins cher qu\'aujourd\'hui';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return '$percent % plus cher qu\'aujourd\'hui';
+  }
+
+  @override
+  String get tomorrowLevel => 'À peu près comme aujourd\'hui';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Le moins cher : $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Coûte environ';
+
+  @override
+  String get windowSavingLabel => 'Économise environ';
+
+  @override
+  String get windowSavingDetail => 'par rapport au créneau le plus cher';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -2248,4 +2287,43 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get updateLater => 'Plus tard';
+
+  @override
+  String get tomorrowAverageLabel => 'Demain, en moyenne';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'Après $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail =>
+      'Dès la publication des prix du lendemain';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return '$percent % moins cher qu\'aujourd\'hui';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return '$percent % plus cher qu\'aujourd\'hui';
+  }
+
+  @override
+  String get tomorrowLevel => 'À peu près comme aujourd\'hui';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Le moins cher : $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Coûte environ';
+
+  @override
+  String get windowSavingLabel => 'Économise environ';
+
+  @override
+  String get windowSavingDetail => 'par rapport au créneau le plus cher';
 }

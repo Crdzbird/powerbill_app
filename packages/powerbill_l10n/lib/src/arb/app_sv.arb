@@ -681,5 +681,15 @@
   "updateBody": "Den här versionen är inte längre den senaste. Uppdateringen ger de senaste rättningarna och förbättringarna.",
   "updateVersion": "Version {version}",
   "updateNow": "Uppdatera",
-  "updateLater": "Senare"
+  "updateLater": "Senare",
+  "tomorrowAverageLabel": "I morgon, i snitt",
+  "tomorrowPendingValue": "Efter {time}",
+  "tomorrowPendingDetail": "När morgondagens priser publiceras",
+  "tomorrowBelow": "{percent} % billigare än i dag",
+  "tomorrowAbove": "{percent} % dyrare än i dag",
+  "tomorrowLevel": "Ungefär som i dag",
+  "tomorrowCheapestAt": "Billigast: {period}",
+  "windowCostLabel": "Kostar ungefär",
+  "windowSavingLabel": "Sparar ungefär",
+  "windowSavingDetail": "jämfört med den dyraste perioden"
 }

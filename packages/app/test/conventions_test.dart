@@ -67,7 +67,8 @@ import 'package:flutter_test/flutter_test.dart';
 /// read.
 ///
 /// `trend_chart.dart` came down from 192 to 125 when the series, the ramp,
-/// the now marker and the chrome moved to files of their own. The entry is
+/// the now marker and the chrome moved to files of their own, and to 112
+/// when its y-range followed them. The entry is
 /// tightened to what it measures rather than left where it was, which is the
 /// only way the list ratchets rather than drifts.
 void main() {
@@ -81,13 +82,11 @@ void main() {
     'packages/app/lib/models/extensions/build_context_extension.dart': 215,
     'packages/app/lib/presentation/app/screen/app_screen.dart': 131,
     'packages/app/lib/presentation/best_hours/view/best_hours_view.dart': 148,
-    'packages/app/lib/presentation/best_hours/widgets/best_window_card.dart':
-        144,
     'packages/app/lib/presentation/compare/cubit/compare_state.dart': 103,
     'packages/app/lib/presentation/compare/view/compare_view.dart': 131,
     'packages/app/lib/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart':
         176,
-    'packages/app/lib/presentation/day_trend/widgets/trend_chart.dart': 125,
+    'packages/app/lib/presentation/day_trend/widgets/trend_chart.dart': 112,
     'packages/app/lib/presentation/history/cubit/history_state.dart': 115,
     'packages/app/lib/presentation/history/view/history_view.dart': 161,
     'packages/app/lib/presentation/history/widgets/month_grid.dart': 208,

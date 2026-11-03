@@ -1122,6 +1122,44 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get updateLater => 'Пізніше';
+
+  @override
+  String get tomorrowAverageLabel => 'Завтра в середньому';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'Після $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail => 'Коли опублікують ціни на завтра';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return 'На $percent% дешевше, ніж сьогодні';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return 'На $percent% дорожче, ніж сьогодні';
+  }
+
+  @override
+  String get tomorrowLevel => 'Приблизно як сьогодні';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Найдешевше: $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Коштуватиме приблизно';
+
+  @override
+  String get windowSavingLabel => 'Заощадите приблизно';
+
+  @override
+  String get windowSavingDetail => 'порівняно з найдорожчим часом';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -2242,4 +2280,42 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get updateLater => 'Пізніше';
+
+  @override
+  String get tomorrowAverageLabel => 'Завтра в середньому';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'Після $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail => 'Коли опублікують ціни на завтра';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return 'На $percent% дешевше, ніж сьогодні';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return 'На $percent% дорожче, ніж сьогодні';
+  }
+
+  @override
+  String get tomorrowLevel => 'Приблизно як сьогодні';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Найдешевше: $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Коштуватиме приблизно';
+
+  @override
+  String get windowSavingLabel => 'Заощадите приблизно';
+
+  @override
+  String get windowSavingDetail => 'порівняно з найдорожчим часом';
 }

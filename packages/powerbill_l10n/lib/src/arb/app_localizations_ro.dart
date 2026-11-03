@@ -1126,6 +1126,45 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get updateLater => 'Mai târziu';
+
+  @override
+  String get tomorrowAverageLabel => 'Mâine, în medie';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'După ora $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail =>
+      'Când se publică prețurile pentru a doua zi';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return 'Cu $percent% mai ieftin decât azi';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return 'Cu $percent% mai scump decât azi';
+  }
+
+  @override
+  String get tomorrowLevel => 'Cam la fel ca azi';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Cel mai ieftin: $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Costă aproximativ';
+
+  @override
+  String get windowSavingLabel => 'Economisești aproximativ';
+
+  @override
+  String get windowSavingDetail => 'față de intervalul cel mai scump';
 }
 
 /// The translations for Romanian Moldavian Moldovan, as used in Romania (`ro_RO`).
@@ -2250,4 +2289,43 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String get updateLater => 'Mai târziu';
+
+  @override
+  String get tomorrowAverageLabel => 'Mâine, în medie';
+
+  @override
+  String tomorrowPendingValue(String time) {
+    return 'După ora $time';
+  }
+
+  @override
+  String get tomorrowPendingDetail =>
+      'Când se publică prețurile pentru a doua zi';
+
+  @override
+  String tomorrowBelow(String percent) {
+    return 'Cu $percent% mai ieftin decât azi';
+  }
+
+  @override
+  String tomorrowAbove(String percent) {
+    return 'Cu $percent% mai scump decât azi';
+  }
+
+  @override
+  String get tomorrowLevel => 'Cam la fel ca azi';
+
+  @override
+  String tomorrowCheapestAt(String period) {
+    return 'Cel mai ieftin: $period';
+  }
+
+  @override
+  String get windowCostLabel => 'Costă aproximativ';
+
+  @override
+  String get windowSavingLabel => 'Economisești aproximativ';
+
+  @override
+  String get windowSavingDetail => 'față de intervalul cel mai scump';
 }

@@ -1,4 +1,4 @@
-import 'package:app/presentation/dashboard/widget_builder/cheapest_today_builder.dart';
+import 'package:app/presentation/dashboard/widget_builder/day_tiles.dart';
 import 'package:app/presentation/dashboard/widget_builder/price_hero_builder.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
@@ -28,7 +28,7 @@ final class TabletPriceColumn extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
       spacing: gap,
-      children: const [PriceHeroBuilder(), CheapestTodayBuilder()],
+      children: const [PriceHeroBuilder(), DayTiles()],
     ),
   );
 }

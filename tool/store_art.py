@@ -355,7 +355,7 @@ PAGES = [
     ("08-alerts.png", "ALERTS", "Told when it is worth doing",
      "Six alerts, each worked out on the phone from that day's own prices."),
     ("09-features.png", "ALL OF IT", "Everything it does",
-     "No accounts, no sign-up. Thirteen languages, and built to be read by everyone."),
+     "No accounts, no sign-up. Seventeen languages, and built to be read by everyone."),
 ]
 
 
@@ -390,7 +390,7 @@ IPAD_PAGES = [
     ("06-settings.png", "SETTINGS", "Everything in reach",
      "Two columns on a tablet, so nothing worth changing is below the fold."),
     ("07-features.png", "ALL OF IT", "Everything it does",
-     "No accounts, no sign-up. Thirteen languages, and built to be read by everyone."),
+     "No accounts, no sign-up. Seventeen languages, and built to be read by everyone."),
 ]
 
 

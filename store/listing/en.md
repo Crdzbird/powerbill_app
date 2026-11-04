@@ -57,7 +57,7 @@ BUILT TO BE READ
 
 • Colour-vision modes for eight kinds of colour blindness, and a price band is never signalled by colour alone.
 • Eight typefaces, light and dark, and larger text sizes throughout.
-• Thirteen languages: Spanish, English, Catalan, Basque, German, French, Italian, Polish, Romanian, Russian, Swedish, Ukrainian and Arabic, which reads right to left, properly.
+• Seventeen languages: Spanish, English, Catalan, Basque, Galician, Portuguese, German, French, Italian, Dutch, Polish, Romanian, Russian, Swedish, Ukrainian, Chinese and Arabic, which reads right to left, properly.
 • An optional haptic cue that taps out today's price band in Morse, so you can check on the way out of the door without looking at anything.
 • On iPhone, an optional Liquid Glass appearance.
 

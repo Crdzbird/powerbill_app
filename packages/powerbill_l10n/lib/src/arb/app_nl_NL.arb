@@ -1,0 +1,695 @@
+{
+  "@@locale": "nl_NL",
+  "powerbill": "PowerBill",
+  "today": "{today}",
+  "@today": {
+    "description": "Current day",
+    "placeholders": {
+      "today": {
+        "type": "DateTime",
+        "format": "d/MM/yyyy",
+        "example": "11/10/2021",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "dayWithTime": "{today}",
+  "@dayWithTime": {
+    "description": "Current day",
+    "placeholders": {
+      "today": {
+        "type": "DateTime",
+        "format": "h:mm:ss a",
+        "example": "11/10/2021",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "costWithTax": "{cost} {currency} (incl. btw)",
+  "@costWithTax": {
+    "description": "Cost of the item including tax",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "description": "The cost of the item in USD"
+      },
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "costWithTaxExempt": "{cost} {currency} (excl. btw)",
+  "@costWithTaxExempt": {
+    "description": "Cost of the item excluding tax",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "description": "The cost of the item in USD"
+      },
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "from": "van {from} tot {to}",
+  "@from": {
+    "description": "Time range",
+    "placeholders": {
+      "from": {
+        "type": "DateTime",
+        "format": "h:mm a",
+        "isCustomDateFormat": "true"
+      },
+      "to": {
+        "type": "DateTime",
+        "format": "h:mm a",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "zero": "0.0000 {currency}",
+  "@zero": {
+    "description": "Zero value with currency",
+    "placeholders": {
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "settings": "Instellingen",
+  "openSourceLicenses": "Opensourcelicenties",
+  "appNameAndVersion": "PowerBill v{version}",
+  "@appNameAndVersion": {
+    "description": "App name and version",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "description": "App version"
+      }
+    }
+  },
+  "authors": "© 2025 PowerBill. Alle rechten voorbehouden.",
+  "detailBrief": "PowerBill is een krachtig hulpmiddel om je energieverbruik te beheren en te analyseren. Het geeft gedetailleerd inzicht in je verbruikspatronen, zodat je weloverwogen keuzes kunt maken.",
+  "language": "Taal",
+  "@language": {
+    "description": "The language message"
+  },
+  "ukrainian": "Oekraïne",
+  "polish": "Polen",
+  "unitedKingdom": "Verenigd Koninkrijk",
+  "valencian": "Valenciaans",
+  "catalan": "Catalaans",
+  "asturian": "Asturisch",
+  "basque": "Baskisch",
+  "galician": "Galicisch",
+  "usa": "VS",
+  "italy": "Italië",
+  "spain": "Spanje",
+  "germany": "Duitsland",
+  "france": "Frankrijk",
+  "portugal": "Portugal",
+  "russia": "Rusland",
+  "japan": "Japan",
+  "china": "China",
+  "korea": "Korea",
+  "india": "India",
+  "brazil": "Brazilië",
+  "mexico": "Mexico",
+  "argentina": "Argentinië",
+  "chile": "Chili",
+  "colombia": "Colombia",
+  "peru": "Peru",
+  "venezuela": "Venezuela",
+  "ecuador": "Ecuador",
+  "bolivia": "Bolivia",
+  "paraguay": "Paraguay",
+  "uruguay": "Uruguay",
+  "costaRica": "Costa Rica",
+  "panama": "Panama",
+  "nicaragua": "Nicaragua",
+  "honduras": "Honduras",
+  "elSalvador": "El Salvador",
+  "guatemala": "Guatemala",
+  "belize": "Belize",
+  "cuba": "Cuba",
+  "dominicanRepublic": "Dom. Rep.",
+  "puertoRico": "P. Rico",
+  "haiti": "Haïti",
+  "jamaica": "Jamaica",
+  "bahamas": "Bahama's",
+  "barbados": "Barbados",
+  "trinidadAndTobago": "Tr. & Tob.",
+  "guyana": "Guyana",
+  "suriname": "Suriname",
+  "sweden": "Zweden",
+  "norway": "Noorwegen",
+  "denmark": "Denemarken",
+  "finland": "Finland",
+  "iceland": "IJsland",
+  "turkey": "Turkije",
+  "belgium": "België",
+  "switzerland": "Zwitserland",
+  "poland": "Polen",
+  "canada": "Canada",
+  "thailand": "Thailand",
+  "vietnam": "Vietnam",
+  "southKorea": "Zuid-Korea",
+  "taiwan": "Taiwan",
+  "indonesia": "Indonesië",
+  "netherlands": "Nederland",
+  "changeLanguage": "Taal wijzigen",
+  "selectLanguage": "Kies een taal",
+  "theme": "Thema",
+  "changeTheme": "Thema wijzigen",
+  "selectTheme": "Kies een thema",
+  "font": "Lettertype",
+  "changeFont": "Lettertype wijzigen",
+  "selectFont": "Kies een lettertype",
+  "colorBlindness": "Kleurenzien",
+  "selectColorBlindness": "Kies een modus voor kleurenblindheid",
+  "changeColorBlindness": "Modus voor kleurenblindheid wijzigen",
+  "color": "Kleur",
+  "changeColor": "Kleur wijzigen",
+  "selectColor": "Kies een kleur",
+  "none": "Geen",
+  "protanopia": "Protanopie",
+  "deuteranopia": "Deuteranopie",
+  "tritanopia": "Tritanopie",
+  "achromatopsia": "Achromatopsie",
+  "achromatomaly": "Achromatomalie",
+  "tritanomaly": "Tritanomalie",
+  "deuteranomaly": "Deuteranomalie",
+  "protanomaly": "Protanomalie",
+  "kansas": "Kansas",
+  "polar": "Polar",
+  "segoeUI": "Segoe UI",
+  "roboto": "Roboto",
+  "notificationsUnavailable": "De meldingsinstellingen waren niet bereikbaar. Het wordt opnieuw geprobeerd wanneer je dit scherm weer opent.",
+  "peakTime": "Piekuur",
+  "detailPeakTime": "De kosten liggen boven het gemiddelde.",
+  "gdpr": "AVG",
+  "dataCollection": "Gegevensverzameling en -gebruik",
+  "accept": "Accepteren",
+  "decline": "Weigeren",
+  "update": "Bijwerken",
+  "chartTime": "{time}",
+  "@chartTime": {
+    "description": "Time in chart",
+    "placeholders": {
+      "time": {
+        "type": "DateTime",
+        "format": "H:mm",
+        "example": "18:00",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "dayPrices": "De prijzen van vandaag",
+  "chronologicalPrice": "Prijs in de tijd",
+  "history": "Geschiedenis",
+  "historySubtitle": "Blader door eerdere dagen. Tik op een dag voor het volledige overzicht.",
+  "monthAverage": "Maandgemiddelde",
+  "cheapestDay": "Goedkoopste dag",
+  "dearestDay": "Duurste dag",
+  "noHistoryForMonth": "Geen prijzen gepubliceerd voor deze maand.",
+  "previousMonth": "Vorige maand",
+  "nextMonth": "Volgende maand",
+  "todayBadge": "Vandaag",
+  "cheaperLegend": "Goedkoper",
+  "dearerLegend": "Duurder",
+  "bestHours": "Beste uren",
+  "bestHoursSubtitle": "Het goedkoopste moment om hem aan te zetten",
+  "compareSources": "Vergelijken",
+  "compareSourcesSubtitle": "Gereguleerd tarief tegenover groothandelsmarkt",
+  "washingMachine": "Wasmachine",
+  "dishwasher": "Vaatwasser",
+  "tumbleDryer": "Droger",
+  "waterHeater": "Boiler",
+  "electricCar": "Elektrische auto",
+  "recommendedSlot": "Start om {start}",
+  "@recommendedSlot": {
+    "description": "Recommended window start",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      }
+    }
+  },
+  "slotRange": "{start} tot {end}",
+  "@slotRange": {
+    "description": "Window range",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "durationHours": "{hours} u",
+  "@durationHours": {
+    "description": "Window length in hours",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "estimatedCost": "Ongeveer {cost} EUR",
+  "@estimatedCost": {
+    "description": "Estimated run cost",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "assumesPower": "Schatting, uitgaande van ongeveer {watts} W",
+  "@assumesPower": {
+    "description": "Power assumption behind the estimate",
+    "placeholders": {
+      "watts": {
+        "type": "String"
+      }
+    }
+  },
+  "savingVersusWorst": "Bespaart ongeveer {amount} EUR ten opzichte van het duurste blok",
+  "@savingVersusWorst": {
+    "description": "Saving against the worst window",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "otherGoodSlots": "Andere goede momenten",
+  "tomorrowBadge": "Morgen",
+  "paidToUse": "De prijs wordt negatief in dit blok",
+  "noWindowAvailable": "Er zijn vandaag niet genoeg gepubliceerde uren meer hiervoor. Probeer een kortere belasting, of kijk opnieuw zodra de prijzen van morgen er zijn.",
+  "noPricesYet": "Nog geen prijzen opgeslagen. Maak opnieuw verbinding en vernieuw.",
+  "averagePriceLabel": "Gemiddeld",
+  "cheapestLabel": "Goedkoopst",
+  "dearestLabel": "Duurst",
+  "intervalsPublished": "{count} intervallen",
+  "@intervalsPublished": {
+    "description": "How many intervals a source published",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "regulatedTariff": "Gereguleerd",
+  "wholesaleMarket": "Groothandel",
+  "defaultSourceBadge": "Standaard",
+  "noDataPublished": "Niets gepubliceerd voor deze dag",
+  "compareExplainer": "Het gereguleerde tarief (PVPC) is wat de meeste huishoudens betalen. De groothandelsmarkt is wat producenten krijgen. Die schommelt meer en kan onder nul zakken als er veel zonnestroom is.",
+  "retry": "Opnieuw proberen",
+  "badRequest": "Dat verzoek was niet geldig.",
+  "somethingWentWrong": "De prijsdienst was niet bereikbaar.",
+  "cost": "{cost}",
+  "@cost": {
+    "description": "Decimal value",
+    "placeholders": {
+      "cost": {
+        "type": "double",
+        "format": "currency",
+        "optionalParameters": {
+          "decimalDigits": 2,
+          "name": "EUR",
+          "symbol": "€",
+          "customPattern": "¤#0.00"
+        }
+      }
+    }
+  },
+  "light": "Licht",
+  "dark": "Donker",
+  "system": "Systeem",
+  "liquidGlass": "Liquid Glass",
+  "descriptionLiquidGlass": "Maakt de balken en panelen mat, zodat je ziet wat erachter zit. Valt terug op effen bij Verminder transparantie of Verhoog contrast.",
+  "bandCheap": "Laag",
+  "bandAverage": "Gemiddeld",
+  "bandAbove": "Hoog",
+  "bandTop": "Piek",
+  "widgetNoData": "Nog geen prijzen",
+  "sectionAppearance": "Weergave",
+  "sectionNotifications": "Meldingen",
+  "sectionPrivacy": "Privacy",
+  "sectionAbout": "Over",
+  "nowLabel": "Nu",
+  "privacyPolicy": "Privacybeleid",
+  "privacyPolicyUnavailable": "Het privacybeleid kon niet worden geladen. Controleer je verbinding en probeer het opnieuw.",
+  "analyticsTitle": "PowerBill helpen verbeteren?",
+  "analyticsNoAccounts": "PowerBill heeft geen accounts. We verzamelen nooit je naam, e-mailadres of locatie.",
+  "analyticsWhat": "Als je het toestaat, tellen we welke schermen worden geopend en hoe vaak, gekoppeld aan een willekeurige ID voor deze installatie, nooit aan jou.",
+  "analyticsWhy": "Zo weten we welke delen van de app het verbeteren waard zijn. Niets wat je hier doet wordt gedeeld of verkocht, en je kunt je keuze altijd wijzigen in Instellingen.",
+  "analyticsAllow": "Toestaan",
+  "analyticsDecline": "Nee, bedankt",
+  "termsOfService": "Servicevoorwaarden",
+  "addWidget": "Widget op beginscherm",
+  "addWidgetAction": "Toevoegen",
+  "addWidgetIosSteps": "iOS laat een app niet zelf een widget toevoegen. Houd het beginscherm ingedrukt, tik op Wijzig, dan op Voeg widget toe, en kies PowerBill.",
+  "gotIt": "Begrepen",
+  "sectionSupport": "Ondersteuning",
+  "@sectionSupport": {
+    "description": "Heading for the help-and-feedback group in Settings"
+  },
+  "rateApp": "Beoordeel PowerBill",
+  "@rateApp": {
+    "description": "Opens the store review prompt"
+  },
+  "reportProblem": "Een probleem melden",
+  "@reportProblem": {
+    "description": "Opens an email to the developer"
+  },
+  "reportEmailSubject": "PowerBill: probleemmelding",
+  "@reportEmailSubject": {
+    "description": "Subject line of the report email"
+  },
+  "reportEmailBody": "Beschrijf wat er gebeurde, en wat je in plaats daarvan verwachtte.\n\n---\nDe regels hieronder helpen de versie te herkennen. Laat ze alsjeblieft staan.\n",
+  "@reportEmailBody": {
+    "description": "Body the report email is prefilled with, above the diagnostics"
+  },
+  "reportEmailUnavailable": "Er is geen e-mailapp ingesteld op dit apparaat.",
+  "@reportEmailUnavailable": {
+    "description": "Shown when no mail client can be opened"
+  },
+  "discoverTitle": "Wat PowerBill doet",
+  "@discoverTitle": {
+    "description": "Title of the feature tour screen"
+  },
+  "discoverSubtitle": "Alles wat de app kan, op één plek.",
+  "@discoverSubtitle": {
+    "description": "Subtitle of the feature tour screen"
+  },
+  "discoverEntry": "Functies",
+  "@discoverEntry": {
+    "description": "Settings row that opens the feature tour"
+  },
+  "discoverNowDetail": "De prijs van dit moment, en of die voor vandaag goedkoop, gemiddeld of duur is.",
+  "@discoverNowDetail": {
+    "description": "Feature tour: dashboard"
+  },
+  "discoverForecastDetail": "Elk uur van de dag in een grafiek, met de volledige lijst eronder.",
+  "@discoverForecastDetail": {
+    "description": "Feature tour: day trend"
+  },
+  "discoverBestHoursDetail": "Het goedkoopste blok om de wasmachine, vaatwasser of droger te laten draaien, en wat dat bespaart.",
+  "@discoverBestHoursDetail": {
+    "description": "Feature tour: best hours"
+  },
+  "discoverCompareDetail": "Het gereguleerde tarief naast de groothandelsmarkt.",
+  "@discoverCompareDetail": {
+    "description": "Feature tour: compare"
+  },
+  "discoverHistoryDetail": "Eerdere dagen en maanden, zodat je ziet hoe vandaag zich verhoudt.",
+  "@discoverHistoryDetail": {
+    "description": "Feature tour: history"
+  },
+  "discoverNotificationsDetail": "Krijg een melding als het goedkoopste uur begint, als het beste blok voor een lange belasting start, of voordat de prijs flink stijgt.",
+  "@discoverNotificationsDetail": {
+    "description": "Feature tour: notifications"
+  },
+  "discoverWidgetDetail": "De prijs van vandaag op je beginscherm, zonder de app te openen.",
+  "@discoverWidgetDetail": {
+    "description": "Feature tour: home-screen widget"
+  },
+  "discoverColorVisionDetail": "Kleurt de prijsbanden opnieuw voor acht soorten kleurenzien, en laat de betekenis nooit alleen van kleur afhangen.",
+  "@discoverColorVisionDetail": {
+    "description": "Feature tour: colour vision"
+  },
+  "discoverGlassDetail": "Matte balken waar de prijzen doorheen schijnen, op iOS.",
+  "@discoverGlassDetail": {
+    "description": "Feature tour: liquid glass"
+  },
+  "discoverHapticsDetail": "Houd de prijs ingedrukt om de band van vandaag in morse te voelen.",
+  "@discoverHapticsDetail": {
+    "description": "Feature tour: haptic band cue"
+  },
+  "bandHapticHint": "Houd ingedrukt om de band te voelen",
+  "@bandHapticHint": {
+    "description": "Accessibility hint on the dashboard price"
+  },
+  "bandHapticMorse": "{band} is {morse} in morse",
+  "@bandHapticMorse": {
+    "description": "Shown when the device cannot vibrate a custom pattern",
+    "placeholders": {
+      "band": {
+        "type": "String"
+      },
+      "morse": {
+        "type": "String"
+      }
+    }
+  },
+  "bandCheapLetter": "L",
+  "@bandCheapLetter": {
+    "description": "Single letter tapped out for a cheap hour. Use a letter that exists in Morse."
+  },
+  "bandAverageLetter": "G",
+  "@bandAverageLetter": {
+    "description": "Single letter tapped out for an average hour. Use a letter that exists in Morse."
+  },
+  "bandAboveLetter": "H",
+  "@bandAboveLetter": {
+    "description": "Single letter tapped out for an expensive hour. Use a letter that exists in Morse."
+  },
+  "a11yPriceNow": "Huidige prijs {price}, {band} voor vandaag",
+  "@a11yPriceNow": {
+    "description": "Screen-reader label for the dashboard price",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "band": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yBandCheap": "goedkoop",
+  "@a11yBandCheap": {
+    "description": "Price band, spoken"
+  },
+  "a11yBandAverage": "gemiddeld",
+  "@a11yBandAverage": {
+    "description": "Price band, spoken"
+  },
+  "a11yBandAbove": "boven gemiddeld",
+  "@a11yBandAbove": {
+    "description": "Price band, spoken"
+  },
+  "a11yChart": "Grafiek van de prijzen van vandaag per uur. Veeg door de lijst hieronder voor elk uur.",
+  "@a11yChart": {
+    "description": "Screen-reader label for the forecast chart"
+  },
+  "a11yRefresh": "Prijzen van vandaag opnieuw laden",
+  "@a11yRefresh": {
+    "description": "Screen-reader label for the refresh button"
+  },
+  "bandHapticTitle": "Voel de prijs",
+  "@bandHapticTitle": {
+    "description": "Name of the haptic band cue in the feature tour"
+  },
+  "bandTopLetter": "P",
+  "@bandTopLetter": {
+    "description": "Single letter tapped out for the dearest hours. Use a letter that exists in Morse."
+  },
+  "a11yBandTop": "het duurste van de dag",
+  "@a11yBandTop": {
+    "description": "Price band, spoken"
+  },
+  "romania": "Roemenië",
+  "@romania": {
+    "description": "Country name for the Romanian locale"
+  },
+  "saudiArabia": "Saudi-Arabië",
+  "@saudiArabia": {
+    "description": "Country name for the Arabic locale"
+  },
+  "costRenderedWithTax": "{price} (incl. btw)",
+  "@costRenderedWithTax": {
+    "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "costRenderedNoTax": "{price} (excl. btw)",
+  "@costRenderedNoTax": {
+    "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "unitWithTax": "{unit} (incl. btw)",
+  "@unitWithTax": {
+    "description": "The unit every price on the screen is in, stated once with the tax qualifier.",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "unitNoTax": "{unit} (excl. btw)",
+  "@unitNoTax": {
+    "description": "The unit a column of pre-tax prices is in, stated once in the list header.",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yDayRange": "Vandaag loopt van {low} tot {high}",
+  "@a11yDayRange": {
+    "description": "The ends of the day's price scale, for a screen reader.",
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "nowWithPeriod": "Nu, {period}",
+  "@nowWithPeriod": {
+    "description": "The caption above the price: that it is the price now, and the interval it belongs to.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "pricesExcludeTax": "De getoonde prijzen zijn exclusief btw.",
+  "@pricesExcludeTax": {
+    "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
+  },
+  "hapticTitle": "De prijs voelen?",
+  "@hapticTitle": {
+    "description": "Title of the first-run haptic cue sheet"
+  },
+  "hapticWhat": "Houd de prijs op het dashboard ingedrukt en PowerBill tikt het niveau van vandaag in morse: één korte letter, in minder dan een seconde.",
+  "@hapticWhat": {
+    "description": "What the haptic cue does"
+  },
+  "hapticWhy": "Anders zit het niveau in een kleur, een woord en een balk, en die vragen allemaal om je ogen. Dit is hetzelfde gegeven via aanraking, zodat je het onderweg naar de deur kunt checken.",
+  "@hapticWhy": {
+    "description": "Why it helps"
+  },
+  "hapticEnable": "Aanzetten",
+  "@hapticEnable": {
+    "description": "Enables the haptic cue"
+  },
+  "hapticSkip": "Niet nu",
+  "@hapticSkip": {
+    "description": "Leaves it off"
+  },
+  "hapticSetting": "Haptisch prijssignaal",
+  "@hapticSetting": {
+    "description": "Settings row label for the haptic cue"
+  },
+  "alertCheapestHourTitle": "Goedkoopste uur",
+  "alertCheapestHourBody": "Het goedkoopste uur van de dag begint nu.",
+  "alertCheapestWindowTitle": "Goedkoopste blok",
+  "alertCheapestWindowBody": "Het beste blok voor een wasmachine of droger begint nu.",
+  "alertPriceSpikeTitle": "Prijs gaat stijgen",
+  "alertPriceSpikeBody": "De prijs stijgt flink in het komende uur.",
+  "alertBelowThresholdTitle": "Onder jouw prijs",
+  "alertBelowThresholdBody": "De prijs is gedaald tot het bedrag dat je hebt ingesteld.",
+  "alertThresholdDecrease": "Prijs verlagen",
+  "alertThresholdIncrease": "Prijs verhogen",
+  "applianceAdd": "Toevoegen",
+  "applianceNewTitle": "Apparaat toevoegen",
+  "applianceNameLabel": "Naam",
+  "applianceWattsLabel": "Watt",
+  "applianceWattsRange": "{min} tot {max} W",
+  "applianceRunLabel": "Hoe lang het draait",
+  "applianceSave": "Opslaan",
+  "widgetCheapestToday": "Goedkoopst vandaag",
+  "countdownStart": "Volgen op toegangsscherm",
+  "countdownStop": "Stoppen met volgen",
+  "countdownWaiting": "Goedkope uren komen eraan",
+  "countdownRunning": "Nu goedkope uren",
+  "ranIt": "Aangezet",
+  "ranItDone": "Vastgelegd",
+  "thisMonthTitle": "Deze maand",
+  "thisMonthRuns": "{count, plural, one{{count} keer vastgelegd} other{{count} keer vastgelegd}}",
+  "thisMonthCost": "Samen {cost} EUR",
+  "thisMonthSaved": "{saved} EUR minder dan in de duurste uren",
+  "thisMonthBasis": "Ten opzichte van het duurste blok van dezelfde lengte, per dag",
+  "yourTariffTitle": "Jouw tarief",
+  "yourTariffInvite": "Vertel de app wat je betaalt, dan vergelijkt hij het met PVPC.",
+  "yourTariffNotEnough": "Nog niet genoeg dagen opgeslagen om te vergelijken.",
+  "yourTariffAdd": "Mijn tarief toevoegen",
+  "yourTariffEdit": "Bewerken",
+  "yourTariffDearer": "Het jouwe kost {gap} EUR/kWh meer",
+  "yourTariffCheaper": "Het jouwe kost {gap} EUR/kWh minder",
+  "yourTariffLevel": "Ze zijn gelijk",
+  "yourTariffAverages": "Jij {mine}, PVPC {market}, per kWh excl. btw",
+  "yourTariffBasis": "Over {days} dagen, uitgaande van hetzelfde verbruik elk uur",
+  "yourTariffSheetTitle": "Wat je betaalt",
+  "yourTariffBanded": "Drie prijzen per periode",
+  "yourTariffBandedHint": "Voor een 2.0TD-contract",
+  "yourTariffFlat": "Prijs per kWh",
+  "yourTariffPunta": "Piek (punta)",
+  "yourTariffLlano": "Normaal (llano)",
+  "yourTariffValle": "Dal (valle)",
+  "yourTariffBeforeTax": "Excl. btw",
+  "yourTariffForget": "Mijn tarief vergeten",
+  "chargeTitle": "De auto laden",
+  "chargeOpen": "Laadsessie plannen",
+  "chargeSubtitle": "De goedkoopste uren voor je deadline, ook als ze niet aaneengesloten zijn.",
+  "chargeTarget": "Benodigde energie (kWh)",
+  "chargePower": "Laadvermogen (kW)",
+  "chargeReadyBy": "Klaar om",
+  "chargeMinutes": "{minutes} min",
+  "chargeDelivers": "Levert {energy} kWh",
+  "chargeAverage": "Gemiddeld {price} {unit}",
+  "chargeShort": "Dan nog {energy} kWh tekort",
+  "sectionPrices": "Prijzen",
+  "seriesLabel": "PVPC-reeks",
+  "seriesMainland": "Schiereiland, Canarische en Balearen",
+  "seriesMainlandHint": "Eén gepubliceerde prijs voor alle drie",
+  "seriesCeutaHint": "Een eigen gepubliceerde prijs",
+  "generationTitle": "Het net vandaag",
+  "generationRenewable": "{share} hernieuwbaar",
+  "generationCarbon": "{grams} per kWh",
+  "generationDaily": "Voor de hele dag. Uurcijfers worden niet gepubliceerd.",
+  "sharePlan": "Plan delen",
+  "sharePlanBody": "{appliance}: {from} tot {to}, ongeveer {cost} EUR",
+  "alertTomorrowTitle": "De prijzen van morgen zijn er",
+  "alertTomorrowBody": "Goedkoopst morgen: {from} tot {to}",
+  "alertTomorrowSwitch": "Goedkoopste uur van morgen",
+  "alertTomorrowHint": "Gemeld op de avond dat de volgende dag wordt gepubliceerd",
+  "digestTitle": "Jouw week",
+  "digestBody": "{count, plural, one{{count} keer, {cost} EUR.} other{{count} keer, {cost} EUR.}}",
+  "digestStreak": "{days} dagen op rij.",
+  "digestSwitch": "Wekelijks overzicht",
+  "digestHint": "Op zondagavond een blik op wat je hebt aangezet",
+  "updateTitle": "Er is een nieuwe versie",
+  "updateBody": "Deze versie is niet meer de nieuwste. Bijwerken brengt de laatste oplossingen en correcties.",
+  "updateVersion": "Versie {version}",
+  "updateNow": "Bijwerken",
+  "updateLater": "Later",
+  "tomorrowAverageLabel": "Morgen, gemiddeld",
+  "tomorrowPendingValue": "Na {time}",
+  "tomorrowPendingDetail": "Zodra de prijzen voor morgen zijn gepubliceerd",
+  "tomorrowBelow": "{percent}% lager dan vandaag",
+  "tomorrowAbove": "{percent}% hoger dan vandaag",
+  "tomorrowLevel": "Ongeveer gelijk aan vandaag",
+  "tomorrowCheapestAt": "Goedkoopst om {period}",
+  "windowCostLabel": "Kost ongeveer",
+  "windowSavingLabel": "Bespaart ongeveer",
+  "windowSavingDetail": "ten opzichte van het duurste blok"
+}

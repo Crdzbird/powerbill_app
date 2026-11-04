@@ -38,7 +38,7 @@ struct CheapestWindowAttributes: ActivityAttributes {
 
         /// What to say before it opens, and after. Two sentences rather than
         /// one with a placeholder: an extension cannot pluralise or reorder a
-        /// sentence in thirteen languages, and the app can.
+        /// sentence in seventeen languages, and the app can.
         let waiting: String
         let running: String
     }

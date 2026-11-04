@@ -4,6 +4,7 @@ enum LocalizationEnum {
   usa(('en_EN', '🇺🇸')),
   italy(('it_IT', '🇮🇹')),
   brazil(('pt_BR', '🇧🇷')),
+  portugal(('pt_PT', '🇵🇹')),
   spain(('es_ES', '🇪🇸')),
   france(('fr_FR', '🇫🇷')),
   germany(('de_DE', '🇩🇪')),

@@ -1,8 +1,7 @@
 import 'dart:async';
 
 import 'package:app/models/extensions/locale_extension.dart';
-import 'package:app/models/extensions/locale_list_extension.dart';
-import 'package:app/models/extensions/localization_enum_list_extension.dart';
+import 'package:app/models/offered_languages.dart';
 import 'package:app/presentation/settings/cubit/language/language_cubit.dart';
 import 'package:app/presentation/settings/widgets/language/language_listview.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -36,7 +35,10 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
                 stretch: true,
               ),
               LanguageListViewWidget(
-                languages: context.deviceLocales.toLocaleEnumList.noDuplicates,
+                languages: offeredLanguages(
+                  device: context.deviceLocales,
+                  shipped: AppLocalizations.supportedLocales,
+                ),
                 selectedLanguage: context.locale.toLocaleEnum,
                 onLanguageSelected: (value) =>
                     setState(() => curentSelection = value),

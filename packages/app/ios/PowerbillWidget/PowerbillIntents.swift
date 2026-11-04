@@ -10,7 +10,7 @@ import Foundation
 ///
 /// The words come from the payload rather than from here, because an
 /// extension has no access to the app's localisations and this app is read in
-/// thirteen languages.
+/// seventeen languages.
 @available(iOS 16.0, *)
 struct CheapestHourIntent: AppIntent {
     static var title: LocalizedStringResource = "Cheapest hour today"

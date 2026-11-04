@@ -70,7 +70,7 @@ parts that go past that, and where each one is.
    Melilla. Both are offered rather than chosen for you.
 
 9. ACCESSIBILITY. Colour-vision modes for eight kinds of colour blindness,
-   and a price band is never signalled by colour alone. Thirteen languages,
+   and a price band is never signalled by colour alone. Seventeen languages,
    including Arabic right to left. An optional haptic cue tapping out today's
    band in Morse.
 

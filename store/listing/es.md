@@ -58,7 +58,7 @@ HECHA PARA LEERSE
 
 • Modos de visión del color para ocho tipos de daltonismo, y el nivel de precio nunca se indica solo con color.
 • Ocho tipografías, tema claro y oscuro, y texto grande en toda la aplicación.
-• Trece idiomas: español, inglés, catalán, euskera, alemán, francés, italiano, polaco, rumano, ruso, sueco, ucraniano y árabe, que se lee de derecha a izquierda como debe ser.
+• Diecisiete idiomas: español, inglés, catalán, euskera, gallego, portugués, alemán, francés, italiano, neerlandés, polaco, rumano, ruso, sueco, ucraniano, chino y árabe, que se lee de derecha a izquierda como debe ser.
 • Un aviso háptico opcional que marca en morse el nivel de precio del día, para consultarlo al salir por la puerta sin mirar la pantalla.
 • En iPhone, un acabado Liquid Glass opcional.
 

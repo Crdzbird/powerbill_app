@@ -12,12 +12,16 @@ import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
 import 'app_localizations_eu.dart';
 import 'app_localizations_fr.dart';
+import 'app_localizations_gl.dart';
 import 'app_localizations_it.dart';
+import 'app_localizations_nl.dart';
 import 'app_localizations_pl.dart';
+import 'app_localizations_pt.dart';
 import 'app_localizations_ro.dart';
 import 'app_localizations_ru.dart';
 import 'app_localizations_sv.dart';
 import 'app_localizations_uk.dart';
+import 'app_localizations_zh.dart';
 
 // ignore_for_file: type=lint
 
@@ -126,10 +130,16 @@ abstract class AppLocalizations {
     Locale('eu', 'ES'),
     Locale('fr'),
     Locale('fr', 'FR'),
+    Locale('gl'),
+    Locale('gl', 'ES'),
     Locale('it'),
     Locale('it', 'IT'),
+    Locale('nl'),
+    Locale('nl', 'NL'),
     Locale('pl'),
     Locale('pl', 'PL'),
+    Locale('pt'),
+    Locale('pt', 'PT'),
     Locale('ro'),
     Locale('ro', 'RO'),
     Locale('ru'),
@@ -138,6 +148,8 @@ abstract class AppLocalizations {
     Locale('sv', 'SE'),
     Locale('uk'),
     Locale('uk', 'UA'),
+    Locale('zh'),
+    Locale('zh', 'CN'),
   ];
 
   /// No description provided for @powerbill.
@@ -2121,12 +2133,16 @@ class _AppLocalizationsDelegate
     'es',
     'eu',
     'fr',
+    'gl',
     'it',
+    'nl',
     'pl',
+    'pt',
     'ro',
     'ru',
     'sv',
     'uk',
+    'zh',
   ].contains(locale.languageCode);
 
   @override
@@ -2202,6 +2218,14 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
         }
         break;
       }
+    case 'gl':
+      {
+        switch (locale.countryCode) {
+          case 'ES':
+            return AppLocalizationsGlEs();
+        }
+        break;
+      }
     case 'it':
       {
         switch (locale.countryCode) {
@@ -2210,11 +2234,27 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
         }
         break;
       }
+    case 'nl':
+      {
+        switch (locale.countryCode) {
+          case 'NL':
+            return AppLocalizationsNlNl();
+        }
+        break;
+      }
     case 'pl':
       {
         switch (locale.countryCode) {
           case 'PL':
             return AppLocalizationsPlPl();
+        }
+        break;
+      }
+    case 'pt':
+      {
+        switch (locale.countryCode) {
+          case 'PT':
+            return AppLocalizationsPtPt();
         }
         break;
       }
@@ -2250,6 +2290,14 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
         }
         break;
       }
+    case 'zh':
+      {
+        switch (locale.countryCode) {
+          case 'CN':
+            return AppLocalizationsZhCn();
+        }
+        break;
+      }
   }
 
   // Lookup logic when only language code is specified.
@@ -2268,10 +2316,16 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsEu();
     case 'fr':
       return AppLocalizationsFr();
+    case 'gl':
+      return AppLocalizationsGl();
     case 'it':
       return AppLocalizationsIt();
+    case 'nl':
+      return AppLocalizationsNl();
     case 'pl':
       return AppLocalizationsPl();
+    case 'pt':
+      return AppLocalizationsPt();
     case 'ro':
       return AppLocalizationsRo();
     case 'ru':
@@ -2280,6 +2334,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsSv();
     case 'uk':
       return AppLocalizationsUk();
+    case 'zh':
+      return AppLocalizationsZh();
   }
 
   throw FlutterError(

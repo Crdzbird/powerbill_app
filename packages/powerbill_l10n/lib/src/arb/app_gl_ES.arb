@@ -1,0 +1,695 @@
+{
+  "@@locale": "gl_ES",
+  "powerbill": "PowerBill",
+  "today": "{today}",
+  "@today": {
+    "description": "Current day",
+    "placeholders": {
+      "today": {
+        "type": "DateTime",
+        "format": "d/MM/yyyy",
+        "example": "11/10/2021",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "dayWithTime": "{today}",
+  "@dayWithTime": {
+    "description": "Current day",
+    "placeholders": {
+      "today": {
+        "type": "DateTime",
+        "format": "h:mm:ss a",
+        "example": "11/10/2021",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "costWithTax": "{cost} {currency} (IVE incl.)",
+  "@costWithTax": {
+    "description": "Cost of the item including tax",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "description": "The cost of the item in USD"
+      },
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "costWithTaxExempt": "{cost} {currency} (sen IVE)",
+  "@costWithTaxExempt": {
+    "description": "Cost of the item excluding tax",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "description": "The cost of the item in USD"
+      },
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "from": "das {from} ás {to}",
+  "@from": {
+    "description": "Time range",
+    "placeholders": {
+      "from": {
+        "type": "DateTime",
+        "format": "h:mm a",
+        "isCustomDateFormat": "true"
+      },
+      "to": {
+        "type": "DateTime",
+        "format": "h:mm a",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "zero": "0.0000 {currency}",
+  "@zero": {
+    "description": "Zero value with currency",
+    "placeholders": {
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "settings": "Axustes",
+  "openSourceLicenses": "Licenzas de código aberto",
+  "appNameAndVersion": "PowerBill v{version}",
+  "@appNameAndVersion": {
+    "description": "App name and version",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "description": "App version"
+      }
+    }
+  },
+  "authors": "© 2025 PowerBill. Todos os dereitos reservados.",
+  "detailBrief": "PowerBill é unha ferramenta potente para xestionar e analizar o teu consumo de enerxía. Ofrece información detallada sobre os teus hábitos de consumo e axúdache a tomar decisións informadas.",
+  "language": "Idioma",
+  "@language": {
+    "description": "The language message"
+  },
+  "ukrainian": "Ucraína",
+  "polish": "Polonia",
+  "unitedKingdom": "Reino Unido",
+  "valencian": "Valenciano",
+  "catalan": "Catalán",
+  "asturian": "Asturiano",
+  "basque": "Éuscaro",
+  "galician": "Galego",
+  "usa": "EUA",
+  "italy": "Italia",
+  "spain": "España",
+  "germany": "Alemaña",
+  "france": "Francia",
+  "portugal": "Portugal",
+  "russia": "Rusia",
+  "japan": "Xapón",
+  "china": "China",
+  "korea": "Corea",
+  "india": "India",
+  "brazil": "Brasil",
+  "mexico": "México",
+  "argentina": "Arxentina",
+  "chile": "Chile",
+  "colombia": "Colombia",
+  "peru": "Perú",
+  "venezuela": "Venezuela",
+  "ecuador": "Ecuador",
+  "bolivia": "Bolivia",
+  "paraguay": "Paraguai",
+  "uruguay": "Uruguai",
+  "costaRica": "Costa Rica",
+  "panama": "Panamá",
+  "nicaragua": "Nicaragua",
+  "honduras": "Honduras",
+  "elSalvador": "O Salvador",
+  "guatemala": "Guatemala",
+  "belize": "Belice",
+  "cuba": "Cuba",
+  "dominicanRepublic": "Rep. Dom.",
+  "puertoRico": "P. Rico",
+  "haiti": "Haití",
+  "jamaica": "Xamaica",
+  "bahamas": "Bahamas",
+  "barbados": "Barbados",
+  "trinidadAndTobago": "Tr. e Tob.",
+  "guyana": "Güiana",
+  "suriname": "Surinam",
+  "sweden": "Suecia",
+  "norway": "Noruega",
+  "denmark": "Dinamarca",
+  "finland": "Finlandia",
+  "iceland": "Islandia",
+  "turkey": "Turquía",
+  "belgium": "Bélxica",
+  "switzerland": "Suíza",
+  "poland": "Polonia",
+  "canada": "Canadá",
+  "thailand": "Tailandia",
+  "vietnam": "Vietnam",
+  "southKorea": "Corea do Sur",
+  "taiwan": "Taiwán",
+  "indonesia": "Indonesia",
+  "netherlands": "Países Baixos",
+  "changeLanguage": "Cambiar idioma",
+  "selectLanguage": "Escolle o idioma",
+  "theme": "Tema",
+  "changeTheme": "Cambiar tema",
+  "selectTheme": "Escolle o tema",
+  "font": "Tipo de letra",
+  "changeFont": "Cambiar tipo de letra",
+  "selectFont": "Escolle o tipo de letra",
+  "colorBlindness": "Visión da cor",
+  "selectColorBlindness": "Escolle o modo de visión da cor",
+  "changeColorBlindness": "Cambiar o modo de visión da cor",
+  "color": "Cor",
+  "changeColor": "Cambiar cor",
+  "selectColor": "Escolle a cor",
+  "none": "Ningún",
+  "protanopia": "Protanopía",
+  "deuteranopia": "Deuteranopía",
+  "tritanopia": "Tritanopía",
+  "achromatopsia": "Acromatopsía",
+  "achromatomaly": "Acromatomalía",
+  "tritanomaly": "Tritanomalía",
+  "deuteranomaly": "Deuteranomalía",
+  "protanomaly": "Protanomalía",
+  "kansas": "Kansas",
+  "polar": "Polar",
+  "segoeUI": "Segoe UI",
+  "roboto": "Roboto",
+  "notificationsUnavailable": "Non se puido acceder aos axustes de notificacións. Volverase tentar a próxima vez que abras esta pantalla.",
+  "peakTime": "Hora punta",
+  "detailPeakTime": "O custo é superior ao custo medio.",
+  "gdpr": "RXPD",
+  "dataCollection": "Recollida e uso de datos",
+  "accept": "Aceptar",
+  "decline": "Rexeitar",
+  "update": "Actualizar",
+  "chartTime": "{time}",
+  "@chartTime": {
+    "description": "Time in chart",
+    "placeholders": {
+      "time": {
+        "type": "DateTime",
+        "format": "H:mm",
+        "example": "18:00",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "dayPrices": "Os prezos do día",
+  "chronologicalPrice": "Prezo cronolóxico",
+  "history": "Historial",
+  "historySubtitle": "Consulta días pasados. Toca un para ver o detalle completo.",
+  "monthAverage": "Media do mes",
+  "cheapestDay": "Día máis barato",
+  "dearestDay": "Día máis caro",
+  "noHistoryForMonth": "Non hai prezos publicados para este mes.",
+  "previousMonth": "Mes anterior",
+  "nextMonth": "Mes seguinte",
+  "todayBadge": "Hoxe",
+  "cheaperLegend": "Máis barato",
+  "dearerLegend": "Máis caro",
+  "bestHours": "Mellores horas",
+  "bestHoursSubtitle": "O momento máis barato para poñelo",
+  "compareSources": "Comparar",
+  "compareSourcesSubtitle": "Tarifa regulada fronte a mercado maiorista",
+  "washingMachine": "Lavadora",
+  "dishwasher": "Lavalouza",
+  "tumbleDryer": "Secadora",
+  "waterHeater": "Quentador",
+  "electricCar": "Coche eléctrico",
+  "recommendedSlot": "Comeza ás {start}",
+  "@recommendedSlot": {
+    "description": "Recommended window start",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      }
+    }
+  },
+  "slotRange": "{start} a {end}",
+  "@slotRange": {
+    "description": "Window range",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "durationHours": "{hours} h",
+  "@durationHours": {
+    "description": "Window length in hours",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "estimatedCost": "Arredor de {cost} EUR",
+  "@estimatedCost": {
+    "description": "Estimated run cost",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "assumesPower": "Estimación, supoñendo uns {watts} W",
+  "@assumesPower": {
+    "description": "Power assumption behind the estimate",
+    "placeholders": {
+      "watts": {
+        "type": "String"
+      }
+    }
+  },
+  "savingVersusWorst": "Aforra arredor de {amount} EUR fronte á franxa máis cara",
+  "@savingVersusWorst": {
+    "description": "Saving against the worst window",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "otherGoodSlots": "Outros bos momentos",
+  "tomorrowBadge": "Mañá",
+  "paidToUse": "O prezo é negativo nesta franxa",
+  "noWindowAvailable": "Non quedan horas publicadas abondo hoxe para isto. Proba cunha carga máis curta ou volve cando cheguen os prezos de mañá.",
+  "noPricesYet": "Aínda non hai prezos gardados. Conéctate de novo e actualiza.",
+  "averagePriceLabel": "Media",
+  "cheapestLabel": "Máis barato",
+  "dearestLabel": "Máis caro",
+  "intervalsPublished": "{count} intervalos",
+  "@intervalsPublished": {
+    "description": "How many intervals a source published",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "regulatedTariff": "Regulada",
+  "wholesaleMarket": "Maiorista",
+  "defaultSourceBadge": "Predeterminada",
+  "noDataPublished": "Non hai nada publicado para este día",
+  "compareExplainer": "A tarifa regulada (PVPC) é a que paga a maioría dos fogares. O mercado maiorista é o que se lles paga aos xeradores. Móvese máis e pode baixar de cero cando a produción solar é alta.",
+  "retry": "Tentar de novo",
+  "badRequest": "Esa solicitude non era válida.",
+  "somethingWentWrong": "Non se puido contactar co servizo de prezos.",
+  "cost": "{cost}",
+  "@cost": {
+    "description": "Decimal value",
+    "placeholders": {
+      "cost": {
+        "type": "double",
+        "format": "currency",
+        "optionalParameters": {
+          "decimalDigits": 2,
+          "name": "EUR",
+          "symbol": "€",
+          "customPattern": "¤#0.00"
+        }
+      }
+    }
+  },
+  "light": "Claro",
+  "dark": "Escuro",
+  "system": "Sistema",
+  "liquidGlass": "Liquid Glass",
+  "descriptionLiquidGlass": "Esmerila as barras e as follas para que se vexa o que hai detrás. Volve ao sólido con Reducir transparencia ou Aumentar contraste.",
+  "bandCheap": "Baixo",
+  "bandAverage": "Medio",
+  "bandAbove": "Alto",
+  "bandTop": "Pico",
+  "widgetNoData": "Aínda non hai prezos",
+  "sectionAppearance": "Aparencia",
+  "sectionNotifications": "Notificacións",
+  "sectionPrivacy": "Privacidade",
+  "sectionAbout": "Acerca de",
+  "nowLabel": "Agora",
+  "privacyPolicy": "Política de privacidade",
+  "privacyPolicyUnavailable": "Non se puido cargar a política de privacidade. Comproba a conexión e téntao de novo.",
+  "analyticsTitle": "Axudas a mellorar PowerBill?",
+  "analyticsNoAccounts": "PowerBill non ten contas. Nunca recollemos o teu nome, o teu correo nin a túa localización.",
+  "analyticsWhat": "Se o permites, contamos que pantallas se abren e con que frecuencia, vinculado a un identificador aleatorio desta instalación, nunca a ti.",
+  "analyticsWhy": "Indícanos que partes da app paga a pena mellorar. Nada do que fas aquí se comparte nin se vende, e podes cambiar de opinión en Axustes cando queiras.",
+  "analyticsAllow": "Permitir",
+  "analyticsDecline": "Non, grazas",
+  "termsOfService": "Condicións do servizo",
+  "addWidget": "Widget da pantalla de inicio",
+  "addWidgetAction": "Engadir",
+  "addWidgetIosSteps": "iOS non permite que unha app engada o seu propio widget. Mantén premida a pantalla de inicio, toca Editar, despois Engadir widget, e escolle PowerBill.",
+  "gotIt": "Entendido",
+  "sectionSupport": "Asistencia",
+  "@sectionSupport": {
+    "description": "Heading for the help-and-feedback group in Settings"
+  },
+  "rateApp": "Valora PowerBill",
+  "@rateApp": {
+    "description": "Opens the store review prompt"
+  },
+  "reportProblem": "Informar dun problema",
+  "@reportProblem": {
+    "description": "Opens an email to the developer"
+  },
+  "reportEmailSubject": "PowerBill: informe dun problema",
+  "@reportEmailSubject": {
+    "description": "Subject line of the report email"
+  },
+  "reportEmailBody": "Describe o que pasou e o que esperabas que pasase.\n\n---\nAs liñas de abaixo axudan a identificar a versión. Consérvaas, por favor.\n",
+  "@reportEmailBody": {
+    "description": "Body the report email is prefilled with, above the diagnostics"
+  },
+  "reportEmailUnavailable": "Non hai ningunha app de correo configurada neste dispositivo.",
+  "@reportEmailUnavailable": {
+    "description": "Shown when no mail client can be opened"
+  },
+  "discoverTitle": "Que fai PowerBill",
+  "@discoverTitle": {
+    "description": "Title of the feature tour screen"
+  },
+  "discoverSubtitle": "Todo o que pode facer a app, nun só lugar.",
+  "@discoverSubtitle": {
+    "description": "Subtitle of the feature tour screen"
+  },
+  "discoverEntry": "Funcións",
+  "@discoverEntry": {
+    "description": "Settings row that opens the feature tour"
+  },
+  "discoverNowDetail": "O prezo agora mesmo, e se é barato, medio ou caro para hoxe.",
+  "@discoverNowDetail": {
+    "description": "Feature tour: dashboard"
+  },
+  "discoverForecastDetail": "Cada hora do día nun gráfico, coa lista completa debaixo.",
+  "@discoverForecastDetail": {
+    "description": "Feature tour: day trend"
+  },
+  "discoverBestHoursDetail": "A franxa máis barata para poñer a lavadora, o lavalouza ou a secadora, e canto aforras.",
+  "@discoverBestHoursDetail": {
+    "description": "Feature tour: best hours"
+  },
+  "discoverCompareDetail": "A tarifa regulada fronte ao mercado maiorista, lado a lado.",
+  "@discoverCompareDetail": {
+    "description": "Feature tour: compare"
+  },
+  "discoverHistoryDetail": "Días e meses pasados, para ver como se compara hoxe.",
+  "@discoverHistoryDetail": {
+    "description": "Feature tour: history"
+  },
+  "discoverNotificationsDetail": "Recibe un aviso cando empeza a hora máis barata, cando comeza o mellor bloque para unha carga longa ou antes de que o prezo suba moito.",
+  "@discoverNotificationsDetail": {
+    "description": "Feature tour: notifications"
+  },
+  "discoverWidgetDetail": "O prezo de hoxe na pantalla de inicio, sen abrir a app.",
+  "@discoverWidgetDetail": {
+    "description": "Feature tour: home-screen widget"
+  },
+  "discoverColorVisionDetail": "Recolorea as franxas de prezo para oito tipos de visión da cor, e nunca deixa que a cor soa leve o significado.",
+  "@discoverColorVisionDetail": {
+    "description": "Feature tour: colour vision"
+  },
+  "discoverGlassDetail": "Barras esmeriladas que deixan ver os prezos a través, en iOS.",
+  "@discoverGlassDetail": {
+    "description": "Feature tour: liquid glass"
+  },
+  "discoverHapticsDetail": "Mantén premido o prezo para sentir a franxa de hoxe en Morse.",
+  "@discoverHapticsDetail": {
+    "description": "Feature tour: haptic band cue"
+  },
+  "bandHapticHint": "Mantén premido para sentir a franxa",
+  "@bandHapticHint": {
+    "description": "Accessibility hint on the dashboard price"
+  },
+  "bandHapticMorse": "{band} é {morse} en Morse",
+  "@bandHapticMorse": {
+    "description": "Shown when the device cannot vibrate a custom pattern",
+    "placeholders": {
+      "band": {
+        "type": "String"
+      },
+      "morse": {
+        "type": "String"
+      }
+    }
+  },
+  "bandCheapLetter": "B",
+  "@bandCheapLetter": {
+    "description": "Single letter tapped out for a cheap hour. Use a letter that exists in Morse."
+  },
+  "bandAverageLetter": "M",
+  "@bandAverageLetter": {
+    "description": "Single letter tapped out for an average hour. Use a letter that exists in Morse."
+  },
+  "bandAboveLetter": "A",
+  "@bandAboveLetter": {
+    "description": "Single letter tapped out for an expensive hour. Use a letter that exists in Morse."
+  },
+  "a11yPriceNow": "Prezo actual {price}, {band} para hoxe",
+  "@a11yPriceNow": {
+    "description": "Screen-reader label for the dashboard price",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "band": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yBandCheap": "barato",
+  "@a11yBandCheap": {
+    "description": "Price band, spoken"
+  },
+  "a11yBandAverage": "medio",
+  "@a11yBandAverage": {
+    "description": "Price band, spoken"
+  },
+  "a11yBandAbove": "por riba da media",
+  "@a11yBandAbove": {
+    "description": "Price band, spoken"
+  },
+  "a11yChart": "Gráfico dos prezos de hoxe por hora. Percorre a lista de abaixo para ver cada hora.",
+  "@a11yChart": {
+    "description": "Screen-reader label for the forecast chart"
+  },
+  "a11yRefresh": "Recargar os prezos de hoxe",
+  "@a11yRefresh": {
+    "description": "Screen-reader label for the refresh button"
+  },
+  "bandHapticTitle": "Sente o prezo",
+  "@bandHapticTitle": {
+    "description": "Name of the haptic band cue in the feature tour"
+  },
+  "bandTopLetter": "P",
+  "@bandTopLetter": {
+    "description": "Single letter tapped out for the dearest hours. Use a letter that exists in Morse."
+  },
+  "a11yBandTop": "o máis caro do día",
+  "@a11yBandTop": {
+    "description": "Price band, spoken"
+  },
+  "romania": "Romanía",
+  "@romania": {
+    "description": "Country name for the Romanian locale"
+  },
+  "saudiArabia": "Arabia Saudí",
+  "@saudiArabia": {
+    "description": "Country name for the Arabic locale"
+  },
+  "costRenderedWithTax": "{price} (IVE incl.)",
+  "@costRenderedWithTax": {
+    "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "costRenderedNoTax": "{price} (sen IVE)",
+  "@costRenderedNoTax": {
+    "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "unitWithTax": "{unit} (IVE incl.)",
+  "@unitWithTax": {
+    "description": "The unit every price on the screen is in, stated once with the tax qualifier.",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "unitNoTax": "{unit} (sen IVE)",
+  "@unitNoTax": {
+    "description": "The unit a column of pre-tax prices is in, stated once in the list header.",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yDayRange": "Hoxe vai de {low} a {high}",
+  "@a11yDayRange": {
+    "description": "The ends of the day's price scale, for a screen reader.",
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "nowWithPeriod": "Agora, {period}",
+  "@nowWithPeriod": {
+    "description": "The caption above the price: that it is the price now, and the interval it belongs to.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "pricesExcludeTax": "Os prezos mostrados non inclúen impostos.",
+  "@pricesExcludeTax": {
+    "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
+  },
+  "hapticTitle": "Queres sentir o prezo?",
+  "@hapticTitle": {
+    "description": "Title of the first-run haptic cue sheet"
+  },
+  "hapticWhat": "Mantén premido o prezo no panel e PowerBill marca o nivel de hoxe en Morse: unha soa letra curta, en menos dun segundo.",
+  "@hapticWhat": {
+    "description": "What the haptic cue does"
+  },
+  "hapticWhy": "Doutro xeito o nivel vai nunha cor, unha palabra e unha barra, e todo iso pide mirar. Isto é o mesmo dato a través do tacto, para comprobalo ao saír pola porta.",
+  "@hapticWhy": {
+    "description": "Why it helps"
+  },
+  "hapticEnable": "Activalo",
+  "@hapticEnable": {
+    "description": "Enables the haptic cue"
+  },
+  "hapticSkip": "Agora non",
+  "@hapticSkip": {
+    "description": "Leaves it off"
+  },
+  "hapticSetting": "Aviso háptico do prezo",
+  "@hapticSetting": {
+    "description": "Settings row label for the haptic cue"
+  },
+  "alertCheapestHourTitle": "Hora máis barata",
+  "alertCheapestHourBody": "A hora máis barata do día comeza agora.",
+  "alertCheapestWindowTitle": "Tramo máis barato",
+  "alertCheapestWindowBody": "O mellor bloque para unha lavadora ou secadora comeza agora.",
+  "alertPriceSpikeTitle": "O prezo vai subir",
+  "alertPriceSpikeBody": "O prezo sobe moito na próxima hora.",
+  "alertBelowThresholdTitle": "Por debaixo do teu prezo",
+  "alertBelowThresholdBody": "O prezo baixou ata a cifra que fixaches.",
+  "alertThresholdDecrease": "Baixar o prezo",
+  "alertThresholdIncrease": "Subir o prezo",
+  "applianceAdd": "Engadir",
+  "applianceNewTitle": "Engadir un electrodoméstico",
+  "applianceNameLabel": "Nome",
+  "applianceWattsLabel": "Vatios",
+  "applianceWattsRange": "{min} a {max} W",
+  "applianceRunLabel": "Canto tempo funciona",
+  "applianceSave": "Gardar",
+  "widgetCheapestToday": "O máis barato hoxe",
+  "countdownStart": "Seguir na pantalla de bloqueo",
+  "countdownStop": "Deixar de seguir",
+  "countdownWaiting": "Chegan horas baratas",
+  "countdownRunning": "Horas baratas agora",
+  "ranIt": "Púxeno",
+  "ranItDone": "Rexistrado",
+  "thisMonthTitle": "Este mes",
+  "thisMonthRuns": "{count, plural, one{{count} uso rexistrado} other{{count} usos rexistrados}}",
+  "thisMonthCost": "Custaron {cost} EUR",
+  "thisMonthSaved": "{saved} EUR menos que nas peores horas",
+  "thisMonthBasis": "Fronte á franxa máis cara da mesma duración, cada día",
+  "yourTariffTitle": "A túa tarifa",
+  "yourTariffInvite": "Dille á app canto pagas e compararao co PVPC.",
+  "yourTariffNotEnough": "Aínda non hai días gardados abondo para comparar.",
+  "yourTariffAdd": "Engadir a miña tarifa",
+  "yourTariffEdit": "Editar",
+  "yourTariffDearer": "A túa custa {gap} EUR/kWh máis",
+  "yourTariffCheaper": "A túa custa {gap} EUR/kWh menos",
+  "yourTariffLevel": "As dúas están igualadas",
+  "yourTariffAverages": "A túa {mine}, PVPC {market}, por kWh sen impostos",
+  "yourTariffBasis": "En {days} días, supoñendo o mesmo consumo cada hora",
+  "yourTariffSheetTitle": "O que pagas",
+  "yourTariffBanded": "Tres prezos por tramo",
+  "yourTariffBandedHint": "Para un contrato 2.0TD",
+  "yourTariffFlat": "Prezo por kWh",
+  "yourTariffPunta": "Punta",
+  "yourTariffLlano": "Chan (llano)",
+  "yourTariffValle": "Val (valle)",
+  "yourTariffBeforeTax": "Sen impostos",
+  "yourTariffForget": "Esquecer a miña tarifa",
+  "chargeTitle": "Cargar o coche",
+  "chargeOpen": "Planificar unha carga",
+  "chargeSubtitle": "As horas máis baratas antes do teu límite, aínda que non sexan seguidas.",
+  "chargeTarget": "Enerxía necesaria (kWh)",
+  "chargePower": "Potencia do cargador (kW)",
+  "chargeReadyBy": "Listo para",
+  "chargeMinutes": "{minutes} min",
+  "chargeDelivers": "Entrega {energy} kWh",
+  "chargeAverage": "{price} {unit} de media",
+  "chargeShort": "Faltarán {energy} kWh para entón",
+  "sectionPrices": "Prezos",
+  "seriesLabel": "Serie do PVPC",
+  "seriesMainland": "Península, Canarias e Baleares",
+  "seriesMainlandHint": "Un só prezo publicado para as tres",
+  "seriesCeutaHint": "Ten o seu propio prezo publicado",
+  "generationTitle": "A rede hoxe",
+  "generationRenewable": "{share} renovable",
+  "generationCarbon": "{grams} por kWh",
+  "generationDaily": "Para todo o día. Non se publican cifras por hora.",
+  "sharePlan": "Compartir o plan",
+  "sharePlanBody": "{appliance}: das {from} ás {to}, arredor de {cost} EUR",
+  "alertTomorrowTitle": "Xa están os prezos de mañá",
+  "alertTomorrowBody": "O máis barato mañá: das {from} ás {to}",
+  "alertTomorrowSwitch": "A hora máis barata de mañá",
+  "alertTomorrowHint": "Avísase pola tarde, cando se publica o día seguinte",
+  "digestTitle": "A túa semana",
+  "digestBody": "{count, plural, one{{count} uso, {cost} EUR.} other{{count} usos, {cost} EUR.}}",
+  "digestStreak": "{days} días seguidos.",
+  "digestSwitch": "Resumo semanal",
+  "digestHint": "Unha ollada o domingo pola tarde ao que puxeches",
+  "updateTitle": "Hai unha versión nova",
+  "updateBody": "Esta versión xa non é a máis recente. Actualizar trae as últimas correccións.",
+  "updateVersion": "Versión {version}",
+  "updateNow": "Actualizar",
+  "updateLater": "Máis tarde",
+  "tomorrowAverageLabel": "Mañá, de media",
+  "tomorrowPendingValue": "Despois das {time}",
+  "tomorrowPendingDetail": "Cando se publiquen os prezos do día seguinte",
+  "tomorrowBelow": "{percent}% menos ca hoxe",
+  "tomorrowAbove": "{percent}% máis ca hoxe",
+  "tomorrowLevel": "Máis ou menos como hoxe",
+  "tomorrowCheapestAt": "O máis barato ás {period}",
+  "windowCostLabel": "Custa arredor de",
+  "windowSavingLabel": "Aforra arredor de",
+  "windowSavingDetail": "fronte á franxa máis cara"
+}

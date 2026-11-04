@@ -46,7 +46,7 @@ class WidgetPayload {
   /// Read by the Siri and Shortcuts answer rather than by the widget. The
   /// answer is assembled natively from the day already stored here, so asking
   /// costs one read and no launch, and an extension has no way of its own to
-  /// say "cheapest today" in any of the thirteen languages this app is read
+  /// say "cheapest today" in any of the seventeen languages this app is read
   /// in.
   final String cheapestLabel;
 

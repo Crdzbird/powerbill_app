@@ -1,0 +1,695 @@
+{
+  "@@locale": "zh",
+  "powerbill": "PowerBill",
+  "today": "{today}",
+  "@today": {
+    "description": "Current day",
+    "placeholders": {
+      "today": {
+        "type": "DateTime",
+        "format": "d/MM/yyyy",
+        "example": "11/10/2021",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "dayWithTime": "{today}",
+  "@dayWithTime": {
+    "description": "Current day",
+    "placeholders": {
+      "today": {
+        "type": "DateTime",
+        "format": "h:mm:ss a",
+        "example": "11/10/2021",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "costWithTax": "{cost} {currency}（含税）",
+  "@costWithTax": {
+    "description": "Cost of the item including tax",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "description": "The cost of the item in USD"
+      },
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "costWithTaxExempt": "{cost} {currency}（不含税）",
+  "@costWithTaxExempt": {
+    "description": "Cost of the item excluding tax",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "description": "The cost of the item in USD"
+      },
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "from": "{from} 至 {to}",
+  "@from": {
+    "description": "Time range",
+    "placeholders": {
+      "from": {
+        "type": "DateTime",
+        "format": "h:mm a",
+        "isCustomDateFormat": "true"
+      },
+      "to": {
+        "type": "DateTime",
+        "format": "h:mm a",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "zero": "0.0000 {currency}",
+  "@zero": {
+    "description": "Zero value with currency",
+    "placeholders": {
+      "currency": {
+        "type": "String",
+        "description": "Currency symbol"
+      }
+    }
+  },
+  "settings": "设置",
+  "openSourceLicenses": "开源许可",
+  "appNameAndVersion": "PowerBill v{version}",
+  "@appNameAndVersion": {
+    "description": "App name and version",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "description": "App version"
+      }
+    }
+  },
+  "authors": "© 2025 PowerBill。保留所有权利。",
+  "detailBrief": "PowerBill 是一款管理和分析用电情况的强大工具。它详细呈现你的用电规律，帮助你做出明智的用电决定。",
+  "language": "语言",
+  "@language": {
+    "description": "The language message"
+  },
+  "ukrainian": "乌克兰",
+  "polish": "波兰",
+  "unitedKingdom": "英国",
+  "valencian": "瓦伦西亚语",
+  "catalan": "加泰罗尼亚语",
+  "asturian": "阿斯图里亚斯语",
+  "basque": "巴斯克语",
+  "galician": "加利西亚语",
+  "usa": "美国",
+  "italy": "意大利",
+  "spain": "西班牙",
+  "germany": "德国",
+  "france": "法国",
+  "portugal": "葡萄牙",
+  "russia": "俄罗斯",
+  "japan": "日本",
+  "china": "中国",
+  "korea": "韩国",
+  "india": "印度",
+  "brazil": "巴西",
+  "mexico": "墨西哥",
+  "argentina": "阿根廷",
+  "chile": "智利",
+  "colombia": "哥伦比亚",
+  "peru": "秘鲁",
+  "venezuela": "委内瑞拉",
+  "ecuador": "厄瓜多尔",
+  "bolivia": "玻利维亚",
+  "paraguay": "巴拉圭",
+  "uruguay": "乌拉圭",
+  "costaRica": "哥斯达黎加",
+  "panama": "巴拿马",
+  "nicaragua": "尼加拉瓜",
+  "honduras": "洪都拉斯",
+  "elSalvador": "萨尔瓦多",
+  "guatemala": "危地马拉",
+  "belize": "伯利兹",
+  "cuba": "古巴",
+  "dominicanRepublic": "多米尼加",
+  "puertoRico": "波多黎各",
+  "haiti": "海地",
+  "jamaica": "牙买加",
+  "bahamas": "巴哈马",
+  "barbados": "巴巴多斯",
+  "trinidadAndTobago": "特立尼达和多巴哥",
+  "guyana": "圭亚那",
+  "suriname": "苏里南",
+  "sweden": "瑞典",
+  "norway": "挪威",
+  "denmark": "丹麦",
+  "finland": "芬兰",
+  "iceland": "冰岛",
+  "turkey": "土耳其",
+  "belgium": "比利时",
+  "switzerland": "瑞士",
+  "poland": "波兰",
+  "canada": "加拿大",
+  "thailand": "泰国",
+  "vietnam": "越南",
+  "southKorea": "韩国",
+  "taiwan": "中国台湾",
+  "indonesia": "印度尼西亚",
+  "netherlands": "荷兰",
+  "changeLanguage": "更改语言",
+  "selectLanguage": "选择语言",
+  "theme": "主题",
+  "changeTheme": "更改主题",
+  "selectTheme": "选择主题",
+  "font": "字体",
+  "changeFont": "更改字体",
+  "selectFont": "选择字体",
+  "colorBlindness": "色觉",
+  "selectColorBlindness": "选择色盲模式",
+  "changeColorBlindness": "更改色盲模式",
+  "color": "颜色",
+  "changeColor": "更改颜色",
+  "selectColor": "选择颜色",
+  "none": "无",
+  "protanopia": "红色盲",
+  "deuteranopia": "绿色盲",
+  "tritanopia": "蓝色盲",
+  "achromatopsia": "全色盲",
+  "achromatomaly": "全色弱",
+  "tritanomaly": "蓝色弱",
+  "deuteranomaly": "绿色弱",
+  "protanomaly": "红色弱",
+  "kansas": "Kansas",
+  "polar": "Polar",
+  "segoeUI": "Segoe UI",
+  "roboto": "Roboto",
+  "notificationsUnavailable": "无法访问通知设置。下次打开此页面时会再次尝试。",
+  "peakTime": "高峰时段",
+  "detailPeakTime": "费用高于平均水平。",
+  "gdpr": "GDPR",
+  "dataCollection": "数据收集与使用",
+  "accept": "接受",
+  "decline": "拒绝",
+  "update": "更新",
+  "chartTime": "{time}",
+  "@chartTime": {
+    "description": "Time in chart",
+    "placeholders": {
+      "time": {
+        "type": "DateTime",
+        "format": "H:mm",
+        "example": "18:00",
+        "description": "Based on the current date and time",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "dayPrices": "当天电价",
+  "chronologicalPrice": "按时间排列的电价",
+  "history": "历史",
+  "historySubtitle": "浏览过去的日子。轻点某天查看完整明细。",
+  "monthAverage": "月平均",
+  "cheapestDay": "最便宜的一天",
+  "dearestDay": "最贵的一天",
+  "noHistoryForMonth": "本月没有已发布的电价。",
+  "previousMonth": "上个月",
+  "nextMonth": "下个月",
+  "todayBadge": "今天",
+  "cheaperLegend": "较便宜",
+  "dearerLegend": "较贵",
+  "bestHours": "最佳时段",
+  "bestHoursSubtitle": "运行它最便宜的时间",
+  "compareSources": "比较",
+  "compareSourcesSubtitle": "管制电价与批发市场",
+  "washingMachine": "洗衣机",
+  "dishwasher": "洗碗机",
+  "tumbleDryer": "干衣机",
+  "waterHeater": "热水器",
+  "electricCar": "电动汽车",
+  "recommendedSlot": "{start} 开始",
+  "@recommendedSlot": {
+    "description": "Recommended window start",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      }
+    }
+  },
+  "slotRange": "{start} 至 {end}",
+  "@slotRange": {
+    "description": "Window range",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "durationHours": "{hours} 小时",
+  "@durationHours": {
+    "description": "Window length in hours",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "estimatedCost": "约 {cost} EUR",
+  "@estimatedCost": {
+    "description": "Estimated run cost",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "assumesPower": "估算值，按约 {watts} W 计算",
+  "@assumesPower": {
+    "description": "Power assumption behind the estimate",
+    "placeholders": {
+      "watts": {
+        "type": "String"
+      }
+    }
+  },
+  "savingVersusWorst": "比最贵的时段约省 {amount} EUR",
+  "@savingVersusWorst": {
+    "description": "Saving against the worst window",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "otherGoodSlots": "其他合适的时间",
+  "tomorrowBadge": "明天",
+  "paidToUse": "此时段电价为负",
+  "noWindowAvailable": "今天剩余的已发布时段不够运行这项负载。可以试试更短的负载，或等明天的电价发布后再来看。",
+  "noPricesYet": "尚无缓存的电价。请重新联网并刷新。",
+  "averagePriceLabel": "平均",
+  "cheapestLabel": "最便宜",
+  "dearestLabel": "最贵",
+  "intervalsPublished": "{count} 个时段",
+  "@intervalsPublished": {
+    "description": "How many intervals a source published",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "regulatedTariff": "管制电价",
+  "wholesaleMarket": "批发市场",
+  "defaultSourceBadge": "默认",
+  "noDataPublished": "这一天没有发布数据",
+  "compareExplainer": "管制电价（PVPC）是大多数家庭支付的价格。批发市场是发电方获得的价格。它波动更大，在太阳能发电充足时可能跌到零以下。",
+  "retry": "重试",
+  "badRequest": "该请求无效。",
+  "somethingWentWrong": "无法连接电价服务。",
+  "cost": "{cost}",
+  "@cost": {
+    "description": "Decimal value",
+    "placeholders": {
+      "cost": {
+        "type": "double",
+        "format": "currency",
+        "optionalParameters": {
+          "decimalDigits": 2,
+          "name": "EUR",
+          "symbol": "€",
+          "customPattern": "¤#0.00"
+        }
+      }
+    }
+  },
+  "light": "浅色",
+  "dark": "深色",
+  "system": "跟随系统",
+  "liquidGlass": "Liquid Glass",
+  "descriptionLiquidGlass": "让栏和面板呈磨砂效果，透出后面的内容。开启“降低透明度”或“增强对比度”时会改回不透明。",
+  "bandCheap": "低",
+  "bandAverage": "中",
+  "bandAbove": "高",
+  "bandTop": "峰值",
+  "widgetNoData": "暂无电价",
+  "sectionAppearance": "外观",
+  "sectionNotifications": "通知",
+  "sectionPrivacy": "隐私",
+  "sectionAbout": "关于",
+  "nowLabel": "现在",
+  "privacyPolicy": "隐私政策",
+  "privacyPolicyUnavailable": "无法加载隐私政策。请检查网络连接后重试。",
+  "analyticsTitle": "帮助改进 PowerBill？",
+  "analyticsNoAccounts": "PowerBill 没有账户。我们从不收集你的姓名、电子邮件地址或位置。",
+  "analyticsWhat": "如果你允许，我们会统计打开了哪些页面以及打开的频率，只关联到本次安装的随机标识，绝不关联到你本人。",
+  "analyticsWhy": "这能告诉我们应用的哪些部分值得改进。你在这里的任何操作都不会被分享或出售，你也可以随时在设置中改变主意。",
+  "analyticsAllow": "允许",
+  "analyticsDecline": "不用了",
+  "termsOfService": "服务条款",
+  "addWidget": "主屏幕小组件",
+  "addWidgetAction": "添加",
+  "addWidgetIosSteps": "iOS 不允许应用自行添加小组件。请长按主屏幕，轻点“编辑”，再轻点“添加小组件”，然后选择 PowerBill。",
+  "gotIt": "知道了",
+  "sectionSupport": "支持",
+  "@sectionSupport": {
+    "description": "Heading for the help-and-feedback group in Settings"
+  },
+  "rateApp": "给 PowerBill 评分",
+  "@rateApp": {
+    "description": "Opens the store review prompt"
+  },
+  "reportProblem": "报告问题",
+  "@reportProblem": {
+    "description": "Opens an email to the developer"
+  },
+  "reportEmailSubject": "PowerBill：问题报告",
+  "@reportEmailSubject": {
+    "description": "Subject line of the report email"
+  },
+  "reportEmailBody": "请描述发生了什么，以及你原本期望的结果。\n\n---\n以下几行有助于识别版本，请保留。\n",
+  "@reportEmailBody": {
+    "description": "Body the report email is prefilled with, above the diagnostics"
+  },
+  "reportEmailUnavailable": "此设备上没有设置电子邮件应用。",
+  "@reportEmailUnavailable": {
+    "description": "Shown when no mail client can be opened"
+  },
+  "discoverTitle": "PowerBill 能做什么",
+  "@discoverTitle": {
+    "description": "Title of the feature tour screen"
+  },
+  "discoverSubtitle": "应用的全部功能，集中在一处。",
+  "@discoverSubtitle": {
+    "description": "Subtitle of the feature tour screen"
+  },
+  "discoverEntry": "功能",
+  "@discoverEntry": {
+    "description": "Settings row that opens the feature tour"
+  },
+  "discoverNowDetail": "此刻的电价，以及它在今天算便宜、一般还是偏贵。",
+  "@discoverNowDetail": {
+    "description": "Feature tour: dashboard"
+  },
+  "discoverForecastDetail": "用图表显示一天中的每个小时，下面附有完整列表。",
+  "@discoverForecastDetail": {
+    "description": "Feature tour: day trend"
+  },
+  "discoverBestHoursDetail": "运行洗衣机、洗碗机或干衣机最便宜的时段，以及能省多少。",
+  "@discoverBestHoursDetail": {
+    "description": "Feature tour: best hours"
+  },
+  "discoverCompareDetail": "管制电价与批发市场并排对比。",
+  "@discoverCompareDetail": {
+    "description": "Feature tour: compare"
+  },
+  "discoverHistoryDetail": "过去的日子和月份，让你看到今天处于什么水平。",
+  "@discoverHistoryDetail": {
+    "description": "Feature tour: history"
+  },
+  "discoverNotificationsDetail": "在最便宜的小时开始时、长时间负载的最佳时段开始时，或电价大幅上涨之前收到提醒。",
+  "@discoverNotificationsDetail": {
+    "description": "Feature tour: notifications"
+  },
+  "discoverWidgetDetail": "无需打开应用，在主屏幕上查看今天的电价。",
+  "@discoverWidgetDetail": {
+    "description": "Feature tour: home-screen widget"
+  },
+  "discoverColorVisionDetail": "为八种色觉类型重新配置电价档位的颜色，且从不只靠颜色传达含义。",
+  "@discoverColorVisionDetail": {
+    "description": "Feature tour: colour vision"
+  },
+  "discoverGlassDetail": "在 iOS 上，磨砂栏让电价透出来。",
+  "@discoverGlassDetail": {
+    "description": "Feature tour: liquid glass"
+  },
+  "discoverHapticsDetail": "按住电价，用摩尔斯电码感受今天的档位。",
+  "@discoverHapticsDetail": {
+    "description": "Feature tour: haptic band cue"
+  },
+  "bandHapticHint": "按住感受档位",
+  "@bandHapticHint": {
+    "description": "Accessibility hint on the dashboard price"
+  },
+  "bandHapticMorse": "{band} 的摩尔斯电码是 {morse}",
+  "@bandHapticMorse": {
+    "description": "Shown when the device cannot vibrate a custom pattern",
+    "placeholders": {
+      "band": {
+        "type": "String"
+      },
+      "morse": {
+        "type": "String"
+      }
+    }
+  },
+  "bandCheapLetter": "D",
+  "@bandCheapLetter": {
+    "description": "Single letter tapped out for a cheap hour. Use a letter that exists in Morse."
+  },
+  "bandAverageLetter": "Z",
+  "@bandAverageLetter": {
+    "description": "Single letter tapped out for an average hour. Use a letter that exists in Morse."
+  },
+  "bandAboveLetter": "G",
+  "@bandAboveLetter": {
+    "description": "Single letter tapped out for an expensive hour. Use a letter that exists in Morse."
+  },
+  "a11yPriceNow": "当前电价 {price}，在今天属于{band}",
+  "@a11yPriceNow": {
+    "description": "Screen-reader label for the dashboard price",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "band": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yBandCheap": "便宜",
+  "@a11yBandCheap": {
+    "description": "Price band, spoken"
+  },
+  "a11yBandAverage": "一般",
+  "@a11yBandAverage": {
+    "description": "Price band, spoken"
+  },
+  "a11yBandAbove": "高于平均",
+  "@a11yBandAbove": {
+    "description": "Price band, spoken"
+  },
+  "a11yChart": "今天按小时的电价图表。滑动下方列表查看每个小时。",
+  "@a11yChart": {
+    "description": "Screen-reader label for the forecast chart"
+  },
+  "a11yRefresh": "重新加载今天的电价",
+  "@a11yRefresh": {
+    "description": "Screen-reader label for the refresh button"
+  },
+  "bandHapticTitle": "感受电价",
+  "@bandHapticTitle": {
+    "description": "Name of the haptic band cue in the feature tour"
+  },
+  "bandTopLetter": "F",
+  "@bandTopLetter": {
+    "description": "Single letter tapped out for the dearest hours. Use a letter that exists in Morse."
+  },
+  "a11yBandTop": "全天最贵",
+  "@a11yBandTop": {
+    "description": "Price band, spoken"
+  },
+  "romania": "罗马尼亚",
+  "@romania": {
+    "description": "Country name for the Romanian locale"
+  },
+  "saudiArabia": "沙特阿拉伯",
+  "@saudiArabia": {
+    "description": "Country name for the Arabic locale"
+  },
+  "costRenderedWithTax": "{price}（含税）",
+  "@costRenderedWithTax": {
+    "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "costRenderedNoTax": "{price}（不含税）",
+  "@costRenderedNoTax": {
+    "description": "A server-rendered price, which already carries its own currency symbol and unit, plus the tax qualifier.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "unitWithTax": "{unit}（含税）",
+  "@unitWithTax": {
+    "description": "The unit every price on the screen is in, stated once with the tax qualifier.",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "unitNoTax": "{unit}（不含税）",
+  "@unitNoTax": {
+    "description": "The unit a column of pre-tax prices is in, stated once in the list header.",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yDayRange": "今天的电价在 {low} 到 {high} 之间",
+  "@a11yDayRange": {
+    "description": "The ends of the day's price scale, for a screen reader.",
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "nowWithPeriod": "现在，{period}",
+  "@nowWithPeriod": {
+    "description": "The caption above the price: that it is the price now, and the interval it belongs to.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "pricesExcludeTax": "显示的电价不含税。",
+  "@pricesExcludeTax": {
+    "description": "Caption under a group of aggregate prices, saying they are pre-tax. The API renders only the pre-tax figure, so these carry no tax."
+  },
+  "hapticTitle": "感受电价？",
+  "@hapticTitle": {
+    "description": "Title of the first-run haptic cue sheet"
+  },
+  "hapticWhat": "在主页按住电价，PowerBill 会用摩尔斯电码敲出今天的水平：只有一个短字母，不到一秒。",
+  "@hapticWhat": {
+    "description": "What the haptic cue does"
+  },
+  "hapticWhy": "平时这个水平靠颜色、文字和进度条来表达，都需要用眼睛看。这是通过触觉传达的同一信息，出门时就能确认。",
+  "@hapticWhy": {
+    "description": "Why it helps"
+  },
+  "hapticEnable": "开启",
+  "@hapticEnable": {
+    "description": "Enables the haptic cue"
+  },
+  "hapticSkip": "以后再说",
+  "@hapticSkip": {
+    "description": "Leaves it off"
+  },
+  "hapticSetting": "电价触感提示",
+  "@hapticSetting": {
+    "description": "Settings row label for the haptic cue"
+  },
+  "alertCheapestHourTitle": "最便宜的小时",
+  "alertCheapestHourBody": "今天最便宜的小时现在开始。",
+  "alertCheapestWindowTitle": "最便宜的时段",
+  "alertCheapestWindowBody": "洗衣机或干衣机的最佳时段现在开始。",
+  "alertPriceSpikeTitle": "电价即将上涨",
+  "alertPriceSpikeBody": "电价将在下一小时大幅上涨。",
+  "alertBelowThresholdTitle": "低于你的价格",
+  "alertBelowThresholdBody": "电价已降到你设定的数值。",
+  "alertThresholdDecrease": "降低价格",
+  "alertThresholdIncrease": "提高价格",
+  "applianceAdd": "添加",
+  "applianceNewTitle": "添加电器",
+  "applianceNameLabel": "名称",
+  "applianceWattsLabel": "瓦数",
+  "applianceWattsRange": "{min} 至 {max} W",
+  "applianceRunLabel": "运行时长",
+  "applianceSave": "保存",
+  "widgetCheapestToday": "今天最便宜",
+  "countdownStart": "在锁定屏幕上跟踪",
+  "countdownStop": "停止跟踪",
+  "countdownWaiting": "便宜时段即将到来",
+  "countdownRunning": "现在是便宜时段",
+  "ranIt": "已运行",
+  "ranItDone": "已记录",
+  "thisMonthTitle": "本月",
+  "thisMonthRuns": "{count, plural, other{已记录 {count} 次运行}}",
+  "thisMonthCost": "共计 {cost} EUR",
+  "thisMonthSaved": "比最贵的时段少 {saved} EUR",
+  "thisMonthBasis": "与每天相同时长的最贵时段相比",
+  "yourTariffTitle": "你的电价",
+  "yourTariffInvite": "告诉应用你支付的电价，它会与 PVPC 进行比较。",
+  "yourTariffNotEnough": "缓存的天数还不够，无法比较。",
+  "yourTariffAdd": "添加我的电价",
+  "yourTariffEdit": "编辑",
+  "yourTariffDearer": "你的电价每 kWh 贵 {gap} EUR",
+  "yourTariffCheaper": "你的电价每 kWh 便宜 {gap} EUR",
+  "yourTariffLevel": "两者持平",
+  "yourTariffAverages": "你的 {mine}，PVPC {market}，每 kWh 税前",
+  "yourTariffBasis": "基于 {days} 天，假设每小时用电相同",
+  "yourTariffSheetTitle": "你支付的电价",
+  "yourTariffBanded": "分时段三种价格",
+  "yourTariffBandedHint": "适用于 2.0TD 合同",
+  "yourTariffFlat": "每 kWh 价格",
+  "yourTariffPunta": "高峰（punta）",
+  "yourTariffLlano": "平段（llano）",
+  "yourTariffValle": "低谷（valle）",
+  "yourTariffBeforeTax": "税前",
+  "yourTariffForget": "删除我的电价",
+  "chargeTitle": "给汽车充电",
+  "chargeOpen": "规划充电",
+  "chargeSubtitle": "截止时间前最便宜的几个小时，即使它们不连续。",
+  "chargeTarget": "所需电量（kWh）",
+  "chargePower": "充电功率（kW）",
+  "chargeReadyBy": "完成时间",
+  "chargeMinutes": "{minutes} 分钟",
+  "chargeDelivers": "可充 {energy} kWh",
+  "chargeAverage": "平均 {price} {unit}",
+  "chargeShort": "到时还差 {energy} kWh",
+  "sectionPrices": "电价",
+  "seriesLabel": "PVPC 系列",
+  "seriesMainland": "半岛、加那利和巴利阿里",
+  "seriesMainlandHint": "三地共用一个发布价格",
+  "seriesCeutaHint": "有自己的发布价格",
+  "generationTitle": "今天的电网",
+  "generationRenewable": "可再生能源 {share}",
+  "generationCarbon": "每 kWh {grams}",
+  "generationDaily": "全天数据。不发布逐小时数据。",
+  "sharePlan": "分享计划",
+  "sharePlanBody": "{appliance}：{from} 至 {to}，约 {cost} EUR",
+  "alertTomorrowTitle": "明天的电价已发布",
+  "alertTomorrowBody": "明天最便宜：{from} 至 {to}",
+  "alertTomorrowSwitch": "明天最便宜的小时",
+  "alertTomorrowHint": "在次日电价发布的当晚提醒",
+  "digestTitle": "你的一周",
+  "digestBody": "{count, plural, other{{count} 次运行，{cost} EUR。}}",
+  "digestStreak": "连续 {days} 天。",
+  "digestSwitch": "每周总结",
+  "digestHint": "周日晚上回顾你运行过的电器",
+  "updateTitle": "有新版本可用",
+  "updateBody": "当前版本已不是最新版。更新后可获得最新的修复和改进。",
+  "updateVersion": "版本 {version}",
+  "updateNow": "更新",
+  "updateLater": "以后",
+  "tomorrowAverageLabel": "明天平均",
+  "tomorrowPendingValue": "{time} 之后",
+  "tomorrowPendingDetail": "次日电价发布时",
+  "tomorrowBelow": "比今天低 {percent}%",
+  "tomorrowAbove": "比今天高 {percent}%",
+  "tomorrowLevel": "与今天差不多",
+  "tomorrowCheapestAt": "最便宜在 {period}",
+  "windowCostLabel": "费用约",
+  "windowSavingLabel": "约可节省",
+  "windowSavingDetail": "与最贵的时段相比"
+}

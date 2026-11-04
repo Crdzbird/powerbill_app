@@ -169,8 +169,31 @@ void main() {
   });
 
   group('the cubit', () {
-    test('starts off when nothing is stored', () {
-      expect(GlassCubit(MemoryPreferences()).state, isFalse);
+    test('a fresh iOS install starts with glass on', () {
+      final cubit = GlassCubit(
+        MemoryPreferences(),
+        platform: TargetPlatform.iOS,
+      );
+      expect(cubit.state, isTrue);
+    });
+
+    test('a fresh Android install starts with it off', () {
+      final cubit = GlassCubit(
+        MemoryPreferences(),
+        platform: TargetPlatform.android,
+      );
+      expect(cubit.state, isFalse);
+    });
+
+    test('turning it off on iOS is what the next launch reads', () async {
+      final preferences = MemoryPreferences();
+      await GlassCubit(
+        preferences,
+        platform: TargetPlatform.iOS,
+      ).change(enabled: false);
+
+      final next = GlassCubit(preferences, platform: TargetPlatform.iOS);
+      expect(next.state, isFalse);
     });
 
     test('starts from what was stored', () {

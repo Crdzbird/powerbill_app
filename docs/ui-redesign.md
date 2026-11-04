@@ -15,7 +15,7 @@ Pinned, and honoured throughout: the steel blue the controls already use, the
 Kansas typeface and the other seven the user can pick, the token set in
 `powerbill_ui`, the colour-vision work (a price band is never carried by colour
 alone), thirteen languages including Arabic right to left, and Liquid Glass as
-an opt-in chrome material.
+a chrome material that starts on for iOS and can be turned off in Settings.
 
 ## The finding
 

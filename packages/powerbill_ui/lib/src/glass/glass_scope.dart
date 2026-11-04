@@ -6,7 +6,8 @@ import 'package:material_ui/material_ui.dart';
 ///
 ///   1. the platform is iOS — this is an iOS material, and on Android it
 ///      would read as a foreign element rather than a native one;
-///   2. the user turned it on, because it is opt-in rather than a default;
+///   2. the user has it on, which a fresh iOS install does until Settings
+///      says otherwise;
 ///   3. reduce-transparency is off;
 ///   4. high contrast is off.
 ///
@@ -27,7 +28,7 @@ final class GlassScope extends InheritedWidget {
     this.reduceTransparency = false,
   });
 
-  /// Whether the user opted in.
+  /// Whether the user has the effect on.
   final bool enabled;
 
   /// The in-app reduce-transparency preference.
@@ -77,7 +78,7 @@ final class GlassScope extends InheritedWidget {
   /// sheets veto for exactly that reason, having been tried frosted and found
   /// unreadable with a list showing through a list. A request is not absolute
   /// because the things [isActiveIn] checks are not preferences to be talked
-  /// out of: the wrong platform, a user who never opted in, reduce
+  /// out of: the wrong platform, a user who turned it off, reduce
   /// transparency, high contrast. Letting `glass: true` punch through those
   /// would hand any call site a way to undo the accessibility guarantees, and
   /// the surface that most wants to be beautiful is rarely the one that should

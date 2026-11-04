@@ -49,7 +49,7 @@ Worth stating, because it is most of the app and it makes the gaps legible:
 * every snack bar goes through `GlassSnackBar`, which resolves the material at
   the call site because the overlay sits above the scope. That subtlety is
   documented where it matters;
-* `GlassScope` gates glass on iOS **and** opt-in **and** reduce-transparency
+* `GlassScope` gates glass on iOS **and** the setting **and** reduce-transparency
   **and** high contrast. The last two are the reason this passes an
   accessibility read rather than failing one;
 * no raw `showDialog`, `PopupMenuButton`, `DropdownButton`, `TabBar` or

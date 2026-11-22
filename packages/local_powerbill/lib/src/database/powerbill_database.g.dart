@@ -569,6 +569,30 @@ class $PowerbillsTable extends Powerbills
     requiredDuringInsert: false,
     defaultValue: const Constant(''),
   );
+  static const VerificationMeta _periodLabelMeta = const VerificationMeta(
+    'periodLabel',
+  );
+  @override
+  late final GeneratedColumn<String> periodLabel = GeneratedColumn<String>(
+    'period_label',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _labelLanguageMeta = const VerificationMeta(
+    'labelLanguage',
+  );
+  @override
+  late final GeneratedColumn<String> labelLanguage = GeneratedColumn<String>(
+    'label_language',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
   static const VerificationMeta _cheapestMeta = const VerificationMeta(
     'cheapest',
   );
@@ -598,6 +622,8 @@ class $PowerbillsTable extends Powerbills
     localStartTime,
     localEndTime,
     hourLabel,
+    periodLabel,
+    labelLanguage,
     cheapest,
   ];
   @override
@@ -690,6 +716,24 @@ class $PowerbillsTable extends Powerbills
         hourLabel.isAcceptableOrUnknown(data['hour_label']!, _hourLabelMeta),
       );
     }
+    if (data.containsKey('period_label')) {
+      context.handle(
+        _periodLabelMeta,
+        periodLabel.isAcceptableOrUnknown(
+          data['period_label']!,
+          _periodLabelMeta,
+        ),
+      );
+    }
+    if (data.containsKey('label_language')) {
+      context.handle(
+        _labelLanguageMeta,
+        labelLanguage.isAcceptableOrUnknown(
+          data['label_language']!,
+          _labelLanguageMeta,
+        ),
+      );
+    }
     if (data.containsKey('cheapest')) {
       context.handle(
         _cheapestMeta,
@@ -757,6 +801,14 @@ class $PowerbillsTable extends Powerbills
         DriftSqlType.string,
         data['${effectivePrefix}hour_label'],
       )!,
+      periodLabel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}period_label'],
+      )!,
+      labelLanguage: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}label_language'],
+      )!,
       cheapest: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}cheapest'],
@@ -805,33 +857,20 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
   /// the fifth decimal away.
   final String amount;
 
-  /// The price already rendered for a language, e.g. `"0,23052 €/kWh"`.
-  ///
-  /// Stored for the same reason [localStartTime] and [hourLabel] are: the
-  /// offline read path can only render identically to the online one if the
-  /// server's rendering is kept. The client cannot re-derive this — it does
-  /// not know the language's separators, the currency symbol or the unit.
-  ///
-  /// Unlike the other display fields this one is **language-dependent**, so a
-  /// row cached in Catalan still says Catalan after the user switches to
-  /// German, until the next fetch replaces it. Empty on rows cached before
-  /// this column existed, which is why every read site falls back to
-  /// formatting [amount] rather than showing a blank.
+  /// The price rendered for a language, e.g. `"0,23052 €/kWh"`, stored so the
+  /// offline read renders like the online one. Language-dependent, and empty
+  /// on rows cached before it existed, so every reader falls back to [amount].
   final String amountLabel;
 
   /// The same price with consumer tax added, as the server computed it.
   ///
-  /// Stored rather than derived. The client used to multiply by a hard-coded
-  /// 1.21, which is right until the day Spanish electricity VAT moves by
-  /// decree, as it has several times. Empty on rows cached before this column
-  /// existed, and empty on the wholesale series, where consumer tax does not
-  /// apply and adding it would produce a figure nobody is billed. Both cases
-  /// fall back to the client's own arithmetic, which is why they are empty
-  /// rather than zero.
+  /// Stored rather than derived: the client used to multiply by a hard-coded
+  /// 1.21, right until the day Spanish VAT moves by decree. Empty on rows
+  /// cached before this column, and on wholesale, where consumer tax does not
+  /// apply. Empty rather than zero, since a zero would read as free power.
   final String amountWithTax;
 
-  /// That figure already rendered for a language, like [amountLabel] and with
-  /// the same caveat: it says whatever language it was fetched in.
+  /// That figure rendered for a language, with [amountLabel]'s caveat.
   final String amountWithTaxLabel;
 
   /// The tariff day, e.g. `"2026-08-02"`. A date, not a moment.
@@ -850,6 +889,14 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
   /// 15-minute wholesale series. Do not parse it; display it.
   final String hourLabel;
 
+  /// The hour range written for a language, e.g. `"12-1 PM"`. Shown only
+  /// while [labelLanguage] is the language on screen, since a row keeps the
+  /// language it was fetched in until the next fetch replaces it.
+  final String periodLabel;
+
+  /// The `X-Language` tag this row's labels were written in, or empty.
+  final String labelLanguage;
+
   /// Whether this is the cheapest interval of its day.
   final bool cheapest;
   const PowerbillEntity({
@@ -865,6 +912,8 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
     required this.localStartTime,
     required this.localEndTime,
     required this.hourLabel,
+    required this.periodLabel,
+    required this.labelLanguage,
     required this.cheapest,
   });
   @override
@@ -890,6 +939,8 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
     map['local_start_time'] = Variable<String>(localStartTime);
     map['local_end_time'] = Variable<String>(localEndTime);
     map['hour_label'] = Variable<String>(hourLabel);
+    map['period_label'] = Variable<String>(periodLabel);
+    map['label_language'] = Variable<String>(labelLanguage);
     map['cheapest'] = Variable<bool>(cheapest);
     return map;
   }
@@ -908,6 +959,8 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
       localStartTime: Value(localStartTime),
       localEndTime: Value(localEndTime),
       hourLabel: Value(hourLabel),
+      periodLabel: Value(periodLabel),
+      labelLanguage: Value(labelLanguage),
       cheapest: Value(cheapest),
     );
   }
@@ -932,6 +985,8 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
       localStartTime: serializer.fromJson<String>(json['localStartTime']),
       localEndTime: serializer.fromJson<String>(json['localEndTime']),
       hourLabel: serializer.fromJson<String>(json['hourLabel']),
+      periodLabel: serializer.fromJson<String>(json['periodLabel']),
+      labelLanguage: serializer.fromJson<String>(json['labelLanguage']),
       cheapest: serializer.fromJson<bool>(json['cheapest']),
     );
   }
@@ -951,6 +1006,8 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
       'localStartTime': serializer.toJson<String>(localStartTime),
       'localEndTime': serializer.toJson<String>(localEndTime),
       'hourLabel': serializer.toJson<String>(hourLabel),
+      'periodLabel': serializer.toJson<String>(periodLabel),
+      'labelLanguage': serializer.toJson<String>(labelLanguage),
       'cheapest': serializer.toJson<bool>(cheapest),
     };
   }
@@ -968,6 +1025,8 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
     String? localStartTime,
     String? localEndTime,
     String? hourLabel,
+    String? periodLabel,
+    String? labelLanguage,
     bool? cheapest,
   }) => PowerbillEntity(
     id: id ?? this.id,
@@ -982,6 +1041,8 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
     localStartTime: localStartTime ?? this.localStartTime,
     localEndTime: localEndTime ?? this.localEndTime,
     hourLabel: hourLabel ?? this.hourLabel,
+    periodLabel: periodLabel ?? this.periodLabel,
+    labelLanguage: labelLanguage ?? this.labelLanguage,
     cheapest: cheapest ?? this.cheapest,
   );
   PowerbillEntity copyWithCompanion(PowerbillsCompanion data) {
@@ -1010,6 +1071,12 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
           ? data.localEndTime.value
           : this.localEndTime,
       hourLabel: data.hourLabel.present ? data.hourLabel.value : this.hourLabel,
+      periodLabel: data.periodLabel.present
+          ? data.periodLabel.value
+          : this.periodLabel,
+      labelLanguage: data.labelLanguage.present
+          ? data.labelLanguage.value
+          : this.labelLanguage,
       cheapest: data.cheapest.present ? data.cheapest.value : this.cheapest,
     );
   }
@@ -1029,6 +1096,8 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
           ..write('localStartTime: $localStartTime, ')
           ..write('localEndTime: $localEndTime, ')
           ..write('hourLabel: $hourLabel, ')
+          ..write('periodLabel: $periodLabel, ')
+          ..write('labelLanguage: $labelLanguage, ')
           ..write('cheapest: $cheapest')
           ..write(')'))
         .toString();
@@ -1048,6 +1117,8 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
     localStartTime,
     localEndTime,
     hourLabel,
+    periodLabel,
+    labelLanguage,
     cheapest,
   );
   @override
@@ -1066,6 +1137,8 @@ class PowerbillEntity extends DataClass implements Insertable<PowerbillEntity> {
           other.localStartTime == this.localStartTime &&
           other.localEndTime == this.localEndTime &&
           other.hourLabel == this.hourLabel &&
+          other.periodLabel == this.periodLabel &&
+          other.labelLanguage == this.labelLanguage &&
           other.cheapest == this.cheapest);
 }
 
@@ -1082,6 +1155,8 @@ class PowerbillsCompanion extends UpdateCompanion<PowerbillEntity> {
   final Value<String> localStartTime;
   final Value<String> localEndTime;
   final Value<String> hourLabel;
+  final Value<String> periodLabel;
+  final Value<String> labelLanguage;
   final Value<bool> cheapest;
   const PowerbillsCompanion({
     this.id = const Value.absent(),
@@ -1096,6 +1171,8 @@ class PowerbillsCompanion extends UpdateCompanion<PowerbillEntity> {
     this.localStartTime = const Value.absent(),
     this.localEndTime = const Value.absent(),
     this.hourLabel = const Value.absent(),
+    this.periodLabel = const Value.absent(),
+    this.labelLanguage = const Value.absent(),
     this.cheapest = const Value.absent(),
   });
   PowerbillsCompanion.insert({
@@ -1111,6 +1188,8 @@ class PowerbillsCompanion extends UpdateCompanion<PowerbillEntity> {
     this.localStartTime = const Value.absent(),
     this.localEndTime = const Value.absent(),
     this.hourLabel = const Value.absent(),
+    this.periodLabel = const Value.absent(),
+    this.labelLanguage = const Value.absent(),
     this.cheapest = const Value.absent(),
   }) : sourceCode = Value(sourceCode),
        startsAt = Value(startsAt),
@@ -1130,6 +1209,8 @@ class PowerbillsCompanion extends UpdateCompanion<PowerbillEntity> {
     Expression<String>? localStartTime,
     Expression<String>? localEndTime,
     Expression<String>? hourLabel,
+    Expression<String>? periodLabel,
+    Expression<String>? labelLanguage,
     Expression<bool>? cheapest,
   }) {
     return RawValuesInsertable({
@@ -1146,6 +1227,8 @@ class PowerbillsCompanion extends UpdateCompanion<PowerbillEntity> {
       if (localStartTime != null) 'local_start_time': localStartTime,
       if (localEndTime != null) 'local_end_time': localEndTime,
       if (hourLabel != null) 'hour_label': hourLabel,
+      if (periodLabel != null) 'period_label': periodLabel,
+      if (labelLanguage != null) 'label_language': labelLanguage,
       if (cheapest != null) 'cheapest': cheapest,
     });
   }
@@ -1163,6 +1246,8 @@ class PowerbillsCompanion extends UpdateCompanion<PowerbillEntity> {
     Value<String>? localStartTime,
     Value<String>? localEndTime,
     Value<String>? hourLabel,
+    Value<String>? periodLabel,
+    Value<String>? labelLanguage,
     Value<bool>? cheapest,
   }) {
     return PowerbillsCompanion(
@@ -1178,6 +1263,8 @@ class PowerbillsCompanion extends UpdateCompanion<PowerbillEntity> {
       localStartTime: localStartTime ?? this.localStartTime,
       localEndTime: localEndTime ?? this.localEndTime,
       hourLabel: hourLabel ?? this.hourLabel,
+      periodLabel: periodLabel ?? this.periodLabel,
+      labelLanguage: labelLanguage ?? this.labelLanguage,
       cheapest: cheapest ?? this.cheapest,
     );
   }
@@ -1225,6 +1312,12 @@ class PowerbillsCompanion extends UpdateCompanion<PowerbillEntity> {
     if (hourLabel.present) {
       map['hour_label'] = Variable<String>(hourLabel.value);
     }
+    if (periodLabel.present) {
+      map['period_label'] = Variable<String>(periodLabel.value);
+    }
+    if (labelLanguage.present) {
+      map['label_language'] = Variable<String>(labelLanguage.value);
+    }
     if (cheapest.present) {
       map['cheapest'] = Variable<bool>(cheapest.value);
     }
@@ -1246,6 +1339,8 @@ class PowerbillsCompanion extends UpdateCompanion<PowerbillEntity> {
           ..write('localStartTime: $localStartTime, ')
           ..write('localEndTime: $localEndTime, ')
           ..write('hourLabel: $hourLabel, ')
+          ..write('periodLabel: $periodLabel, ')
+          ..write('labelLanguage: $labelLanguage, ')
           ..write('cheapest: $cheapest')
           ..write(')'))
         .toString();
@@ -2745,6 +2840,8 @@ typedef $$PowerbillsTableCreateCompanionBuilder =
       Value<String> localStartTime,
       Value<String> localEndTime,
       Value<String> hourLabel,
+      Value<String> periodLabel,
+      Value<String> labelLanguage,
       Value<bool> cheapest,
     });
 typedef $$PowerbillsTableUpdateCompanionBuilder =
@@ -2761,6 +2858,8 @@ typedef $$PowerbillsTableUpdateCompanionBuilder =
       Value<String> localStartTime,
       Value<String> localEndTime,
       Value<String> hourLabel,
+      Value<String> periodLabel,
+      Value<String> labelLanguage,
       Value<bool> cheapest,
     });
 
@@ -2851,6 +2950,16 @@ class $$PowerbillsTableFilterComposer
 
   ColumnFilters<String> get hourLabel => $composableBuilder(
     column: $table.hourLabel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get periodLabel => $composableBuilder(
+    column: $table.periodLabel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get labelLanguage => $composableBuilder(
+    column: $table.labelLanguage,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2947,6 +3056,16 @@ class $$PowerbillsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get periodLabel => $composableBuilder(
+    column: $table.periodLabel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get labelLanguage => $composableBuilder(
+    column: $table.labelLanguage,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<bool> get cheapest => $composableBuilder(
     column: $table.cheapest,
     builder: (column) => ColumnOrderings(column),
@@ -3028,6 +3147,16 @@ class $$PowerbillsTableAnnotationComposer
   GeneratedColumn<String> get hourLabel =>
       $composableBuilder(column: $table.hourLabel, builder: (column) => column);
 
+  GeneratedColumn<String> get periodLabel => $composableBuilder(
+    column: $table.periodLabel,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get labelLanguage => $composableBuilder(
+    column: $table.labelLanguage,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<bool> get cheapest =>
       $composableBuilder(column: $table.cheapest, builder: (column) => column);
 
@@ -3095,6 +3224,8 @@ class $$PowerbillsTableTableManager
                 Value<String> localStartTime = const Value.absent(),
                 Value<String> localEndTime = const Value.absent(),
                 Value<String> hourLabel = const Value.absent(),
+                Value<String> periodLabel = const Value.absent(),
+                Value<String> labelLanguage = const Value.absent(),
                 Value<bool> cheapest = const Value.absent(),
               }) => PowerbillsCompanion(
                 id: id,
@@ -3109,6 +3240,8 @@ class $$PowerbillsTableTableManager
                 localStartTime: localStartTime,
                 localEndTime: localEndTime,
                 hourLabel: hourLabel,
+                periodLabel: periodLabel,
+                labelLanguage: labelLanguage,
                 cheapest: cheapest,
               ),
           createCompanionCallback:
@@ -3125,6 +3258,8 @@ class $$PowerbillsTableTableManager
                 Value<String> localStartTime = const Value.absent(),
                 Value<String> localEndTime = const Value.absent(),
                 Value<String> hourLabel = const Value.absent(),
+                Value<String> periodLabel = const Value.absent(),
+                Value<String> labelLanguage = const Value.absent(),
                 Value<bool> cheapest = const Value.absent(),
               }) => PowerbillsCompanion.insert(
                 id: id,
@@ -3139,6 +3274,8 @@ class $$PowerbillsTableTableManager
                 localStartTime: localStartTime,
                 localEndTime: localEndTime,
                 hourLabel: hourLabel,
+                periodLabel: periodLabel,
+                labelLanguage: labelLanguage,
                 cheapest: cheapest,
               ),
           withReferenceMapper: (p0) => p0

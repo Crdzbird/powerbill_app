@@ -14,8 +14,19 @@ const defaultSourceCode = 'ree_pvpc';
 /// fields are carried across verbatim rather than re-derived, so a row read
 /// back out of the cache renders exactly like the one that came off the wire —
 /// including on a device that is not in the publication timezone.
+///
+/// The one field that does not cross is the language the labels were written
+/// in, which the wire row does not carry. Every row stored is stamped with the
+/// `X-Language` tag it was requested in, so a range fetched in English is not
+/// shown on a Spanish screen.
 final class PowerbillTransformer
     with TransformMapper<PowerbillEntity, Powerbill> {
+  /// Stamps stored rows with [language], by default the tag the client sends.
+  PowerbillTransformer({String? Function()? language})
+    : _language = language ?? (() => ApiLanguage.tag);
+
+  final String? Function() _language;
+
   @override
   Powerbill toDomain(PowerbillEntity entity) => Powerbill(
     id: entity.id,
@@ -29,6 +40,7 @@ final class PowerbillTransformer
     localStartTime: entity.localStartTime,
     localEndTime: entity.localEndTime,
     hourLabel: entity.hourLabel,
+    periodLabel: entity.periodLabel,
     source: entity.sourceCode,
     cheapest: entity.cheapest,
   );
@@ -50,6 +62,8 @@ final class PowerbillTransformer
     localStartTime: domain.localStartTime,
     localEndTime: domain.localEndTime,
     hourLabel: domain.hourLabel,
+    periodLabel: domain.periodLabel,
+    labelLanguage: _language() ?? '',
     cheapest: domain.cheapest,
   );
 

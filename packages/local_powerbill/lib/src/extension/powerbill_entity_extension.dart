@@ -7,14 +7,10 @@ import 'package:local_powerbill/src/database/powerbill_database.dart';
 /// logic that used to live on a hand-written entity lives here instead. It is
 /// all derived — nothing here reads the device's timezone.
 extension PowerbillEntityX on PowerbillEntity {
-  /// The price as an exact decimal, safe for arithmetic and comparison.
-  ///
-  /// The canonical value stays the string the API sent; this parses it on
-  /// demand rather than storing a lossy [double].
+  /// The price as an exact decimal, parsed on demand from the API's string.
   Decimal get value => Decimal.tryParse(amount) ?? Decimal.zero;
 
-  /// Whether this interval's price is below zero — a real, recurring case on
-  /// the wholesale series, not a data error.
+  /// Whether this price is below zero, which the wholesale series often is.
   bool get isNegative => value < Decimal.zero;
 
   /// Whether this row holds a real interval rather than a placeholder.
@@ -30,21 +26,23 @@ extension PowerbillEntityX on PowerbillEntity {
     return !utc.isBefore(startsAt) && utc.isBefore(endsAt);
   }
 
-  /// A display range built from the pre-rendered wall-clock fields.
-  ///
-  /// Prefers [hourLabel] — it is what the publisher itself prints. Never
-  /// derived from [startsAt], which would render in the device's zone.
+  /// The publisher's range: [hourLabel], or the wall-clock fields joined when
+  /// it is absent. Never derived from [startsAt], which is in the device zone.
   String get displayRange {
     if (hourLabel.isNotEmpty) return hourLabel;
     if (localStartTime.isEmpty && localEndTime.isEmpty) return '';
     return '$localStartTime-$localEndTime';
   }
 
-  /// The interval's start as fractional hours, e.g. `"00:15"` -> `0.25`.
-  ///
-  /// Parses the pre-rendered wall-clock string purely to place a point on a
-  /// chart. That is a display-string-to-pixel conversion, not timezone
-  /// arithmetic: no zone is consulted and no instant is shifted.
+  /// The range written for [language], an `X-Language` tag, when this row was
+  /// fetched in it, and [displayRange] otherwise.
+  String rangeFor(String language) =>
+      periodLabel.isNotEmpty && _tag(labelLanguage) == _tag(language)
+      ? periodLabel
+      : displayRange;
+
+  /// The interval's start as fractional hours, `"00:15"` as `0.25`, to place a
+  /// point on a chart. No zone is consulted and no instant is shifted.
   double get fractionalStartHour => _fractionalHour(localStartTime) ?? 0;
 
   /// The interval's end as fractional hours.
@@ -73,9 +71,8 @@ extension PriceStatsEntityX on PriceStatsEntity {
   /// Time-weighted mean, or null when nothing was published.
   Decimal? get average => _decimalOrNull(averageAmount);
 
-  /// Whether the source actually published anything for this day.
-  ///
-  /// Gate charts and tiles on this rather than on `average ?? 0`.
+  /// Whether the source published anything for this day. Gate on this rather
+  /// than on `average ?? 0`.
   bool get hasData => min != null || max != null || average != null;
 
   /// The spread between dearest and cheapest, or null without data.
@@ -100,3 +97,5 @@ double? _fractionalHour(String wallClock) {
   if (hour == null || minute == null) return null;
   return hour + minute / 60.0;
 }
+
+String _tag(String language) => language.replaceAll('_', '-');

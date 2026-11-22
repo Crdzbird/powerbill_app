@@ -818,12 +818,6 @@ abstract class AppLocalizations {
   /// **'Update'**
   String get update;
 
-  /// Time in chart
-  ///
-  /// In en_EN, this message translates to:
-  /// **'{time}'**
-  String chartTime(DateTime time);
-
   /// No description provided for @dayPrices.
   ///
   /// In en_EN, this message translates to:

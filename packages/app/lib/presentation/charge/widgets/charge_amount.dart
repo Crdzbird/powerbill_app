@@ -1,3 +1,5 @@
+import 'package:app/models/extensions/clock_label.dart';
+import 'package:app/models/extensions/rounded_price.dart';
 import 'package:app/presentation/charge/cubit/charge_cubit.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -33,7 +35,7 @@ class ChargeAmount extends StatelessWidget {
           child: const Icon(Icons.remove),
         ),
         Text(
-          value.toString(),
+          value.quantityIn(context),
           style: context.textTheme.titleMedium?.copyWith(
             fontFeatures: const [FontFeature.tabularFigures()],
           ),
@@ -73,7 +75,7 @@ class ChargeDeadline extends StatelessWidget {
             for (final interval in state.deadlines)
               DropdownMenuItem(
                 value: interval.endsAt,
-                child: Text(interval.localEndTime),
+                child: Text(interval.localEndTime.clockIn(context)),
               ),
           ],
           onChanged: (value) =>

@@ -1,3 +1,4 @@
+import 'package:app/models/extensions/clock_label.dart';
 import 'package:app/presentation/best_hours/widgets/window_span.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
@@ -37,7 +38,9 @@ final class WindowHeadline extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                context.l10n.recommendedSlot(window.startLabel),
+                context.l10n.recommendedSlot(
+                  window.startLabel.clockIn(context),
+                ),
                 style: context.textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),
@@ -52,7 +55,10 @@ final class WindowHeadline extends StatelessWidget {
           ],
         ),
         Text(
-          '${context.l10n.slotRange(window.startLabel, window.endLabel)}'
+          '${context.l10n.slotRange(
+            window.startLabel.clockIn(context),
+            window.endLabel.clockIn(context),
+          )}'
           '  ·  ${formatSpan(context, window.span)}',
           style: context.textTheme.bodyMedium?.copyWith(
             color: context.colorScheme.onSurfaceVariant,

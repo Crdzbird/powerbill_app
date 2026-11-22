@@ -63,7 +63,11 @@ void main() {
         _host(TomorrowTile(today: today, tomorrow: const [])),
       );
 
-      expect(find.text('After 20:15'), findsOneWidget);
+      expect(
+        find.textContaining(RegExp(r'^After 8:15\sPM$')),
+        findsOneWidget,
+        reason: 'the publish time, on the clock English reads',
+      );
     });
 
     testWidgets('says which way tomorrow goes once they are', (tester) async {

@@ -1,4 +1,4 @@
-import 'package:app/models/extensions/price_extension.dart';
+import 'package:app/models/extensions/rounded_price.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:decimal/decimal.dart';
 import 'package:material_ui/material_ui.dart';
@@ -26,7 +26,7 @@ class ChargeSummary extends StatelessWidget {
           spacing: 6,
           children: [
             Text(
-              context.l10n.estimatedCost(plan.cost.asPrice),
+              context.l10n.estimatedCost(plan.cost.preciseIn(context)),
               style: context.textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w700,
                 color: context.colorScheme.onPrimaryContainer,
@@ -37,7 +37,7 @@ class ChargeSummary extends StatelessWidget {
               // minutes rounded up, so the plan usually delivers a hair more
               // than was asked for, and printed exactly that reached the
               // screen as "20.0033333333 kWh".
-              context.l10n.chargeDelivers(plan.energy.forDisplay),
+              context.l10n.chargeDelivers(plan.energy.quantityIn(context)),
               style: context.textTheme.bodyMedium?.copyWith(
                 color: context.colorScheme.onPrimaryContainer,
               ),
@@ -45,7 +45,7 @@ class ChargeSummary extends StatelessWidget {
             if (average != null)
               Text(
                 context.l10n.chargeAverage(
-                  average.asPrice,
+                  average.preciseIn(context),
                   TextAmountNoTax.defaultUnit,
                 ),
                 style: context.textTheme.labelMedium?.copyWith(
@@ -57,7 +57,7 @@ class ChargeSummary extends StatelessWidget {
             // admits the deadline arrives first.
             if (plan.isShort && plan.target > Decimal.zero)
               Text(
-                context.l10n.chargeShort(plan.shortfall.forDisplay),
+                context.l10n.chargeShort(plan.shortfall.quantityIn(context)),
                 style: context.textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.w700,
                   color: context.colorScheme.error,

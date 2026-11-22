@@ -1,4 +1,5 @@
 import 'package:app/models/day_shape.dart';
+import 'package:app/models/extensions/clock_label.dart';
 import 'package:app/models/extensions/ltr_isolate.dart';
 import 'package:app/models/extensions/rounded_price.dart';
 import 'package:app/presentation/best_hours/models/appliance.dart';
@@ -54,7 +55,10 @@ class AlternativeTile extends StatelessWidget {
               ),
             ),
       title: Text(
-        context.l10n.slotRange(window.startLabel, window.endLabel),
+        context.l10n.slotRange(
+          window.startLabel.clockIn(context),
+          window.endLabel.clockIn(context),
+        ),
         style: context.textTheme.bodyLarge,
       ),
       subtitle: Text(

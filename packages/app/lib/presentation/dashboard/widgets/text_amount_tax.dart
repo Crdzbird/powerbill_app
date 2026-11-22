@@ -1,5 +1,6 @@
 import 'package:app/models/extensions/ltr_isolate.dart';
 import 'package:app/models/extensions/price_extension.dart';
+import 'package:app/models/extensions/rounded_price.dart';
 import 'package:app/models/extensions/widget_extension.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:decimal/decimal.dart';
@@ -74,12 +75,14 @@ class TextAmountTax extends StatelessWidget {
         // the unit a separate run, which bidi then ordered against the Arabic
         // paragraph — `€/kWh` rendered as `kWh/€`.
         context.l10n.costRenderedWithTax(
-          '${(_taxed ?? _amount?.withIva)?.asPrice ?? '—'} $_currency'
-              .ltrIsolated,
+          '${_figure(context)} $_currency'.ltrIsolated,
         ),
         style: style,
         textAlign: TextAlign.center,
       ),
     );
   }
+
+  String _figure(BuildContext context) =>
+      (_taxed ?? _amount?.withIva)?.preciseIn(context) ?? '-';
 }

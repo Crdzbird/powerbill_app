@@ -53,6 +53,7 @@ final class Powerbill extends Equatable {
     this.localStartTime = '',
     this.localEndTime = '',
     this.hourLabel = '',
+    this.periodLabel = '',
     this.source = '',
     this.cheapest = false,
   });
@@ -77,6 +78,7 @@ final class Powerbill extends Equatable {
       localStartTime: json['local_start_time'] as String? ?? '',
       localEndTime: json['local_end_time'] as String? ?? '',
       hourLabel: json['hour_label'] as String? ?? '',
+      periodLabel: json['period_label'] as String? ?? '',
       source: json['source'] as String? ?? '',
       cheapest: json['cheapest'] as bool? ?? false,
     );
@@ -96,11 +98,8 @@ final class Powerbill extends Equatable {
     return Powerbill.empty();
   }
 
-  /// A placeholder with no interval and a zero amount.
-  ///
-  /// Deliberately anchored at the epoch rather than `DateTime.now()`: a
-  /// sentinel that silently claims to be "now" is how a missing row ends up
-  /// rendered as if it were the current tariff.
+  /// A placeholder with no interval and a zero amount, anchored at the epoch
+  /// so a missing row can never pass for the current tariff.
   factory Powerbill.empty() => Powerbill(
     startsAt: DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
     endsAt: DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
@@ -117,21 +116,13 @@ final class Powerbill extends Equatable {
   /// Absolute instant this interval ends. Held in UTC.
   final DateTime endsAt;
 
-  /// The price, as the exact decimal string the API sent, e.g. `"0.20669"`.
-  ///
-  /// **Kept as a [String] on purpose.** Prices run to five decimal places and
-  /// small differences matter, so this must never round-trip through a
-  /// [double]. Use [value] for arithmetic and comparisons.
-  ///
-  /// Prices can be negative — the wholesale series regularly goes below zero
-  /// when Spanish solar output is high.
+  /// The price as the exact decimal string the API sent, e.g. `"0.20669"`,
+  /// never a [double], and sometimes negative on the wholesale series. Use
+  /// [value] for arithmetic and comparisons.
   final String amount;
 
   /// The same price rendered for the requested language, e.g. `0,23052 €/kWh`.
-  ///
-  /// Display only. Empty when the server had no value to render, and empty on
-  /// anything cached before this field existed — a caller has to fall back
-  /// rather than show a blank price.
+  /// Display only, and empty when there was nothing to render.
   final String amountLabel;
 
   /// The same price with consumer tax added, exactly as the server computed
@@ -159,6 +150,10 @@ final class Powerbill extends Equatable {
   /// **Not always an hour.** The wholesale series is published on 15-minute
   /// intervals, where this reads `"00:00-00:15"`. Do not parse it — display it.
   final String hourLabel;
+
+  /// The same range written for the requested language, e.g. `"12-1 PM"`.
+  /// Display only, and empty when the server did not send one.
+  final String periodLabel;
 
   /// Which series this row came from, e.g. `ree_pvpc`.
   final String source;
@@ -223,6 +218,7 @@ final class Powerbill extends Equatable {
     String? localStartTime,
     String? localEndTime,
     String? hourLabel,
+    String? periodLabel,
     String? source,
     bool? cheapest,
   }) {
@@ -238,6 +234,7 @@ final class Powerbill extends Equatable {
       localStartTime: localStartTime ?? this.localStartTime,
       localEndTime: localEndTime ?? this.localEndTime,
       hourLabel: hourLabel ?? this.hourLabel,
+      periodLabel: periodLabel ?? this.periodLabel,
       source: source ?? this.source,
       cheapest: cheapest ?? this.cheapest,
     );
@@ -256,6 +253,7 @@ final class Powerbill extends Equatable {
     'local_start_time': localStartTime,
     'local_end_time': localEndTime,
     'hour_label': hourLabel,
+    'period_label': periodLabel,
     'source': source,
     'cheapest': cheapest,
   };
@@ -279,6 +277,7 @@ final class Powerbill extends Equatable {
     localStartTime,
     localEndTime,
     hourLabel,
+    periodLabel,
     source,
     cheapest,
   ];

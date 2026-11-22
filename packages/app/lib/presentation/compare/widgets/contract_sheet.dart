@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:app/models/extensions/rounded_price.dart';
 import 'package:app/presentation/compare/cubit/verdict/tariff_verdict_cubit.dart';
 import 'package:app/presentation/compare/models/energy_contract.dart';
 import 'package:app/presentation/compare/widgets/contract_draft.dart';
@@ -22,9 +23,15 @@ class ContractSheet extends StatefulWidget {
 }
 
 class _ContractSheetState extends State<ContractSheet> {
-  late final _punta = TextEditingController(text: _initial?.punta.toString());
-  late final _llano = TextEditingController(text: _initial?.llano.toString());
-  late final _valle = TextEditingController(text: _initial?.valle.toString());
+  late final _punta = TextEditingController(
+    text: _initial?.punta.editableIn(context),
+  );
+  late final _llano = TextEditingController(
+    text: _initial?.llano.editableIn(context),
+  );
+  late final _valle = TextEditingController(
+    text: _initial?.valle.editableIn(context),
+  );
   late bool _banded = !(_initial?.isFixed ?? true);
 
   EnergyContract? get _initial =>

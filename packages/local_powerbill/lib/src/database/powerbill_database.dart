@@ -28,8 +28,13 @@ part 'powerbill_database.g.dart';
 /// bug, and this table is a cache the next fetch refills. The abandoned
 /// sqflite file is a few KB and is reclaimed on uninstall.
 @DriftDatabase(
-  tables: [PriceSources, Powerbills, DailyPriceStats, Subscriptions,
-      SubscriptionTopics],
+  tables: [
+    PriceSources,
+    Powerbills,
+    DailyPriceStats,
+    Subscriptions,
+    SubscriptionTopics,
+  ],
   daos: [PowerbillDao],
 )
 class PowerbillDatabase extends _$PowerbillDatabase {
@@ -43,7 +48,7 @@ class PowerbillDatabase extends _$PowerbillDatabase {
   PowerbillDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -62,6 +67,10 @@ class PowerbillDatabase extends _$PowerbillDatabase {
       if (from < 3) {
         await m.addColumn(powerbills, powerbills.amountWithTax);
         await m.addColumn(powerbills, powerbills.amountWithTaxLabel);
+      }
+      if (from < 4) {
+        await m.addColumn(powerbills, powerbills.periodLabel);
+        await m.addColumn(powerbills, powerbills.labelLanguage);
       }
     },
     beforeOpen: (details) async {

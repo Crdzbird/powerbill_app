@@ -1,4 +1,5 @@
 import 'package:app/background/price_alert_scheduler.dart';
+import 'package:app/models/localized_clock.dart';
 import 'package:local_notification/local_notification.dart';
 import 'package:local_powerbill/local_powerbill.dart';
 import 'package:local_preferences/local_preferences.dart';
@@ -57,8 +58,8 @@ final class TomorrowAlert {
       // The publisher's own wall clock and its own rendering of the price,
       // both already in the reader's language.
       body: l10n.alertTomorrowBody(
-        cheapest.startLabel,
-        cheapest.endLabel,
+        localizedClock(cheapest.startLabel, l10n.localeName),
+        localizedClock(cheapest.endLabel, l10n.localeName),
       ),
     );
   }

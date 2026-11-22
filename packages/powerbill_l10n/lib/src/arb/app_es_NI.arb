@@ -7,10 +7,9 @@
     "placeholders": {
       "today": {
         "type": "DateTime",
-        "format": "d/MM/yyyy",
+        "format": "yMd",
         "example": "11/10/2021",
-        "description": "Based on the current date and time",
-        "isCustomDateFormat": "true"
+        "description": "Based on the current date and time"
       }
     }
   },
@@ -20,10 +19,9 @@
     "placeholders": {
       "today": {
         "type": "DateTime",
-        "format": "h:mm:ss a",
+        "format": "jms",
         "example": "11/10/2021",
-        "description": "Based on the current date and time",
-        "isCustomDateFormat": "true"
+        "description": "Based on the current date and time"
       }
     }
   },
@@ -61,13 +59,11 @@
     "placeholders": {
       "from": {
         "type": "DateTime",
-        "format": "h:mm a",
-        "isCustomDateFormat": "true"
+        "format": "jm"
       },
       "to": {
         "type": "DateTime",
-        "format": "h:mm a",
-        "isCustomDateFormat": "true"
+        "format": "jm"
       }
     }
   },
@@ -196,19 +192,6 @@
   "accept": "Aceptar",
   "decline": "Rechazar",
   "update": "Actualizar",
-  "chartTime": "{time}",
-  "@chartTime": {
-    "description": "Time in chart",
-    "placeholders": {
-      "time": {
-        "type": "DateTime",
-        "format": "H:mm",
-        "example": "18:00",
-        "description": "Based on the current date and time",
-        "isCustomDateFormat": "true"
-      }
-    }
-  },
   "dayPrices": "Los precios del día",
   "chronologicalPrice": "Precio cronológico",
   "cost": "{cost}",
@@ -221,8 +204,7 @@
         "optionalParameters": {
           "decimalDigits": 2,
           "name": "EUR",
-          "symbol": "€",
-          "customPattern": "¤#0.00"
+          "symbol": "€"
         }
       }
     }

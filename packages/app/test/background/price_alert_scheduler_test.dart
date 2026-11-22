@@ -38,6 +38,8 @@ List<PowerbillEntity> day(List<String> prices) {
         localStartTime: '00:00',
         localEndTime: '01:00',
         hourLabel: '',
+        periodLabel: '',
+        labelLanguage: '',
         cheapest: false,
       ),
   ];

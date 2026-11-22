@@ -1,4 +1,6 @@
 import 'package:app/models/extensions/build_context_extension.dart';
+import 'package:app/models/extensions/rounded_price.dart';
+import 'package:app/models/localized_clock.dart';
 import 'package:extensive_extensions/extensive_extensions.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
@@ -52,12 +54,9 @@ double horizontalInterval(double min, double max) {
 /// The gap between labels on the time axis, for a chart [width] points wide.
 double verticalInterval([double? width]) => _hoursBetweenLabels(width);
 
-/// Prices down the left edge.
-///
-/// These were scrolling marquees, which is a strange thing for an axis to do —
-/// a label that moves cannot be read at a glance, and reading a value off the
-/// axis is the whole job. They are plain text now, with room reserved for the
-/// widest price so nothing is cut off.
+/// Prices down the left edge, in the euro format of the language on screen,
+/// as plain text with room for the widest. A scrolling marquee here could not
+/// be read at a glance, and reading a value off the axis is the whole job.
 AxisTitles priceAxis(BuildContext context, double min, double max) =>
     AxisTitles(
       sideTitles: SideTitles(
@@ -89,7 +88,7 @@ AxisTitles timeAxis(BuildContext context, [double? width]) => AxisTitles(
     getTitlesWidget: (value, meta) => SideTitleWidget(
       meta: meta,
       child: Text(
-        context.l10n.chartTime(value.toHour()),
+        hourTick(value.toHour(), localeTagOf(context)),
         style: context.textTheme.labelSmall?.copyWith(
           color: context.colorScheme.onSurfaceVariant,
         ),

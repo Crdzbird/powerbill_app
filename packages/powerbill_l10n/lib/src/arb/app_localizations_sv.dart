@@ -13,10 +13,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String today(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat(
-      'd/MM/yyyy',
-      localeName,
-    );
+    final intl.DateFormat todayDateFormat = intl.DateFormat.yMd(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -24,10 +21,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String dayWithTime(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat(
-      'h:mm:ss a',
-      localeName,
-    );
+    final intl.DateFormat todayDateFormat = intl.DateFormat.jms(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -45,12 +39,9 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String from(DateTime from, DateTime to) {
-    final intl.DateFormat fromDateFormat = intl.DateFormat(
-      'h:mm a',
-      localeName,
-    );
+    final intl.DateFormat fromDateFormat = intl.DateFormat.jm(localeName);
     final String fromString = fromDateFormat.format(from);
-    final intl.DateFormat toDateFormat = intl.DateFormat('h:mm a', localeName);
+    final intl.DateFormat toDateFormat = intl.DateFormat.jm(localeName);
     final String toString = toDateFormat.format(to);
 
     return 'från $fromString till $toString';
@@ -378,14 +369,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get update => 'Uppdatera';
 
   @override
-  String chartTime(DateTime time) {
-    final intl.DateFormat timeDateFormat = intl.DateFormat('H:mm', localeName);
-    final String timeString = timeDateFormat.format(time);
-
-    return '$timeString';
-  }
-
-  @override
   String get dayPrices => 'Dagens priser';
 
   @override
@@ -546,7 +529,6 @@ class AppLocalizationsSv extends AppLocalizations {
       decimalDigits: 2,
       name: 'EUR',
       symbol: '€',
-      customPattern: '¤#0.00',
     );
     final String costString = costNumberFormat.format(cost);
 
@@ -1172,10 +1154,7 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String today(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat(
-      'd/MM/yyyy',
-      localeName,
-    );
+    final intl.DateFormat todayDateFormat = intl.DateFormat.yMd(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -1183,10 +1162,7 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String dayWithTime(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat(
-      'h:mm:ss a',
-      localeName,
-    );
+    final intl.DateFormat todayDateFormat = intl.DateFormat.jms(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -1204,12 +1180,9 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String from(DateTime from, DateTime to) {
-    final intl.DateFormat fromDateFormat = intl.DateFormat(
-      'h:mm a',
-      localeName,
-    );
+    final intl.DateFormat fromDateFormat = intl.DateFormat.jm(localeName);
     final String fromString = fromDateFormat.format(from);
-    final intl.DateFormat toDateFormat = intl.DateFormat('h:mm a', localeName);
+    final intl.DateFormat toDateFormat = intl.DateFormat.jm(localeName);
     final String toString = toDateFormat.format(to);
 
     return 'från $fromString till $toString';
@@ -1537,14 +1510,6 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
   String get update => 'Uppdatera';
 
   @override
-  String chartTime(DateTime time) {
-    final intl.DateFormat timeDateFormat = intl.DateFormat('H:mm', localeName);
-    final String timeString = timeDateFormat.format(time);
-
-    return '$timeString';
-  }
-
-  @override
   String get dayPrices => 'Dagens priser';
 
   @override
@@ -1705,7 +1670,6 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
       decimalDigits: 2,
       name: 'EUR',
       symbol: '€',
-      customPattern: '¤#0.00',
     );
     final String costString = costNumberFormat.format(cost);
 

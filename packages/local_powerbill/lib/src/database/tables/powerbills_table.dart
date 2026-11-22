@@ -52,17 +52,9 @@ class Powerbills extends Table {
   /// the fifth decimal away.
   TextColumn get amount => text()();
 
-  /// The price already rendered for a language, e.g. `"0,23052 €/kWh"`.
-  ///
-  /// Stored for the same reason [localStartTime] and [hourLabel] are: the
-  /// offline read path can only render identically to the online one if the
-  /// server's rendering is kept. The client cannot re-derive this — it does
-  /// not know the language's separators, the currency symbol or the unit.
-  ///
-  /// Unlike the other display fields this one is **language-dependent**, so a
-  /// row cached in Catalan still says Catalan after the user switches to
-  /// German, until the next fetch replaces it. Empty on rows cached before it
-  /// existed, which is why every read site falls back to formatting [amount].
+  /// The price rendered for a language, e.g. `"0,23052 €/kWh"`, stored so the
+  /// offline read renders like the online one. Language-dependent, and empty
+  /// on rows cached before it existed, so every reader falls back to [amount].
   TextColumn get amountLabel => text().withDefault(const Constant(''))();
 
   /// The same price with consumer tax added, as the server computed it.
@@ -91,6 +83,14 @@ class Powerbills extends Table {
   /// The publisher's label, e.g. `"12-13h"` — or `"00:00-00:15"` on the
   /// 15-minute wholesale series. Do not parse it; display it.
   TextColumn get hourLabel => text().withDefault(const Constant(''))();
+
+  /// The hour range written for a language, e.g. `"12-1 PM"`. Shown only
+  /// while [labelLanguage] is the language on screen, since a row keeps the
+  /// language it was fetched in until the next fetch replaces it.
+  TextColumn get periodLabel => text().withDefault(const Constant(''))();
+
+  /// The `X-Language` tag this row's labels were written in, or empty.
+  TextColumn get labelLanguage => text().withDefault(const Constant(''))();
 
   /// Whether this is the cheapest interval of its day.
   BoolColumn get cheapest => boolean().withDefault(const Constant(false))();

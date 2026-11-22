@@ -1,5 +1,5 @@
 import 'package:app/models/extensions/build_context_extension.dart';
-import 'package:app/models/extensions/price_extension.dart';
+import 'package:app/models/extensions/rounded_price.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:decimal/decimal.dart';
 import 'package:intl/intl.dart';
@@ -37,7 +37,7 @@ class SummaryMetric extends StatelessWidget {
         ),
         Text(
           // Never 0.00000 for a month with no data — an em dash instead.
-          value.asPriceOr('—'),
+          value?.preciseIn(context) ?? '-',
           style: context.textTheme.titleSmall?.copyWith(
             fontWeight: FontWeight.w700,
             color: value != null && value! < Decimal.zero

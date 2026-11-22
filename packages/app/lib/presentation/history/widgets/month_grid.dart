@@ -1,5 +1,5 @@
 import 'package:app/models/extensions/build_context_extension.dart';
-import 'package:app/models/extensions/price_extension.dart';
+import 'package:app/models/extensions/rounded_price.dart';
 import 'package:app/presentation/history/cubit/history_cubit.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -156,7 +156,7 @@ class _DayCell extends StatelessWidget {
     return Semantics(
       button: hasData,
       label: hasData
-          ? '$day, ${data!.average.asPriceOr('')}'
+          ? '$day, ${data!.average?.preciseIn(context) ?? ''}'
           : '$day, ${context.l10n.noDataPublished}',
       child: InkWell(
         onTap: onTap,
@@ -187,7 +187,7 @@ class _DayCell extends StatelessWidget {
                   child: Text(
                     // Three decimals: the cell is small, and the full
                     // five-decimal value is on the day screen behind the tap.
-                    data!.average!.toStringAsFixed(3),
+                    data!.average!.roundedIn(context),
                     style: context.textTheme.labelSmall?.copyWith(
                       color: data.hasNegativePrice
                           ? context.colorScheme.tertiary

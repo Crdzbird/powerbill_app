@@ -4,6 +4,7 @@ import 'package:local_home_widget/local_home_widget.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
+import 'package:remote_powerbill/remote_powerbill.dart';
 
 /// Turns stored intervals into what the home-screen widget package needs.
 ///
@@ -17,9 +18,7 @@ extension WidgetIntervalExtension on List<PowerbillEntity> {
       (
         startsAt: powerbill.startsAt,
         endsAt: powerbill.endsAt,
-        // The publisher's own label, carried through unchanged, so the widget
-        // shows the same hour the app does on a phone in any timezone.
-        label: powerbill.displayRange,
+        label: powerbill.rangeFor(ApiLanguage.tag ?? ''),
         amount: powerbill.amount,
         value: powerbill.value,
       ),

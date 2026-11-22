@@ -1,5 +1,5 @@
 import 'package:app/models/extensions/ltr_isolate.dart';
-import 'package:app/models/extensions/price_extension.dart';
+import 'package:app/models/extensions/rounded_price.dart';
 import 'package:app/models/extensions/widget_extension.dart';
 import 'package:decimal/decimal.dart';
 import 'package:material_ui/material_ui.dart';
@@ -83,7 +83,7 @@ class TextAmountNoTax extends StatelessWidget {
         context.l10n.costRenderedNoTax(
           _label.isNotEmpty
               ? _label.ltrIsolated
-              : "${_amount.asPriceOr('—')} $_currency".ltrIsolated,
+              : "${_amount?.preciseIn(context) ?? '-'} $_currency".ltrIsolated,
         ),
         style: style,
         textAlign: TextAlign.center,

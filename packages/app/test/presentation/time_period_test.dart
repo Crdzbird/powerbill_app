@@ -66,6 +66,8 @@ void main() {
         localStartTime: '12:00',
         localEndTime: '13:00',
         hourLabel: '12-13h',
+        periodLabel: '',
+        labelLanguage: '',
         cheapest: false,
       );
 

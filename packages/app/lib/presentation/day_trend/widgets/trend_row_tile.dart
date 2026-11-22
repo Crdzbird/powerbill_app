@@ -1,3 +1,4 @@
+import 'package:app/models/extensions/period_range.dart';
 import 'package:app/presentation/dashboard/widgets/time_period.dart';
 import 'package:app/presentation/day_trend/widgets/trend_row_prices.dart';
 import 'package:local_powerbill/local_powerbill.dart';
@@ -64,7 +65,7 @@ final class TrendRowTile extends StatelessWidget {
           Expanded(
             flex: 2,
             child: TimePeriod.period(
-              label: bill.displayRange,
+              label: bill.rangeIn(context),
               style: context.textTheme.labelSmall,
             ),
           ),

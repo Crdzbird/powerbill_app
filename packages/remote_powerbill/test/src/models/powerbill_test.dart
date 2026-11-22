@@ -115,6 +115,21 @@ void main() {
         expect(bill.endsAt.difference(bill.startsAt).inMinutes, 15);
       });
 
+      test('reads the range written for the requested language', () {
+        final bill = Powerbill.fromMap(const {
+          'starts_at': '2026-11-04T12:00:00+01:00',
+          'ends_at': '2026-11-04T13:00:00+01:00',
+          'amount': '0.22717',
+          'hour_label': '12-13h',
+          'period_label': '12-1\u202fPM',
+        });
+
+        expect(bill.periodLabel, '12-1\u202fPM');
+        expect(bill.hourLabel, '12-13h', reason: 'the publisher label stays');
+        expect(bill.toMap['period_label'], '12-1\u202fPM');
+        expect(Powerbill.fromMap(const {'amount': '0.1'}).periodLabel, '');
+      });
+
       test('covers() is half-open, so adjacent rows never both match', () {
         final first = Powerbill.fromMap(const {
           'starts_at': '2026-08-02T00:00:00+02:00',

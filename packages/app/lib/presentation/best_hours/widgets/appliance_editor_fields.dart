@@ -1,3 +1,4 @@
+import 'package:app/models/extensions/whole_number.dart';
 import 'package:app/presentation/best_hours/models/appliance_store.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
@@ -60,8 +61,8 @@ class ApplianceEditorFields extends StatelessWidget {
             // what was typed, which is how a field ends up fighting the person
             // using it.
             helperText: context.l10n.applianceWattsRange(
-              '${ApplianceStore.minimumWatts}',
-              '${ApplianceStore.maximumWatts}',
+              ApplianceStore.minimumWatts.wholeIn(context),
+              ApplianceStore.maximumWatts.wholeIn(context),
             ),
           ),
         ),

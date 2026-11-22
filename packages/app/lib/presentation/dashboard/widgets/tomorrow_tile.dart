@@ -1,6 +1,8 @@
 import 'package:app/models/day_against.dart';
 import 'package:app/models/extensions/ltr_isolate.dart';
+import 'package:app/models/extensions/period_range.dart';
 import 'package:app/models/extensions/rounded_price.dart';
+import 'package:app/models/extensions/whole_number.dart';
 import 'package:app/presentation/dashboard/widgets/day_tile.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
@@ -34,9 +36,10 @@ final class TomorrowTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final comparison = compareDays(today, tomorrow);
     if (comparison == null) {
-      final time = MaterialLocalizations.of(
-        context,
-      ).formatTimeOfDay(published, alwaysUse24HourFormat: true);
+      final time = MaterialLocalizations.of(context).formatTimeOfDay(
+        published,
+        alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+      );
       return DayTile(
         label: context.l10n.tomorrowBadge,
         value: context.l10n.tomorrowPendingValue(time),
@@ -65,7 +68,7 @@ final class TomorrowTile extends StatelessWidget {
   ) => switch (percent) {
     null => (
       detail: context.l10n.tomorrowCheapestAt(
-        tomorrow.cheapestBill?.displayRange ?? '',
+        tomorrow.cheapestBill?.rangeIn(context) ?? '',
       ),
       band: null,
     ),
@@ -74,11 +77,11 @@ final class TomorrowTile extends StatelessWidget {
       band: PriceBand.average,
     ),
     final change when change < 0 => (
-      detail: context.l10n.tomorrowBelow('${-change}'),
+      detail: context.l10n.tomorrowBelow((-change).wholeIn(context)),
       band: PriceBand.cheap,
     ),
     final change => (
-      detail: context.l10n.tomorrowAbove('$change'),
+      detail: context.l10n.tomorrowAbove(change.wholeIn(context)),
       band: PriceBand.above,
     ),
   };

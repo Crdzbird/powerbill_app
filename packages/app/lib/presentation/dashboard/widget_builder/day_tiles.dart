@@ -1,3 +1,4 @@
+import 'package:app/models/extensions/period_range.dart';
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/dashboard/cubit/tomorrow/tomorrow_cubit.dart';
 import 'package:app/presentation/dashboard/widgets/cheapest_today.dart';
@@ -34,7 +35,7 @@ final class DayTiles extends StatelessWidget {
           CheapestToday(
             amount: cheapest.value,
             taxed: cheapest.valueWithTax,
-            period: cheapest.displayRange,
+            period: cheapest.rangeIn(context),
           ),
           if (state.currentPowerbill != null)
             BlocBuilder<TomorrowCubit, List<PowerbillEntity>>(

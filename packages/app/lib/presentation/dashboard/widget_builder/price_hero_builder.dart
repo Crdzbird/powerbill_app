@@ -1,4 +1,5 @@
 import 'package:app/models/day_shape.dart';
+import 'package:app/models/extensions/period_range.dart';
 import 'package:app/models/taxed_range.dart';
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/dashboard/widget_builder/current_band.dart';
@@ -42,7 +43,7 @@ final class PriceHeroBuilder extends StatelessWidget {
         return PriceHero(
           amount: current.value,
           taxed: current.valueWithTax,
-          period: current.displayRange,
+          period: current.rangeIn(context),
           band: band,
           position: positionIn(shape, current.value.toDouble()),
           low: range.low,

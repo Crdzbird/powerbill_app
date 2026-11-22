@@ -42,7 +42,11 @@ void main() {
   ) async {
     await pumpTrend(tester, '2026-08-09');
 
-    expect(find.text('9/08/2026'), findsOneWidget);
+    expect(
+      find.text('8/9/2026'),
+      findsOneWidget,
+      reason: 'month first, as English writes a date',
+    );
   });
 
   testWidgets('keeps the dashboard heading for today', (tester) async {

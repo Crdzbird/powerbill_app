@@ -32,12 +32,12 @@ final class DartEnvs with EnvironmentEnvs, FirebaseEnvs {
   /// The API key for onesignal.
   String get onesignalApiKey => const String.fromEnvironment('onesignalApiKey');
 
-  /// The numeric App Store id, for the "Rate PowerBill" fallback.
+  /// The numeric App Store id, for the update check and the "Rate PowerBill"
+  /// fallback on iOS. `tool/defines.sh` passes the live listing's.
   ///
-  /// Empty until the app has a listing, and empty is a meaningful value: with
-  /// no id, iOS has nowhere to send someone, so the fallback is skipped rather
-  /// than opening the store's "not found" page. Android never needs it — it
-  /// resolves the listing from the package name.
+  /// Empty is still handled: a build without the define skips both rather
+  /// than opening the store's "not found" page. Android never needs it, since
+  /// it resolves the listing from the package name.
   String get appStoreId => const String.fromEnvironment('appStoreId');
 
   /// Where "Report a problem" sends its mail.

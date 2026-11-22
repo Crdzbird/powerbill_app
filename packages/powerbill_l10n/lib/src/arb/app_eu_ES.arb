@@ -7,10 +7,9 @@
     "placeholders": {
       "today": {
         "type": "DateTime",
-        "format": "yyyy/MM/d",
+        "format": "yMd",
         "example": "2021/10/11",
-        "description": "Based on the current date and time",
-        "isCustomDateFormat": "true"
+        "description": "Based on the current date and time"
       }
     }
   },
@@ -20,10 +19,9 @@
     "placeholders": {
       "today": {
         "type": "DateTime",
-        "format": "H:mm:ss",
+        "format": "jms",
         "example": "2021/10/11",
-        "description": "Based on the current date and time",
-        "isCustomDateFormat": "true"
+        "description": "Based on the current date and time"
       }
     }
   },
@@ -61,13 +59,11 @@
     "placeholders": {
       "from": {
         "type": "DateTime",
-        "format": "H:mm",
-        "isCustomDateFormat": "true"
+        "format": "jm"
       },
       "to": {
         "type": "DateTime",
-        "format": "H:mm",
-        "isCustomDateFormat": "true"
+        "format": "jm"
       }
     }
   },
@@ -196,19 +192,6 @@
   "accept": "Onartu",
   "decline": "Ukatu",
   "update": "Eguneratu",
-  "chartTime": "{time}",
-  "@chartTime": {
-    "description": "Time in chart",
-    "placeholders": {
-      "time": {
-        "type": "DateTime",
-        "format": "H:mm",
-        "example": "18:00",
-        "description": "Based on the current date and time",
-        "isCustomDateFormat": "true"
-      }
-    }
-  },
   "dayPrices": "Eguneko prezioak",
   "chronologicalPrice": "Prezio kronologikoa",
   "cost": "{cost}",
@@ -221,8 +204,7 @@
         "optionalParameters": {
           "decimalDigits": 2,
           "name": "EUR",
-          "symbol": "€",
-          "customPattern": "¤#0.00"
+          "symbol": "€"
         }
       }
     }

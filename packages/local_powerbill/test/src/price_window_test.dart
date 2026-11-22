@@ -25,6 +25,8 @@ List<PowerbillEntity> day(
         localStartTime: _clock(i, each),
         localEndTime: _clock(i + 1, each),
         hourLabel: '',
+        periodLabel: '',
+        labelLanguage: '',
         cheapest: false,
       ),
   ];
@@ -76,6 +78,8 @@ void main() {
         localStartTime: '00:00',
         localEndTime: '01:00',
         hourLabel: '',
+        periodLabel: '',
+        labelLanguage: '',
         cheapest: false,
       );
       final quarters = day(

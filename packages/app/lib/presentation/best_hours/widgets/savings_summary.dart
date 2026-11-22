@@ -1,4 +1,4 @@
-import 'package:app/models/extensions/price_extension.dart';
+import 'package:app/models/extensions/rounded_price.dart';
 import 'package:app/presentation/best_hours/cubit/runs/runs_cubit.dart';
 import 'package:app/presentation/best_hours/models/appliance_run.dart';
 import 'package:app/presentation/best_hours/models/run_log.dart';
@@ -60,7 +60,7 @@ class _Card extends StatelessWidget {
               style: context.textTheme.bodyMedium,
             ),
             Text(
-              context.l10n.thisMonthCost(cost.asPrice),
+              context.l10n.thisMonthCost(cost.preciseIn(context)),
               style: context.textTheme.bodyMedium,
             ),
             // Only when there is one. A month of flat days genuinely saves
@@ -68,7 +68,7 @@ class _Card extends StatelessWidget {
             // than as the days being flat.
             if (saved > Decimal.zero)
               Text(
-                context.l10n.thisMonthSaved(saved.asPrice),
+                context.l10n.thisMonthSaved(saved.preciseIn(context)),
                 style: context.textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.w700,
                   color: context.colorScheme.primary,

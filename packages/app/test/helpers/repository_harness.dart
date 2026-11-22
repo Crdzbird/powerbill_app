@@ -118,6 +118,8 @@ List<PowerbillEntity> intervalsFrom(
         localStartTime: _clock(firstLabelMinute + each.inMinutes * i),
         localEndTime: _clock(firstLabelMinute + each.inMinutes * (i + 1)),
         hourLabel: '',
+        periodLabel: '',
+        labelLanguage: '',
         cheapest: false,
       ),
   ];

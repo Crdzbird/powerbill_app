@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:app/background/price_alert_threshold.dart';
 import 'package:app/models/extensions/ltr_isolate.dart';
-import 'package:app/models/extensions/price_extension.dart';
+import 'package:app/models/extensions/rounded_price.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:app/presentation/settings/cubit/alerts/price_alerts_cubit.dart';
 import 'package:decimal/decimal.dart';
@@ -47,7 +47,8 @@ class ThresholdStepper extends StatelessWidget {
               // The unit travels with the number as one run, so bidi cannot
               // order it as kWh/€ in Arabic.
               context.l10n.costRenderedWithTax(
-                '${value.asPrice} ${TextAmountNoTax.defaultUnit}'.ltrIsolated,
+                '${value.preciseIn(context)} ${TextAmountNoTax.defaultUnit}'
+                    .ltrIsolated,
               ),
               textAlign: TextAlign.center,
               style: context.textTheme.titleMedium?.copyWith(

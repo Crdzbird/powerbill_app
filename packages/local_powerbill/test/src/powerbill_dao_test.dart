@@ -44,6 +44,8 @@ void main() {
     localStartTime: localStart,
     localEndTime: localEnd,
     hourLabel: hourLabel,
+    periodLabel: '',
+    labelLanguage: '',
     cheapest: cheapest,
   );
 

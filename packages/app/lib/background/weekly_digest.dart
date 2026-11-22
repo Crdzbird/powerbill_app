@@ -1,4 +1,5 @@
 import 'package:app/background/price_alert_scheduler.dart';
+import 'package:app/models/localized_number.dart';
 import 'package:app/presentation/best_hours/models/appliance_run.dart';
 import 'package:app/presentation/best_hours/models/run_log.dart';
 import 'package:local_notification/local_notification.dart';
@@ -74,10 +75,14 @@ final class WeeklyDigest {
 
   /// The sentence, with the streak on the end when there is one worth naming.
   String _body(List<ApplianceRun> week, String today, AppLocalizations l10n) {
-    final line = l10n.digestBody(week.length, week.cost.toString());
+    final line = l10n.digestBody(
+      week.length,
+      localizedFixed(week.cost, 2, l10n.localeName),
+    );
     final streak = week.streakEndingOn(today);
     if (streak < 2) return line;
-    return '$line ${l10n.digestStreak('$streak')}';
+    final days = localizedWhole(streak, l10n.localeName);
+    return '$line ${l10n.digestStreak(days)}';
   }
 
   static String get _sentKey => PreferencesEnum.weeklyDigestSent.cachedName;

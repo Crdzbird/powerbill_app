@@ -90,8 +90,12 @@ void main() {
     final text = (shared.single.arguments as Map<Object?, Object?>)['text']!;
     // The publisher's own wall clock, not the sender's device clock: the
     // household reading this is being told a Spanish hour.
-    expect(text, contains('02:00'));
-    expect(text, contains('04:00'));
+    expect(
+      text,
+      contains(RegExp(r'2:00\sAM')),
+      reason: 'the Madrid hour, written the way English writes times',
+    );
+    expect(text, contains(RegExp(r'4:00\sAM')));
     expect(text, contains('Washing machine'));
     // The cost for the selected appliance, not the price per kWh.
     expect(text, contains('0.08000'));

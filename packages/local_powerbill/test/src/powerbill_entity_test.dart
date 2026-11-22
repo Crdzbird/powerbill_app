@@ -25,6 +25,8 @@ PowerbillEntity _bill({
   localStartTime: localStart,
   localEndTime: localEnd,
   hourLabel: hourLabel,
+  periodLabel: '',
+  labelLanguage: '',
   cheapest: cheapest,
 );
 
@@ -144,6 +146,8 @@ void main() {
           localStartTime: '',
           localEndTime: '',
           hourLabel: '',
+          periodLabel: '',
+          labelLanguage: '',
           cheapest: false,
         );
       });

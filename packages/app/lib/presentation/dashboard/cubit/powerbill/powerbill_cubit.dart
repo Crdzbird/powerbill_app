@@ -27,9 +27,8 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
   final WidgetPublisher? _widgetPublisher;
 
   /// The strings the widget shows, which it cannot look up for itself.
-  /// Captured when the dashboard is created, so a language change reaches the
-  /// widget the next time it opens. Only the band words lag.
-  final AppLocalizations? _localizations;
+  /// Replaced by [relocalize] when the language on screen changes.
+  AppLocalizations? _localizations;
 
   /// Reads the current instant. Injectable so a test can decide which hour it
   /// is rather than depend on when it runs.
@@ -40,12 +39,8 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
     _ => const [],
   };
 
-  /// Re-resolves which interval is playing at [current].
-  ///
-  /// Matches on absolute instants (`startsAt <= now < endsAt`) rather than on
-  /// `.hour`. The old hour-index match could not represent the 15-minute
-  /// wholesale series, misfired on Spain's 23- and 25-hour DST days, and
-  /// compared device-local hours against timestamps not in that zone.
+  /// Re-resolves which interval is playing at [current], on absolute instants
+  /// so 15-minute rows and Spain's 23- and 25-hour days resolve correctly.
   Future<void> checkCurrentTariff(DateTime current) async {
     final loaded = state;
     if (loaded is! PowerbillLoaded) return;
@@ -66,19 +61,9 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
   Future<List<String>> availableDays() =>
       _powerbillRepository.getAvailableDays();
 
-  /// Loads a day, going to the network only when the cache has nothing.
-  ///
-  /// The dashboard calls this once, when it is first built. After that:
-  ///
-  /// - Re-entering the screen is a **no-op** while the same day is already
-  ///   loaded. Previously every rebuild re-queried the database and flashed
-  ///   the loading state.
-  /// - A **new day whose prices are already cached** is read straight from the
-  ///   database. The date rolling over is not by itself a reason to fetch;
-  ///   only the absence of data for that day is.
-  ///
-  /// So the app issues at most one request per day it has never seen, and
-  /// none once stored. [refresh] is the exception, for pull-to-refresh.
+  /// Loads a day, going to the network only when the cache has nothing. A
+  /// repeat call for the day on screen is a no-op and a cached new day is read
+  /// from the database, so a day is fetched once. [refresh] always fetches.
   @awaitNotRequired
   Future<void> fetchPowerbills({
     String? localDate,
@@ -118,6 +103,21 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
       ),
     );
     await _publish(day, powerbills);
+  }
+
+  /// Switches to [l10n] and fetches the day again, tomorrow first when it is
+  /// cached, so the labels the server writes follow the new language and the
+  /// widget is republished in it. Offline, the cached day stays on screen.
+  Future<void> relocalize(AppLocalizations l10n) async {
+    _localizations = l10n;
+    final day = await _powerbillRepository.currentTariffDay();
+    final next = day.nextDay;
+    if ((await _powerbillRepository.getPowerbillByDate(next)).isNotEmpty) {
+      await _powerbillRepository.fetchByDate(next);
+    }
+    final (error, rows) = await _powerbillRepository.fetchByDate(day);
+    if (error != null || rows == null) return _emitCached(day);
+    await _emitLoaded(rows);
   }
 
   /// Hands the day to the home-screen widgets, and tomorrow with it.

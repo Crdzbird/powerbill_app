@@ -66,7 +66,11 @@ void main() {
         host(TextAmountNoTax.amount(amount: Decimal.parse('0.23052'))),
       );
 
-      expect(find.textContaining('0.23052'), findsOneWidget);
+      expect(
+        find.textContaining('0,23052'),
+        findsOneWidget,
+        reason: 'formatted in the separator of the language on screen',
+      );
     });
   });
 

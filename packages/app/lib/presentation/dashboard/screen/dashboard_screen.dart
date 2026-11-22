@@ -2,6 +2,7 @@ import 'package:app/background/price_alert_gate.dart';
 import 'package:app/background/watch_link.dart';
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/dashboard/view/dashboard_view.dart';
+import 'package:app/presentation/dashboard/widget_builder/language_refetch.dart';
 import 'package:app/presentation/settings/cubit/series/price_series_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_home_widget/local_home_widget.dart';
@@ -48,7 +49,9 @@ class DashboardScreen extends StatelessWidget {
         // is on screen, and the day has not changed. Only the prices have.
         listener: (lContext, _) =>
             lContext.read<PowerbillCubit>().fetchPowerbills(refresh: true),
-        child: const PriceAlertGate(child: DashboardView()),
+        child: const LanguageRefetch(
+          child: PriceAlertGate(child: DashboardView()),
+        ),
       ),
     );
   }

@@ -1,6 +1,7 @@
 import 'dart:async';
 
-import 'package:app/models/extensions/price_extension.dart';
+import 'package:app/models/extensions/clock_label.dart';
+import 'package:app/models/extensions/rounded_price.dart';
 import 'package:app/presentation/best_hours/models/appliance.dart';
 import 'package:app/presentation/best_hours/models/appliance_labels.dart';
 import 'package:decimal/decimal.dart';
@@ -58,15 +59,15 @@ class SharePlanButton extends StatelessWidget {
   /// household actually uses, which is a message app, and it has to say the
   /// hours in the publisher's own wall clock rather than the sender's.
   String _message(BuildContext context, AppLocalizations l10n) {
-    final cost = window.costFor(appliance.watts).asPrice;
+    final cost = window.costFor(appliance.watts).preciseIn(context);
     final line = l10n.sharePlanBody(
       appliance.label(context),
-      window.startLabel,
-      window.endLabel,
+      window.startLabel.clockIn(context),
+      window.endLabel.clockIn(context),
       cost,
     );
     final saved = saving;
     if (saved == null || saved <= Decimal.zero) return line;
-    return '$line\n${l10n.savingVersusWorst(saved.asPrice)}';
+    return '$line\n${l10n.savingVersusWorst(saved.preciseIn(context))}';
   }
 }

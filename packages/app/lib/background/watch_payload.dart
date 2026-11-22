@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:powerbill_repository/powerbill_repository.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
+import 'package:remote_powerbill/remote_powerbill.dart';
 
 /// A day of prices, in the shape the watch stores them.
 ///
@@ -68,7 +69,7 @@ class WatchPayload {
             'e': row.endsAt.toUtc().millisecondsSinceEpoch,
             'a': row.value.toString(),
             'al': row.amountLabel,
-            'h': row.displayRange,
+            'h': row.rangeFor(ApiLanguage.tag ?? ''),
             'b': PriceBand.of(
               row.value.toDouble(),
               min: min,

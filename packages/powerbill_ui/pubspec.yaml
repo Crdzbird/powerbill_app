@@ -13,7 +13,7 @@ dependencies:
   cupertino_ui: ^1.0.0
   flutter:
     sdk: flutter
-  liquid_glass_widgets: ^0.30.2
+  liquid_glass_widgets: ^1.22.0
   material_ui: ^1.0.0
 
 dev_dependencies:

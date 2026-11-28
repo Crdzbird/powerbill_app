@@ -273,6 +273,7 @@
   "analyticsTitle": "PowerBill hobetzen lagundu nahi duzu?",
   "analyticsNoAccounts": "PowerBillek ez du konturik. Ez dugu inoiz zure izena, helbide elektronikoa edo kokapena biltzen.",
   "analyticsWhat": "Baimentzen baduzu, zein pantaila irekitzen diren eta zenbatetan zenbatzen dugu, instalazio honen ausazko identifikatzaile bati lotuta, inoiz ez zuri.",
+  "analyticsCrashes": "Baimentzen baduzu, aplikazioa ustekabean ixten denean txosten bat bidaltzen da aplikazioaren bertsioarekin, hizkuntzarekin eta prezio serieekin, konpondu ahal izateko.",
   "analyticsWhy": "Aplikazioaren zein zati hobetzea merezi duen esaten digu. Ez da ezer partekatzen edo saltzen, eta Ezarpenetan iritzia alda dezakezu.",
   "analyticsAllow": "Baimendu",
   "analyticsDecline": "Ez, eskerrik asko",
@@ -591,8 +592,6 @@
   "generationDaily": "Egun osorako. Ez da ordukako daturik argitaratzen.",
   "sharePlan": "Partekatu plana",
   "sharePlanBody": "{appliance}: {from}etatik {to}etara, {cost} EUR inguru",
-  "alertTomorrowTitle": "Biharko prezioak hemen daude",
-  "alertTomorrowBody": "Bihar merkeena: {from}etatik {to}etara",
   "alertTomorrowSwitch": "Biharko ordurik merkeena",
   "alertTomorrowHint": "Argitaratzen den arratsaldean jakinaraziko dizugu",
   "digestTitle": "Zure astea",
@@ -614,5 +613,10 @@
   "tomorrowCheapestAt": "Merkeena: {period}",
   "windowCostLabel": "Gutxi gorabeherako kostua",
   "windowSavingLabel": "Gutxi gorabeherako aurrezpena",
-  "windowSavingDetail": "franja garestienaren aldean"
+  "windowSavingDetail": "franja garestienaren aldean",
+  "quietHoursTitle": "Isiltasun orduak",
+  "quietHoursHint": "Abisuak iristen dira, soinurik eta bibraziorik gabe",
+  "quietHoursFrom": "Noiztik",
+  "quietHoursUntil": "Noiz arte",
+  "notificationShow": "Erakutsi"
 }

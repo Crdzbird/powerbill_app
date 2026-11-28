@@ -600,6 +600,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Als je het toestaat, tellen we welke schermen worden geopend en hoe vaak, gekoppeld aan een willekeurige ID voor deze installatie, nooit aan jou.';
 
   @override
+  String get analyticsCrashes =>
+      'Als je het toestaat, stuurt een crash ook een rapport met de appversie, de taal en de prijsreeks, zodat we het kunnen oplossen.';
+
+  @override
   String get analyticsWhy =>
       'Zo weten we welke delen van de app het verbeteren waard zijn. Niets wat je hier doet wordt gedeeld of verkocht, en je kunt je keuze altijd wijzigen in Instellingen.';
 
@@ -1052,14 +1056,6 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'De prijzen van morgen zijn er';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Goedkoopst morgen: $from tot $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Goedkoopste uur van morgen';
 
   @override
@@ -1147,6 +1143,22 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'ten opzichte van het duurste blok';
+
+  @override
+  String get quietHoursTitle => 'Stille uren';
+
+  @override
+  String get quietHoursHint =>
+      'Meldingen komen nog steeds binnen, zonder geluid of trilling';
+
+  @override
+  String get quietHoursFrom => 'Van';
+
+  @override
+  String get quietHoursUntil => 'Tot';
+
+  @override
+  String get notificationShow => 'Tonen';
 }
 
 /// The translations for Dutch Flemish, as used in Netherlands (`nl_NL`).
@@ -1745,6 +1757,10 @@ class AppLocalizationsNlNl extends AppLocalizationsNl {
       'Als je het toestaat, tellen we welke schermen worden geopend en hoe vaak, gekoppeld aan een willekeurige ID voor deze installatie, nooit aan jou.';
 
   @override
+  String get analyticsCrashes =>
+      'Als je het toestaat, stuurt een crash ook een rapport met de appversie, de taal en de prijsreeks, zodat we het kunnen oplossen.';
+
+  @override
   String get analyticsWhy =>
       'Zo weten we welke delen van de app het verbeteren waard zijn. Niets wat je hier doet wordt gedeeld of verkocht, en je kunt je keuze altijd wijzigen in Instellingen.';
 
@@ -2197,14 +2213,6 @@ class AppLocalizationsNlNl extends AppLocalizationsNl {
   }
 
   @override
-  String get alertTomorrowTitle => 'De prijzen van morgen zijn er';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Goedkoopst morgen: $from tot $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Goedkoopste uur van morgen';
 
   @override
@@ -2292,4 +2300,20 @@ class AppLocalizationsNlNl extends AppLocalizationsNl {
 
   @override
   String get windowSavingDetail => 'ten opzichte van het duurste blok';
+
+  @override
+  String get quietHoursTitle => 'Stille uren';
+
+  @override
+  String get quietHoursHint =>
+      'Meldingen komen nog steeds binnen, zonder geluid of trilling';
+
+  @override
+  String get quietHoursFrom => 'Van';
+
+  @override
+  String get quietHoursUntil => 'Tot';
+
+  @override
+  String get notificationShow => 'Tonen';
 }

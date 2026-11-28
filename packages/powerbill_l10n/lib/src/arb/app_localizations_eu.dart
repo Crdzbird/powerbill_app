@@ -600,6 +600,10 @@ class AppLocalizationsEu extends AppLocalizations {
       'Baimentzen baduzu, zein pantaila irekitzen diren eta zenbatetan zenbatzen dugu, instalazio honen ausazko identifikatzaile bati lotuta, inoiz ez zuri.';
 
   @override
+  String get analyticsCrashes =>
+      'Baimentzen baduzu, aplikazioa ustekabean ixten denean txosten bat bidaltzen da aplikazioaren bertsioarekin, hizkuntzarekin eta prezio serieekin, konpondu ahal izateko.';
+
+  @override
   String get analyticsWhy =>
       'Aplikazioaren zein zati hobetzea merezi duen esaten digu. Ez da ezer partekatzen edo saltzen, eta Ezarpenetan iritzia alda dezakezu.';
 
@@ -1055,14 +1059,6 @@ class AppLocalizationsEu extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'Biharko prezioak hemen daude';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Bihar merkeena: ${from}etatik ${to}etara';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Biharko ordurik merkeena';
 
   @override
@@ -1149,6 +1145,22 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'franja garestienaren aldean';
+
+  @override
+  String get quietHoursTitle => 'Isiltasun orduak';
+
+  @override
+  String get quietHoursHint =>
+      'Abisuak iristen dira, soinurik eta bibraziorik gabe';
+
+  @override
+  String get quietHoursFrom => 'Noiztik';
+
+  @override
+  String get quietHoursUntil => 'Noiz arte';
+
+  @override
+  String get notificationShow => 'Erakutsi';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -1747,6 +1759,10 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
       'Baimentzen baduzu, zein pantaila irekitzen diren eta zenbatetan zenbatzen dugu, instalazio honen ausazko identifikatzaile bati lotuta, inoiz ez zuri.';
 
   @override
+  String get analyticsCrashes =>
+      'Baimentzen baduzu, aplikazioa ustekabean ixten denean txosten bat bidaltzen da aplikazioaren bertsioarekin, hizkuntzarekin eta prezio serieekin, konpondu ahal izateko.';
+
+  @override
   String get analyticsWhy =>
       'Aplikazioaren zein zati hobetzea merezi duen esaten digu. Ez da ezer partekatzen edo saltzen, eta Ezarpenetan iritzia alda dezakezu.';
 
@@ -2202,14 +2218,6 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
   }
 
   @override
-  String get alertTomorrowTitle => 'Biharko prezioak hemen daude';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Bihar merkeena: ${from}etatik ${to}etara';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Biharko ordurik merkeena';
 
   @override
@@ -2296,4 +2304,20 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get windowSavingDetail => 'franja garestienaren aldean';
+
+  @override
+  String get quietHoursTitle => 'Isiltasun orduak';
+
+  @override
+  String get quietHoursHint =>
+      'Abisuak iristen dira, soinurik eta bibraziorik gabe';
+
+  @override
+  String get quietHoursFrom => 'Noiztik';
+
+  @override
+  String get quietHoursUntil => 'Noiz arte';
+
+  @override
+  String get notificationShow => 'Erakutsi';
 }

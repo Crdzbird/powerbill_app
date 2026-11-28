@@ -64,12 +64,15 @@ void main() {
 
   tearDown(() => harness.close());
 
-  /// Taps the first switch and lets the database read behind it finish.
+  /// Taps the threshold switch and lets the database read behind it finish.
   ///
   /// `runAsync` because the read is real: the cubit goes to drift for the day,
   /// and a widget test's fake clock never lets that resolve on its own.
-  Future<void> tapAndSettle(WidgetTester tester) async {
-    await tester.tap(find.text('Cheapest hour'));
+  Future<void> tapAndSettle(
+    WidgetTester tester, {
+    String label = 'Below your price',
+  }) async {
+    await tester.tap(find.text(label));
     await tester.pump();
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 300)),
@@ -79,6 +82,22 @@ void main() {
     // and fails on that rather than on what it is checking.
     await tester.pump(const Duration(seconds: 1));
   }
+
+  SwitchListTile switchFor(String label) =>
+      find.widgetWithText(SwitchListTile, label).evaluate().single.widget
+          as SwitchListTile;
+
+  void expectNothingScheduled() => verifyNever(
+    () => plugin.zonedSchedule(
+      id: any(named: 'id'),
+      title: any(named: 'title'),
+      body: any(named: 'body'),
+      scheduledDate: any(named: 'scheduledDate'),
+      notificationDetails: any(named: 'notificationDetails'),
+      payload: any(named: 'payload'),
+      androidScheduleMode: any(named: 'androidScheduleMode'),
+    ),
+  );
 
   List<int> scheduledIds() => verify(
     () => plugin.zonedSchedule(
@@ -146,11 +165,19 @@ void main() {
 
     await tapAndSettle(tester);
 
-    expect(scheduledIds(), [9001]);
-    expect(
-      tester.widget<SwitchListTile>(find.byType(SwitchListTile).first).value,
-      isTrue,
-    );
+    expect(scheduledIds(), [9004]);
+    expect(switchFor('Below your price').value, isTrue);
+  });
+
+  testWidgets('a pushed alert books nothing; its topic follows the switch', (
+    tester,
+  ) async {
+    await pumpTiles(tester);
+
+    await tapAndSettle(tester, label: 'Cheapest hour');
+
+    expectNothingScheduled();
+    expect(switchFor('Cheapest hour').value, isTrue);
   });
 
   testWidgets('an empty cache leaves the switch on and books nothing', (
@@ -162,21 +189,8 @@ void main() {
 
     await tapAndSettle(tester);
 
-    verifyNever(
-      () => plugin.zonedSchedule(
-        id: any(named: 'id'),
-        title: any(named: 'title'),
-        body: any(named: 'body'),
-        scheduledDate: any(named: 'scheduledDate'),
-        notificationDetails: any(named: 'notificationDetails'),
-        payload: any(named: 'payload'),
-        androidScheduleMode: any(named: 'androidScheduleMode'),
-      ),
-    );
-    expect(
-      tester.widget<SwitchListTile>(find.byType(SwitchListTile).first).value,
-      isTrue,
-    );
+    expectNothingScheduled();
+    expect(switchFor('Below your price').value, isTrue);
   });
 
   testWidgets('the chosen price appears only under its own switch', (

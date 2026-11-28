@@ -598,6 +598,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Jeśli się zgodzisz, liczymy, które ekrany są otwierane i jak często, powiązane z losowym identyfikatorem tej instalacji, nigdy z Tobą.';
 
   @override
+  String get analyticsCrashes =>
+      'Jeśli się zgodzisz, awaria aplikacji wyśle też raport z wersją aplikacji, językiem i serią cen, abyśmy mogli ją naprawić.';
+
+  @override
   String get analyticsWhy =>
       'To mówi nam, które części aplikacji warto ulepszyć. Nic z tego nie jest udostępniane ani sprzedawane, a zdanie możesz zmienić w Ustawieniach.';
 
@@ -1053,14 +1057,6 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'Ceny na jutro są już znane';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Najtaniej jutro: od $from do $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Najtańsza godzina jutro';
 
   @override
@@ -1148,6 +1144,22 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'w porównaniu z najdroższym okresem';
+
+  @override
+  String get quietHoursTitle => 'Godziny ciszy';
+
+  @override
+  String get quietHoursHint =>
+      'Alerty nadal przychodzą, bez dźwięku i wibracji';
+
+  @override
+  String get quietHoursFrom => 'Od';
+
+  @override
+  String get quietHoursUntil => 'Do';
+
+  @override
+  String get notificationShow => 'Pokaż';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -1744,6 +1756,10 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
       'Jeśli się zgodzisz, liczymy, które ekrany są otwierane i jak często, powiązane z losowym identyfikatorem tej instalacji, nigdy z Tobą.';
 
   @override
+  String get analyticsCrashes =>
+      'Jeśli się zgodzisz, awaria aplikacji wyśle też raport z wersją aplikacji, językiem i serią cen, abyśmy mogli ją naprawić.';
+
+  @override
   String get analyticsWhy =>
       'To mówi nam, które części aplikacji warto ulepszyć. Nic z tego nie jest udostępniane ani sprzedawane, a zdanie możesz zmienić w Ustawieniach.';
 
@@ -2199,14 +2215,6 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
   }
 
   @override
-  String get alertTomorrowTitle => 'Ceny na jutro są już znane';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Najtaniej jutro: od $from do $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Najtańsza godzina jutro';
 
   @override
@@ -2294,4 +2302,20 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get windowSavingDetail => 'w porównaniu z najdroższym okresem';
+
+  @override
+  String get quietHoursTitle => 'Godziny ciszy';
+
+  @override
+  String get quietHoursHint =>
+      'Alerty nadal przychodzą, bez dźwięku i wibracji';
+
+  @override
+  String get quietHoursFrom => 'Od';
+
+  @override
+  String get quietHoursUntil => 'Do';
+
+  @override
+  String get notificationShow => 'Pokaż';
 }

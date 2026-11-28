@@ -332,6 +332,7 @@
   "analyticsTitle": "帮助改进 PowerBill？",
   "analyticsNoAccounts": "PowerBill 没有账户。我们从不收集你的姓名、电子邮件地址或位置。",
   "analyticsWhat": "如果你允许，我们会统计打开了哪些页面以及打开的频率，只关联到本次安装的随机标识，绝不关联到你本人。",
+  "analyticsCrashes": "如果你允许，应用崩溃时还会发送一份报告，包含应用版本、语言和电价序列，以便我们修复。",
   "analyticsWhy": "这能告诉我们应用的哪些部分值得改进。你在这里的任何操作都不会被分享或出售，你也可以随时在设置中改变主意。",
   "analyticsAllow": "允许",
   "analyticsDecline": "不用了",
@@ -650,8 +651,6 @@
   "generationDaily": "全天数据。不发布逐小时数据。",
   "sharePlan": "分享计划",
   "sharePlanBody": "{appliance}：{from} 至 {to}，约 {cost} EUR",
-  "alertTomorrowTitle": "明天的电价已发布",
-  "alertTomorrowBody": "明天最便宜：{from} 至 {to}",
   "alertTomorrowSwitch": "明天最便宜的小时",
   "alertTomorrowHint": "在次日电价发布的当晚提醒",
   "digestTitle": "你的一周",
@@ -673,5 +672,10 @@
   "tomorrowCheapestAt": "最便宜在 {period}",
   "windowCostLabel": "费用约",
   "windowSavingLabel": "约可节省",
-  "windowSavingDetail": "与最贵的时段相比"
+  "windowSavingDetail": "与最贵的时段相比",
+  "quietHoursTitle": "免打扰时段",
+  "quietHoursHint": "提醒照常送达，但不响铃也不振动",
+  "quietHoursFrom": "开始",
+  "quietHoursUntil": "结束",
+  "notificationShow": "查看"
 }

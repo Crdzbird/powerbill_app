@@ -18,8 +18,10 @@ final class LocalNotification extends LocalNotificationDatasource {
 
   final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin;
 
-  /// The set-up and the consent the OS wants before it takes a booking.
-  late final _permit = NotificationPermit(_flutterLocalNotificationsPlugin);
+  late final _permit = NotificationPermit(
+    _flutterLocalNotificationsPlugin,
+    _onDidReceiveNotificationResponse,
+  );
   final AndroidInitializationSettings? _android;
   final DarwinInitializationSettings? _iOS;
   final DarwinInitializationSettings? _macOS;
@@ -30,8 +32,6 @@ final class LocalNotification extends LocalNotificationDatasource {
   _onDidReceiveBackgroundNotificationResponse;
 
   @override
-  // flutter_local_notifications 22 moved every plugin entry point to named
-  // parameters; the positional forms below are gone.
   Future<bool?> init() => _flutterLocalNotificationsPlugin.initialize(
     settings: InitializationSettings(
       android: _android,

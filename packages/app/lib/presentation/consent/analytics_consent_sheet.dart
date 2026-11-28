@@ -44,6 +44,11 @@ class AnalyticsConsentSheet extends StatelessWidget {
         Text(context.l10n.analyticsWhat, style: context.textTheme.bodyMedium),
         const SizedBox(height: PowerbillSpacing.space3),
         Text(
+          context.l10n.analyticsCrashes,
+          style: context.textTheme.bodyMedium,
+        ),
+        const SizedBox(height: PowerbillSpacing.space3),
+        Text(
           context.l10n.analyticsWhy,
           style: context.textTheme.bodyMedium?.copyWith(
             color: context.colorScheme.onSurfaceVariant,

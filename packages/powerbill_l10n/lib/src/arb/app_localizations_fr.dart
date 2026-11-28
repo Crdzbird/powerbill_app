@@ -599,6 +599,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Si vous l\'autorisez, nous comptons quels écrans sont ouverts et à quelle fréquence, rattachés à un identifiant aléatoire propre à cette installation, jamais à vous.';
 
   @override
+  String get analyticsCrashes =>
+      'Si vous l\'autorisez, un plantage envoie aussi un rapport avec la version de l\'app, la langue et la série de prix, pour que nous puissions le corriger.';
+
+  @override
   String get analyticsWhy =>
       'Cela nous indique quelles parties de l\'app méritent d\'être améliorées. Rien de ce que vous faites ici n\'est partagé ni vendu, et vous pouvez changer d\'avis à tout moment dans les Réglages.';
 
@@ -1052,14 +1056,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'Les prix de demain sont là';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Le moins cher demain : de $from à $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'L\'heure la moins chère demain';
 
   @override
@@ -1146,6 +1142,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'par rapport au créneau le plus cher';
+
+  @override
+  String get quietHoursTitle => 'Heures calmes';
+
+  @override
+  String get quietHoursHint =>
+      'Les alertes arrivent quand même, sans son ni vibration';
+
+  @override
+  String get quietHoursFrom => 'De';
+
+  @override
+  String get quietHoursUntil => 'Jusqu\'à';
+
+  @override
+  String get notificationShow => 'Afficher';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -1743,6 +1755,10 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
       'Si vous l\'autorisez, nous comptons quels écrans sont ouverts et à quelle fréquence, rattachés à un identifiant aléatoire propre à cette installation, jamais à vous.';
 
   @override
+  String get analyticsCrashes =>
+      'Si vous l\'autorisez, un plantage envoie aussi un rapport avec la version de l\'app, la langue et la série de prix, pour que nous puissions le corriger.';
+
+  @override
   String get analyticsWhy =>
       'Cela nous indique quelles parties de l\'app méritent d\'être améliorées. Rien de ce que vous faites ici n\'est partagé ni vendu, et vous pouvez changer d\'avis à tout moment dans les Réglages.';
 
@@ -2196,14 +2212,6 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   }
 
   @override
-  String get alertTomorrowTitle => 'Les prix de demain sont là';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Le moins cher demain : de $from à $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'L\'heure la moins chère demain';
 
   @override
@@ -2290,4 +2298,20 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get windowSavingDetail => 'par rapport au créneau le plus cher';
+
+  @override
+  String get quietHoursTitle => 'Heures calmes';
+
+  @override
+  String get quietHoursHint =>
+      'Les alertes arrivent quand même, sans son ni vibration';
+
+  @override
+  String get quietHoursFrom => 'De';
+
+  @override
+  String get quietHoursUntil => 'Jusqu\'à';
+
+  @override
+  String get notificationShow => 'Afficher';
 }

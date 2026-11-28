@@ -332,6 +332,7 @@
   "analyticsTitle": "PowerBill helpen verbeteren?",
   "analyticsNoAccounts": "PowerBill heeft geen accounts. We verzamelen nooit je naam, e-mailadres of locatie.",
   "analyticsWhat": "Als je het toestaat, tellen we welke schermen worden geopend en hoe vaak, gekoppeld aan een willekeurige ID voor deze installatie, nooit aan jou.",
+  "analyticsCrashes": "Als je het toestaat, stuurt een crash ook een rapport met de appversie, de taal en de prijsreeks, zodat we het kunnen oplossen.",
   "analyticsWhy": "Zo weten we welke delen van de app het verbeteren waard zijn. Niets wat je hier doet wordt gedeeld of verkocht, en je kunt je keuze altijd wijzigen in Instellingen.",
   "analyticsAllow": "Toestaan",
   "analyticsDecline": "Nee, bedankt",
@@ -650,8 +651,6 @@
   "generationDaily": "Voor de hele dag. Uurcijfers worden niet gepubliceerd.",
   "sharePlan": "Plan delen",
   "sharePlanBody": "{appliance}: {from} tot {to}, ongeveer {cost} EUR",
-  "alertTomorrowTitle": "De prijzen van morgen zijn er",
-  "alertTomorrowBody": "Goedkoopst morgen: {from} tot {to}",
   "alertTomorrowSwitch": "Goedkoopste uur van morgen",
   "alertTomorrowHint": "Gemeld op de avond dat de volgende dag wordt gepubliceerd",
   "digestTitle": "Jouw week",
@@ -673,5 +672,10 @@
   "tomorrowCheapestAt": "Goedkoopst om {period}",
   "windowCostLabel": "Kost ongeveer",
   "windowSavingLabel": "Bespaart ongeveer",
-  "windowSavingDetail": "ten opzichte van het duurste blok"
+  "windowSavingDetail": "ten opzichte van het duurste blok",
+  "quietHoursTitle": "Stille uren",
+  "quietHoursHint": "Meldingen komen nog steeds binnen, zonder geluid of trilling",
+  "quietHoursFrom": "Van",
+  "quietHoursUntil": "Tot",
+  "notificationShow": "Tonen"
 }

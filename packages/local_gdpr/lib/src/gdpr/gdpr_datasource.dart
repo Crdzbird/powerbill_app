@@ -1,3 +1,4 @@
+import 'package:local_crashlytics/local_crashlytics.dart';
 import 'package:local_firebase/local_firebase.dart';
 
 part 'gdpr.dart';

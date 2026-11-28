@@ -42,24 +42,6 @@ if [[ -f "$POWERBILL_ENV_FILE" ]]; then
   done < "$POWERBILL_ENV_FILE"
 fi
 
-# ONESIGNAL_DISABLE_LOCATION is deliberately NOT set here. It is set in
-# ios/Podfile instead, and this note says why the difference matters.
-#
-# The onesignal_flutter package reads it twice, in two integrations. In
-# Package.swift it drops OneSignalLocation when true, and `swift package
-# dump-package` returns the graph without it, but that does not survive an
-# Xcode build: Xcode evaluates SwiftPM manifests in a sandbox that scrubs the
-# environment, so `Context.environment` never sees it however the build is
-# launched. Verified rather than assumed, with every cache and the output
-# bundle removed.
-#
-# The podspec reads the same variable, and that one works, because `pod
-# install` runs in an ordinary shell. Setting it there drops the component
-# from Podfile.lock, from the Pods project and from the built app, which is
-# what the purpose strings used to have to explain. So a build-time define
-# here would be the wrong place for it: it has to be true when CocoaPods
-# resolves, not when Flutter compiles.
-
 # Everything the build should not carry in source comes from the environment.
 # A missing one fails here rather than producing a binary pointed nowhere.
 : "${POWERBILL_PRODUCTION_URL:?set it in .env (see .env.example) or export it}"
@@ -76,7 +58,6 @@ DEFINES=(
   # update check and the rate fallback are silently off on iOS.
   --dart-define appStoreId="${POWERBILL_APP_STORE_ID:-6746050040}"
   --dart-define databaseName=powerbill.db
-  --dart-define onesignalApiKey=8db8f333-48b7-4346-a7b6-f3af1ec88239
   --dart-define notificationChannel=PowerBillNotifier
   --dart-define projectId=powerbill-20793
   --dart-define messagingSenderId=992422193970

@@ -601,6 +601,10 @@ class AppLocalizationsGl extends AppLocalizations {
       'Se o permites, contamos que pantallas se abren e con que frecuencia, vinculado a un identificador aleatorio desta instalación, nunca a ti.';
 
   @override
+  String get analyticsCrashes =>
+      'Se o permites, un peche inesperado tamén envía un informe coa versión da app, o idioma e a serie de prezos, para podelo arranxar.';
+
+  @override
   String get analyticsWhy =>
       'Indícanos que partes da app paga a pena mellorar. Nada do que fas aquí se comparte nin se vende, e podes cambiar de opinión en Axustes cando queiras.';
 
@@ -1052,14 +1056,6 @@ class AppLocalizationsGl extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'Xa están os prezos de mañá';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'O máis barato mañá: das $from ás $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'A hora máis barata de mañá';
 
   @override
@@ -1147,6 +1143,21 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'fronte á franxa máis cara';
+
+  @override
+  String get quietHoursTitle => 'Horas de silencio';
+
+  @override
+  String get quietHoursHint => 'Os avisos chegan igual, sen son nin vibración';
+
+  @override
+  String get quietHoursFrom => 'Desde';
+
+  @override
+  String get quietHoursUntil => 'Ata';
+
+  @override
+  String get notificationShow => 'Ver';
 }
 
 /// The translations for Galician, as used in Spain (`gl_ES`).
@@ -1746,6 +1757,10 @@ class AppLocalizationsGlEs extends AppLocalizationsGl {
       'Se o permites, contamos que pantallas se abren e con que frecuencia, vinculado a un identificador aleatorio desta instalación, nunca a ti.';
 
   @override
+  String get analyticsCrashes =>
+      'Se o permites, un peche inesperado tamén envía un informe coa versión da app, o idioma e a serie de prezos, para podelo arranxar.';
+
+  @override
   String get analyticsWhy =>
       'Indícanos que partes da app paga a pena mellorar. Nada do que fas aquí se comparte nin se vende, e podes cambiar de opinión en Axustes cando queiras.';
 
@@ -2197,14 +2212,6 @@ class AppLocalizationsGlEs extends AppLocalizationsGl {
   }
 
   @override
-  String get alertTomorrowTitle => 'Xa están os prezos de mañá';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'O máis barato mañá: das $from ás $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'A hora máis barata de mañá';
 
   @override
@@ -2292,4 +2299,19 @@ class AppLocalizationsGlEs extends AppLocalizationsGl {
 
   @override
   String get windowSavingDetail => 'fronte á franxa máis cara';
+
+  @override
+  String get quietHoursTitle => 'Horas de silencio';
+
+  @override
+  String get quietHoursHint => 'Os avisos chegan igual, sen son nin vibración';
+
+  @override
+  String get quietHoursFrom => 'Desde';
+
+  @override
+  String get quietHoursUntil => 'Ata';
+
+  @override
+  String get notificationShow => 'Ver';
 }

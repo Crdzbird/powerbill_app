@@ -66,6 +66,15 @@ import 'package:flutter_test/flutter_test.dart';
 /// instead. There is nothing in it to shorten that would not make it worse to
 /// read.
 ///
+/// The three entrypoints came back under budget and off the list when
+/// OneSignal went, taking its cubit's 150 lines with it, and `app_screen.dart`
+/// came down by two: the push wiring is one object now, not a datasource and
+/// a cubit threaded through separately.
+///
+/// `worker_isolate_runner.dart` is on the list at the size it landed at. It
+/// arrived without an entry and failed this test on master; splitting it is
+/// its own change, so it is recorded here to be ratcheted down from.
+///
 /// `trend_chart.dart` came down from 192 to 125 when the series, the ramp,
 /// the now marker and the chrome moved to files of their own, and to 112
 /// when its y-range followed them. The entry is
@@ -76,11 +85,8 @@ void main() {
 
   /// Paths are relative to the workspace root.
   const overBudget = <String, int>{
-    'packages/app/lib/main_development.dart': 104,
-    'packages/app/lib/main_production.dart': 104,
-    'packages/app/lib/main_staging.dart': 104,
     'packages/app/lib/models/extensions/build_context_extension.dart': 215,
-    'packages/app/lib/presentation/app/screen/app_screen.dart': 131,
+    'packages/app/lib/presentation/app/screen/app_screen.dart': 129,
     'packages/app/lib/presentation/best_hours/view/best_hours_view.dart': 148,
     'packages/app/lib/presentation/compare/cubit/compare_state.dart': 103,
     'packages/app/lib/presentation/compare/view/compare_view.dart': 131,
@@ -90,8 +96,6 @@ void main() {
     'packages/app/lib/presentation/history/cubit/history_state.dart': 115,
     'packages/app/lib/presentation/history/view/history_view.dart': 161,
     'packages/app/lib/presentation/history/widgets/month_grid.dart': 208,
-    'packages/app/lib/presentation/settings/cubit/onesignal/onesignal_cubit.dart':
-        150,
     'packages/app/lib/presentation/widgets/html/generic_webview.dart': 114,
     'packages/daltonism/lib/src/adaptive/adaptive_color_scheme.dart': 124,
     'packages/daltonism/lib/src/color_transform/color_matrix.dart': 131,
@@ -109,6 +113,7 @@ void main() {
     'packages/daltonism/lib/src/widgets/daltonism_debug_overlay.dart': 233,
     'packages/extensive_extensions/lib/src/extensions/string_extension.dart':
         117,
+    'packages/local_isolate/lib/src/worker_isolate_runner.dart': 197,
     'packages/local_notification/lib/src/local_notification/local_notification.dart':
         142,
     'packages/local_powerbill/lib/src/datasource/powerbill/powerbill_dao.dart':

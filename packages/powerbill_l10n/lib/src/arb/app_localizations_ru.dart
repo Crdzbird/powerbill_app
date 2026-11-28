@@ -599,6 +599,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Если вы разрешите, мы считаем, какие экраны открываются и как часто,, привязано к случайному идентификатору этой установки, а не к вам.';
 
   @override
+  String get analyticsCrashes =>
+      'Если вы разрешите, при сбое приложение также отправит отчёт с версией приложения, языком и серией цен, чтобы мы могли его исправить.';
+
+  @override
   String get analyticsWhy =>
       'Это показывает, какие части приложения стоит улучшать. Ничего из этого не передаётся и не продаётся, и вы можете передумать в настройках.';
 
@@ -1051,14 +1055,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'Цены на завтра появились';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Завтра дешевле всего: с $from до $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Самый дешёвый час завтра';
 
   @override
@@ -1146,6 +1142,21 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'по сравнению с самым дорогим временем';
+
+  @override
+  String get quietHoursTitle => 'Тихие часы';
+
+  @override
+  String get quietHoursHint => 'Уведомления приходят без звука и вибрации';
+
+  @override
+  String get quietHoursFrom => 'С';
+
+  @override
+  String get quietHoursUntil => 'До';
+
+  @override
+  String get notificationShow => 'Показать';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -1743,6 +1754,10 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
       'Если вы разрешите, мы считаем, какие экраны открываются и как часто,, привязано к случайному идентификатору этой установки, а не к вам.';
 
   @override
+  String get analyticsCrashes =>
+      'Если вы разрешите, при сбое приложение также отправит отчёт с версией приложения, языком и серией цен, чтобы мы могли его исправить.';
+
+  @override
   String get analyticsWhy =>
       'Это показывает, какие части приложения стоит улучшать. Ничего из этого не передаётся и не продаётся, и вы можете передумать в настройках.';
 
@@ -2195,14 +2210,6 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
   }
 
   @override
-  String get alertTomorrowTitle => 'Цены на завтра появились';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Завтра дешевле всего: с $from до $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Самый дешёвый час завтра';
 
   @override
@@ -2290,4 +2297,19 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get windowSavingDetail => 'по сравнению с самым дорогим временем';
+
+  @override
+  String get quietHoursTitle => 'Тихие часы';
+
+  @override
+  String get quietHoursHint => 'Уведомления приходят без звука и вибрации';
+
+  @override
+  String get quietHoursFrom => 'С';
+
+  @override
+  String get quietHoursUntil => 'До';
+
+  @override
+  String get notificationShow => 'Показать';
 }

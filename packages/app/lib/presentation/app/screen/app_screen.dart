@@ -1,4 +1,5 @@
 import 'package:app/background/price_alert_scheduler.dart';
+import 'package:app/presentation/app/push/alert_services.dart';
 import 'package:app/presentation/app/view/app_view.dart';
 import 'package:app/presentation/dashboard/timer/local_timer.dart';
 import 'package:app/presentation/settings/cubit/alerts/price_alerts_cubit.dart';
@@ -8,7 +9,7 @@ import 'package:app/presentation/settings/cubit/gdpr/gdpr_cubit.dart';
 import 'package:app/presentation/settings/cubit/glass/glass_cubit.dart';
 import 'package:app/presentation/settings/cubit/haptic/haptic_cues_cubit.dart';
 import 'package:app/presentation/settings/cubit/language/language_cubit.dart';
-import 'package:app/presentation/settings/cubit/onesignal/onesignal_cubit.dart';
+import 'package:app/presentation/settings/cubit/quiet/quiet_hours_cubit.dart';
 import 'package:app/presentation/settings/cubit/series/price_series_cubit.dart';
 import 'package:app/presentation/settings/cubit/theme/theme_cubit.dart';
 import 'package:daltonism/daltonism.dart';
@@ -16,12 +17,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_font/local_font.dart';
 import 'package:local_gdpr/local_gdpr.dart';
+import 'package:local_home_widget/local_home_widget.dart';
 import 'package:local_language/local_language.dart';
-import 'package:local_notification/local_notification.dart';
 import 'package:local_package_info/local_package_info.dart';
 import 'package:local_preferences/local_preferences.dart';
 import 'package:local_theme/local_theme.dart';
-import 'package:onesignal_notify/onesignal_notify.dart';
 import 'package:permission_request/permission_request.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
@@ -30,7 +30,7 @@ class AppScreen extends StatelessWidget {
   const AppScreen({
     required this._powerbillApiClientDatasource,
     required this._powerbillDao,
-    required this._oneSignalNotifyDatasource,
+    required this._alertServices,
     required this._powerbillRepository,
     required this._devicePermissionDatasource,
     required this._localTimerDatasource,
@@ -41,7 +41,6 @@ class AppScreen extends StatelessWidget {
     required this._localFontDatasource,
     required this._daltonismDatasource,
     required this._gdprLocalDatasource,
-    required this._onesignalCubit,
     required this._languageCubit,
     required this._themeCubit,
     required this._fontCubit,
@@ -52,21 +51,16 @@ class AppScreen extends StatelessWidget {
 
   final PowerbillApiClientDatasource _powerbillApiClientDatasource;
   final PowerbillDao _powerbillDao;
-  final OneSignalNotifyDatasource _oneSignalNotifyDatasource;
+  final AlertServices _alertServices;
   final PowerbillRepository _powerbillRepository;
   final DevicePermissionDatasource _devicePermissionDatasource;
   final LocalTimerDatasource _localTimerDatasource;
   final LocalPackageInfoDatasource _localPackageInfoDatasource;
   final PreferencesDataSource _preferencesDatasource;
 
-  /// Books the day's price alerts with the system. A getter rather than a
-  /// field: it is derived from what this already holds, and nothing outside
-  /// this tree needs it.
+  /// Books the threshold alert, over the app's one notifications instance.
   PriceAlertScheduler get _alertScheduler => PriceAlertScheduler(
-    notifications: LocalNotification(
-      _preferencesDatasource,
-      FlutterLocalNotificationsPlugin(),
-    ),
+    notifications: _alertServices.notifications,
     preferences: _preferencesDatasource,
   );
   final LanguageLocalizationDatasource _languageLocalizationDatasource;
@@ -78,7 +72,6 @@ class AppScreen extends StatelessWidget {
   final ThemeCubit _themeCubit;
   final FontCubit _fontCubit;
   final DaltonismCubit _daltonismCubit;
-  final OnesignalCubit _onesignalCubit;
   final GdprCubit _gdprCubit;
 
   @override
@@ -87,7 +80,7 @@ class AppScreen extends StatelessWidget {
       providers: [
         RepositoryProvider.value(value: _powerbillApiClientDatasource),
         RepositoryProvider.value(value: _powerbillDao),
-        RepositoryProvider.value(value: _oneSignalNotifyDatasource),
+        RepositoryProvider.value(value: _alertServices),
         RepositoryProvider.value(value: _powerbillRepository),
         RepositoryProvider.value(value: _devicePermissionDatasource),
         RepositoryProvider.value(value: _localTimerDatasource),
@@ -105,7 +98,6 @@ class AppScreen extends StatelessWidget {
           BlocProvider.value(value: _themeCubit),
           BlocProvider.value(value: _fontCubit),
           BlocProvider.value(value: _daltonismCubit),
-          BlocProvider.value(value: _onesignalCubit),
           BlocProvider.value(value: _gdprCubit),
           // Built here, not threaded through the entrypoints.
           BlocProvider(create: (_) => GlassCubit(_preferencesDatasource)),
@@ -117,6 +109,12 @@ class AppScreen extends StatelessWidget {
           BlocProvider(
             create: (_) =>
                 PriceAlertsCubit(_alertScheduler, _powerbillRepository),
+          ),
+          BlocProvider(
+            create: (_) => QuietHoursCubit(
+              _preferencesDatasource,
+              const HomeWidgetAppGroupSettings(),
+            ),
           ),
           BlocProvider(
             create: (_) =>

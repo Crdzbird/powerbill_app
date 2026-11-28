@@ -598,6 +598,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'If you allow it, we count which screens get opened and how often, tied to a random identifier for this install, never to you.';
 
   @override
+  String get analyticsCrashes =>
+      'If you allow it, a crash also sends a report with the app version, language and price series, so we can fix it.';
+
+  @override
   String get analyticsWhy =>
       'It tells us which parts of the app are worth improving. Nothing you do here is shared or sold, and you can change your mind in Settings at any time.';
 
@@ -1049,14 +1053,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'Tomorrow\'s prices are in';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Cheapest tomorrow: $from to $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Tomorrow\'s cheapest hour';
 
   @override
@@ -1142,6 +1138,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'against the priciest slot';
+
+  @override
+  String get quietHoursTitle => 'Quiet hours';
+
+  @override
+  String get quietHoursHint =>
+      'Alerts still arrive, without sound or vibration';
+
+  @override
+  String get quietHoursFrom => 'From';
+
+  @override
+  String get quietHoursUntil => 'Until';
+
+  @override
+  String get notificationShow => 'Show';
 }
 
 /// The translations for English (`en_EN`).
@@ -1738,6 +1750,10 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
       'If you allow it, we count which screens get opened and how often, tied to a random identifier for this install, never to you.';
 
   @override
+  String get analyticsCrashes =>
+      'If you allow it, a crash also sends a report with the app version, language and price series, so we can fix it.';
+
+  @override
   String get analyticsWhy =>
       'It tells us which parts of the app are worth improving. Nothing you do here is shared or sold, and you can change your mind in Settings at any time.';
 
@@ -2189,14 +2205,6 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
   }
 
   @override
-  String get alertTomorrowTitle => 'Tomorrow\'s prices are in';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Cheapest tomorrow: $from to $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Tomorrow\'s cheapest hour';
 
   @override
@@ -2282,6 +2290,22 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get windowSavingDetail => 'against the priciest slot';
+
+  @override
+  String get quietHoursTitle => 'Quiet hours';
+
+  @override
+  String get quietHoursHint =>
+      'Alerts still arrive, without sound or vibration';
+
+  @override
+  String get quietHoursFrom => 'From';
+
+  @override
+  String get quietHoursUntil => 'Until';
+
+  @override
+  String get notificationShow => 'Show';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -2878,6 +2902,10 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
       'If you allow it, we count which screens get opened and how often, tied to a random identifier for this install, never to you.';
 
   @override
+  String get analyticsCrashes =>
+      'If you allow it, a crash also sends a report with the app version, language and price series, so we can fix it.';
+
+  @override
   String get analyticsWhy =>
       'It tells us which parts of the app are worth improving. Nothing you do here is shared or sold, and you can change your mind in Settings at any time.';
 
@@ -3329,14 +3357,6 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   }
 
   @override
-  String get alertTomorrowTitle => 'Tomorrow\'s prices are in';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Cheapest tomorrow: $from to $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Tomorrow\'s cheapest hour';
 
   @override
@@ -3422,4 +3442,20 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get windowSavingDetail => 'against the priciest slot';
+
+  @override
+  String get quietHoursTitle => 'Quiet hours';
+
+  @override
+  String get quietHoursHint =>
+      'Alerts still arrive, without sound or vibration';
+
+  @override
+  String get quietHoursFrom => 'From';
+
+  @override
+  String get quietHoursUntil => 'Until';
+
+  @override
+  String get notificationShow => 'Show';
 }

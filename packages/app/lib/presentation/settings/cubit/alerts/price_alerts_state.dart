@@ -1,3 +1,5 @@
+import 'package:app/models/alerts/alert_kind.dart';
+import 'package:app/models/extensions/price_alert_kind_extension.dart';
 import 'package:decimal/decimal.dart';
 import 'package:equatable/equatable.dart';
 import 'package:local_powerbill/local_powerbill.dart';
@@ -35,6 +37,13 @@ final class PriceAlertsState extends Equatable {
 
   /// Whether [kind] is on. Off unless asked for.
   bool isOn(PriceAlertKind kind) => switches[kind] ?? false;
+
+  /// The broadcast alerts switched on, which decide the push topics.
+  Set<AlertKind> get broadcasts => {
+    for (final MapEntry(:key, :value) in switches.entries)
+      if (value && key.alertKind.isBroadcast) key.alertKind,
+    if (tomorrow) AlertKind.tomorrowCheapest,
+  };
 
   /// A copy with [kind] set to [enabled].
   PriceAlertsState withSwitch(PriceAlertKind kind, {required bool enabled}) =>

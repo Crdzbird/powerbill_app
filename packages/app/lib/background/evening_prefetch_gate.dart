@@ -30,8 +30,8 @@ import 'package:powerbill_repository/powerbill_repository.dart';
 /// behind it as the floor. The one real background wake is the home-screen
 /// widget's own alarm, which is Android-only and belongs to the widget.
 ///
-/// Being above `MaterialApp` also means no `Localizations` here, so the two
-/// announcements load their strings rather than reading this context.
+/// Being above `MaterialApp` also means no `Localizations` here, so the weekly
+/// summary loads its strings rather than reading this context.
 class EveningPrefetchGate extends StatefulWidget {
   const EveningPrefetchGate({required this.child, super.key});
 
@@ -73,7 +73,7 @@ class _EveningPrefetchGateState extends State<EveningPrefetchGate>
   /// Runs the prefetch if it is due, then arms the next boundary.
   Future<void> _sweep() async {
     if (!mounted) return;
-    final fetched = await EveningPrefetch(
+    await EveningPrefetch(
       context.read<PowerbillRepository>(),
     ).run();
     if (!mounted) return;
@@ -82,11 +82,7 @@ class _EveningPrefetchGateState extends State<EveningPrefetchGate>
     final l10n = await stringsFor(context.read<LanguageCubit>().state);
     if (!mounted) return;
 
-    final alerts = context.read<PriceAlertsCubit>();
-    // Tomorrow only when a day actually landed. The Sunday summary on every
-    // sweep, since it is due whether or not tomorrow happened to be missing.
-    if (fetched) alerts.announceTomorrow(l10n: l10n);
-    alerts.announceWeekly(l10n: l10n);
+    context.read<PriceAlertsCubit>().announceWeekly(l10n: l10n);
 
     _timer?.cancel();
     final wait = EveningPrefetch.untilWindow(DateTime.now());

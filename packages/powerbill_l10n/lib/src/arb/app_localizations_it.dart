@@ -601,6 +601,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Se acconsenti, contiamo quali schermate vengono aperte e quanto spesso, collegandolo a un identificatore casuale di questa installazione, mai a te.';
 
   @override
+  String get analyticsCrashes =>
+      'Se acconsenti, un arresto anomalo invia anche un rapporto con la versione dell\'app, la lingua e la serie di prezzi, così possiamo correggerlo.';
+
+  @override
   String get analyticsWhy =>
       'Ci dice quali parti dell\'app vale la pena migliorare. Nulla di ciò che fai qui viene condiviso o venduto, e puoi cambiare idea in qualsiasi momento nelle Impostazioni.';
 
@@ -1056,14 +1060,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'I prezzi di domani sono arrivati';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Domani il più economico: dalle $from alle $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'L\'ora più economica di domani';
 
   @override
@@ -1149,6 +1145,22 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'rispetto alla fascia più cara';
+
+  @override
+  String get quietHoursTitle => 'Ore di silenzio';
+
+  @override
+  String get quietHoursHint =>
+      'Gli avvisi arrivano comunque, senza suono né vibrazione';
+
+  @override
+  String get quietHoursFrom => 'Dalle';
+
+  @override
+  String get quietHoursUntil => 'Alle';
+
+  @override
+  String get notificationShow => 'Mostra';
 }
 
 /// The translations for Italian, as used in Italy (`it_IT`).
@@ -1748,6 +1760,10 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
       'Se acconsenti, contiamo quali schermate vengono aperte e quanto spesso, collegandolo a un identificatore casuale di questa installazione, mai a te.';
 
   @override
+  String get analyticsCrashes =>
+      'Se acconsenti, un arresto anomalo invia anche un rapporto con la versione dell\'app, la lingua e la serie di prezzi, così possiamo correggerlo.';
+
+  @override
   String get analyticsWhy =>
       'Ci dice quali parti dell\'app vale la pena migliorare. Nulla di ciò che fai qui viene condiviso o venduto, e puoi cambiare idea in qualsiasi momento nelle Impostazioni.';
 
@@ -2203,14 +2219,6 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
   }
 
   @override
-  String get alertTomorrowTitle => 'I prezzi di domani sono arrivati';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Domani il più economico: dalle $from alle $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'L\'ora più economica di domani';
 
   @override
@@ -2296,4 +2304,20 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
 
   @override
   String get windowSavingDetail => 'rispetto alla fascia più cara';
+
+  @override
+  String get quietHoursTitle => 'Ore di silenzio';
+
+  @override
+  String get quietHoursHint =>
+      'Gli avvisi arrivano comunque, senza suono né vibrazione';
+
+  @override
+  String get quietHoursFrom => 'Dalle';
+
+  @override
+  String get quietHoursUntil => 'Alle';
+
+  @override
+  String get notificationShow => 'Mostra';
 }

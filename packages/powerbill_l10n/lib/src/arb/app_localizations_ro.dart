@@ -600,6 +600,10 @@ class AppLocalizationsRo extends AppLocalizations {
       'Dacă permiți, numărăm ce ecrane sunt deschise și cât de des, legat de un identificator aleatoriu al acestei instalări, niciodată de tine.';
 
   @override
+  String get analyticsCrashes =>
+      'Dacă permiți, o închidere neașteptată trimite și un raport cu versiunea aplicației, limba și seria de prețuri, ca să o putem repara.';
+
+  @override
   String get analyticsWhy =>
       'Ne arată ce părți ale aplicației merită îmbunătățite. Nimic din ce faci aici nu este partajat sau vândut, iar te poți răzgândi oricând în Setări.';
 
@@ -1052,14 +1056,6 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'Prețurile de mâine au apărut';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Cel mai ieftin mâine: de la $from la $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Cea mai ieftină oră de mâine';
 
   @override
@@ -1147,6 +1143,22 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'față de intervalul cel mai scump';
+
+  @override
+  String get quietHoursTitle => 'Ore de liniște';
+
+  @override
+  String get quietHoursHint =>
+      'Alertele sosesc în continuare, fără sunet sau vibrație';
+
+  @override
+  String get quietHoursFrom => 'De la';
+
+  @override
+  String get quietHoursUntil => 'Până la';
+
+  @override
+  String get notificationShow => 'Arată';
 }
 
 /// The translations for Romanian Moldavian Moldovan, as used in Romania (`ro_RO`).
@@ -1745,6 +1757,10 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
       'Dacă permiți, numărăm ce ecrane sunt deschise și cât de des, legat de un identificator aleatoriu al acestei instalări, niciodată de tine.';
 
   @override
+  String get analyticsCrashes =>
+      'Dacă permiți, o închidere neașteptată trimite și un raport cu versiunea aplicației, limba și seria de prețuri, ca să o putem repara.';
+
+  @override
   String get analyticsWhy =>
       'Ne arată ce părți ale aplicației merită îmbunătățite. Nimic din ce faci aici nu este partajat sau vândut, iar te poți răzgândi oricând în Setări.';
 
@@ -2197,14 +2213,6 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
   }
 
   @override
-  String get alertTomorrowTitle => 'Prețurile de mâine au apărut';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Cel mai ieftin mâine: de la $from la $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Cea mai ieftină oră de mâine';
 
   @override
@@ -2292,4 +2300,20 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String get windowSavingDetail => 'față de intervalul cel mai scump';
+
+  @override
+  String get quietHoursTitle => 'Ore de liniște';
+
+  @override
+  String get quietHoursHint =>
+      'Alertele sosesc în continuare, fără sunet sau vibrație';
+
+  @override
+  String get quietHoursFrom => 'De la';
+
+  @override
+  String get quietHoursUntil => 'Până la';
+
+  @override
+  String get notificationShow => 'Arată';
 }

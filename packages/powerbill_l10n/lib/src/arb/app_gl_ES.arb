@@ -332,6 +332,7 @@
   "analyticsTitle": "Axudas a mellorar PowerBill?",
   "analyticsNoAccounts": "PowerBill non ten contas. Nunca recollemos o teu nome, o teu correo nin a túa localización.",
   "analyticsWhat": "Se o permites, contamos que pantallas se abren e con que frecuencia, vinculado a un identificador aleatorio desta instalación, nunca a ti.",
+  "analyticsCrashes": "Se o permites, un peche inesperado tamén envía un informe coa versión da app, o idioma e a serie de prezos, para podelo arranxar.",
   "analyticsWhy": "Indícanos que partes da app paga a pena mellorar. Nada do que fas aquí se comparte nin se vende, e podes cambiar de opinión en Axustes cando queiras.",
   "analyticsAllow": "Permitir",
   "analyticsDecline": "Non, grazas",
@@ -650,8 +651,6 @@
   "generationDaily": "Para todo o día. Non se publican cifras por hora.",
   "sharePlan": "Compartir o plan",
   "sharePlanBody": "{appliance}: das {from} ás {to}, arredor de {cost} EUR",
-  "alertTomorrowTitle": "Xa están os prezos de mañá",
-  "alertTomorrowBody": "O máis barato mañá: das {from} ás {to}",
   "alertTomorrowSwitch": "A hora máis barata de mañá",
   "alertTomorrowHint": "Avísase pola tarde, cando se publica o día seguinte",
   "digestTitle": "A túa semana",
@@ -673,5 +672,10 @@
   "tomorrowCheapestAt": "O máis barato ás {period}",
   "windowCostLabel": "Custa arredor de",
   "windowSavingLabel": "Aforra arredor de",
-  "windowSavingDetail": "fronte á franxa máis cara"
+  "windowSavingDetail": "fronte á franxa máis cara",
+  "quietHoursTitle": "Horas de silencio",
+  "quietHoursHint": "Os avisos chegan igual, sen son nin vibración",
+  "quietHoursFrom": "Desde",
+  "quietHoursUntil": "Ata",
+  "notificationShow": "Ver"
 }

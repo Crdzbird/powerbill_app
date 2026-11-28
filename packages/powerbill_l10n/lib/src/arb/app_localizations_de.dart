@@ -602,6 +602,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wenn du zustimmst, zählen wir, welche Bildschirme geöffnet werden und wie oft, verknüpft mit einer zufälligen Kennung dieser Installation, nie mit dir.';
 
   @override
+  String get analyticsCrashes =>
+      'Wenn du zustimmst, sendet ein Absturz auch einen Bericht mit App-Version, Sprache und Preisreihe, damit wir ihn beheben können.';
+
+  @override
   String get analyticsWhy =>
       'Das zeigt uns, welche Teile der App sich zu verbessern lohnen. Nichts davon wird geteilt oder verkauft, und du kannst es jederzeit in den Einstellungen ändern.';
 
@@ -1055,14 +1059,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'Die Preise für morgen sind da';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Morgen am günstigsten: $from bis $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Die günstigste Stunde morgen';
 
   @override
@@ -1149,6 +1145,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'gegenüber dem teuersten Zeitraum';
+
+  @override
+  String get quietHoursTitle => 'Ruhezeiten';
+
+  @override
+  String get quietHoursHint =>
+      'Hinweise kommen trotzdem an, ohne Ton und Vibration';
+
+  @override
+  String get quietHoursFrom => 'Von';
+
+  @override
+  String get quietHoursUntil => 'Bis';
+
+  @override
+  String get notificationShow => 'Anzeigen';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -1749,6 +1761,10 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
       'Wenn du zustimmst, zählen wir, welche Bildschirme geöffnet werden und wie oft, verknüpft mit einer zufälligen Kennung dieser Installation, nie mit dir.';
 
   @override
+  String get analyticsCrashes =>
+      'Wenn du zustimmst, sendet ein Absturz auch einen Bericht mit App-Version, Sprache und Preisreihe, damit wir ihn beheben können.';
+
+  @override
   String get analyticsWhy =>
       'Das zeigt uns, welche Teile der App sich zu verbessern lohnen. Nichts davon wird geteilt oder verkauft, und du kannst es jederzeit in den Einstellungen ändern.';
 
@@ -2202,14 +2218,6 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
   }
 
   @override
-  String get alertTomorrowTitle => 'Die Preise für morgen sind da';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Morgen am günstigsten: $from bis $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Die günstigste Stunde morgen';
 
   @override
@@ -2296,4 +2304,20 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get windowSavingDetail => 'gegenüber dem teuersten Zeitraum';
+
+  @override
+  String get quietHoursTitle => 'Ruhezeiten';
+
+  @override
+  String get quietHoursHint =>
+      'Hinweise kommen trotzdem an, ohne Ton und Vibration';
+
+  @override
+  String get quietHoursFrom => 'Von';
+
+  @override
+  String get quietHoursUntil => 'Bis';
+
+  @override
+  String get notificationShow => 'Anzeigen';
 }

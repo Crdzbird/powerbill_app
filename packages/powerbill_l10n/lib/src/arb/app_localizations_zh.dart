@@ -593,6 +593,9 @@ class AppLocalizationsZh extends AppLocalizations {
       '如果你允许，我们会统计打开了哪些页面以及打开的频率，只关联到本次安装的随机标识，绝不关联到你本人。';
 
   @override
+  String get analyticsCrashes => '如果你允许，应用崩溃时还会发送一份报告，包含应用版本、语言和电价序列，以便我们修复。';
+
+  @override
   String get analyticsWhy =>
       '这能告诉我们应用的哪些部分值得改进。你在这里的任何操作都不会被分享或出售，你也可以随时在设置中改变主意。';
 
@@ -1023,14 +1026,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => '明天的电价已发布';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return '明天最便宜：$from 至 $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => '明天最便宜的小时';
 
   @override
@@ -1114,6 +1109,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get windowSavingDetail => '与最贵的时段相比';
+
+  @override
+  String get quietHoursTitle => '免打扰时段';
+
+  @override
+  String get quietHoursHint => '提醒照常送达，但不响铃也不振动';
+
+  @override
+  String get quietHoursFrom => '开始';
+
+  @override
+  String get quietHoursUntil => '结束';
+
+  @override
+  String get notificationShow => '查看';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -1705,6 +1715,9 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
       '如果你允许，我们会统计打开了哪些页面以及打开的频率，只关联到本次安装的随机标识，绝不关联到你本人。';
 
   @override
+  String get analyticsCrashes => '如果你允许，应用崩溃时还会发送一份报告，包含应用版本、语言和电价序列，以便我们修复。';
+
+  @override
   String get analyticsWhy =>
       '这能告诉我们应用的哪些部分值得改进。你在这里的任何操作都不会被分享或出售，你也可以随时在设置中改变主意。';
 
@@ -2135,14 +2148,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   }
 
   @override
-  String get alertTomorrowTitle => '明天的电价已发布';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return '明天最便宜：$from 至 $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => '明天最便宜的小时';
 
   @override
@@ -2226,4 +2231,19 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get windowSavingDetail => '与最贵的时段相比';
+
+  @override
+  String get quietHoursTitle => '免打扰时段';
+
+  @override
+  String get quietHoursHint => '提醒照常送达，但不响铃也不振动';
+
+  @override
+  String get quietHoursFrom => '开始';
+
+  @override
+  String get quietHoursUntil => '结束';
+
+  @override
+  String get notificationShow => '查看';
 }

@@ -332,6 +332,7 @@
   "analyticsTitle": "Vill du hjälpa till att förbättra PowerBill?",
   "analyticsNoAccounts": "PowerBill har inga konton. Vi samlar aldrig in ditt namn, din e-postadress eller din plats.",
   "analyticsWhat": "Om du tillåter det räknar vi vilka skärmar som öppnas och hur ofta, kopplat till en slumpmässig identifierare för den här installationen, aldrig till dig.",
+  "analyticsCrashes": "Om du tillåter det skickar en krasch också en rapport med appversion, språk och prisserie, så att vi kan åtgärda den.",
   "analyticsWhy": "Det visar oss vilka delar av appen som är värda att förbättra. Inget du gör här delas eller säljs, och du kan ändra dig i Inställningar när som helst.",
   "analyticsAllow": "Tillåt",
   "analyticsDecline": "Nej tack",
@@ -650,8 +651,6 @@
   "generationDaily": "För hela dagen. Timvärden publiceras inte.",
   "sharePlan": "Dela planen",
   "sharePlanBody": "{appliance}: {from} till {to}, cirka {cost} EUR",
-  "alertTomorrowTitle": "Morgondagens priser är här",
-  "alertTomorrowBody": "Billigast i morgon: {from} till {to}",
   "alertTomorrowSwitch": "Billigaste timmen i morgon",
   "alertTomorrowHint": "Kvällen då de publiceras",
   "digestTitle": "Din vecka",
@@ -673,5 +672,10 @@
   "tomorrowCheapestAt": "Billigast: {period}",
   "windowCostLabel": "Kostar ungefär",
   "windowSavingLabel": "Sparar ungefär",
-  "windowSavingDetail": "jämfört med den dyraste perioden"
+  "windowSavingDetail": "jämfört med den dyraste perioden",
+  "quietHoursTitle": "Tysta timmar",
+  "quietHoursHint": "Aviseringar kommer fortfarande, utan ljud eller vibration",
+  "quietHoursFrom": "Från",
+  "quietHoursUntil": "Till",
+  "notificationShow": "Visa"
 }

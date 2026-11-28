@@ -601,6 +601,10 @@ class AppLocalizationsCa extends AppLocalizations {
       'Si ho permets, comptem quines pantalles s\'obren i amb quina freqüència, associat a un identificador aleatori d\'aquesta instal·lació, mai a tu.';
 
   @override
+  String get analyticsCrashes =>
+      'Si ho permets, un tancament inesperat també envia un informe amb la versió de l\'app, l\'idioma i la sèrie de preus, per poder-ho arreglar.';
+
+  @override
   String get analyticsWhy =>
       'Ens diu quines parts de l\'app val la pena millorar. Res d\'això es comparteix ni es ven, i pots canviar d\'opinió a Configuració quan vulguis.';
 
@@ -1053,14 +1057,6 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'Ja hi ha els preus de demà';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'El més barat demà: de $from a $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'L\'hora més barata de demà';
 
   @override
@@ -1147,6 +1143,22 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'respecte a la franja més cara';
+
+  @override
+  String get quietHoursTitle => 'Hores de silenci';
+
+  @override
+  String get quietHoursHint =>
+      'Els avisos arriben igualment, sense so ni vibració';
+
+  @override
+  String get quietHoursFrom => 'Des de';
+
+  @override
+  String get quietHoursUntil => 'Fins a';
+
+  @override
+  String get notificationShow => 'Mostra';
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -1746,6 +1758,10 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
       'Si ho permets, comptem quines pantalles s\'obren i amb quina freqüència, associat a un identificador aleatori d\'aquesta instal·lació, mai a tu.';
 
   @override
+  String get analyticsCrashes =>
+      'Si ho permets, un tancament inesperat també envia un informe amb la versió de l\'app, l\'idioma i la sèrie de preus, per poder-ho arreglar.';
+
+  @override
   String get analyticsWhy =>
       'Ens diu quines parts de l\'app val la pena millorar. Res d\'això es comparteix ni es ven, i pots canviar d\'opinió a Configuració quan vulguis.';
 
@@ -2198,14 +2214,6 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
   }
 
   @override
-  String get alertTomorrowTitle => 'Ja hi ha els preus de demà';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'El més barat demà: de $from a $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'L\'hora més barata de demà';
 
   @override
@@ -2292,6 +2300,22 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get windowSavingDetail => 'respecte a la franja més cara';
+
+  @override
+  String get quietHoursTitle => 'Hores de silenci';
+
+  @override
+  String get quietHoursHint =>
+      'Els avisos arriben igualment, sense so ni vibració';
+
+  @override
+  String get quietHoursFrom => 'Des de';
+
+  @override
+  String get quietHoursUntil => 'Fins a';
+
+  @override
+  String get notificationShow => 'Mostra';
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -2891,6 +2915,10 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
       'Si ho permets, comptem quines pantalles s\'obren i amb quina freqüència, associat a un identificador aleatori d\'aquesta instal·lació, mai a tu.';
 
   @override
+  String get analyticsCrashes =>
+      'Si ho permets, un tancament inesperat també envia un informe amb la versió de l\'app, l\'idioma i la sèrie de preus, per poder-ho arreglar.';
+
+  @override
   String get analyticsWhy =>
       'Ens diu quines parts de l\'app val la pena millorar. Res d\'això es comparteix ni es ven, i pots canviar d\'opinió a Configuració quan vulguis.';
 
@@ -3343,14 +3371,6 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
   }
 
   @override
-  String get alertTomorrowTitle => 'Ja hi ha els preus de demà';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'El més barat demà: de $from a $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'L\'hora més barata de demà';
 
   @override
@@ -3437,4 +3457,20 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get windowSavingDetail => 'respecte a la franja més cara';
+
+  @override
+  String get quietHoursTitle => 'Hores de silenci';
+
+  @override
+  String get quietHoursHint =>
+      'Els avisos arriben igualment, sense so ni vibració';
+
+  @override
+  String get quietHoursFrom => 'Des de';
+
+  @override
+  String get quietHoursUntil => 'Fins a';
+
+  @override
+  String get notificationShow => 'Mostra';
 }

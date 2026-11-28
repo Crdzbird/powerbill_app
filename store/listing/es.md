@@ -35,7 +35,7 @@ QUÉ CALCULA
 • Mejores horas: eliges un aparato y PowerBill busca la franja más barata del día que dure lo suficiente para ponerlo, y lo que eso ahorra frente a la franja más cara de la misma duración. Vienen la lavadora, el lavavajillas, la secadora, el termo y el coche, y puedes añadir el tuyo con sus vatios y lo que tarda.
 • Planificar una carga: un coche no necesita sus horas seguidas, así que esta pantalla no las pide. Le dices la energía que necesitas, la potencia del cargador y una hora límite, y elige las horas más baratas antes de esa hora, se toquen o no.
 • Tu tarifa frente al PVPC: pones lo que pagas de verdad, precio único o por periodos 2.0TD, y lo ves medido contra el precio regulado durante los días que PowerBill tiene.
-• Avisos, calculados en tu móvil con los precios de ese mismo día: cuando empieza la hora más barata, cuando empieza el mejor bloque para un programa largo, cuando el precio va a subir de golpe, cuando baja del importe que tú elijas, la hora más barata de mañana en cuanto se publica, y un resumen los domingos de lo que has puesto.
+• Avisos, aunque tengas la app cerrada: cuando empieza la hora más barata, cuando empieza el mejor bloque para un programa largo, cuando el precio va a subir de golpe, cuando baja del importe que tú elijas, la hora más barata de mañana en cuanto se publica, y un resumen los domingos de lo que has puesto. Las horas de silencio los dejan sin sonido por la noche.
 
 QUÉ MUESTRA
 
@@ -66,7 +66,7 @@ PRIVACIDAD
 
 PowerBill no tiene cuentas. Nunca recoge tu nombre, tu correo ni tu ubicación, y no enlaza ningún componente de localización.
 
-La analítica está desactivada mientras no digas lo contrario. Se te pregunta una vez, con claridad, y puedes cambiar de idea en Ajustes cuando quieras.
+La analítica y los informes de errores están desactivados mientras no digas lo contrario. Se te pregunta una vez, con claridad, y puedes cambiar de idea en Ajustes cuando quieras. Un informe de error lleva la versión de la app, el idioma y la serie de precios, nunca nada sobre ti.
 
 Sin publicidad.
 

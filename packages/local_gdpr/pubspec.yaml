@@ -10,6 +10,7 @@ resolution: workspace
 dependencies:
   dart_envs: ^0.1.0
   extensive_extensions: ^0.1.0
+  local_crashlytics: ^0.1.0
   local_firebase: ^0.1.0
   local_preferences: ^0.1.0
 

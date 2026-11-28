@@ -29,9 +29,6 @@ final class DartEnvs with EnvironmentEnvs, FirebaseEnvs {
   String get notificationChannelDescription =>
       const String.fromEnvironment('notificationChannelDescription');
 
-  /// The API key for onesignal.
-  String get onesignalApiKey => const String.fromEnvironment('onesignalApiKey');
-
   /// The numeric App Store id, for the update check and the "Rate PowerBill"
   /// fallback on iOS. `tool/defines.sh` passes the live listing's.
   ///

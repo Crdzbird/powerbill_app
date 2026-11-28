@@ -601,6 +601,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Si lo permites, contamos qué pantallas se abren y con qué frecuencia, asociado a un identificador aleatorio de esta instalación, nunca a ti.';
 
   @override
+  String get analyticsCrashes =>
+      'Si lo permites, un cierre inesperado también envía un informe con la versión de la app, el idioma y la serie de precios, para poder arreglarlo.';
+
+  @override
   String get analyticsWhy =>
       'Nos dice qué partes de la app merece la pena mejorar. Nada de esto se comparte ni se vende, y puedes cambiar de opinión en Ajustes cuando quieras.';
 
@@ -1055,14 +1059,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'Ya están los precios de mañana';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Lo más barato mañana: de $from a $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'La hora más barata de mañana';
 
   @override
@@ -1150,6 +1146,22 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'frente a la franja más cara';
+
+  @override
+  String get quietHoursTitle => 'Horas de silencio';
+
+  @override
+  String get quietHoursHint =>
+      'Los avisos llegan igual, sin sonido ni vibración';
+
+  @override
+  String get quietHoursFrom => 'Desde';
+
+  @override
+  String get quietHoursUntil => 'Hasta';
+
+  @override
+  String get notificationShow => 'Ver';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -1749,6 +1761,10 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
       'Si lo permites, contamos qué pantallas se abren y con qué frecuencia, asociado a un identificador aleatorio de esta instalación, nunca a ti.';
 
   @override
+  String get analyticsCrashes =>
+      'Si lo permites, un cierre inesperado también envía un informe con la versión de la app, el idioma y la serie de precios, para poder arreglarlo.';
+
+  @override
   String get analyticsWhy =>
       'Nos dice qué partes de la app merece la pena mejorar. Nada de esto se comparte ni se vende, y puedes cambiar de opinión en Ajustes cuando quieras.';
 
@@ -2203,14 +2219,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   }
 
   @override
-  String get alertTomorrowTitle => 'Ya están los precios de mañana';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Lo más barato mañana: de $from a $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'La hora más barata de mañana';
 
   @override
@@ -2298,6 +2306,22 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get windowSavingDetail => 'frente a la franja más cara';
+
+  @override
+  String get quietHoursTitle => 'Horas de silencio';
+
+  @override
+  String get quietHoursHint =>
+      'Los avisos llegan igual, sin sonido ni vibración';
+
+  @override
+  String get quietHoursFrom => 'Desde';
+
+  @override
+  String get quietHoursUntil => 'Hasta';
+
+  @override
+  String get notificationShow => 'Ver';
 }
 
 /// The translations for Spanish Castilian, as used in Nicaragua (`es_NI`).
@@ -2897,6 +2921,10 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
       'Si lo permites, contamos qué pantallas se abren y con qué frecuencia, asociado a un identificador aleatorio de esta instalación, nunca a ti.';
 
   @override
+  String get analyticsCrashes =>
+      'Si lo permites, un cierre inesperado también envía un informe con la versión de la app, el idioma y la serie de precios, para poder arreglarlo.';
+
+  @override
   String get analyticsWhy =>
       'Nos dice qué partes de la app merece la pena mejorar. Nada de esto se comparte ni se vende, y puedes cambiar de opinión en Ajustes cuando quieras.';
 
@@ -3351,14 +3379,6 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
   }
 
   @override
-  String get alertTomorrowTitle => 'Ya están los precios de mañana';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Lo más barato mañana: de $from a $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'La hora más barata de mañana';
 
   @override
@@ -3446,4 +3466,20 @@ class AppLocalizationsEsNi extends AppLocalizationsEs {
 
   @override
   String get windowSavingDetail => 'frente a la franja más cara';
+
+  @override
+  String get quietHoursTitle => 'Horas de silencio';
+
+  @override
+  String get quietHoursHint =>
+      'Los avisos llegan igual, sin sonido ni vibración';
+
+  @override
+  String get quietHoursFrom => 'Desde';
+
+  @override
+  String get quietHoursUntil => 'Hasta';
+
+  @override
+  String get notificationShow => 'Ver';
 }

@@ -273,6 +273,7 @@
   "analyticsTitle": "Help improve PowerBill?",
   "analyticsNoAccounts": "PowerBill has no accounts. We never collect your name, email address or location.",
   "analyticsWhat": "If you allow it, we count which screens get opened and how often, tied to a random identifier for this install, never to you.",
+  "analyticsCrashes": "If you allow it, a crash also sends a report with the app version, language and price series, so we can fix it.",
   "analyticsWhy": "It tells us which parts of the app are worth improving. Nothing you do here is shared or sold, and you can change your mind in Settings at any time.",
   "analyticsAllow": "Allow",
   "analyticsDecline": "No thanks",
@@ -591,8 +592,6 @@
   "generationDaily": "For the whole day. Hourly figures are not published.",
   "sharePlan": "Share the plan",
   "sharePlanBody": "{appliance}: {from} to {to}, about {cost} EUR",
-  "alertTomorrowTitle": "Tomorrow's prices are in",
-  "alertTomorrowBody": "Cheapest tomorrow: {from} to {to}",
   "alertTomorrowSwitch": "Tomorrow's cheapest hour",
   "alertTomorrowHint": "Told the evening the day ahead is published",
   "digestTitle": "Your week",
@@ -614,5 +613,10 @@
   "tomorrowCheapestAt": "Cheapest at {period}",
   "windowCostLabel": "Costs about",
   "windowSavingLabel": "Saves about",
-  "windowSavingDetail": "against the priciest slot"
+  "windowSavingDetail": "against the priciest slot",
+  "quietHoursTitle": "Quiet hours",
+  "quietHoursHint": "Alerts still arrive, without sound or vibration",
+  "quietHoursFrom": "From",
+  "quietHoursUntil": "Until",
+  "notificationShow": "Show"
 }

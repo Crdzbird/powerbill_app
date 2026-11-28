@@ -600,6 +600,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Als je het toestaat, tellen we welke schermen worden geopend en hoe vaak, gekoppeld aan een willekeurige ID voor deze installatie, nooit aan jou.';
 
   @override
+  String get analyticsCrashes =>
+      'Als je het toestaat, stuurt een crash ook een rapport met de appversie, de taal en de prijsreeks, zodat we het kunnen oplossen.';
+
+  @override
   String get analyticsWhy =>
       'Zo weten we welke delen van de app het verbeteren waard zijn. Niets wat je hier doet wordt gedeeld of verkocht, en je kunt je keuze altijd wijzigen in Instellingen.';
 
@@ -1751,6 +1755,10 @@ class AppLocalizationsNlNl extends AppLocalizationsNl {
   @override
   String get analyticsWhat =>
       'Als je het toestaat, tellen we welke schermen worden geopend en hoe vaak, gekoppeld aan een willekeurige ID voor deze installatie, nooit aan jou.';
+
+  @override
+  String get analyticsCrashes =>
+      'Als je het toestaat, stuurt een crash ook een rapport met de appversie, de taal en de prijsreeks, zodat we het kunnen oplossen.';
 
   @override
   String get analyticsWhy =>

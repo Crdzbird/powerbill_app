@@ -600,6 +600,10 @@ class AppLocalizationsRo extends AppLocalizations {
       'Dacă permiți, numărăm ce ecrane sunt deschise și cât de des, legat de un identificator aleatoriu al acestei instalări, niciodată de tine.';
 
   @override
+  String get analyticsCrashes =>
+      'Dacă permiți, o închidere neașteptată trimite și un raport cu versiunea aplicației, limba și seria de prețuri, ca să o putem repara.';
+
+  @override
   String get analyticsWhy =>
       'Ne arată ce părți ale aplicației merită îmbunătățite. Nimic din ce faci aici nu este partajat sau vândut, iar te poți răzgândi oricând în Setări.';
 
@@ -1751,6 +1755,10 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
   @override
   String get analyticsWhat =>
       'Dacă permiți, numărăm ce ecrane sunt deschise și cât de des, legat de un identificator aleatoriu al acestei instalări, niciodată de tine.';
+
+  @override
+  String get analyticsCrashes =>
+      'Dacă permiți, o închidere neașteptată trimite și un raport cu versiunea aplicației, limba și seria de prețuri, ca să o putem repara.';
 
   @override
   String get analyticsWhy =>

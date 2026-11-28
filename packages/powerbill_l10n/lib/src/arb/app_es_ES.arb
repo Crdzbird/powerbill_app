@@ -273,6 +273,7 @@
   "analyticsTitle": "¿Nos ayudas a mejorar PowerBill?",
   "analyticsNoAccounts": "PowerBill no tiene cuentas. Nunca recogemos tu nombre, tu correo ni tu ubicación.",
   "analyticsWhat": "Si lo permites, contamos qué pantallas se abren y con qué frecuencia, asociado a un identificador aleatorio de esta instalación, nunca a ti.",
+  "analyticsCrashes": "Si lo permites, un cierre inesperado también envía un informe con la versión de la app, el idioma y la serie de precios, para poder arreglarlo.",
   "analyticsWhy": "Nos dice qué partes de la app merece la pena mejorar. Nada de esto se comparte ni se vende, y puedes cambiar de opinión en Ajustes cuando quieras.",
   "analyticsAllow": "Permitir",
   "analyticsDecline": "No, gracias",

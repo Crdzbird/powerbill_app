@@ -602,6 +602,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wenn du zustimmst, zählen wir, welche Bildschirme geöffnet werden und wie oft, verknüpft mit einer zufälligen Kennung dieser Installation, nie mit dir.';
 
   @override
+  String get analyticsCrashes =>
+      'Wenn du zustimmst, sendet ein Absturz auch einen Bericht mit App-Version, Sprache und Preisreihe, damit wir ihn beheben können.';
+
+  @override
   String get analyticsWhy =>
       'Das zeigt uns, welche Teile der App sich zu verbessern lohnen. Nichts davon wird geteilt oder verkauft, und du kannst es jederzeit in den Einstellungen ändern.';
 
@@ -1755,6 +1759,10 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
   @override
   String get analyticsWhat =>
       'Wenn du zustimmst, zählen wir, welche Bildschirme geöffnet werden und wie oft, verknüpft mit einer zufälligen Kennung dieser Installation, nie mit dir.';
+
+  @override
+  String get analyticsCrashes =>
+      'Wenn du zustimmst, sendet ein Absturz auch einen Bericht mit App-Version, Sprache und Preisreihe, damit wir ihn beheben können.';
 
   @override
   String get analyticsWhy =>

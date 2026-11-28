@@ -1214,6 +1214,12 @@ abstract class AppLocalizations {
   /// **'If you allow it, we count which screens get opened and how often, tied to a random identifier for this install, never to you.'**
   String get analyticsWhat;
 
+  /// No description provided for @analyticsCrashes.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'If you allow it, a crash also sends a report with the app version, language and price series, so we can fix it.'**
+  String get analyticsCrashes;
+
   /// No description provided for @analyticsWhy.
   ///
   /// In en_EN, this message translates to:

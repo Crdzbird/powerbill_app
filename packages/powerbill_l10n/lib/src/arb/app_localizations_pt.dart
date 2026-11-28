@@ -600,6 +600,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Se permitir, contamos que ecrãs são abertos e com que frequência, associados a um identificador aleatório desta instalação, nunca a si.';
 
   @override
+  String get analyticsCrashes =>
+      'Se permitir, uma falha da app também envia um relatório com a versão da app, o idioma e a série de preços, para a podermos corrigir.';
+
+  @override
   String get analyticsWhy =>
       'Diz-nos que partes da app vale a pena melhorar. Nada do que faz aqui é partilhado ou vendido, e pode mudar de ideias nas Definições a qualquer momento.';
 
@@ -1750,6 +1754,10 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get analyticsWhat =>
       'Se permitir, contamos que ecrãs são abertos e com que frequência, associados a um identificador aleatório desta instalação, nunca a si.';
+
+  @override
+  String get analyticsCrashes =>
+      'Se permitir, uma falha da app também envia um relatório com a versão da app, o idioma e a série de preços, para a podermos corrigir.';
 
   @override
   String get analyticsWhy =>

@@ -601,6 +601,10 @@ class AppLocalizationsGl extends AppLocalizations {
       'Se o permites, contamos que pantallas se abren e con que frecuencia, vinculado a un identificador aleatorio desta instalación, nunca a ti.';
 
   @override
+  String get analyticsCrashes =>
+      'Se o permites, un peche inesperado tamén envía un informe coa versión da app, o idioma e a serie de prezos, para podelo arranxar.';
+
+  @override
   String get analyticsWhy =>
       'Indícanos que partes da app paga a pena mellorar. Nada do que fas aquí se comparte nin se vende, e podes cambiar de opinión en Axustes cando queiras.';
 
@@ -1751,6 +1755,10 @@ class AppLocalizationsGlEs extends AppLocalizationsGl {
   @override
   String get analyticsWhat =>
       'Se o permites, contamos que pantallas se abren e con que frecuencia, vinculado a un identificador aleatorio desta instalación, nunca a ti.';
+
+  @override
+  String get analyticsCrashes =>
+      'Se o permites, un peche inesperado tamén envía un informe coa versión da app, o idioma e a serie de prezos, para podelo arranxar.';
 
   @override
   String get analyticsWhy =>

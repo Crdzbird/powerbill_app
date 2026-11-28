@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:app/bootstrap.dart';
+import 'package:app/crash/crash_reporting.dart';
 import 'package:app/models/adapters/preferences_storage_adapter.dart';
 import 'package:app/models/price_series.dart';
 import 'package:app/presentation/app/push/alert_services.dart';
@@ -35,6 +36,7 @@ Future<void> main() async {
     ),
     Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform),
   ]);
+  final crash = await startCrashReporting();
   final firebaseAnalitics = FirebaseAnalytics.instanceFor(
     app: result[1] as FirebaseApp,
   );
@@ -63,7 +65,7 @@ Future<void> main() async {
     PreferencesStorageAdapter(preferencesDatasource),
   );
   final analyticDatasource = Analytic(firebaseAnalitics);
-  final gdprLocalDatasource = Gdpr(analyticDatasource);
+  final gdprLocalDatasource = Gdpr(analyticDatasource, crashReports: crash);
   final themeCubit = ThemeCubit(localThemeDatasource)..init();
   final fontCubit = FontCubit(localFontDatasource)..init();
   final daltonismCubit = DaltonismCubit(daltonismDatasource);

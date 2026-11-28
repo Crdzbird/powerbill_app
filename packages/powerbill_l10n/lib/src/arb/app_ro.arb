@@ -332,6 +332,7 @@
   "analyticsTitle": "Ne ajuți să îmbunătățim PowerBill?",
   "analyticsNoAccounts": "PowerBill nu are conturi. Nu îți colectăm niciodată numele, adresa de e-mail sau locația.",
   "analyticsWhat": "Dacă permiți, numărăm ce ecrane sunt deschise și cât de des, legat de un identificator aleatoriu al acestei instalări, niciodată de tine.",
+  "analyticsCrashes": "Dacă permiți, o închidere neașteptată trimite și un raport cu versiunea aplicației, limba și seria de prețuri, ca să o putem repara.",
   "analyticsWhy": "Ne arată ce părți ale aplicației merită îmbunătățite. Nimic din ce faci aici nu este partajat sau vândut, iar te poți răzgândi oricând în Setări.",
   "analyticsAllow": "Permit",
   "analyticsDecline": "Nu, mulțumesc",

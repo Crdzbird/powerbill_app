@@ -599,6 +599,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Si vous l\'autorisez, nous comptons quels écrans sont ouverts et à quelle fréquence, rattachés à un identifiant aléatoire propre à cette installation, jamais à vous.';
 
   @override
+  String get analyticsCrashes =>
+      'Si vous l\'autorisez, un plantage envoie aussi un rapport avec la version de l\'app, la langue et la série de prix, pour que nous puissions le corriger.';
+
+  @override
   String get analyticsWhy =>
       'Cela nous indique quelles parties de l\'app méritent d\'être améliorées. Rien de ce que vous faites ici n\'est partagé ni vendu, et vous pouvez changer d\'avis à tout moment dans les Réglages.';
 
@@ -1749,6 +1753,10 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   @override
   String get analyticsWhat =>
       'Si vous l\'autorisez, nous comptons quels écrans sont ouverts et à quelle fréquence, rattachés à un identifiant aléatoire propre à cette installation, jamais à vous.';
+
+  @override
+  String get analyticsCrashes =>
+      'Si vous l\'autorisez, un plantage envoie aussi un rapport avec la version de l\'app, la langue et la série de prix, pour que nous puissions le corriger.';
 
   @override
   String get analyticsWhy =>

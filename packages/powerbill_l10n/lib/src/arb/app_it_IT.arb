@@ -332,6 +332,7 @@
   "analyticsTitle": "Vuoi aiutarci a migliorare PowerBill?",
   "analyticsNoAccounts": "PowerBill non ha account. Non raccogliamo mai il tuo nome, la tua email o la tua posizione.",
   "analyticsWhat": "Se acconsenti, contiamo quali schermate vengono aperte e quanto spesso, collegandolo a un identificatore casuale di questa installazione, mai a te.",
+  "analyticsCrashes": "Se acconsenti, un arresto anomalo invia anche un rapporto con la versione dell'app, la lingua e la serie di prezzi, così possiamo correggerlo.",
   "analyticsWhy": "Ci dice quali parti dell'app vale la pena migliorare. Nulla di ciò che fai qui viene condiviso o venduto, e puoi cambiare idea in qualsiasi momento nelle Impostazioni.",
   "analyticsAllow": "Consenti",
   "analyticsDecline": "No, grazie",

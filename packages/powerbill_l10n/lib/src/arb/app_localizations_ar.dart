@@ -598,6 +598,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'إذا سمحت بذلك، فإننا نحصي الشاشات التي تُفتح وعدد مرات فتحها، مرتبطة بمعرّف عشوائي لهذا التثبيت، ولا ترتبط بك أبدًا.';
 
   @override
+  String get analyticsCrashes =>
+      'إذا سمحت بذلك، يرسل التطبيق عند تعطله تقريرًا يتضمن إصدار التطبيق واللغة وسلسلة الأسعار حتى نتمكن من إصلاحه.';
+
+  @override
   String get analyticsWhy =>
       'هذا يوضح لنا أي أجزاء التطبيق تستحق التحسين. لا شيء مما تفعله هنا يُشارك أو يُباع، ويمكنك تغيير رأيك في الإعدادات في أي وقت.';
 
@@ -1746,6 +1750,10 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
   @override
   String get analyticsWhat =>
       'إذا سمحت بذلك، فإننا نحصي الشاشات التي تُفتح وعدد مرات فتحها، مرتبطة بمعرّف عشوائي لهذا التثبيت، ولا ترتبط بك أبدًا.';
+
+  @override
+  String get analyticsCrashes =>
+      'إذا سمحت بذلك، يرسل التطبيق عند تعطله تقريرًا يتضمن إصدار التطبيق واللغة وسلسلة الأسعار حتى نتمكن من إصلاحه.';
 
   @override
   String get analyticsWhy =>

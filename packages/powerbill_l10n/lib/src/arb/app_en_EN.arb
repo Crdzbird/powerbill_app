@@ -332,6 +332,7 @@
   "analyticsTitle": "Help improve PowerBill?",
   "analyticsNoAccounts": "PowerBill has no accounts. We never collect your name, email address or location.",
   "analyticsWhat": "If you allow it, we count which screens get opened and how often, tied to a random identifier for this install, never to you.",
+  "analyticsCrashes": "If you allow it, a crash also sends a report with the app version, language and price series, so we can fix it.",
   "analyticsWhy": "It tells us which parts of the app are worth improving. Nothing you do here is shared or sold, and you can change your mind in Settings at any time.",
   "analyticsAllow": "Allow",
   "analyticsDecline": "No thanks",

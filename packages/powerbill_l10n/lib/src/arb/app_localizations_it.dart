@@ -601,6 +601,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Se acconsenti, contiamo quali schermate vengono aperte e quanto spesso, collegandolo a un identificatore casuale di questa installazione, mai a te.';
 
   @override
+  String get analyticsCrashes =>
+      'Se acconsenti, un arresto anomalo invia anche un rapporto con la versione dell\'app, la lingua e la serie di prezzi, così possiamo correggerlo.';
+
+  @override
   String get analyticsWhy =>
       'Ci dice quali parti dell\'app vale la pena migliorare. Nulla di ciò che fai qui viene condiviso o venduto, e puoi cambiare idea in qualsiasi momento nelle Impostazioni.';
 
@@ -1754,6 +1758,10 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
   @override
   String get analyticsWhat =>
       'Se acconsenti, contiamo quali schermate vengono aperte e quanto spesso, collegandolo a un identificatore casuale di questa installazione, mai a te.';
+
+  @override
+  String get analyticsCrashes =>
+      'Se acconsenti, un arresto anomalo invia anche un rapporto con la versione dell\'app, la lingua e la serie di prezzi, così possiamo correggerlo.';
 
   @override
   String get analyticsWhy =>

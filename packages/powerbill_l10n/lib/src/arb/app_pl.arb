@@ -273,6 +273,7 @@
   "analyticsTitle": "Pomożesz ulepszyć PowerBill?",
   "analyticsNoAccounts": "PowerBill nie ma kont. Nigdy nie zbieramy Twojego imienia, adresu e-mail ani lokalizacji.",
   "analyticsWhat": "Jeśli się zgodzisz, liczymy, które ekrany są otwierane i jak często, powiązane z losowym identyfikatorem tej instalacji, nigdy z Tobą.",
+  "analyticsCrashes": "Jeśli się zgodzisz, awaria aplikacji wyśle też raport z wersją aplikacji, językiem i serią cen, abyśmy mogli ją naprawić.",
   "analyticsWhy": "To mówi nam, które części aplikacji warto ulepszyć. Nic z tego nie jest udostępniane ani sprzedawane, a zdanie możesz zmienić w Ustawieniach.",
   "analyticsAllow": "Zezwól",
   "analyticsDecline": "Nie, dziękuję",

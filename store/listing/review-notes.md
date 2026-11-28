@@ -81,16 +81,18 @@ Settings > Features lists all of this in the app.
 
 FIRST LAUNCH
 
-One sheet stands before the dashboard, asking about analytics, which stay off
-until accepted. It does not block the app. The haptic cue is offered on the
+One sheet stands before the dashboard, asking about analytics and crash
+reports, which both stay off until accepted. It does not block the app. The haptic cue is offered on the
 next launch rather than this one, and is also in Settings > Appearance.
 
 DATA AND PRIVACY
 
 Prices come from Red Electrica's public REData service. There are no accounts
 and no name, email address or location is collected. The app links no location
-component at all. Analytics stay off until accepted and can be turned off
-again in Settings at any time. No ads.
+component at all. Analytics and crash reports (Firebase Crashlytics) stay off
+until accepted, on the same single question, and turning it off again in
+Settings at any time stops both. A crash report carries the app version, the
+language and the PVPC series, and no user identifier. No ads.
 
 THE ATTACHMENT
 

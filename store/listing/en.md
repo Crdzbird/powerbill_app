@@ -65,7 +65,7 @@ PRIVACY
 
 PowerBill has no accounts. It never collects your name, your email address or your location, and it links no location component at all.
 
-Analytics are off until you say otherwise. You are asked once, plainly, and you can change your mind in Settings at any time.
+Analytics and crash reports are off until you say otherwise. You are asked once, plainly, and you can change your mind in Settings at any time. A crash report carries the app version, language and price series, never anything about you.
 
 No ads.
 

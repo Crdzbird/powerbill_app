@@ -600,6 +600,10 @@ class AppLocalizationsEu extends AppLocalizations {
       'Baimentzen baduzu, zein pantaila irekitzen diren eta zenbatetan zenbatzen dugu, instalazio honen ausazko identifikatzaile bati lotuta, inoiz ez zuri.';
 
   @override
+  String get analyticsCrashes =>
+      'Baimentzen baduzu, aplikazioa ustekabean ixten denean txosten bat bidaltzen da aplikazioaren bertsioarekin, hizkuntzarekin eta prezio serieekin, konpondu ahal izateko.';
+
+  @override
   String get analyticsWhy =>
       'Aplikazioaren zein zati hobetzea merezi duen esaten digu. Ez da ezer partekatzen edo saltzen, eta Ezarpenetan iritzia alda dezakezu.';
 
@@ -1753,6 +1757,10 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
   @override
   String get analyticsWhat =>
       'Baimentzen baduzu, zein pantaila irekitzen diren eta zenbatetan zenbatzen dugu, instalazio honen ausazko identifikatzaile bati lotuta, inoiz ez zuri.';
+
+  @override
+  String get analyticsCrashes =>
+      'Baimentzen baduzu, aplikazioa ustekabean ixten denean txosten bat bidaltzen da aplikazioaren bertsioarekin, hizkuntzarekin eta prezio serieekin, konpondu ahal izateko.';
 
   @override
   String get analyticsWhy =>

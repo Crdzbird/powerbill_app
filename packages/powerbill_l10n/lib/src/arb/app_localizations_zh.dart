@@ -593,6 +593,9 @@ class AppLocalizationsZh extends AppLocalizations {
       '如果你允许，我们会统计打开了哪些页面以及打开的频率，只关联到本次安装的随机标识，绝不关联到你本人。';
 
   @override
+  String get analyticsCrashes => '如果你允许，应用崩溃时还会发送一份报告，包含应用版本、语言和电价序列，以便我们修复。';
+
+  @override
   String get analyticsWhy =>
       '这能告诉我们应用的哪些部分值得改进。你在这里的任何操作都不会被分享或出售，你也可以随时在设置中改变主意。';
 
@@ -1710,6 +1713,9 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   @override
   String get analyticsWhat =>
       '如果你允许，我们会统计打开了哪些页面以及打开的频率，只关联到本次安装的随机标识，绝不关联到你本人。';
+
+  @override
+  String get analyticsCrashes => '如果你允许，应用崩溃时还会发送一份报告，包含应用版本、语言和电价序列，以便我们修复。';
 
   @override
   String get analyticsWhy =>

@@ -598,6 +598,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Jeśli się zgodzisz, liczymy, które ekrany są otwierane i jak często, powiązane z losowym identyfikatorem tej instalacji, nigdy z Tobą.';
 
   @override
+  String get analyticsCrashes =>
+      'Jeśli się zgodzisz, awaria aplikacji wyśle też raport z wersją aplikacji, językiem i serią cen, abyśmy mogli ją naprawić.';
+
+  @override
   String get analyticsWhy =>
       'To mówi nam, które części aplikacji warto ulepszyć. Nic z tego nie jest udostępniane ani sprzedawane, a zdanie możesz zmienić w Ustawieniach.';
 
@@ -1750,6 +1754,10 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
   @override
   String get analyticsWhat =>
       'Jeśli się zgodzisz, liczymy, które ekrany są otwierane i jak często, powiązane z losowym identyfikatorem tej instalacji, nigdy z Tobą.';
+
+  @override
+  String get analyticsCrashes =>
+      'Jeśli się zgodzisz, awaria aplikacji wyśle też raport z wersją aplikacji, językiem i serią cen, abyśmy mogli ją naprawić.';
 
   @override
   String get analyticsWhy =>

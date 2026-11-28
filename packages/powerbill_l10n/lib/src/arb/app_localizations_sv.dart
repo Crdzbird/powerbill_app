@@ -600,6 +600,10 @@ class AppLocalizationsSv extends AppLocalizations {
       'Om du tillåter det räknar vi vilka skärmar som öppnas och hur ofta, kopplat till en slumpmässig identifierare för den här installationen, aldrig till dig.';
 
   @override
+  String get analyticsCrashes =>
+      'Om du tillåter det skickar en krasch också en rapport med appversion, språk och prisserie, så att vi kan åtgärda den.';
+
+  @override
   String get analyticsWhy =>
       'Det visar oss vilka delar av appen som är värda att förbättra. Inget du gör här delas eller säljs, och du kan ändra dig i Inställningar när som helst.';
 
@@ -1747,6 +1751,10 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
   @override
   String get analyticsWhat =>
       'Om du tillåter det räknar vi vilka skärmar som öppnas och hur ofta, kopplat till en slumpmässig identifierare för den här installationen, aldrig till dig.';
+
+  @override
+  String get analyticsCrashes =>
+      'Om du tillåter det skickar en krasch också en rapport med appversion, språk och prisserie, så att vi kan åtgärda den.';
 
   @override
   String get analyticsWhy =>

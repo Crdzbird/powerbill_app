@@ -1,31 +1,31 @@
-/// Enum representing different log levels with associated emojis and
-/// color codes.
-// This enum is used to categorize log messages in the Birdy Logger package.
-// Each log level has a unique emoji and a color code for console output.
+/// How serious a log line is, with the label and console colour it prints
+/// with.
+///
+/// In a release build the level also decides what a crash reporter does with
+/// the line: the lower three become breadcrumbs, an error a non-fatal report,
+/// and a fatal a fatal one.
 enum LogEnum {
-  /// White debug message, typically used for detailed information.
-  debug('💬', '\x1B[37m'),
+  /// Detail that only matters while developing. White.
+  debug('DEBUG', '\x1B[37m'),
 
-  /// Cyan info message, used for general information.
-  info('ℹ️', '\x1B[36m'),
+  /// Something worth knowing happened. Cyan.
+  info('INFO', '\x1B[36m'),
 
-  /// Yellow success message, indicating successful operations.
-  warning('⚠️', '\x1B[33m'),
+  /// Something unexpected that the app recovered from. Yellow.
+  warning('WARN', '\x1B[33m'),
 
-  /// Red success message, indicating successful operations.
-  error('❌', '\x1B[31m'),
+  /// Something failed. Red.
+  error('ERROR', '\x1B[31m'),
 
-  /// Purple fatal message, indicating critical errors that may cause
-  /// application failure.
-  fatal('💥', '\x1B[35m');
+  /// Something failed that the app cannot carry on from. Purple.
+  fatal('FATAL', '\x1B[35m');
 
-  /// Creates a new instance of [LogEnum] with the specified emoji and
-  /// color code.
-  const LogEnum(this.emoji, this.colorCode);
+  /// Creates a level printed as [label] in [colorCode].
+  const LogEnum(this.label, this.colorCode);
 
-  /// Emoji representing the log level.
-  final String emoji;
+  /// The plain ASCII name printed in front of every line.
+  final String label;
 
-  /// ANSI color code for the log level, used for console output.
+  /// ANSI colour code for the level, used on a console that supports it.
   final String colorCode;
 }

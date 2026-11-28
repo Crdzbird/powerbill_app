@@ -27,6 +27,7 @@ dependencies:
   haptic_morse: ^2.0.0
   in_app_review: ^2.0.10
   intl: ^0.20.2
+  local_crashlytics: ^0.1.0
   local_firebase: ^0.1.0
   local_font: ^0.1.0
   local_gdpr: ^0.1.0

@@ -66,7 +66,7 @@ PRIVACIDAD
 
 PowerBill no tiene cuentas. Nunca recoge tu nombre, tu correo ni tu ubicación, y no enlaza ningún componente de localización.
 
-La analítica está desactivada mientras no digas lo contrario. Se te pregunta una vez, con claridad, y puedes cambiar de idea en Ajustes cuando quieras.
+La analítica y los informes de errores están desactivados mientras no digas lo contrario. Se te pregunta una vez, con claridad, y puedes cambiar de idea en Ajustes cuando quieras. Un informe de error lleva la versión de la app, el idioma y la serie de precios, nunca nada sobre ti.
 
 Sin publicidad.
 

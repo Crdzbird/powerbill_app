@@ -601,6 +601,10 @@ class AppLocalizationsCa extends AppLocalizations {
       'Si ho permets, comptem quines pantalles s\'obren i amb quina freqüència, associat a un identificador aleatori d\'aquesta instal·lació, mai a tu.';
 
   @override
+  String get analyticsCrashes =>
+      'Si ho permets, un tancament inesperat també envia un informe amb la versió de l\'app, l\'idioma i la sèrie de preus, per poder-ho arreglar.';
+
+  @override
   String get analyticsWhy =>
       'Ens diu quines parts de l\'app val la pena millorar. Res d\'això es comparteix ni es ven, i pots canviar d\'opinió a Configuració quan vulguis.';
 
@@ -1754,6 +1758,10 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
       'Si ho permets, comptem quines pantalles s\'obren i amb quina freqüència, associat a un identificador aleatori d\'aquesta instal·lació, mai a tu.';
 
   @override
+  String get analyticsCrashes =>
+      'Si ho permets, un tancament inesperat també envia un informe amb la versió de l\'app, l\'idioma i la sèrie de preus, per poder-ho arreglar.';
+
+  @override
   String get analyticsWhy =>
       'Ens diu quines parts de l\'app val la pena millorar. Res d\'això es comparteix ni es ven, i pots canviar d\'opinió a Configuració quan vulguis.';
 
@@ -2905,6 +2913,10 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
   @override
   String get analyticsWhat =>
       'Si ho permets, comptem quines pantalles s\'obren i amb quina freqüència, associat a un identificador aleatori d\'aquesta instal·lació, mai a tu.';
+
+  @override
+  String get analyticsCrashes =>
+      'Si ho permets, un tancament inesperat també envia un informe amb la versió de l\'app, l\'idioma i la sèrie de preus, per poder-ho arreglar.';
 
   @override
   String get analyticsWhy =>

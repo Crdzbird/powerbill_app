@@ -598,6 +598,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'If you allow it, we count which screens get opened and how often, tied to a random identifier for this install, never to you.';
 
   @override
+  String get analyticsCrashes =>
+      'If you allow it, a crash also sends a report with the app version, language and price series, so we can fix it.';
+
+  @override
   String get analyticsWhy =>
       'It tells us which parts of the app are worth improving. Nothing you do here is shared or sold, and you can change your mind in Settings at any time.';
 
@@ -1746,6 +1750,10 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
       'If you allow it, we count which screens get opened and how often, tied to a random identifier for this install, never to you.';
 
   @override
+  String get analyticsCrashes =>
+      'If you allow it, a crash also sends a report with the app version, language and price series, so we can fix it.';
+
+  @override
   String get analyticsWhy =>
       'It tells us which parts of the app are worth improving. Nothing you do here is shared or sold, and you can change your mind in Settings at any time.';
 
@@ -2892,6 +2900,10 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   @override
   String get analyticsWhat =>
       'If you allow it, we count which screens get opened and how often, tied to a random identifier for this install, never to you.';
+
+  @override
+  String get analyticsCrashes =>
+      'If you allow it, a crash also sends a report with the app version, language and price series, so we can fix it.';
 
   @override
   String get analyticsWhy =>

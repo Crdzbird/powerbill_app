@@ -17,9 +17,8 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
            Ed25519AppSigner.fromBase64(DartEnvs().appPrivateKey) ??
            const UnsignedAppSigner(),
        _clock = clock ?? DateTime.now,
-       _dio =
-           dio ?? Dio(BaseOptions(baseUrl: DartEnvs().baseUrl))
-             ..addLoggerInterceptor() {
+       _dio = dio ?? Dio(BaseOptions(baseUrl: DartEnvs().baseUrl))
+         ..addLoggerInterceptor() {
     // Installed here, not left to callers: one nobody adds never runs.
     _dio.interceptors
       ..add(DioInterceptor(store: this.attestStore))
@@ -35,12 +34,6 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
 
   /// Proves to the API that the request came from a build of this app.
   final AppSigner _signer;
-
-  /// Carries the OneSignal user id on the two routes that need it.
-  ///
-  /// Attached per call rather than by an interceptor. An interceptor would put
-  /// it on every request to every route, which is the opposite of the point.
-  static const String _deviceTokenHeader = 'X-Device-Token';
 
   /// Where the attestation token lives. Shared with `AttestService`, which
   /// fills it; this client only reads it.
@@ -69,17 +62,13 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   Options _signed(
     String url, {
     String method = 'GET',
-    Map<String, String> extraHeaders = const {},
   }) => Options(
-    headers: {
-      ..._signer.headersFor(
-        method: method,
-        requestUri: url,
-        body: Uint8List(0),
-        timestamp: _nextSignatureTimestamp(),
-      ),
-      ...extraHeaders,
-    },
+    headers: _signer.headersFor(
+      method: method,
+      requestUri: url,
+      body: Uint8List(0),
+      timestamp: _nextSignatureTimestamp(),
+    ),
   );
 
   /// Signature headers for a POST, plus the exact bytes they cover.
@@ -329,67 +318,6 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   }
 
   @override
-  Future<(ApiError?, ApiEnvelope<Subscription>?)> subscribe({
-    required String deviceToken,
-    required Set<String> topics,
-  }) async {
-    try {
-      final url = EndpointsEnum.subscriptions.path;
-      // The full desired state every time. Anything omitted is unsubscribed,
-      // which is what makes this idempotent.
-      final signed = _signedPost(
-        url,
-        Subscription(deviceToken: deviceToken, topics: topics).toMap,
-      );
-      final result = await _dio.post<Object>(
-        url,
-        data: signed.body,
-        options: signed.options,
-      );
-      return _unwrapObject(result.data, Subscription.fromMap);
-    } on DioException catch (e) {
-      return (ApiError.fromDioException(e), null);
-    }
-  }
-
-  @override
-  Future<(ApiError?, ApiEnvelope<Subscription>?)> fetchSubscription(
-    String deviceToken,
-  ) async {
-    try {
-      const url = EndpointsEnum.subscriptions;
-      final result = await _dio.get<Object>(
-        url.path,
-        options: _signed(
-          url.path,
-          extraHeaders: {_deviceTokenHeader: deviceToken},
-        ),
-      );
-      return _unwrapObject(result.data, Subscription.fromMap);
-    } on DioException catch (e) {
-      return (ApiError.fromDioException(e), null);
-    }
-  }
-
-  @override
-  Future<(ApiError?, bool?)> unsubscribe(String deviceToken) async {
-    try {
-      const url = EndpointsEnum.subscriptions;
-      await _dio.delete<Object>(
-        url.path,
-        options: _signed(
-          url.path,
-          method: 'DELETE',
-          extraHeaders: {_deviceTokenHeader: deviceToken},
-        ),
-      );
-      return (null, true);
-    } on DioException catch (e) {
-      return (ApiError.fromDioException(e), null);
-    }
-  }
-
-  @override
   Future<(ApiError?, bool?)> health() async {
     try {
       await _dio.get<Object>(EndpointsEnum.health.path);
@@ -419,8 +347,13 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
         cost: result.payloadSize,
       );
       if (envelope == null) {
-        return (const ApiError.malformed('Expected a {data, meta} envelope '
-            'with a list payload.'), null);
+        return (
+          const ApiError.malformed(
+            'Expected a {data, meta} envelope '
+            'with a list payload.',
+          ),
+          null,
+        );
       }
       return (null, envelope);
     } on DioException catch (e) {
@@ -447,8 +380,13 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   ) {
     final envelope = ApiEnvelopeDecoder.decodeObject(body, itemBuilder);
     if (envelope == null) {
-      return (const ApiError.malformed('Expected a {data, meta} envelope '
-          'with an object payload.'), null);
+      return (
+        const ApiError.malformed(
+          'Expected a {data, meta} envelope '
+          'with an object payload.',
+        ),
+        null,
+      );
     }
     return (null, envelope);
   }
@@ -471,6 +409,5 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   /// `.toUtc()` first is what guarantees the trailing `Z`. Serialising a
   /// local [DateTime] would emit no offset at all, and the API rejects that
   /// with a `400` rather than guessing at the zone.
-  String? _rfc3339(DateTime? instant) =>
-      instant?.toUtc().toIso8601String();
+  String? _rfc3339(DateTime? instant) => instant?.toUtc().toIso8601String();
 }

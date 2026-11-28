@@ -83,7 +83,7 @@ void main() {
     final adapter = _CapturingAdapter();
     dio.httpClientAdapter = adapter;
 
-    await client.subscribe(deviceToken: 'abc', topics: const {});
+    await client.refresh();
 
     expect(signer.calls.single.method, 'POST');
     expect(

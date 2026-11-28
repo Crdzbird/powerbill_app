@@ -8,7 +8,6 @@ export 'src/database/powerbill_database.dart';
 export 'src/database/tables/daily_price_stats_table.dart';
 export 'src/database/tables/powerbills_table.dart';
 export 'src/database/tables/price_sources_table.dart';
-export 'src/database/tables/subscriptions_table.dart';
 export 'src/datasource/powerbill/powerbill_dao.dart';
 export 'src/enums/local_enums.dart';
 export 'src/extension/local_date_extension.dart';

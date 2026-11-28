@@ -7,9 +7,6 @@ mixin _$PowerbillDaoMixin on DatabaseAccessor<PowerbillDatabase> {
   $PriceSourcesTable get priceSources => attachedDatabase.priceSources;
   $PowerbillsTable get powerbills => attachedDatabase.powerbills;
   $DailyPriceStatsTable get dailyPriceStats => attachedDatabase.dailyPriceStats;
-  $SubscriptionsTable get subscriptions => attachedDatabase.subscriptions;
-  $SubscriptionTopicsTable get subscriptionTopics =>
-      attachedDatabase.subscriptionTopics;
   PowerbillDaoManager get managers => PowerbillDaoManager(this);
 }
 
@@ -24,12 +21,5 @@ class PowerbillDaoManager {
       $$DailyPriceStatsTableTableManager(
         _db.attachedDatabase,
         _db.dailyPriceStats,
-      );
-  $$SubscriptionsTableTableManager get subscriptions =>
-      $$SubscriptionsTableTableManager(_db.attachedDatabase, _db.subscriptions);
-  $$SubscriptionTopicsTableTableManager get subscriptionTopics =>
-      $$SubscriptionTopicsTableTableManager(
-        _db.attachedDatabase,
-        _db.subscriptionTopics,
       );
 }

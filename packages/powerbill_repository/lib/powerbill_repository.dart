@@ -33,7 +33,6 @@ export 'package:remote_powerbill/src/models/api_error.dart';
 export 'package:remote_powerbill/src/models/generation_mix.dart';
 export 'package:remote_powerbill/src/models/price_source.dart';
 export 'package:remote_powerbill/src/models/price_stats.dart';
-export 'package:remote_powerbill/src/models/subscription.dart';
 
 export 'src/powerbill_repository.dart';
 export 'src/transforms/powerbill/powerbill_transformer.dart';

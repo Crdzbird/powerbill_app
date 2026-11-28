@@ -24,4 +24,3 @@ export 'src/models/powerbill.dart';
 export 'src/models/price_source.dart';
 export 'src/models/price_stats.dart';
 export 'src/models/response_meta.dart';
-export 'src/models/subscription.dart';

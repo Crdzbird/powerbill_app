@@ -3,7 +3,6 @@ import 'package:local_powerbill/src/database/powerbill_database.dart';
 import 'package:local_powerbill/src/database/tables/daily_price_stats_table.dart';
 import 'package:local_powerbill/src/database/tables/powerbills_table.dart';
 import 'package:local_powerbill/src/database/tables/price_sources_table.dart';
-import 'package:local_powerbill/src/database/tables/subscriptions_table.dart';
 
 part 'powerbill_dao.g.dart';
 
@@ -29,14 +28,13 @@ class PowerbillWithSource {
       source?.name.isNotEmpty ?? false ? source!.name : powerbill.sourceCode;
 }
 
-/// Cache access for prices, sources, aggregates and subscriptions.
+/// Cache access for prices, sources and aggregates.
 ///
 /// Day lookups are keyed on `localDate` — a plain `yyyy-MM-dd` string — rather
 /// than on an instant. Keying on a `DateTime` meant the row a device retrieved
 /// for "today" depended on the device's own timezone.
 @DriftAccessor(
-  tables: [PriceSources, Powerbills, DailyPriceStats, Subscriptions,
-      SubscriptionTopics],
+  tables: [PriceSources, Powerbills, DailyPriceStats],
 )
 class PowerbillDao extends DatabaseAccessor<PowerbillDatabase>
     with _$PowerbillDaoMixin {
@@ -57,13 +55,13 @@ class PowerbillDao extends DatabaseAccessor<PowerbillDatabase>
       (select(priceSources)..where((s) => s.isSelectable.equals(true))).get();
 
   /// The default series, which is what omitting `?source=` returns.
-  Future<PriceSourceEntity?> getDefaultSource() =>
-      (select(priceSources)..where((s) => s.isDefault.equals(true)))
-          .getSingleOrNull();
+  Future<PriceSourceEntity?> getDefaultSource() => (select(
+    priceSources,
+  )..where((s) => s.isDefault.equals(true))).getSingleOrNull();
 
-  Future<PriceSourceEntity?> getSourceByCode(String code) =>
-      (select(priceSources)..where((s) => s.code.equals(code)))
-          .getSingleOrNull();
+  Future<PriceSourceEntity?> getSourceByCode(String code) => (select(
+    priceSources,
+  )..where((s) => s.code.equals(code))).getSingleOrNull();
 
   /// Guarantees a parent row exists for [code].
   ///
@@ -128,11 +126,11 @@ class PowerbillDao extends DatabaseAccessor<PowerbillDatabase>
   }) async {
     final query =
         select(powerbills).join([
-          leftOuterJoin(
-            priceSources,
-            priceSources.code.equalsExp(powerbills.sourceCode),
-          ),
-        ])
+            leftOuterJoin(
+              priceSources,
+              priceSources.code.equalsExp(powerbills.sourceCode),
+            ),
+          ])
           ..where(powerbills.localDate.equals(localDate))
           ..orderBy([OrderingTerm.asc(powerbills.startsAt)]);
     if (sourceCode != null) {
@@ -201,10 +199,9 @@ class PowerbillDao extends DatabaseAccessor<PowerbillDatabase>
   Future<List<PowerbillEntity>> getAllCheapestPowerbills() =>
       (select(powerbills)..where((p) => p.cheapest.equals(true))).get();
 
-  Future<List<PowerbillEntity>> getAllPowerbills() =>
-      (select(powerbills)
-            ..orderBy([(p) => OrderingTerm.asc(p.startsAt)]))
-          .get();
+  Future<List<PowerbillEntity>> getAllPowerbills() => (select(
+    powerbills,
+  )..orderBy([(p) => OrderingTerm.asc(p.startsAt)])).get();
 
   Future<List<PowerbillEntity>> getPowerbillsByDateRange(
     String startDate,
@@ -277,8 +274,7 @@ class PowerbillDao extends DatabaseAccessor<PowerbillDatabase>
   Future<PriceStatsEntity?> getStats(String sourceCode, String localDate) =>
       (select(dailyPriceStats)..where(
             (s) =>
-                s.sourceCode.equals(sourceCode) &
-                s.localDate.equals(localDate),
+                s.sourceCode.equals(sourceCode) & s.localDate.equals(localDate),
           ))
           .getSingleOrNull();
 
@@ -287,13 +283,12 @@ class PowerbillDao extends DatabaseAccessor<PowerbillDatabase>
   /// Backs a "PVPC vs wholesale" comparison without one query per source.
   Future<List<({PriceStatsEntity stats, PriceSourceEntity? source})>>
   getStatsForDate(String localDate) async {
-    final rows =
-        await (select(dailyPriceStats).join([
-          leftOuterJoin(
-            priceSources,
-            priceSources.code.equalsExp(dailyPriceStats.sourceCode),
-          ),
-        ])..where(dailyPriceStats.localDate.equals(localDate))).get();
+    final rows = await (select(dailyPriceStats).join([
+      leftOuterJoin(
+        priceSources,
+        priceSources.code.equalsExp(dailyPriceStats.sourceCode),
+      ),
+    ])..where(dailyPriceStats.localDate.equals(localDate))).get();
 
     return rows
         .map(
@@ -304,50 +299,4 @@ class PowerbillDao extends DatabaseAccessor<PowerbillDatabase>
         )
         .toList();
   }
-
-  // ---------------------------------------------------------- subscriptions
-
-  /// Replaces this device's topics with [topics].
-  ///
-  /// A full replace inside one transaction, mirroring the API contract exactly:
-  /// `topics` is the complete desired state, so anything omitted is removed.
-  /// That makes this idempotent — running it twice leaves the same rows.
-  Future<void> setSubscription(String deviceToken, Set<String> topics) async {
-    await transaction(() async {
-      await into(subscriptions).insertOnConflictUpdate(
-        SubscriptionEntity(
-          deviceToken: deviceToken,
-          syncedAtMillis: DateTime.now().toUtc().millisecondsSinceEpoch,
-        ),
-      );
-      await (delete(subscriptionTopics)
-            ..where((t) => t.deviceToken.equals(deviceToken)))
-          .go();
-      await batch(
-        (b) => b.insertAll(subscriptionTopics, [
-          for (final topic in topics)
-            SubscriptionTopicsCompanion.insert(
-              deviceToken: deviceToken,
-              topic: topic,
-            ),
-        ]),
-      );
-    });
-  }
-
-  /// This device's subscribed topics, as wire strings.
-  Future<Set<String>> getSubscriptionTopics(String deviceToken) async {
-    final rows = await (select(subscriptionTopics)
-          ..where((t) => t.deviceToken.equals(deviceToken)))
-        .get();
-    return rows.map((row) => row.topic).toSet();
-  }
-
-  /// Removes this device's subscription.
-  ///
-  /// The topic rows go with it via `ON DELETE CASCADE` — no second statement,
-  /// and no way to leave orphans behind.
-  Future<void> clearSubscription(String deviceToken) =>
-      (delete(subscriptions)..where((s) => s.deviceToken.equals(deviceToken)))
-          .go();
 }

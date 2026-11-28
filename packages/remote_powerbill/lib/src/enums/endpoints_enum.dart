@@ -56,16 +56,6 @@ enum EndpointsEnum {
   /// here can name a greenest hour.
   generation('/api/generation'),
 
-  /// Reads, replaces or clears a device's push subscription.
-  ///
-  /// One path for all three. The device id used to sit in a path segment for
-  /// the read and the delete, which put it in Cloud Run's request log and in
-  /// anything in front of it — and on this API that id is a bearer credential:
-  /// nothing binds a subscription to whoever created it. It travels as the
-  /// `X-Device-Token` header now. There is deliberately no templated variant
-  /// left to interpolate into.
-  subscriptions('/api/subscriptions'),
-
   /// `200` healthy, `503` degraded.
   health('/health'),
 

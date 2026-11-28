@@ -107,20 +107,4 @@ sealed class PowerbillRepository {
 
   /// Kicks the backend into re-ingesting.
   Future<(ApiError? error, bool? data)> refresh();
-
-  /// Replaces this device's push subscription with [topics].
-  ///
-  /// [topics] is the complete desired state, not a delta.
-  Future<(ApiError? error, Subscription? data)> setSubscription({
-    required String deviceToken,
-    required Set<String> topics,
-  });
-
-  /// Reads this device's push subscription.
-  Future<(ApiError? error, Subscription? data)> getSubscription(
-    String deviceToken,
-  );
-
-  /// Unsubscribes this device from every topic.
-  Future<(ApiError? error, bool? data)> clearSubscription(String deviceToken);
 }

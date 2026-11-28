@@ -137,23 +137,6 @@ sealed class PowerbillApiClientDatasource {
   /// Triggers ingestion. `POST` — this was a `GET` on the old backend.
   Future<(ApiError? error, bool? success)> refresh();
 
-  /// Creates or replaces this device's push subscription.
-  ///
-  /// [topics] is the **complete desired state**, not a delta: anything omitted
-  /// is unsubscribed. Send the full list every time so the call stays
-  /// idempotent and a retry is never a toggle.
-  Future<(ApiError? error, ApiEnvelope<Subscription>? success)> subscribe({
-    required String deviceToken,
-    required Set<String> topics,
-  });
-
-  /// Reads this device's push subscription.
-  Future<(ApiError? error, ApiEnvelope<Subscription>? success)>
-  fetchSubscription(String deviceToken);
-
-  /// Unsubscribes this device from everything. The API answers `204`.
-  Future<(ApiError? error, bool? success)> unsubscribe(String deviceToken);
-
   /// Whether the backend reports itself healthy. `503` means degraded.
   Future<(ApiError? error, bool? success)> health();
 }

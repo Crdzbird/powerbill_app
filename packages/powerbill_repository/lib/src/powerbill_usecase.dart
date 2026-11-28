@@ -242,30 +242,6 @@ class PowerbillUsecase extends PowerbillRepository {
   @override
   Future<(ApiError?, bool?)> refresh() => _powerbillApiClient.refresh();
 
-  @override
-  Future<(ApiError?, Subscription?)> setSubscription({
-    required String deviceToken,
-    required Set<String> topics,
-  }) async {
-    final result = await _powerbillApiClient.subscribe(
-      deviceToken: deviceToken,
-      topics: topics,
-    );
-    return (result.$1, result.$2?.data);
-  }
-
-  @override
-  Future<(ApiError?, Subscription?)> getSubscription(
-    String deviceToken,
-  ) async {
-    final result = await _powerbillApiClient.fetchSubscription(deviceToken);
-    return (result.$1, result.$2?.data);
-  }
-
-  @override
-  Future<(ApiError?, bool?)> clearSubscription(String deviceToken) =>
-      _powerbillApiClient.unsubscribe(deviceToken);
-
   /// Reads a `yyyy-MM-dd` string back into a [DateTime] for the endpoints
   /// that still take one.
   ///

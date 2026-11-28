@@ -5,7 +5,6 @@ import 'package:local_powerbill/src/database/converters/utc_date_time_converter.
 import 'package:local_powerbill/src/database/tables/daily_price_stats_table.dart';
 import 'package:local_powerbill/src/database/tables/powerbills_table.dart';
 import 'package:local_powerbill/src/database/tables/price_sources_table.dart';
-import 'package:local_powerbill/src/database/tables/subscriptions_table.dart';
 import 'package:local_powerbill/src/datasource/powerbill/powerbill_dao.dart';
 
 part 'powerbill_database.g.dart';
@@ -32,8 +31,6 @@ part 'powerbill_database.g.dart';
     PriceSources,
     Powerbills,
     DailyPriceStats,
-    Subscriptions,
-    SubscriptionTopics,
   ],
   daos: [PowerbillDao],
 )
@@ -48,7 +45,7 @@ class PowerbillDatabase extends _$PowerbillDatabase {
   PowerbillDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -71,6 +68,10 @@ class PowerbillDatabase extends _$PowerbillDatabase {
       if (from < 4) {
         await m.addColumn(powerbills, powerbills.periodLabel);
         await m.addColumn(powerbills, powerbills.labelLanguage);
+      }
+      if (from < 5) {
+        await customStatement('DROP TABLE IF EXISTS subscription_topics');
+        await customStatement('DROP TABLE IF EXISTS subscriptions');
       }
     },
     beforeOpen: (details) async {

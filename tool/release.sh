@@ -43,11 +43,40 @@ cd "$ROOT/packages/app"
 source "$ROOT/tool/defines.sh"
 version_args "$VERSION"
 
+# Crashlytics reads Dart frames from the same symbol files, so each platform's
+# set is uploaded straight after its build. The Firebase app ids are the
+# production ones, since release.sh only ever builds production.
+#
+# A failed upload does not fail the release. The binary is fine and the
+# symbols are still on disk under build/symbols/<version>, so the fix is to
+# rerun one command later, not to rebuild. It is printed where it happens and
+# again at the end, so it is not lost in the build output.
+CRASHLYTICS_ANDROID_APP=1:992422193970:android:22c35640a0e4105bc9c52b
+CRASHLYTICS_IOS_APP=1:992422193970:ios:c1099390c911649bc9c52b
+PENDING_UPLOADS=()
+
+upload_symbols() {
+  local command=(firebase crashlytics:symbols:upload --app="$1" "$2")
+  echo "==> Crashlytics symbols from $2"
+  if "${command[@]}"; then
+    return 0
+  fi
+  local rerun
+  rerun="$(printf '%q ' "${command[@]}")"
+  PENDING_UPLOADS+=("$rerun")
+  echo >&2
+  echo "WARNING: the Crashlytics symbol upload FAILED." >&2
+  echo "WARNING: crash reports from this build stay unreadable until it is rerun:" >&2
+  echo "WARNING:   $rerun" >&2
+  echo >&2
+}
+
 if [[ "$PLATFORM" != ios ]]; then
   echo "==> Android app bundle"
   flutter build appbundle --release --flavor production -t lib/main_production.dart \
     --obfuscate --split-debug-info="$SYMBOLS/android" \
     "${VERSION_ARGS[@]}" "${DEFINES[@]}"
+  upload_symbols "$CRASHLYTICS_ANDROID_APP" "$SYMBOLS/android"
 fi
 
 if [[ "$PLATFORM" != android ]]; then
@@ -55,6 +84,7 @@ if [[ "$PLATFORM" != android ]]; then
   flutter build ipa --release --flavor production -t lib/main_production.dart \
     --obfuscate --split-debug-info="$SYMBOLS/ios" \
     "${VERSION_ARGS[@]}" "${DEFINES[@]}"
+  upload_symbols "$CRASHLYTICS_IOS_APP" "$SYMBOLS/ios"
 
   # The watch app has no artefact of its own. A companion watch app is not
   # submitted separately and has no ipa: it is embedded in this one, under
@@ -97,3 +127,11 @@ echo "artefacts"
 # whenever it was last built. Archive the directory with the release either
 # way: what is in it is what that release can still be debugged from.
 echo "  symbols  $SYMBOLS   <- archive these with the release"
+
+if ((${#PENDING_UPLOADS[@]})); then
+  echo >&2
+  echo "WARNING: ${#PENDING_UPLOADS[@]} Crashlytics symbol upload(s) failed. Rerun:" >&2
+  for rerun in "${PENDING_UPLOADS[@]}"; do
+    echo "WARNING:   $rerun" >&2
+  done
+fi

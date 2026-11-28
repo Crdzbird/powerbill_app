@@ -30,7 +30,7 @@ workspace:
   - packages/powerbill_ui
 
 dependencies:
-  equatable: ^2.0.7
+  equatable: ^3.0.0
   logging: ^1.3.0
 
 dev_dependencies:

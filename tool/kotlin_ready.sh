@@ -70,7 +70,7 @@ cat <<'READY'
 ready. Every plugin has stopped applying KGP, so the migration is:
 
   1. packages/app/android/settings.gradle
-     drop:  id "org.jetbrains.kotlin.android" version "2.4.10" apply false
+     drop:  id "org.jetbrains.kotlin.android" version "2.4.21" apply false
 
   2. packages/app/android/app/build.gradle
      drop:  id "kotlin-android"

@@ -48,11 +48,11 @@ final class ComputeIsolateRunner implements IsolateRunner {
     M message, {
     int cost = 0,
   }) async {
-    if (cost < threshold) return task(message);
-    return compute(task, message);
+    if (cost < threshold) return await task(message);
+    return await compute(task, message);
   }
 
   @override
   Future<R> runHeavy<R>(FutureOr<R> Function() task) async =>
-      kIsWeb ? task() : Isolate.run(task);
+      await (kIsWeb ? task() : Isolate.run(task));
 }

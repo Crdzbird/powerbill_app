@@ -69,7 +69,7 @@ class PowerbillUsecase extends PowerbillRepository {
       source: source ?? _code,
       resolution: resolution,
     );
-    return _store(result, fallbackDate: null);
+    return await _store(result, fallbackDate: null);
   }
 
   @override
@@ -83,7 +83,7 @@ class PowerbillUsecase extends PowerbillRepository {
       source: source ?? _code,
       resolution: resolution,
     );
-    return _store(result, fallbackDate: localDate);
+    return await _store(result, fallbackDate: localDate);
   }
 
   /// Persists a successful fetch, or falls back to the cache on failure.

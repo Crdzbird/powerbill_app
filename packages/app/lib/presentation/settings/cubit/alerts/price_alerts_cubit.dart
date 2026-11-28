@@ -49,7 +49,7 @@ final class PriceAlertsCubit extends Cubit<PriceAlertsState> {
     if (state.isOn(kind) == enabled) return;
     await scheduler.setOn(kind, enabled: enabled);
     emit(state.withSwitch(kind, enabled: enabled));
-    if (kind.alertKind.isBroadcast) return _permit(enabled: enabled);
+    if (kind.alertKind.isBroadcast) return await _permit(enabled: enabled);
     await scheduler.reschedule(prices: await _today(), l10n: l10n);
   }
 
@@ -93,5 +93,5 @@ final class PriceAlertsCubit extends Cubit<PriceAlertsState> {
   /// The current tariff day, from the cache only. An empty answer is safe:
   /// the scheduler leaves every booking alone when handed no prices.
   Future<List<PowerbillEntity>> _today() async =>
-      repository.getPowerbillByDate(await repository.currentTariffDay());
+      await repository.getPowerbillByDate(await repository.currentTariffDay());
 }

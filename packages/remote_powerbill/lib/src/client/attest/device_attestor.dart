@@ -44,9 +44,6 @@ class DeviceProof {
 /// is usually run: App Attest refuses on the Simulator and Play Integrity
 /// needs a Play-signed build. Everything above this line is therefore testable
 /// without either.
-// One method, but it has real and fake implementations and is the seam the
-// whole flow is built around.
-// ignore: one_member_abstracts
 abstract interface class DeviceAttestor {
   /// Proves this install against [challenge], or returns null when the
   /// platform cannot — an old OS, an emulator, a sideloaded build.

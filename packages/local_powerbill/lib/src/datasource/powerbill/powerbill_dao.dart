@@ -234,7 +234,7 @@ class PowerbillDao extends DatabaseAccessor<PowerbillDatabase>
       query.where(powerbills.sourceCode.equals(sourceCode));
     }
     final row = await query.getSingleOrNull();
-    return row?.read(count) ?? 0;
+    return await row?.read(count) ?? 0;
   }
 
   /// Whether anything is cached for a day.

@@ -116,7 +116,7 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
       await _powerbillRepository.fetchByDate(next);
     }
     final (error, rows) = await _powerbillRepository.fetchByDate(day);
-    if (error != null || rows == null) return _emitCached(day);
+    if (error != null || rows == null) return await _emitCached(day);
     await _emitLoaded(rows);
   }
 
@@ -152,7 +152,7 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
 
   /// Emits [day] from the database. Assumes a loading state is already shown.
   Future<void> _emitCached(String day) async =>
-      _emitLoaded(await _powerbillRepository.getPowerbillByDate(day));
+      await _emitLoaded(await _powerbillRepository.getPowerbillByDate(day));
 
   /// Emits [powerbills] and hands them to the home-screen widgets.
   ///

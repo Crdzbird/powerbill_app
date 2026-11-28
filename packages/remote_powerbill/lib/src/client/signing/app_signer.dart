@@ -6,8 +6,6 @@ import 'dart:typed_data';
 /// Production signs with Ed25519; when no key is configured the unsigned
 /// implementation returns nothing and the app talks to the API exactly as it
 /// did before any of this existed.
-// Single-method by design: it mirrors the server's one appauth check.
-// ignore: one_member_abstracts
 abstract interface class AppSigner {
   /// Signature headers for a request, or empty when signing is off.
   ///

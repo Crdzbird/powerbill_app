@@ -37,7 +37,7 @@ extension ApplianceStore on PreferencesDataSource {
     final current = customAppliances;
     final taken = current.any((it) => _sameName(it, appliance));
     if (taken || current.length >= maximum) return current;
-    return _save([...current, appliance]);
+    return await _save([...current, appliance]);
   }
 
   /// Removes the appliance named like [appliance], if it is there.

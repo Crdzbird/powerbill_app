@@ -19,8 +19,8 @@ final class InlineIsolateRunner implements IsolateRunner {
     FutureOr<R> Function(M message) task,
     M message, {
     int cost = 0,
-  }) async => task(message);
+  }) async => await task(message);
 
   @override
-  Future<R> runHeavy<R>(FutureOr<R> Function() task) async => task();
+  Future<R> runHeavy<R>(FutureOr<R> Function() task) async => await task();
 }

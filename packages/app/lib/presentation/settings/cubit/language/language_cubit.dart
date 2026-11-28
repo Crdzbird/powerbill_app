@@ -43,6 +43,6 @@ class LanguageCubit extends Cubit<Locale> {
   Future<void> close() async {
     // Awaited so a late event cannot arrive after the cubit closes.
     await _languageStream?.cancel();
-    return super.close();
+    return await super.close();
   }
 }

@@ -12,7 +12,7 @@ import 'package:powerbill_l10n/powerbill_l10n.dart';
 /// wrong language beats no notification and beats a crash.
 Future<AppLocalizations> stringsFor(Locale locale) async {
   if (!AppLocalizations.delegate.isSupported(locale)) {
-    return AppLocalizations.delegate.load(const Locale('en'));
+    return await AppLocalizations.delegate.load(const Locale('en'));
   }
-  return AppLocalizations.delegate.load(locale);
+  return await AppLocalizations.delegate.load(locale);
 }

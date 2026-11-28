@@ -82,7 +82,7 @@ Future<void> refreshWidgetInBackground(Uri? uri) async {
 Future<AppLocalizations> _localizations(String tag) async {
   final locale = Locale(tag.split(RegExp('[_-]')).first);
   if (!AppLocalizations.delegate.isSupported(locale)) {
-    return AppLocalizations.delegate.load(const Locale('en'));
+    return await AppLocalizations.delegate.load(const Locale('en'));
   }
-  return AppLocalizations.delegate.load(locale);
+  return await AppLocalizations.delegate.load(locale);
 }

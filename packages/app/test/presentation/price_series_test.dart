@@ -64,7 +64,7 @@ void main() {
     Future<List<PowerbillEntity>> readWith(PriceSeries series) async {
       harness = RepositoryHarness(const {}, _Fixed(series.code));
       await harness.seed(both());
-      return harness.repository.getPowerbillByDate('2026-08-02');
+      return await harness.repository.getPowerbillByDate('2026-08-02');
     }
 
     test('the peninsular reader sees only its own rows', () async {

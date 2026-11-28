@@ -65,13 +65,13 @@ final class PoolIsolateRunner implements IsolateRunner {
     M message, {
     int cost = 0,
   }) async {
-    if (kIsWeb || cost < threshold) return task(message);
-    return _dispatch((worker) => worker.run(task, message, cost: cost));
+    if (kIsWeb || cost < threshold) return await task(message);
+    return await _dispatch((worker) => worker.run(task, message, cost: cost));
   }
 
   @override
   Future<R> runHeavy<R>(FutureOr<R> Function() task) async =>
-      kIsWeb ? task() : _dispatch((worker) => worker.runHeavy(task));
+      await (kIsWeb ? task() : _dispatch((worker) => worker.runHeavy(task)));
 
   /// Closes every lane. Pending tasks fail with [StateError]; further
   /// calls throw one immediately.

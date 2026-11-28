@@ -87,7 +87,7 @@ final class LocalNotification extends LocalNotificationDatasource {
     NotificationDetails? notificationDetails,
   }) async {
     await _permit.prepare();
-    return _flutterLocalNotificationsPlugin.zonedSchedule(
+    return await _flutterLocalNotificationsPlugin.zonedSchedule(
       id: id,
       title: title,
       body: body,

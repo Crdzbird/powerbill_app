@@ -28,6 +28,6 @@ final class DaltonismCubit extends Cubit<DaltonismEnum> {
   Future<void> close() async {
     // Awaited so a late event cannot arrive after the cubit closes.
     await _daltonismStream?.cancel();
-    return super.close();
+    return await super.close();
   }
 }

@@ -58,5 +58,5 @@ final class AlertLinks {
   }
 
   /// Stops listening.
-  Future<void> close() async => _opened?.cancel();
+  Future<void> close() async => await _opened?.cancel();
 }

@@ -55,13 +55,13 @@ final class WorkerIsolateRunner implements IsolateRunner {
     M message, {
     int cost = 0,
   }) async {
-    if (kIsWeb || cost < threshold) return task(message);
-    return _dispatch<R>(() => task(message));
+    if (kIsWeb || cost < threshold) return await task(message);
+    return await _dispatch<R>(() => task(message));
   }
 
   @override
   Future<R> runHeavy<R>(FutureOr<R> Function() task) async =>
-      kIsWeb ? task() : _dispatch<R>(task);
+      await (kIsWeb ? task() : _dispatch<R>(task));
 
   /// Kills the worker. Pending tasks fail with [StateError]; further calls
   /// throw one immediately.

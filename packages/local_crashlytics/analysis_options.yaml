@@ -2,3 +2,8 @@ analyzer:
   exclude:
     - build/**
 include: package:very_good_analysis/analysis_options.yaml
+
+# very_good_analysis 11 switched this to automate, which rewraps code the
+# codebase splits on purpose. Kept as it was.
+formatter:
+  trailing_commas: preserve

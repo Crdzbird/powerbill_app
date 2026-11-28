@@ -239,6 +239,7 @@
 		E787F37A12C68243D8089AD4 /* Pods-Runner.debug-development.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug-development.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug-development.xcconfig"; sourceTree = "<group>"; };
 		E8F6CB66858E9DDE74CDD21E /* PowerbillWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PowerbillWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F1F312E173A8DE69F06802A7 /* ro */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ro; path = ro.lproj/Localizable.strings; sourceTree = "<group>"; };
+		F2D31D9912B1F83A97E4B421 /* Version.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
 		F2F07D75AAFE9C7F6687DBC2 /* Pods-Runner.release-staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release-staging.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release-staging.xcconfig"; sourceTree = "<group>"; };
 		F46A16614C8DB25F0DB74EAC /* zh-Hans */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		F6454B0605B413790DF61030 /* Pods_Runner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -366,6 +367,7 @@
 				53FD113800B1F6120034808F /* ToggleDayIntent.swift */,
 				4863A440CD72C03D2A4114CF /* CheapestWindowActivity.swift */,
 				99C2670BE91017E08AFD21C4 /* CheapestWindowAttributes.swift */,
+				F2D31D9912B1F83A97E4B421 /* Version.xcconfig */,
 			);
 			name = PowerbillWidget;
 			path = PowerbillWidget;
@@ -1066,6 +1068,7 @@
 /* Begin XCBuildConfiguration section */
 		013D5EE271200F98AEA6A112 /* Profile-development */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F2D31D9912B1F83A97E4B421 /* Version.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -1100,7 +1103,6 @@
 				CODE_SIGN_ENTITLEMENTS = PowerbillWidget/PowerbillWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 9;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -1125,7 +1127,6 @@
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.0.31;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.PowerbillWidget;
@@ -1193,6 +1194,7 @@
 		};
 		07D203ACC09D5C7759A0392C /* Debug-development */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F2D31D9912B1F83A97E4B421 /* Version.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -1227,7 +1229,6 @@
 				CODE_SIGN_ENTITLEMENTS = PowerbillWidget/PowerbillWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 9;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -1258,7 +1259,6 @@
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.0.31;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -1380,6 +1380,7 @@
 		};
 		30303779B7F3BAE8D5293B6B /* Profile-staging */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F2D31D9912B1F83A97E4B421 /* Version.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -1414,7 +1415,6 @@
 				CODE_SIGN_ENTITLEMENTS = PowerbillWidget/PowerbillWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 9;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -1439,7 +1439,6 @@
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.0.31;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.PowerbillWidget;
@@ -2461,6 +2460,7 @@
 		};
 		5A2A8F647BAEB62EC717BD6E /* Release-staging */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F2D31D9912B1F83A97E4B421 /* Version.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -2495,7 +2495,6 @@
 				CODE_SIGN_ENTITLEMENTS = PowerbillWidget/PowerbillWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 9;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -2520,7 +2519,6 @@
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.0.31;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.PowerbillWidget;
@@ -2688,6 +2686,7 @@
 		};
 		88094B46FD73EB54811A5F6B /* Release-production */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F2D31D9912B1F83A97E4B421 /* Version.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -2722,7 +2721,6 @@
 				CODE_SIGN_ENTITLEMENTS = PowerbillWidget/PowerbillWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 9;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -2747,7 +2745,6 @@
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.0.31;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.PowerbillWidget;
@@ -2786,6 +2783,7 @@
 		};
 		96BC64A1E49CCFA01C7987DF /* Debug-staging */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F2D31D9912B1F83A97E4B421 /* Version.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -2820,7 +2818,6 @@
 				CODE_SIGN_ENTITLEMENTS = PowerbillWidget/PowerbillWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 9;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -2851,7 +2848,6 @@
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.0.31;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -2916,6 +2912,7 @@
 		};
 		A812F57522978E38DE44AE75 /* Release-development */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F2D31D9912B1F83A97E4B421 /* Version.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -2950,7 +2947,6 @@
 				CODE_SIGN_ENTITLEMENTS = PowerbillWidget/PowerbillWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 9;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -2975,7 +2971,6 @@
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.0.31;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.PowerbillWidget;
@@ -3099,6 +3094,7 @@
 		};
 		D8579D615E93F86F7D3C6A8B /* Debug-production */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F2D31D9912B1F83A97E4B421 /* Version.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -3133,7 +3129,6 @@
 				CODE_SIGN_ENTITLEMENTS = PowerbillWidget/PowerbillWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 9;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -3164,7 +3159,6 @@
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.0.31;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -3207,6 +3201,7 @@
 		};
 		DD7F45B720E31C71AD545A41 /* Profile-production */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F2D31D9912B1F83A97E4B421 /* Version.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -3241,7 +3236,6 @@
 				CODE_SIGN_ENTITLEMENTS = PowerbillWidget/PowerbillWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 9;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -3266,7 +3260,6 @@
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.0.31;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = ni.devotion.powerbill.PowerbillWidget;

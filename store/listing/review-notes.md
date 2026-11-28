@@ -48,20 +48,16 @@ parts that go past that, and where each one is.
    month grid shaded by price, with the month average and its cheapest and
    priciest days. Tap any day to open it.
 
-   This screen returned nothing at the last submission. That was a caching
-   bug and it is fixed. The service holds a rolling window of recent days, so
-   months before that window are empty because nothing was published, not
-   because the screen is broken.
+   It returned nothing at the last submission; that caching bug is fixed.
+   Months before the service's rolling window of recent days are empty
+   because nothing was published, not because the screen is broken.
 
-6. PRICE ALERTS, Settings > Notifications. Six of them: cheapest hour, best
-   block for a long load, sharp rise coming, price below a figure you set,
-   tomorrow's cheapest hour, and a weekly summary. Four are sent as push
-   notifications through Firebase Cloud Messaging, to a topic per alert, PVPC
-   series and language, so they arrive with the app closed. The price below
-   a figure you set and the weekly summary are worked out on the device and
-   never leave it. Turning an alert on asks permission. Quiet hours, below
-   the switches, deliver alerts silently between two times instead of
-   dropping them. Tapping an alert opens the screen it is about.
+6. PRICE ALERTS, Settings > Notifications. Six: cheapest hour, best block
+   for a long load, sharp rise coming, price below your figure, tomorrow's
+   cheapest hour, weekly summary. Four are Firebase Cloud Messaging pushes on
+   a topic per alert, series and language, so they arrive with the app
+   closed; the other two are computed on the device. Quiet hours deliver
+   alerts silently instead of dropping them. Tapping one opens its screen.
 
 7. WIDGET AND SIRI. Two home screen sizes plus a lock screen one. The home
    screen widget carries a button that switches it between today and tomorrow
@@ -82,23 +78,22 @@ Settings > Features lists all of this in the app.
 FIRST LAUNCH
 
 One sheet stands before the dashboard, asking about analytics and crash
-reports, which both stay off until accepted. It does not block the app. The haptic cue is offered on the
-next launch rather than this one, and is also in Settings > Appearance.
+reports, which both stay off until accepted. The haptic cue is offered on the
+next launch, and is also in Settings > Appearance.
 
 DATA AND PRIVACY
 
 Prices come from Red Electrica's public REData service. There are no accounts
 and no name, email address or location is collected. The app links no location
 component at all. Analytics and crash reports (Firebase Crashlytics) stay off
-until accepted, on the same single question, and turning it off again in
-Settings at any time stops both. A crash report carries the app version, the
-language and the PVPC series, and no user identifier. No ads.
+until accepted, on the same single question, and turning it off in Settings
+stops both. A crash report carries the app version, the language and the PVPC
+series, and no user identifier. No ads.
 
 THE ATTACHMENT
 
 review-walkthrough.mp4 is a four minute recording of the tour above, in that
 order, on a wiped device. It is a walkthrough for review, not an App Preview.
-It ends on the iOS notification permission alert, which is where it has to
-end: the tour is driven automatically and no script can answer a system
-alert.
+It ends on the iOS notification permission alert, because the tour is
+driven by a script and no script can answer a system alert.
 ```

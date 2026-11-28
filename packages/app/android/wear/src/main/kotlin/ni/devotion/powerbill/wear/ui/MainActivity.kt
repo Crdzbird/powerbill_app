@@ -30,7 +30,7 @@ class MainActivity : ComponentActivity() {
             MaterialTheme {
                 AppScaffold(timeText = { TimeText() }) {
                     ScreenScaffold {
-                        PriceScreen(day = day, now = System.currentTimeMillis())
+                        PriceScreen(day = day, now = rememberNow())
                     }
                 }
             }

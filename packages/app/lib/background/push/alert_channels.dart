@@ -8,8 +8,11 @@ abstract final class AlertChannels {
   /// The one action every alert carries, opening the screen it is about.
   static const String showAction = 'show';
 
-  /// The small icon, the launcher one the rest of the app already uses.
-  static const String icon = '@mipmap/ic_launcher';
+  /// The small icon: the white silhouette Android needs in the status bar.
+  ///
+  /// Not the launcher icon. Android draws a small icon from its alpha alone,
+  /// so a full-colour launcher icon came out as a solid white square.
+  static const String icon = '@drawable/ic_notification';
 
   /// The channel a [kind] alert goes on: its own, or the silent one when it
   /// lands in quiet hours.

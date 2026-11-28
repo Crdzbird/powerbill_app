@@ -34,8 +34,10 @@ final class NotificationPermit {
     requestSoundPermission: false,
   );
 
-  /// Android's, using the launcher icon the app already ships.
-  static const android = AndroidInitializationSettings('@mipmap/ic_launcher');
+  /// Android's, with the status bar silhouette as the default small icon.
+  static const android = AndroidInitializationSettings(
+    '@drawable/ic_notification',
+  );
 
   /// Hands the plugin its platform settings, once per process.
   ///

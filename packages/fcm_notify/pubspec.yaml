@@ -9,7 +9,7 @@ environment:
 resolution: workspace
 
 dependencies:
-  firebase_messaging: ^16.4.1
+  firebase_messaging: ^17.1.0
   flutter:
     sdk: flutter
 

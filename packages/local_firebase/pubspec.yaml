@@ -10,8 +10,8 @@ resolution: workspace
 
 dependencies:
   dart_envs: ^0.1.0
-  firebase_analytics: ^12.4.5
-  firebase_core: ^4.12.1
+  firebase_analytics: ^13.1.0
+  firebase_core: ^5.2.0
   flutter:
     sdk: flutter
 

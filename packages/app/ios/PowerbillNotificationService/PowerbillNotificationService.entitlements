@@ -4,7 +4,7 @@
 <dict>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.ni.devotion.powerbill.onesignal</string>
+		<string>group.ni.devotion.powerbill</string>
 	</array>
 </dict>
 </plist>

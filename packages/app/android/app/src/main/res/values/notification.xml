@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tints the small icon and the header of an alert. The app's seed
+         colour, so a push drawn by Firebase matches one drawn by the app. -->
+    <color name="notification_accent">#FF2196F3</color>
+</resources>

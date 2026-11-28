@@ -1,14 +1,14 @@
 import UIKit
 import Flutter
-// import workmanager
+import UserNotifications
 
 /// The application delegate, under the UIScene life cycle.
 ///
 /// Scenes are what iOS is moving to, and an app that has not adopted them will
-/// stop launching on a coming release — the build has been warning about it for
-/// a while. Adopting them splits the old delegate in two: the *application* is
-/// still what launches, but the window and everything that happens to it now
-/// belongs to a scene, which is why `Info.plist` names `FlutterSceneDelegate`.
+/// stop launching on a coming release. Adopting them splits the old delegate in
+/// two: the application is still what launches, but the window and everything
+/// that happens to it now belongs to a scene, which is why `Info.plist` names
+/// `FlutterSceneDelegate`.
 ///
 /// Flutter's own automatic migration does not apply here. It only runs on a
 /// delegate it recognises as untouched, and this one registers the App Attest
@@ -18,24 +18,32 @@ import Flutter
 ///
 /// Plugins used to be registered against `self` in
 /// `didFinishLaunchingWithOptions`. Under scenes the implicit engine does not
-/// exist by then — it is created when the scene connects and the storyboard's
-/// `FlutterViewController` comes up — so registering at launch would be
+/// exist by then: it is created when the scene connects and the storyboard's
+/// `FlutterViewController` comes up, so registering at launch would be
 /// registering against an engine that is not there yet.
 /// `didInitializeImplicitFlutterEngine` is the callback that says it now is,
 /// and it hands over the registry to use.
 ///
-/// Anything that genuinely has to be configured *before* launch finishes stays
-/// in `didFinishLaunchingWithOptions`. Nothing here does: OneSignal takes its
-/// notification delegate when Dart initialises it, which has always been after
-/// launch, so the move changes nothing about when that happens.
+/// ## Notifications
+///
+/// Two things have to happen before launch finishes, because a tap on an alert
+/// can be what launched the app. This delegate becomes the notification
+/// center's delegate, and `FlutterAppDelegate` forwards what it receives to
+/// every plugin that registered as an application delegate. That is the
+/// arrangement both `firebase_messaging` and `flutter_local_notifications`
+/// expect: the former sees a delegate that already forwards and leaves it in
+/// place, and each answers only for its own notifications, so foreground
+/// presentation and taps reach Dart for pushes and local alerts alike. The
+/// alert categories are registered here too; see `AlertCategories`.
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-    // Register a periodic task with 20 minutes frequency. The frequency is in seconds.
-// WorkmanagerPlugin.registerPeriodicTask(withIdentifier: "ni.devotion.powerbillManager.periodic1HourTask", frequency: NSNumber(value: 20 * 60))
+    let center = UNUserNotificationCenter.current()
+    center.delegate = self
+    AlertCategories.register(on: center)
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 

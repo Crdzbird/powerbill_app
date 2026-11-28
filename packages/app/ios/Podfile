@@ -4,22 +4,6 @@
 # CocoaPods analytics sends network stats synchronously affecting flutter build latency.
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
 
-# Drops OneSignalLocation, which is the only reason this app ever needed a
-# location purpose string: it asks for no location and reads none, but App
-# Store validation reads the linked binary rather than the code that runs.
-#
-# Set here rather than left to the environment. `onesignal_flutter.podspec`
-# reads this while CocoaPods evaluates it, so it has to be true at `pod
-# install` time, and a variable somebody has to remember to export is one that
-# will eventually not be exported. The Podfile is evaluated first, which makes
-# this deterministic for anyone who runs `pod install`.
-#
-# Note this is the CocoaPods path, not the SwiftPM one. The same variable in
-# `Package.swift` does nothing, because Xcode evaluates SwiftPM manifests in a
-# sandbox that scrubs the environment. See tool/defines.sh, which recorded that
-# dead end.
-ENV['ONESIGNAL_DISABLE_LOCATION'] = 'true'
-
 project 'Runner', {
   'Debug' => :debug,
   'Profile' => :release,

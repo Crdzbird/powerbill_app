@@ -90,5 +90,11 @@
         <meta-data
             android:name="firebase_data_collection_default_enabled"
             android:value="false" />
+            <!-- Crashlytics starts off too, and the consent sheet turns it on.
+             It would fall back to the switch above, but saying so here means
+             nobody has to know that to read it. -->
+        <meta-data
+            android:name="firebase_crashlytics_collection_enabled"
+            android:value="false" />
 </application>
 </manifest>

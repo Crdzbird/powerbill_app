@@ -549,7 +549,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get descriptionLiquidGlass =>
-      'Gör fält och paneler frostade så att det bakom skiner igenom. Blir solitt igen med Minska transparens eller Öka kontrast.';
+      'Gör fälten frostade så att det bakom skiner igenom. Blir solitt igen med Minska transparens eller Öka kontrast.';
 
   @override
   String get bandCheap => 'Lågt';
@@ -1702,7 +1702,7 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String get descriptionLiquidGlass =>
-      'Gör fält och paneler frostade så att det bakom skiner igenom. Blir solitt igen med Minska transparens eller Öka kontrast.';
+      'Gör fälten frostade så att det bakom skiner igenom. Blir solitt igen med Minska transparens eller Öka kontrast.';
 
   @override
   String get bandCheap => 'Lågt';

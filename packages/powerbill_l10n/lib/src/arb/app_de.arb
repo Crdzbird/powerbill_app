@@ -257,7 +257,7 @@
   "badRequest": "Diese Anfrage war ungültig.",
   "somethingWentWrong": "Der Preisdienst war nicht erreichbar.",
   "liquidGlass": "Liquid Glass",
-  "descriptionLiquidGlass": "Mattiert Leisten und Blätter, sodass der Hintergrund durchscheint. Wird bei Transparenz reduzieren oder Kontrast erhöhen wieder deckend.",
+  "descriptionLiquidGlass": "Mattiert die Leisten, sodass der Hintergrund durchscheint. Wird bei Transparenz reduzieren oder Kontrast erhöhen wieder deckend.",
   "bandCheap": "Günstig",
   "bandAverage": "Mittel",
   "bandAbove": "Teuer",

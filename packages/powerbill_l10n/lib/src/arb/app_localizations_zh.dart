@@ -544,7 +544,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get descriptionLiquidGlass =>
-      '让栏和面板呈磨砂效果，透出后面的内容。开启“降低透明度”或“增强对比度”时会改回不透明。';
+      '让栏呈磨砂效果，透出后面的内容。开启“降低透明度”或“增强对比度”时会改回不透明。';
 
   @override
   String get bandCheap => '低';
@@ -1666,7 +1666,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get descriptionLiquidGlass =>
-      '让栏和面板呈磨砂效果，透出后面的内容。开启“降低透明度”或“增强对比度”时会改回不透明。';
+      '让栏呈磨砂效果，透出后面的内容。开启“降低透明度”或“增强对比度”时会改回不透明。';
 
   @override
   String get bandCheap => '低';

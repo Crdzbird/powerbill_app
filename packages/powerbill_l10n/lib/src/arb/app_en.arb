@@ -257,7 +257,7 @@
   "badRequest": "That request was not valid.",
   "somethingWentWrong": "Could not reach the price service.",
   "liquidGlass": "Liquid Glass",
-  "descriptionLiquidGlass": "Frosts the bars and sheets so what is behind them shows through. Falls back to solid with Reduce Transparency or Increase Contrast.",
+  "descriptionLiquidGlass": "Frosts the bars so what is behind them shows through. Falls back to solid with Reduce Transparency or Increase Contrast.",
   "bandCheap": "Low",
   "bandAverage": "Average",
   "bandAbove": "High",

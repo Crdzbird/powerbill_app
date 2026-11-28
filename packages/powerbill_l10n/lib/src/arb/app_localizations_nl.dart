@@ -549,7 +549,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get descriptionLiquidGlass =>
-      'Maakt de balken en panelen mat, zodat je ziet wat erachter zit. Valt terug op effen bij Verminder transparantie of Verhoog contrast.';
+      'Maakt de balken mat, zodat je ziet wat erachter zit. Valt terug op effen bij Verminder transparantie of Verhoog contrast.';
 
   @override
   String get bandCheap => 'Laag';
@@ -1706,7 +1706,7 @@ class AppLocalizationsNlNl extends AppLocalizationsNl {
 
   @override
   String get descriptionLiquidGlass =>
-      'Maakt de balken en panelen mat, zodat je ziet wat erachter zit. Valt terug op effen bij Verminder transparantie of Verhoog contrast.';
+      'Maakt de balken mat, zodat je ziet wat erachter zit. Valt terug op effen bij Verminder transparantie of Verhoog contrast.';
 
   @override
   String get bandCheap => 'Laag';

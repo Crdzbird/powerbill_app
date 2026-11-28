@@ -550,7 +550,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get descriptionLiquidGlass =>
-      'Esmerila les barres i els fulls perquè es vegi què hi ha al darrere. Torna a sòlid amb Redueix la transparència o Augmenta el contrast.';
+      'Esmerila les barres perquè es vegi què hi ha al darrere. Torna a sòlid amb Redueix la transparència o Augmenta el contrast.';
 
   @override
   String get bandCheap => 'Barat';
@@ -1707,7 +1707,7 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get descriptionLiquidGlass =>
-      'Esmerila les barres i els fulls perquè es vegi què hi ha al darrere. Torna a sòlid amb Redueix la transparència o Augmenta el contrast.';
+      'Esmerila les barres perquè es vegi què hi ha al darrere. Torna a sòlid amb Redueix la transparència o Augmenta el contrast.';
 
   @override
   String get bandCheap => 'Barat';
@@ -2864,7 +2864,7 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get descriptionLiquidGlass =>
-      'Esmerila les barres i els fulls perquè es vegi què hi ha al darrere. Torna a sòlid amb Redueix la transparència o Augmenta el contrast.';
+      'Esmerila les barres perquè es vegi què hi ha al darrere. Torna a sòlid amb Redueix la transparència o Augmenta el contrast.';
 
   @override
   String get bandCheap => 'Barat';

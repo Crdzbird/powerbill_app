@@ -1121,7 +1121,7 @@ abstract class AppLocalizations {
   /// No description provided for @descriptionLiquidGlass.
   ///
   /// In en_EN, this message translates to:
-  /// **'Frosts the bars and sheets so what is behind them shows through. Falls back to solid with Reduce Transparency or Increase Contrast.'**
+  /// **'Frosts the bars so what is behind them shows through. Falls back to solid with Reduce Transparency or Increase Contrast.'**
   String get descriptionLiquidGlass;
 
   /// No description provided for @bandCheap.

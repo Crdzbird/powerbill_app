@@ -550,7 +550,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get descriptionLiquidGlass =>
-      'Rende opaline le barre e i pannelli, così si intravede ciò che sta dietro. Torna opaco con Riduci trasparenza o Aumenta contrasto.';
+      'Rende opaline le barre, così si intravede ciò che sta dietro. Torna opaco con Riduci trasparenza o Aumenta contrasto.';
 
   @override
   String get bandCheap => 'Basso';
@@ -1709,7 +1709,7 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
 
   @override
   String get descriptionLiquidGlass =>
-      'Rende opaline le barre e i pannelli, così si intravede ciò che sta dietro. Torna opaco con Riduci trasparenza o Aumenta contrasto.';
+      'Rende opaline le barre, così si intravede ciò che sta dietro. Torna opaco con Riduci trasparenza o Aumenta contrasto.';
 
   @override
   String get bandCheap => 'Basso';

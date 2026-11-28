@@ -547,7 +547,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get descriptionLiquidGlass =>
-      'Frosts the bars and sheets so what is behind them shows through. Falls back to solid with Reduce Transparency or Increase Contrast.';
+      'Frosts the bars so what is behind them shows through. Falls back to solid with Reduce Transparency or Increase Contrast.';
 
   @override
   String get bandCheap => 'Low';
@@ -1699,7 +1699,7 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get descriptionLiquidGlass =>
-      'Frosts the bars and sheets so what is behind them shows through. Falls back to solid with Reduce Transparency or Increase Contrast.';
+      'Frosts the bars so what is behind them shows through. Falls back to solid with Reduce Transparency or Increase Contrast.';
 
   @override
   String get bandCheap => 'Low';
@@ -2851,7 +2851,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get descriptionLiquidGlass =>
-      'Frosts the bars and sheets so what is behind them shows through. Falls back to solid with Reduce Transparency or Increase Contrast.';
+      'Frosts the bars so what is behind them shows through. Falls back to solid with Reduce Transparency or Increase Contrast.';
 
   @override
   String get bandCheap => 'Low';

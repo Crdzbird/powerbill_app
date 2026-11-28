@@ -548,7 +548,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get descriptionLiquidGlass =>
-      'Rend les barres et les panneaux translucides pour laisser voir ce qui passe derrière. Redevient opaque avec Réduire la transparence ou Augmenter le contraste.';
+      'Rend les barres translucides pour laisser voir ce qui passe derrière. Redevient opaque avec Réduire la transparence ou Augmenter le contraste.';
 
   @override
   String get bandCheap => 'Bas';
@@ -1704,7 +1704,7 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get descriptionLiquidGlass =>
-      'Rend les barres et les panneaux translucides pour laisser voir ce qui passe derrière. Redevient opaque avec Réduire la transparence ou Augmenter le contraste.';
+      'Rend les barres translucides pour laisser voir ce qui passe derrière. Redevient opaque avec Réduire la transparence ou Augmenter le contraste.';
 
   @override
   String get bandCheap => 'Bas';

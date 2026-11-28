@@ -257,7 +257,7 @@
   "badRequest": "La sol·licitud no era vàlida.",
   "somethingWentWrong": "No s'ha pogut contactar amb el servei de preus.",
   "liquidGlass": "Vidre líquid",
-  "descriptionLiquidGlass": "Esmerila les barres i els fulls perquè es vegi què hi ha al darrere. Torna a sòlid amb Redueix la transparència o Augmenta el contrast.",
+  "descriptionLiquidGlass": "Esmerila les barres perquè es vegi què hi ha al darrere. Torna a sòlid amb Redueix la transparència o Augmenta el contrast.",
   "bandCheap": "Barat",
   "bandAverage": "Mitjà",
   "bandAbove": "Car",

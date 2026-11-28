@@ -547,7 +547,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get descriptionLiquidGlass =>
-      'Matowi paski i arkusze, żeby prześwitywało to, co za nimi. Wraca do pełnego krycia przy Ogranicz przezroczystość lub Zwiększ kontrast.';
+      'Matowi paski, żeby prześwitywało to, co za nimi. Wraca do pełnego krycia przy Ogranicz przezroczystość lub Zwiększ kontrast.';
 
   @override
   String get bandCheap => 'Tanio';
@@ -1705,7 +1705,7 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get descriptionLiquidGlass =>
-      'Matowi paski i arkusze, żeby prześwitywało to, co za nimi. Wraca do pełnego krycia przy Ogranicz przezroczystość lub Zwiększ kontrast.';
+      'Matowi paski, żeby prześwitywało to, co za nimi. Wraca do pełnego krycia przy Ogranicz przezroczystość lub Zwiększ kontrast.';
 
   @override
   String get bandCheap => 'Tanio';

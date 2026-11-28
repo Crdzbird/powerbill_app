@@ -549,7 +549,7 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get descriptionLiquidGlass =>
-      'Barrak eta orriak lausotzen ditu atzean dagoena ikusteko. Solidora itzultzen da Gardentasuna murriztu edo Kontrastea handitu erabiltzean.';
+      'Barrak lausotzen ditu atzean dagoena ikusteko. Solidora itzultzen da Gardentasuna murriztu edo Kontrastea handitu erabiltzean.';
 
   @override
   String get bandCheap => 'Merkea';
@@ -1708,7 +1708,7 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get descriptionLiquidGlass =>
-      'Barrak eta orriak lausotzen ditu atzean dagoena ikusteko. Solidora itzultzen da Gardentasuna murriztu edo Kontrastea handitu erabiltzean.';
+      'Barrak lausotzen ditu atzean dagoena ikusteko. Solidora itzultzen da Gardentasuna murriztu edo Kontrastea handitu erabiltzean.';
 
   @override
   String get bandCheap => 'Merkea';

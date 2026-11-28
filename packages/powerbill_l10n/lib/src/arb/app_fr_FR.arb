@@ -316,7 +316,7 @@
   "dark": "Sombre",
   "system": "Système",
   "liquidGlass": "Liquid Glass",
-  "descriptionLiquidGlass": "Rend les barres et les panneaux translucides pour laisser voir ce qui passe derrière. Redevient opaque avec Réduire la transparence ou Augmenter le contraste.",
+  "descriptionLiquidGlass": "Rend les barres translucides pour laisser voir ce qui passe derrière. Redevient opaque avec Réduire la transparence ou Augmenter le contraste.",
   "bandCheap": "Bas",
   "bandAverage": "Moyen",
   "bandAbove": "Haut",

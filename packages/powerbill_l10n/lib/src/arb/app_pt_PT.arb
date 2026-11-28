@@ -316,7 +316,7 @@
   "dark": "Escuro",
   "system": "Sistema",
   "liquidGlass": "Liquid Glass",
-  "descriptionLiquidGlass": "Torna as barras e os painéis foscos para que se veja o que está por trás. Volta ao sólido com Reduzir transparência ou Aumentar contraste.",
+  "descriptionLiquidGlass": "Torna as barras foscas para que se veja o que está por trás. Volta ao sólido com Reduzir transparência ou Aumentar contraste.",
   "bandCheap": "Baixo",
   "bandAverage": "Médio",
   "bandAbove": "Alto",

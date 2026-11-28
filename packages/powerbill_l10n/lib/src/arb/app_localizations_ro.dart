@@ -549,7 +549,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get descriptionLiquidGlass =>
-      'Face barele și panourile mate, ca să se vadă ce trece în spatele lor. Revine la opac cu Reducere transparență sau Creștere contrast.';
+      'Face barele mate, ca să se vadă ce trece în spatele lor. Revine la opac cu Reducere transparență sau Creștere contrast.';
 
   @override
   String get bandCheap => 'Scăzut';
@@ -1706,7 +1706,7 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String get descriptionLiquidGlass =>
-      'Face barele și panourile mate, ca să se vadă ce trece în spatele lor. Revine la opac cu Reducere transparență sau Creștere contrast.';
+      'Face barele mate, ca să se vadă ce trece în spatele lor. Revine la opac cu Reducere transparență sau Creștere contrast.';
 
   @override
   String get bandCheap => 'Scăzut';

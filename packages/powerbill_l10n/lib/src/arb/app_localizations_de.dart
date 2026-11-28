@@ -551,7 +551,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get descriptionLiquidGlass =>
-      'Mattiert Leisten und Blätter, sodass der Hintergrund durchscheint. Wird bei Transparenz reduzieren oder Kontrast erhöhen wieder deckend.';
+      'Mattiert die Leisten, sodass der Hintergrund durchscheint. Wird bei Transparenz reduzieren oder Kontrast erhöhen wieder deckend.';
 
   @override
   String get bandCheap => 'Günstig';
@@ -1710,7 +1710,7 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get descriptionLiquidGlass =>
-      'Mattiert Leisten und Blätter, sodass der Hintergrund durchscheint. Wird bei Transparenz reduzieren oder Kontrast erhöhen wieder deckend.';
+      'Mattiert die Leisten, sodass der Hintergrund durchscheint. Wird bei Transparenz reduzieren oder Kontrast erhöhen wieder deckend.';
 
   @override
   String get bandCheap => 'Günstig';

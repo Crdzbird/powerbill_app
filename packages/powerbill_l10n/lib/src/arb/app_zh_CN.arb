@@ -316,7 +316,7 @@
   "dark": "深色",
   "system": "跟随系统",
   "liquidGlass": "Liquid Glass",
-  "descriptionLiquidGlass": "让栏和面板呈磨砂效果，透出后面的内容。开启“降低透明度”或“增强对比度”时会改回不透明。",
+  "descriptionLiquidGlass": "让栏呈磨砂效果，透出后面的内容。开启“降低透明度”或“增强对比度”时会改回不透明。",
   "bandCheap": "低",
   "bandAverage": "中",
   "bandAbove": "高",

@@ -547,7 +547,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get descriptionLiquidGlass =>
-      'يجعل الأشرطة واللوحات ضبابية بحيث يظهر ما خلفها. يعود صلبًا مع تقليل الشفافية أو زيادة التباين.';
+      'يجعل الأشرطة ضبابية بحيث يظهر ما خلفها. يعود صلبًا مع تقليل الشفافية أو زيادة التباين.';
 
   @override
   String get bandCheap => 'منخفض';
@@ -1701,7 +1701,7 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
 
   @override
   String get descriptionLiquidGlass =>
-      'يجعل الأشرطة واللوحات ضبابية بحيث يظهر ما خلفها. يعود صلبًا مع تقليل الشفافية أو زيادة التباين.';
+      'يجعل الأشرطة ضبابية بحيث يظهر ما خلفها. يعود صلبًا مع تقليل الشفافية أو زيادة التباين.';
 
   @override
   String get bandCheap => 'منخفض';

@@ -550,7 +550,7 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get descriptionLiquidGlass =>
-      'Esmerila as barras e as follas para que se vexa o que hai detrás. Volve ao sólido con Reducir transparencia ou Aumentar contraste.';
+      'Esmerila as barras para que se vexa o que hai detrás. Volve ao sólido con Reducir transparencia ou Aumentar contraste.';
 
   @override
   String get bandCheap => 'Baixo';
@@ -1706,7 +1706,7 @@ class AppLocalizationsGlEs extends AppLocalizationsGl {
 
   @override
   String get descriptionLiquidGlass =>
-      'Esmerila as barras e as follas para que se vexa o que hai detrás. Volve ao sólido con Reducir transparencia ou Aumentar contraste.';
+      'Esmerila as barras para que se vexa o que hai detrás. Volve ao sólido con Reducir transparencia ou Aumentar contraste.';
 
   @override
   String get bandCheap => 'Baixo';

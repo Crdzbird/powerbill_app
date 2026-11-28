@@ -549,7 +549,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get descriptionLiquidGlass =>
-      'Torna as barras e os painéis foscos para que se veja o que está por trás. Volta ao sólido com Reduzir transparência ou Aumentar contraste.';
+      'Torna as barras foscas para que se veja o que está por trás. Volta ao sólido com Reduzir transparência ou Aumentar contraste.';
 
   @override
   String get bandCheap => 'Baixo';
@@ -1705,7 +1705,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get descriptionLiquidGlass =>
-      'Torna as barras e os painéis foscos para que se veja o que está por trás. Volta ao sólido com Reduzir transparência ou Aumentar contraste.';
+      'Torna as barras foscas para que se veja o que está por trás. Volta ao sólido com Reduzir transparência ou Aumentar contraste.';
 
   @override
   String get bandCheap => 'Baixo';

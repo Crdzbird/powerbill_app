@@ -8,10 +8,10 @@
 	<string>development</string>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.ni.devotion.powerbill.onesignal</string>
-		<!-- Shared with the PowerbillWidget extension. Both targets must list
-		     it, and it must exist in the developer portal, or the extension
-		     reads an empty container and the widget renders blank. -->
+		<!-- Shared with the PowerbillWidget and PowerbillNotificationService
+		     extensions. Every target must list it, and it must exist in the
+		     developer portal, or an extension reads an empty container: the
+		     widget renders blank and quiet hours are never seen. -->
 		<string>group.ni.devotion.powerbill</string>
 	</array>
 </dict>

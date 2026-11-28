@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- Android 13 and later show nothing without it. The app asks for it at
+         runtime when alerts are turned on; declaring it is what lets it ask. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <application
         android:label="PowerBill"
         android:name="${applicationName}"
@@ -34,8 +37,21 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/powerbill_widget_info" />
         </receiver>
-        <meta-data android:name="com.onesignal.NotificationServiceExtension"
-            android:value="${applicationId}.PowerbillNotificationService" />
+        <!-- What Firebase Cloud Messaging uses for a push it displays itself,
+             which is any broadcast alert that arrives while the app is in the
+             background or killed. The channel named in the push wins; this
+             one is the fallback, and the app creates every alerts_ channel
+             before it subscribes to a topic. The icon is a white silhouette,
+             since the status bar draws only its alpha. -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="alerts_cheapest_hour" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_notification" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/notification_accent" />
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -69,8 +85,8 @@
             android:value="false" />
             <!-- The app-wide default, which is a different switch from the one
              above and was never set. Firebase defaults it on, so a fresh
-             install showed the Settings toggle already enabled — the toggle
-             reads this flag — before the consent sheet had been answered. -->
+             install showed the Settings toggle already enabled (the toggle
+             reads this flag) before the consent sheet had been answered. -->
         <meta-data
             android:name="firebase_data_collection_default_enabled"
             android:value="false" />

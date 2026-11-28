@@ -10,9 +10,9 @@
 
 	<key>NSPrivacyCollectedDataTypes</key>
 	<array>
-		<!-- OneSignal's push identifier. Needed to deliver a notification to
-		     this install; there are no accounts, so it is not tied to a person
-		     and it is not used to track. -->
+		<!-- The Firebase Cloud Messaging registration token. Needed to deliver
+		     a notification to this install; there are no accounts, so it is
+		     not tied to a person and it is not used to track. -->
 		<dict>
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypeDeviceID</string>

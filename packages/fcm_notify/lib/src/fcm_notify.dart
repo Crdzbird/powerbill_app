@@ -13,7 +13,9 @@ final class FcmNotify extends FcmNotifyDatasource {
     final settings = await _messaging.requestPermission();
     return switch (settings.authorizationStatus) {
       AuthorizationStatus.authorized || AuthorizationStatus.provisional => true,
-      AuthorizationStatus.denied || AuthorizationStatus.notDetermined => false,
+      AuthorizationStatus.denied ||
+      AuthorizationStatus.deniedPermanently ||
+      AuthorizationStatus.notDetermined => false,
     };
   }
 

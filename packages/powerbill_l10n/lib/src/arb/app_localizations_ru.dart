@@ -596,7 +596,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get analyticsWhat =>
-      'Если вы разрешите, мы считаем, какие экраны открываются и как часто,, привязано к случайному идентификатору этой установки, а не к вам.';
+      'Если вы разрешите, мы считаем, какие экраны открываются и как часто, привязано к случайному идентификатору этой установки, а не к вам.';
 
   @override
   String get analyticsCrashes =>
@@ -691,7 +691,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get discoverGlassDetail =>
-      'Матовые панели, сквозь которые видны цены,, на iOS.';
+      'Матовые панели, сквозь которые видны цены, на iOS.';
 
   @override
   String get discoverHapticsDetail =>
@@ -1751,7 +1751,7 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get analyticsWhat =>
-      'Если вы разрешите, мы считаем, какие экраны открываются и как часто,, привязано к случайному идентификатору этой установки, а не к вам.';
+      'Если вы разрешите, мы считаем, какие экраны открываются и как часто, привязано к случайному идентификатору этой установки, а не к вам.';
 
   @override
   String get analyticsCrashes =>
@@ -1846,7 +1846,7 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get discoverGlassDetail =>
-      'Матовые панели, сквозь которые видны цены,, на iOS.';
+      'Матовые панели, сквозь которые видны цены, на iOS.';
 
   @override
   String get discoverHapticsDetail =>

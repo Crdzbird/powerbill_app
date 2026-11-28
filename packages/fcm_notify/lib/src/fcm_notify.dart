@@ -27,8 +27,19 @@ final class FcmNotify extends FcmNotifyDatasource {
         sound: true,
       );
 
+  /// Turns FCM auto-init on first, then subscribes.
+  ///
+  /// Left unset, auto-init follows Firebase's data collection default, which
+  /// the app keeps off until analytics consent. With it off FCM never fetches
+  /// a token, so a subscription waited in its queue forever and someone who
+  /// declined analytics never received an alert they had asked for. Switching
+  /// an alert on is the request for pushes, so that is where auto-init starts,
+  /// and FCM keeps the setting across launches.
   @override
-  Future<void> subscribe(String topic) => _messaging.subscribeToTopic(topic);
+  Future<void> subscribe(String topic) async {
+    await _messaging.setAutoInitEnabled(true);
+    await _messaging.subscribeToTopic(topic);
+  }
 
   @override
   Future<void> unsubscribe(String topic) =>

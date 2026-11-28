@@ -42,8 +42,8 @@
 # Overridable for a one-off without editing anything:
 #   make apk BUILD_NUMBER=10
 #   make release VERSION=1.1.0+1
-VERSION_NAME ?= 1.1.2
-BUILD_NUMBER ?= 13
+VERSION_NAME ?= 1.2.0
+BUILD_NUMBER ?= 14
 VERSION      ?= $(VERSION_NAME)+$(BUILD_NUMBER)
 
 FLUTTER := flutter

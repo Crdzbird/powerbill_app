@@ -24,5 +24,11 @@ class MainActivity : FlutterActivity() {
         ).setMethodCallHandler { call, result ->
             AppUpdateBridge.handle(this, call.method, result)
         }
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            WatchBridge.channelName(),
+        ).setMethodCallHandler { call, result ->
+            WatchBridge.handle(applicationContext, call.method, call.argument<String>("payload"), result)
+        }
     }
 }

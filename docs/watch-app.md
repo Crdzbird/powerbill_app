@@ -69,3 +69,31 @@ anything.
 The Swift compiles and the phone half is in the built app: the channel name is
 in `Runner.debug.dylib` and the Dart side has tests. Nothing here has run on a
 watch, or on a watch simulator, because there is no target to build yet.
+
+## Wear OS
+
+The Android watch app is the `:wear` module in `packages/app/android/wear`,
+Kotlin and Compose for Wear OS, minSdk 30. It shows what the Apple Watch app
+shows: the price now with its band, and the cheapest interval still to come,
+plus a tile and a short text complication.
+
+It shares the phone app's application id and flavors, because the Wearable
+Data Layer only connects a phone app and a watch app with the same package
+name and signing key. A development phone build pairs with a development
+watch build, and so on.
+
+The day travels the same way it does to the Apple Watch: the phone's
+`WatchLink.publish` hands over the home screen widget payload, already
+translated. On Android, `WatchBridge.kt` puts it on the Data Layer at
+`/powerbill/day`, latest wins. On the watch, `DayListenerService` receives it
+even with the app closed, keeps it, and redraws the tile and the complication.
+Opening the app also pulls the newest item, which covers a fresh install.
+
+Build and install the development watch app:
+
+    cd packages/app/android && ./gradlew :wear:assembleDevelopmentDebug
+    adb -s <watch serial> install -r ../build/wear/outputs/apk/development/debug/wear-development-debug.apk
+
+Not done yet: `tool/release.sh` builds only the phone bundle. Shipping on Play
+means building `:wear:bundleProductionRelease` and uploading it to the Wear OS
+form factor of the same listing.

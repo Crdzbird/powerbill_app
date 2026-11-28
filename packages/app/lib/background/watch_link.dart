@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 
-/// Sending the day to a paired Apple Watch.
+/// Sending the day to a paired watch: an Apple Watch over WatchConnectivity,
+/// a Wear OS watch over the Wearable Data Layer.
 ///
 /// The watch cannot read the App Group the home-screen widget reads. App
 /// Groups are shared between an app and its extensions, which live on the same
@@ -23,9 +24,9 @@ class WatchLink {
   /// Hands [payload] to the watch, and says whether it went.
   ///
   /// False on every ordinary refusal: no watch paired, the app not installed
-  /// on it, the session not activated, Android, or a test. None of those are
-  /// worth telling anybody about, and the price screen must not care whether
-  /// somebody owns a watch.
+  /// on it, the session not activated, no Play services, or a test. None of
+  /// those are worth telling anybody about, and the price screen must not care
+  /// whether somebody owns a watch.
   Future<bool> publish(String payload) async {
     if (payload.isEmpty) return false;
     try {

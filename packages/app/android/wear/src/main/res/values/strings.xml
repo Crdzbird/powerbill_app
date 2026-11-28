@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_prices">Open PowerBill on your phone to bring today\'s prices to your watch.</string>
+    <string name="cheapest_today">Cheapest today</string>
+    <string name="tile_label">Electricity price</string>
+    <string name="complication_label">Electricity price</string>
+</resources>

@@ -74,7 +74,7 @@ extension on PowerbillUsecase {
     // Two days of slack around the device's own date, which is enough for any
     // timezone offset and for a tariff day that runs to a different boundary
     // than the calendar one. Anything older than that is closed on any clock.
-    final settledBefore = DateTime.now().toUtc().subtract(
+    final settledBefore = clock.now().toUtc().subtract(
       const Duration(days: 2),
     );
     if (to.compareTo(settledBefore.asLocalDate) < 0) return cached;

@@ -84,7 +84,7 @@ void main() {
       // the device's zone only agrees with the label inside Madrid's offset.
       final derivedHour = entity.startsAt.toLocal().hour;
       final labelHour = int.parse(entity.localStartTime.split(':').first);
-      final offsetHours = DateTime.now().timeZoneOffset.inHours;
+      final offsetHours = entity.startsAt.toLocal().timeZoneOffset.inHours;
       expect(derivedHour == labelHour, offsetHours == 2);
     });
   });

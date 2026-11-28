@@ -2,6 +2,7 @@
 library;
 
 import 'package:app/presentation/history/cubit/history_cubit.dart';
+import 'package:clock/clock.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
@@ -83,18 +84,17 @@ void main() {
           }),
         ),
       });
-      // Dated August 2 by `intervalsFrom`'s own default, which is the month
-      // under test, and timed to cover this instant.
-      final now = DateTime.now();
-      await harness.seed(
-        intervalsFrom(
-          ['0.30'],
-          from: DateTime(now.year, now.month, now.day, now.hour),
-        ),
-      );
+      // The clock is pinned to that August 2. On the real clock August
+      // closes as the months go by, and a closed month is read from the
+      // cache without asking, which is a different rule from the one tested.
+      final now = DateTime(2026, 8, 2, 12);
+      await harness.seed(intervalsFrom(['0.30'], from: now));
 
       final cubit = HistoryCubit(harness.repository);
-      await cubit.loadMonth(year: 2026, month: 8, today: '2026-08-02');
+      await withClock(
+        Clock.fixed(now),
+        () => cubit.loadMonth(year: 2026, month: 8, today: '2026-08-02'),
+      );
 
       final state = cubit.state as HistoryLoaded;
       expect(

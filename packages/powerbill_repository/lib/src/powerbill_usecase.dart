@@ -42,7 +42,7 @@ class PowerbillUsecase extends PowerbillRepository {
   /// than a regression.
   @override
   Future<String> currentTariffDay({DateTime? now}) async {
-    final instant = now ?? DateTime.now();
+    final instant = now ?? clock.now();
 
     final cached = await _powerbillDao.getPowerbillAt(
       instant,
@@ -198,7 +198,7 @@ class PowerbillUsecase extends PowerbillRepository {
       return (null, entity);
     }
 
-    final cached = await _powerbillDao.getPowerbillAt(DateTime.now());
+    final cached = await _powerbillDao.getPowerbillAt(clock.now());
     if (cached != null) return (null, cached);
     return (result.$1, null);
   }

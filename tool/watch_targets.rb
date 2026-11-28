@@ -108,8 +108,6 @@ settings(watch, {
   'GENERATE_INFOPLIST_FILE' => 'YES',
   'INFOPLIST_KEY_WKApplication' => 'YES',
   'INFOPLIST_KEY_CFBundleDisplayName' => 'PowerBill',
-  'CURRENT_PROJECT_VERSION' => '1',
-  'MARKETING_VERSION' => '1.0',
   'SWIFT_VERSION' => '5.0',
   'CODE_SIGN_STYLE' => 'Automatic',
   'DEVELOPMENT_TEAM' => TEAM,
@@ -129,8 +127,6 @@ settings(complication, {
   'GENERATE_INFOPLIST_FILE' => 'YES',
   'INFOPLIST_KEY_CFBundleDisplayName' => 'PowerBill',
   'INFOPLIST_KEY_NSExtensionPointIdentifier' => 'com.apple.widgetkit-extension',
-  'CURRENT_PROJECT_VERSION' => '1',
-  'MARKETING_VERSION' => '1.0',
   'SWIFT_VERSION' => '5.0',
   'CODE_SIGN_STYLE' => 'Automatic',
   'DEVELOPMENT_TEAM' => TEAM,
@@ -138,6 +134,15 @@ settings(complication, {
 })
 
 group = project.main_group.new_group('PowerbillWatch', 'PowerbillWatch')
+
+# The watch app and its complication carry the phone app's version. An
+# embedded watch app whose version or build differs from its host fails App
+# Store validation, so Version.xcconfig reads both from the Generated.xcconfig
+# Flutter writes from pubspec.yaml, as the notification extension does.
+version = group.new_reference('Version.xcconfig')
+[watch, complication].each do |target|
+  target.build_configurations.each { |config| config.base_configuration_reference = version }
+end
 
 # Nested paths get a nested group, so the project navigator shows the layers
 # rather than one flat list of every file in the target.

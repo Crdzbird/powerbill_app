@@ -30,13 +30,6 @@ Future<void> askAboutAnalyticsOnce(
 
   await context.showSheet(
     KeyEnum.analyticsConsentKey.key,
-    // Scroll-controlled, so the sheet may pass the 9/16 of the screen a
-    // plain one is capped at. Below that cap it overflowed on a short phone
-    // and the buttons went under the gesture bar; ConsentSheet keeps it only
-    // as tall as it needs either way.
-    // Short prose over the dashboard, with no list behind it to bleed
-    // through — the case the sheet material is safe on.
-    glass: true,
     child: Builder(
       builder: (sheetContext) => AnalyticsConsentSheet(
         onAllow: () {

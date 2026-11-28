@@ -66,41 +66,7 @@ void main() {
         matching: find.byType(GlassSurface),
       ),
       findsNothing,
-      reason: 'a sheet is a reading surface unless its caller says otherwise',
-    );
-  });
-
-  testWidgets('a sheet that asks for the material gets it', (tester) async {
-    late BuildContext ctx;
-    await tester.pumpWidget(
-      host(
-        glass: true,
-        child: Builder(
-          builder: (context) {
-            ctx = context;
-            return const SizedBox.shrink();
-          },
-        ),
-      ),
-    );
-
-    unawaited(
-      ctx.showSheet(
-        const ValueKey('sheet'),
-        // What the consent and cue prompts pass: short prose, nothing behind
-        // it to bleed through.
-        glass: true,
-        child: const Text('a sentence or two'),
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    expect(
-      find.descendant(
-        of: find.byType(BottomSheet),
-        matching: find.byType(GlassSurface),
-      ),
-      findsOneWidget,
+      reason: 'a frosted sheet has nothing captured behind it to refract',
     );
   });
 

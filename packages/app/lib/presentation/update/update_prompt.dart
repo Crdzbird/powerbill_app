@@ -33,7 +33,6 @@ Future<void> offerUpdateOnce(
   var accepted = false;
   await context.showSheet(
     KeyEnum.updateKey.key,
-    glass: true,
     child: Builder(
       builder: (sheetContext) => UpdateSheet(
         release: release,

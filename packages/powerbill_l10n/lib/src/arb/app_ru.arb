@@ -591,8 +591,6 @@
   "generationDaily": "За весь день. Почасовые данные не публикуются.",
   "sharePlan": "Поделиться планом",
   "sharePlanBody": "{appliance}: с {from} до {to}, около {cost} EUR",
-  "alertTomorrowTitle": "Цены на завтра появились",
-  "alertTomorrowBody": "Завтра дешевле всего: с {from} до {to}",
   "alertTomorrowSwitch": "Самый дешёвый час завтра",
   "alertTomorrowHint": "Вечером в день публикации",
   "digestTitle": "Ваша неделя",
@@ -614,5 +612,10 @@
   "tomorrowCheapestAt": "Дешевле всего: {period}",
   "windowCostLabel": "Обойдётся примерно в",
   "windowSavingLabel": "Экономия примерно",
-  "windowSavingDetail": "по сравнению с самым дорогим временем"
+  "windowSavingDetail": "по сравнению с самым дорогим временем",
+  "quietHoursTitle": "Тихие часы",
+  "quietHoursHint": "Уведомления приходят без звука и вибрации",
+  "quietHoursFrom": "С",
+  "quietHoursUntil": "До",
+  "notificationShow": "Показать"
 }

@@ -55,10 +55,13 @@ parts that go past that, and where each one is.
 
 6. PRICE ALERTS, Settings > Notifications. Six of them: cheapest hour, best
    block for a long load, sharp rise coming, price below a figure you set,
-   tomorrow's cheapest hour, and a weekly summary. Each is worked out on the
-   device from that day's own prices and scheduled locally, so an alert is
-   tied to that day rather than broadcast to everyone. Turning one on asks
-   permission, and if permission is refused nothing is scheduled.
+   tomorrow's cheapest hour, and a weekly summary. Four are sent as push
+   notifications through Firebase Cloud Messaging, to a topic per alert, PVPC
+   series and language, so they arrive with the app closed. The price below
+   a figure you set and the weekly summary are worked out on the device and
+   never leave it. Turning an alert on asks permission. Quiet hours, below
+   the switches, deliver alerts silently between two times instead of
+   dropping them. Tapping an alert opens the screen it is about.
 
 7. WIDGET AND SIRI. Two home screen sizes plus a lock screen one. The home
    screen widget carries a button that switches it between today and tomorrow

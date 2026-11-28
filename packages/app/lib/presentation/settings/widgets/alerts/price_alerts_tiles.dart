@@ -12,12 +12,10 @@ import 'package:powerbill_l10n/powerbill_l10n.dart';
 
 /// One switch per price alert, and the stepper belonging to one of them.
 ///
-/// These replace the server's topic list. Two of those three topics never
-/// fired, and the app had no way to know which, so the list offered switches
-/// that did nothing. All four are worked out on the device now, from prices
-/// already in the cache, which is also why they keep working on a phone that
-/// never receives a push, and why one of them can watch for a price no server
-/// has ever been told about.
+/// Three of the four are pushed by the server to a topic per kind, series and
+/// language, so they arrive with the app closed. The threshold one is worked
+/// out on the device from prices already in the cache, because it watches for
+/// a price no server has been told about.
 class PriceAlertsTiles extends StatelessWidget {
   const PriceAlertsTiles({super.key});
 
@@ -52,7 +50,7 @@ class PriceAlertsTiles extends StatelessWidget {
     );
   }
 
-  /// Records the switch and lets the cubit rebook the day.
+  /// Records the switch, and lets the cubit rebook or the topics follow.
   ///
   /// Only the localisations are passed. They have to be resolved here, because
   /// a notification is written in the reader's language and a cubit has no

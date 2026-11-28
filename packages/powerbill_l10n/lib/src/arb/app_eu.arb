@@ -591,8 +591,6 @@
   "generationDaily": "Egun osorako. Ez da ordukako daturik argitaratzen.",
   "sharePlan": "Partekatu plana",
   "sharePlanBody": "{appliance}: {from}etatik {to}etara, {cost} EUR inguru",
-  "alertTomorrowTitle": "Biharko prezioak hemen daude",
-  "alertTomorrowBody": "Bihar merkeena: {from}etatik {to}etara",
   "alertTomorrowSwitch": "Biharko ordurik merkeena",
   "alertTomorrowHint": "Argitaratzen den arratsaldean jakinaraziko dizugu",
   "digestTitle": "Zure astea",
@@ -614,5 +612,10 @@
   "tomorrowCheapestAt": "Merkeena: {period}",
   "windowCostLabel": "Gutxi gorabeherako kostua",
   "windowSavingLabel": "Gutxi gorabeherako aurrezpena",
-  "windowSavingDetail": "franja garestienaren aldean"
+  "windowSavingDetail": "franja garestienaren aldean",
+  "quietHoursTitle": "Isiltasun orduak",
+  "quietHoursHint": "Abisuak iristen dira, soinurik eta bibraziorik gabe",
+  "quietHoursFrom": "Noiztik",
+  "quietHoursUntil": "Noiz arte",
+  "notificationShow": "Erakutsi"
 }

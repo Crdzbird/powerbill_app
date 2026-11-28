@@ -1050,14 +1050,6 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'Ціни на завтра з\'явилися';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Завтра найдешевше: з $from до $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Найдешевша година завтра';
 
   @override
@@ -1145,6 +1137,21 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'порівняно з найдорожчим часом';
+
+  @override
+  String get quietHoursTitle => 'Тихі години';
+
+  @override
+  String get quietHoursHint => 'Сповіщення надходять без звуку й вібрації';
+
+  @override
+  String get quietHoursFrom => 'З';
+
+  @override
+  String get quietHoursUntil => 'До';
+
+  @override
+  String get notificationShow => 'Показати';
 }
 
 /// The translations for Ukrainian, as used in Ukraine (`uk_UA`).
@@ -2193,14 +2200,6 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
   }
 
   @override
-  String get alertTomorrowTitle => 'Ціни на завтра з\'явилися';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Завтра найдешевше: з $from до $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Найдешевша година завтра';
 
   @override
@@ -2288,4 +2287,19 @@ class AppLocalizationsUkUa extends AppLocalizationsUk {
 
   @override
   String get windowSavingDetail => 'порівняно з найдорожчим часом';
+
+  @override
+  String get quietHoursTitle => 'Тихі години';
+
+  @override
+  String get quietHoursHint => 'Сповіщення надходять без звуку й вібрації';
+
+  @override
+  String get quietHoursFrom => 'З';
+
+  @override
+  String get quietHoursUntil => 'До';
+
+  @override
+  String get notificationShow => 'Показати';
 }

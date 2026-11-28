@@ -591,8 +591,6 @@
   "generationDaily": "Per a tot el dia. No es publiquen dades per hora.",
   "sharePlan": "Compartir el pla",
   "sharePlanBody": "{appliance}: de {from} a {to}, uns {cost} EUR",
-  "alertTomorrowTitle": "Ja hi ha els preus de demà",
-  "alertTomorrowBody": "El més barat demà: de {from} a {to}",
   "alertTomorrowSwitch": "L'hora més barata de demà",
   "alertTomorrowHint": "T'avisem la tarda en què es publica",
   "digestTitle": "La teva setmana",
@@ -614,5 +612,10 @@
   "tomorrowCheapestAt": "Més barat: {period}",
   "windowCostLabel": "Costa uns",
   "windowSavingLabel": "Estalvies uns",
-  "windowSavingDetail": "respecte a la franja més cara"
+  "windowSavingDetail": "respecte a la franja més cara",
+  "quietHoursTitle": "Hores de silenci",
+  "quietHoursHint": "Els avisos arriben igualment, sense so ni vibració",
+  "quietHoursFrom": "Des de",
+  "quietHoursUntil": "Fins a",
+  "notificationShow": "Mostra"
 }

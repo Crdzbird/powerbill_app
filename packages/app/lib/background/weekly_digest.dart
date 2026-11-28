@@ -1,4 +1,8 @@
 import 'package:app/background/price_alert_scheduler.dart';
+import 'package:app/background/push/alert_channels.dart';
+import 'package:app/models/alerts/alert_kind.dart';
+import 'package:app/models/alerts/alert_tap.dart';
+import 'package:app/models/alerts/quiet_hours_store.dart';
 import 'package:app/models/localized_number.dart';
 import 'package:app/presentation/best_hours/models/appliance_run.dart';
 import 'package:app/presentation/best_hours/models/run_log.dart';
@@ -18,8 +22,7 @@ final class WeeklyDigest {
   /// Its own id, clear of the day's alerts and of tomorrow's announcement.
   static const int id = 9102;
 
-  /// The evening hour it goes out at. Late enough that the week is over,
-  /// early enough that it is not a notification in the night.
+  /// The evening hour it goes out at, once the week is over.
   static const int fromHour = 20;
 
   final LocalNotificationDatasource _notifications;
@@ -35,11 +38,8 @@ final class WeeklyDigest {
     value: enabled,
   );
 
-  /// Whether [now] is a Sunday evening this has not already covered.
-  ///
-  /// The device's own weekday and clock, deliberately. This is about when
-  /// somebody is at home on a Sunday, not about which day the prices belong
-  /// to, and those are different questions.
+  /// Whether [now] is a Sunday evening this has not already covered, by the
+  /// device's own clock rather than the tariff day's.
   bool isDue(DateTime now) {
     if (!isOn) return false;
     if (now.weekday != DateTime.sunday || now.hour < fromHour) return false;
@@ -62,15 +62,19 @@ final class WeeklyDigest {
     if (week.isEmpty) return;
     if (!await _notifications.ensurePermitted()) return;
 
+    final at = now ?? DateTime.now();
     await _notifications.show(
       id: id,
       title: l10n.digestTitle,
       body: _body(week, today, l10n),
+      payload: const AlertTap(AlertKind.weekly).payload,
+      notificationDetails: AlertChannels.details(
+        AlertKind.weekly,
+        l10n,
+        quiet: _preferences.quietHours.covers(at),
+      ),
     );
-    await _preferences.write<String>(
-      _sentKey,
-      value: (now ?? DateTime.now()).asLocalDate,
-    );
+    await _preferences.write<String>(_sentKey, value: at.asLocalDate);
   }
 
   /// The sentence, with the streak on the end when there is one worth naming.

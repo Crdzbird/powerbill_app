@@ -1023,14 +1023,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => '明天的电价已发布';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return '明天最便宜：$from 至 $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => '明天最便宜的小时';
 
   @override
@@ -1114,6 +1106,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get windowSavingDetail => '与最贵的时段相比';
+
+  @override
+  String get quietHoursTitle => '免打扰时段';
+
+  @override
+  String get quietHoursHint => '提醒照常送达，但不响铃也不振动';
+
+  @override
+  String get quietHoursFrom => '开始';
+
+  @override
+  String get quietHoursUntil => '结束';
+
+  @override
+  String get notificationShow => '查看';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -2135,14 +2142,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   }
 
   @override
-  String get alertTomorrowTitle => '明天的电价已发布';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return '明天最便宜：$from 至 $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => '明天最便宜的小时';
 
   @override
@@ -2226,4 +2225,19 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get windowSavingDetail => '与最贵的时段相比';
+
+  @override
+  String get quietHoursTitle => '免打扰时段';
+
+  @override
+  String get quietHoursHint => '提醒照常送达，但不响铃也不振动';
+
+  @override
+  String get quietHoursFrom => '开始';
+
+  @override
+  String get quietHoursUntil => '结束';
+
+  @override
+  String get notificationShow => '查看';
 }

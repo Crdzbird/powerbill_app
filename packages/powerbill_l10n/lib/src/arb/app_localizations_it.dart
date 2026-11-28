@@ -1056,14 +1056,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'I prezzi di domani sono arrivati';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Domani il più economico: dalle $from alle $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'L\'ora più economica di domani';
 
   @override
@@ -1149,6 +1141,22 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'rispetto alla fascia più cara';
+
+  @override
+  String get quietHoursTitle => 'Ore di silenzio';
+
+  @override
+  String get quietHoursHint =>
+      'Gli avvisi arrivano comunque, senza suono né vibrazione';
+
+  @override
+  String get quietHoursFrom => 'Dalle';
+
+  @override
+  String get quietHoursUntil => 'Alle';
+
+  @override
+  String get notificationShow => 'Mostra';
 }
 
 /// The translations for Italian, as used in Italy (`it_IT`).
@@ -2203,14 +2211,6 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
   }
 
   @override
-  String get alertTomorrowTitle => 'I prezzi di domani sono arrivati';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Domani il più economico: dalle $from alle $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'L\'ora più economica di domani';
 
   @override
@@ -2296,4 +2296,20 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
 
   @override
   String get windowSavingDetail => 'rispetto alla fascia più cara';
+
+  @override
+  String get quietHoursTitle => 'Ore di silenzio';
+
+  @override
+  String get quietHoursHint =>
+      'Gli avvisi arrivano comunque, senza suono né vibrazione';
+
+  @override
+  String get quietHoursFrom => 'Dalle';
+
+  @override
+  String get quietHoursUntil => 'Alle';
+
+  @override
+  String get notificationShow => 'Mostra';
 }

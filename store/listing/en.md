@@ -34,7 +34,7 @@ WHAT IT WORKS OUT
 • Best hours: pick a load and PowerBill finds the cheapest window of the day long enough to run it, and what that saves against the priciest window of the same length. A washing machine, a dishwasher, a tumble dryer, a water heater and a car are built in, and you can add your own with its wattage and how long it runs.
 • Plan a charge: a car does not need its hours in a row, so this one does not ask for them. Give it the energy you need, the charger's power and a deadline, and it picks the cheapest hours before that deadline whether or not they touch.
 • Your tariff against PVPC: enter what you actually pay, flat or by 2.0TD band, and see it measured against the regulated price over the days PowerBill has.
-• Alerts, worked out on your phone from that day's own prices: the cheapest hour starting, the best block for a long load starting, a sharp rise coming, the price dropping below a figure you choose, tomorrow's cheapest hour once it publishes, and a Sunday summary of what you ran.
+• Alerts, even with the app closed: the cheapest hour starting, the best block for a long load starting, a sharp rise coming, the price dropping below a figure you choose, tomorrow's cheapest hour once it publishes, and a Sunday summary of what you ran. Quiet hours keep them silent at night.
 
 WHAT IT SHOWS
 

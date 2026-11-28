@@ -1049,14 +1049,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'Tomorrow\'s prices are in';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Cheapest tomorrow: $from to $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Tomorrow\'s cheapest hour';
 
   @override
@@ -1142,6 +1134,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'against the priciest slot';
+
+  @override
+  String get quietHoursTitle => 'Quiet hours';
+
+  @override
+  String get quietHoursHint =>
+      'Alerts still arrive, without sound or vibration';
+
+  @override
+  String get quietHoursFrom => 'From';
+
+  @override
+  String get quietHoursUntil => 'Until';
+
+  @override
+  String get notificationShow => 'Show';
 }
 
 /// The translations for English (`en_EN`).
@@ -2189,14 +2197,6 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
   }
 
   @override
-  String get alertTomorrowTitle => 'Tomorrow\'s prices are in';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Cheapest tomorrow: $from to $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Tomorrow\'s cheapest hour';
 
   @override
@@ -2282,6 +2282,22 @@ class AppLocalizationsEnEn extends AppLocalizationsEn {
 
   @override
   String get windowSavingDetail => 'against the priciest slot';
+
+  @override
+  String get quietHoursTitle => 'Quiet hours';
+
+  @override
+  String get quietHoursHint =>
+      'Alerts still arrive, without sound or vibration';
+
+  @override
+  String get quietHoursFrom => 'From';
+
+  @override
+  String get quietHoursUntil => 'Until';
+
+  @override
+  String get notificationShow => 'Show';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -3329,14 +3345,6 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   }
 
   @override
-  String get alertTomorrowTitle => 'Tomorrow\'s prices are in';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Cheapest tomorrow: $from to $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Tomorrow\'s cheapest hour';
 
   @override
@@ -3422,4 +3430,20 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get windowSavingDetail => 'against the priciest slot';
+
+  @override
+  String get quietHoursTitle => 'Quiet hours';
+
+  @override
+  String get quietHoursHint =>
+      'Alerts still arrive, without sound or vibration';
+
+  @override
+  String get quietHoursFrom => 'From';
+
+  @override
+  String get quietHoursUntil => 'Until';
+
+  @override
+  String get notificationShow => 'Show';
 }

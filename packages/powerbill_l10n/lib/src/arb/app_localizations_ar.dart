@@ -1048,14 +1048,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'أسعار الغد متاحة الآن';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'الأرخص غدًا: من $from إلى $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'أرخص ساعة غدًا';
 
   @override
@@ -1145,6 +1137,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'مقارنة بأغلى فترة';
+
+  @override
+  String get quietHoursTitle => 'ساعات الهدوء';
+
+  @override
+  String get quietHoursHint => 'تصل التنبيهات دون صوت أو اهتزاز';
+
+  @override
+  String get quietHoursFrom => 'من';
+
+  @override
+  String get quietHoursUntil => 'حتى';
+
+  @override
+  String get notificationShow => 'عرض';
 }
 
 /// The translations for Arabic, as used in Saudi Arabia (`ar_SA`).
@@ -2191,14 +2198,6 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
   }
 
   @override
-  String get alertTomorrowTitle => 'أسعار الغد متاحة الآن';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'الأرخص غدًا: من $from إلى $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'أرخص ساعة غدًا';
 
   @override
@@ -2288,4 +2287,19 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
 
   @override
   String get windowSavingDetail => 'مقارنة بأغلى فترة';
+
+  @override
+  String get quietHoursTitle => 'ساعات الهدوء';
+
+  @override
+  String get quietHoursHint => 'تصل التنبيهات دون صوت أو اهتزاز';
+
+  @override
+  String get quietHoursFrom => 'من';
+
+  @override
+  String get quietHoursUntil => 'حتى';
+
+  @override
+  String get notificationShow => 'عرض';
 }

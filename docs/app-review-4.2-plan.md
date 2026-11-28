@@ -304,3 +304,13 @@ and still holds the subscription read and write. Nothing calls those either,
 but they are push infrastructure, and Phase 3 wants a Live Activity, which is
 the same dependency. Deleting them is a decision about push, not the clean-up
 this was.
+
+**Later, push came back on Firebase Cloud Messaging, and OneSignal went.**
+The local alerts only fired when the app had been opened that day, so four of
+them (cheapest hour, cheapest window, price spike, tomorrow's cheapest hour)
+are now sent by the backend to topics named `alerts.<kind>.<series>.<lang>`
+and arrive with the app closed. The threshold alert and the weekly summary
+stayed local, because each depends on something only the device knows. The
+`onesignal_notify` package, `OnesignalCubit` and the `onesignalApiKey` define
+are gone; `fcm_notify` replaces the first. Settings gained quiet hours, which
+move alerts to a silent channel rather than dropping them.

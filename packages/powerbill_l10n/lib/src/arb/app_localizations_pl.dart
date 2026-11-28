@@ -1053,14 +1053,6 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'Ceny na jutro są już znane';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Najtaniej jutro: od $from do $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Najtańsza godzina jutro';
 
   @override
@@ -1148,6 +1140,22 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'w porównaniu z najdroższym okresem';
+
+  @override
+  String get quietHoursTitle => 'Godziny ciszy';
+
+  @override
+  String get quietHoursHint =>
+      'Alerty nadal przychodzą, bez dźwięku i wibracji';
+
+  @override
+  String get quietHoursFrom => 'Od';
+
+  @override
+  String get quietHoursUntil => 'Do';
+
+  @override
+  String get notificationShow => 'Pokaż';
 }
 
 /// The translations for Polish, as used in Poland (`pl_PL`).
@@ -2199,14 +2207,6 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
   }
 
   @override
-  String get alertTomorrowTitle => 'Ceny na jutro są już znane';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Najtaniej jutro: od $from do $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Najtańsza godzina jutro';
 
   @override
@@ -2294,4 +2294,20 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
 
   @override
   String get windowSavingDetail => 'w porównaniu z najdroższym okresem';
+
+  @override
+  String get quietHoursTitle => 'Godziny ciszy';
+
+  @override
+  String get quietHoursHint =>
+      'Alerty nadal przychodzą, bez dźwięku i wibracji';
+
+  @override
+  String get quietHoursFrom => 'Od';
+
+  @override
+  String get quietHoursUntil => 'Do';
+
+  @override
+  String get notificationShow => 'Pokaż';
 }

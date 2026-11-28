@@ -591,8 +591,6 @@
   "generationDaily": "За весь день. Погодинні дані не публікуються.",
   "sharePlan": "Поділитися планом",
   "sharePlanBody": "{appliance}: з {from} до {to}, близько {cost} EUR",
-  "alertTomorrowTitle": "Ціни на завтра з'явилися",
-  "alertTomorrowBody": "Завтра найдешевше: з {from} до {to}",
   "alertTomorrowSwitch": "Найдешевша година завтра",
   "alertTomorrowHint": "Увечері в день публікації",
   "digestTitle": "Ваш тиждень",
@@ -614,5 +612,10 @@
   "tomorrowCheapestAt": "Найдешевше: {period}",
   "windowCostLabel": "Коштуватиме приблизно",
   "windowSavingLabel": "Заощадите приблизно",
-  "windowSavingDetail": "порівняно з найдорожчим часом"
+  "windowSavingDetail": "порівняно з найдорожчим часом",
+  "quietHoursTitle": "Тихі години",
+  "quietHoursHint": "Сповіщення надходять без звуку й вібрації",
+  "quietHoursFrom": "З",
+  "quietHoursUntil": "До",
+  "notificationShow": "Показати"
 }

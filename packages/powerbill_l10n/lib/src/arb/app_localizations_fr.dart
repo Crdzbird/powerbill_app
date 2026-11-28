@@ -1052,14 +1052,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'Les prix de demain sont là';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Le moins cher demain : de $from à $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'L\'heure la moins chère demain';
 
   @override
@@ -1146,6 +1138,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'par rapport au créneau le plus cher';
+
+  @override
+  String get quietHoursTitle => 'Heures calmes';
+
+  @override
+  String get quietHoursHint =>
+      'Les alertes arrivent quand même, sans son ni vibration';
+
+  @override
+  String get quietHoursFrom => 'De';
+
+  @override
+  String get quietHoursUntil => 'Jusqu\'à';
+
+  @override
+  String get notificationShow => 'Afficher';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -2196,14 +2204,6 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   }
 
   @override
-  String get alertTomorrowTitle => 'Les prix de demain sont là';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Le moins cher demain : de $from à $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'L\'heure la moins chère demain';
 
   @override
@@ -2290,4 +2290,20 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get windowSavingDetail => 'par rapport au créneau le plus cher';
+
+  @override
+  String get quietHoursTitle => 'Heures calmes';
+
+  @override
+  String get quietHoursHint =>
+      'Les alertes arrivent quand même, sans son ni vibration';
+
+  @override
+  String get quietHoursFrom => 'De';
+
+  @override
+  String get quietHoursUntil => 'Jusqu\'à';
+
+  @override
+  String get notificationShow => 'Afficher';
 }

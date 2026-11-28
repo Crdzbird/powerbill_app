@@ -1052,14 +1052,6 @@ class AppLocalizationsGl extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'Xa están os prezos de mañá';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'O máis barato mañá: das $from ás $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'A hora máis barata de mañá';
 
   @override
@@ -1147,6 +1139,21 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'fronte á franxa máis cara';
+
+  @override
+  String get quietHoursTitle => 'Horas de silencio';
+
+  @override
+  String get quietHoursHint => 'Os avisos chegan igual, sen son nin vibración';
+
+  @override
+  String get quietHoursFrom => 'Desde';
+
+  @override
+  String get quietHoursUntil => 'Ata';
+
+  @override
+  String get notificationShow => 'Ver';
 }
 
 /// The translations for Galician, as used in Spain (`gl_ES`).
@@ -2197,14 +2204,6 @@ class AppLocalizationsGlEs extends AppLocalizationsGl {
   }
 
   @override
-  String get alertTomorrowTitle => 'Xa están os prezos de mañá';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'O máis barato mañá: das $from ás $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'A hora máis barata de mañá';
 
   @override
@@ -2292,4 +2291,19 @@ class AppLocalizationsGlEs extends AppLocalizationsGl {
 
   @override
   String get windowSavingDetail => 'fronte á franxa máis cara';
+
+  @override
+  String get quietHoursTitle => 'Horas de silencio';
+
+  @override
+  String get quietHoursHint => 'Os avisos chegan igual, sen son nin vibración';
+
+  @override
+  String get quietHoursFrom => 'Desde';
+
+  @override
+  String get quietHoursUntil => 'Ata';
+
+  @override
+  String get notificationShow => 'Ver';
 }

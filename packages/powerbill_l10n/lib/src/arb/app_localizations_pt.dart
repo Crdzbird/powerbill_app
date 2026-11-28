@@ -1051,14 +1051,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'Já há preços para amanhã';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Mais barato amanhã: das $from às $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'A hora mais barata de amanhã';
 
   @override
@@ -1146,6 +1138,22 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'face ao período mais caro';
+
+  @override
+  String get quietHoursTitle => 'Horas de silêncio';
+
+  @override
+  String get quietHoursHint =>
+      'Os alertas chegam na mesma, sem som nem vibração';
+
+  @override
+  String get quietHoursFrom => 'De';
+
+  @override
+  String get quietHoursUntil => 'Até';
+
+  @override
+  String get notificationShow => 'Ver';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -2195,14 +2203,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   }
 
   @override
-  String get alertTomorrowTitle => 'Já há preços para amanhã';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Mais barato amanhã: das $from às $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'A hora mais barata de amanhã';
 
   @override
@@ -2290,4 +2290,20 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get windowSavingDetail => 'face ao período mais caro';
+
+  @override
+  String get quietHoursTitle => 'Horas de silêncio';
+
+  @override
+  String get quietHoursHint =>
+      'Os alertas chegam na mesma, sem som nem vibração';
+
+  @override
+  String get quietHoursFrom => 'De';
+
+  @override
+  String get quietHoursUntil => 'Até';
+
+  @override
+  String get notificationShow => 'Ver';
 }

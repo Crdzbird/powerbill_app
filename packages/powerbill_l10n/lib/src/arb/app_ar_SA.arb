@@ -650,8 +650,6 @@
   "generationDaily": "لليوم كله. لا تُنشر بيانات بالساعة.",
   "sharePlan": "مشاركة الخطة",
   "sharePlanBody": "{appliance}: من {from} إلى {to}، حوالي {cost} يورو",
-  "alertTomorrowTitle": "أسعار الغد متاحة الآن",
-  "alertTomorrowBody": "الأرخص غدًا: من {from} إلى {to}",
   "alertTomorrowSwitch": "أرخص ساعة غدًا",
   "alertTomorrowHint": "مساء يوم نشر الأسعار",
   "digestTitle": "أسبوعك",
@@ -673,5 +671,10 @@
   "tomorrowCheapestAt": "الأرخص: {period}",
   "windowCostLabel": "التكلفة تقريبًا",
   "windowSavingLabel": "توفير تقريبًا",
-  "windowSavingDetail": "مقارنة بأغلى فترة"
+  "windowSavingDetail": "مقارنة بأغلى فترة",
+  "quietHoursTitle": "ساعات الهدوء",
+  "quietHoursHint": "تصل التنبيهات دون صوت أو اهتزاز",
+  "quietHoursFrom": "من",
+  "quietHoursUntil": "حتى",
+  "notificationShow": "عرض"
 }

@@ -1051,14 +1051,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'Цены на завтра появились';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Завтра дешевле всего: с $from до $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Самый дешёвый час завтра';
 
   @override
@@ -1146,6 +1138,21 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'по сравнению с самым дорогим временем';
+
+  @override
+  String get quietHoursTitle => 'Тихие часы';
+
+  @override
+  String get quietHoursHint => 'Уведомления приходят без звука и вибрации';
+
+  @override
+  String get quietHoursFrom => 'С';
+
+  @override
+  String get quietHoursUntil => 'До';
+
+  @override
+  String get notificationShow => 'Показать';
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -2195,14 +2202,6 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
   }
 
   @override
-  String get alertTomorrowTitle => 'Цены на завтра появились';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Завтра дешевле всего: с $from до $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Самый дешёвый час завтра';
 
   @override
@@ -2290,4 +2289,19 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get windowSavingDetail => 'по сравнению с самым дорогим временем';
+
+  @override
+  String get quietHoursTitle => 'Тихие часы';
+
+  @override
+  String get quietHoursHint => 'Уведомления приходят без звука и вибрации';
+
+  @override
+  String get quietHoursFrom => 'С';
+
+  @override
+  String get quietHoursUntil => 'До';
+
+  @override
+  String get notificationShow => 'Показать';
 }

@@ -9,9 +9,9 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 
 /// The two switches that are not about today.
 ///
-/// Under the four that are, because they arrive at different times: one when
-/// tomorrow's prices land, one on a Sunday evening, and neither at a moment
-/// worth acting on.
+/// Under the four that are, because they arrive at different times: one pushed
+/// the evening tomorrow's prices are published, one worked out on the phone on
+/// a Sunday evening.
 class OtherDayAlertTiles extends StatelessWidget {
   const OtherDayAlertTiles({super.key});
 

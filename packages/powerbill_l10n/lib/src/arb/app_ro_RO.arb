@@ -650,8 +650,6 @@
   "generationDaily": "Pentru toată ziua. Datele orare nu sunt publicate.",
   "sharePlan": "Distribuie planul",
   "sharePlanBody": "{appliance}: de la {from} la {to}, circa {cost} EUR",
-  "alertTomorrowTitle": "Prețurile de mâine au apărut",
-  "alertTomorrowBody": "Cel mai ieftin mâine: de la {from} la {to}",
   "alertTomorrowSwitch": "Cea mai ieftină oră de mâine",
   "alertTomorrowHint": "În seara în care sunt publicate",
   "digestTitle": "Săptămâna ta",
@@ -673,5 +671,10 @@
   "tomorrowCheapestAt": "Cel mai ieftin: {period}",
   "windowCostLabel": "Costă aproximativ",
   "windowSavingLabel": "Economisești aproximativ",
-  "windowSavingDetail": "față de intervalul cel mai scump"
+  "windowSavingDetail": "față de intervalul cel mai scump",
+  "quietHoursTitle": "Ore de liniște",
+  "quietHoursHint": "Alertele sosesc în continuare, fără sunet sau vibrație",
+  "quietHoursFrom": "De la",
+  "quietHoursUntil": "Până la",
+  "notificationShow": "Arată"
 }

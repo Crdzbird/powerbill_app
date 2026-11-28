@@ -92,7 +92,7 @@ void main() {
     final scheduler = PriceAlertScheduler(
       notifications: LocalNotification(MemoryPreferences(), plugin),
       preferences: MemoryPreferences(
-        initial: on ? {'alertCheapestHour': true} : null,
+        initial: on ? {'alertBelowThreshold': true} : null,
       ),
     );
     return MaterialApp(
@@ -132,10 +132,7 @@ void main() {
     await tester.pump();
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));
 
-    // The cheapest hour, an hour out. Nothing in Settings was touched: the
-    // day landing is what booked it, which is the difference between an alert
-    // that works once and one that works every day.
-    expect(scheduledIds(), [9001]);
+    expect(scheduledIds(), [9004]);
   });
 
   testWidgets('books a day that was already loaded when it was built', (
@@ -157,7 +154,7 @@ void main() {
     await tester.pump();
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));
 
-    expect(scheduledIds(), [9001]);
+    expect(scheduledIds(), [9004]);
   });
 
   testWidgets('does not go back to the OS when only the hour moved on', (

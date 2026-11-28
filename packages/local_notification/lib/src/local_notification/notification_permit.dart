@@ -7,9 +7,12 @@ part of 'local_notification_datasource.dart';
 /// dropped on the floor without an error: `zonedSchedule` returns normally and
 /// the notification simply never arrives.
 final class NotificationPermit {
-  NotificationPermit(this._plugin);
+  NotificationPermit(this._plugin, [this._onResponse]);
 
   final FlutterLocalNotificationsPlugin _plugin;
+
+  /// Handed every tap on a notification, including its action buttons.
+  final void Function(NotificationResponse)? _onResponse;
 
   /// Whether the set-up has run for this instance.
   ///
@@ -47,6 +50,7 @@ final class NotificationPermit {
         iOS: darwin,
         macOS: darwin,
       ),
+      onDidReceiveNotificationResponse: _onResponse,
     );
     _prepared = true;
   }

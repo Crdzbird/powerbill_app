@@ -1,7 +1,8 @@
 import 'package:app/background/price_alert_scheduler.dart';
 import 'package:app/background/price_alert_threshold.dart';
-import 'package:app/background/tomorrow_alert.dart';
+import 'package:app/background/tomorrow_switch.dart';
 import 'package:app/background/weekly_digest.dart';
+import 'package:app/models/extensions/price_alert_kind_extension.dart';
 import 'package:app/presentation/settings/cubit/alerts/price_alerts_state.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,8 +13,8 @@ import 'package:powerbill_repository/powerbill_repository.dart';
 /// Which price alerts are switched on, and at what price.
 ///
 /// Holds them together rather than one cubit each: they are one section of one
-/// screen, they share a scheduler, and changing any of them has the same
-/// consequence, which is that the day's bookings have to be redone.
+/// screen and share a scheduler. The broadcast switches only change state, and
+/// the topic sync follows it; the threshold switch also rebooks the day.
 final class PriceAlertsCubit extends Cubit<PriceAlertsState> {
   PriceAlertsCubit(this.scheduler, this.repository)
     : super(
@@ -23,30 +24,23 @@ final class PriceAlertsCubit extends Cubit<PriceAlertsState> {
               kind: scheduler.isOn(kind),
           },
           threshold: scheduler.threshold,
-          tomorrow: scheduler.tomorrow.isOn,
+          tomorrow: scheduler.tomorrowOn,
           weekly: scheduler.weekly.isOn,
         ),
       );
 
-  /// Reachable by the tomorrow half in `tomorrow_alerts.dart`. Private would
+  /// Reachable by the extension in `other_day_alerts.dart`. Private would
   /// mean a longer file or a second cubit over the same two objects.
   final PriceAlertScheduler scheduler;
 
   /// Where the day comes from when something changes.
   final PowerbillRepository repository;
 
-  /// Turns [kind] on or off and rebooks the day.
+  /// Turns [kind] on or off.
   ///
-  /// Rebooking immediately is the difference between a switch that means
-  /// something today and one that waits for the next fetch: someone who turns
-  /// on the cheapest-hour alert at nine in the morning should get it at two,
-  /// not tomorrow.
-  ///
-  /// The prices are read from the cache rather than from the dashboard's
-  /// cubit. That cubit belongs to the dashboard *route*, and Settings is
-  /// pushed over it, so reading it here threw `ProviderNotFoundException` on
-  /// every tap and the switch had never once booked anything. The cache holds
-  /// the same day and is reachable from any route.
+  /// A broadcast kind asks for permission when turned on and is otherwise left
+  /// to the topic sync. The threshold kind rebooks the day straight away, from
+  /// the cache rather than the dashboard's cubit, which Settings is not under.
   Future<void> change(
     PriceAlertKind kind, {
     required bool enabled,
@@ -55,6 +49,7 @@ final class PriceAlertsCubit extends Cubit<PriceAlertsState> {
     if (state.isOn(kind) == enabled) return;
     await scheduler.setOn(kind, enabled: enabled);
     emit(state.withSwitch(kind, enabled: enabled));
+    if (kind.alertKind.isBroadcast) return _permit(enabled: enabled);
     await scheduler.reschedule(prices: await _today(), l10n: l10n);
   }
 
@@ -73,26 +68,30 @@ final class PriceAlertsCubit extends Cubit<PriceAlertsState> {
     await scheduler.reschedule(prices: await _today(), l10n: l10n);
   }
 
-  /// Turns the tomorrow announcement on or off. Nothing is rebooked: it is
-  /// shown when the prices arrive rather than scheduled for a moment.
+  /// Turns tomorrow's cheapest hour on or off. A broadcast, like [change].
   Future<void> changeTomorrow({required bool enabled}) async {
     if (state.tomorrow == enabled) return;
-    await scheduler.tomorrow.setOn(enabled: enabled);
+    await scheduler.setTomorrowOn(enabled: enabled);
     emit(state.withTomorrow(enabled: enabled));
+    await _permit(enabled: enabled);
   }
 
-  /// Turns the Sunday summary on or off. Nothing is rebooked, for the same
-  /// reason: it is shown on the evening rather than scheduled for a moment.
+  /// Turns the Sunday summary on or off. Nothing is rebooked: it is shown on
+  /// the evening rather than scheduled for a moment.
   Future<void> changeWeekly({required bool enabled}) async {
     if (state.weekly == enabled) return;
     await scheduler.weekly.setOn(enabled: enabled);
     emit(state.withWeekly(enabled: enabled));
   }
 
-  /// The current tariff day, from the cache only.
-  ///
-  /// Never the network. An empty answer is safe now that the scheduler leaves
-  /// every booking alone when it is handed no prices.
+  /// Asks for permission when a switch is turned on, so a pushed alert is not
+  /// dropped by the OS. The answer changes nothing here.
+  Future<void> _permit({required bool enabled}) async {
+    if (enabled) await scheduler.notifications.ensurePermitted();
+  }
+
+  /// The current tariff day, from the cache only. An empty answer is safe:
+  /// the scheduler leaves every booking alone when handed no prices.
   Future<List<PowerbillEntity>> _today() async =>
       repository.getPowerbillByDate(await repository.currentTariffDay());
 }

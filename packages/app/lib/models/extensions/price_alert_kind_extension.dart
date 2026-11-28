@@ -1,3 +1,4 @@
+import 'package:app/models/alerts/alert_kind.dart';
 import 'package:local_powerbill/local_powerbill.dart';
 import 'package:local_preferences/local_preferences.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
@@ -46,6 +47,15 @@ extension PriceAlertText on PriceAlertKind {
     PriceAlertKind.cheapestWindow => PreferencesEnum.alertCheapestWindow,
     PriceAlertKind.priceSpike => PreferencesEnum.alertPriceSpike,
     PriceAlertKind.belowThreshold => PreferencesEnum.alertBelowThreshold,
+  };
+
+  /// The same alert by the name the server and the notification channels
+  /// use. Only the threshold one is still booked on the phone.
+  AlertKind get alertKind => switch (this) {
+    PriceAlertKind.cheapestHour => AlertKind.cheapestHour,
+    PriceAlertKind.cheapestWindow => AlertKind.cheapestWindow,
+    PriceAlertKind.priceSpike => AlertKind.priceSpike,
+    PriceAlertKind.belowThreshold => AlertKind.belowPrice,
   };
 
   /// Whether this alert watches for a number the person chose, and so needs

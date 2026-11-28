@@ -1052,14 +1052,6 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'De prijzen van morgen zijn er';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Goedkoopst morgen: $from tot $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Goedkoopste uur van morgen';
 
   @override
@@ -1147,6 +1139,22 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'ten opzichte van het duurste blok';
+
+  @override
+  String get quietHoursTitle => 'Stille uren';
+
+  @override
+  String get quietHoursHint =>
+      'Meldingen komen nog steeds binnen, zonder geluid of trilling';
+
+  @override
+  String get quietHoursFrom => 'Van';
+
+  @override
+  String get quietHoursUntil => 'Tot';
+
+  @override
+  String get notificationShow => 'Tonen';
 }
 
 /// The translations for Dutch Flemish, as used in Netherlands (`nl_NL`).
@@ -2197,14 +2205,6 @@ class AppLocalizationsNlNl extends AppLocalizationsNl {
   }
 
   @override
-  String get alertTomorrowTitle => 'De prijzen van morgen zijn er';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Goedkoopst morgen: $from tot $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Goedkoopste uur van morgen';
 
   @override
@@ -2292,4 +2292,20 @@ class AppLocalizationsNlNl extends AppLocalizationsNl {
 
   @override
   String get windowSavingDetail => 'ten opzichte van het duurste blok';
+
+  @override
+  String get quietHoursTitle => 'Stille uren';
+
+  @override
+  String get quietHoursHint =>
+      'Meldingen komen nog steeds binnen, zonder geluid of trilling';
+
+  @override
+  String get quietHoursFrom => 'Van';
+
+  @override
+  String get quietHoursUntil => 'Tot';
+
+  @override
+  String get notificationShow => 'Tonen';
 }

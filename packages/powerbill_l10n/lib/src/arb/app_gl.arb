@@ -650,8 +650,6 @@
   "generationDaily": "Para todo o día. Non se publican cifras por hora.",
   "sharePlan": "Compartir o plan",
   "sharePlanBody": "{appliance}: das {from} ás {to}, arredor de {cost} EUR",
-  "alertTomorrowTitle": "Xa están os prezos de mañá",
-  "alertTomorrowBody": "O máis barato mañá: das {from} ás {to}",
   "alertTomorrowSwitch": "A hora máis barata de mañá",
   "alertTomorrowHint": "Avísase pola tarde, cando se publica o día seguinte",
   "digestTitle": "A túa semana",
@@ -673,5 +671,10 @@
   "tomorrowCheapestAt": "O máis barato ás {period}",
   "windowCostLabel": "Custa arredor de",
   "windowSavingLabel": "Aforra arredor de",
-  "windowSavingDetail": "fronte á franxa máis cara"
+  "windowSavingDetail": "fronte á franxa máis cara",
+  "quietHoursTitle": "Horas de silencio",
+  "quietHoursHint": "Os avisos chegan igual, sen son nin vibración",
+  "quietHoursFrom": "Desde",
+  "quietHoursUntil": "Ata",
+  "notificationShow": "Ver"
 }

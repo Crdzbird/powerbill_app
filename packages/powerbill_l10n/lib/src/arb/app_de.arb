@@ -591,8 +591,6 @@
   "generationDaily": "Für den ganzen Tag. Stundenwerte werden nicht veröffentlicht.",
   "sharePlan": "Plan teilen",
   "sharePlanBody": "{appliance}: {from} bis {to}, etwa {cost} EUR",
-  "alertTomorrowTitle": "Die Preise für morgen sind da",
-  "alertTomorrowBody": "Morgen am günstigsten: {from} bis {to}",
   "alertTomorrowSwitch": "Die günstigste Stunde morgen",
   "alertTomorrowHint": "Am Abend der Veröffentlichung",
   "digestTitle": "Deine Woche",
@@ -614,5 +612,10 @@
   "tomorrowCheapestAt": "Am günstigsten: {period}",
   "windowCostLabel": "Kostet etwa",
   "windowSavingLabel": "Spart etwa",
-  "windowSavingDetail": "gegenüber dem teuersten Zeitraum"
+  "windowSavingDetail": "gegenüber dem teuersten Zeitraum",
+  "quietHoursTitle": "Ruhezeiten",
+  "quietHoursHint": "Hinweise kommen trotzdem an, ohne Ton und Vibration",
+  "quietHoursFrom": "Von",
+  "quietHoursUntil": "Bis",
+  "notificationShow": "Anzeigen"
 }

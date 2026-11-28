@@ -1055,14 +1055,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'Die Preise für morgen sind da';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Morgen am günstigsten: $from bis $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Die günstigste Stunde morgen';
 
   @override
@@ -1149,6 +1141,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'gegenüber dem teuersten Zeitraum';
+
+  @override
+  String get quietHoursTitle => 'Ruhezeiten';
+
+  @override
+  String get quietHoursHint =>
+      'Hinweise kommen trotzdem an, ohne Ton und Vibration';
+
+  @override
+  String get quietHoursFrom => 'Von';
+
+  @override
+  String get quietHoursUntil => 'Bis';
+
+  @override
+  String get notificationShow => 'Anzeigen';
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -2202,14 +2210,6 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
   }
 
   @override
-  String get alertTomorrowTitle => 'Die Preise für morgen sind da';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Morgen am günstigsten: $from bis $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Die günstigste Stunde morgen';
 
   @override
@@ -2296,4 +2296,20 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get windowSavingDetail => 'gegenüber dem teuersten Zeitraum';
+
+  @override
+  String get quietHoursTitle => 'Ruhezeiten';
+
+  @override
+  String get quietHoursHint =>
+      'Hinweise kommen trotzdem an, ohne Ton und Vibration';
+
+  @override
+  String get quietHoursFrom => 'Von';
+
+  @override
+  String get quietHoursUntil => 'Bis';
+
+  @override
+  String get notificationShow => 'Anzeigen';
 }

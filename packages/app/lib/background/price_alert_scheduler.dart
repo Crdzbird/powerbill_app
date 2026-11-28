@@ -1,18 +1,19 @@
 import 'package:app/background/price_alert_booking.dart';
 import 'package:app/background/price_alert_threshold.dart';
+import 'package:app/background/push/alert_channels.dart';
+import 'package:app/models/alerts/quiet_hours_store.dart';
 import 'package:app/models/extensions/price_alert_kind_extension.dart';
 import 'package:local_notification/local_notification.dart';
 import 'package:local_powerbill/local_powerbill.dart';
 import 'package:local_preferences/local_preferences.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 
-/// Books the day's price alerts with the system.
+/// Books the threshold alert with the system.
 ///
-/// The alerts are worked out on the device by [PriceAlertPlanner] and handed
-/// to the OS, rather than pushed. Two of the server's three topics never
-/// fired, and none of what they promise needs a server: the prices are in the
-/// cache. Locally they survive a phone that never sees a push, and one watches
-/// for a price this install chose, which no server could know. Call it
+/// The other three day alerts are pushed by the server to topics now, so they
+/// arrive with the app closed. The threshold one stays here, because it
+/// watches for a price only this install knows. Anything still booked for the
+/// other three by an older build is cancelled on the next run. Call it
 /// whenever a day lands. It is safe to call twice.
 final class PriceAlertScheduler {
   const PriceAlertScheduler({
@@ -57,7 +58,7 @@ final class PriceAlertScheduler {
     );
     final wanted = <int, PriceAlertBooking>{
       for (final alert in planned)
-        if (isOn(alert.kind))
+        if (isOn(alert.kind) && !alert.kind.alertKind.isBroadcast)
           alert.kind.notificationId: PriceAlertBooking.of(alert),
     };
 
@@ -87,6 +88,11 @@ final class PriceAlertScheduler {
         body: entry.value.kind.body(l10n),
         when: entry.value.at,
         payload: entry.value.payload,
+        notificationDetails: AlertChannels.details(
+          entry.value.kind.alertKind,
+          l10n,
+          quiet: preferences.quietHours.covers(entry.value.at.toLocal()),
+        ),
       );
     }
   }

@@ -1055,14 +1055,6 @@ class AppLocalizationsEu extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'Biharko prezioak hemen daude';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Bihar merkeena: ${from}etatik ${to}etara';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Biharko ordurik merkeena';
 
   @override
@@ -1149,6 +1141,22 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'franja garestienaren aldean';
+
+  @override
+  String get quietHoursTitle => 'Isiltasun orduak';
+
+  @override
+  String get quietHoursHint =>
+      'Abisuak iristen dira, soinurik eta bibraziorik gabe';
+
+  @override
+  String get quietHoursFrom => 'Noiztik';
+
+  @override
+  String get quietHoursUntil => 'Noiz arte';
+
+  @override
+  String get notificationShow => 'Erakutsi';
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -2202,14 +2210,6 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
   }
 
   @override
-  String get alertTomorrowTitle => 'Biharko prezioak hemen daude';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Bihar merkeena: ${from}etatik ${to}etara';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Biharko ordurik merkeena';
 
   @override
@@ -2296,4 +2296,20 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get windowSavingDetail => 'franja garestienaren aldean';
+
+  @override
+  String get quietHoursTitle => 'Isiltasun orduak';
+
+  @override
+  String get quietHoursHint =>
+      'Abisuak iristen dira, soinurik eta bibraziorik gabe';
+
+  @override
+  String get quietHoursFrom => 'Noiztik';
+
+  @override
+  String get quietHoursUntil => 'Noiz arte';
+
+  @override
+  String get notificationShow => 'Erakutsi';
 }

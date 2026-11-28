@@ -4,6 +4,7 @@ import 'package:local_preferences/local_preferences.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
+part 'alert_launch.dart';
 part 'local_notification.dart';
 part 'notification_permit.dart';
 

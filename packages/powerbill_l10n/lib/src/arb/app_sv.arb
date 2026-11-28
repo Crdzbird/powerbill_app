@@ -650,8 +650,6 @@
   "generationDaily": "För hela dagen. Timvärden publiceras inte.",
   "sharePlan": "Dela planen",
   "sharePlanBody": "{appliance}: {from} till {to}, cirka {cost} EUR",
-  "alertTomorrowTitle": "Morgondagens priser är här",
-  "alertTomorrowBody": "Billigast i morgon: {from} till {to}",
   "alertTomorrowSwitch": "Billigaste timmen i morgon",
   "alertTomorrowHint": "Kvällen då de publiceras",
   "digestTitle": "Din vecka",
@@ -673,5 +671,10 @@
   "tomorrowCheapestAt": "Billigast: {period}",
   "windowCostLabel": "Kostar ungefär",
   "windowSavingLabel": "Sparar ungefär",
-  "windowSavingDetail": "jämfört med den dyraste perioden"
+  "windowSavingDetail": "jämfört med den dyraste perioden",
+  "quietHoursTitle": "Tysta timmar",
+  "quietHoursHint": "Aviseringar kommer fortfarande, utan ljud eller vibration",
+  "quietHoursFrom": "Från",
+  "quietHoursUntil": "Till",
+  "notificationShow": "Visa"
 }

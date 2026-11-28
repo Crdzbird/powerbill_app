@@ -1964,18 +1964,6 @@ abstract class AppLocalizations {
   /// **'{appliance}: {from} to {to}, about {cost} EUR'**
   String sharePlanBody(String appliance, String from, String to, String cost);
 
-  /// Notification title when tomorrow's prices are published
-  ///
-  /// In en_EN, this message translates to:
-  /// **'Tomorrow\'s prices are in'**
-  String get alertTomorrowTitle;
-
-  /// Notification body naming tomorrow's cheapest hour
-  ///
-  /// In en_EN, this message translates to:
-  /// **'Cheapest tomorrow: {from} to {to}'**
-  String alertTomorrowBody(String from, String to);
-
   /// Label of the switch turning the tomorrow announcement on
   ///
   /// In en_EN, this message translates to:
@@ -2107,6 +2095,36 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'against the priciest slot'**
   String get windowSavingDetail;
+
+  /// Label of the quiet hours switch, and the name of the silent notification channel
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Quiet hours'**
+  String get quietHoursTitle;
+
+  /// Explains that alerts during quiet hours are delivered silently, not dropped
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Alerts still arrive, without sound or vibration'**
+  String get quietHoursHint;
+
+  /// Label of the row choosing when quiet hours start
+  ///
+  /// In en_EN, this message translates to:
+  /// **'From'**
+  String get quietHoursFrom;
+
+  /// Label of the row choosing when quiet hours end
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Until'**
+  String get quietHoursUntil;
+
+  /// Action button on an alert notification that opens the screen it is about
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Show'**
+  String get notificationShow;
 }
 
 class _AppLocalizationsDelegate

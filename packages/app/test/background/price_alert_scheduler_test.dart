@@ -149,19 +149,82 @@ void main() {
     verifyNever(() => plugin.cancel(id: any(named: 'id')));
   });
 
-  test('books the kinds that are on and no others', () async {
-    final it = schedulerWith({'alertCheapestHour': true});
+  test('books only the threshold kind, since the rest are pushed', () async {
+    final it = schedulerWith({
+      'alertCheapestHour': true,
+      'alertCheapestWindow': true,
+      'alertPriceSpike': true,
+      'alertBelowThreshold': true,
+    });
     await it.reschedule(
       prices: day(['0.30', '0.02', '0.40', '0.10', '0.10', '0.40']),
       l10n: l10n,
       now: before,
     );
 
-    expect(scheduledIds(), [9001]);
+    expect(scheduledIds(), [9004]);
+  });
+
+  test('cancels what an older build booked for a pushed kind', () async {
+    booked.add(
+      const PendingNotificationRequest(
+        9001,
+        'a',
+        'b',
+        'cheapestHour|2026-08-01T23:00:00.000Z|2026-08-02',
+      ),
+    );
+    final it = schedulerWith({'alertCheapestHour': true});
+
+    await it.reschedule(
+      prices: day(['0.30', '0.05', '0.30']),
+      l10n: l10n,
+      now: before,
+    );
+
+    verify(() => plugin.cancel(id: 9001)).called(1);
+    expectNothingScheduled();
+  });
+
+  test('posts on its own channel, or the quiet one in quiet hours', () async {
+    final local = DateTime.utc(2026, 8, 1, 23).toLocal();
+    final start = local.hour * 60 + local.minute;
+    for (final (quiet, channel) in [
+      (false, 'alerts_below_price'),
+      (true, 'alerts_quiet'),
+    ]) {
+      booked.clear();
+      clearInteractions(plugin);
+      await schedulerWith({
+        'alertBelowThreshold': true,
+        'quiet_hours_enabled': quiet,
+        'quiet_hours_start': start,
+        'quiet_hours_end': (start + 60) % (24 * 60),
+      }).reschedule(
+        prices: day(['0.30', '0.05', '0.30']),
+        l10n: l10n,
+        now: before,
+      );
+      final details =
+          verify(
+                () => plugin.zonedSchedule(
+                  id: any(named: 'id'),
+                  title: any(named: 'title'),
+                  body: any(named: 'body'),
+                  scheduledDate: any(named: 'scheduledDate'),
+                  notificationDetails: captureAny(named: 'notificationDetails'),
+                  payload: any(named: 'payload'),
+                  androidScheduleMode: any(named: 'androidScheduleMode'),
+                ),
+              ).captured.single
+              as NotificationDetails;
+      expect(details.android?.channelId, channel);
+      expect(details.iOS?.categoryIdentifier, 'alerts_below_price');
+    }
   });
 
   test('writes the kind, the instant and the day it planned from', () async {
-    final it = schedulerWith({'alertCheapestHour': true});
+    final it = schedulerWith({'alertBelowThreshold': true});
     await it.reschedule(
       prices: day(['0.30', '0.05', '0.30']),
       l10n: l10n,
@@ -170,14 +233,13 @@ void main() {
 
     final payload = scheduled(#payload).single as String?;
     final parsed = PriceAlertBooking.parse(payload);
-    expect(parsed?.kind, PriceAlertKind.cheapestHour);
-    // The second hour of the day, which is the cheapest one.
+    expect(parsed?.kind, PriceAlertKind.belowThreshold);
     expect(parsed?.at, DateTime.utc(2026, 8, 1, 23));
     expect(parsed?.localDate, '2026-08-02');
   });
 
   test('leaves a booking that has not moved where it is', () async {
-    final it = schedulerWith({'alertCheapestHour': true});
+    final it = schedulerWith({'alertBelowThreshold': true});
     final prices = day(['0.30', '0.05', '0.30']);
 
     await it.reschedule(prices: prices, l10n: l10n, now: before);
@@ -186,12 +248,12 @@ void main() {
     // The day is re-fetched on every resume and every pull to refresh.
     // Cancelling and rebooking an identical notification each time is churn
     // that can only lose one.
-    expect(scheduledIds(), [9001]);
+    expect(scheduledIds(), [9004]);
     verifyNever(() => plugin.cancel(id: any(named: 'id')));
   });
 
   test('cancels and rebooks the one that moved', () async {
-    final it = schedulerWith({'alertCheapestHour': true});
+    final it = schedulerWith({'alertBelowThreshold': true});
 
     await it.reschedule(
       prices: day(['0.30', '0.05', '0.30']),
@@ -204,12 +266,12 @@ void main() {
       now: before,
     );
 
-    expect(scheduledIds(), [9001, 9001]);
-    verify(() => plugin.cancel(id: 9001)).called(1);
+    expect(scheduledIds(), [9004, 9004]);
+    verify(() => plugin.cancel(id: 9004)).called(1);
   });
 
   test('an empty day changes nothing', () async {
-    final it = schedulerWith({'alertCheapestHour': true});
+    final it = schedulerWith({'alertBelowThreshold': true});
     await it.reschedule(
       prices: day(['0.30', '0.05', '0.30']),
       l10n: l10n,
@@ -224,19 +286,21 @@ void main() {
 
     expectNothingScheduled();
     verifyNever(() => plugin.cancel(id: any(named: 'id')));
-    expect(booked.map((it) => it.id), [9001]);
+    expect(booked.map((it) => it.id), [9004]);
   });
 
   test('switching a kind off cancels what it had booked', () async {
-    final preferences = MemoryPreferences(initial: {'alertCheapestHour': true});
+    final preferences = MemoryPreferences(
+      initial: {'alertBelowThreshold': true},
+    );
     final it = scheduler(preferences: preferences);
     final prices = day(['0.30', '0.05', '0.30']);
 
     await it.reschedule(prices: prices, l10n: l10n, now: before);
-    await it.setOn(PriceAlertKind.cheapestHour, enabled: false);
+    await it.setOn(PriceAlertKind.belowThreshold, enabled: false);
     await it.reschedule(prices: prices, l10n: l10n, now: before);
 
-    verify(() => plugin.cancel(id: 9001)).called(1);
+    verify(() => plugin.cancel(id: 9004)).called(1);
     expect(booked, isEmpty);
   });
 
@@ -244,8 +308,8 @@ void main() {
     // No payload, so nothing says when it fires. An earlier build wrote these,
     // and trusting one would mean keeping a notification that may be for
     // yesterday's cheapest hour.
-    booked.add(const PendingNotificationRequest(9001, 'a', 'b', null));
-    final it = schedulerWith({'alertCheapestHour': true});
+    booked.add(const PendingNotificationRequest(9004, 'a', 'b', null));
+    final it = schedulerWith({'alertBelowThreshold': true});
 
     await it.reschedule(
       prices: day(['0.30', '0.05', '0.30']),
@@ -253,13 +317,13 @@ void main() {
       now: before,
     );
 
-    verify(() => plugin.cancel(id: 9001)).called(1);
-    expect(scheduledIds(), [9001]);
+    verify(() => plugin.cancel(id: 9004)).called(1);
+    expect(scheduledIds(), [9004]);
   });
 
   test('leaves notifications that are not price alerts alone', () async {
     booked.add(const PendingNotificationRequest(42, 'a', 'b', null));
-    final it = schedulerWith({'alertCheapestHour': true});
+    final it = schedulerWith({'alertBelowThreshold': true});
 
     await it.reschedule(
       prices: day(['0.30', '0.05', '0.30']),
@@ -268,7 +332,7 @@ void main() {
     );
 
     verifyNever(() => plugin.cancel(id: 42));
-    expect(booked.map((it) => it.id), containsAll([42, 9001]));
+    expect(booked.map((it) => it.id), containsAll([42, 9004]));
   });
 
   test('books nothing the OS has refused to deliver', () async {
@@ -279,7 +343,7 @@ void main() {
         AndroidFlutterLocalNotificationsPlugin
       >,
     ).thenReturn(android);
-    final it = schedulerWith({'alertCheapestHour': true});
+    final it = schedulerWith({'alertBelowThreshold': true});
 
     await it.reschedule(
       prices: day(['0.30', '0.05', '0.30']),
@@ -296,7 +360,7 @@ void main() {
   test(
     'asks before booking, and only when there is something to book',
     () async {
-      final it = schedulerWith({'alertCheapestHour': true});
+      final it = schedulerWith({'alertBelowThreshold': true});
 
       // Nothing to book, so nothing to ask about. Prompting on a day whose
       // alerts are all past would be an interruption with nothing behind it.
@@ -319,7 +383,7 @@ void main() {
   );
 
   test('books nothing for a day that is already over', () async {
-    final it = schedulerWith({'alertCheapestHour': true});
+    final it = schedulerWith({'alertBelowThreshold': true});
     await it.reschedule(
       prices: day(['0.30', '0.05']),
       l10n: l10n,
@@ -330,7 +394,7 @@ void main() {
   });
 
   test('cancels yesterday when today has nothing to book', () async {
-    final it = schedulerWith({'alertCheapestHour': true});
+    final it = schedulerWith({'alertBelowThreshold': true});
     await it.reschedule(prices: day(['0.30', '0.05']), l10n: l10n, now: before);
     clearInteractions(plugin);
 
@@ -342,7 +406,7 @@ void main() {
       now: DateTime.utc(2026, 8, 3),
     );
 
-    verify(() => plugin.cancel(id: 9001)).called(1);
+    verify(() => plugin.cancel(id: 9004)).called(1);
     expectNothingScheduled();
   });
 
@@ -390,7 +454,7 @@ void main() {
       expectNothingScheduled();
     });
 
-    test('switched off, the day is planned without it', () async {
+    test('switched off, a pushed kind books nothing either', () async {
       final it = schedulerWith({'alertCheapestHour': true});
       await it.reschedule(
         prices: day(['0.30', '0.01', '0.30']),
@@ -400,7 +464,7 @@ void main() {
 
       // 0.01 is under any threshold, so this proves the switch decides rather
       // than the price.
-      expect(scheduledIds(), [9001]);
+      expectNothingScheduled();
     });
 
     test('moving the figure rebooks rather than stacks', () async {

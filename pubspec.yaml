@@ -10,7 +10,7 @@ workspace:
   - packages/dart_envs
   - packages/extensive_extensions
   - packages/permission_request
-  - packages/onesignal_notify
+  - packages/fcm_notify
   - packages/local_powerbill
   - packages/remote_powerbill
   - packages/powerbill_repository

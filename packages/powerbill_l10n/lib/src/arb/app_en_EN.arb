@@ -950,22 +950,6 @@
       }
     }
   },
-  "alertTomorrowTitle": "Tomorrow's prices are in",
-  "@alertTomorrowTitle": {
-    "description": "Notification title when tomorrow's prices are published"
-  },
-  "alertTomorrowBody": "Cheapest tomorrow: {from} to {to}",
-  "@alertTomorrowBody": {
-    "description": "Notification body naming tomorrow's cheapest hour",
-    "placeholders": {
-      "from": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
-      }
-    }
-  },
   "alertTomorrowSwitch": "Tomorrow's cheapest hour",
   "@alertTomorrowSwitch": {
     "description": "Label of the switch turning the tomorrow announcement on"
@@ -1096,5 +1080,25 @@
   "windowSavingDetail": "against the priciest slot",
   "@windowSavingDetail": {
     "description": "What the saving is measured against"
+  },
+  "quietHoursTitle": "Quiet hours",
+  "@quietHoursTitle": {
+    "description": "Label of the quiet hours switch, and the name of the silent notification channel"
+  },
+  "quietHoursHint": "Alerts still arrive, without sound or vibration",
+  "@quietHoursHint": {
+    "description": "Explains that alerts during quiet hours are delivered silently, not dropped"
+  },
+  "quietHoursFrom": "From",
+  "@quietHoursFrom": {
+    "description": "Label of the row choosing when quiet hours start"
+  },
+  "quietHoursUntil": "Until",
+  "@quietHoursUntil": {
+    "description": "Label of the row choosing when quiet hours end"
+  },
+  "notificationShow": "Show",
+  "@notificationShow": {
+    "description": "Action button on an alert notification that opens the screen it is about"
   }
 }

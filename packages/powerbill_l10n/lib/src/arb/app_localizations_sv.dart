@@ -1050,14 +1050,6 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get alertTomorrowTitle => 'Morgondagens priser är här';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Billigast i morgon: $from till $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Billigaste timmen i morgon';
 
   @override
@@ -1143,6 +1135,22 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get windowSavingDetail => 'jämfört med den dyraste perioden';
+
+  @override
+  String get quietHoursTitle => 'Tysta timmar';
+
+  @override
+  String get quietHoursHint =>
+      'Aviseringar kommer fortfarande, utan ljud eller vibration';
+
+  @override
+  String get quietHoursFrom => 'Från';
+
+  @override
+  String get quietHoursUntil => 'Till';
+
+  @override
+  String get notificationShow => 'Visa';
 }
 
 /// The translations for Swedish, as used in Sweden (`sv_SE`).
@@ -2191,14 +2199,6 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
   }
 
   @override
-  String get alertTomorrowTitle => 'Morgondagens priser är här';
-
-  @override
-  String alertTomorrowBody(String from, String to) {
-    return 'Billigast i morgon: $from till $to';
-  }
-
-  @override
   String get alertTomorrowSwitch => 'Billigaste timmen i morgon';
 
   @override
@@ -2284,4 +2284,20 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String get windowSavingDetail => 'jämfört med den dyraste perioden';
+
+  @override
+  String get quietHoursTitle => 'Tysta timmar';
+
+  @override
+  String get quietHoursHint =>
+      'Aviseringar kommer fortfarande, utan ljud eller vibration';
+
+  @override
+  String get quietHoursFrom => 'Från';
+
+  @override
+  String get quietHoursUntil => 'Till';
+
+  @override
+  String get notificationShow => 'Visa';
 }

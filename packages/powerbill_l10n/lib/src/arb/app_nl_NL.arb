@@ -650,8 +650,6 @@
   "generationDaily": "Voor de hele dag. Uurcijfers worden niet gepubliceerd.",
   "sharePlan": "Plan delen",
   "sharePlanBody": "{appliance}: {from} tot {to}, ongeveer {cost} EUR",
-  "alertTomorrowTitle": "De prijzen van morgen zijn er",
-  "alertTomorrowBody": "Goedkoopst morgen: {from} tot {to}",
   "alertTomorrowSwitch": "Goedkoopste uur van morgen",
   "alertTomorrowHint": "Gemeld op de avond dat de volgende dag wordt gepubliceerd",
   "digestTitle": "Jouw week",
@@ -673,5 +671,10 @@
   "tomorrowCheapestAt": "Goedkoopst om {period}",
   "windowCostLabel": "Kost ongeveer",
   "windowSavingLabel": "Bespaart ongeveer",
-  "windowSavingDetail": "ten opzichte van het duurste blok"
+  "windowSavingDetail": "ten opzichte van het duurste blok",
+  "quietHoursTitle": "Stille uren",
+  "quietHoursHint": "Meldingen komen nog steeds binnen, zonder geluid of trilling",
+  "quietHoursFrom": "Van",
+  "quietHoursUntil": "Tot",
+  "notificationShow": "Tonen"
 }

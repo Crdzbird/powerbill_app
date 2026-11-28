@@ -650,8 +650,6 @@
   "generationDaily": "Pour la journée entière. Les valeurs horaires ne sont pas publiées.",
   "sharePlan": "Partager le plan",
   "sharePlanBody": "{appliance} : de {from} à {to}, environ {cost} EUR",
-  "alertTomorrowTitle": "Les prix de demain sont là",
-  "alertTomorrowBody": "Le moins cher demain : de {from} à {to}",
   "alertTomorrowSwitch": "L'heure la moins chère demain",
   "alertTomorrowHint": "Le soir de la publication",
   "digestTitle": "Votre semaine",
@@ -673,5 +671,10 @@
   "tomorrowCheapestAt": "Le moins cher : {period}",
   "windowCostLabel": "Coûte environ",
   "windowSavingLabel": "Économise environ",
-  "windowSavingDetail": "par rapport au créneau le plus cher"
+  "windowSavingDetail": "par rapport au créneau le plus cher",
+  "quietHoursTitle": "Heures calmes",
+  "quietHoursHint": "Les alertes arrivent quand même, sans son ni vibration",
+  "quietHoursFrom": "De",
+  "quietHoursUntil": "Jusqu'à",
+  "notificationShow": "Afficher"
 }

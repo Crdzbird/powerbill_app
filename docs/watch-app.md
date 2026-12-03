@@ -94,6 +94,44 @@ Build and install the development watch app:
     cd packages/app/android && ./gradlew :wear:assembleDevelopmentDebug
     adb -s <watch serial> install -r ../build/wear/outputs/apk/development/debug/wear-development-debug.apk
 
-Not done yet: `tool/release.sh` builds only the phone bundle. Shipping on Play
-means building `:wear:bundleProductionRelease` and uploading it to the Wear OS
-form factor of the same listing.
+### Releasing on Play
+
+`make release-android` (and `make release`) builds the watch bundle right
+after the phone bundle, with `./gradlew :wear:bundleProductionRelease`, and
+prints both paths:
+
+    aab   packages/app/build/app/outputs/bundle/productionRelease/app-production-release.aab
+    wear  packages/app/build/wear/outputs/bundle/productionRelease/wear-production-release.aab
+
+The order matters. The Flutter build writes the release's version into
+`packages/app/android/local.properties`, and the wear module reads it from
+there, so the watch bundle is only right once the phone bundle exists. Both
+sign with the same release config, the `ANDROID_KEYSTORE_*` variables or
+`key.properties`.
+
+Before it finishes, `tool/check_bundles.sh` compares the two bundles and
+fails the release when they would not ship together: a different application
+id or signing certificate (the watch would install and never hear from the
+phone), a different version name, a watch version code that is not the
+phone's plus the offset, or a watch bundle that does not declare
+`android.hardware.type.watch`. It needs only the Android SDK and a JDK.
+
+The watch app's version code is never the phone's. Play takes each version
+code once per listing, across every form factor, so release 1.2.0 (14) is
+phone 14 and watch 1000014. The offset is `powerbill.wearVersionCodeOffset` in
+`packages/app/android/gradle.properties`, and it may only ever go up.
+
+Both bundles go to the one PowerBill listing; there is no second app in Play
+Console. The watch bundle goes to the Wear OS form factor:
+
+1. Once only: add Wear OS under Test and release, Advanced settings, Form
+   factors. Play then wants Wear OS screenshots on the store listing and
+   reviews the watch app against the Wear OS quality guidelines before it is
+   offered on watches.
+2. Each release: upload the phone bundle to the phone release as always. Then
+   switch the track to Wear OS only, create a release on the same track
+   (internal, closed or production) and upload the wear bundle there.
+
+The two releases are reviewed and rolled out separately. A watch release can
+wait for its phone release, but should not go out ahead of it: the watch
+shows only what the phone sends.

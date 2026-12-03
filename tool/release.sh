@@ -17,10 +17,14 @@
 #        tool/release.sh 1.0.0+1            both
 #        tool/release.sh 1.0.0+1 ios        the ipa alone
 #
-# There is no watch platform to ask for. The watch app is a companion, not a
-# separate submission, so it has no artefact of its own and ships inside the
-# ipa. It is left out while it is being built; when the project is set to
-# embed it, `ios` refuses to finish if the ipa does not actually contain it.
+# There is no watch platform to ask for, because each watch app travels with
+# its phone app. The Apple Watch app is a companion, not a separate submission,
+# so it has no artefact of its own and ships inside the ipa. It is left out
+# while it is being built; when the project is set to embed it, `ios` refuses
+# to finish if the ipa does not actually contain it. The Wear OS app does have
+# a bundle of its own, uploaded to the Wear OS form factor of the same Play
+# listing, and `android` builds it right after the phone bundle and refuses to
+# finish unless the two pair (see tool/check_bundles.sh).
 set -euo pipefail
 
 VERSION="${1:?usage: tool/release.sh <version> [ios|android|all], e.g. 1.0.0+1}"
@@ -55,6 +59,9 @@ CRASHLYTICS_ANDROID_APP=1:992422193970:android:22c35640a0e4105bc9c52b
 CRASHLYTICS_IOS_APP=1:992422193970:ios:c1099390c911649bc9c52b
 PENDING_UPLOADS=()
 
+PHONE_AAB="$ROOT/packages/app/build/app/outputs/bundle/productionRelease/app-production-release.aab"
+WEAR_AAB="$ROOT/packages/app/build/wear/outputs/bundle/productionRelease/wear-production-release.aab"
+
 upload_symbols() {
   local command=(firebase crashlytics:symbols:upload --app="$1" "$2")
   echo "==> Crashlytics symbols from $2"
@@ -77,6 +84,23 @@ if [[ "$PLATFORM" != ios ]]; then
     --obfuscate --split-debug-info="$SYMBOLS/android" \
     "${VERSION_ARGS[@]}" "${DEFINES[@]}"
   upload_symbols "$CRASHLYTICS_ANDROID_APP" "$SYMBOLS/android"
+
+  # After the phone bundle, never before: the Flutter build is what writes this
+  # release's flutter.versionName and flutter.versionCode into local.properties,
+  # and the wear module takes its version from there. Flutter's own unqualified
+  # bundleProductionRelease already builds :wear as a side effect, but that is
+  # Flutter's business and could change, so it is asked for by name. The old
+  # bundle goes first, so a Gradle run that finishes without writing one
+  # cannot pass off the last release's watch app as this one's.
+  echo "==> Wear OS app bundle"
+  rm -f "$WEAR_AAB"
+  (cd android && ./gradlew --console=plain :wear:bundleProductionRelease)
+  if [[ ! -f "$WEAR_AAB" ]]; then
+    echo "no wear bundle was produced at $WEAR_AAB" >&2
+    exit 1
+  fi
+  echo "==> phone and wear bundles"
+  "$ROOT/tool/check_bundles.sh" "$PHONE_AAB" "$WEAR_AAB"
 fi
 
 if [[ "$PLATFORM" != android ]]; then
@@ -119,8 +143,10 @@ fi
 
 echo
 echo "artefacts"
-[[ "$PLATFORM" != ios ]] &&
-  echo "  aab  packages/app/build/app/outputs/bundle/productionRelease/"
+if [[ "$PLATFORM" != ios ]]; then
+  echo "  aab   ${PHONE_AAB#"$ROOT"/}   for Play, phone"
+  echo "  wear  ${WEAR_AAB#"$ROOT"/}   for Play, Wear OS form factor"
+fi
 [[ "$PLATFORM" != android ]] &&
   echo "  ipa  packages/app/build/ios/ipa/"
 # Written per platform, so a one-platform build leaves the other's symbols from

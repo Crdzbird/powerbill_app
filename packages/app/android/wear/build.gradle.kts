@@ -18,6 +18,9 @@ val keystoreProperties = Properties().apply {
         ?.let { FileInputStream(it) }?.use { load(it) }
 }
 
+val wearVersionCodeOffset =
+    providers.gradleProperty("powerbill.wearVersionCodeOffset").get().toInt()
+
 android {
     namespace = "ni.devotion.powerbill.wear"
     compileSdk = 37
@@ -26,7 +29,8 @@ android {
         applicationId = "ni.devotion.powerbill"
         minSdk = 30
         targetSdk = 36
-        versionCode = (localProperties.getProperty("flutter.versionCode") ?: "1").toInt()
+        versionCode = wearVersionCodeOffset +
+            (localProperties.getProperty("flutter.versionCode") ?: "1").toInt()
         versionName = localProperties.getProperty("flutter.versionName") ?: "1.0.0"
     }
 

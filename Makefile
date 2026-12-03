@@ -104,19 +104,21 @@ version: ## Show the version that will be built
 	@echo "makefile  $(VERSION)"
 	@echo "pubspec   $$(awk '/^version:/{print $$2}' $(APP)/pubspec.yaml)"
 
-release: ## Build the app bundle and the IPA at $(VERSION)
+release: ## Build the phone and Wear OS app bundles and the IPA at $(VERSION)
 	tool/release.sh $(VERSION)
 
 release-ios: ## Build only the IPA at $(VERSION)
 	tool/release.sh $(VERSION) ios
 
-release-android: ## Build only the app bundle at $(VERSION)
+release-android: ## Build only the phone and Wear OS app bundles at $(VERSION)
 	tool/release.sh $(VERSION) android
 
 # There is deliberately no `release-watch`.
 #
 # A companion watch app is not a separate submission and has no ipa. It is
-# embedded in the iOS one at Payload/Runner.app/Watch.
+# embedded in the iOS one at Payload/Runner.app/Watch. The Wear OS app is a
+# bundle of its own, but it is never released without its phone app, so
+# `release-android` builds both and checks that they pair.
 #
 # It is not embedded by default, because it is still being built and an
 # unfinished app has no business in every ipa. `watch-embed` turns it on, and

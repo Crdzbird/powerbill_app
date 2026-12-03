@@ -2263,7 +2263,7 @@ class $$PriceSourcesTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$PriceSourcesTable, PriceSourceEntity>(table),
                   $$PriceSourcesTableReferences(db, table, e),
                 ),
               )
@@ -2280,10 +2280,11 @@ class $$PriceSourcesTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (powerbillsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           PriceSourceEntity,
                           $PriceSourcesTable,
-                          PowerbillEntity
+                          PowerbillEntity,
+                          $PowerbillsTable
                         >(
                           currentTable: table,
                           referencedTable: $$PriceSourcesTableReferences
@@ -2294,17 +2295,16 @@ class $$PriceSourcesTableTableManager
                                 table,
                                 p0,
                               ).powerbillsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.sourceCode == item.code,
-                              ),
+                          currentColumn: 'code',
+                          referencedColumn: 'source_code',
                           typedResults: items,
                         ),
                       if (dailyPriceStatsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           PriceSourceEntity,
                           $PriceSourcesTable,
-                          PriceStatsEntity
+                          PriceStatsEntity,
+                          $DailyPriceStatsTable
                         >(
                           currentTable: table,
                           referencedTable: $$PriceSourcesTableReferences
@@ -2315,10 +2315,8 @@ class $$PriceSourcesTableTableManager
                                 table,
                                 p0,
                               ).dailyPriceStatsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.sourceCode == item.code,
-                              ),
+                          currentColumn: 'code',
+                          referencedColumn: 'source_code',
                           typedResults: items,
                         ),
                     ];
@@ -2798,7 +2796,7 @@ class $$PowerbillsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$PowerbillsTable, PowerbillEntity>(table),
                   $$PowerbillsTableReferences(db, table, e),
                 ),
               )
@@ -3171,7 +3169,7 @@ class $$DailyPriceStatsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$DailyPriceStatsTable, PriceStatsEntity>(table),
                   $$DailyPriceStatsTableReferences(db, table, e),
                 ),
               )

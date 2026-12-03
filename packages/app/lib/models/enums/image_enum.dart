@@ -1,6 +1,6 @@
 enum ImageEnum {
-  powerbill('assets/icons/powerbill.png'),
-  roundedPowerbill('assets/icons/rounded_powerbill.png');
+  powerbill('assets/images/powerbill.webp'),
+  roundedPowerbill('assets/images/rounded_powerbill.webp');
 
   const ImageEnum(this.path);
 

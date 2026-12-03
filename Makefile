@@ -10,7 +10,7 @@
 #   * both Makefiles still passed `baseUrl`, which nothing has read since the
 #     service hosts moved to `POWERBILL_PRODUCTION_URL`, so a build made from
 #     either had no backend at all;
-#   * neither ever gained `supportEmail`, `appStoreId`, or — in this file — a
+#   * neither ever gained `supportEmail`, `appStoreId`, or, in this file, a
 #     single Firebase define, so what they built now stops at launch saying
 #     Firebase is not configured;
 #   * both passed `iosAdUnitId` and `androidAdUnitId`, read nowhere;
@@ -26,7 +26,7 @@
 #
 # The version *is* back as a constant, below, because editing it here is the
 # point of having a Makefile. What made the old pair drift was not that the
-# number lived in a file — it was that it lived in three files with nothing to
+# number lived in a file; it was that it lived in three files with nothing to
 # show they disagreed. There is one now, and `make version` prints it beside
 # the pubspec's so a divergence is one command away rather than a surprise in
 # a store listing.
@@ -37,7 +37,7 @@
 # over `version:` in packages/app/pubspec.yaml for anything made through this
 # file. The pubspec still matters for a plain `flutter run`, which is where the
 # in-app version tile gets its value during development, so the two are kept
-# the same — but only one of them is what ships.
+# the same, but only one of them is what ships.
 #
 # Overridable for a one-off without editing anything:
 #   make apk BUILD_NUMBER=10
@@ -48,12 +48,17 @@ VERSION      ?= $(VERSION_NAME)+$(BUILD_NUMBER)
 
 FLUTTER := flutter
 APP     := packages/app
+ANDROID := $(APP)/android
+
+# For `run` and `wear-install`; override on the command line.
+FLAVOR  ?= development
+WATCH   ?=
 
 # Every package that actually has tests. Discovered rather than listed: a new
 # package should not be able to join the workspace and go unmeasured, which is
 # how four broken assertions once hid from a run of `packages/app` alone.
 #
-# Keyed on test *files*, not on a `test/` directory — `birdy_logger` has the
+# Keyed on test *files*, not on a `test/` directory: `birdy_logger` has the
 # directory and nothing in it, and `flutter test` treats that as an error
 # rather than as zero tests.
 TESTED  := $(shell find packages -path '*/test/*' -name '*_test.dart' \
@@ -66,14 +71,17 @@ LCOV_INFO    := $(COVERAGE_DIR)/lcov.info
 EXCLUDED     := '*.g.dart' '*.drift.dart' '*.freezed.dart' '*app_localizations*'
 
 .DEFAULT_GOAL := help
-.PHONY: help analyze test coverage coverage-open version release release-ios release-android apk video watch watch-targets watch-embed kotlin-check clean clean-coverage
+.PHONY: help check analyze test wear-test coverage coverage-open version run gen icons release release-ios release-android apk size store-art video watch watch-targets watch-embed wear wear-install kotlin-check clean clean-coverage
 
 help: ## Show this help
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) \
 	  | awk 'BEGIN{FS=":.*?## "}{printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
 	@echo
-	@echo "  version $(VERSION) — edit VERSION_NAME and BUILD_NUMBER at the top"
+	@echo "  version $(VERSION): edit VERSION_NAME and BUILD_NUMBER at the top"
 	@echo "  release and apk need POWERBILL_* in the environment"
+
+check: analyze test wear-test ## Everything that must pass before a release: analysis and every test
+	@echo "check passed"
 
 analyze: ## Analyse every package
 	$(FLUTTER) analyze
@@ -85,6 +93,9 @@ test: ## Run every package's tests, not just the app's
 	  (cd $$package && $(FLUTTER) test) || fail=1; \
 	done; \
 	exit $$fail
+
+wear-test: ## Run the Wear OS app's unit tests and Android Lint
+	cd $(ANDROID) && ./gradlew --console=plain :wear:testDevelopmentDebugUnitTest :wear:lintDevelopmentDebug
 
 # All three steps run inside the package. The paths `flutter test --coverage`
 # writes are relative to it, so a genhtml started from the root looks for
@@ -103,6 +114,17 @@ coverage-open: coverage ## Measure, then open the report
 version: ## Show the version that will be built
 	@echo "makefile  $(VERSION)"
 	@echo "pubspec   $$(awk '/^version:/{print $$2}' $(APP)/pubspec.yaml)"
+
+run: ## Run the app; FLAVOR=development|staging|production (development by default)
+	tool/run.sh $(FLAVOR)
+
+gen: ## Regenerate the localizations and the Drift and API code
+	cd packages/powerbill_l10n && $(FLUTTER) gen-l10n
+	cd packages/local_powerbill && dart run build_runner build --delete-conflicting-outputs
+	cd packages/remote_powerbill && dart run build_runner build --delete-conflicting-outputs
+
+icons: ## Regenerate every flavor's launcher icons from assets_source/icons
+	cd $(APP) && dart run icons_launcher:create --flavors development,staging,production
 
 release: ## Build the phone and Wear OS app bundles and the IPA at $(VERSION)
 	tool/release.sh $(VERSION)
@@ -145,8 +167,20 @@ watch-targets: ## Recreate the watch targets, not embedded in the phone app
 watch-embed: ## Recreate them and put the watch app inside the phone app
 	ruby tool/watch_targets.rb --embed
 
+wear: ## Build the development Wear OS app
+	cd $(ANDROID) && ./gradlew --console=plain :wear:assembleDevelopmentDebug
+
+wear-install: wear ## Install it on a watch; WATCH=<adb serial> when more than one device is connected
+	adb $(if $(WATCH),-s $(WATCH)) install -r $(APP)/build/wear/outputs/apk/development/debug/wear-development-debug.apk
+
 apk: ## Build a sideloadable release APK at $(VERSION)
 	tool/apk.sh $(VERSION)
+
+size: ## Build the shipping release and report what takes the space
+	tool/size.sh $(VERSION)
+
+store-art: ## Regenerate the App Store screenshots and artwork
+	python3 tool/store_art.py
 
 video: ## Record the App Review walkthrough on a booted simulator
 	tool/video.sh

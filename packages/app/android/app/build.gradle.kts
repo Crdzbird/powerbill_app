@@ -46,6 +46,13 @@ android {
         buildConfig = true
     }
 
+    androidResources {
+        localeFilters += listOf(
+            "ar", "ca", "de", "en", "es", "eu", "fr", "gl", "it",
+            "nl", "pl", "pt", "ro", "ru", "sv", "uk", "zh",
+        )
+    }
+
     defaultConfig {
         applicationId = "ni.devotion.powerbill"
         // Zero means "not configured", which the bridge treats as a device

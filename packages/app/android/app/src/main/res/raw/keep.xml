@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Resources only named in strings, which resource shrinking cannot see.
+     ic_notification is the small icon every alert is posted with, named from
+     Dart as "@drawable/ic_notification"; shrunk away, alerts fail silently. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_notification" />

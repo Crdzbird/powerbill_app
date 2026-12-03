@@ -75,12 +75,22 @@ android {
             signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
 
     buildFeatures {
         compose = true
+    }
+
+    androidResources {
+        localeFilters += listOf(
+            "ar", "ca", "de", "en", "es", "eu", "fr", "gl", "it",
+            "nl", "pl", "pt", "ro", "ru", "sv", "uk", "zh",
+        )
     }
 
     compileOptions {

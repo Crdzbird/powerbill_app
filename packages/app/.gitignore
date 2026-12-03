@@ -1,0 +1,4 @@
+
+# The Firebase CLI downloads its dump_syms tool here when it uploads
+# Crashlytics symbols. A binary from the network, never source.
+.crashlytics/

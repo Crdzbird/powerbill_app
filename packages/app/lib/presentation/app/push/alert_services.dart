@@ -5,6 +5,7 @@ import 'package:app/presentation/app/push/alert_links.dart';
 import 'package:app/presentation/router/constants_router.dart';
 import 'package:fcm_notify/fcm_notify.dart';
 import 'package:go_router/go_router.dart';
+import 'package:local_crashlytics/local_crashlytics.dart';
 import 'package:local_notification/local_notification.dart';
 import 'package:local_preferences/local_preferences.dart';
 
@@ -60,6 +61,17 @@ final class AlertServices {
     await notifications.prepare();
     await links.listen(fcm, notifications);
   }
+
+  /// [start], with a failure reported to [crash] rather than thrown.
+  ///
+  /// Called before `runApp`, so a throw here left the app on its splash for
+  /// good: alert setup failed on a clean install once and nothing else ran.
+  /// Alerts are worth losing for a session; the app is not.
+  Future<void> startReporting(CrashlyticsDatasource crash) =>
+      start().catchError(
+        (Object error, StackTrace stack) =>
+            crash.recordError(error, stack, reason: 'alert setup at startup'),
+      );
 
   static void _go(AlertDestination destination) => ConstantsRouter
       .rootNavigatorKey

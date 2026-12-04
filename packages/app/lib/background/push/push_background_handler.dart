@@ -1,3 +1,4 @@
+import 'dart:ui';
 import 'package:app/background/isolate_preferences.dart';
 import 'package:app/background/push/alert_delivery.dart';
 import 'package:app/background/strings_for.dart';
@@ -17,6 +18,7 @@ import 'package:local_preferences/local_preferences.dart';
 /// preferences, so everything is opened here, crash reporting included.
 @pragma('vm:entry-point')
 Future<void> handlePushInBackground(RemoteMessage message) async {
+  DartPluginRegistrant.ensureInitialized();
   await startBackgroundCrashReporting();
   final preferences = await IsolatePreferences.open();
   if (preferences == null) return;

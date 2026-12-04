@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:ui';
 import 'package:app/bootstrap.dart';
 import 'package:app/crash/crash_reporting.dart';
 import 'package:app/models/adapters/preferences_storage_adapter.dart';
@@ -27,8 +28,7 @@ import 'package:remote_powerbill/remote_powerbill.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Drift opens lazily on first query, so unlike Floor there is nothing
-  // to await here.
+  DartPluginRegistrant.ensureInitialized();
   final database = PowerbillDatabase();
   final result = await Future.wait([
     SharedPreferencesWithCache.create(
@@ -49,7 +49,7 @@ Future<void> main() async {
     SharedPreferencesAsync(),
   );
   final alertServices = AlertServices(preferencesDatasource);
-  await alertServices.start();
+  await alertServices.startReporting(crash);
   final powerbillUsecase = PowerbillUsecase(
     powerbillApiClient: powerbillApiClient,
     powerbillDao: database.powerbillDao,

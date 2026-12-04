@@ -31,6 +31,7 @@ const String widgetRefreshHost = 'refresh-tariff-day';
 /// crash loop woken by an alarm is a battery complaint.
 @pragma('vm:entry-point')
 Future<void> refreshWidgetInBackground(Uri? uri) async {
+  DartPluginRegistrant.ensureInitialized();
   if (uri != null && uri.host != widgetRefreshHost) return;
 
   // Before the first request, not after it: there is no widget tree out here

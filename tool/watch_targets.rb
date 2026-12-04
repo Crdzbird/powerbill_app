@@ -126,7 +126,12 @@ settings(complication, {
   'SUPPORTED_PLATFORMS' => 'watchos watchsimulator',
   'GENERATE_INFOPLIST_FILE' => 'YES',
   'INFOPLIST_KEY_CFBundleDisplayName' => 'PowerBill',
-  'INFOPLIST_KEY_NSExtensionPointIdentifier' => 'com.apple.widgetkit-extension',
+  # NSExtension has to come from a file: a generated Info.plist has no key
+  # for a dictionary, and INFOPLIST_KEY_NSExtensionPointIdentifier is not one
+  # Xcode recognises, so the appex shipped without it and installing the
+  # phone app with the watch embedded failed. Xcode merges the file with the
+  # generated keys.
+  'INFOPLIST_FILE' => 'PowerbillWatch/Complication-Info.plist',
   'SWIFT_VERSION' => '5.0',
   'CODE_SIGN_STYLE' => 'Automatic',
   'DEVELOPMENT_TEAM' => TEAM,

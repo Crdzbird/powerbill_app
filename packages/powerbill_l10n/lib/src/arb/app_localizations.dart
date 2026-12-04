@@ -971,7 +971,7 @@ abstract class AppLocalizations {
   /// Estimated run cost
   ///
   /// In en_EN, this message translates to:
-  /// **'About {cost} EUR'**
+  /// **'About €{cost}'**
   String estimatedCost(String cost);
 
   /// Power assumption behind the estimate
@@ -983,7 +983,7 @@ abstract class AppLocalizations {
   /// Saving against the worst window
   ///
   /// In en_EN, this message translates to:
-  /// **'Saves about {amount} EUR against the priciest slot'**
+  /// **'Saves about €{amount} against the priciest slot'**
   String savingVersusWorst(String amount);
 
   /// No description provided for @otherGoodSlots.
@@ -1715,13 +1715,13 @@ abstract class AppLocalizations {
   /// What this month's recorded runs cost in total
   ///
   /// In en_EN, this message translates to:
-  /// **'They came to {cost} EUR'**
+  /// **'They came to €{cost}'**
   String thisMonthCost(String cost);
 
   /// How much less they cost than the worst slots would have
   ///
   /// In en_EN, this message translates to:
-  /// **'{saved} EUR less than the worst hours'**
+  /// **'€{saved} less than the worst hours'**
   String thisMonthSaved(String saved);
 
   /// Explains what the saving is measured against
@@ -1763,13 +1763,13 @@ abstract class AppLocalizations {
   /// Verdict when the entered contract averages more than PVPC
   ///
   /// In en_EN, this message translates to:
-  /// **'Yours costs {gap} EUR/kWh more'**
+  /// **'Yours costs {gap} €/kWh more'**
   String yourTariffDearer(String gap);
 
   /// Verdict when the entered contract averages less than PVPC
   ///
   /// In en_EN, this message translates to:
-  /// **'Yours costs {gap} EUR/kWh less'**
+  /// **'Yours costs {gap} €/kWh less'**
   String yourTariffCheaper(String gap);
 
   /// Verdict when the two are within a tenth of a cent per kWh
@@ -1967,7 +1967,7 @@ abstract class AppLocalizations {
   /// The message sent: what to run, when, and what it costs
   ///
   /// In en_EN, this message translates to:
-  /// **'{appliance}: {from} to {to}, about {cost} EUR'**
+  /// **'{appliance}: {from} to {to}, about €{cost}'**
   String sharePlanBody(String appliance, String from, String to, String cost);
 
   /// Label of the switch turning the tomorrow announcement on
@@ -1991,7 +1991,7 @@ abstract class AppLocalizations {
   /// How many runs were recorded this week and what they cost
   ///
   /// In en_EN, this message translates to:
-  /// **'{count, plural, one{{count} run, {cost} EUR.} other{{count} runs, {cost} EUR.}}'**
+  /// **'{count, plural, one{{count} run, €{cost}.} other{{count} runs, €{cost}.}}'**
   String digestBody(int count, String cost);
 
   /// How many days in a row have a run on them
@@ -2131,6 +2131,36 @@ abstract class AppLocalizations {
   /// In en_EN, this message translates to:
   /// **'Show'**
   String get notificationShow;
+
+  /// The headline when the best slot has already started; end is its closing time.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Start now, cheap until {end}'**
+  String startNowUntil(String end);
+
+  /// Label for the cheapest interval not yet over, once the day's cheapest has passed.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Cheapest still to come'**
+  String get cheapestStillToCome;
+
+  /// Caption stating every price on the screen includes tax.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Prices shown include tax.'**
+  String get pricesIncludeTax;
+
+  /// Caption on the compare screen: tariffs include tax, the wholesale market does not.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Tariff prices include tax. The wholesale market is shown before tax.'**
+  String get compareTaxNote;
+
+  /// Note on a price series whose figures today match the default series, named by source.
+  ///
+  /// In en_EN, this message translates to:
+  /// **'Same prices as {source} today'**
+  String sameAsSourceToday(String source);
 }
 
 class _AppLocalizationsDelegate

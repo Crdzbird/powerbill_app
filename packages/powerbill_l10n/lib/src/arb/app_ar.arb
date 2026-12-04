@@ -7,8 +7,8 @@
     "placeholders": {
       "today": {
         "type": "DateTime",
-        "format": "yMd",
-        "example": "11/10/2021",
+        "format": "MMMEd",
+        "example": "Fri, Dec 4",
         "description": "Based on the current date and time"
       }
     }
@@ -677,5 +677,37 @@
   "quietHoursHint": "تصل التنبيهات دون صوت أو اهتزاز",
   "quietHoursFrom": "من",
   "quietHoursUntil": "حتى",
-  "notificationShow": "عرض"
+  "notificationShow": "عرض",
+  "startNowUntil": "ابدأ الآن، رخيص حتى {end}",
+  "@startNowUntil": {
+    "description": "The headline when the best slot has already started; end is its closing time.",
+    "placeholders": {
+      "end": {
+        "type": "String",
+        "example": "19:00"
+      }
+    }
+  },
+  "cheapestStillToCome": "الأرخص فيما تبقى",
+  "@cheapestStillToCome": {
+    "description": "Label for the cheapest interval not yet over, once the day's cheapest has passed."
+  },
+  "pricesIncludeTax": "الأسعار المعروضة تشمل الضريبة.",
+  "@pricesIncludeTax": {
+    "description": "Caption stating every price on the screen includes tax."
+  },
+  "compareTaxNote": "أسعار التعرفة تشمل الضريبة، وسعر سوق الجملة بدون ضريبة.",
+  "@compareTaxNote": {
+    "description": "Caption on the compare screen: tariffs include tax, the wholesale market does not."
+  },
+  "sameAsSourceToday": "نفس أسعار {source} اليوم",
+  "@sameAsSourceToday": {
+    "description": "Note on a price series whose figures today match the default series, named by source.",
+    "placeholders": {
+      "source": {
+        "type": "String",
+        "example": "PVPC"
+      }
+    }
+  }
 }

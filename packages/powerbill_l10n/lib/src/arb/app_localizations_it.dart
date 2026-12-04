@@ -13,7 +13,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String today(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat.yMd(localeName);
+    final intl.DateFormat todayDateFormat = intl.DateFormat.MMMEd(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -453,7 +453,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String estimatedCost(String cost) {
-    return 'Circa $cost EUR';
+    return 'Circa $cost €';
   }
 
   @override
@@ -463,7 +463,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String savingVersusWorst(String amount) {
-    return 'Risparmi circa $amount EUR rispetto alla fascia più cara';
+    return 'Risparmi circa $amount € rispetto alla fascia più cara';
   }
 
   @override
@@ -901,12 +901,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String thisMonthCost(String cost) {
-    return 'Sono costati $cost EUR';
+    return 'Sono costati $cost €';
   }
 
   @override
   String thisMonthSaved(String saved) {
-    return '$saved EUR in meno delle ore peggiori';
+    return '$saved € in meno delle ore peggiori';
   }
 
   @override
@@ -932,12 +932,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String yourTariffDearer(String gap) {
-    return 'La tua costa $gap EUR/kWh in più';
+    return 'La tua costa $gap €/kWh in più';
   }
 
   @override
   String yourTariffCheaper(String gap) {
-    return 'La tua costa $gap EUR/kWh in meno';
+    return 'La tua costa $gap €/kWh in meno';
   }
 
   @override
@@ -1056,7 +1056,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String sharePlanBody(String appliance, String from, String to, String cost) {
-    return '$appliance: dalle $from alle $to, circa $cost EUR';
+    return '$appliance: dalle $from alle $to, circa $cost €';
   }
 
   @override
@@ -1073,8 +1073,8 @@ class AppLocalizationsIt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count avvii, $cost EUR.',
-      one: '$count avvio, $cost EUR.',
+      other: '$count avvii, $cost €.',
+      one: '$count avvio, $cost €.',
     );
     return '$_temp0';
   }
@@ -1161,6 +1161,27 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get notificationShow => 'Mostra';
+
+  @override
+  String startNowUntil(String end) {
+    return 'Inizia ora, conveniente fino alle $end';
+  }
+
+  @override
+  String get cheapestStillToCome => 'Più economico da qui in poi';
+
+  @override
+  String get pricesIncludeTax =>
+      'I prezzi mostrati sono comprensivi di imposte.';
+
+  @override
+  String get compareTaxNote =>
+      'Le tariffe sono comprensive di imposte. Il mercato all\'ingrosso è al netto delle imposte.';
+
+  @override
+  String sameAsSourceToday(String source) {
+    return 'Oggi, gli stessi prezzi di $source';
+  }
 }
 
 /// The translations for Italian, as used in Italy (`it_IT`).
@@ -1172,7 +1193,7 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
 
   @override
   String today(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat.yMd(localeName);
+    final intl.DateFormat todayDateFormat = intl.DateFormat.MMMEd(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -1612,7 +1633,7 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
 
   @override
   String estimatedCost(String cost) {
-    return 'Circa $cost EUR';
+    return 'Circa $cost €';
   }
 
   @override
@@ -1622,7 +1643,7 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
 
   @override
   String savingVersusWorst(String amount) {
-    return 'Risparmi circa $amount EUR rispetto alla fascia più cara';
+    return 'Risparmi circa $amount € rispetto alla fascia più cara';
   }
 
   @override
@@ -2060,12 +2081,12 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
 
   @override
   String thisMonthCost(String cost) {
-    return 'Sono costati $cost EUR';
+    return 'Sono costati $cost €';
   }
 
   @override
   String thisMonthSaved(String saved) {
-    return '$saved EUR in meno delle ore peggiori';
+    return '$saved € in meno delle ore peggiori';
   }
 
   @override
@@ -2091,12 +2112,12 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
 
   @override
   String yourTariffDearer(String gap) {
-    return 'La tua costa $gap EUR/kWh in più';
+    return 'La tua costa $gap €/kWh in più';
   }
 
   @override
   String yourTariffCheaper(String gap) {
-    return 'La tua costa $gap EUR/kWh in meno';
+    return 'La tua costa $gap €/kWh in meno';
   }
 
   @override
@@ -2215,7 +2236,7 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
 
   @override
   String sharePlanBody(String appliance, String from, String to, String cost) {
-    return '$appliance: dalle $from alle $to, circa $cost EUR';
+    return '$appliance: dalle $from alle $to, circa $cost €';
   }
 
   @override
@@ -2232,8 +2253,8 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count avvii, $cost EUR.',
-      one: '$count avvio, $cost EUR.',
+      other: '$count avvii, $cost €.',
+      one: '$count avvio, $cost €.',
     );
     return '$_temp0';
   }
@@ -2320,4 +2341,25 @@ class AppLocalizationsItIt extends AppLocalizationsIt {
 
   @override
   String get notificationShow => 'Mostra';
+
+  @override
+  String startNowUntil(String end) {
+    return 'Inizia ora, conveniente fino alle $end';
+  }
+
+  @override
+  String get cheapestStillToCome => 'Più economico da qui in poi';
+
+  @override
+  String get pricesIncludeTax =>
+      'I prezzi mostrati sono comprensivi di imposte.';
+
+  @override
+  String get compareTaxNote =>
+      'Le tariffe sono comprensive di imposte. Il mercato all\'ingrosso è al netto delle imposte.';
+
+  @override
+  String sameAsSourceToday(String source) {
+    return 'Oggi, gli stessi prezzi di $source';
+  }
 }

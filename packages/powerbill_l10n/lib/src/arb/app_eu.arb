@@ -7,8 +7,8 @@
     "placeholders": {
       "today": {
         "type": "DateTime",
-        "format": "yMd",
-        "example": "2021/10/11",
+        "format": "MMMEd",
+        "example": "Fri, Dec 4",
         "description": "Based on the current date and time"
       }
     }
@@ -236,9 +236,9 @@
   "recommendedSlot": "Hasi {start}(e)tan",
   "slotRange": "{start}(e)tik {end}(e)ra",
   "durationHours": "{hours} h",
-  "estimatedCost": "{cost} EUR inguru",
+  "estimatedCost": "{cost} € inguru",
   "assumesPower": "Zenbatespena, {watts} W inguru suposatuta",
-  "savingVersusWorst": "{amount} EUR inguru aurrezten ditu tarterik garestienarekin alderatuta",
+  "savingVersusWorst": "{amount} € inguru aurrezten ditu tarterik garestienarekin alderatuta",
   "otherGoodSlots": "Beste ordu on batzuk",
   "tomorrowBadge": "Bihar",
   "paidToUse": "Prezioa zerotik behera jaisten da tarte honetan",
@@ -549,16 +549,16 @@
   "ranItDone": "Erregistratuta",
   "thisMonthTitle": "Hilabete honetan",
   "thisMonthRuns": "{count, plural, one{erabilera {count} erregistratuta} other{{count} erabilera erregistratuta}}",
-  "thisMonthCost": "{cost} EUR kostatu dira",
-  "thisMonthSaved": "{saved} EUR gutxiago ordu txarrenetan baino",
+  "thisMonthCost": "{cost} € kostatu dira",
+  "thisMonthSaved": "{saved} € gutxiago ordu txarrenetan baino",
   "thisMonthBasis": "Egun bakoitzeko iraupen bereko tarterik garestienaren aldean",
   "yourTariffTitle": "Zure tarifa",
   "yourTariffInvite": "Esaguzu zenbat ordaintzen duzun eta PVPCrekin alderatuko dugu.",
   "yourTariffNotEnough": "Oraindik ez dago egun nahikorik alderatzeko.",
   "yourTariffAdd": "Gehitu nire tarifa",
   "yourTariffEdit": "Editatu",
-  "yourTariffDearer": "Zurea {gap} EUR/kWh garestiagoa da",
-  "yourTariffCheaper": "Zurea {gap} EUR/kWh merkeagoa da",
+  "yourTariffDearer": "Zurea {gap} €/kWh garestiagoa da",
+  "yourTariffCheaper": "Zurea {gap} €/kWh merkeagoa da",
   "yourTariffLevel": "Berdinduta daude",
   "yourTariffAverages": "Zurea {mine}, PVPC {market}, kWh-ko zergarik gabe",
   "yourTariffBasis": "{days} egunetan, ordu bakoitzean kontsumo bera suposatuz",
@@ -591,11 +591,11 @@
   "generationCarbon": "{grams} kWh bakoitzeko",
   "generationDaily": "Egun osorako. Ez da ordukako daturik argitaratzen.",
   "sharePlan": "Partekatu plana",
-  "sharePlanBody": "{appliance}: {from}etatik {to}etara, {cost} EUR inguru",
+  "sharePlanBody": "{appliance}: {from}etatik {to}etara, {cost} € inguru",
   "alertTomorrowSwitch": "Biharko ordurik merkeena",
   "alertTomorrowHint": "Argitaratzen den arratsaldean jakinaraziko dizugu",
   "digestTitle": "Zure astea",
-  "digestBody": "{count, plural, one{erabilera {count}, {cost} EUR.} other{{count} erabilera, {cost} EUR.}}",
+  "digestBody": "{count, plural, one{erabilera {count}, {cost} €.} other{{count} erabilera, {cost} €.}}",
   "digestStreak": "{days} egun jarraian.",
   "digestSwitch": "Asteko laburpena",
   "digestHint": "Igande arratsaldean, zer erabili duzun",
@@ -618,5 +618,37 @@
   "quietHoursHint": "Abisuak iristen dira, soinurik eta bibraziorik gabe",
   "quietHoursFrom": "Noiztik",
   "quietHoursUntil": "Noiz arte",
-  "notificationShow": "Erakutsi"
+  "notificationShow": "Erakutsi",
+  "startNowUntil": "Hasi orain, merke {end} arte",
+  "@startNowUntil": {
+    "description": "The headline when the best slot has already started; end is its closing time.",
+    "placeholders": {
+      "end": {
+        "type": "String",
+        "example": "19:00"
+      }
+    }
+  },
+  "cheapestStillToCome": "Gelditzen denaren merkeena",
+  "@cheapestStillToCome": {
+    "description": "Label for the cheapest interval not yet over, once the day's cheapest has passed."
+  },
+  "pricesIncludeTax": "Erakutsitako prezioek zergak barne dituzte.",
+  "@pricesIncludeTax": {
+    "description": "Caption stating every price on the screen includes tax."
+  },
+  "compareTaxNote": "Tarifek zergak barne dituzte. Handizkako merkatua zergarik gabe erakusten da.",
+  "@compareTaxNote": {
+    "description": "Caption on the compare screen: tariffs include tax, the wholesale market does not."
+  },
+  "sameAsSourceToday": "Gaur, {source}(r)en prezio berberak",
+  "@sameAsSourceToday": {
+    "description": "Note on a price series whose figures today match the default series, named by source.",
+    "placeholders": {
+      "source": {
+        "type": "String",
+        "example": "PVPC"
+      }
+    }
+  }
 }

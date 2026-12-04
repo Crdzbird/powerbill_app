@@ -13,7 +13,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String today(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat.yMd(localeName);
+    final intl.DateFormat todayDateFormat = intl.DateFormat.MMMEd(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -453,7 +453,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String estimatedCost(String cost) {
-    return 'Uns $cost EUR';
+    return 'Uns $cost €';
   }
 
   @override
@@ -463,7 +463,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String savingVersusWorst(String amount) {
-    return 'Estalvia uns $amount EUR respecte al tram més car';
+    return 'Estalvia uns $amount € respecte al tram més car';
   }
 
   @override
@@ -899,12 +899,12 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String thisMonthCost(String cost) {
-    return 'Han costat $cost EUR';
+    return 'Han costat $cost €';
   }
 
   @override
   String thisMonthSaved(String saved) {
-    return '$saved EUR menys que a les pitjors hores';
+    return '$saved € menys que a les pitjors hores';
   }
 
   @override
@@ -929,12 +929,12 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String yourTariffDearer(String gap) {
-    return 'La teva costa $gap EUR/kWh més';
+    return 'La teva costa $gap €/kWh més';
   }
 
   @override
   String yourTariffCheaper(String gap) {
-    return 'La teva costa $gap EUR/kWh menys';
+    return 'La teva costa $gap €/kWh menys';
   }
 
   @override
@@ -1053,7 +1053,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String sharePlanBody(String appliance, String from, String to, String cost) {
-    return '$appliance: de $from a $to, uns $cost EUR';
+    return '$appliance: de $from a $to, uns $cost €';
   }
 
   @override
@@ -1070,8 +1070,8 @@ class AppLocalizationsCa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count usos, $cost EUR.',
-      one: '$count ús, $cost EUR.',
+      other: '$count usos, $cost €.',
+      one: '$count ús, $cost €.',
     );
     return '$_temp0';
   }
@@ -1159,6 +1159,26 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get notificationShow => 'Mostra';
+
+  @override
+  String startNowUntil(String end) {
+    return 'Comença ara, barat fins a les $end';
+  }
+
+  @override
+  String get cheapestStillToCome => 'Més barat del que queda';
+
+  @override
+  String get pricesIncludeTax => 'Els preus mostrats inclouen impostos.';
+
+  @override
+  String get compareTaxNote =>
+      'Les tarifes inclouen impostos. El mercat majorista es mostra sense impostos.';
+
+  @override
+  String sameAsSourceToday(String source) {
+    return 'Avui, els mateixos preus que $source';
+  }
 }
 
 /// The translations for Catalan Valencian, as used in Spain (`ca_ES`).
@@ -1170,7 +1190,7 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String today(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat.yMd(localeName);
+    final intl.DateFormat todayDateFormat = intl.DateFormat.MMMEd(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -1610,7 +1630,7 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String estimatedCost(String cost) {
-    return 'Uns $cost EUR';
+    return 'Uns $cost €';
   }
 
   @override
@@ -1620,7 +1640,7 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String savingVersusWorst(String amount) {
-    return 'Estalvia uns $amount EUR respecte al tram més car';
+    return 'Estalvia uns $amount € respecte al tram més car';
   }
 
   @override
@@ -2056,12 +2076,12 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String thisMonthCost(String cost) {
-    return 'Han costat $cost EUR';
+    return 'Han costat $cost €';
   }
 
   @override
   String thisMonthSaved(String saved) {
-    return '$saved EUR menys que a les pitjors hores';
+    return '$saved € menys que a les pitjors hores';
   }
 
   @override
@@ -2086,12 +2106,12 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String yourTariffDearer(String gap) {
-    return 'La teva costa $gap EUR/kWh més';
+    return 'La teva costa $gap €/kWh més';
   }
 
   @override
   String yourTariffCheaper(String gap) {
-    return 'La teva costa $gap EUR/kWh menys';
+    return 'La teva costa $gap €/kWh menys';
   }
 
   @override
@@ -2210,7 +2230,7 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String sharePlanBody(String appliance, String from, String to, String cost) {
-    return '$appliance: de $from a $to, uns $cost EUR';
+    return '$appliance: de $from a $to, uns $cost €';
   }
 
   @override
@@ -2227,8 +2247,8 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count usos, $cost EUR.',
-      one: '$count ús, $cost EUR.',
+      other: '$count usos, $cost €.',
+      one: '$count ús, $cost €.',
     );
     return '$_temp0';
   }
@@ -2316,6 +2336,26 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
 
   @override
   String get notificationShow => 'Mostra';
+
+  @override
+  String startNowUntil(String end) {
+    return 'Comença ara, barat fins a les $end';
+  }
+
+  @override
+  String get cheapestStillToCome => 'Més barat del que queda';
+
+  @override
+  String get pricesIncludeTax => 'Els preus mostrats inclouen impostos.';
+
+  @override
+  String get compareTaxNote =>
+      'Les tarifes inclouen impostos. El mercat majorista es mostra sense impostos.';
+
+  @override
+  String sameAsSourceToday(String source) {
+    return 'Avui, els mateixos preus que $source';
+  }
 }
 
 /// The translations for Catalan Valencian (`ca_ES_valencia`).
@@ -2327,7 +2367,7 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String today(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat.yMd(localeName);
+    final intl.DateFormat todayDateFormat = intl.DateFormat.MMMEd(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -2767,7 +2807,7 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String estimatedCost(String cost) {
-    return 'Uns $cost EUR';
+    return 'Uns $cost €';
   }
 
   @override
@@ -2777,7 +2817,7 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String savingVersusWorst(String amount) {
-    return 'Estalvia uns $amount EUR respecte al tram més car';
+    return 'Estalvia uns $amount € respecte al tram més car';
   }
 
   @override
@@ -3213,12 +3253,12 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String thisMonthCost(String cost) {
-    return 'Han costat $cost EUR';
+    return 'Han costat $cost €';
   }
 
   @override
   String thisMonthSaved(String saved) {
-    return '$saved EUR menys que a les pitjors hores';
+    return '$saved € menys que a les pitjors hores';
   }
 
   @override
@@ -3243,12 +3283,12 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String yourTariffDearer(String gap) {
-    return 'La teva costa $gap EUR/kWh més';
+    return 'La teva costa $gap €/kWh més';
   }
 
   @override
   String yourTariffCheaper(String gap) {
-    return 'La teva costa $gap EUR/kWh menys';
+    return 'La teva costa $gap €/kWh menys';
   }
 
   @override
@@ -3367,7 +3407,7 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String sharePlanBody(String appliance, String from, String to, String cost) {
-    return '$appliance: de $from a $to, uns $cost EUR';
+    return '$appliance: de $from a $to, uns $cost €';
   }
 
   @override
@@ -3384,8 +3424,8 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count usos, $cost EUR.',
-      one: '$count ús, $cost EUR.',
+      other: '$count usos, $cost €.',
+      one: '$count ús, $cost €.',
     );
     return '$_temp0';
   }
@@ -3473,4 +3513,24 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
 
   @override
   String get notificationShow => 'Mostra';
+
+  @override
+  String startNowUntil(String end) {
+    return 'Comença ara, barat fins a les $end';
+  }
+
+  @override
+  String get cheapestStillToCome => 'Més barat del que queda';
+
+  @override
+  String get pricesIncludeTax => 'Els preus mostrats inclouen impostos.';
+
+  @override
+  String get compareTaxNote =>
+      'Les tarifes inclouen impostos. El mercat majorista es mostra sense impostos.';
+
+  @override
+  String sameAsSourceToday(String source) {
+    return 'Avui, els mateixos preus que $source';
+  }
 }

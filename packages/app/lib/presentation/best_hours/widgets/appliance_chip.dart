@@ -43,6 +43,7 @@ class ApplianceChip extends StatelessWidget {
         ),
         label: Text(appliance.label(context)),
         selected: selected,
+        showCheckmark: false,
         onSelected: (_) => onSelected(appliance),
       ),
     );

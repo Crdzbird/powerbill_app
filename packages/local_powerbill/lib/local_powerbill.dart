@@ -21,5 +21,6 @@ export 'src/planner/daily_summary.dart';
 export 'src/planner/price_alert.dart';
 export 'src/planner/price_alert_planner.dart';
 export 'src/planner/price_window.dart';
+export 'src/planner/price_window_planner.dart';
 export 'src/planner/tariff_period.dart';
 export 'src/planner/threshold_alert.dart';

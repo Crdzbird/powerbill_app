@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:app/models/extensions/rounded_price.dart';
+import 'package:app/models/extensions/taxed_window.dart';
 import 'package:app/presentation/best_hours/cubit/countdown/countdown_cubit.dart';
 import 'package:app/presentation/best_hours/models/appliance.dart';
 import 'package:app/presentation/best_hours/models/appliance_labels.dart';
@@ -52,7 +53,7 @@ class CountdownButton extends StatelessWidget {
         title: l10n.alertCheapestWindowTitle,
         appliance: appliance.label(context),
         unit: TextAmountNoTax.defaultUnit,
-        price: window.averagePrice.preciseIn(context),
+        price: window.averageWithTax.preciseIn(context),
         waiting: l10n.countdownWaiting,
         running: l10n.countdownRunning,
         startsAt: window.startsAt,

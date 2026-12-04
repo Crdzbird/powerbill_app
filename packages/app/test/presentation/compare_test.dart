@@ -75,7 +75,7 @@ void main() {
       expect(rows.first.isWholesale, isFalse);
       expect(rows.last.isWholesale, isTrue);
       // The unit comes from the catalogue, not the row-level currency.
-      expect(rows.first.unit, 'EUR/kWh');
+      expect(rows.first.unit, '€/kWh');
       expect(rows.first.stats.average, Decimal.parse('0.13208'));
     });
 
@@ -175,7 +175,7 @@ void main() {
       final row = (cubit.state as CompareLoaded).comparisons.single;
       expect(row.code, 'ree_pvpc');
       expect(row.name, 'ree_pvpc');
-      expect(row.unit, 'EUR/kWh');
+      expect(row.unit, '€/kWh');
     });
 
     test('a failed comparison is fatal to the screen', () async {

@@ -1,9 +1,11 @@
 import 'package:bloc/bloc.dart';
+import 'package:decimal/decimal.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
 
 part 'compare_state.dart';
+part 'source_comparison.dart';
 
 /// Puts every price series side by side for one day.
 final class CompareCubit extends Cubit<CompareState> {

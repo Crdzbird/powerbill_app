@@ -13,7 +13,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String today(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat.yMd(localeName);
+    final intl.DateFormat todayDateFormat = intl.DateFormat.MMMEd(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -453,7 +453,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String estimatedCost(String cost) {
-    return 'Около $cost EUR';
+    return 'Около $cost €';
   }
 
   @override
@@ -463,7 +463,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String savingVersusWorst(String amount) {
-    return 'Экономит около $amount EUR по сравнению с самым дорогим интервалом';
+    return 'Экономит около $amount € по сравнению с самым дорогим интервалом';
   }
 
   @override
@@ -897,12 +897,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String thisMonthCost(String cost) {
-    return 'Они обошлись в $cost EUR';
+    return 'Они обошлись в $cost €';
   }
 
   @override
   String thisMonthSaved(String saved) {
-    return 'На $saved EUR меньше, чем в худшие часы';
+    return 'На $saved € меньше, чем в худшие часы';
   }
 
   @override
@@ -927,12 +927,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String yourTariffDearer(String gap) {
-    return 'Ваш дороже на $gap EUR/кВтч';
+    return 'Ваш дороже на $gap €/кВтч';
   }
 
   @override
   String yourTariffCheaper(String gap) {
-    return 'Ваш дешевле на $gap EUR/кВтч';
+    return 'Ваш дешевле на $gap €/кВтч';
   }
 
   @override
@@ -1051,7 +1051,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String sharePlanBody(String appliance, String from, String to, String cost) {
-    return '$appliance: с $from до $to, около $cost EUR';
+    return '$appliance: с $from до $to, около $cost €';
   }
 
   @override
@@ -1068,10 +1068,10 @@ class AppLocalizationsRu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count запуска, $cost EUR.',
-      many: '$count запусков, $cost EUR.',
-      few: '$count запуска, $cost EUR.',
-      one: '$count запуск, $cost EUR.',
+      other: '$count запуска, $cost €.',
+      many: '$count запусков, $cost €.',
+      few: '$count запуска, $cost €.',
+      one: '$count запуск, $cost €.',
     );
     return '$_temp0';
   }
@@ -1157,6 +1157,26 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get notificationShow => 'Показать';
+
+  @override
+  String startNowUntil(String end) {
+    return 'Начните сейчас, дёшево до $end';
+  }
+
+  @override
+  String get cheapestStillToCome => 'Минимум впереди';
+
+  @override
+  String get pricesIncludeTax => 'Указанные цены с налогом.';
+
+  @override
+  String get compareTaxNote =>
+      'Цены тарифов с налогом. Оптовый рынок показан без налога.';
+
+  @override
+  String sameAsSourceToday(String source) {
+    return 'Сегодня цены как у $source';
+  }
 }
 
 /// The translations for Russian, as used in Russian Federation (`ru_RU`).
@@ -1168,7 +1188,7 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String today(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat.yMd(localeName);
+    final intl.DateFormat todayDateFormat = intl.DateFormat.MMMEd(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -1608,7 +1628,7 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String estimatedCost(String cost) {
-    return 'Около $cost EUR';
+    return 'Около $cost €';
   }
 
   @override
@@ -1618,7 +1638,7 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String savingVersusWorst(String amount) {
-    return 'Экономит около $amount EUR по сравнению с самым дорогим интервалом';
+    return 'Экономит около $amount € по сравнению с самым дорогим интервалом';
   }
 
   @override
@@ -2052,12 +2072,12 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String thisMonthCost(String cost) {
-    return 'Они обошлись в $cost EUR';
+    return 'Они обошлись в $cost €';
   }
 
   @override
   String thisMonthSaved(String saved) {
-    return 'На $saved EUR меньше, чем в худшие часы';
+    return 'На $saved € меньше, чем в худшие часы';
   }
 
   @override
@@ -2082,12 +2102,12 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String yourTariffDearer(String gap) {
-    return 'Ваш дороже на $gap EUR/кВтч';
+    return 'Ваш дороже на $gap €/кВтч';
   }
 
   @override
   String yourTariffCheaper(String gap) {
-    return 'Ваш дешевле на $gap EUR/кВтч';
+    return 'Ваш дешевле на $gap €/кВтч';
   }
 
   @override
@@ -2206,7 +2226,7 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String sharePlanBody(String appliance, String from, String to, String cost) {
-    return '$appliance: с $from до $to, около $cost EUR';
+    return '$appliance: с $from до $to, около $cost €';
   }
 
   @override
@@ -2223,10 +2243,10 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count запуска, $cost EUR.',
-      many: '$count запусков, $cost EUR.',
-      few: '$count запуска, $cost EUR.',
-      one: '$count запуск, $cost EUR.',
+      other: '$count запуска, $cost €.',
+      many: '$count запусков, $cost €.',
+      few: '$count запуска, $cost €.',
+      one: '$count запуск, $cost €.',
     );
     return '$_temp0';
   }
@@ -2312,4 +2332,24 @@ class AppLocalizationsRuRu extends AppLocalizationsRu {
 
   @override
   String get notificationShow => 'Показать';
+
+  @override
+  String startNowUntil(String end) {
+    return 'Начните сейчас, дёшево до $end';
+  }
+
+  @override
+  String get cheapestStillToCome => 'Минимум впереди';
+
+  @override
+  String get pricesIncludeTax => 'Указанные цены с налогом.';
+
+  @override
+  String get compareTaxNote =>
+      'Цены тарифов с налогом. Оптовый рынок показан без налога.';
+
+  @override
+  String sameAsSourceToday(String source) {
+    return 'Сегодня цены как у $source';
+  }
 }

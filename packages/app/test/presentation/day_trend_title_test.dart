@@ -43,7 +43,7 @@ void main() {
     await pumpTrend(tester, '2026-08-09');
 
     expect(
-      find.text('8/9/2026'),
+      find.text('Sun, Aug 9'),
       findsOneWidget,
       reason: 'month first, as English writes a date',
     );

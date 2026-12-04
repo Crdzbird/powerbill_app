@@ -27,28 +27,34 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 ///
 /// The label goes to whichever end of the line the curve is not at. Pinned to
 /// the top, it sat on the curve every evening the current hour was the
-/// day's peak, which is the hour people are most likely to be looking.
+/// day's peak, which is the hour people are most likely to be looking. It
+/// sits beside the line rather than across it, and on the left when the
+/// day's extreme at that end is dotted just to the right, so the word and
+/// the dot never touch.
 ExtraLinesData nowMarker(
   BuildContext context,
   PowerbillEntity? current, [
   ({double min, double max}) range = (min: 0, max: 1),
+  List<FlSpot> spots = const [],
 ]) {
   if (current == null) return const ExtraLinesData();
   final high = current.value.toDouble() > (range.min + range.max) / 2;
+  final x = (current.fractionalStartHour + current.fractionalEndHour) / 2;
+  final crowded = spots.isNotEmpty && _crowds(spots, x, top: !high);
 
   return ExtraLinesData(
     verticalLines: [
       VerticalLine(
-        x: (current.fractionalStartHour + current.fractionalEndHour) / 2,
+        x: x,
         color: context.colorScheme.onSurfaceVariant,
         strokeWidth: 1.5,
         dashArray: const [4, 4],
         label: VerticalLineLabel(
           show: true,
-          alignment: high ? Alignment.bottomCenter : Alignment.topCenter,
-          padding: high
-              ? const EdgeInsets.only(top: 4)
-              : const EdgeInsets.only(bottom: 4),
+          alignment: Alignment(crowded ? -1 : 1, high ? 1 : -1),
+          padding: crowded
+              ? const EdgeInsets.only(right: 4)
+              : const EdgeInsets.only(left: 4),
           labelResolver: (_) => context.l10n.nowLabel,
           style: context.textTheme.labelSmall?.copyWith(
             color: context.colorScheme.onSurfaceVariant,
@@ -58,6 +64,15 @@ ExtraLinesData nowMarker(
       ),
     ],
   );
+}
+
+/// Whether the day's dotted extreme at the label's end sits just right of
+/// the line at [x], within the width of the word.
+bool _crowds(List<FlSpot> spots, double x, {required bool top}) {
+  final extreme = spots.reduce(
+    (a, b) => (top ? b.y > a.y : b.y < a.y) ? b : a,
+  );
+  return extreme.x >= x && extreme.x - x < 3;
 }
 
 /// The point on the curve the current interval is drawn at, for the dot.

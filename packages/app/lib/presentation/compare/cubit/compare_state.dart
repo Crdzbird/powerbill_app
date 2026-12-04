@@ -11,41 +11,6 @@ final class CompareLoading extends CompareState {
   const CompareLoading();
 }
 
-/// One series paired with its aggregates for the day.
-final class SourceComparison extends Equatable {
-  const SourceComparison({required this.stats, this.source});
-
-  /// The series' catalogue entry, when the catalogue call succeeded.
-  final PriceSource? source;
-
-  /// The day's aggregates; null values mean nothing was published.
-  final PriceStats stats;
-
-  /// The series code, from the catalogue or the stats row.
-  String get code => source?.code ?? stats.source;
-
-  /// The display name, or the code. Never translated: it is a proper noun.
-  String get name =>
-      (source?.name.isNotEmpty ?? false) ? source!.name : stats.source;
-
-  /// The unit to print. From the catalogue, never the row-level `currency`
-  /// — `"eur"` for API sources and `"€/kWh"` for the scraped one.
-  String get unit => source?.unit ?? 'EUR/kWh';
-
-  /// Whether this is wholesale. From `kind`, never [kindLabel] — that text
-  /// moves with the language, so it would match in exactly one of them.
-  bool get isWholesale => source?.isWholesale ?? false;
-
-  /// `kind` translated; empty until the catalogue loads.
-  String get kindLabel => source?.kindLabel ?? '';
-
-  /// Whether omitting `?source=` picks this series.
-  bool get isDefault => source?.isDefault ?? false;
-
-  @override
-  List<Object?> get props => [source, stats];
-}
-
 final class CompareLoaded extends CompareState {
   const CompareLoaded({
     required this.localDate,
@@ -74,12 +39,15 @@ final class CompareLoaded extends CompareState {
       if (source != null && !source.isUserSelectable) continue;
       rows.add(SourceComparison(source: source, stats: row));
     }
-    // Regulated first — it is what most people actually pay.
+    final main = rows.where((row) => row.isDefault).firstOrNull;
     rows.sort((a, b) {
       if (a.isWholesale == b.isWholesale) return a.name.compareTo(b.name);
       return a.isWholesale ? 1 : -1;
     });
-    return rows;
+    if (main == null) return rows;
+    return rows
+        .map((row) => row.matches(main) ? row.alike(main.name) : row)
+        .toList();
   }
 
   /// Whether any series published anything at all for this day.

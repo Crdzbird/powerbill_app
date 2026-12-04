@@ -36,7 +36,7 @@ class CurrentTime extends StatelessWidget {
     final date = _localDate.asCalendarDate;
     // No date yet (loading, or nothing ingested). Show a placeholder rather
     // than today's date, which would claim data the app does not have.
-    final label = date == null ? '--/--/----' : context.l10n.today(date);
+    final label = date == null ? '--' : context.l10n.today(date);
 
     if (_shimmer) return Text(label, style: style);
 

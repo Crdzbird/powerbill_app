@@ -1,5 +1,6 @@
 import 'package:app/models/extensions/ltr_isolate.dart';
 import 'package:app/models/extensions/rounded_price.dart';
+import 'package:app/models/extensions/taxed_window.dart';
 import 'package:app/models/extensions/whole_number.dart';
 import 'package:app/presentation/best_hours/models/appliance.dart';
 import 'package:app/presentation/best_hours/widgets/window_figure.dart';
@@ -47,7 +48,7 @@ final class WindowWorth extends StatelessWidget {
             Expanded(
               child: WindowFigure(
                 label: context.l10n.windowCostLabel,
-                amount: window.costFor(appliance.watts).moneyIn(context),
+                amount: window.costWithTaxFor(appliance.watts).moneyIn(context),
                 caption: context.l10n.assumesPower(
                   appliance.watts.wholeIn(context),
                 ),
@@ -72,7 +73,7 @@ final class WindowWorth extends StatelessWidget {
             ),
             Flexible(
               child: Text(
-                '${window.averagePrice.roundedIn(context)} '
+                '${window.averageWithTax.roundedIn(context)} '
                         '${TextAmountNoTax.defaultUnit}'
                     .ltrIsolated,
                 textAlign: TextAlign.end,

@@ -2,6 +2,7 @@ import 'package:app/models/day_shape.dart';
 import 'package:app/models/extensions/clock_label.dart';
 import 'package:app/models/extensions/ltr_isolate.dart';
 import 'package:app/models/extensions/rounded_price.dart';
+import 'package:app/models/extensions/taxed_window.dart';
 import 'package:app/presentation/best_hours/models/appliance.dart';
 import 'package:app/presentation/best_hours/widgets/window_span.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
@@ -63,7 +64,7 @@ class AlternativeTile extends StatelessWidget {
       ),
       subtitle: Text(
         '${formatSpan(context, window.span)}, '
-        '${'${window.averagePrice.roundedIn(context)} '
+        '${'${window.averageWithTax.roundedIn(context)} '
             '${TextAmountNoTax.defaultUnit}'.ltrIsolated}',
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -71,7 +72,7 @@ class AlternativeTile extends StatelessWidget {
       ),
       trailing: Text(
         context.l10n.estimatedCost(
-          window.costFor(appliance.watts).moneyIn(context),
+          window.costWithTaxFor(appliance.watts).moneyIn(context),
         ),
         style: context.textTheme.labelLarge?.copyWith(
           fontWeight: FontWeight.w700,

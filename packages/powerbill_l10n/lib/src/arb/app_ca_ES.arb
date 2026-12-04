@@ -7,8 +7,8 @@
     "placeholders": {
       "today": {
         "type": "DateTime",
-        "format": "yMd",
-        "example": "11/10/2021",
+        "format": "MMMEd",
+        "example": "Fri, Dec 4",
         "description": "Based on the current date and time"
       }
     }
@@ -236,9 +236,9 @@
   "recommendedSlot": "Comença a les {start}",
   "slotRange": "de {start} a {end}",
   "durationHours": "{hours} h",
-  "estimatedCost": "Uns {cost} EUR",
+  "estimatedCost": "Uns {cost} €",
   "assumesPower": "Estimació, suposant uns {watts} W",
-  "savingVersusWorst": "Estalvia uns {amount} EUR respecte al tram més car",
+  "savingVersusWorst": "Estalvia uns {amount} € respecte al tram més car",
   "otherGoodSlots": "Altres bones hores",
   "tomorrowBadge": "Demà",
   "paidToUse": "El preu baixa de zero en aquest tram",
@@ -549,16 +549,16 @@
   "ranItDone": "Registrat",
   "thisMonthTitle": "Aquest mes",
   "thisMonthRuns": "{count, plural, one{{count} ús registrat} other{{count} usos registrats}}",
-  "thisMonthCost": "Han costat {cost} EUR",
-  "thisMonthSaved": "{saved} EUR menys que a les pitjors hores",
+  "thisMonthCost": "Han costat {cost} €",
+  "thisMonthSaved": "{saved} € menys que a les pitjors hores",
   "thisMonthBasis": "Enfront de la franja més cara de la mateixa durada, cada dia",
   "yourTariffTitle": "La teva tarifa",
   "yourTariffInvite": "Digues-nos què pagues i ho comparem amb el PVPC.",
   "yourTariffNotEnough": "Encara no hi ha prou dies per comparar.",
   "yourTariffAdd": "Afegir la meva tarifa",
   "yourTariffEdit": "Editar",
-  "yourTariffDearer": "La teva costa {gap} EUR/kWh més",
-  "yourTariffCheaper": "La teva costa {gap} EUR/kWh menys",
+  "yourTariffDearer": "La teva costa {gap} €/kWh més",
+  "yourTariffCheaper": "La teva costa {gap} €/kWh menys",
   "yourTariffLevel": "Estan igualades",
   "yourTariffAverages": "La teva {mine}, PVPC {market}, per kWh sense impostos",
   "yourTariffBasis": "Sobre {days} dies, suposant el mateix consum cada hora",
@@ -591,11 +591,11 @@
   "generationCarbon": "{grams} per kWh",
   "generationDaily": "Per a tot el dia. No es publiquen dades per hora.",
   "sharePlan": "Compartir el pla",
-  "sharePlanBody": "{appliance}: de {from} a {to}, uns {cost} EUR",
+  "sharePlanBody": "{appliance}: de {from} a {to}, uns {cost} €",
   "alertTomorrowSwitch": "L'hora més barata de demà",
   "alertTomorrowHint": "T'avisem la tarda en què es publica",
   "digestTitle": "La teva setmana",
-  "digestBody": "{count, plural, one{{count} ús, {cost} EUR.} other{{count} usos, {cost} EUR.}}",
+  "digestBody": "{count, plural, one{{count} ús, {cost} €.} other{{count} usos, {cost} €.}}",
   "digestStreak": "{days} dies seguits.",
   "digestSwitch": "Resum setmanal",
   "digestHint": "Un repàs el diumenge a la tarda al que has posat",
@@ -618,5 +618,37 @@
   "quietHoursHint": "Els avisos arriben igualment, sense so ni vibració",
   "quietHoursFrom": "Des de",
   "quietHoursUntil": "Fins a",
-  "notificationShow": "Mostra"
+  "notificationShow": "Mostra",
+  "startNowUntil": "Comença ara, barat fins a les {end}",
+  "@startNowUntil": {
+    "description": "The headline when the best slot has already started; end is its closing time.",
+    "placeholders": {
+      "end": {
+        "type": "String",
+        "example": "19:00"
+      }
+    }
+  },
+  "cheapestStillToCome": "Més barat del que queda",
+  "@cheapestStillToCome": {
+    "description": "Label for the cheapest interval not yet over, once the day's cheapest has passed."
+  },
+  "pricesIncludeTax": "Els preus mostrats inclouen impostos.",
+  "@pricesIncludeTax": {
+    "description": "Caption stating every price on the screen includes tax."
+  },
+  "compareTaxNote": "Les tarifes inclouen impostos. El mercat majorista es mostra sense impostos.",
+  "@compareTaxNote": {
+    "description": "Caption on the compare screen: tariffs include tax, the wholesale market does not."
+  },
+  "sameAsSourceToday": "Avui, els mateixos preus que {source}",
+  "@sameAsSourceToday": {
+    "description": "Note on a price series whose figures today match the default series, named by source.",
+    "placeholders": {
+      "source": {
+        "type": "String",
+        "example": "PVPC"
+      }
+    }
+  }
 }

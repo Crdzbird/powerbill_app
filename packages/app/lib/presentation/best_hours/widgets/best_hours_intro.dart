@@ -34,7 +34,7 @@ final class BestHoursIntro extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
           child: Text(
-            context.l10n.pricesExcludeTax,
+            context.l10n.pricesIncludeTax,
             style: context.textTheme.labelSmall?.copyWith(
               color: context.colorScheme.onSurfaceVariant,
             ),

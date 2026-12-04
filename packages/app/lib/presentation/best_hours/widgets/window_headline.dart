@@ -8,8 +8,8 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 /// When to start, set as the card's headline, and the span under it.
 ///
 /// The start is the instruction and the rest qualifies it, so the start is
-/// the largest type on the screen. The window's own wall-clock labels are
-/// printed as they came, never reformatted.
+/// the largest type on the screen. A slot already running says to start now,
+/// since "Start at 17:00" read at 17:40 sounds like a missed chance.
 final class WindowHeadline extends StatelessWidget {
   /// Creates the headline for [window].
   const WindowHeadline({
@@ -30,6 +30,7 @@ final class WindowHeadline extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final started = !window.startsAt.isAfter(DateTime.now());
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 4,
@@ -38,9 +39,13 @@ final class WindowHeadline extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                context.l10n.recommendedSlot(
-                  window.startLabel.clockIn(context),
-                ),
+                started
+                    ? context.l10n.startNowUntil(
+                        window.endLabel.clockIn(context),
+                      )
+                    : context.l10n.recommendedSlot(
+                        window.startLabel.clockIn(context),
+                      ),
                 style: context.textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),

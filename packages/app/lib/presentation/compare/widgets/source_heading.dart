@@ -29,9 +29,23 @@ class SourceHeading extends StatelessWidget {
               ),
             ),
             if (comparison.isDefault)
-              Chip(
-                label: Text(context.l10n.defaultSourceBadge),
-                visualDensity: VisualDensity.compact,
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: context.colorScheme.secondaryContainer,
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 2,
+                  ),
+                  child: Text(
+                    context.l10n.defaultSourceBadge,
+                    style: context.textTheme.labelSmall?.copyWith(
+                      color: context.colorScheme.onSecondaryContainer,
+                    ),
+                  ),
+                ),
               ),
           ],
         ),
@@ -69,6 +83,14 @@ class SourceHeading extends StatelessWidget {
             ),
           ],
         ),
+        if (comparison.sameAs case final main?)
+          Text(
+            context.l10n.sameAsSourceToday(main),
+            style: context.textTheme.bodySmall?.copyWith(
+              color: context.colorScheme.onSurfaceVariant,
+              fontStyle: FontStyle.italic,
+            ),
+          ),
       ],
     );
   }

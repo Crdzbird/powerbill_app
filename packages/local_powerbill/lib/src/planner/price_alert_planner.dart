@@ -3,6 +3,7 @@ import 'package:local_powerbill/src/database/powerbill_database.dart';
 import 'package:local_powerbill/src/extension/powerbill_entity_extension.dart';
 import 'package:local_powerbill/src/planner/price_alert.dart';
 import 'package:local_powerbill/src/planner/price_window.dart';
+import 'package:local_powerbill/src/planner/price_window_planner.dart';
 import 'package:local_powerbill/src/planner/threshold_alert.dart';
 
 /// Works out which alerts a day's prices deserve.

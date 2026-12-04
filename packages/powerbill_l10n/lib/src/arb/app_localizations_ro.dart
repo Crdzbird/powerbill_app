@@ -13,7 +13,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String today(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat.yMd(localeName);
+    final intl.DateFormat todayDateFormat = intl.DateFormat.MMMEd(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -452,7 +452,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String estimatedCost(String cost) {
-    return 'Aproximativ $cost EUR';
+    return 'Aproximativ $cost €';
   }
 
   @override
@@ -462,7 +462,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String savingVersusWorst(String amount) {
-    return 'Economisești circa $amount EUR față de intervalul cel mai scump';
+    return 'Economisești circa $amount € față de intervalul cel mai scump';
   }
 
   @override
@@ -897,12 +897,12 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String thisMonthCost(String cost) {
-    return 'Au costat $cost EUR';
+    return 'Au costat $cost €';
   }
 
   @override
   String thisMonthSaved(String saved) {
-    return '$saved EUR mai puțin decât la orele cele mai scumpe';
+    return '$saved € mai puțin decât la orele cele mai scumpe';
   }
 
   @override
@@ -928,12 +928,12 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String yourTariffDearer(String gap) {
-    return 'Al tău costă $gap EUR/kWh mai mult';
+    return 'Al tău costă $gap €/kWh mai mult';
   }
 
   @override
   String yourTariffCheaper(String gap) {
-    return 'Al tău costă $gap EUR/kWh mai puțin';
+    return 'Al tău costă $gap €/kWh mai puțin';
   }
 
   @override
@@ -1052,7 +1052,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String sharePlanBody(String appliance, String from, String to, String cost) {
-    return '$appliance: de la $from la $to, circa $cost EUR';
+    return '$appliance: de la $from la $to, circa $cost €';
   }
 
   @override
@@ -1069,9 +1069,9 @@ class AppLocalizationsRo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count de porniri, $cost EUR.',
-      few: '$count porniri, $cost EUR.',
-      one: '$count pornire, $cost EUR.',
+      other: '$count de porniri, $cost €.',
+      few: '$count porniri, $cost €.',
+      one: '$count pornire, $cost €.',
     );
     return '$_temp0';
   }
@@ -1159,6 +1159,26 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get notificationShow => 'Arată';
+
+  @override
+  String startNowUntil(String end) {
+    return 'Pornește acum, ieftin până la $end';
+  }
+
+  @override
+  String get cheapestStillToCome => 'Cel mai ieftin de acum';
+
+  @override
+  String get pricesIncludeTax => 'Prețurile afișate includ taxele.';
+
+  @override
+  String get compareTaxNote =>
+      'Tarifele includ taxele. Piața angro este afișată fără taxe.';
+
+  @override
+  String sameAsSourceToday(String source) {
+    return 'Azi, aceleași prețuri ca $source';
+  }
 }
 
 /// The translations for Romanian Moldavian Moldovan, as used in Romania (`ro_RO`).
@@ -1170,7 +1190,7 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String today(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat.yMd(localeName);
+    final intl.DateFormat todayDateFormat = intl.DateFormat.MMMEd(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -1609,7 +1629,7 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String estimatedCost(String cost) {
-    return 'Aproximativ $cost EUR';
+    return 'Aproximativ $cost €';
   }
 
   @override
@@ -1619,7 +1639,7 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String savingVersusWorst(String amount) {
-    return 'Economisești circa $amount EUR față de intervalul cel mai scump';
+    return 'Economisești circa $amount € față de intervalul cel mai scump';
   }
 
   @override
@@ -2054,12 +2074,12 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String thisMonthCost(String cost) {
-    return 'Au costat $cost EUR';
+    return 'Au costat $cost €';
   }
 
   @override
   String thisMonthSaved(String saved) {
-    return '$saved EUR mai puțin decât la orele cele mai scumpe';
+    return '$saved € mai puțin decât la orele cele mai scumpe';
   }
 
   @override
@@ -2085,12 +2105,12 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String yourTariffDearer(String gap) {
-    return 'Al tău costă $gap EUR/kWh mai mult';
+    return 'Al tău costă $gap €/kWh mai mult';
   }
 
   @override
   String yourTariffCheaper(String gap) {
-    return 'Al tău costă $gap EUR/kWh mai puțin';
+    return 'Al tău costă $gap €/kWh mai puțin';
   }
 
   @override
@@ -2209,7 +2229,7 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String sharePlanBody(String appliance, String from, String to, String cost) {
-    return '$appliance: de la $from la $to, circa $cost EUR';
+    return '$appliance: de la $from la $to, circa $cost €';
   }
 
   @override
@@ -2226,9 +2246,9 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count de porniri, $cost EUR.',
-      few: '$count porniri, $cost EUR.',
-      one: '$count pornire, $cost EUR.',
+      other: '$count de porniri, $cost €.',
+      few: '$count porniri, $cost €.',
+      one: '$count pornire, $cost €.',
     );
     return '$_temp0';
   }
@@ -2316,4 +2336,24 @@ class AppLocalizationsRoRo extends AppLocalizationsRo {
 
   @override
   String get notificationShow => 'Arată';
+
+  @override
+  String startNowUntil(String end) {
+    return 'Pornește acum, ieftin până la $end';
+  }
+
+  @override
+  String get cheapestStillToCome => 'Cel mai ieftin de acum';
+
+  @override
+  String get pricesIncludeTax => 'Prețurile afișate includ taxele.';
+
+  @override
+  String get compareTaxNote =>
+      'Tarifele includ taxele. Piața angro este afișată fără taxe.';
+
+  @override
+  String sameAsSourceToday(String source) {
+    return 'Azi, aceleași prețuri ca $source';
+  }
 }

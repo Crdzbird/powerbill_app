@@ -1,3 +1,4 @@
+import 'package:app/models/extensions/taxed_window.dart';
 import 'package:app/presentation/best_hours/models/appliance.dart';
 import 'package:app/presentation/best_hours/models/appliance_run.dart';
 import 'package:app/presentation/best_hours/models/run_log.dart';
@@ -31,7 +32,7 @@ final class RunsCubit extends Cubit<List<ApplianceRun>> {
       name: appliance.name,
       preset: appliance.preset,
       startsAt: window.startsAt,
-      cost: window.costFor(appliance.watts),
+      cost: window.costWithTaxFor(appliance.watts),
       saved: saving ?? Decimal.zero,
       localDate: window.localDate,
     );

@@ -13,7 +13,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String today(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat.yMd(localeName);
+    final intl.DateFormat todayDateFormat = intl.DateFormat.MMMEd(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -1156,6 +1156,26 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationShow => 'عرض';
+
+  @override
+  String startNowUntil(String end) {
+    return 'ابدأ الآن، رخيص حتى $end';
+  }
+
+  @override
+  String get cheapestStillToCome => 'الأرخص فيما تبقى';
+
+  @override
+  String get pricesIncludeTax => 'الأسعار المعروضة تشمل الضريبة.';
+
+  @override
+  String get compareTaxNote =>
+      'أسعار التعرفة تشمل الضريبة، وسعر سوق الجملة بدون ضريبة.';
+
+  @override
+  String sameAsSourceToday(String source) {
+    return 'نفس أسعار $source اليوم';
+  }
 }
 
 /// The translations for Arabic, as used in Saudi Arabia (`ar_SA`).
@@ -1167,7 +1187,7 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
 
   @override
   String today(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat.yMd(localeName);
+    final intl.DateFormat todayDateFormat = intl.DateFormat.MMMEd(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -2310,4 +2330,24 @@ class AppLocalizationsArSa extends AppLocalizationsAr {
 
   @override
   String get notificationShow => 'عرض';
+
+  @override
+  String startNowUntil(String end) {
+    return 'ابدأ الآن، رخيص حتى $end';
+  }
+
+  @override
+  String get cheapestStillToCome => 'الأرخص فيما تبقى';
+
+  @override
+  String get pricesIncludeTax => 'الأسعار المعروضة تشمل الضريبة.';
+
+  @override
+  String get compareTaxNote =>
+      'أسعار التعرفة تشمل الضريبة، وسعر سوق الجملة بدون ضريبة.';
+
+  @override
+  String sameAsSourceToday(String source) {
+    return 'نفس أسعار $source اليوم';
+  }
 }

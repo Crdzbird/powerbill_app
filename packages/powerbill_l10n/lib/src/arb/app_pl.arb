@@ -7,8 +7,8 @@
     "placeholders": {
       "today": {
         "type": "DateTime",
-        "format": "yMd",
-        "example": "11.10.2021",
+        "format": "MMMEd",
+        "example": "Fri, Dec 4",
         "description": "Based on the current date and time"
       }
     }
@@ -236,9 +236,9 @@
   "recommendedSlot": "Zacznij o {start}",
   "slotRange": "od {start} do {end}",
   "durationHours": "{hours} h",
-  "estimatedCost": "Około {cost} EUR",
+  "estimatedCost": "Około {cost} €",
   "assumesPower": "Szacunek przy założeniu około {watts} W",
-  "savingVersusWorst": "Oszczędza około {amount} EUR wobec najdroższego przedziału",
+  "savingVersusWorst": "Oszczędza około {amount} € wobec najdroższego przedziału",
   "otherGoodSlots": "Inne dobre pory",
   "tomorrowBadge": "Jutro",
   "paidToUse": "Cena spada poniżej zera w tym przedziale",
@@ -549,16 +549,16 @@
   "ranItDone": "Zapisano",
   "thisMonthTitle": "W tym miesiącu",
   "thisMonthRuns": "{count, plural, one{{count} uruchomienie} few{{count} uruchomienia} many{{count} uruchomień} other{{count} uruchomienia}}",
-  "thisMonthCost": "Kosztowały {cost} EUR",
-  "thisMonthSaved": "{saved} EUR mniej niż w najgorszych godzinach",
+  "thisMonthCost": "Kosztowały {cost} €",
+  "thisMonthSaved": "{saved} € mniej niż w najgorszych godzinach",
   "thisMonthBasis": "W porównaniu z najdroższym oknem tej samej długości, każdego dnia",
   "yourTariffTitle": "Twoja taryfa",
   "yourTariffInvite": "Powiedz nam, ile płacisz, a porównamy to z PVPC.",
   "yourTariffNotEnough": "Za mało dni, aby porównać.",
   "yourTariffAdd": "Dodaj moją taryfę",
   "yourTariffEdit": "Edytuj",
-  "yourTariffDearer": "Twoja kosztuje {gap} EUR/kWh więcej",
-  "yourTariffCheaper": "Twoja kosztuje {gap} EUR/kWh mniej",
+  "yourTariffDearer": "Twoja kosztuje {gap} €/kWh więcej",
+  "yourTariffCheaper": "Twoja kosztuje {gap} €/kWh mniej",
   "yourTariffLevel": "Obie są na równi",
   "yourTariffAverages": "Twoja {mine}, PVPC {market}, za kWh bez podatku",
   "yourTariffBasis": "Przez {days} dni, przy tym samym zużyciu w każdej godzinie",
@@ -591,11 +591,11 @@
   "generationCarbon": "{grams} na kWh",
   "generationDaily": "Dla całego dnia. Dane godzinowe nie są publikowane.",
   "sharePlan": "Udostępnij plan",
-  "sharePlanBody": "{appliance}: od {from} do {to}, około {cost} EUR",
+  "sharePlanBody": "{appliance}: od {from} do {to}, około {cost} €",
   "alertTomorrowSwitch": "Najtańsza godzina jutro",
   "alertTomorrowHint": "Wieczorem w dniu publikacji",
   "digestTitle": "Twój tydzień",
-  "digestBody": "{count, plural, one{{count} uruchomienie, {cost} EUR.} few{{count} uruchomienia, {cost} EUR.} many{{count} uruchomień, {cost} EUR.} other{{count} uruchomienia, {cost} EUR.}}",
+  "digestBody": "{count, plural, one{{count} uruchomienie, {cost} €.} few{{count} uruchomienia, {cost} €.} many{{count} uruchomień, {cost} €.} other{{count} uruchomienia, {cost} €.}}",
   "digestStreak": "{days} dni z rzędu.",
   "digestSwitch": "Podsumowanie tygodnia",
   "digestHint": "W niedzielę wieczorem, co uruchomiłeś",
@@ -618,5 +618,37 @@
   "quietHoursHint": "Alerty nadal przychodzą, bez dźwięku i wibracji",
   "quietHoursFrom": "Od",
   "quietHoursUntil": "Do",
-  "notificationShow": "Pokaż"
+  "notificationShow": "Pokaż",
+  "startNowUntil": "Zacznij teraz, tanio do {end}",
+  "@startNowUntil": {
+    "description": "The headline when the best slot has already started; end is its closing time.",
+    "placeholders": {
+      "end": {
+        "type": "String",
+        "example": "19:00"
+      }
+    }
+  },
+  "cheapestStillToCome": "Najtańsza z pozostałych",
+  "@cheapestStillToCome": {
+    "description": "Label for the cheapest interval not yet over, once the day's cheapest has passed."
+  },
+  "pricesIncludeTax": "Podane ceny zawierają podatek.",
+  "@pricesIncludeTax": {
+    "description": "Caption stating every price on the screen includes tax."
+  },
+  "compareTaxNote": "Ceny taryf zawierają podatek. Rynek hurtowy jest podany bez podatku.",
+  "@compareTaxNote": {
+    "description": "Caption on the compare screen: tariffs include tax, the wholesale market does not."
+  },
+  "sameAsSourceToday": "Dziś te same ceny co {source}",
+  "@sameAsSourceToday": {
+    "description": "Note on a price series whose figures today match the default series, named by source.",
+    "placeholders": {
+      "source": {
+        "type": "String",
+        "example": "PVPC"
+      }
+    }
+  }
 }

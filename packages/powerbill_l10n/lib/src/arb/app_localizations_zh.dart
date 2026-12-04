@@ -13,7 +13,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String today(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat.yMd(localeName);
+    final intl.DateFormat todayDateFormat = intl.DateFormat.MMMEd(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -450,7 +450,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String estimatedCost(String cost) {
-    return '约 $cost EUR';
+    return '约 €$cost';
   }
 
   @override
@@ -460,7 +460,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String savingVersusWorst(String amount) {
-    return '比最贵的时段约省 $amount EUR';
+    return '比最贵的时段约省 €$amount';
   }
 
   @override
@@ -872,12 +872,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String thisMonthCost(String cost) {
-    return '共计 $cost EUR';
+    return '共计 €$cost';
   }
 
   @override
   String thisMonthSaved(String saved) {
-    return '比最贵的时段少 $saved EUR';
+    return '比最贵的时段少 €$saved';
   }
 
   @override
@@ -900,12 +900,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String yourTariffDearer(String gap) {
-    return '你的电价每 kWh 贵 $gap EUR';
+    return '你的电价每 kWh 贵 €$gap';
   }
 
   @override
   String yourTariffCheaper(String gap) {
-    return '你的电价每 kWh 便宜 $gap EUR';
+    return '你的电价每 kWh 便宜 €$gap';
   }
 
   @override
@@ -1022,7 +1022,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String sharePlanBody(String appliance, String from, String to, String cost) {
-    return '$appliance：$from 至 $to，约 $cost EUR';
+    return '$appliance：$from 至 $to，约 €$cost';
   }
 
   @override
@@ -1039,7 +1039,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 次运行，$cost EUR。',
+      other: '$count 次运行，€$cost。',
     );
     return '$_temp0';
   }
@@ -1124,6 +1124,25 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get notificationShow => '查看';
+
+  @override
+  String startNowUntil(String end) {
+    return '现在开始，$end 前都便宜';
+  }
+
+  @override
+  String get cheapestStillToCome => '接下来最便宜';
+
+  @override
+  String get pricesIncludeTax => '显示的电价含税。';
+
+  @override
+  String get compareTaxNote => '管制电价含税，批发市场价格不含税。';
+
+  @override
+  String sameAsSourceToday(String source) {
+    return '今天与 $source 价格相同';
+  }
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -1135,7 +1154,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String today(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat.yMd(localeName);
+    final intl.DateFormat todayDateFormat = intl.DateFormat.MMMEd(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -1572,7 +1591,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String estimatedCost(String cost) {
-    return '约 $cost EUR';
+    return '约 €$cost';
   }
 
   @override
@@ -1582,7 +1601,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String savingVersusWorst(String amount) {
-    return '比最贵的时段约省 $amount EUR';
+    return '比最贵的时段约省 €$amount';
   }
 
   @override
@@ -1994,12 +2013,12 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String thisMonthCost(String cost) {
-    return '共计 $cost EUR';
+    return '共计 €$cost';
   }
 
   @override
   String thisMonthSaved(String saved) {
-    return '比最贵的时段少 $saved EUR';
+    return '比最贵的时段少 €$saved';
   }
 
   @override
@@ -2022,12 +2041,12 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String yourTariffDearer(String gap) {
-    return '你的电价每 kWh 贵 $gap EUR';
+    return '你的电价每 kWh 贵 €$gap';
   }
 
   @override
   String yourTariffCheaper(String gap) {
-    return '你的电价每 kWh 便宜 $gap EUR';
+    return '你的电价每 kWh 便宜 €$gap';
   }
 
   @override
@@ -2144,7 +2163,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String sharePlanBody(String appliance, String from, String to, String cost) {
-    return '$appliance：$from 至 $to，约 $cost EUR';
+    return '$appliance：$from 至 $to，约 €$cost';
   }
 
   @override
@@ -2161,7 +2180,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 次运行，$cost EUR。',
+      other: '$count 次运行，€$cost。',
     );
     return '$_temp0';
   }
@@ -2246,4 +2265,23 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get notificationShow => '查看';
+
+  @override
+  String startNowUntil(String end) {
+    return '现在开始，$end 前都便宜';
+  }
+
+  @override
+  String get cheapestStillToCome => '接下来最便宜';
+
+  @override
+  String get pricesIncludeTax => '显示的电价含税。';
+
+  @override
+  String get compareTaxNote => '管制电价含税，批发市场价格不含税。';
+
+  @override
+  String sameAsSourceToday(String source) {
+    return '今天与 $source 价格相同';
+  }
 }

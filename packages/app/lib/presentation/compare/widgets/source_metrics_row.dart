@@ -16,8 +16,6 @@ class SourceMetricsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final stats = comparison.stats;
-
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: PowerbillSpacing.space2,
@@ -25,14 +23,14 @@ class SourceMetricsRow extends StatelessWidget {
         Expanded(
           child: SourceMetric(
             label: context.l10n.cheapestLabel,
-            value: stats.min,
+            value: comparison.low,
             unit: comparison.unit,
           ),
         ),
         Expanded(
           child: SourceMetric(
             label: context.l10n.averagePriceLabel,
-            value: stats.average,
+            value: comparison.average,
             unit: comparison.unit,
             emphasised: true,
           ),
@@ -40,7 +38,7 @@ class SourceMetricsRow extends StatelessWidget {
         Expanded(
           child: SourceMetric(
             label: context.l10n.dearestLabel,
-            value: stats.max,
+            value: comparison.high,
             unit: comparison.unit,
           ),
         ),

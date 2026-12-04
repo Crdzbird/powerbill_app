@@ -11,7 +11,7 @@ import 'package:app/presentation/compare/cubit/compare_cubit.dart';
 /// Null when no source published anything to draw.
 ({double min, double max})? compareAxis(List<SourceComparison> rows) {
   final values = [
-    for (final row in rows) ...[row.stats.min, row.stats.max],
+    for (final row in rows) ...[row.low, row.high],
   ].nonNulls.map((value) => value.toDouble()).toList();
   if (values.isEmpty) return null;
   return (

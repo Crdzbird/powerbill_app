@@ -85,7 +85,7 @@ final class TrendChart extends StatelessWidget {
                     horizontalInterval(yRange.min, yRange.max),
                   ),
                   lineTouchData: trendTouch(context),
-                  extraLinesData: nowMarker(context, _current, yRange),
+                  extraLinesData: nowMarker(context, _current, yRange, spots),
                   lineBarsData: [
                     priceSeries(
                       context,

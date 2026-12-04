@@ -7,8 +7,8 @@
     "placeholders": {
       "today": {
         "type": "DateTime",
-        "format": "yMd",
-        "example": "11/10/2021",
+        "format": "MMMEd",
+        "example": "Fri, Dec 4",
         "description": "Based on the current date and time"
       }
     }
@@ -245,7 +245,7 @@
       }
     }
   },
-  "estimatedCost": "约 {cost} EUR",
+  "estimatedCost": "约 €{cost}",
   "@estimatedCost": {
     "description": "Estimated run cost",
     "placeholders": {
@@ -263,7 +263,7 @@
       }
     }
   },
-  "savingVersusWorst": "比最贵的时段约省 {amount} EUR",
+  "savingVersusWorst": "比最贵的时段约省 €{amount}",
   "@savingVersusWorst": {
     "description": "Saving against the worst window",
     "placeholders": {
@@ -608,16 +608,16 @@
   "ranItDone": "已记录",
   "thisMonthTitle": "本月",
   "thisMonthRuns": "{count, plural, other{已记录 {count} 次运行}}",
-  "thisMonthCost": "共计 {cost} EUR",
-  "thisMonthSaved": "比最贵的时段少 {saved} EUR",
+  "thisMonthCost": "共计 €{cost}",
+  "thisMonthSaved": "比最贵的时段少 €{saved}",
   "thisMonthBasis": "与每天相同时长的最贵时段相比",
   "yourTariffTitle": "你的电价",
   "yourTariffInvite": "告诉应用你支付的电价，它会与 PVPC 进行比较。",
   "yourTariffNotEnough": "缓存的天数还不够，无法比较。",
   "yourTariffAdd": "添加我的电价",
   "yourTariffEdit": "编辑",
-  "yourTariffDearer": "你的电价每 kWh 贵 {gap} EUR",
-  "yourTariffCheaper": "你的电价每 kWh 便宜 {gap} EUR",
+  "yourTariffDearer": "你的电价每 kWh 贵 €{gap}",
+  "yourTariffCheaper": "你的电价每 kWh 便宜 €{gap}",
   "yourTariffLevel": "两者持平",
   "yourTariffAverages": "你的 {mine}，PVPC {market}，每 kWh 税前",
   "yourTariffBasis": "基于 {days} 天，假设每小时用电相同",
@@ -650,11 +650,11 @@
   "generationCarbon": "每 kWh {grams}",
   "generationDaily": "全天数据。不发布逐小时数据。",
   "sharePlan": "分享计划",
-  "sharePlanBody": "{appliance}：{from} 至 {to}，约 {cost} EUR",
+  "sharePlanBody": "{appliance}：{from} 至 {to}，约 €{cost}",
   "alertTomorrowSwitch": "明天最便宜的小时",
   "alertTomorrowHint": "在次日电价发布的当晚提醒",
   "digestTitle": "你的一周",
-  "digestBody": "{count, plural, other{{count} 次运行，{cost} EUR。}}",
+  "digestBody": "{count, plural, other{{count} 次运行，€{cost}。}}",
   "digestStreak": "连续 {days} 天。",
   "digestSwitch": "每周总结",
   "digestHint": "周日晚上回顾你运行过的电器",
@@ -677,5 +677,37 @@
   "quietHoursHint": "提醒照常送达，但不响铃也不振动",
   "quietHoursFrom": "开始",
   "quietHoursUntil": "结束",
-  "notificationShow": "查看"
+  "notificationShow": "查看",
+  "startNowUntil": "现在开始，{end} 前都便宜",
+  "@startNowUntil": {
+    "description": "The headline when the best slot has already started; end is its closing time.",
+    "placeholders": {
+      "end": {
+        "type": "String",
+        "example": "19:00"
+      }
+    }
+  },
+  "cheapestStillToCome": "接下来最便宜",
+  "@cheapestStillToCome": {
+    "description": "Label for the cheapest interval not yet over, once the day's cheapest has passed."
+  },
+  "pricesIncludeTax": "显示的电价含税。",
+  "@pricesIncludeTax": {
+    "description": "Caption stating every price on the screen includes tax."
+  },
+  "compareTaxNote": "管制电价含税，批发市场价格不含税。",
+  "@compareTaxNote": {
+    "description": "Caption on the compare screen: tariffs include tax, the wholesale market does not."
+  },
+  "sameAsSourceToday": "今天与 {source} 价格相同",
+  "@sameAsSourceToday": {
+    "description": "Note on a price series whose figures today match the default series, named by source.",
+    "placeholders": {
+      "source": {
+        "type": "String",
+        "example": "PVPC"
+      }
+    }
+  }
 }

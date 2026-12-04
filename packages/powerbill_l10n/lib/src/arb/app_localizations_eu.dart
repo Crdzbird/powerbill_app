@@ -13,7 +13,7 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String today(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat.yMd(localeName);
+    final intl.DateFormat todayDateFormat = intl.DateFormat.MMMEd(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -453,7 +453,7 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String estimatedCost(String cost) {
-    return '$cost EUR inguru';
+    return '$cost € inguru';
   }
 
   @override
@@ -463,7 +463,7 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String savingVersusWorst(String amount) {
-    return '$amount EUR inguru aurrezten ditu tarterik garestienarekin alderatuta';
+    return '$amount € inguru aurrezten ditu tarterik garestienarekin alderatuta';
   }
 
   @override
@@ -900,12 +900,12 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String thisMonthCost(String cost) {
-    return '$cost EUR kostatu dira';
+    return '$cost € kostatu dira';
   }
 
   @override
   String thisMonthSaved(String saved) {
-    return '$saved EUR gutxiago ordu txarrenetan baino';
+    return '$saved € gutxiago ordu txarrenetan baino';
   }
 
   @override
@@ -931,12 +931,12 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String yourTariffDearer(String gap) {
-    return 'Zurea $gap EUR/kWh garestiagoa da';
+    return 'Zurea $gap €/kWh garestiagoa da';
   }
 
   @override
   String yourTariffCheaper(String gap) {
-    return 'Zurea $gap EUR/kWh merkeagoa da';
+    return 'Zurea $gap €/kWh merkeagoa da';
   }
 
   @override
@@ -1055,7 +1055,7 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String sharePlanBody(String appliance, String from, String to, String cost) {
-    return '$appliance: ${from}etatik ${to}etara, $cost EUR inguru';
+    return '$appliance: ${from}etatik ${to}etara, $cost € inguru';
   }
 
   @override
@@ -1073,8 +1073,8 @@ class AppLocalizationsEu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count erabilera, $cost EUR.',
-      one: 'erabilera $count, $cost EUR.',
+      other: '$count erabilera, $cost €.',
+      one: 'erabilera $count, $cost €.',
     );
     return '$_temp0';
   }
@@ -1161,6 +1161,26 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get notificationShow => 'Erakutsi';
+
+  @override
+  String startNowUntil(String end) {
+    return 'Hasi orain, merke $end arte';
+  }
+
+  @override
+  String get cheapestStillToCome => 'Gelditzen denaren merkeena';
+
+  @override
+  String get pricesIncludeTax => 'Erakutsitako prezioek zergak barne dituzte.';
+
+  @override
+  String get compareTaxNote =>
+      'Tarifek zergak barne dituzte. Handizkako merkatua zergarik gabe erakusten da.';
+
+  @override
+  String sameAsSourceToday(String source) {
+    return 'Gaur, $source(r)en prezio berberak';
+  }
 }
 
 /// The translations for Basque, as used in Spain (`eu_ES`).
@@ -1172,7 +1192,7 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String today(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat.yMd(localeName);
+    final intl.DateFormat todayDateFormat = intl.DateFormat.MMMEd(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -1612,7 +1632,7 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String estimatedCost(String cost) {
-    return '$cost EUR inguru';
+    return '$cost € inguru';
   }
 
   @override
@@ -1622,7 +1642,7 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String savingVersusWorst(String amount) {
-    return '$amount EUR inguru aurrezten ditu tarterik garestienarekin alderatuta';
+    return '$amount € inguru aurrezten ditu tarterik garestienarekin alderatuta';
   }
 
   @override
@@ -2059,12 +2079,12 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String thisMonthCost(String cost) {
-    return '$cost EUR kostatu dira';
+    return '$cost € kostatu dira';
   }
 
   @override
   String thisMonthSaved(String saved) {
-    return '$saved EUR gutxiago ordu txarrenetan baino';
+    return '$saved € gutxiago ordu txarrenetan baino';
   }
 
   @override
@@ -2090,12 +2110,12 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String yourTariffDearer(String gap) {
-    return 'Zurea $gap EUR/kWh garestiagoa da';
+    return 'Zurea $gap €/kWh garestiagoa da';
   }
 
   @override
   String yourTariffCheaper(String gap) {
-    return 'Zurea $gap EUR/kWh merkeagoa da';
+    return 'Zurea $gap €/kWh merkeagoa da';
   }
 
   @override
@@ -2214,7 +2234,7 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String sharePlanBody(String appliance, String from, String to, String cost) {
-    return '$appliance: ${from}etatik ${to}etara, $cost EUR inguru';
+    return '$appliance: ${from}etatik ${to}etara, $cost € inguru';
   }
 
   @override
@@ -2232,8 +2252,8 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count erabilera, $cost EUR.',
-      one: 'erabilera $count, $cost EUR.',
+      other: '$count erabilera, $cost €.',
+      one: 'erabilera $count, $cost €.',
     );
     return '$_temp0';
   }
@@ -2320,4 +2340,24 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
 
   @override
   String get notificationShow => 'Erakutsi';
+
+  @override
+  String startNowUntil(String end) {
+    return 'Hasi orain, merke $end arte';
+  }
+
+  @override
+  String get cheapestStillToCome => 'Gelditzen denaren merkeena';
+
+  @override
+  String get pricesIncludeTax => 'Erakutsitako prezioek zergak barne dituzte.';
+
+  @override
+  String get compareTaxNote =>
+      'Tarifek zergak barne dituzte. Handizkako merkatua zergarik gabe erakusten da.';
+
+  @override
+  String sameAsSourceToday(String source) {
+    return 'Gaur, $source(r)en prezio berberak';
+  }
 }

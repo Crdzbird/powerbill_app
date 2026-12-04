@@ -7,8 +7,8 @@
     "placeholders": {
       "today": {
         "type": "DateTime",
-        "format": "yMd",
-        "example": "11.10.2021",
+        "format": "MMMEd",
+        "example": "Fri, Dec 4",
         "description": "Based on the current date and time"
       }
     }
@@ -236,9 +236,9 @@
   "recommendedSlot": "Начать в {start}",
   "slotRange": "с {start} до {end}",
   "durationHours": "{hours} ч",
-  "estimatedCost": "Около {cost} EUR",
+  "estimatedCost": "Около {cost} €",
   "assumesPower": "Оценка при мощности около {watts} Вт",
-  "savingVersusWorst": "Экономит около {amount} EUR по сравнению с самым дорогим интервалом",
+  "savingVersusWorst": "Экономит около {amount} € по сравнению с самым дорогим интервалом",
   "otherGoodSlots": "Другие удачные часы",
   "tomorrowBadge": "Завтра",
   "paidToUse": "В этом интервале цена опускается ниже нуля",
@@ -549,16 +549,16 @@
   "ranItDone": "Записано",
   "thisMonthTitle": "В этом месяце",
   "thisMonthRuns": "{count, plural, one{{count} запуск} few{{count} запуска} many{{count} запусков} other{{count} запуска}}",
-  "thisMonthCost": "Они обошлись в {cost} EUR",
-  "thisMonthSaved": "На {saved} EUR меньше, чем в худшие часы",
+  "thisMonthCost": "Они обошлись в {cost} €",
+  "thisMonthSaved": "На {saved} € меньше, чем в худшие часы",
   "thisMonthBasis": "По сравнению с самым дорогим окном той же длины, каждый день",
   "yourTariffTitle": "Ваш тариф",
   "yourTariffInvite": "Скажите, сколько вы платите, и мы сравним с PVPC.",
   "yourTariffNotEnough": "Пока недостаточно дней для сравнения.",
   "yourTariffAdd": "Добавить мой тариф",
   "yourTariffEdit": "Изменить",
-  "yourTariffDearer": "Ваш дороже на {gap} EUR/кВтч",
-  "yourTariffCheaper": "Ваш дешевле на {gap} EUR/кВтч",
+  "yourTariffDearer": "Ваш дороже на {gap} €/кВтч",
+  "yourTariffCheaper": "Ваш дешевле на {gap} €/кВтч",
   "yourTariffLevel": "Оба вровень",
   "yourTariffAverages": "Ваш {mine}, PVPC {market}, за кВтч без налогов",
   "yourTariffBasis": "За {days} дней, при одинаковом потреблении каждый час",
@@ -591,11 +591,11 @@
   "generationCarbon": "{grams} на кВтч",
   "generationDaily": "За весь день. Почасовые данные не публикуются.",
   "sharePlan": "Поделиться планом",
-  "sharePlanBody": "{appliance}: с {from} до {to}, около {cost} EUR",
+  "sharePlanBody": "{appliance}: с {from} до {to}, около {cost} €",
   "alertTomorrowSwitch": "Самый дешёвый час завтра",
   "alertTomorrowHint": "Вечером в день публикации",
   "digestTitle": "Ваша неделя",
-  "digestBody": "{count, plural, one{{count} запуск, {cost} EUR.} few{{count} запуска, {cost} EUR.} many{{count} запусков, {cost} EUR.} other{{count} запуска, {cost} EUR.}}",
+  "digestBody": "{count, plural, one{{count} запуск, {cost} €.} few{{count} запуска, {cost} €.} many{{count} запусков, {cost} €.} other{{count} запуска, {cost} €.}}",
   "digestStreak": "{days} дней подряд.",
   "digestSwitch": "Итоги недели",
   "digestHint": "В воскресенье вечером, что вы включали",
@@ -618,5 +618,37 @@
   "quietHoursHint": "Уведомления приходят без звука и вибрации",
   "quietHoursFrom": "С",
   "quietHoursUntil": "До",
-  "notificationShow": "Показать"
+  "notificationShow": "Показать",
+  "startNowUntil": "Начните сейчас, дёшево до {end}",
+  "@startNowUntil": {
+    "description": "The headline when the best slot has already started; end is its closing time.",
+    "placeholders": {
+      "end": {
+        "type": "String",
+        "example": "19:00"
+      }
+    }
+  },
+  "cheapestStillToCome": "Минимум впереди",
+  "@cheapestStillToCome": {
+    "description": "Label for the cheapest interval not yet over, once the day's cheapest has passed."
+  },
+  "pricesIncludeTax": "Указанные цены с налогом.",
+  "@pricesIncludeTax": {
+    "description": "Caption stating every price on the screen includes tax."
+  },
+  "compareTaxNote": "Цены тарифов с налогом. Оптовый рынок показан без налога.",
+  "@compareTaxNote": {
+    "description": "Caption on the compare screen: tariffs include tax, the wholesale market does not."
+  },
+  "sameAsSourceToday": "Сегодня цены как у {source}",
+  "@sameAsSourceToday": {
+    "description": "Note on a price series whose figures today match the default series, named by source.",
+    "placeholders": {
+      "source": {
+        "type": "String",
+        "example": "PVPC"
+      }
+    }
+  }
 }

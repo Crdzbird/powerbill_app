@@ -45,10 +45,10 @@ final class BestHoursLoaded extends BestHoursState {
       windows.length <= 1 ? const [] : windows.sublist(1);
 
   /// What the best slot costs for the selected load.
-  Decimal? get bestCost => best?.costFor(appliance.watts);
+  Decimal? get bestCost => best?.costWithTaxFor(appliance.watts);
 
   /// What the worst slot would have cost for the same load.
-  Decimal? get dearestCost => dearest?.costFor(appliance.watts);
+  Decimal? get dearestCost => dearest?.costWithTaxFor(appliance.watts);
 
   /// How much running at [best] saves against the worst slot of the day.
   /// Null with nothing to compare against, and zero rather than negative.

@@ -10,7 +10,8 @@ import 'package:powerbill_l10n/powerbill_l10n.dart';
 ///
 /// Both used to be pinned to one pattern for every language: the date to
 /// `d/MM/yyyy`, which an American reads as the eleventh of April, and the
-/// euro to `€0.40`, which no Spanish price list writes.
+/// euro to `€0.40`, which no Spanish price list writes. The date names the
+/// weekday, since which day it is matters more here than which year.
 void main() {
   setUpAll(initializeDateFormatting);
 
@@ -20,10 +21,10 @@ void main() {
       AppLocalizations.delegate.load(locale);
 
   test('the date is written in each language order', () async {
-    expect((await load(const Locale('en', 'EN'))).today(day), '11/4/2026');
-    expect((await load(const Locale('es', 'ES'))).today(day), '4/11/2026');
-    expect((await load(const Locale('de', 'DE'))).today(day), '4.11.2026');
-    expect((await load(const Locale('zh', 'CN'))).today(day), '2026/11/4');
+    expect((await load(const Locale('en', 'EN'))).today(day), 'Wed, Nov 4');
+    expect((await load(const Locale('es', 'ES'))).today(day), 'mié, 4 nov');
+    expect((await load(const Locale('de', 'DE'))).today(day), 'Mi., 4. Nov.');
+    expect((await load(const Locale('zh', 'CN'))).today(day), '11月4日周三');
   });
 
   test('the euro sits where each language puts it', () async {

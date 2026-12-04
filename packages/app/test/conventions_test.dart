@@ -88,7 +88,6 @@ void main() {
     'packages/app/lib/models/extensions/build_context_extension.dart': 215,
     'packages/app/lib/presentation/app/screen/app_screen.dart': 129,
     'packages/app/lib/presentation/best_hours/view/best_hours_view.dart': 148,
-    'packages/app/lib/presentation/compare/cubit/compare_state.dart': 103,
     'packages/app/lib/presentation/compare/view/compare_view.dart': 131,
     'packages/app/lib/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart':
         176,
@@ -122,7 +121,6 @@ void main() {
         102,
     'packages/local_powerbill/lib/src/extension/powerbill_list_entity_extension.dart':
         129,
-    'packages/local_powerbill/lib/src/planner/price_window.dart': 164,
     'packages/powerbill_repository/lib/src/powerbill_repository.dart': 125,
     'packages/powerbill_repository/lib/src/powerbill_usecase.dart': 280,
     'packages/powerbill_ui/lib/src/widgets/fading_edge_scrollview.dart': 309,

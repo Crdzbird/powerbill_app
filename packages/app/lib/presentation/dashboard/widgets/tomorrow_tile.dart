@@ -1,4 +1,5 @@
 import 'package:app/models/day_against.dart';
+import 'package:app/models/extensions/clock_label.dart';
 import 'package:app/models/extensions/ltr_isolate.dart';
 import 'package:app/models/extensions/period_range.dart';
 import 'package:app/models/extensions/rounded_price.dart';
@@ -29,17 +30,15 @@ final class TomorrowTile extends StatelessWidget {
   /// The day after it, empty until it is published.
   final List<PowerbillEntity> tomorrow;
 
-  /// When the day-ahead prices are published in Spain, near enough.
-  static const TimeOfDay published = TimeOfDay(hour: 20, minute: 15);
+  /// When the day-ahead prices are published in Spain, near enough, on the
+  /// same wall clock as every other time on the screen.
+  static const String published = '20:15';
 
   @override
   Widget build(BuildContext context) {
     final comparison = compareDays(today, tomorrow);
     if (comparison == null) {
-      final time = MaterialLocalizations.of(context).formatTimeOfDay(
-        published,
-        alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
-      );
+      final time = published.clockIn(context);
       return DayTile(
         label: context.l10n.tomorrowBadge,
         value: context.l10n.tomorrowPendingValue(time),

@@ -61,7 +61,7 @@ final class WindowFigure extends StatelessWidget {
                     ),
                   ),
                   TextSpan(
-                    text: ' EUR',
+                    text: ' €',
                     style: context.textTheme.labelLarge?.copyWith(color: quiet),
                   ),
                 ],

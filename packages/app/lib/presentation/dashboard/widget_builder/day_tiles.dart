@@ -1,6 +1,7 @@
 import 'package:app/models/extensions/period_range.dart';
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/dashboard/cubit/tomorrow/tomorrow_cubit.dart';
+import 'package:app/presentation/dashboard/widget_builder/cheapest_ahead.dart';
 import 'package:app/presentation/dashboard/widgets/cheapest_today.dart';
 import 'package:app/presentation/dashboard/widgets/tomorrow_tile.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -28,7 +29,7 @@ final class DayTiles extends StatelessWidget {
     return BlocBuilder<PowerbillCubit, PowerbillState>(
       builder: (bContext, state) {
         if (state is! PowerbillLoaded) return const SizedBox.shrink();
-        final cheapest = state.cheapestPowerbill;
+        final cheapest = cheapestAhead(state) ?? state.cheapestPowerbill;
         if (cheapest == null) return const SizedBox.shrink();
 
         final tiles = [
@@ -36,6 +37,8 @@ final class DayTiles extends StatelessWidget {
             amount: cheapest.value,
             taxed: cheapest.valueWithTax,
             period: cheapest.rangeIn(context),
+            ahead: cheapest != state.cheapestPowerbill,
+            band: bandInDay(state, cheapest),
           ),
           if (state.currentPowerbill != null)
             BlocBuilder<TomorrowCubit, List<PowerbillEntity>>(

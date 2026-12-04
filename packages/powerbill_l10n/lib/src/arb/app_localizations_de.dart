@@ -13,7 +13,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String today(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat.yMd(localeName);
+    final intl.DateFormat todayDateFormat = intl.DateFormat.MMMEd(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -455,7 +455,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String estimatedCost(String cost) {
-    return 'Etwa $cost EUR';
+    return 'Etwa $cost €';
   }
 
   @override
@@ -465,7 +465,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String savingVersusWorst(String amount) {
-    return 'Spart etwa $amount EUR gegenüber dem teuersten Zeitfenster';
+    return 'Spart etwa $amount € gegenüber dem teuersten Zeitfenster';
   }
 
   @override
@@ -901,12 +901,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String thisMonthCost(String cost) {
-    return 'Sie kosteten $cost EUR';
+    return 'Sie kosteten $cost €';
   }
 
   @override
   String thisMonthSaved(String saved) {
-    return '$saved EUR weniger als zu den teuersten Stunden';
+    return '$saved € weniger als zu den teuersten Stunden';
   }
 
   @override
@@ -931,12 +931,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String yourTariffDearer(String gap) {
-    return 'Deiner kostet $gap EUR/kWh mehr';
+    return 'Deiner kostet $gap €/kWh mehr';
   }
 
   @override
   String yourTariffCheaper(String gap) {
-    return 'Deiner kostet $gap EUR/kWh weniger';
+    return 'Deiner kostet $gap €/kWh weniger';
   }
 
   @override
@@ -1055,7 +1055,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String sharePlanBody(String appliance, String from, String to, String cost) {
-    return '$appliance: $from bis $to, etwa $cost EUR';
+    return '$appliance: $from bis $to, etwa $cost €';
   }
 
   @override
@@ -1072,8 +1072,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count Läufe, $cost EUR.',
-      one: '$count Lauf, $cost EUR.',
+      other: '$count Läufe, $cost €.',
+      one: '$count Lauf, $cost €.',
     );
     return '$_temp0';
   }
@@ -1161,6 +1161,27 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get notificationShow => 'Anzeigen';
+
+  @override
+  String startNowUntil(String end) {
+    return 'Jetzt starten, günstig bis $end';
+  }
+
+  @override
+  String get cheapestStillToCome => 'Günstigster ab jetzt';
+
+  @override
+  String get pricesIncludeTax =>
+      'Die angezeigten Preise verstehen sich inklusive Steuern.';
+
+  @override
+  String get compareTaxNote =>
+      'Tarifpreise inklusive Steuern. Der Großhandelsmarkt wird ohne Steuern angezeigt.';
+
+  @override
+  String sameAsSourceToday(String source) {
+    return 'Heute dieselben Preise wie $source';
+  }
 }
 
 /// The translations for German, as used in Germany (`de_DE`).
@@ -1172,7 +1193,7 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String today(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat.yMd(localeName);
+    final intl.DateFormat todayDateFormat = intl.DateFormat.MMMEd(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -1614,7 +1635,7 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String estimatedCost(String cost) {
-    return 'Etwa $cost EUR';
+    return 'Etwa $cost €';
   }
 
   @override
@@ -1624,7 +1645,7 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String savingVersusWorst(String amount) {
-    return 'Spart etwa $amount EUR gegenüber dem teuersten Zeitfenster';
+    return 'Spart etwa $amount € gegenüber dem teuersten Zeitfenster';
   }
 
   @override
@@ -2060,12 +2081,12 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String thisMonthCost(String cost) {
-    return 'Sie kosteten $cost EUR';
+    return 'Sie kosteten $cost €';
   }
 
   @override
   String thisMonthSaved(String saved) {
-    return '$saved EUR weniger als zu den teuersten Stunden';
+    return '$saved € weniger als zu den teuersten Stunden';
   }
 
   @override
@@ -2090,12 +2111,12 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String yourTariffDearer(String gap) {
-    return 'Deiner kostet $gap EUR/kWh mehr';
+    return 'Deiner kostet $gap €/kWh mehr';
   }
 
   @override
   String yourTariffCheaper(String gap) {
-    return 'Deiner kostet $gap EUR/kWh weniger';
+    return 'Deiner kostet $gap €/kWh weniger';
   }
 
   @override
@@ -2214,7 +2235,7 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String sharePlanBody(String appliance, String from, String to, String cost) {
-    return '$appliance: $from bis $to, etwa $cost EUR';
+    return '$appliance: $from bis $to, etwa $cost €';
   }
 
   @override
@@ -2231,8 +2252,8 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count Läufe, $cost EUR.',
-      one: '$count Lauf, $cost EUR.',
+      other: '$count Läufe, $cost €.',
+      one: '$count Lauf, $cost €.',
     );
     return '$_temp0';
   }
@@ -2320,4 +2341,25 @@ class AppLocalizationsDeDe extends AppLocalizationsDe {
 
   @override
   String get notificationShow => 'Anzeigen';
+
+  @override
+  String startNowUntil(String end) {
+    return 'Jetzt starten, günstig bis $end';
+  }
+
+  @override
+  String get cheapestStillToCome => 'Günstigster ab jetzt';
+
+  @override
+  String get pricesIncludeTax =>
+      'Die angezeigten Preise verstehen sich inklusive Steuern.';
+
+  @override
+  String get compareTaxNote =>
+      'Tarifpreise inklusive Steuern. Der Großhandelsmarkt wird ohne Steuern angezeigt.';
+
+  @override
+  String sameAsSourceToday(String source) {
+    return 'Heute dieselben Preise wie $source';
+  }
 }

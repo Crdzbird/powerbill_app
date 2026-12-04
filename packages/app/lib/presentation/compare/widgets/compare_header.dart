@@ -25,7 +25,7 @@ final class CompareHeader extends StatelessWidget {
             style: context.textTheme.bodyMedium?.copyWith(color: quiet),
           ),
           Text(
-            context.l10n.pricesExcludeTax,
+            context.l10n.compareTaxNote,
             style: context.textTheme.labelSmall?.copyWith(color: quiet),
           ),
         ],

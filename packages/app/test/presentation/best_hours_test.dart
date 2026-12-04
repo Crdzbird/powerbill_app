@@ -242,9 +242,10 @@ void main() {
       await cubit.load(now: dayStart);
 
       final state = cubit.state as BestHoursLoaded;
-      // 2 h at 0.20 EUR/kWh drawing 800 W = 1.6 kWh = 0.32 EUR.
+      // 2 h at 0.20 EUR/kWh drawing 800 W = 1.6 kWh = 0.32 EUR, and 0.3872
+      // once taxed at 21%, which is what the household is billed.
       expect(state.appliance.preset, AppliancePreset.washingMachine);
-      expect(state.bestCost, Decimal.parse('0.32'));
+      expect(state.bestCost, Decimal.parse('0.3872'));
     });
 
     test('prefers a negative-priced window and flags it', () async {

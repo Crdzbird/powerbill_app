@@ -25,6 +25,24 @@ void main() {
       expect(stats.spread, Decimal.parse('0.24324'));
     });
 
+    test('parses the taxed aggregates, and leaves them null without', () {
+      final taxed = PriceStats.fromMap(const {
+        'average': '0.25695',
+        'min_with_tax': '0.21628',
+        'max_with_tax': '0.45725',
+        'average_with_tax': '0.31091',
+      });
+      final wholesale = PriceStats.fromMap(const {
+        'average': '0.23918',
+        'average_with_tax': null,
+      });
+
+      expect(taxed.withTax.min, Decimal.parse('0.21628'));
+      expect(taxed.withTax.max, Decimal.parse('0.45725'));
+      expect(taxed.withTax.average, Decimal.parse('0.31091'));
+      expect(wholesale.withTax.average, isNull);
+    });
+
     group('a day with no published data', () {
       test('null min/max/average stay null and are NOT coalesced to zero', () {
         final stats = PriceStats.fromMap(const {

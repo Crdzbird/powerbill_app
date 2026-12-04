@@ -7,8 +7,8 @@
     "placeholders": {
       "today": {
         "type": "DateTime",
-        "format": "yMd",
-        "example": "11/10/2021",
+        "format": "MMMEd",
+        "example": "Fri, Dec 4",
         "description": "Based on the current date and time"
       }
     }
@@ -245,7 +245,7 @@
       }
     }
   },
-  "estimatedCost": "Cerca de {cost} EUR",
+  "estimatedCost": "Cerca de {cost} €",
   "@estimatedCost": {
     "description": "Estimated run cost",
     "placeholders": {
@@ -263,7 +263,7 @@
       }
     }
   },
-  "savingVersusWorst": "Poupa cerca de {amount} EUR face ao período mais caro",
+  "savingVersusWorst": "Poupa cerca de {amount} € face ao período mais caro",
   "@savingVersusWorst": {
     "description": "Saving against the worst window",
     "placeholders": {
@@ -608,16 +608,16 @@
   "ranItDone": "Registado",
   "thisMonthTitle": "Este mês",
   "thisMonthRuns": "{count, plural, one{{count} utilização registada} other{{count} utilizações registadas}}",
-  "thisMonthCost": "Custaram {cost} EUR",
-  "thisMonthSaved": "{saved} EUR a menos do que nas piores horas",
+  "thisMonthCost": "Custaram {cost} €",
+  "thisMonthSaved": "{saved} € a menos do que nas piores horas",
   "thisMonthBasis": "Face ao período mais caro com a mesma duração, em cada dia",
   "yourTariffTitle": "A sua tarifa",
   "yourTariffInvite": "Diga à app quanto paga e ela compara com o PVPC.",
   "yourTariffNotEnough": "Ainda não há dias guardados suficientes para comparar.",
   "yourTariffAdd": "Adicionar a minha tarifa",
   "yourTariffEdit": "Editar",
-  "yourTariffDearer": "A sua custa mais {gap} EUR/kWh",
-  "yourTariffCheaper": "A sua custa menos {gap} EUR/kWh",
+  "yourTariffDearer": "A sua custa mais {gap} €/kWh",
+  "yourTariffCheaper": "A sua custa menos {gap} €/kWh",
   "yourTariffLevel": "As duas estão iguais",
   "yourTariffAverages": "A sua {mine}, PVPC {market}, por kWh sem impostos",
   "yourTariffBasis": "Em {days} dias, assumindo o mesmo consumo a cada hora",
@@ -650,11 +650,11 @@
   "generationCarbon": "{grams} por kWh",
   "generationDaily": "Para o dia inteiro. Não são publicados valores por hora.",
   "sharePlan": "Partilhar o plano",
-  "sharePlanBody": "{appliance}: das {from} às {to}, cerca de {cost} EUR",
+  "sharePlanBody": "{appliance}: das {from} às {to}, cerca de {cost} €",
   "alertTomorrowSwitch": "A hora mais barata de amanhã",
   "alertTomorrowHint": "Avisado ao fim do dia, quando o dia seguinte é publicado",
   "digestTitle": "A sua semana",
-  "digestBody": "{count, plural, one{{count} utilização, {cost} EUR.} other{{count} utilizações, {cost} EUR.}}",
+  "digestBody": "{count, plural, one{{count} utilização, {cost} €.} other{{count} utilizações, {cost} €.}}",
   "digestStreak": "{days} dias seguidos.",
   "digestSwitch": "Resumo semanal",
   "digestHint": "Um olhar ao domingo à noite sobre o que ligou",
@@ -677,5 +677,37 @@
   "quietHoursHint": "Os alertas chegam na mesma, sem som nem vibração",
   "quietHoursFrom": "De",
   "quietHoursUntil": "Até",
-  "notificationShow": "Ver"
+  "notificationShow": "Ver",
+  "startNowUntil": "Comece já, barato até às {end}",
+  "@startNowUntil": {
+    "description": "The headline when the best slot has already started; end is its closing time.",
+    "placeholders": {
+      "end": {
+        "type": "String",
+        "example": "19:00"
+      }
+    }
+  },
+  "cheapestStillToCome": "Mais barato do que falta",
+  "@cheapestStillToCome": {
+    "description": "Label for the cheapest interval not yet over, once the day's cheapest has passed."
+  },
+  "pricesIncludeTax": "Os preços apresentados incluem impostos.",
+  "@pricesIncludeTax": {
+    "description": "Caption stating every price on the screen includes tax."
+  },
+  "compareTaxNote": "As tarifas incluem impostos. O mercado grossista é apresentado sem impostos.",
+  "@compareTaxNote": {
+    "description": "Caption on the compare screen: tariffs include tax, the wholesale market does not."
+  },
+  "sameAsSourceToday": "Hoje, os mesmos preços que {source}",
+  "@sameAsSourceToday": {
+    "description": "Note on a price series whose figures today match the default series, named by source.",
+    "placeholders": {
+      "source": {
+        "type": "String",
+        "example": "PVPC"
+      }
+    }
+  }
 }

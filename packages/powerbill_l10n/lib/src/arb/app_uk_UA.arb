@@ -7,8 +7,8 @@
     "placeholders": {
       "today": {
         "type": "DateTime",
-        "format": "yMd",
-        "example": "11.10.2021",
+        "format": "MMMEd",
+        "example": "Fri, Dec 4",
         "description": "Based on the current date and time"
       }
     }
@@ -236,9 +236,9 @@
   "recommendedSlot": "Почати о {start}",
   "slotRange": "з {start} до {end}",
   "durationHours": "{hours} год",
-  "estimatedCost": "Близько {cost} EUR",
+  "estimatedCost": "Близько {cost} €",
   "assumesPower": "Оцінка за потужності близько {watts} Вт",
-  "savingVersusWorst": "Заощаджує близько {amount} EUR порівняно з найдорожчим інтервалом",
+  "savingVersusWorst": "Заощаджує близько {amount} € порівняно з найдорожчим інтервалом",
   "otherGoodSlots": "Інші вдалі години",
   "tomorrowBadge": "Завтра",
   "paidToUse": "У цьому інтервалі ціна опускається нижче нуля",
@@ -549,16 +549,16 @@
   "ranItDone": "Записано",
   "thisMonthTitle": "Цього місяця",
   "thisMonthRuns": "{count, plural, one{{count} запуск} few{{count} запуски} many{{count} запусків} other{{count} запуску}}",
-  "thisMonthCost": "Вони обійшлися в {cost} EUR",
-  "thisMonthSaved": "На {saved} EUR менше, ніж у найгірші години",
+  "thisMonthCost": "Вони обійшлися в {cost} €",
+  "thisMonthSaved": "На {saved} € менше, ніж у найгірші години",
   "thisMonthBasis": "Порівняно з найдорожчим вікном тієї ж тривалості, щодня",
   "yourTariffTitle": "Ваш тариф",
   "yourTariffInvite": "Скажіть, скільки ви платите, і ми порівняємо з PVPC.",
   "yourTariffNotEnough": "Поки недостатньо днів для порівняння.",
   "yourTariffAdd": "Додати мій тариф",
   "yourTariffEdit": "Змінити",
-  "yourTariffDearer": "Ваш дорожчий на {gap} EUR/кВт-год",
-  "yourTariffCheaper": "Ваш дешевший на {gap} EUR/кВт-год",
+  "yourTariffDearer": "Ваш дорожчий на {gap} €/кВт-год",
+  "yourTariffCheaper": "Ваш дешевший на {gap} €/кВт-год",
   "yourTariffLevel": "Обидва нарівні",
   "yourTariffAverages": "Ваш {mine}, PVPC {market}, за кВт-год без податків",
   "yourTariffBasis": "За {days} днів, за однакового споживання щогодини",
@@ -591,11 +591,11 @@
   "generationCarbon": "{grams} на кВт-год",
   "generationDaily": "За весь день. Погодинні дані не публікуються.",
   "sharePlan": "Поділитися планом",
-  "sharePlanBody": "{appliance}: з {from} до {to}, близько {cost} EUR",
+  "sharePlanBody": "{appliance}: з {from} до {to}, близько {cost} €",
   "alertTomorrowSwitch": "Найдешевша година завтра",
   "alertTomorrowHint": "Увечері в день публікації",
   "digestTitle": "Ваш тиждень",
-  "digestBody": "{count, plural, one{{count} запуск, {cost} EUR.} few{{count} запуски, {cost} EUR.} many{{count} запусків, {cost} EUR.} other{{count} запуску, {cost} EUR.}}",
+  "digestBody": "{count, plural, one{{count} запуск, {cost} €.} few{{count} запуски, {cost} €.} many{{count} запусків, {cost} €.} other{{count} запуску, {cost} €.}}",
   "digestStreak": "{days} днів поспіль.",
   "digestSwitch": "Підсумки тижня",
   "digestHint": "У неділю ввечері, що ви вмикали",
@@ -618,5 +618,37 @@
   "quietHoursHint": "Сповіщення надходять без звуку й вібрації",
   "quietHoursFrom": "З",
   "quietHoursUntil": "До",
-  "notificationShow": "Показати"
+  "notificationShow": "Показати",
+  "startNowUntil": "Почніть зараз, дешево до {end}",
+  "@startNowUntil": {
+    "description": "The headline when the best slot has already started; end is its closing time.",
+    "placeholders": {
+      "end": {
+        "type": "String",
+        "example": "19:00"
+      }
+    }
+  },
+  "cheapestStillToCome": "Мінімум попереду",
+  "@cheapestStillToCome": {
+    "description": "Label for the cheapest interval not yet over, once the day's cheapest has passed."
+  },
+  "pricesIncludeTax": "Наведені ціни з податком.",
+  "@pricesIncludeTax": {
+    "description": "Caption stating every price on the screen includes tax."
+  },
+  "compareTaxNote": "Ціни тарифів з податком. Оптовий ринок показано без податку.",
+  "@compareTaxNote": {
+    "description": "Caption on the compare screen: tariffs include tax, the wholesale market does not."
+  },
+  "sameAsSourceToday": "Сьогодні ціни як у {source}",
+  "@sameAsSourceToday": {
+    "description": "Note on a price series whose figures today match the default series, named by source.",
+    "placeholders": {
+      "source": {
+        "type": "String",
+        "example": "PVPC"
+      }
+    }
+  }
 }

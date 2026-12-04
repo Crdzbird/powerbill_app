@@ -27,9 +27,9 @@ class SourceCard extends StatelessWidget {
     final stats = comparison.stats;
 
     final axis = this.axis;
-    final low = stats.min;
-    final high = stats.max;
-    final average = stats.average;
+    final low = comparison.low;
+    final high = comparison.high;
+    final average = comparison.average;
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
       decoration: raisedSurface(context),

@@ -1,5 +1,6 @@
 import 'package:app/background/evening_prefetch.dart';
 import 'package:app/models/extensions/future_intervals_extension.dart';
+import 'package:app/models/extensions/taxed_window.dart';
 import 'package:app/presentation/best_hours/models/appliance.dart';
 import 'package:bloc/bloc.dart';
 import 'package:decimal/decimal.dart';

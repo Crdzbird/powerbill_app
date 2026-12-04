@@ -13,7 +13,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String today(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat.yMd(localeName);
+    final intl.DateFormat todayDateFormat = intl.DateFormat.MMMEd(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -453,7 +453,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String estimatedCost(String cost) {
-    return 'Cirka $cost EUR';
+    return 'Cirka $cost €';
   }
 
   @override
@@ -463,7 +463,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String savingVersusWorst(String amount) {
-    return 'Sparar cirka $amount EUR jämfört med det dyraste passet';
+    return 'Sparar cirka $amount € jämfört med det dyraste passet';
   }
 
   @override
@@ -896,12 +896,12 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String thisMonthCost(String cost) {
-    return 'De kostade $cost EUR';
+    return 'De kostade $cost €';
   }
 
   @override
   String thisMonthSaved(String saved) {
-    return '$saved EUR mindre än de dyraste timmarna';
+    return '$saved € mindre än de dyraste timmarna';
   }
 
   @override
@@ -927,12 +927,12 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String yourTariffDearer(String gap) {
-    return 'Ditt kostar $gap EUR/kWh mer';
+    return 'Ditt kostar $gap €/kWh mer';
   }
 
   @override
   String yourTariffCheaper(String gap) {
-    return 'Ditt kostar $gap EUR/kWh mindre';
+    return 'Ditt kostar $gap €/kWh mindre';
   }
 
   @override
@@ -1050,7 +1050,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String sharePlanBody(String appliance, String from, String to, String cost) {
-    return '$appliance: $from till $to, cirka $cost EUR';
+    return '$appliance: $from till $to, cirka $cost €';
   }
 
   @override
@@ -1067,8 +1067,8 @@ class AppLocalizationsSv extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count körningar, $cost EUR.',
-      one: '$count körning, $cost EUR.',
+      other: '$count körningar, $cost €.',
+      one: '$count körning, $cost €.',
     );
     return '$_temp0';
   }
@@ -1155,6 +1155,26 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get notificationShow => 'Visa';
+
+  @override
+  String startNowUntil(String end) {
+    return 'Starta nu, billigt till $end';
+  }
+
+  @override
+  String get cheapestStillToCome => 'Billigast framöver';
+
+  @override
+  String get pricesIncludeTax => 'Priserna visas inklusive moms.';
+
+  @override
+  String get compareTaxNote =>
+      'Tariffpriserna visas inklusive moms. Spotmarknaden visas exklusive moms.';
+
+  @override
+  String sameAsSourceToday(String source) {
+    return 'Samma priser som $source i dag';
+  }
 }
 
 /// The translations for Swedish, as used in Sweden (`sv_SE`).
@@ -1166,7 +1186,7 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String today(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat.yMd(localeName);
+    final intl.DateFormat todayDateFormat = intl.DateFormat.MMMEd(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -1606,7 +1626,7 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String estimatedCost(String cost) {
-    return 'Cirka $cost EUR';
+    return 'Cirka $cost €';
   }
 
   @override
@@ -1616,7 +1636,7 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String savingVersusWorst(String amount) {
-    return 'Sparar cirka $amount EUR jämfört med det dyraste passet';
+    return 'Sparar cirka $amount € jämfört med det dyraste passet';
   }
 
   @override
@@ -2049,12 +2069,12 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String thisMonthCost(String cost) {
-    return 'De kostade $cost EUR';
+    return 'De kostade $cost €';
   }
 
   @override
   String thisMonthSaved(String saved) {
-    return '$saved EUR mindre än de dyraste timmarna';
+    return '$saved € mindre än de dyraste timmarna';
   }
 
   @override
@@ -2080,12 +2100,12 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String yourTariffDearer(String gap) {
-    return 'Ditt kostar $gap EUR/kWh mer';
+    return 'Ditt kostar $gap €/kWh mer';
   }
 
   @override
   String yourTariffCheaper(String gap) {
-    return 'Ditt kostar $gap EUR/kWh mindre';
+    return 'Ditt kostar $gap €/kWh mindre';
   }
 
   @override
@@ -2203,7 +2223,7 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String sharePlanBody(String appliance, String from, String to, String cost) {
-    return '$appliance: $from till $to, cirka $cost EUR';
+    return '$appliance: $from till $to, cirka $cost €';
   }
 
   @override
@@ -2220,8 +2240,8 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count körningar, $cost EUR.',
-      one: '$count körning, $cost EUR.',
+      other: '$count körningar, $cost €.',
+      one: '$count körning, $cost €.',
     );
     return '$_temp0';
   }
@@ -2308,4 +2328,24 @@ class AppLocalizationsSvSe extends AppLocalizationsSv {
 
   @override
   String get notificationShow => 'Visa';
+
+  @override
+  String startNowUntil(String end) {
+    return 'Starta nu, billigt till $end';
+  }
+
+  @override
+  String get cheapestStillToCome => 'Billigast framöver';
+
+  @override
+  String get pricesIncludeTax => 'Priserna visas inklusive moms.';
+
+  @override
+  String get compareTaxNote =>
+      'Tariffpriserna visas inklusive moms. Spotmarknaden visas exklusive moms.';
+
+  @override
+  String sameAsSourceToday(String source) {
+    return 'Samma priser som $source i dag';
+  }
 }

@@ -7,8 +7,8 @@
     "placeholders": {
       "today": {
         "type": "DateTime",
-        "format": "yMd",
-        "example": "11/10/2021",
+        "format": "MMMEd",
+        "example": "Fri, Dec 4",
         "description": "Based on the current date and time"
       }
     }
@@ -245,7 +245,7 @@
       }
     }
   },
-  "estimatedCost": "About {cost} EUR",
+  "estimatedCost": "About €{cost}",
   "@estimatedCost": {
     "description": "Estimated run cost",
     "placeholders": {
@@ -263,7 +263,7 @@
       }
     }
   },
-  "savingVersusWorst": "Saves about {amount} EUR against the priciest slot",
+  "savingVersusWorst": "Saves about €{amount} against the priciest slot",
   "@savingVersusWorst": {
     "description": "Saving against the worst window",
     "placeholders": {
@@ -699,7 +699,7 @@
       }
     }
   },
-  "thisMonthCost": "They came to {cost} EUR",
+  "thisMonthCost": "They came to €{cost}",
   "@thisMonthCost": {
     "description": "What this month's recorded runs cost in total",
     "placeholders": {
@@ -708,7 +708,7 @@
       }
     }
   },
-  "thisMonthSaved": "{saved} EUR less than the worst hours",
+  "thisMonthSaved": "€{saved} less than the worst hours",
   "@thisMonthSaved": {
     "description": "How much less they cost than the worst slots would have",
     "placeholders": {
@@ -741,7 +741,7 @@
   "@yourTariffEdit": {
     "description": "Button opening the sheet for somebody who already entered one"
   },
-  "yourTariffDearer": "Yours costs {gap} EUR/kWh more",
+  "yourTariffDearer": "Yours costs {gap} €/kWh more",
   "@yourTariffDearer": {
     "description": "Verdict when the entered contract averages more than PVPC",
     "placeholders": {
@@ -750,7 +750,7 @@
       }
     }
   },
-  "yourTariffCheaper": "Yours costs {gap} EUR/kWh less",
+  "yourTariffCheaper": "Yours costs {gap} €/kWh less",
   "@yourTariffCheaper": {
     "description": "Verdict when the entered contract averages less than PVPC",
     "placeholders": {
@@ -933,7 +933,7 @@
   "@sharePlan": {
     "description": "Button that sends the recommended window to somebody else"
   },
-  "sharePlanBody": "{appliance}: {from} to {to}, about {cost} EUR",
+  "sharePlanBody": "{appliance}: {from} to {to}, about €{cost}",
   "@sharePlanBody": {
     "description": "The message sent: what to run, when, and what it costs",
     "placeholders": {
@@ -963,7 +963,7 @@
   "@digestTitle": {
     "description": "Title of the Sunday evening summary notification"
   },
-  "digestBody": "{count, plural, one{{count} run, {cost} EUR.} other{{count} runs, {cost} EUR.}}",
+  "digestBody": "{count, plural, one{{count} run, €{cost}.} other{{count} runs, €{cost}.}}",
   "@digestBody": {
     "description": "How many runs were recorded this week and what they cost",
     "placeholders": {
@@ -1101,5 +1101,37 @@
   "notificationShow": "Show",
   "@notificationShow": {
     "description": "Action button on an alert notification that opens the screen it is about"
+  },
+  "startNowUntil": "Start now, cheap until {end}",
+  "@startNowUntil": {
+    "description": "The headline when the best slot has already started; end is its closing time.",
+    "placeholders": {
+      "end": {
+        "type": "String",
+        "example": "19:00"
+      }
+    }
+  },
+  "cheapestStillToCome": "Cheapest still to come",
+  "@cheapestStillToCome": {
+    "description": "Label for the cheapest interval not yet over, once the day's cheapest has passed."
+  },
+  "pricesIncludeTax": "Prices shown include tax.",
+  "@pricesIncludeTax": {
+    "description": "Caption stating every price on the screen includes tax."
+  },
+  "compareTaxNote": "Tariff prices include tax. The wholesale market is shown before tax.",
+  "@compareTaxNote": {
+    "description": "Caption on the compare screen: tariffs include tax, the wholesale market does not."
+  },
+  "sameAsSourceToday": "Same prices as {source} today",
+  "@sameAsSourceToday": {
+    "description": "Note on a price series whose figures today match the default series, named by source.",
+    "placeholders": {
+      "source": {
+        "type": "String",
+        "example": "PVPC"
+      }
+    }
   }
 }

@@ -20,6 +20,7 @@ final class PriceStats extends Equatable {
     this.minLabel = '',
     this.maxLabel = '',
     this.averageLabel = '',
+    this.withTax = const (min: null, max: null, average: null),
   });
 
   /// Builds [PriceStats] from the envelope's `data` object.
@@ -29,14 +30,17 @@ final class PriceStats extends Equatable {
       source: json['source'] as String? ?? '',
       date: json['date'] as String? ?? '',
       count: json['count'] as int? ?? 0,
-      // Exact strings; null passes through so "no data" stays
-      // distinguishable from a genuine 0.00000.
       min: _decimalOrNull(json['min']),
       max: _decimalOrNull(json['max']),
       average: _decimalOrNull(json['average']),
       minLabel: json['min_label'] as String? ?? '',
       maxLabel: json['max_label'] as String? ?? '',
       averageLabel: json['average_label'] as String? ?? '',
+      withTax: (
+        min: _decimalOrNull(json['min_with_tax']),
+        max: _decimalOrNull(json['max_with_tax']),
+        average: _decimalOrNull(json['average_with_tax']),
+      ),
     );
   }
 
@@ -59,22 +63,19 @@ final class PriceStats extends Equatable {
   final Decimal? max;
 
   /// Time-weighted mean, or null when nothing was published.
-  ///
-  /// Time-weighted matters: a 15-minute series averaged row-by-row would give
-  /// the wrong number for a partially published day.
   final Decimal? average;
 
   /// [min], [max] and [average] rendered for the requested language, symbol
   /// and unit included. Display only, never parsed. Empty when the value
-  /// beside them is null — show nothing there, not a zero.
+  /// beside them is null: show nothing there, not a zero.
   final String minLabel;
   final String maxLabel;
   final String averageLabel;
 
-  /// Whether the source actually published anything for [date].
-  ///
-  /// Gate every chart, tile and comparison on this rather than on
-  /// `average ?? 0`.
+  /// The aggregates with tax; all null for an untaxed series, like wholesale.
+  final ({Decimal? min, Decimal? max, Decimal? average}) withTax;
+
+  /// Whether the source published anything for [date]. Gate on this.
   bool get hasData => average != null || min != null || max != null;
 
   /// The spread between dearest and cheapest, or null without data.
@@ -95,5 +96,5 @@ final class PriceStats extends Equatable {
   bool get stringify => true;
 
   @override
-  List<Object?> get props => [source, date, count, min, max, average];
+  List<Object?> get props => [source, date, count, min, max, average, withTax];
 }

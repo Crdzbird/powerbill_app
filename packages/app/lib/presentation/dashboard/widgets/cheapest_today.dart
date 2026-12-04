@@ -21,6 +21,8 @@ final class CheapestToday extends StatelessWidget {
     required this.amount,
     required this.taxed,
     required this.period,
+    this.ahead = false,
+    this.band = PriceBand.cheap,
     super.key,
   });
 
@@ -32,15 +34,25 @@ final class CheapestToday extends StatelessWidget {
   /// The publisher's label for it, verbatim.
   final String period;
 
+  /// Whether this is the cheapest hour still to come rather than the day's,
+  /// once the day's own low is already over.
+  final bool ahead;
+
+  /// Where that hour sits in the whole day. Always cheap for the day's own
+  /// low; an hour still to come can be no better than average.
+  final PriceBand band;
+
   @override
   Widget build(BuildContext context) {
-    final colour = PricePositioning.of(context).cheap;
+    final colour = PricePositioning.of(context)(band);
     return DayTile(
-      label: context.l10n.cheapestLabel,
+      label: ahead
+          ? context.l10n.cheapestStillToCome
+          : context.l10n.cheapestLabel,
       value: (taxed ?? amount.withIva).roundedIn(context).ltrIsolated,
       detail: period,
       valueColour: colour,
-      glyph: PriceBand.cheap.glyph,
+      glyph: band.glyph,
       glyphColour: colour,
     );
   }

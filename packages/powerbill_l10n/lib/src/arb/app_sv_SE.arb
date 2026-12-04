@@ -7,8 +7,8 @@
     "placeholders": {
       "today": {
         "type": "DateTime",
-        "format": "yMd",
-        "example": "11/10/2021",
+        "format": "MMMEd",
+        "example": "Fri, Dec 4",
         "description": "Based on the current date and time"
       }
     }
@@ -245,7 +245,7 @@
       }
     }
   },
-  "estimatedCost": "Cirka {cost} EUR",
+  "estimatedCost": "Cirka {cost} €",
   "@estimatedCost": {
     "description": "Estimated run cost",
     "placeholders": {
@@ -263,7 +263,7 @@
       }
     }
   },
-  "savingVersusWorst": "Sparar cirka {amount} EUR jämfört med det dyraste passet",
+  "savingVersusWorst": "Sparar cirka {amount} € jämfört med det dyraste passet",
   "@savingVersusWorst": {
     "description": "Saving against the worst window",
     "placeholders": {
@@ -608,16 +608,16 @@
   "ranItDone": "Registrerat",
   "thisMonthTitle": "Den här månaden",
   "thisMonthRuns": "{count, plural, one{{count} körning registrerad} other{{count} körningar registrerade}}",
-  "thisMonthCost": "De kostade {cost} EUR",
-  "thisMonthSaved": "{saved} EUR mindre än de dyraste timmarna",
+  "thisMonthCost": "De kostade {cost} €",
+  "thisMonthSaved": "{saved} € mindre än de dyraste timmarna",
   "thisMonthBasis": "Mot det dyraste tidsfönstret av samma längd, varje dag",
   "yourTariffTitle": "Ditt avtal",
   "yourTariffInvite": "Berätta vad du betalar så jämför vi med PVPC.",
   "yourTariffNotEnough": "Inte tillräckligt många dagar att jämföra ännu.",
   "yourTariffAdd": "Lägg till mitt avtal",
   "yourTariffEdit": "Ändra",
-  "yourTariffDearer": "Ditt kostar {gap} EUR/kWh mer",
-  "yourTariffCheaper": "Ditt kostar {gap} EUR/kWh mindre",
+  "yourTariffDearer": "Ditt kostar {gap} €/kWh mer",
+  "yourTariffCheaper": "Ditt kostar {gap} €/kWh mindre",
   "yourTariffLevel": "De två är jämna",
   "yourTariffAverages": "Ditt {mine}, PVPC {market}, per kWh före skatt",
   "yourTariffBasis": "Över {days} dagar, med samma förbrukning varje timme",
@@ -650,11 +650,11 @@
   "generationCarbon": "{grams} per kWh",
   "generationDaily": "För hela dagen. Timvärden publiceras inte.",
   "sharePlan": "Dela planen",
-  "sharePlanBody": "{appliance}: {from} till {to}, cirka {cost} EUR",
+  "sharePlanBody": "{appliance}: {from} till {to}, cirka {cost} €",
   "alertTomorrowSwitch": "Billigaste timmen i morgon",
   "alertTomorrowHint": "Kvällen då de publiceras",
   "digestTitle": "Din vecka",
-  "digestBody": "{count, plural, one{{count} körning, {cost} EUR.} other{{count} körningar, {cost} EUR.}}",
+  "digestBody": "{count, plural, one{{count} körning, {cost} €.} other{{count} körningar, {cost} €.}}",
   "digestStreak": "{days} dagar i rad.",
   "digestSwitch": "Veckosammanfattning",
   "digestHint": "På söndagskvällen, vad du har kört",
@@ -677,5 +677,37 @@
   "quietHoursHint": "Aviseringar kommer fortfarande, utan ljud eller vibration",
   "quietHoursFrom": "Från",
   "quietHoursUntil": "Till",
-  "notificationShow": "Visa"
+  "notificationShow": "Visa",
+  "startNowUntil": "Starta nu, billigt till {end}",
+  "@startNowUntil": {
+    "description": "The headline when the best slot has already started; end is its closing time.",
+    "placeholders": {
+      "end": {
+        "type": "String",
+        "example": "19:00"
+      }
+    }
+  },
+  "cheapestStillToCome": "Billigast framöver",
+  "@cheapestStillToCome": {
+    "description": "Label for the cheapest interval not yet over, once the day's cheapest has passed."
+  },
+  "pricesIncludeTax": "Priserna visas inklusive moms.",
+  "@pricesIncludeTax": {
+    "description": "Caption stating every price on the screen includes tax."
+  },
+  "compareTaxNote": "Tariffpriserna visas inklusive moms. Spotmarknaden visas exklusive moms.",
+  "@compareTaxNote": {
+    "description": "Caption on the compare screen: tariffs include tax, the wholesale market does not."
+  },
+  "sameAsSourceToday": "Samma priser som {source} i dag",
+  "@sameAsSourceToday": {
+    "description": "Note on a price series whose figures today match the default series, named by source.",
+    "placeholders": {
+      "source": {
+        "type": "String",
+        "example": "PVPC"
+      }
+    }
+  }
 }

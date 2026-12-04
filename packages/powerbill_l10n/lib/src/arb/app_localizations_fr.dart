@@ -13,7 +13,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String today(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat.yMd(localeName);
+    final intl.DateFormat todayDateFormat = intl.DateFormat.MMMEd(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -452,7 +452,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String estimatedCost(String cost) {
-    return 'Environ $cost EUR';
+    return 'Environ $cost €';
   }
 
   @override
@@ -462,7 +462,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String savingVersusWorst(String amount) {
-    return 'Économise environ $amount EUR par rapport au créneau le plus cher';
+    return 'Économise environ $amount € par rapport au créneau le plus cher';
   }
 
   @override
@@ -898,12 +898,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String thisMonthCost(String cost) {
-    return 'Ils ont coûté $cost EUR';
+    return 'Ils ont coûté $cost €';
   }
 
   @override
   String thisMonthSaved(String saved) {
-    return '$saved EUR de moins qu\'aux pires heures';
+    return '$saved € de moins qu\'aux pires heures';
   }
 
   @override
@@ -928,12 +928,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String yourTariffDearer(String gap) {
-    return 'Le vôtre coûte $gap EUR/kWh de plus';
+    return 'Le vôtre coûte $gap €/kWh de plus';
   }
 
   @override
   String yourTariffCheaper(String gap) {
-    return 'Le vôtre coûte $gap EUR/kWh de moins';
+    return 'Le vôtre coûte $gap €/kWh de moins';
   }
 
   @override
@@ -1052,7 +1052,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String sharePlanBody(String appliance, String from, String to, String cost) {
-    return '$appliance : de $from à $to, environ $cost EUR';
+    return '$appliance : de $from à $to, environ $cost €';
   }
 
   @override
@@ -1069,8 +1069,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count lancements, $cost EUR.',
-      one: '$count lancement, $cost EUR.',
+      other: '$count lancements, $cost €.',
+      one: '$count lancement, $cost €.',
     );
     return '$_temp0';
   }
@@ -1158,6 +1158,27 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get notificationShow => 'Afficher';
+
+  @override
+  String startNowUntil(String end) {
+    return 'Démarrez maintenant, bon marché jusqu\'à $end';
+  }
+
+  @override
+  String get cheapestStillToCome => 'Le moins cher à venir';
+
+  @override
+  String get pricesIncludeTax =>
+      'Les prix affichés sont toutes taxes comprises.';
+
+  @override
+  String get compareTaxNote =>
+      'Les tarifs sont toutes taxes comprises. Le marché de gros est affiché hors taxes.';
+
+  @override
+  String sameAsSourceToday(String source) {
+    return 'Aujourd\'hui, les mêmes prix que $source';
+  }
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -1169,7 +1190,7 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String today(DateTime today) {
-    final intl.DateFormat todayDateFormat = intl.DateFormat.yMd(localeName);
+    final intl.DateFormat todayDateFormat = intl.DateFormat.MMMEd(localeName);
     final String todayString = todayDateFormat.format(today);
 
     return '$todayString';
@@ -1608,7 +1629,7 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String estimatedCost(String cost) {
-    return 'Environ $cost EUR';
+    return 'Environ $cost €';
   }
 
   @override
@@ -1618,7 +1639,7 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String savingVersusWorst(String amount) {
-    return 'Économise environ $amount EUR par rapport au créneau le plus cher';
+    return 'Économise environ $amount € par rapport au créneau le plus cher';
   }
 
   @override
@@ -2054,12 +2075,12 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String thisMonthCost(String cost) {
-    return 'Ils ont coûté $cost EUR';
+    return 'Ils ont coûté $cost €';
   }
 
   @override
   String thisMonthSaved(String saved) {
-    return '$saved EUR de moins qu\'aux pires heures';
+    return '$saved € de moins qu\'aux pires heures';
   }
 
   @override
@@ -2084,12 +2105,12 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String yourTariffDearer(String gap) {
-    return 'Le vôtre coûte $gap EUR/kWh de plus';
+    return 'Le vôtre coûte $gap €/kWh de plus';
   }
 
   @override
   String yourTariffCheaper(String gap) {
-    return 'Le vôtre coûte $gap EUR/kWh de moins';
+    return 'Le vôtre coûte $gap €/kWh de moins';
   }
 
   @override
@@ -2208,7 +2229,7 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String sharePlanBody(String appliance, String from, String to, String cost) {
-    return '$appliance : de $from à $to, environ $cost EUR';
+    return '$appliance : de $from à $to, environ $cost €';
   }
 
   @override
@@ -2225,8 +2246,8 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count lancements, $cost EUR.',
-      one: '$count lancement, $cost EUR.',
+      other: '$count lancements, $cost €.',
+      one: '$count lancement, $cost €.',
     );
     return '$_temp0';
   }
@@ -2314,4 +2335,25 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get notificationShow => 'Afficher';
+
+  @override
+  String startNowUntil(String end) {
+    return 'Démarrez maintenant, bon marché jusqu\'à $end';
+  }
+
+  @override
+  String get cheapestStillToCome => 'Le moins cher à venir';
+
+  @override
+  String get pricesIncludeTax =>
+      'Les prix affichés sont toutes taxes comprises.';
+
+  @override
+  String get compareTaxNote =>
+      'Les tarifs sont toutes taxes comprises. Le marché de gros est affiché hors taxes.';
+
+  @override
+  String sameAsSourceToday(String source) {
+    return 'Aujourd\'hui, les mêmes prix que $source';
+  }
 }

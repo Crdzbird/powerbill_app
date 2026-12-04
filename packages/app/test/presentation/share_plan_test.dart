@@ -97,8 +97,8 @@ void main() {
     );
     expect(text, contains(RegExp(r'4:00\sAM')));
     expect(text, contains('Washing machine'));
-    // The cost for the selected appliance, not the price per kWh.
-    expect(text, contains('0.08000'));
+    // The cost for the selected appliance with tax, not the price per kWh.
+    expect(text, contains('€0.09680'));
   });
 
   testWidgets('a saving worth naming travels with it', (tester) async {

@@ -7,8 +7,8 @@
     "placeholders": {
       "today": {
         "type": "DateTime",
-        "format": "yMd",
-        "example": "11/10/2021",
+        "format": "MMMEd",
+        "example": "Fri, Dec 4",
         "description": "Based on the current date and time"
       }
     }
@@ -245,7 +245,7 @@
       }
     }
   },
-  "estimatedCost": "Aproximativ {cost} EUR",
+  "estimatedCost": "Aproximativ {cost} €",
   "@estimatedCost": {
     "description": "Estimated run cost",
     "placeholders": {
@@ -263,7 +263,7 @@
       }
     }
   },
-  "savingVersusWorst": "Economisești circa {amount} EUR față de intervalul cel mai scump",
+  "savingVersusWorst": "Economisești circa {amount} € față de intervalul cel mai scump",
   "@savingVersusWorst": {
     "description": "Saving against the worst window",
     "placeholders": {
@@ -608,16 +608,16 @@
   "ranItDone": "Înregistrat",
   "thisMonthTitle": "Luna aceasta",
   "thisMonthRuns": "{count, plural, one{{count} pornire înregistrată} few{{count} porniri înregistrate} other{{count} de porniri înregistrate}}",
-  "thisMonthCost": "Au costat {cost} EUR",
-  "thisMonthSaved": "{saved} EUR mai puțin decât la orele cele mai scumpe",
+  "thisMonthCost": "Au costat {cost} €",
+  "thisMonthSaved": "{saved} € mai puțin decât la orele cele mai scumpe",
   "thisMonthBasis": "Față de intervalul cel mai scump de aceeași durată, în fiecare zi",
   "yourTariffTitle": "Tariful tău",
   "yourTariffInvite": "Spune-ne cât plătești și îl comparăm cu PVPC.",
   "yourTariffNotEnough": "Încă nu sunt destule zile pentru comparație.",
   "yourTariffAdd": "Adaugă tariful meu",
   "yourTariffEdit": "Editează",
-  "yourTariffDearer": "Al tău costă {gap} EUR/kWh mai mult",
-  "yourTariffCheaper": "Al tău costă {gap} EUR/kWh mai puțin",
+  "yourTariffDearer": "Al tău costă {gap} €/kWh mai mult",
+  "yourTariffCheaper": "Al tău costă {gap} €/kWh mai puțin",
   "yourTariffLevel": "Sunt la egalitate",
   "yourTariffAverages": "Al tău {mine}, PVPC {market}, pe kWh fără taxe",
   "yourTariffBasis": "Pe {days} zile, presupunând același consum în fiecare oră",
@@ -650,11 +650,11 @@
   "generationCarbon": "{grams} pe kWh",
   "generationDaily": "Pentru toată ziua. Datele orare nu sunt publicate.",
   "sharePlan": "Distribuie planul",
-  "sharePlanBody": "{appliance}: de la {from} la {to}, circa {cost} EUR",
+  "sharePlanBody": "{appliance}: de la {from} la {to}, circa {cost} €",
   "alertTomorrowSwitch": "Cea mai ieftină oră de mâine",
   "alertTomorrowHint": "În seara în care sunt publicate",
   "digestTitle": "Săptămâna ta",
-  "digestBody": "{count, plural, one{{count} pornire, {cost} EUR.} few{{count} porniri, {cost} EUR.} other{{count} de porniri, {cost} EUR.}}",
+  "digestBody": "{count, plural, one{{count} pornire, {cost} €.} few{{count} porniri, {cost} €.} other{{count} de porniri, {cost} €.}}",
   "digestStreak": "{days} zile la rând.",
   "digestSwitch": "Rezumat săptămânal",
   "digestHint": "Duminică seara, ce ai pornit",
@@ -677,5 +677,37 @@
   "quietHoursHint": "Alertele sosesc în continuare, fără sunet sau vibrație",
   "quietHoursFrom": "De la",
   "quietHoursUntil": "Până la",
-  "notificationShow": "Arată"
+  "notificationShow": "Arată",
+  "startNowUntil": "Pornește acum, ieftin până la {end}",
+  "@startNowUntil": {
+    "description": "The headline when the best slot has already started; end is its closing time.",
+    "placeholders": {
+      "end": {
+        "type": "String",
+        "example": "19:00"
+      }
+    }
+  },
+  "cheapestStillToCome": "Cel mai ieftin de acum",
+  "@cheapestStillToCome": {
+    "description": "Label for the cheapest interval not yet over, once the day's cheapest has passed."
+  },
+  "pricesIncludeTax": "Prețurile afișate includ taxele.",
+  "@pricesIncludeTax": {
+    "description": "Caption stating every price on the screen includes tax."
+  },
+  "compareTaxNote": "Tarifele includ taxele. Piața angro este afișată fără taxe.",
+  "@compareTaxNote": {
+    "description": "Caption on the compare screen: tariffs include tax, the wholesale market does not."
+  },
+  "sameAsSourceToday": "Azi, aceleași prețuri ca {source}",
+  "@sameAsSourceToday": {
+    "description": "Note on a price series whose figures today match the default series, named by source.",
+    "placeholders": {
+      "source": {
+        "type": "String",
+        "example": "PVPC"
+      }
+    }
+  }
 }

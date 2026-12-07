@@ -18,6 +18,19 @@ val keystoreProperties = Properties().apply {
         ?.let { FileInputStream(it) }?.use { load(it) }
 }
 
+/**
+ * The phone release this watch app ships with.
+ *
+ * Flutter writes it into local.properties when it builds the phone app. A
+ * build of the watch app alone has no phone build before it to do that, so it
+ * passes -Ppowerbill.versionCode and -Ppowerbill.versionName, which win over
+ * whatever an earlier build left there.
+ */
+val phoneVersionCode = providers.gradleProperty("powerbill.versionCode").orNull
+    ?: localProperties.getProperty("flutter.versionCode") ?: "1"
+val phoneVersionName = providers.gradleProperty("powerbill.versionName").orNull
+    ?: localProperties.getProperty("flutter.versionName") ?: "1.0.0"
+
 val wearVersionCodeOffset =
     providers.gradleProperty("powerbill.wearVersionCodeOffset").get().toInt()
 
@@ -29,9 +42,8 @@ android {
         applicationId = "ni.devotion.powerbill"
         minSdk = 30
         targetSdk = 36
-        versionCode = wearVersionCodeOffset +
-            (localProperties.getProperty("flutter.versionCode") ?: "1").toInt()
-        versionName = localProperties.getProperty("flutter.versionName") ?: "1.0.0"
+        versionCode = wearVersionCodeOffset + phoneVersionCode.toInt()
+        versionName = phoneVersionName
     }
 
     signingConfigs {

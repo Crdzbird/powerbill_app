@@ -19,8 +19,7 @@
 #
 # There is no watch platform to ask for, because each watch app travels with
 # its phone app. The Apple Watch app is a companion, not a separate submission,
-# so it has no artefact of its own and ships inside the ipa. It is left out
-# while it is being built; when the project is set to embed it, `ios` refuses
+# so it has no artefact of its own and ships inside the ipa, and `ios` refuses
 # to finish if the ipa does not actually contain it. The Wear OS app does have
 # a bundle of its own, uploaded to the Wear OS form factor of the same Play
 # listing, and `android` builds it right after the phone bundle and refuses to
@@ -85,16 +84,16 @@ if [[ "$PLATFORM" != ios ]]; then
     "${VERSION_ARGS[@]}" "${DEFINES[@]}"
   upload_symbols "$CRASHLYTICS_ANDROID_APP" "$SYMBOLS/android"
 
-  # After the phone bundle, never before: the Flutter build is what writes this
-  # release's flutter.versionName and flutter.versionCode into local.properties,
-  # and the wear module takes its version from there. Flutter's own unqualified
-  # bundleProductionRelease already builds :wear as a side effect, but that is
-  # Flutter's business and could change, so it is asked for by name. The old
-  # bundle goes first, so a Gradle run that finishes without writing one
-  # cannot pass off the last release's watch app as this one's.
+  # The version is handed to the wear module by name rather than left for it to
+  # find in local.properties, where it is only right if the phone build above
+  # wrote it. Flutter's own unqualified bundleProductionRelease already builds
+  # :wear as a side effect, but that is Flutter's business and could change, so
+  # it is asked for by name. The old bundle goes first, so a Gradle run that
+  # finishes without writing one cannot pass off the last release's watch app
+  # as this one's.
   echo "==> Wear OS app bundle"
   rm -f "$WEAR_AAB"
-  (cd android && ./gradlew --console=plain :wear:bundleProductionRelease)
+  "$ROOT/tool/wear_release.sh" "$VERSION"
   if [[ ! -f "$WEAR_AAB" ]]; then
     echo "no wear bundle was produced at $WEAR_AAB" >&2
     exit 1
@@ -114,9 +113,9 @@ if [[ "$PLATFORM" != android ]]; then
   # submitted separately and has no ipa: it is embedded in this one, under
   # Payload/Runner.app/Watch, and it reaches a wrist only by riding along.
   #
-  # Whether it is embedded at all is a decision made in the project, not here.
-  # It is off while the watch app is being built, so an unfinished app is not
-  # in every ipa. `tool/watch_targets.rb --embed` turns it on.
+  # Whether it is embedded at all is a decision made in the project, not here:
+  # `tool/watch_targets.rb --embed` turns it on, and plain
+  # `tool/watch_targets.rb` takes it out again.
   IPA="$(find "$ROOT/packages/app/build/ios/ipa" -name '*.ipa' -print -quit 2>/dev/null || true)"
   if [[ -z "$IPA" ]]; then
     echo "no ipa was produced" >&2

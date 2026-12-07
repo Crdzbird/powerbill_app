@@ -21,8 +21,8 @@
 # root, where there is no application to build, so none of them had worked
 # since the repository became a workspace.
 #
-# So the list is not repeated here. `make release` calls the script, which owns
-# it.
+# So the list is not repeated here. `make production` calls the script, which
+# owns it.
 #
 # The version *is* back as a constant, below, because editing it here is the
 # point of having a Makefile. What made the old pair drift was not that the
@@ -41,7 +41,7 @@
 #
 # Overridable for a one-off without editing anything:
 #   make apk BUILD_NUMBER=10
-#   make release VERSION=1.1.0+1
+#   make production VERSION=1.1.0+1
 VERSION_NAME ?= 1.2.0
 BUILD_NUMBER ?= 14
 VERSION      ?= $(VERSION_NAME)+$(BUILD_NUMBER)
@@ -71,14 +71,14 @@ LCOV_INFO    := $(COVERAGE_DIR)/lcov.info
 EXCLUDED     := '*.g.dart' '*.drift.dart' '*.freezed.dart' '*app_localizations*'
 
 .DEFAULT_GOAL := help
-.PHONY: help check analyze test wear-test coverage coverage-open version run gen icons release release-ios release-android apk size store-art video watch watch-targets watch-embed wear wear-install kotlin-check clean clean-coverage
+.PHONY: help check analyze test wear-test coverage coverage-open version run gen icons production production-ios production-android release release-ios release-android wearables wear wear-install wear-release watch watch-release watch-targets watch-embed apk size store-art video kotlin-check clean clean-coverage
 
 help: ## Show this help
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) \
-	  | awk 'BEGIN{FS=":.*?## "}{printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
+	  | awk 'BEGIN{FS=":.*?## "}{printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}'
 	@echo
 	@echo "  version $(VERSION): edit VERSION_NAME and BUILD_NUMBER at the top"
-	@echo "  release and apk need POWERBILL_* in the environment"
+	@echo "  production and apk need POWERBILL_* in the environment"
 
 check: analyze test wear-test ## Everything that must pass before a release: analysis and every test
 	@echo "check passed"
@@ -126,34 +126,53 @@ gen: ## Regenerate the localizations and the Drift and API code
 icons: ## Regenerate every flavor's launcher icons from assets_source/icons
 	cd $(APP) && dart run icons_launcher:create --flavors development,staging,production
 
-release: ## Build the phone and Wear OS app bundles and the IPA at $(VERSION)
+# Production builds, each one whole: the phone app with its watch app.
+#
+# `production-ios` is the ipa, with the Apple Watch app and its complication
+# embedded at Payload/Runner.app/Watch. A companion watch app is not a separate
+# submission and has no ipa of its own, so this is the only way it ships, and
+# the build fails rather than finishes if the ipa turns out not to contain it.
+#
+# `production-android` is two bundles for the one Play listing: the phone app,
+# and the Wear OS app for the Wear OS form factor. Both are built at the same
+# version and checked to pair (tool/check_bundles.sh) before it finishes.
+#
+# Both obfuscate, keep their symbols under build/symbols/$(VERSION), and upload
+# them to Crashlytics.
+production: ## Build everything for both stores at $(VERSION): ipa, phone and Wear OS bundles
 	tool/release.sh $(VERSION)
 
-release-ios: ## Build only the IPA at $(VERSION)
+production-ios: ## Build the ipa at $(VERSION): iPhone app with the Apple Watch app inside
 	tool/release.sh $(VERSION) ios
 
-release-android: ## Build only the phone and Wear OS app bundles at $(VERSION)
+production-android: ## Build both Play bundles at $(VERSION): phone app and Wear OS app
 	tool/release.sh $(VERSION) android
 
-# There is deliberately no `release-watch`.
-#
-# A companion watch app is not a separate submission and has no ipa. It is
-# embedded in the iOS one at Payload/Runner.app/Watch. The Wear OS app is a
-# bundle of its own, but it is never released without its phone app, so
-# `release-android` builds both and checks that they pair.
-#
-# It is not embedded by default, because it is still being built and an
-# unfinished app has no business in every ipa. `watch-embed` turns it on, and
-# from then on `release-ios` fails rather than finishes if the ipa does not
-# actually contain it: a copy phase that stops running is otherwise silent, and
-# the only symptom is that nobody is ever offered the app on their wrist.
-#
-# Leaving it out also keeps ordinary builds simple. Flutter treats any project
-# mentioning WKCompanionAppBundleIdentifier as a watch build and demands
-# `-d <udid>` for every simulator build; without the embed, that key is not in
-# the project and `flutter build ios --simulator` works as it always did.
+# The names these had before. Kept so they still work, left out of the help.
+release: production
+release-ios: production-ios
+release-android: production-android
 
-watch: ## Compile the watch app and its complication against the watch SDK
+# The watch apps on their own.
+#
+# Neither is ever released alone: each goes out with the phone app of the same
+# version, which is what the production targets above build. These are for
+# working on a watch app, and for checking that one still builds for release
+# without waiting for the phone app to build first.
+
+wearables: wear-release watch-release ## Build both watch apps for release at $(VERSION), without the phone apps
+
+wear: ## Build the development Wear OS app
+	cd $(ANDROID) && ./gradlew --console=plain :wear:assembleDevelopmentDebug
+
+wear-install: wear ## Install it on a watch; WATCH=<adb serial> when more than one device is connected
+	adb $(if $(WATCH),-s $(WATCH)) install -r $(APP)/build/wear/outputs/apk/development/debug/wear-development-debug.apk
+
+wear-release: ## Build the production Wear OS bundle at $(VERSION), signed, without the phone bundle
+	tool/wear_release.sh $(VERSION)
+	@echo "wear  $(APP)/build/wear/outputs/bundle/productionRelease/wear-production-release.aab"
+
+watch: ## Compile the Apple Watch app and its complication for the simulator
 	cd $(APP)/ios && xcodebuild -project Runner.xcodeproj \
 		-target PowerbillWatch -configuration Debug-development \
 		-sdk watchsimulator build
@@ -161,17 +180,24 @@ watch: ## Compile the watch app and its complication against the watch SDK
 		-target PowerbillComplication -configuration Debug-development \
 		-sdk watchsimulator build
 
-watch-targets: ## Recreate the watch targets, not embedded in the phone app
+# For the device, in the production configuration, at $(VERSION), and unsigned:
+# what is signed and shipped is the copy inside the ipa, which
+# `production-ios` builds. This is the same code compiled the way it will be,
+# so a watch-only change can be checked for release in a minute or two.
+watch-release: ## Compile the Apple Watch app and its complication for release at $(VERSION)
+	for target in PowerbillWatch PowerbillComplication; do \
+	  (cd $(APP)/ios && xcodebuild -project Runner.xcodeproj -quiet \
+	    -target $$target -configuration Release-production -sdk watchos \
+	    MARKETING_VERSION=$(VERSION_NAME) CURRENT_PROJECT_VERSION=$(BUILD_NUMBER) \
+	    CODE_SIGNING_ALLOWED=NO build) || exit 1; \
+	done
+	@echo "watch  $(APP)/ios/build/Release-production-watchos/PowerBill.app"
+
+watch-targets: ## Recreate the Apple Watch targets, not embedded in the phone app
 	ruby tool/watch_targets.rb
 
-watch-embed: ## Recreate them and put the watch app inside the phone app
+watch-embed: ## Recreate them and put the Apple Watch app inside the phone app
 	ruby tool/watch_targets.rb --embed
-
-wear: ## Build the development Wear OS app
-	cd $(ANDROID) && ./gradlew --console=plain :wear:assembleDevelopmentDebug
-
-wear-install: wear ## Install it on a watch; WATCH=<adb serial> when more than one device is connected
-	adb $(if $(WATCH),-s $(WATCH)) install -r $(APP)/build/wear/outputs/apk/development/debug/wear-development-debug.apk
 
 apk: ## Build a sideloadable release APK at $(VERSION)
 	tool/apk.sh $(VERSION)

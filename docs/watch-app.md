@@ -96,18 +96,19 @@ Build and install the development watch app:
 
 ### Releasing on Play
 
-`make release-android` (and `make release`) builds the watch bundle right
-after the phone bundle, with `./gradlew :wear:bundleProductionRelease`, and
-prints both paths:
+`make production-android` (and `make production`) builds the watch bundle
+right after the phone bundle, with `tool/wear_release.sh`, and prints both
+paths:
 
     aab   packages/app/build/app/outputs/bundle/productionRelease/app-production-release.aab
     wear  packages/app/build/wear/outputs/bundle/productionRelease/wear-production-release.aab
 
-The order matters. The Flutter build writes the release's version into
-`packages/app/android/local.properties`, and the wear module reads it from
-there, so the watch bundle is only right once the phone bundle exists. Both
-sign with the same release config, the `ANDROID_KEYSTORE_*` variables or
-`key.properties`.
+The version is passed to the wear module as `-Ppowerbill.versionName` and
+`-Ppowerbill.versionCode`, so the watch bundle is right whether or not the
+phone bundle was built first. `make wear-release` builds it on its own that
+way, for a change to the watch app alone; it still goes up beside the phone
+bundle of the same version. Both sign with the same release config, the
+`ANDROID_KEYSTORE_*` variables or `key.properties`.
 
 Before it finishes, `tool/check_bundles.sh` compares the two bundles and
 fails the release when they would not ship together: a different application

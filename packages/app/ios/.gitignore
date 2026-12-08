@@ -5,6 +5,9 @@
 *.pbxuser
 *.perspectivev3
 **/*sync/
+# The rule above is for Xcode sync folders, and git on a case-insensitive disk
+# also reads it as the watch app's Data/Sync sources, which are code.
+!PowerbillWatch/Data/Sync/
 .sconsign.dblite
 .tags*
 **/.vagrant/

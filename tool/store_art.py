@@ -44,10 +44,15 @@ def set_canvas(width: int, height: int) -> None:
     SCALE is against the 6.9 inch phone, which every size in this file was
     picked on. An iPad page drawn with the phone's type would have a headline
     two thirds the size it should be.
+
+    On a landscape canvas the height is what runs out first: scaled by its
+    width, the unfolded iPhone Duo would set a headline so tall the device had
+    no room under it. For every portrait size the width is still the smaller
+    of the two, so their pages are unchanged.
     """
     global W, H, SCALE
     W, H = width, height
-    SCALE = width / 1320
+    SCALE = min(width, height * 0.86) / 1320
 
 
 def px(value: float) -> int:
@@ -205,7 +210,8 @@ def stage(head: str, sub: str, label: str | None) -> tuple[Image.Image, int]:
     canvas = gradient((W, H), BRAND, INK).convert("RGBA")
     # A pool of light where the device will sit, so it lifts off the gradient
     # instead of lying on it.
-    canvas.alpha_composite(glow((W, H), (W // 2, px(1750)), px(1100), LIFT))
+    centre = round(H * 0.62) if W > H else px(1750)
+    canvas.alpha_composite(glow((W, H), (W // 2, centre), px(1100), LIFT))
     draw = ImageDraw.Draw(canvas)
     return canvas, caption(draw, head, sub, top=px(140), label=label)
 
@@ -217,7 +223,7 @@ def framed(shot: Path, head: str, sub: str, out: Path, label: str | None = None)
     # A fraction of the canvas rather than a number of points: the two store
     # sizes have very different shapes, and 1000 of 1320 is a phone filling its
     # page while 1000 of 2064 is a phone lost on one.
-    screen_w = round(W * 0.758)
+    screen_w = round(W * (0.72 if W > H else 0.758))
     device = Image.open(shot).convert("RGB")
     device = device.resize((screen_w, round(device.height * screen_w / device.width)), Image.LANCZOS)
     device = bezel(device, px(58), rim=max(px(16), 8))
@@ -254,7 +260,7 @@ def widget_page(shot: Path, head: str, sub: str, out: Path, label: str,
 
     # The same width as every other page, and bleeding off the bottom the same
     # way, so the set reads as one set rather than as seven and an odd one.
-    screen_w = round(W * 0.758)
+    screen_w = round(W * (0.72 if W > H else 0.758))
     home = Image.open(shot).convert("RGB")
     device = home.resize((screen_w, round(home.height * screen_w / home.width)), Image.LANCZOS)
     device = bezel(device, px(58), rim=max(px(16), 8))
@@ -398,6 +404,29 @@ IPAD_PAGES = [
 ]
 
 
+# The iPhone Duo unfolded, landscape. App Store Connect takes 2853x2007 for
+# it, which is also exactly what the simulator captures, so nothing is resized
+# but the device inside the page.
+DUO = (2853, 2007)
+
+DUO_PAGES = [
+    ("01-dashboard.png", "NOW", "Know what power costs, right now",
+     "The price this hour, and the whole day beside it."),
+    ("02-best-hours.png", "BEST HOURS", "The cheapest time to run it",
+     "The best window for a washing machine, dishwasher or dryer, and what it saves."),
+    ("04-day-trend.png", "THE DAY", "Every hour of the day",
+     "Each hour with tax and without, coloured by how it compares."),
+    ("03-compare.png", "COMPARE", "Tariff against the market",
+     "The regulated tariff and the wholesale market, side by side."),
+    ("05-history.png", "HISTORY", "How today compares",
+     "Past days at a glance, with the month's cheapest and priciest."),
+    ("06-settings.png", "SETTINGS", "Everything in reach",
+     "Two columns once it is unfolded, so nothing worth changing is below the fold."),
+    ("07-features.png", "ALL OF IT", "Everything it does",
+     "No accounts, no sign-up. Seventeen languages, and built to be read by everyone."),
+]
+
+
 def main() -> None:
     out_shots = ROOT / "store/appstore"
     out_banners = ROOT / "store/banners"
@@ -431,6 +460,17 @@ def main() -> None:
             widget_page(source, head, sub, out, label, crop=IPAD_WIDGET_CROP)
         else:
             framed(source, head, sub, out, label)
+
+    print(f"iPhone Duo screenshots ({DUO[0]}x{DUO[1]})")
+    set_canvas(*DUO)
+    out_duo = ROOT / "store/duo-appstore"
+    out_duo.mkdir(parents=True, exist_ok=True)
+    for i, (name, label, head, sub) in enumerate(DUO_PAGES, start=1):
+        source = ROOT / "store/duo" / name
+        if not source.exists():
+            print(f"  skipped {name}: not captured")
+            continue
+        framed(source, head, sub, out_duo / f"{i:02d}-{source.stem.split('-', 1)[1]}.png", label)
     set_canvas(*IPHONE)
 
     print("Banners")

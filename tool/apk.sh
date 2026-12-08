@@ -24,6 +24,7 @@ cd "$ROOT/packages/app"
 
 # shellcheck source=tool/defines.sh
 source "$ROOT/tool/defines.sh"
+signing_defines release
 version_args "$VERSION"
 
 echo "==> Android APK"

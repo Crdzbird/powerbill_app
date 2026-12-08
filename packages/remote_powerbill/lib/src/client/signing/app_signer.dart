@@ -3,9 +3,9 @@ import 'dart:typed_data';
 /// The app-authenticity seam: turns one outgoing request into its signature
 /// headers.
 ///
-/// Production signs with Ed25519; when no key is configured the unsigned
-/// implementation returns nothing and the app talks to the API exactly as it
-/// did before any of this existed.
+/// Production signs with a CipherBird cb1.public token. When no key is
+/// configured, the unsigned implementation returns nothing and the app talks
+/// to the API exactly as it did before any of this existed.
 abstract interface class AppSigner {
   /// Signature headers for a request, or empty when signing is off.
   ///

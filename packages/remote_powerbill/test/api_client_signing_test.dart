@@ -21,7 +21,7 @@ final class _RecordingSigner implements AppSigner {
     calls.add((method: method, uri: requestUri, timestamp: timestamp));
     bodies.add(body);
     return {
-      'X-App-Signature': 'sig-$timestamp',
+      'X-App-Token': 'token-$timestamp',
       'X-App-Timestamp': '$timestamp',
     };
   }

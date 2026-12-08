@@ -69,13 +69,46 @@ DEFINES=(
   --dart-define apiKeyFirebaseIosMac=AIzaSyAUL3T5wvcD1sPxx9W_fWha_otf_zrnMGc
 )
 
-# The signing key is not defaulted. A build without it talks to the API
-# unsigned, which is a thing to decide rather than to discover.
-if [[ -n "${POWERBILL_APP_PRIVATE_KEY:-}" ]]; then
-  DEFINES+=(--dart-define "appPrivateKey=$POWERBILL_APP_PRIVATE_KEY")
-else
-  echo "warning: POWERBILL_APP_PRIVATE_KEY unset, so this build will not sign requests" >&2
-fi
+# Signing is not in DEFINES itself, because which key a build gets depends on
+# what the build is for. A release signs with the production key from .env;
+# everything else signs with the development key in .signing.dev.json, the
+# same file the editor's launch configurations read. The production key never
+# reaches a debug build, not even unused: dart-defines travel into the Xcode
+# build environment, where a debug build on someone's machine is exactly where
+# a key should not be.
+#
+# Appends the signing defines for a build of [kind], release or debug.
+signing_defines() {
+  local kind="$1"
+  if [[ "$kind" == debug ]]; then
+    local dev_file
+    dev_file="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/.signing.dev.json"
+    if [[ -f "$dev_file" ]]; then
+      DEFINES+=(--dart-define-from-file="$dev_file")
+    else
+      echo "warning: no .signing.dev.json, so this run will not sign requests" >&2
+    fi
+    return 0
+  fi
+  if [[ -z "${POWERBILL_APP_SIGNING_KEY:-}" ]]; then
+    if [[ "${POWERBILL_ALLOW_UNSIGNED:-}" == 1 ]]; then
+      echo "warning: POWERBILL_APP_SIGNING_KEY unset, so this build will not sign requests" >&2
+      return 0
+    fi
+    echo "POWERBILL_APP_SIGNING_KEY is unset, and a release without it is locked out once" >&2
+    echo "the API enforces signatures. Set it in .env, or POWERBILL_ALLOW_UNSIGNED=1." >&2
+    return 1
+  fi
+  if [[ "${POWERBILL_APP_SIGNING_KEY_ID:-}" != prod ]]; then
+    echo "a release signs with the production key only, and POWERBILL_APP_SIGNING_KEY_ID" >&2
+    echo "is '${POWERBILL_APP_SIGNING_KEY_ID:-}', not 'prod'" >&2
+    return 1
+  fi
+  DEFINES+=(
+    --dart-define "appSigningKey=$POWERBILL_APP_SIGNING_KEY"
+    --dart-define appSigningKeyId=prod
+  )
+}
 
 # Turns `1.0.1+2` into the two flags Flutter wants, in VERSION_ARGS.
 #

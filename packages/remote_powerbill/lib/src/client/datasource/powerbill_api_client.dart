@@ -14,8 +14,11 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
        attestStore = attestStore ?? AttestStore(),
        _signer =
            signer ??
-           Ed25519AppSigner.fromBase64(DartEnvs().appPrivateKey) ??
-           const UnsignedAppSigner(),
+           AppSignerPolicy.choose(
+             key: DartEnvs().appSigningKey,
+             keyId: DartEnvs().appSigningKeyId,
+             isRelease: kReleaseMode,
+           ),
        _clock = clock ?? DateTime.now,
        _dio = dio ?? Dio(BaseOptions(baseUrl: DartEnvs().baseUrl))
          ..addLoggerInterceptor() {

@@ -11,6 +11,7 @@
       "type": "dart",
       "program": "lib/main_development.dart",
       "args": [
+        "--dart-define-from-file=../../.signing.dev.json",
         "--flavor",
         "development",
         "--dart-define",
@@ -76,6 +77,7 @@
       "type": "dart",
       "program": "lib/main_staging.dart",
       "args": [
+        "--dart-define-from-file=../../.signing.dev.json",
         "--flavor",
         "staging",
         "--dart-define",
@@ -139,6 +141,7 @@
       "cwd": "packages/app",
       "program": "lib/main_production.dart",
       "args": [
+        "--dart-define-from-file=../../.signing.dev.json",
         "--flavor",
         "production",
         "--dart-define",

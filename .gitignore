@@ -117,6 +117,10 @@ app.*.map.json
 .env
 !.env.example
 
+# The development signing key, read by tool/run.sh and the launch
+# configurations. A secret, if a lesser one than the production key in .env.
+.signing.dev.json
+
 # Xcode per-user window state, wherever the project lives. The rule above
 # only reaches projects under an ios/ directory, and the watch project is not
 # under one, so this blob was tracked and churned on every Xcode open.

@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:dart_envs/dart_envs.dart';
 import 'package:dio/dio.dart';
 import 'package:extensive_extensions/extensive_extensions.dart';
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:local_isolate/local_isolate.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
 import 'package:remote_powerbill/src/client/list_decoders.dart';

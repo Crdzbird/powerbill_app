@@ -60,10 +60,13 @@ mixin EnvironmentEnvs {
     stagingUrl: _stagingBaseUrl,
   );
 
-  /// The app's Ed25519 signing key, base64, for the API's appauth check.
-  ///
-  /// Empty when the build was not given one, which is supported rather than
-  /// broken: the client then sends no signature headers. Never committed —
-  /// the private half belongs to whoever runs the API.
-  String get appPrivateKey => const String.fromEnvironment('appPrivateKey');
+  /// The app's cb1.public signing key: a CipherBird hybrid secret key,
+  /// base64. Empty when the build was not given one, and then the client
+  /// sends no token. Never committed.
+  String get appSigningKey => const String.fromEnvironment('appSigningKey');
+
+  /// Which key [appSigningKey] is, as the API names it: `prod` for the
+  /// store builds, anything else for development.
+  String get appSigningKeyId =>
+      const String.fromEnvironment('appSigningKeyId');
 }

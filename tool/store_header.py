@@ -60,7 +60,7 @@ def stage(size: tuple[int, int], light_y: int) -> Image.Image:
 
 SOFT_LIFT = (58, 108, 142)
 
-TRIO = ["02-best-hours.png", "01-dashboard.png", "04-day-trend.png"]
+TRIO = ["02-best-hours.png", "01-dashboard.png", "03-compare.png"]
 
 
 def header() -> None:

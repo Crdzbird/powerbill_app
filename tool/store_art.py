@@ -238,7 +238,7 @@ def framed(shot: Path, head: str, sub: str, out: Path, label: str | None = None)
 # Where the medium widget sits in a 1320x2868 home screen capture, with a
 # little air around it. Measured off the capture rather than derived from the
 # springboard grid, which changes with the device.
-WIDGET_CROP = (92, 272, 1224, 812)
+WIDGET_CROP = (93, 282, 1227, 812)
 
 
 def widget_page(shot: Path, head: str, sub: str, out: Path, label: str,
@@ -347,7 +347,7 @@ PAGES = [
     ("06-charge.png", "PLAN A CHARGE", "And the cheapest hours to charge in",
      "A car does not need its hours in a row, so the planner does not ask for them."),
     ("04-day-trend.png", "THE DAY", "Every hour of the day",
-     "The whole day as a chart, with the full list underneath."),
+     "Each hour with tax and without, coloured by how it compares."),
     ("03-compare.png", "COMPARE", "Tariff against the market",
      "The regulated tariff and the wholesale market, side by side."),
     ("05-history.png", "HISTORY", "How today compares",
@@ -372,7 +372,7 @@ IPAD = (2064, 2752)
 
 # Where the medium widget sits in an iPad home screen capture. Found by
 # scanning for the card rather than measured by eye, then given a little air.
-IPAD_WIDGET_CROP = (276, 104, 994, 430)
+IPAD_WIDGET_CROP = (279, 108, 991, 428)
 
 IPAD_PAGES = [
     ("01-dashboard.png", "NOW", "Know what power costs, right now",
@@ -381,8 +381,8 @@ IPAD_PAGES = [
      "The best window for a washing machine, dishwasher or dryer, and what it saves."),
     ("10-widget.png", "HOME SCREEN", "The price without opening anything",
      "Two sizes and a lock screen one, each showing the shape of the whole day."),
-    ("04-day-trend.png", "THE DAY", "Every hour, and the chart beside it",
-     "Twenty-two hours readable at once, with no sheet to drag."),
+    ("04-day-trend.png", "THE DAY", "Every hour of the day",
+     "Each hour with tax and without, coloured by how it compares."),
     ("03-compare.png", "COMPARE", "Tariff against the market",
      "The regulated tariff and the wholesale market, side by side."),
     ("05-history.png", "HISTORY", "How today compares",
@@ -428,7 +428,7 @@ def main() -> None:
     set_canvas(*IPHONE)
 
     print("Banners")
-    trio = [SHOTS / n for n in ("02-best-hours.png", "01-dashboard.png", "04-day-trend.png")]
+    trio = [SHOTS / n for n in ("02-best-hours.png", "01-dashboard.png", "03-compare.png")]
     if all(p.exists() for p in trio):
         banner(trio, out_banners / "powerbill-wide.png")
         banner(trio, out_banners / "powerbill-github.png", size=(1280, 640))

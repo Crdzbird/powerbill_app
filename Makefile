@@ -71,7 +71,7 @@ LCOV_INFO    := $(COVERAGE_DIR)/lcov.info
 EXCLUDED     := '*.g.dart' '*.drift.dart' '*.freezed.dart' '*app_localizations*'
 
 .DEFAULT_GOAL := help
-.PHONY: help check analyze test wear-test coverage coverage-open version run gen icons production production-ios production-android release release-ios release-android wearables wear wear-install wear-release watch watch-release watch-targets watch-embed apk size store-art video kotlin-check clean clean-coverage
+.PHONY: help check analyze test wear-test coverage coverage-open version run gen icons production production-ios production-android release release-ios release-android wearables wear wear-install wear-release watch watch-release watch-targets watch-embed apk size store-art appclip-targets video kotlin-check clean clean-coverage
 
 help: ## Show this help
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -207,6 +207,10 @@ size: ## Build the shipping release and report what takes the space
 
 store-art: ## Regenerate the App Store screenshots and artwork
 	python3 tool/store_art.py
+	python3 tool/store_header.py
+
+appclip-targets: ## Recreate the App Clip target and embed it in the phone app
+	ruby tool/appclip_targets.rb
 
 video: ## Record the App Review walkthrough on a booted simulator
 	tool/video.sh

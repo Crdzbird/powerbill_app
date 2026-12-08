@@ -158,6 +158,16 @@ if [[ "$PLATFORM" != android ]]; then
   else
     echo "==> no watch app in this build (tool/watch_targets.rb --embed adds it)"
   fi
+
+  # The App Clip rides in the same way, and fails the same silent way.
+  if grep -q 'PowerbillClip.app' "$ROOT/packages/app/ios/Runner.xcodeproj/project.pbxproj"; then
+    if grep -q 'Payload/Runner.app/AppClips/PowerbillClip.app/' < <(unzip -l "$IPA"); then
+      echo "==> App Clip is embedded"
+    else
+      echo "the project embeds an App Clip and the ipa has none" >&2
+      exit 1
+    fi
+  fi
 fi
 
 echo

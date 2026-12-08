@@ -37,7 +37,7 @@ Then, in the new target's settings:
 **File > New > Target > watchOS > Widget Extension**, named
 `PowerbillComplication`, with the watch app as its host.
 
-4. Bundle identifier `ni.devotion.powerbill.watchkitapp.complication`.
+4. Bundle identifier `ni.devotion.powerbill.watchkitapp.PowerbillComplication`.
 5. Delete the template's sources.
 6. Add `PowerbillComplication.swift`, `ComplicationView.swift`, and
    **`WatchDay.swift` again**: it is compiled into both, the way

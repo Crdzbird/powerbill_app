@@ -18,7 +18,7 @@ EMBED = ARGV.include?('--embed')
 PROJ = 'packages/app/ios/Runner.xcodeproj'
 APP_ID = 'ni.devotion.powerbill'
 WATCH_ID = "#{APP_ID}.watchkitapp"
-COMPLICATION_ID = "#{WATCH_ID}.complication"
+COMPLICATION_ID = "#{WATCH_ID}.PowerbillComplication"
 TEAM = 'SJ4Z8QFZ44'
 DEPLOYMENT = '10.0'
 
@@ -108,6 +108,13 @@ settings(watch, {
   'GENERATE_INFOPLIST_FILE' => 'YES',
   'INFOPLIST_KEY_WKApplication' => 'YES',
   'INFOPLIST_KEY_CFBundleDisplayName' => 'PowerBill',
+  # App Store validation rejects an embedded watch app without an icon, and
+  # separately without a top-level CFBundleIconName. The asset catalog only
+  # writes the name nested under CFBundleIcons, and no INFOPLIST_KEY_ setting
+  # covers it, so the key comes from a file that Xcode merges with the
+  # generated ones, as the complication's NSExtension does.
+  'ASSETCATALOG_COMPILER_APPICON_NAME' => 'AppIcon',
+  'INFOPLIST_FILE' => 'PowerbillWatch/Watch-Info.plist',
   'SWIFT_VERSION' => '5.0',
   'CODE_SIGN_STYLE' => 'Automatic',
   'DEVELOPMENT_TEAM' => TEAM,
@@ -178,6 +185,10 @@ add(project, group, watch, %w[
   Data/Sync/SyncEnvelope.swift
   Data/Sync/PhoneSync.swift
 ])
+# The icon is the phone app's, cropped to its centre disc, since watchOS masks
+# every icon to a circle.
+watch.add_resources([group.new_reference('Assets.xcassets')])
+
 # WatchDay is compiled into both, the way CheapestWindowAttributes is shared
 # between the phone app and its widget extension.
 add(project, group, complication, %w[

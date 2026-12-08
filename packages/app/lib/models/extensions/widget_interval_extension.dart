@@ -1,3 +1,4 @@
+import 'package:app/models/extensions/shown_with_tax.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:dart_envs/dart_envs.dart';
 import 'package:local_home_widget/local_home_widget.dart';
@@ -19,7 +20,7 @@ extension WidgetIntervalExtension on List<PowerbillEntity> {
         startsAt: powerbill.startsAt,
         endsAt: powerbill.endsAt,
         label: powerbill.rangeFor(ApiLanguage.tag ?? ''),
-        amount: powerbill.amount,
+        amount: powerbill.shownWithTax,
         value: powerbill.value,
       ),
   ];

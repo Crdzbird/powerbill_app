@@ -14,6 +14,7 @@ enum TariffDayFetcher {
         let starts_at: String
         let ends_at: String
         let amount: String
+        let amount_with_tax: String?
         let local_date: String?
         let local_start_time: String?
         let local_end_time: String?
@@ -72,6 +73,22 @@ enum TariffDayFetcher {
     ///
     /// The words and the origin are carried over from `like` — the extension
     /// cannot translate and does not know which backend built the app.
+    /// The price shown for `row`, as the app publishes it: with tax, the
+    /// server's figure first and 21% on top of the pre-tax one otherwise, at
+    /// three decimals. Banding stays on the pre-tax amount, as in the app.
+    private static func shownWithTax(_ row: Row) -> String {
+        let taxed = row.amount_with_tax.flatMap { $0.isEmpty ? nil : Decimal(string: $0) }
+            ?? Decimal(string: row.amount).map { $0 * Decimal(string: "1.21")! }
+        guard let taxed else { return row.amount }
+        let formatter = NumberFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.minimumFractionDigits = 3
+        formatter.maximumFractionDigits = 3
+        formatter.minimumIntegerDigits = 1
+        formatter.roundingMode = .halfUp
+        return formatter.string(from: taxed as NSDecimalNumber) ?? row.amount
+    }
+
     private static func assemble(_ rows: [Row], like previous: TariffDay) -> TariffDay? {
         let parser = ISO8601DateFormatter()
         parser.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
@@ -102,7 +119,7 @@ enum TariffDayFetcher {
                     s: Int(starts.timeIntervalSince1970 * 1000),
                     e: Int(ends.timeIntervalSince1970 * 1000),
                     l: label,
-                    a: row.amount,
+                    a: shownWithTax(row),
                     b: DayBanding.band(for: amounts[index], in: range),
                     h: DayBanding.height(for: amounts[index], in: range)
                 )

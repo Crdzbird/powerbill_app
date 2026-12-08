@@ -1,4 +1,5 @@
 import 'package:app/models/extensions/rounded_price.dart';
+import 'package:app/models/extensions/taxed_charge.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:decimal/decimal.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,7 +15,7 @@ class ChargeSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final average = plan.averagePrice;
+    final average = plan.averageWithTax;
 
     return PlatformCard(
       margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
@@ -26,7 +27,7 @@ class ChargeSummary extends StatelessWidget {
           spacing: 6,
           children: [
             Text(
-              context.l10n.estimatedCost(plan.cost.preciseIn(context)),
+              context.l10n.estimatedCost(plan.costWithTax.moneyIn(context)),
               style: context.textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w700,
                 color: context.colorScheme.onPrimaryContainer,
@@ -45,13 +46,19 @@ class ChargeSummary extends StatelessWidget {
             if (average != null)
               Text(
                 context.l10n.chargeAverage(
-                  average.preciseIn(context),
+                  average.roundedIn(context),
                   TextAmountNoTax.defaultUnit,
                 ),
                 style: context.textTheme.labelMedium?.copyWith(
                   color: context.colorScheme.onPrimaryContainer,
                 ),
               ),
+            Text(
+              context.l10n.pricesIncludeTax,
+              style: context.textTheme.labelSmall?.copyWith(
+                color: context.colorScheme.onPrimaryContainer,
+              ),
+            ),
             // Said plainly. A plan that quietly delivered a third of what was
             // asked for and called itself done would be worse than one that
             // admits the deadline arrives first.

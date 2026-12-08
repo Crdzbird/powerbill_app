@@ -111,7 +111,7 @@ buscaría de verdad y que la lista anterior no mencionaba.
 Mismo criterio que en la ficha inglesa, y por los mismos motivos: nada de
 cifras de ahorro, nada de "funciona sin conexión", nada de meses de historial
 (el servicio guarda una ventana de unas tres semanas y media). El Apple
-Watch sí está en la compilación desde la 1.2.1, y por ahora solo lo mencionan
+Watch sí está en la compilación desde la 1.2.2, y por ahora solo lo mencionan
 las novedades.
 
 Y las frases de Siri se dan en inglés porque solo existen en inglés. Están

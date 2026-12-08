@@ -116,7 +116,7 @@ would actually search for that the old set never mentioned.
   half weeks when this was written, and the calendar pages back further only as
   far as a device has been running. "Past days and months" was the old wording
   and it promised a year to anybody who read it that way.
-* The Apple Watch app is in the build from 1.2.2, embedded in the ipa, and
+* The Apple Watch app is in the build from 1.2.3, embedded in the ipa, and
   only What's New mentions it so far. The description can claim it too.
 * The Siri phrases are quoted in English because English is all they are.
   They live in `PowerbillIntents.swift` with no `AppShortcuts.strings` beside

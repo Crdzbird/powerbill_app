@@ -6,7 +6,7 @@ Attachment is `store/video/review-walkthrough.mp4`, re-recorded with
 `make video` whenever a screen in the tour changes.
 
 `make video` records the iPhone tour only. The eleven seconds of Apple Watch
-at the end were added by hand for 1.2.2: the production simulator build
+at the end were added by hand for 1.2.3: the production simulator build
 installed on the iPhone simulator and its paired watch, the phone app opened
 once to send the day, the watch screen recorded with `simctl io recordVideo`,
 set on a navy card captioned "Apple Watch", and joined after the tour with

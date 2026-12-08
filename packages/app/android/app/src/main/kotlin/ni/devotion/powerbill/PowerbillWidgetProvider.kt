@@ -139,6 +139,7 @@ class PowerbillWidgetProvider : HomeWidgetProvider() {
                     val root = JSONObject(it)
                     val raw = root.getJSONArray("slots")
                     val labels = root.optJSONObject("labels")
+                    val separator = root.optString("dec", ".")
                     Day(
                         unit = root.optString("unit", ""),
                         empty = root.optString("empty", ""),
@@ -149,7 +150,7 @@ class PowerbillWidgetProvider : HomeWidgetProvider() {
                             val slot = raw.getJSONObject(i)
                             Slot(
                                 label = slot.optString("l", ""),
-                                amount = slot.optString("a", "—"),
+                                amount = slot.optString("a", "-").replace(".", separator),
                                 band = slot.optString("b", "average"),
                                 height = slot.optInt("h", 50),
                                 startsAt = slot.getLong("s"),

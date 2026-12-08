@@ -15,13 +15,19 @@ data class WatchDay(
     val emptyLabel: String,
     val cheapestLabel: String,
 ) {
-    /** One interval: epoch milliseconds, its label, its price and its band. */
+    /**
+     * One interval: epoch milliseconds, its label, its price and its band.
+     *
+     * [amount] keeps the point so it can be compared; [shown] is the same
+     * digits with the reader's decimal separator, for display.
+     */
     data class Slot(
         val startsAt: Long,
         val endsAt: Long,
         val label: String,
         val amount: String,
         val band: String,
+        val shown: String = amount,
     ) {
         /** Whether [now] falls inside this interval. */
         fun covers(now: Long): Boolean = now in startsAt until endsAt

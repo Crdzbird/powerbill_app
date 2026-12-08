@@ -106,7 +106,7 @@ struct ComplicationProvider: TimelineProvider {
         return upcoming.map { slot in
             ComplicationEntry(
                 date: max(slot.startsAt, now),
-                amount: slot.a,
+                amount: day.amount(of: slot),
                 unit: day.unit,
                 band: slot.b,
                 label: slot.l,

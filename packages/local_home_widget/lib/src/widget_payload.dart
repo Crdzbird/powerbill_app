@@ -19,6 +19,7 @@ class WidgetPayload {
     this.tomorrow = const [],
     this.tomorrowDay = '',
     this.baseUrl = '',
+    this.decimalSeparator = '.',
   });
 
   /// The publisher's calendar day.
@@ -57,6 +58,12 @@ class WidgetPayload {
   /// always talks to the same backend the app does, including a LAN address
   /// during development, without the URL being written down twice.
   final String baseUrl;
+
+  /// The decimal separator of the reader's language, for showing amounts.
+  ///
+  /// Amounts stay in the slots with a point, because the native readers parse
+  /// them to find the cheapest slot. This is only for drawing them.
+  final String decimalSeparator;
 
   /// Tomorrow's intervals, empty until the day-ahead prices are published.
   ///

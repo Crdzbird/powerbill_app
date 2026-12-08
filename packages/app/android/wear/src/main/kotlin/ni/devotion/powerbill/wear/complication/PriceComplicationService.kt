@@ -25,9 +25,9 @@ class PriceComplicationService : SuspendingComplicationDataSourceService() {
         val slot = day?.slotAt(System.currentTimeMillis())
             ?: return shortText("--", "", day?.emptyLabel.orEmpty())
         return shortText(
-            text = slot.amount,
+            text = slot.shown,
             title = BandColours.glyph(slot.band),
-            description = "${slot.amount} ${day.unit}, ${day.bandLabel(slot.band)}",
+            description = "${slot.shown} ${day.unit}, ${day.bandLabel(slot.band)}",
         )
     }
 

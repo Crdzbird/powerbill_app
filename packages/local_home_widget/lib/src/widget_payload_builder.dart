@@ -37,6 +37,7 @@ abstract final class WidgetPayloadBuilder {
     List<IntervalInput> tomorrow = const [],
     String tomorrowDay = '',
     String baseUrl = '',
+    String decimalSeparator = '.',
   }) {
     return WidgetPayload(
       tariffDay: day,
@@ -51,6 +52,7 @@ abstract final class WidgetPayloadBuilder {
       // routinely a different shape from today's.
       tomorrow: _slots(tomorrow),
       baseUrl: baseUrl,
+      decimalSeparator: decimalSeparator,
       slots: _slots(intervals),
     );
   }

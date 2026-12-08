@@ -1,6 +1,7 @@
 import 'package:app/models/extensions/shown_with_tax.dart';
 import 'package:app/presentation/dashboard/widgets/text_amount_no_tax.dart';
 import 'package:dart_envs/dart_envs.dart';
+import 'package:intl/intl.dart';
 import 'package:local_home_widget/local_home_widget.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
@@ -32,7 +33,7 @@ extension PublishDayExtension on WidgetPublisher {
   ///
   /// Never throws. There is no launcher on every platform, no widget on every
   /// home screen, and no reason for either to take the dashboard down with
-  /// them — a stale widget is a smaller problem than a screen that will not
+  /// them. A stale widget is a smaller problem than a screen that will not
   /// open.
   Future<void> publishDay(
     String day,
@@ -47,9 +48,6 @@ extension PublishDayExtension on WidgetPublisher {
           unit: TextAmountNoTax.defaultUnit,
           updatedAt: DateTime.now(),
           intervals: powerbills.asWidgetIntervals,
-          // Translated here because the widget cannot translate: it renders
-          // in the launcher's process, or in an extension, with no access to
-          // the app's localisations.
           bandLabels: {
             PriceBand.cheap.name: l10n.bandCheap,
             PriceBand.average.name: l10n.bandAverage,
@@ -57,14 +55,12 @@ extension PublishDayExtension on WidgetPublisher {
             PriceBand.top.name: l10n.bandTop,
           },
           emptyLabel: l10n.widgetNoData,
-          // Read by the Siri answer, not by the widget.
           cheapestLabel: l10n.widgetCheapestToday,
-          // Carried so the widget can be flipped to tomorrow without waking
-          // the app. Empty until the day-ahead prices are published, which in
-          // Spain is around 20:15.
+          decimalSeparator: NumberFormat.decimalPattern(
+            l10n.localeName,
+          ).symbols.DECIMAL_SEP,
           tomorrow: tomorrow.asWidgetIntervals,
           tomorrowDay: day.nextDay,
-          // So the iOS extension can fetch the next day itself.
           baseUrl: DartEnvs().baseUrl,
         ),
       );

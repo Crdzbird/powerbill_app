@@ -24,6 +24,7 @@ extension WidgetPayloadCodec on WidgetPayload {
     'tomorrow': [for (final slot in tomorrow) slot.toJson()],
     'tomorrow_day': tomorrowDay,
     'api': baseUrl,
+    'dec': decimalSeparator,
   };
 }
 
@@ -48,6 +49,7 @@ WidgetPayload? parseWidgetPayload(String? stored) {
           WidgetSlot.fromJson(slot as Map<String, dynamic>),
       ],
       baseUrl: decoded['api'] as String? ?? '',
+      decimalSeparator: decoded['dec'] as String? ?? '.',
       bandLabels: {
         for (final entry in (decoded['labels'] as Map? ?? {}).entries)
           entry.key as String: entry.value as String,

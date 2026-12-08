@@ -30,12 +30,12 @@ object PriceTileLayout {
             val colour = BandColours.of(current.band)
             column.addContent(text(current.label, 12f, MUTED))
                 .addContent(text("${BandColours.glyph(current.band)} ${day.bandLabel(current.band)}", 14f, colour))
-                .addContent(text(current.amount, 32f, colour))
+                .addContent(text(current.shown, 32f, colour))
                 .addContent(text(day.unit, 11f, MUTED))
             day.cheapestAfter(now)?.let { cheapest ->
                 val title = day.cheapestLabel.ifBlank { context.getString(R.string.cheapest_today) }
                 column.addContent(text(title, 11f, MUTED))
-                    .addContent(text("${cheapest.label}  ${cheapest.amount}", 13f, BandColours.of(cheapest.band)))
+                    .addContent(text("${cheapest.label}  ${cheapest.shown}", 13f, BandColours.of(cheapest.band)))
             }
         }
         return LayoutElementBuilders.Box.Builder()

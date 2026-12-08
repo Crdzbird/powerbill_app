@@ -32,7 +32,7 @@ struct CheapestHourIntent: AppIntent {
         }
 
         let label = day.cheapest ?? "Cheapest today"
-        let answer = "\(label): \(slot.l), \(slot.a) \(day.unit)"
+        let answer = "\(label): \(slot.l), \(day.amount(of: slot)) \(day.unit)"
         return .result(dialog: IntentDialog(stringLiteral: answer))
     }
 

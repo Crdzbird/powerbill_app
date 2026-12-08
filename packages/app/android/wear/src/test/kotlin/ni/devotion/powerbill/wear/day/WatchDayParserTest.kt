@@ -3,6 +3,7 @@ package ni.devotion.powerbill.wear.day
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.json.JSONObject
 import org.junit.Test
 
 class WatchDayParserTest {
@@ -41,6 +42,20 @@ class WatchDayParserTest {
         val cheapest = day.cheapestAfter(afterNoon)
         assertNotNull(cheapest)
         assert(cheapest!!.amount != "0.15665")
+    }
+
+    @Test
+    fun `shows the reader's separator and compares with the point`() {
+        val spanish = WatchDayParser.parse(JSONObject(payload).put("dec", ",").toString())!!
+        val cheapest = spanish.cheapestAfter(spanish.slots.first().startsAt)!!
+        assertEquals("0.15665", cheapest.amount)
+        assertEquals("0,15665", cheapest.shown)
+    }
+
+    @Test
+    fun `shows the point when the phone sent no separator`() {
+        val slot = day.slots.first()
+        assertEquals(slot.amount, slot.shown)
     }
 
     @Test

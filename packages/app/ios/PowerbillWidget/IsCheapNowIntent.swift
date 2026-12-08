@@ -41,7 +41,7 @@ struct IsCheapNowIntent: AppIntent {
 
         let isCheap = slot.b == "cheap"
         let band = day.labels[slot.b] ?? slot.b
-        let answer = "\(slot.l): \(slot.a) \(day.unit) · \(band)"
+        let answer = "\(slot.l): \(day.amount(of: slot)) \(day.unit) · \(band)"
         return .result(value: isCheap, dialog: IntentDialog(stringLiteral: answer))
     }
 

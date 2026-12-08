@@ -73,6 +73,9 @@ struct TariffDay: Codable {
     /// Where to fetch a new day from. Published by the app, which is the only
     /// side that knows which backend this build talks to.
     let api: String?
+    /// The decimal separator of the reader's language. Absent on a payload
+    /// written before this existed, which shows the point as before.
+    let dec: String?
 
     /// Tomorrow, once the day-ahead prices are published, and the day it is.
     ///
@@ -100,6 +103,7 @@ struct TariffDay: Codable {
             empty: empty,
             cheapest: cheapest,
             api: api,
+            dec: dec,
             tomorrow: nil,
             tomorrowDay: nil
         )
@@ -121,6 +125,14 @@ struct TariffDay: Codable {
 
         var startsAt: Date { Date(timeIntervalSince1970: Double(s) / 1000) }
         var endsAt: Date { Date(timeIntervalSince1970: Double(e) / 1000) }
+    }
+
+    /// The price of `slot` as the reader writes numbers.
+    ///
+    /// Only the separator changes. The digits are still the exact string the
+    /// publisher sent.
+    func amount(of slot: Slot) -> String {
+        slot.a.replacingOccurrences(of: ".", with: dec ?? ".")
     }
 
     /// The slot covering `date`, or nil once the day no longer reaches it.

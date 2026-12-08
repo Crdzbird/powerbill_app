@@ -7,12 +7,18 @@ import Foundation
 /// two live on different operating systems with different SDKs, and the widget
 /// extension's version is compiled for iOS only.
 ///
-/// ## Why the watch is not fed by the App Group
+/// ## Why the phone does not write into the App Group
 ///
-/// It cannot be. App Groups are shared between an iOS app and its extensions,
-/// which live on the same device and the same file system. A watch app does
-/// not: it is a separate installation on separate hardware. The phone has to
-/// send this over, which is what `WatchLink` does.
+/// It cannot. App Groups are shared between an app and its extensions on one
+/// device, and a watch app is a separate installation on separate hardware.
+/// The phone sends the day over, which is what `WatchLink` does.
+///
+/// ## Why the watch does
+///
+/// The watch app and its complication are two processes on the same watch,
+/// and each has its own standard defaults. The day is stored in the watch's
+/// App Group so the complication, rendering in its own process, reads what
+/// the app received.
 struct WatchDay: Codable {
     let day: String
     let unit: String
@@ -23,6 +29,9 @@ struct WatchDay: Codable {
     let empty: String
     /// What to call the cheapest stretch, already translated.
     let cheapest: String?
+    /// The decimal separator of the reader's language, or nil on a payload
+    /// sent before this existed.
+    let dec: String?
 
     struct Slot: Codable {
         /// Start and end as milliseconds since epoch, UTC.
@@ -37,6 +46,12 @@ struct WatchDay: Codable {
 
         var startsAt: Date { Date(timeIntervalSince1970: Double(s) / 1000) }
         var endsAt: Date { Date(timeIntervalSince1970: Double(e) / 1000) }
+    }
+
+    /// The price of `slot` as the reader writes numbers. Only the separator
+    /// changes; the digits are the exact string the phone sent.
+    func amount(of slot: Slot) -> String {
+        slot.a.replacingOccurrences(of: ".", with: dec ?? ".")
     }
 
     /// The slot covering `date`, or nil once the day no longer reaches it.
@@ -60,9 +75,14 @@ struct WatchDay: Codable {
     }
 
     /// Reads back what was stored, or nil.
+    ///
+    /// Falls back to the app's own defaults, where builds before the App Group
+    /// kept the day, so an update does not blank the watch until the phone
+    /// next sends one.
     static func stored() -> WatchDay? {
         guard
-            let raw = UserDefaults.standard.string(forKey: storageKey),
+            let raw = shared.string(forKey: storageKey)
+                ?? UserDefaults.standard.string(forKey: storageKey),
             let data = raw.data(using: .utf8)
         else { return nil }
         return try? JSONDecoder().decode(WatchDay.self, from: data)
@@ -74,8 +94,14 @@ struct WatchDay: Codable {
     /// and a face complication renders in its own process minutes later with
     /// no chance to ask the phone for anything.
     static func store(_ payload: String) {
-        UserDefaults.standard.set(payload, forKey: storageKey)
+        shared.set(payload, forKey: storageKey)
+    }
+
+    /// The defaults the watch app and the complication both read.
+    static var shared: UserDefaults {
+        UserDefaults(suiteName: appGroup) ?? .standard
     }
 
     static let storageKey = "powerbill_watch_day"
+    static let appGroup = "group.ni.devotion.powerbill"
 }

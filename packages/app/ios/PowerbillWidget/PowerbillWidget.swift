@@ -135,7 +135,7 @@ struct PriceProvider: TimelineProvider {
                 // The first entry renders now; the rest at their own start.
                 date: max(slot.startsAt, now),
                 label: slot.l,
-                amount: slot.a,
+                amount: day.amount(of: slot),
                 unit: day.unit,
                 band: slot.b,
                 bandLabel: day.labels[slot.b] ?? "",

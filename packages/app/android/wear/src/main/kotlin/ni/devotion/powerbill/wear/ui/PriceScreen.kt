@@ -49,7 +49,7 @@ private fun Current(day: WatchDay, slot: WatchDay.Slot) {
         style = MaterialTheme.typography.titleSmall,
     )
     Text(
-        text = slot.amount,
+        text = slot.shown,
         color = colour,
         style = MaterialTheme.typography.displaySmall,
         modifier = Modifier.semantics(mergeDescendants = true) {},
@@ -66,7 +66,7 @@ private fun Cheapest(day: WatchDay, slot: WatchDay.Slot?) {
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
     Text(
-        text = "${slot.label}  ${slot.amount}",
+        text = "${slot.label}  ${slot.shown}",
         style = MaterialTheme.typography.bodyMedium,
         color = Color(BandColours.of(slot.band)),
     )

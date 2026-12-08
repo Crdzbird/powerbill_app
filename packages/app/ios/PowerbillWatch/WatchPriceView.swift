@@ -11,7 +11,7 @@ struct WatchPriceView: View {
         VStack(alignment: .leading, spacing: 6) {
             if let day, let current {
                 header(day: day, slot: current)
-                Text("\(current.a) \(day.unit)")
+                Text("\(day.amount(of: current)) \(day.unit)")
                     .font(.title3.monospacedDigit().weight(.bold))
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)
@@ -53,7 +53,7 @@ struct WatchPriceView: View {
                 Text(day.cheapest ?? "Cheapest today")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
-                Text("\(cheapest.l)  ·  \(cheapest.a) \(day.unit)")
+                Text("\(cheapest.l)  ·  \(day.amount(of: cheapest)) \(day.unit)")
                     .font(.caption.monospacedDigit())
                     .minimumScaleFactor(0.7)
                     .lineLimit(1)

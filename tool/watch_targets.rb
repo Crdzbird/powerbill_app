@@ -115,6 +115,7 @@ settings(watch, {
   # generated ones, as the complication's NSExtension does.
   'ASSETCATALOG_COMPILER_APPICON_NAME' => 'AppIcon',
   'INFOPLIST_FILE' => 'PowerbillWatch/Watch-Info.plist',
+  'CODE_SIGN_ENTITLEMENTS' => 'PowerbillWatch/PowerbillWatch.entitlements',
   'SWIFT_VERSION' => '5.0',
   'CODE_SIGN_STYLE' => 'Automatic',
   'DEVELOPMENT_TEAM' => TEAM,
@@ -139,6 +140,7 @@ settings(complication, {
   # phone app with the watch embedded failed. Xcode merges the file with the
   # generated keys.
   'INFOPLIST_FILE' => 'PowerbillWatch/Complication-Info.plist',
+  'CODE_SIGN_ENTITLEMENTS' => 'PowerbillWatch/PowerbillComplication.entitlements',
   'SWIFT_VERSION' => '5.0',
   'CODE_SIGN_STYLE' => 'Automatic',
   'DEVELOPMENT_TEAM' => TEAM,

@@ -1,5 +1,6 @@
 import Foundation
 import WatchConnectivity
+import WidgetKit
 
 /// The watch's end of the link to the phone.
 ///
@@ -61,6 +62,7 @@ final class WatchLink: NSObject, ObservableObject, WCSessionDelegate {
         else { return }
 
         WatchDay.store(payload)
+        WidgetCenter.shared.reloadAllTimelines()
         DispatchQueue.main.async { self.day = decoded }
     }
 

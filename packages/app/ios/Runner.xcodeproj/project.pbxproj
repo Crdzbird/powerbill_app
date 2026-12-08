@@ -11,6 +11,7 @@
 		0091D05791285A832E1A7EBE /* ClipHour.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EFD32DADC333C3A01270B1B /* ClipHour.swift */; };
 		055BABCA33BAA3857ECF9D2B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5F582381F1B6BFB389BE9CF9 /* Assets.xcassets */; };
 		0595EB5DB05D94A3E6512747 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 47451871944C54E0E4F041E5 /* Foundation.framework */; };
+		05BE45F4B5C05CFA0DB9ACB8 /* RequestSigner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51676338CB352134CA125FB2 /* RequestSigner.swift */; };
 		0C13916632FDDEBD8B8FD1FF /* TariffDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D307F238D1CFFD5DAA11DF3 /* TariffDay.swift */; };
 		0C6C0B1D8796CCF4A51FA701 /* PriceBand.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7F5DEF65952513983FA3F33 /* PriceBand.swift */; };
 		0D95D94D4B69EEB3C28FC2AC /* WatchDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCCCA1168E392C5FC25079AB /* WatchDatabase.swift */; };
@@ -78,6 +79,7 @@
 		E53EBD65A67A35FC2D7539D6 /* AppAttestBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3148B4BC7A55B4DE248F288 /* AppAttestBridge.swift */; };
 		E99C5711644D08A8A2F77A9E /* WatchSchema.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7B81F393BD14878DBA590A3 /* WatchSchema.swift */; };
 		ED858ACDED0AFAC14C7F040A /* PriceEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 259927137AC672976CB9E9F7 /* PriceEntryView.swift */; };
+		F02A1A62D834A9106517900E /* RequestSigner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51676338CB352134CA125FB2 /* RequestSigner.swift */; };
 		F0C5040B9DC765AD303AB480 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C48A5316F96622306D1CC3EB /* PrivacyInfo.xcprivacy */; };
 		FF6BAD9DB3E94054DF35D2A5 /* PowerbillRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE52A986D8A49A05CF9483D9 /* PowerbillRepository.swift */; };
 /* End PBXBuildFile section */
@@ -225,6 +227,7 @@
 		4868413CFD4AA29D5E7979C5 /* IsCheapNowIntent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = IsCheapNowIntent.swift; sourceTree = "<group>"; };
 		4AC580A6C25B4E55C753C861 /* PriceInterval.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceInterval.swift; sourceTree = "<group>"; };
 		503DDE66907B627F477B23CE /* WatchBands.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchBands.swift; sourceTree = "<group>"; };
+		51676338CB352134CA125FB2 /* RequestSigner.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RequestSigner.swift; sourceTree = "<group>"; };
 		53FD113800B1F6120034808F /* ToggleDayIntent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ToggleDayIntent.swift; sourceTree = "<group>"; };
 		558680A1D1ED4082412ABD21 /* ClipDayList.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClipDayList.swift; sourceTree = "<group>"; };
 		57DEAE723626CBF364F0E061 /* PowerbillWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillWidget.swift; sourceTree = "<group>"; };
@@ -467,6 +470,15 @@
 			path = PowerbillClip;
 			sourceTree = "<group>";
 		};
+		2F9E8BEC6D88C74845E08FF7 /* PowerbillShared */ = {
+			isa = PBXGroup;
+			children = (
+				51676338CB352134CA125FB2 /* RequestSigner.swift */,
+			);
+			name = PowerbillShared;
+			path = PowerbillShared;
+			sourceTree = "<group>";
+		};
 		331C8082294A63A400263BE5 /* RunnerTests */ = {
 			isa = PBXGroup;
 			children = (
@@ -599,6 +611,7 @@
 				6E8232B31A76F723D70478A8 /* PowerbillWatch */,
 				7B099B258C0B5B379B20C059 /* PowerbillWatch */,
 				2F7D713BBBAF52C46B258689 /* PowerbillClip */,
+				2F9E8BEC6D88C74845E08FF7 /* PowerbillShared */,
 			);
 			sourceTree = "<group>";
 		};
@@ -739,6 +752,8 @@
 				AF9A6D50E921EA8A043A71AE /* Frameworks */,
 				40304DD34AA112D3DEAE6812 /* Resources */,
 				E90339D196537AF906233894 /* Write service host */,
+				0350A9B9125B6FD164729917 /* Embed CipherBird */,
+				19D4C748F6E5B4DD15CDD558 /* Write signing key */,
 			);
 			buildRules = (
 			);
@@ -841,6 +856,7 @@
 				159D7C0655EFF5954D202219 /* Sources */,
 				CD736684A1DA7D00F9EFE234 /* Frameworks */,
 				4FC534D58FB84CCB95511B1D /* Resources */,
+				BE309BDDFEEBBB02DA4143BB /* Write signing key */,
 			);
 			buildRules = (
 			);
@@ -979,6 +995,44 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		0350A9B9125B6FD164729917 /* Embed CipherBird */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Embed CipherBird";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/../../../tool/xcode/embed_cipherbird.sh\"\n";
+		};
+		19D4C748F6E5B4DD15CDD558 /* Write signing key */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Write signing key";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/../../../tool/xcode/write_signing_key.sh\"\n";
+		};
 		32B219E99F4AD39F798906B8 /* Upload Crashlytics dSYM */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -1033,6 +1087,25 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" build";
+		};
+		BE309BDDFEEBBB02DA4143BB /* Write signing key */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Write signing key";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/../../../tool/xcode/write_signing_key.sh\"\n";
 		};
 		E90339D196537AF906233894 /* Write service host */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -1094,6 +1167,7 @@
 				66663AFFAB1828A49259CBA6 /* ToggleDayIntent.swift in Sources */,
 				C6576DAE2955FA67F7B2CBBD /* CheapestWindowActivity.swift in Sources */,
 				9BC98571FF9D1E35AF3C4901 /* CheapestWindowAttributes.swift in Sources */,
+				05BE45F4B5C05CFA0DB9ACB8 /* RequestSigner.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1130,6 +1204,7 @@
 				0091D05791285A832E1A7EBE /* ClipHour.swift in Sources */,
 				12156B287900B7A2835F333C /* ClipFetcher.swift in Sources */,
 				C7972699257C36C9C557464F /* DayBanding.swift in Sources */,
+				F02A1A62D834A9106517900E /* RequestSigner.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1282,7 +1357,7 @@
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -1408,7 +1483,7 @@
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -1674,7 +1749,7 @@
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -2870,7 +2945,7 @@
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -3081,7 +3156,7 @@
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -3260,7 +3335,7 @@
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -3411,7 +3486,7 @@
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -3599,7 +3674,7 @@
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -3681,7 +3756,7 @@
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;

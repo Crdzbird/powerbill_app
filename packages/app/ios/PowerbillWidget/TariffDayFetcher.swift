@@ -45,6 +45,7 @@ enum TariffDayFetcher {
         // The system gives an extension a short budget; a request that hangs
         // costs the whole timeline refresh.
         request.timeoutInterval = 15
+        RequestSigner.sign(&request)
 
         guard
             let (body, response) = try? await URLSession.shared.data(for: request),

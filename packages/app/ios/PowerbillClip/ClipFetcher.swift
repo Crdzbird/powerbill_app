@@ -2,9 +2,9 @@ import Foundation
 
 /// Fetches today's prices for the App Clip.
 ///
-/// The same public GET the home screen widget falls back on, and nothing
-/// more: the clip has no stored day, no account and no signing key, and the
-/// prices endpoint needs none of them.
+/// The same GET the home screen widget falls back on, and nothing more: the
+/// clip has no stored day and no account. It signs the request like the app
+/// does, see RequestSigner, so it keeps working once the API requires it.
 enum ClipFetcher {
 
     enum Failure: Error {
@@ -44,6 +44,7 @@ enum ClipFetcher {
 
         var request = URLRequest(url: url)
         request.timeoutInterval = 15
+        RequestSigner.sign(&request)
 
         let (body, response) = try await URLSession.shared.data(for: request)
         guard

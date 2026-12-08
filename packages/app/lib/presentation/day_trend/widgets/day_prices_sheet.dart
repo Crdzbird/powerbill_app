@@ -15,6 +15,12 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 /// about today without leaving, and the day trend route keeps the job it is
 /// actually needed for: a day chosen out of the History calendar, which the
 /// dashboard is not showing and cannot.
+///
+/// ## Why the list is solid here
+///
+/// The sheet is opaque, so glass has nothing behind it to show. What it did
+/// show was its own rim a second time, an inch down the list, refracted from
+/// a frame captured while the sheet was still sliding up.
 final class DayPricesSheet extends StatelessWidget {
   const DayPricesSheet({super.key});
 
@@ -28,6 +34,6 @@ final class DayPricesSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SizedBox(
     height: context.height * _share,
-    child: const TrendGridBuilder(),
+    child: const TrendGridBuilder(glass: false),
   );
 }

@@ -20,14 +20,25 @@ final class TrendGrid extends StatelessWidget {
     this._powerbills = const [],
     this._scrollController,
     this._shimmer = false,
+    this._glass = true,
   });
 
-  factory TrendGrid.shimmer({ScrollController? scrollController}) =>
-      TrendGrid(shimmer: true, scrollController: scrollController);
+  factory TrendGrid.shimmer({
+    ScrollController? scrollController,
+    bool glass = true,
+  }) => TrendGrid(
+    shimmer: true,
+    scrollController: scrollController,
+    glass: glass,
+  );
 
   final List<PowerbillEntity> _powerbills;
   final ScrollController? _scrollController;
   final bool _shimmer;
+
+  /// False on a modal sheet, where nothing passes behind the list and the
+  /// backdrop it refracts is a stale frame of the sheet sliding up.
+  final bool _glass;
 
   /// Clears the frosted bar the sheet runs beneath, which would otherwise
   /// leave the day's last hour out of reach. Zero when nothing overlaps.
@@ -44,7 +55,7 @@ final class TrendGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     final shape = dayShapeOf(_powerbills);
     return Glass(
-      glass: true,
+      glass: _glass,
       glassByDefault: false,
       child: CustomScrollView(
         controller: _scrollController,

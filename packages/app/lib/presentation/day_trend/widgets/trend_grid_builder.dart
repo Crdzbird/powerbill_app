@@ -10,11 +10,14 @@ import 'package:material_ui/material_ui.dart';
 /// own curve opens. Each had its own copy of this switch, which is three
 /// places to forget the shimmer in.
 final class TrendGridBuilder extends StatelessWidget {
-  const TrendGridBuilder({this.scrollController, super.key});
+  const TrendGridBuilder({this.scrollController, this.glass = true, super.key});
 
   /// The controller a draggable sheet drives its list with, or null where the
   /// list scrolls on its own.
   final ScrollController? scrollController;
+
+  /// Whether the list may render as glass; see `TrendGrid`.
+  final bool glass;
 
   @override
   Widget build(BuildContext context) {
@@ -22,10 +25,12 @@ final class TrendGridBuilder extends StatelessWidget {
       builder: (bContext, state) => switch (state) {
         PowerbillLoading() || PowerbillError() => TrendGrid.shimmer(
           scrollController: scrollController,
+          glass: glass,
         ),
         PowerbillLoaded() => TrendGrid(
           powerbills: state.powerbills,
           scrollController: scrollController,
+          glass: glass,
         ),
       },
     );

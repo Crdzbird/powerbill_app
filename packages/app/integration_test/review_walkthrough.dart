@@ -74,6 +74,9 @@ void main() {
       scrollable: tour.rowHolding('Dishwasher'),
     );
     await tour.hold(2);
+    // Bringing the chip into view also scrolls the page, which leaves the row
+    // under the translucent bar, where a tap lands on the bar instead.
+    await tour.scroll(600);
     await tour.tapText('Electric car');
     await tour.hold(5);
 

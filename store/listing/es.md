@@ -73,6 +73,29 @@ Sin publicidad.
 Gratis.
 ```
 
+## Novedades de esta versión (máx. 4000)
+
+Escrito frente a la 1.1.2, la última versión enviada a la tienda. La 1.2.0 se
+compiló pero nunca se subió.
+
+```
+Nuevo: app para Apple Watch. Mira el precio de ahora, cómo queda frente al resto del día y la hora más barata que aún está por llegar, y lleva el precio a la esfera con una complicación.
+
+Los avisos de precio llegan ahora con la app cerrada. Las horas de silencio los entregan sin sonido en vez de descartarlos, y al tocar uno se abre la pantalla de la que habla.
+
+Mejores horas muestra lo que cuesta cada uso con impuestos y, si la franja más barata ya ha empezado, te dice que empieces ya y hasta cuándo.
+
+Cuando ya ha pasado la hora más barata de hoy, el panel muestra la más barata de las que quedan.
+
+Panel y gráfico del día rediseñados, y pantallas pensadas para iPad.
+
+Cuatro idiomas nuevos: gallego, portugués, neerlandés y chino.
+
+La app te avisa cuando hay una versión más reciente en el App Store.
+
+Los informes de errores ayudan ahora a corregir fallos y, como la analítica, siguen desactivados hasta que aceptes.
+```
+
 ## Palabras clave (máx. 100, separadas por comas, sin espacios)
 
 ```
@@ -87,8 +110,9 @@ buscaría de verdad y que la lista anterior no mencionaba.
 
 Mismo criterio que en la ficha inglesa, y por los mismos motivos: nada de
 cifras de ahorro, nada de "funciona sin conexión", nada de meses de historial
-(el servicio guarda una ventana de unas tres semanas y media), y ninguna
-mención al Apple Watch mientras no esté en la compilación.
+(el servicio guarda una ventana de unas tres semanas y media). El Apple
+Watch sí está en la compilación desde la 1.2.1, y por ahora solo lo mencionan
+las novedades.
 
 Y las frases de Siri se dan en inglés porque solo existen en inglés. Están
 escritas en `PowerbillIntents.swift` y no hay `AppShortcuts.strings`, así que

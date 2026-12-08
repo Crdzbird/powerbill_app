@@ -72,6 +72,29 @@ No ads.
 Free.
 ```
 
+## What's New in This Version (4000 max)
+
+Written against 1.1.2, the last version sent to the store. 1.2.0 was built
+but never uploaded, so anyone updating comes from 1.1.2 or earlier.
+
+```
+New: an Apple Watch app. See the price right now, how it ranks against the rest of the day and the cheapest hour still to come, and put the price on your watch face with a complication.
+
+Price alerts now arrive with the app closed. Quiet hours deliver them silently instead of dropping them, and tapping one opens the screen it is about.
+
+Best hours shows what a run costs with tax, and when the cheapest window has already begun it tells you to start now and until when.
+
+Once today's cheapest hour has passed, the dashboard shows the cheapest one still to come.
+
+A redesigned dashboard and day chart, and layouts made for iPad.
+
+Four new languages: Galician, Portuguese, Dutch and Chinese.
+
+The app tells you when a newer version is on the App Store.
+
+Crash reports now help fix problems, and like analytics they stay off until you agree.
+```
+
 ## Keywords (100 max, comma-separated, no spaces)
 
 ```
@@ -93,8 +116,8 @@ would actually search for that the old set never mentioned.
   half weeks when this was written, and the calendar pages back further only as
   far as a device has been running. "Past days and months" was the old wording
   and it promised a year to anybody who read it that way.
-* No Apple Watch. The code is in the repository and has no target in the Xcode
-  project, so it is not in the build and does not belong in a listing.
+* The Apple Watch app is in the build from 1.2.1, embedded in the ipa, and
+  only What's New mentions it so far. The description can claim it too.
 * The Siri phrases are quoted in English because English is all they are.
   They live in `PowerbillIntents.swift` with no `AppShortcuts.strings` beside
   them, so a Spanish Siri does not match them, and the Spanish listing says so

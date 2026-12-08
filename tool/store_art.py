@@ -367,6 +367,10 @@ PAGES = [
 # every size in this file scales with it.
 IPHONE = (1284, 2778)
 
+# The 6.9 inch slot, which App Store Connect now lists on its own and shows on
+# every iPhone with Dynamic Island. Leaving the old set there hides the new one.
+IPHONE_69 = (1320, 2868)
+
 # The 13 inch iPad, which is the only iPad size App Store Connect insists on.
 IPAD = (2064, 2752)
 
@@ -400,16 +404,18 @@ def main() -> None:
     out_shots.mkdir(parents=True, exist_ok=True)
     out_banners.mkdir(parents=True, exist_ok=True)
 
-    set_canvas(*IPHONE)
-    print(f"App Store screenshots ({IPHONE[0]}x{IPHONE[1]})")
-    for i, (name, label, head, sub) in enumerate(PAGES, start=1):
-        source = SHOTS / name
-        if not source.exists():
-            print(f"  skipped {name}: not captured")
-            continue
-        out = out_shots / f"{i:02d}-{source.stem.split('-', 1)[1]}.png"
-        draw_page = widget_page if name == "10-widget.png" else framed
-        draw_page(source, head, sub, out, label)
+    for size, folder in ((IPHONE, out_shots), (IPHONE_69, ROOT / "store/appstore-69")):
+        folder.mkdir(parents=True, exist_ok=True)
+        set_canvas(*size)
+        print(f"App Store screenshots ({size[0]}x{size[1]})")
+        for i, (name, label, head, sub) in enumerate(PAGES, start=1):
+            source = SHOTS / name
+            if not source.exists():
+                print(f"  skipped {name}: not captured")
+                continue
+            out = folder / f"{i:02d}-{source.stem.split('-', 1)[1]}.png"
+            draw_page = widget_page if name == "10-widget.png" else framed
+            draw_page(source, head, sub, out, label)
 
     print(f"iPad screenshots ({IPAD[0]}x{IPAD[1]})")
     set_canvas(*IPAD)

@@ -121,3 +121,6 @@ app.*.map.json
 # only reaches projects under an ios/ directory, and the watch project is not
 # under one, so this blob was tracked and churned on every Xcode open.
 **/xcuserdata/
+
+# Firebase CLI tool cache, unpacked by crashlytics:symbols:upload
+.crashlytics/

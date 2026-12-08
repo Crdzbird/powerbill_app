@@ -2,7 +2,7 @@
 #
 # There were four copies of this once: here, and in two Makefiles, and in the
 # IDE launch configurations. The Makefile pair drifted so far that neither
-# could produce a working build — they still passed `baseUrl`, dead since the
+# could produce a working build: they still passed `baseUrl`, dead since the
 # service hosts moved to POWERBILL_PRODUCTION_URL, and never gained
 # `supportEmail` or the Firebase defines. They are gone. This is the list.
 #
@@ -11,7 +11,7 @@
 # The launch configurations under .vscode are still a separate copy, because
 # they have to be JSON that an editor reads without a shell. They carry the
 # development hosts rather than these, so they diverge by design rather than
-# by neglect — but a define added here usually wants adding there too.
+# by neglect, but a define added here usually wants adding there too.
 
 # Sourced, not run: executing it would validate the environment, build the
 # array and exit, achieving nothing while looking like it worked.
@@ -49,7 +49,7 @@ fi
 
 # POWERBILL_STAGING_URL is deliberately absent. A release build resolves to
 # production whatever it is told, so passing the staging host would only bake
-# an unreachable hostname into the shipped binary — see packages/dart_envs.
+# an unreachable hostname into the shipped binary. See packages/dart_envs.
 DEFINES=(
   --dart-define POWERBILL_PRODUCTION_URL="$POWERBILL_PRODUCTION_URL"
   --dart-define supportEmail="$POWERBILL_SUPPORT_EMAIL"
@@ -74,7 +74,7 @@ DEFINES=(
 if [[ -n "${POWERBILL_APP_PRIVATE_KEY:-}" ]]; then
   DEFINES+=(--dart-define "appPrivateKey=$POWERBILL_APP_PRIVATE_KEY")
 else
-  echo "warning: POWERBILL_APP_PRIVATE_KEY unset — this build will not sign requests" >&2
+  echo "warning: POWERBILL_APP_PRIVATE_KEY unset, so this build will not sign requests" >&2
 fi
 
 # Turns `1.0.1+2` into the two flags Flutter wants, in VERSION_ARGS.
@@ -83,7 +83,7 @@ fi
 # named the symbols directory, while the build quietly took its version from
 # pubspec.yaml. So `tool/release.sh 2.0.0+5` filed the symbols for a binary
 # that called itself 1.0.0+1, and a crash report from the store would have been
-# matched against the wrong file — the exact failure the script's own header
+# matched against the wrong file, the exact failure the script's own header
 # warns about.
 version_args() {
   local version="$1"

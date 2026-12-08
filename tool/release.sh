@@ -46,9 +46,18 @@ cd "$ROOT/packages/app"
 source "$ROOT/tool/defines.sh"
 version_args "$VERSION"
 
-# Crashlytics reads Dart frames from the same symbol files, so each platform's
-# set is uploaded straight after its build. The Firebase app ids are the
-# production ones, since release.sh only ever builds production.
+# Each platform's symbols go to Crashlytics straight after its build. The
+# Firebase app ids are the production ones, since release.sh only ever builds
+# production.
+#
+# The two platforms upload differently. Android's Dart symbols go through the
+# Firebase CLI, which converts them with Breakpad. On iOS that conversion fails
+# on Flutter's symbol file, and Crashlytics does not want it anyway: it matches
+# an iOS crash to a dSYM by UUID, and the archive's App.framework.dSYM carries
+# the same Dart debug info under the same UUID as the shipped App binary. So
+# iOS copies every dSYM in the archive next to the other symbols, where the
+# next build cannot overwrite them, and sends them with Crashlytics' own
+# upload-symbols tool.
 #
 # A failed upload does not fail the release. The binary is fine and the
 # symbols are still on disk under build/symbols/<version>, so the fix is to
@@ -56,19 +65,22 @@ version_args "$VERSION"
 # again at the end, so it is not lost in the build output.
 CRASHLYTICS_ANDROID_APP=1:992422193970:android:22c35640a0e4105bc9c52b
 CRASHLYTICS_IOS_APP=1:992422193970:ios:c1099390c911649bc9c52b
+UPLOAD_DSYMS="$ROOT/packages/app/build/ios/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/upload-symbols"
+ARCHIVE_DSYMS="$ROOT/packages/app/build/ios/archive/Runner.xcarchive/dSYMs"
 PENDING_UPLOADS=()
 
 PHONE_AAB="$ROOT/packages/app/build/app/outputs/bundle/productionRelease/app-production-release.aab"
 WEAR_AAB="$ROOT/packages/app/build/wear/outputs/bundle/productionRelease/wear-production-release.aab"
 
+# Runs the upload command it is given, and on failure queues it to be printed
+# again at the end. The last argument is the folder being uploaded.
 upload_symbols() {
-  local command=(firebase crashlytics:symbols:upload --app="$1" "$2")
-  echo "==> Crashlytics symbols from $2"
-  if "${command[@]}"; then
+  echo "==> Crashlytics symbols from ${*: -1}"
+  if "$@"; then
     return 0
   fi
   local rerun
-  rerun="$(printf '%q ' "${command[@]}")"
+  rerun="$(printf '%q ' "$@")"
   PENDING_UPLOADS+=("$rerun")
   echo >&2
   echo "WARNING: the Crashlytics symbol upload FAILED." >&2
@@ -82,7 +94,8 @@ if [[ "$PLATFORM" != ios ]]; then
   flutter build appbundle --release --flavor production -t lib/main_production.dart \
     --obfuscate --split-debug-info="$SYMBOLS/android" \
     "${VERSION_ARGS[@]}" "${DEFINES[@]}"
-  upload_symbols "$CRASHLYTICS_ANDROID_APP" "$SYMBOLS/android"
+  upload_symbols firebase crashlytics:symbols:upload \
+    --app="$CRASHLYTICS_ANDROID_APP" "$SYMBOLS/android"
 
   # The version is handed to the wear module by name rather than left for it to
   # find in local.properties, where it is only right if the phone build above
@@ -103,11 +116,18 @@ if [[ "$PLATFORM" != ios ]]; then
 fi
 
 if [[ "$PLATFORM" != android ]]; then
+  # Flutter reports success when the archive builds but the ipa export after
+  # it fails, so a missing ipa is the only sign of a failed export. The last
+  # build's ipa goes first, so it cannot be mistaken for this one's.
   echo "==> iOS archive"
+  rm -rf "$ROOT/packages/app/build/ios/ipa" "$ROOT/packages/app/build/ios/archive"
   flutter build ipa --release --flavor production -t lib/main_production.dart \
     --obfuscate --split-debug-info="$SYMBOLS/ios" \
     "${VERSION_ARGS[@]}" "${DEFINES[@]}"
-  upload_symbols "$CRASHLYTICS_IOS_APP" "$SYMBOLS/ios"
+  rm -rf "$SYMBOLS/ios/dSYMs"
+  cp -R "$ARCHIVE_DSYMS" "$SYMBOLS/ios/dSYMs"
+  upload_symbols "$UPLOAD_DSYMS" --app-id "$CRASHLYTICS_IOS_APP" --platform ios \
+    -- "$SYMBOLS/ios/dSYMs"
 
   # The watch app has no artefact of its own. A companion watch app is not
   # submitted separately and has no ipa: it is embedded in this one, under
@@ -118,7 +138,7 @@ if [[ "$PLATFORM" != android ]]; then
   # `tool/watch_targets.rb` takes it out again.
   IPA="$(find "$ROOT/packages/app/build/ios/ipa" -name '*.ipa' -print -quit 2>/dev/null || true)"
   if [[ -z "$IPA" ]]; then
-    echo "no ipa was produced" >&2
+    echo "the archive built but no ipa was exported; see the export error above" >&2
     exit 1
   fi
 
@@ -127,7 +147,7 @@ if [[ "$PLATFORM" != android ]]; then
     # Configured to embed, so the ipa had better contain it. A copy phase that
     # stops running fails silently: the ipa builds, uploads and installs, and
     # the only symptom is that nobody's watch ever offers the app.
-    if unzip -l "$IPA" | grep -q 'Payload/Runner.app/Watch/.*\.app/'; then
+    if grep -q 'Payload/Runner.app/Watch/.*\.app/' < <(unzip -l "$IPA"); then
       echo "==> watch app is embedded"
       unzip -l "$IPA" | grep -oE 'Payload/Runner.app/Watch/[^/]+\.app/PlugIns/[^/]+\.appex/' |
         sort -u | sed 's/^/    /'
@@ -151,7 +171,7 @@ fi
 # Written per platform, so a one-platform build leaves the other's symbols from
 # whenever it was last built. Archive the directory with the release either
 # way: what is in it is what that release can still be debugged from.
-echo "  symbols  $SYMBOLS   <- archive these with the release"
+echo "  symbols  $SYMBOLS   (archive these with the release)"
 
 if ((${#PENDING_UPLOADS[@]})); then
   echo >&2

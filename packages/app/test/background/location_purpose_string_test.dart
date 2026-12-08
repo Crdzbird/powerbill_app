@@ -18,21 +18,27 @@ import 'package:flutter_test/flutter_test.dart';
 /// later brings one back quietly.
 ///
 /// Two things are asserted, because either one alone can be true while the
-/// app is wrong. A `pod install` that links a location component while the
-/// plist still says nothing is the rejection. Strings restored without the
+/// app is wrong. A package that links a location component while the plist
+/// still says nothing is the rejection. Strings restored without the
 /// component is merely untidy, but it is also the state this replaced and
 /// worth not drifting back into.
 void main() {
   test('the location component is not linked', () {
-    final lock = File('ios/Podfile.lock');
+    final lock = File(
+      'ios/Runner.xcworkspace/xcshareddata/swiftpm/Package.resolved',
+    );
     expect(lock.existsSync(), isTrue, reason: 'run this from packages/app');
 
+    final packages = RegExp('"identity" : "([^"]+)"')
+        .allMatches(lock.readAsStringSync())
+        .map((match) => match.group(1)!.toLowerCase());
+
     expect(
-      lock.readAsStringSync(),
-      isNot(contains('OneSignalLocation')),
+      packages,
+      everyElement(isNot(anyOf(contains('onesignal'), contains('location')))),
       reason:
-          'a pod brought a location component back. Drop it rather than '
-          'adding the purpose strings.',
+          'a package brought a location component back. Drop it rather '
+          'than adding the purpose strings.',
     );
   });
 

@@ -1,6 +1,6 @@
 name: app
 description: A Very Good Project created by Very Good CLI.
-version: 1.2.0+14
+version: 1.2.1+15
 publish_to: none
 
 environment:

@@ -1,8 +1,8 @@
 import 'dart:ui';
 import 'package:app/background/isolate_preferences.dart';
 import 'package:app/background/watch_link.dart';
+import 'package:app/background/widget_day_lookup.dart';
 import 'package:app/crash/crash_reporting.dart';
-import 'package:app/models/extensions/powerbill_cache_extension.dart';
 import 'package:app/models/extensions/widget_interval_extension.dart';
 import 'package:birdy_logger/birdy_logger.dart';
 import 'package:local_home_widget/local_home_widget.dart';
@@ -13,8 +13,9 @@ import 'package:remote_powerbill/remote_powerbill.dart';
 /// The URI the Android widget wakes Dart with when its day has run out.
 const String widgetRefreshHost = 'refresh-tariff-day';
 
-/// Fetches today's prices and hands them to the home-screen widget, with no
-/// app running and no UI anywhere.
+/// Hands today's prices to the home-screen widget, with no app running and no
+/// UI anywhere, from the database when it already has them and from the
+/// network only when it does not.
 ///
 /// ## Why this exists
 ///
@@ -55,22 +56,20 @@ Future<void> refreshWidgetInBackground(Uri? uri) async {
       selection: await IsolatePreferences.series(),
     );
 
-    // The publisher's day, resolved from data rather than the device clock —
-    // the same rule the rest of the app follows.
-    final day = await repository.currentTariffDay();
-    final (error, fetched) = await repository.fetchByDate(day);
-    if (error != null) return;
+    final found = await widgetDayAt(repository, now: DateTime.now());
+    if (found == null) return;
+    final (day, stored) = found;
 
-    final stored = fetched ?? await repository.getPowerbillByDate(day);
-    if (!stored.coversMoment(DateTime.now())) return;
-
-    await HomeWidgetPublisher(
-      iOSAppGroupId: powerbillAppGroupId,
-      // The same day, on to a paired watch. It cannot read the App
-      // Group: a watch app is a separate installation on separate
-      // hardware, so the phone has to send it.
-      onPublished: const WatchLink().publish,
-    ).publishDay(day, stored, l10n: await _localizations(language));
+    await publishDayWithTomorrow(
+      HomeWidgetPublisher(
+        iOSAppGroupId: powerbillAppGroupId,
+        onPublished: const WatchLink().publish,
+      ),
+      day,
+      stored,
+      l10n: await _localizations(language),
+      repository: repository,
+    );
   } on Object catch (error, stackTrace) {
     'widget refresh failed'.blog(
       tag: 'widget_refresh',

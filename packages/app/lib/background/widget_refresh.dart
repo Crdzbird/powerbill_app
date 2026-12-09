@@ -1,7 +1,9 @@
 import 'dart:ui';
 import 'package:app/background/isolate_preferences.dart';
 import 'package:app/background/watch_link.dart';
+import 'package:app/crash/crash_reporting.dart';
 import 'package:app/models/extensions/widget_interval_extension.dart';
+import 'package:birdy_logger/birdy_logger.dart';
 import 'package:local_home_widget/local_home_widget.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
@@ -33,6 +35,7 @@ const String widgetRefreshHost = 'refresh-tariff-day';
 Future<void> refreshWidgetInBackground(Uri? uri) async {
   DartPluginRegistrant.ensureInitialized();
   if (uri != null && uri.host != widgetRefreshHost) return;
+  await startBackgroundCrashReporting();
 
   // Before the first request, not after it: there is no widget tree out here
   // so ApiLanguageSync never runs, and the fetch below would otherwise go out
@@ -67,9 +70,13 @@ Future<void> refreshWidgetInBackground(Uri? uri) async {
       // hardware, so the phone has to send it.
       onPublished: const WatchLink().publish,
     ).publishDay(day, stored, l10n: await _localizations(language));
-  } on Object {
-    // Swallowed on purpose: see the class doc. The widget keeps showing its
-    // empty state and the alarm will try again.
+  } on Object catch (error, stackTrace) {
+    'widget refresh failed'.blog(
+      tag: 'widget_refresh',
+      level: LogEnum.error,
+      error: error,
+      stackTrace: stackTrace,
+    );
     return;
   } finally {
     await database.close();

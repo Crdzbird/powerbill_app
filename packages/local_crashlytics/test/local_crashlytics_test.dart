@@ -48,7 +48,9 @@ void main() {
     verify(() => firebase.setCustomKey('app_version', '1.1.2+13')).called(1);
   });
 
-  testWidgets('framework errors are reported as crashes', (tester) async {
+  testWidgets('framework and async errors are reported as non-fatal', (
+    tester,
+  ) async {
     final crash = MemoryCrashlytics();
     final framework = FlutterError.onError;
     final dispatcher = PlatformDispatcher.instance.onError;
@@ -68,6 +70,6 @@ void main() {
     );
 
     expect(handled, isTrue);
-    expect(crash.errors.map((it) => it.fatal), [true, true]);
+    expect(crash.errors.map((it) => it.fatal), [false, false]);
   });
 }

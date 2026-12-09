@@ -41,9 +41,11 @@ final class PowerbillCubit extends Cubit<PowerbillState> {
 
   /// Re-resolves which interval is playing at [current], on absolute instants
   /// so 15-minute rows and Spain's 23- and 25-hour days resolve correctly.
+  /// Once the day on screen is over, loads the day that took its place.
   Future<void> checkCurrentTariff(DateTime current) async {
     final loaded = state;
     if (loaded is! PowerbillLoaded) return;
+    if (_powerbills.endedBy(current)) return await fetchPowerbills();
 
     final match = _powerbills.currentAt(current);
     if (match == loaded.currentPowerbill) return;

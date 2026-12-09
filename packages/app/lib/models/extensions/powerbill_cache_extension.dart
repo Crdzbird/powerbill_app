@@ -13,4 +13,9 @@ extension PowerbillCacheExtension on List<PowerbillEntity> {
   /// showed within a minute of being handed the app.
   bool coversMoment(DateTime instant) =>
       length > 1 && currentAt(instant) != null;
+
+  /// True when every row has ended by [instant], so the day on screen is over
+  /// and the next one has to be loaded.
+  bool endedBy(DateTime instant) =>
+      isNotEmpty && every((bill) => !bill.endsAt.isAfter(instant));
 }

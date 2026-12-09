@@ -6,7 +6,6 @@ import 'package:app/models/adapters/preferences_storage_adapter.dart';
 import 'package:app/models/price_series.dart';
 import 'package:app/presentation/app/push/alert_services.dart';
 import 'package:app/presentation/app/screen/app_screen.dart';
-import 'package:app/presentation/dashboard/timer/local_timer.dart';
 import 'package:app/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
 import 'package:app/presentation/settings/cubit/font/font_cubit.dart';
 import 'package:app/presentation/settings/cubit/gdpr/gdpr_cubit.dart';
@@ -73,7 +72,6 @@ Future<void> main() async {
     ..initLanguage(Platform.localeName.split('_')[0]);
   final gdprCubit = GdprCubit(gdprLocalDatasource, preferencesDatasource);
   await gdprCubit.applyStored();
-  final localTimer = LocalTimer();
   await bootstrap(
     () => AppScreen(
       alertServices: alertServices,
@@ -81,7 +79,6 @@ Future<void> main() async {
       powerbillDao: database.powerbillDao,
       powerbillRepository: powerbillUsecase,
       devicePermissionDatasource: devicePermissionDatasource,
-      localTimerDatasource: localTimer,
       localPackageInfoDatasource: localPackageInfo,
       preferencesDatasource: preferencesDatasource,
       localThemeDatasource: localThemeDatasource,

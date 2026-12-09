@@ -2,7 +2,6 @@
 library;
 
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
-import 'package:app/presentation/dashboard/timer/local_timer.dart';
 import 'package:app/presentation/dashboard/view/dashboard_view.dart';
 import 'package:app/presentation/router/powerbill_router.dart';
 import 'package:app/presentation/router/powerbill_routes.dart';
@@ -149,18 +148,13 @@ class GoRouterHarness {
 
   Future<void> pump() async {
     await tester.pumpWidget(
-      MultiRepositoryProvider(
-        providers: [
-          RepositoryProvider<LocalTimerDatasource>.value(value: LocalTimer()),
-        ],
-        child: BlocProvider.value(
-          value: cubit,
-          child: MaterialApp.router(
-            routerConfig: _router,
-            locale: const Locale('en'),
-            localizationsDelegates: powerbillLocalizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-          ),
+      BlocProvider.value(
+        value: cubit,
+        child: MaterialApp.router(
+          routerConfig: _router,
+          locale: const Locale('en'),
+          localizationsDelegates: powerbillLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
         ),
       ),
     );

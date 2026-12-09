@@ -2,7 +2,6 @@
 library;
 
 import 'package:app/presentation/dashboard/screen/dashboard_screen.dart';
-import 'package:app/presentation/dashboard/timer/local_timer.dart';
 import 'package:app/presentation/settings/cubit/series/price_series_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -40,7 +39,6 @@ void main() {
           RepositoryProvider<PowerbillRepository>.value(
             value: harness.repository,
           ),
-          RepositoryProvider<LocalTimerDatasource>.value(value: LocalTimer()),
         ],
         // Above the router in the real app, so it is above the screen here.
         child: BlocProvider(

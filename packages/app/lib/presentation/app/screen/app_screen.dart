@@ -1,7 +1,6 @@
 import 'package:app/background/price_alert_scheduler.dart';
 import 'package:app/presentation/app/push/alert_services.dart';
 import 'package:app/presentation/app/view/app_view.dart';
-import 'package:app/presentation/dashboard/timer/local_timer.dart';
 import 'package:app/presentation/settings/cubit/alerts/price_alerts_cubit.dart';
 import 'package:app/presentation/settings/cubit/daltonism/daltonism_cubit.dart';
 import 'package:app/presentation/settings/cubit/font/font_cubit.dart';
@@ -33,7 +32,6 @@ class AppScreen extends StatelessWidget {
     required this._alertServices,
     required this._powerbillRepository,
     required this._devicePermissionDatasource,
-    required this._localTimerDatasource,
     required this._localPackageInfoDatasource,
     required this._preferencesDatasource,
     required this._languageLocalizationDatasource,
@@ -54,7 +52,6 @@ class AppScreen extends StatelessWidget {
   final AlertServices _alertServices;
   final PowerbillRepository _powerbillRepository;
   final DevicePermissionDatasource _devicePermissionDatasource;
-  final LocalTimerDatasource _localTimerDatasource;
   final LocalPackageInfoDatasource _localPackageInfoDatasource;
   final PreferencesDataSource _preferencesDatasource;
 
@@ -83,7 +80,6 @@ class AppScreen extends StatelessWidget {
         RepositoryProvider.value(value: _alertServices),
         RepositoryProvider.value(value: _powerbillRepository),
         RepositoryProvider.value(value: _devicePermissionDatasource),
-        RepositoryProvider.value(value: _localTimerDatasource),
         RepositoryProvider.value(value: _localPackageInfoDatasource),
         RepositoryProvider.value(value: _preferencesDatasource),
         RepositoryProvider.value(value: _languageLocalizationDatasource),

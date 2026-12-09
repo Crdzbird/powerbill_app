@@ -1,19 +1,22 @@
 import 'dart:async';
 
 import 'package:app/background/widget_refresh.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:local_home_widget/local_home_widget.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 
+/// Runs the app built by [builder] once the work it needs is done.
+///
+/// The widget callback is registered at startup so a background isolate can
+/// look it up later, when the home-screen widget's day has run out and no app
+/// is running. The glass shaders are warmed before the first frame to avoid a
+/// white flash the first time a glass bar appears, and only on iOS, the one
+/// platform that draws glass. Both run at once rather than one after another.
 Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
-  // Registered once at startup, not at the call site that needs it: this
-  // hands Flutter a callback handle it can look up from a background isolate
-  // later, when the home-screen widget's day has run out and there is no app
-  // running to ask.
-  await registerWidgetCallback(refreshWidgetInBackground);
-  // Before the first frame, because the alternative is a white flash the
-  // first time a glass bar appears while its shaders compile. Never throws —
-  // a device that cannot compile them loses the effect, not the app.
-  await GlassRuntime.initialize();
+  await Future.wait([
+    registerWidgetCallback(refreshWidgetInBackground),
+    if (defaultTargetPlatform == TargetPlatform.iOS) GlassRuntime.initialize(),
+  ]);
   runApp(GlassRuntime.wrap(child: await builder()));
 }

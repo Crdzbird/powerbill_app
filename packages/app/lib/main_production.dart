@@ -49,7 +49,7 @@ Future<void> main() async {
     SharedPreferencesAsync(),
   );
   final alertServices = AlertServices(preferencesDatasource);
-  await alertServices.startReporting(crash);
+  final alertsStarted = alertServices.startReporting(crash);
   final powerbillUsecase = PowerbillUsecase(
     powerbillApiClient: powerbillApiClient,
     powerbillDao: database.powerbillDao,
@@ -96,4 +96,5 @@ Future<void> main() async {
       gdprCubit: gdprCubit,
     ),
   );
+  await alertsStarted;
 }

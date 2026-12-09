@@ -1,4 +1,5 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <!-- Android 13 and later show nothing without it. The app asks for it at
@@ -107,5 +108,14 @@
         <meta-data
             android:name="firebase_crashlytics_collection_enabled"
             android:value="false" />
+        <!-- Glance's own components, merged in through home_widget. The app's
+             widget is RemoteViews, so none of them has anything to act on,
+             and each one would keep Glance and its protobuf in the dex. -->
+        <activity android:name="androidx.glance.appwidget.action.ActionTrampolineActivity" tools:node="remove" />
+        <activity android:name="androidx.glance.appwidget.action.InvisibleActionTrampolineActivity" tools:node="remove" />
+        <receiver android:name="androidx.glance.appwidget.action.ActionCallbackBroadcastReceiver" tools:node="remove" />
+        <receiver android:name="androidx.glance.appwidget.UnmanagedSessionReceiver" tools:node="remove" />
+        <receiver android:name="androidx.glance.appwidget.MyPackageReplacedReceiver" tools:node="remove" />
+        <service android:name="androidx.glance.appwidget.GlanceRemoteViewsService" tools:node="remove" />
 </application>
 </manifest>

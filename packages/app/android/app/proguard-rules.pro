@@ -31,3 +31,13 @@
 -dontwarn com.google.android.play.core.splitcompat.**
 -dontwarn com.google.android.play.core.splitinstall.**
 -dontwarn com.google.android.play.core.tasks.**
+
+# home_widget 0.10 registers Glance widget previews every time an engine
+# attaches, and its updateWidgetPreview call does the same on request. Both
+# only act on Glance receivers. This app's widget is RemoteViews and Dart never
+# calls updateWidgetPreview, so both calls are removed, and with them every
+# path from the plugin into Glance, Compose and DataStore.
+-assumenosideeffects class es.antonborri.home_widget.HomeWidgetPreviews {
+    public final void registerAll(android.content.Context);
+    public final java.lang.Object update(android.content.Context, java.lang.Class, kotlin.coroutines.Continuation) return null;
+}

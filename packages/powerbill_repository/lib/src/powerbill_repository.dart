@@ -1,11 +1,13 @@
 import 'package:clock/clock.dart';
 import 'package:local_powerbill/local_powerbill.dart';
+import 'package:powerbill_repository/src/in_flight.dart';
 import 'package:powerbill_repository/src/transforms/powerbill/powerbill_transformer.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
 
 part 'powerbill_usecase.dart';
 part 'settled_range.dart';
 part 'source_selection.dart';
+part 'tariff_day.dart';
 
 /// Reads priced intervals, remote-first with a local cache behind it.
 ///
@@ -17,9 +19,8 @@ sealed class PowerbillRepository {
   ///
   /// **Always use this instead of `DateTime.now().asLocalDate`.** The tariff
   /// day is the *publication zone's* calendar day, and the client has no
-  /// named-timezone support by design — `DateTime.now()` gives the device's
-  /// day, which is the wrong one for anyone outside Spain around midnight. At
-  /// 20:00 in New York it is already tomorrow in Madrid.
+  /// named-timezone support by design. At 20:00 in New York it is already
+  /// tomorrow in Madrid. Callers that overlap share one lookup.
   ///
   /// Resolved from data rather than computed: the interval covering this
   /// instant declares the day it belongs to, and that value came from the API.
@@ -72,10 +73,9 @@ sealed class PowerbillRepository {
   /// Every cached day, oldest first, as `yyyy-MM-dd` strings.
   Future<List<String>> getAvailableDays();
 
-  /// The interval covering right now.
+  /// The interval covering right now, for [source] or the selected series.
   ///
-  /// Asks the API first — one call instead of fetching a whole day and
-  /// searching it — and falls back to scanning the cache when offline.
+  /// Asks the API first and falls back to the cache when offline.
   Future<(ApiError? error, PowerbillEntity? data)> currentPrice({
     String? source,
   });

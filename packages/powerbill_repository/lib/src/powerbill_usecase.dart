@@ -29,36 +29,15 @@ class PowerbillUsecase extends PowerbillRepository {
   /// The series to read and fetch, or null for the server's default.
   String? get _code => _selection.code;
 
-  /// Cache first, and usually last: the interval covering this instant
-  /// already carries the tariff day it belongs to, and that string came from
-  /// the API, so a device that has ever synced gets the right answer with no
-  /// network call and keeps getting it offline.
-  ///
-  /// With nothing covering now the backend is asked, which knows the
-  /// publication zone, and that warms the cache so the next call takes the
-  /// first branch. Offline with an empty cache the device's own date is all
-  /// that is left: right for users in Spain, which is everyone this app is
-  /// for, and what the app did before this method existed, so a floor rather
-  /// than a regression.
+  /// Concurrent lookups of the tariff day, keyed by series and instant.
+  final InFlight<(String?, DateTime?), String> _tariffDays = InFlight();
+
+  /// One lookup however many callers overlap; see `_resolveTariffDay`.
   @override
-  Future<String> currentTariffDay({DateTime? now}) async {
-    final instant = now ?? clock.now();
-
-    final cached = await _powerbillDao.getPowerbillAt(
-      instant,
-      sourceCode: _code,
-    );
-    if (cached != null && cached.localDate.isNotEmpty) return cached.localDate;
-
-    final result = await _powerbillApiClient.fetchCurrentPrice();
-    final row = result.$2?.data;
-    if (row != null && row.localDate.isNotEmpty) {
-      await _powerbillDao.insertPowerbill(_transformer.toEntity(row));
-      return row.localDate;
-    }
-
-    return instant.asLocalDate;
-  }
+  Future<String> currentTariffDay({DateTime? now}) => _tariffDays.run(
+    (_code, now),
+    () => _resolveTariffDay(now ?? clock.now()),
+  );
 
   @override
   Future<(ApiError?, List<PowerbillEntity>?)> fetch({
@@ -190,7 +169,8 @@ class PowerbillUsecase extends PowerbillRepository {
 
   @override
   Future<(ApiError?, PowerbillEntity?)> currentPrice({String? source}) async {
-    final result = await _powerbillApiClient.fetchCurrentPrice(source: source);
+    final code = source ?? _code;
+    final result = await _powerbillApiClient.fetchCurrentPrice(source: code);
     final envelope = result.$2;
     if (envelope != null) {
       final entity = _transformer.toEntity(envelope.data);
@@ -198,7 +178,10 @@ class PowerbillUsecase extends PowerbillRepository {
       return (null, entity);
     }
 
-    final cached = await _powerbillDao.getPowerbillAt(clock.now());
+    final cached = await _powerbillDao.getPowerbillAt(
+      clock.now(),
+      sourceCode: code,
+    );
     if (cached != null) return (null, cached);
     return (result.$1, null);
   }

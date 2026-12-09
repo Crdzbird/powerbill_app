@@ -1,7 +1,6 @@
 import 'package:extensive_extensions/extensive_extensions.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:local_preferences/local_preferences.dart';
-import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
 part 'alarm_timing.dart';

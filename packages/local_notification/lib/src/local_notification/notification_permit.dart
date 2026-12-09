@@ -41,11 +41,9 @@ final class NotificationPermit {
 
   /// Hands the plugin its platform settings, once per process.
   ///
-  /// Lazily rather than at start-up: most launches never schedule anything,
-  /// and this reads the timezone database, which costs more than the check.
+  /// Lazily rather than at start-up: most launches never schedule anything.
   Future<void> prepare() async {
     if (_prepared) return;
-    tz.initializeTimeZones();
     await _plugin.initialize(
       settings: const InitializationSettings(
         android: android,

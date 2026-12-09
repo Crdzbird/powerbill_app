@@ -58,8 +58,9 @@ void main() {
     expect(
       scheduled.millisecondsSinceEpoch,
       when0.millisecondsSinceEpoch,
-      reason: 'converting to the local zone must not move the instant',
+      reason: 'converting to UTC must not move the instant',
     );
+    expect(scheduled.location, tz.UTC);
 
     // Not `exact`, and not the default. Android is allowed to defer an inexact
     // alarm to save battery, and "the cheapest hour has started" is worth
@@ -67,9 +68,7 @@ void main() {
     expect(captured[1], AndroidScheduleMode.exactAllowWhileIdle);
   });
 
-  test('loading the zone database twice is not an error', () async {
-    // It is loaded lazily and guarded by a static, so a second call takes the
-    // other branch. Nothing observable should change.
+  test('a second schedule in the same process is not an error', () async {
     await notifications.scheduleAt(
       id: 2,
       title: 'a',

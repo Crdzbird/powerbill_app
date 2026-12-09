@@ -91,7 +91,7 @@ final class LocalNotification extends LocalNotificationDatasource {
       id: id,
       title: title,
       body: body,
-      scheduledDate: tz.TZDateTime.from(when, tz.local),
+      scheduledDate: tz.TZDateTime.from(when, tz.UTC),
       notificationDetails: notificationDetails ?? const NotificationDetails(),
       payload: payload,
       androidScheduleMode: await AlarmTiming.of(

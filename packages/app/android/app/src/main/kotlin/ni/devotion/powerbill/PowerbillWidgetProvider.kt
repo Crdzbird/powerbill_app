@@ -8,6 +8,7 @@ import android.content.SharedPreferences
 import android.view.View
 import android.widget.RemoteViews
 import es.antonborri.home_widget.HomeWidgetProvider
+import org.json.JSONArray
 import org.json.JSONObject
 
 /**
@@ -28,14 +29,15 @@ class PowerbillWidgetProvider : HomeWidgetProvider() {
         appWidgetIds: IntArray,
         widgetData: SharedPreferences,
     ) {
-        val day = Day.parse(widgetData.getString(PAYLOAD_KEY, null))
+        val stored = Day.parse(widgetData.getString(PAYLOAD_KEY, null))
         val now = System.currentTimeMillis()
+        val day = stored?.showingAt(now)
         val index = day?.indexAt(now) ?: -1
 
         appWidgetIds.forEach { id ->
             val views = RemoteViews(context.packageName, R.layout.powerbill_widget)
             if (day == null || index < 0) {
-                renderEmpty(context, views, day)
+                renderEmpty(context, views, stored)
             } else {
                 render(context, views, day, index)
             }
@@ -116,16 +118,34 @@ class PowerbillWidgetProvider : HomeWidgetProvider() {
         val endsAt: Long,
     )
 
-    /** A published tariff day. */
+    /** A published tariff day, with the day after it when that is known. */
     data class Day(
         val unit: String,
         val empty: String,
         val labels: Map<String, String>,
         val slots: List<Slot>,
+        val tomorrow: List<Slot> = emptyList(),
     ) {
         /** Which interval covers [now], or -1 when the day does not reach it. */
         fun indexAt(now: Long): Int =
             slots.indexOfFirst { now >= it.startsAt && now < it.endsAt }
+
+        /**
+         * The day to draw at [now]: this one while it covers [now], otherwise
+         * the stored tomorrow once that covers [now], or null when neither
+         * does.
+         *
+         * Past midnight with nothing republished, the day stored as tomorrow
+         * is the one that applies, already banded against itself and with its
+         * words in the same payload. Drawing it needs no network and no Dart
+         * engine, which is what the iOS widget already does.
+         */
+        fun showingAt(now: Long): Day? = when {
+            indexAt(now) >= 0 -> this
+            tomorrow.any { now >= it.startsAt && now < it.endsAt } ->
+                copy(slots = tomorrow, tomorrow = emptyList())
+            else -> null
+        }
 
         companion object {
             /**
@@ -137,7 +157,6 @@ class PowerbillWidgetProvider : HomeWidgetProvider() {
             fun parse(payload: String?): Day? = try {
                 payload?.let {
                     val root = JSONObject(it)
-                    val raw = root.getJSONArray("slots")
                     val labels = root.optJSONObject("labels")
                     val separator = root.optString("dec", ".")
                     Day(
@@ -146,22 +165,28 @@ class PowerbillWidgetProvider : HomeWidgetProvider() {
                         labels = labels?.keys()?.asSequence()
                             ?.associateWith { key -> labels.optString(key, "") }
                             ?: emptyMap(),
-                        slots = (0 until raw.length()).map { i ->
-                            val slot = raw.getJSONObject(i)
-                            Slot(
-                                label = slot.optString("l", ""),
-                                amount = slot.optString("a", "-").replace(".", separator),
-                                band = slot.optString("b", "average"),
-                                height = slot.optInt("h", 50),
-                                startsAt = slot.getLong("s"),
-                                endsAt = slot.getLong("e"),
-                            )
-                        },
+                        slots = slotsOf(root.getJSONArray("slots"), separator),
+                        tomorrow = root.optJSONArray("tomorrow")
+                            ?.let { raw -> slotsOf(raw, separator) }
+                            ?: emptyList(),
                     )
                 }
             } catch (error: Exception) {
                 null
             }
+
+            private fun slotsOf(raw: JSONArray, separator: String): List<Slot> =
+                (0 until raw.length()).map { i ->
+                    val slot = raw.getJSONObject(i)
+                    Slot(
+                        label = slot.optString("l", ""),
+                        amount = slot.optString("a", "-").replace(".", separator),
+                        band = slot.optString("b", "average"),
+                        height = slot.optInt("h", 50),
+                        startsAt = slot.getLong("s"),
+                        endsAt = slot.getLong("e"),
+                    )
+                }
         }
     }
 

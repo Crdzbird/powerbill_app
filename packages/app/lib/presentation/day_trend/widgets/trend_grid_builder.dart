@@ -1,5 +1,6 @@
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/day_trend/widgets/trend_grid.dart';
+import 'package:app/presentation/widgets/held_still.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -23,9 +24,12 @@ final class TrendGridBuilder extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<PowerbillCubit, PowerbillState>(
       builder: (bContext, state) => switch (state) {
-        PowerbillLoading() || PowerbillError() => TrendGrid.shimmer(
-          scrollController: scrollController,
-          glass: glass,
+        PowerbillLoading() || PowerbillError() => HeldStill(
+          still: state is PowerbillError,
+          child: TrendGrid.shimmer(
+            scrollController: scrollController,
+            glass: glass,
+          ),
         ),
         PowerbillLoaded() => TrendGrid(
           powerbills: state.powerbills,

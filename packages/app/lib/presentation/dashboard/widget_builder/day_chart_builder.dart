@@ -5,6 +5,7 @@ import 'package:app/models/extensions/sheet_extension.dart';
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/day_trend/widgets/day_prices_sheet.dart';
 import 'package:app/presentation/day_trend/widgets/trend_chart.dart';
+import 'package:app/presentation/widgets/held_still.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
@@ -13,29 +14,21 @@ import 'package:powerbill_l10n/powerbill_l10n.dart';
 ///
 /// ## Why it is here and the lightbulb is not
 ///
-/// This used to be the tablet layout's privilege. A phone got an animated
-/// lightbulb in the slot and the curve a tap away behind it, on the grounds
-/// that a phone has to choose. It chose wrong: the curve is the app's own
-/// data drawn well and the one thing on the first screen nothing else in the
-/// category has, while the illustration was clip art in the place content
-/// belongs. A third of the screen is enough for it to read on a phone.
+/// This used to be the tablet layout's privilege; a phone got an animated
+/// lightbulb and the curve a tap away. The curve is the app's own data drawn
+/// well and the one thing on the first screen nothing else in the category
+/// has, and a third of the screen is enough for it to read on a phone. It is
+/// still the way to the hourly list, opened on a sheet: see `DayPricesSheet`.
 ///
-/// Still the way through to the hourly list, opened on a sheet rather than a
-/// screen of its own. See `DayPricesSheet` for why.
-///
-/// ## The three wrappers
+/// ## The wrappers
 ///
 /// `Semantics` because fl_chart emits none, so without it the chart is a
-/// silent gap that also happens to be a button.
-///
-/// `HitTestBehavior.opaque` because the default defers the hit test to the
-/// child, which is deliberately transparent to pointers, so between the two
-/// nothing was hit at all.
-///
-/// `IgnorePointer` because the chart claims the gesture otherwise. fl_chart
-/// installs recognisers for touching a point and for pinching to scale, and
-/// they win against a detector wrapped around them, so the tap did nothing.
-/// None of that is wanted: everything you can do is on the other side of it.
+/// silent gap that also happens to be a button. `HitTestBehavior.opaque`
+/// because the default defers the hit test to the child, which is
+/// deliberately transparent to pointers, so nothing was hit at all.
+/// `IgnorePointer` because fl_chart's touch and pinch recognisers win against
+/// a detector wrapped around them, so the tap did nothing. `HeldStill` so a
+/// failed load's placeholder stops sweeping.
 final class DayChartBuilder extends StatelessWidget {
   const DayChartBuilder({required this.height, super.key});
 
@@ -55,7 +48,12 @@ final class DayChartBuilder extends StatelessWidget {
           onTap: () => unawaited(_open(bContext)),
           child: SizedBox(
             height: height,
-            child: IgnorePointer(child: _chart(state)),
+            child: IgnorePointer(
+              child: HeldStill(
+                still: state is PowerbillError,
+                child: _chart(state),
+              ),
+            ),
           ),
         ),
       ),

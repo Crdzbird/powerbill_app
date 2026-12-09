@@ -1,5 +1,6 @@
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/day_trend/widgets/trend_chart.dart';
+import 'package:app/presentation/widgets/held_still.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
@@ -37,9 +38,12 @@ class TrendChartPane extends StatelessWidget {
               builder: (bContext, state) {
                 final drawn = height ?? constraints.maxHeight;
                 return switch (state) {
-                  PowerbillLoading() || PowerbillError() => TrendChart.shimmer(
-                    height: drawn,
-                    width: constraints.maxWidth,
+                  PowerbillLoading() || PowerbillError() => HeldStill(
+                    still: state is PowerbillError,
+                    child: TrendChart.shimmer(
+                      height: drawn,
+                      width: constraints.maxWidth,
+                    ),
                   ),
                   PowerbillLoaded() => TrendChart(
                     height: drawn,

@@ -1,6 +1,7 @@
 import 'package:app/presentation/dashboard/cubit/powerbill/powerbill_cubit.dart';
 import 'package:app/presentation/dashboard/widgets/current_time.dart';
 import 'package:app/presentation/router/powerbill_routes.dart';
+import 'package:app/presentation/widgets/held_still.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -18,7 +19,11 @@ class DateBuilder extends StatelessWidget {
     return BlocBuilder<PowerbillCubit, PowerbillState>(
       builder: (bContext, state) {
         return switch (state) {
-          PowerbillLoading() || PowerbillError() => CurrentTime.shimmer(),
+          PowerbillLoading() => CurrentTime.shimmer(),
+          PowerbillError() => HeldStill(
+            still: true,
+            child: CurrentTime.shimmer(),
+          ),
           PowerbillLoaded() => CurrentTime.time(
             // The day the rows themselves declare, not "now" — those differ
             // whenever the user is browsing another day.

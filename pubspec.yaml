@@ -8,6 +8,7 @@ workspace:
   - packages/app
   - packages/birdy_logger
   - packages/dart_envs
+  - packages/device_key
   - packages/extensive_extensions
   - packages/permission_request
   - packages/fcm_notify

@@ -1,0 +1,35 @@
+group = "ni.devotion.powerbill.devicekey"
+version = "1.0"
+
+def isAgp9OrAbove = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize(".")[0].toInteger() >= 9
+def builtInKotlinProperty = project.findProperty("android.builtInKotlin") ?: rootProject.findProperty("android.builtInKotlin")
+def useBuiltInKotlin = isAgp9OrAbove && (builtInKotlinProperty == null ? true : builtInKotlinProperty.toString().toBoolean())
+
+apply plugin: "com.android.library"
+if (!useBuiltInKotlin) {
+    apply plugin: "kotlin-android"
+}
+
+android {
+    namespace = "ni.devotion.powerbill.devicekey"
+    compileSdk = 36
+
+    sourceSets {
+        main.java.srcDirs += "src/main/kotlin"
+    }
+    defaultConfig {
+        minSdk = 24
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+if (!useBuiltInKotlin) {
+    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+        }
+    }
+}

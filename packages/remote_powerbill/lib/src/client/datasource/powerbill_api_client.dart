@@ -10,6 +10,7 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
     DateTime Function()? clock,
     AttestStore? attestStore,
     String? Function()? language,
+    RequestPolicy? policy,
   }) : _isolate = isolate ?? const ComputeIsolateRunner(),
        attestStore = attestStore ?? AttestStore(),
        _signer =
@@ -20,8 +21,15 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
              isRelease: kReleaseMode,
            ),
        _clock = clock ?? DateTime.now,
-       _dio = dio ?? Dio(BaseOptions(baseUrl: DartEnvs().baseUrl))
-         ..addLoggerInterceptor() {
+       _policy = policy ?? const RequestPolicy(),
+       _dio =
+           dio ??
+                 Dio(
+                   (policy ?? const RequestPolicy()).options(
+                     DartEnvs().baseUrl,
+                   ),
+                 )
+             ..addLoggerInterceptor() {
     // Installed here, not left to callers: one nobody adds never runs.
     _dio.interceptors
       ..add(DioInterceptor(store: this.attestStore))
@@ -30,6 +38,9 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
 
   /// The [Dio] instance used to make HTTP requests.
   final Dio _dio;
+
+  /// Timeouts, retries, and what an undecodable response turns into.
+  final RequestPolicy _policy;
 
   /// Decides whether turning a response into models is worth an isolate.
   /// See [ComputeIsolateRunner] for the measurements behind its threshold.
@@ -146,8 +157,8 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   }
 
   @override
-  Future<(ApiError?, ApiEnvelope<AttestChallenge>?)> attestChallenge() async {
-    try {
+  Future<(ApiError?, ApiEnvelope<AttestChallenge>?)> attestChallenge() {
+    return _policy.run(() async {
       final url = EndpointsEnum.attestChallenge.path;
       final signed = _signedPost(url, const {});
       final result = await _dio.post<Object>(
@@ -156,9 +167,7 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
         options: signed.options,
       );
       return _unwrapObject(result.data, AttestChallenge.fromMap);
-    } on DioException catch (e) {
-      return (ApiError.fromDioException(e), null);
-    }
+    });
   }
 
   @override
@@ -168,8 +177,8 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
     String? keyId,
     String? assertion,
     String? integrityToken,
-  }) async {
-    try {
+  }) {
+    return _policy.run(() async {
       final url = EndpointsEnum.attestVerify.path;
       final signed = _signedPost(url, {
         'platform': platform,
@@ -186,9 +195,7 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
         options: signed.options,
       );
       return _unwrapObject(result.data, AttestToken.fromMap);
-    } on DioException catch (e) {
-      return (ApiError.fromDioException(e), null);
-    }
+    });
   }
 
   @override
@@ -308,16 +315,14 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   }
 
   @override
-  Future<(ApiError?, bool?)> refresh() async {
-    try {
+  Future<(ApiError?, bool?)> refresh() {
+    return _policy.run(() async {
       // POST, not GET — this changed with the backend rewrite.
       final url = EndpointsEnum.refresh.path;
       final signed = _signedPost(url, const {});
       await _dio.post<Object>(url, data: signed.body, options: signed.options);
       return (null, true);
-    } on DioException catch (e) {
-      return (ApiError.fromDioException(e), null);
-    }
+    });
   }
 
   @override
@@ -331,6 +336,8 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
       // telling us it is degraded. Report that as `false`, not as a failure.
       if (error.statusCode == 503) return (null, false);
       return (error, null);
+    } on Object catch (error) {
+      return (ApiError.malformed('Unreadable response: $error'), null);
     }
   }
 
@@ -341,8 +348,8 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   Future<(ApiError?, ApiEnvelope<List<T>>?)> _getList<T>(
     String url,
     ApiEnvelope<List<T>>? Function(Object? body) decode,
-  ) async {
-    try {
+  ) {
+    return _policy.run(retry: true, () async {
       final result = await _dio.get<Object>(url, options: _signed(url));
       final envelope = await _isolate.run(
         decode,
@@ -359,22 +366,18 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
         );
       }
       return (null, envelope);
-    } on DioException catch (e) {
-      return (ApiError.fromDioException(e), null);
-    }
+    });
   }
 
   /// Issues a GET whose envelope holds a single JSON object.
   Future<(ApiError?, ApiEnvelope<T>?)> _getObject<T>(
     String url,
     T Function(Map<String, dynamic>) itemBuilder,
-  ) async {
-    try {
+  ) {
+    return _policy.run(retry: true, () async {
       final result = await _dio.get<Object>(url, options: _signed(url));
       return _unwrapObject(result.data, itemBuilder);
-    } on DioException catch (e) {
-      return (ApiError.fromDioException(e), null);
-    }
+    });
   }
 
   (ApiError?, ApiEnvelope<T>?) _unwrapObject<T>(

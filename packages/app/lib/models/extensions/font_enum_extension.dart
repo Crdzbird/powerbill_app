@@ -6,7 +6,7 @@ extension FontsEnumExtension on FontEnum {
   String toIntl(BuildContext context) => switch (this) {
     FontEnum.kansas => context.l10n.kansas,
     FontEnum.polar => context.l10n.polar,
-    FontEnum.segoeUI => context.l10n.segoeUI,
+    FontEnum.selawik => context.l10n.selawik,
     FontEnum.roboto => context.l10n.roboto,
   };
 }

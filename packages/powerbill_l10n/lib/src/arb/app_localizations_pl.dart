@@ -338,7 +338,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get polar => 'Polarny';
 
   @override
-  String get segoeUI => 'Segoe UI';
+  String get selawik => 'Selawik';
 
   @override
   String get roboto => 'Roboto';
@@ -1516,7 +1516,7 @@ class AppLocalizationsPlPl extends AppLocalizationsPl {
   String get polar => 'Polarny';
 
   @override
-  String get segoeUI => 'Segoe UI';
+  String get selawik => 'Selawik';
 
   @override
   String get roboto => 'Roboto';

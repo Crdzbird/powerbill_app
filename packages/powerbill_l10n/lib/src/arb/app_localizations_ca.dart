@@ -338,7 +338,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get polar => 'Polar';
 
   @override
-  String get segoeUI => 'Segoe UI';
+  String get selawik => 'Selawik';
 
   @override
   String get roboto => 'Roboto';
@@ -1515,7 +1515,7 @@ class AppLocalizationsCaEs extends AppLocalizationsCa {
   String get polar => 'Polar';
 
   @override
-  String get segoeUI => 'Segoe UI';
+  String get selawik => 'Selawik';
 
   @override
   String get roboto => 'Roboto';
@@ -2692,7 +2692,7 @@ class AppLocalizationsCaEsValencia extends AppLocalizationsCa {
   String get polar => 'Polar';
 
   @override
-  String get segoeUI => 'Segoe UI';
+  String get selawik => 'Selawik';
 
   @override
   String get roboto => 'Roboto';

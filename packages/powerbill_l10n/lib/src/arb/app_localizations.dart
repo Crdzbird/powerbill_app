@@ -758,11 +758,11 @@ abstract class AppLocalizations {
   /// **'Polar'**
   String get polar;
 
-  /// No description provided for @segoeUI.
+  /// No description provided for @selawik.
   ///
   /// In en_EN, this message translates to:
-  /// **'Segoe UI'**
-  String get segoeUI;
+  /// **'Selawik'**
+  String get selawik;
 
   /// No description provided for @roboto.
   ///

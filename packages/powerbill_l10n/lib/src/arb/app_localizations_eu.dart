@@ -338,7 +338,7 @@ class AppLocalizationsEu extends AppLocalizations {
   String get polar => 'Polarra';
 
   @override
-  String get segoeUI => 'Segoe UI';
+  String get selawik => 'Selawik';
 
   @override
   String get roboto => 'Roboto';
@@ -1517,7 +1517,7 @@ class AppLocalizationsEuEs extends AppLocalizationsEu {
   String get polar => 'Polarra';
 
   @override
-  String get segoeUI => 'Segoe UI';
+  String get selawik => 'Selawik';
 
   @override
   String get roboto => 'Roboto';

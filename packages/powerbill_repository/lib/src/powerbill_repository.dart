@@ -1,6 +1,7 @@
 import 'package:clock/clock.dart';
 import 'package:local_powerbill/local_powerbill.dart';
 import 'package:powerbill_repository/src/in_flight.dart';
+import 'package:powerbill_repository/src/source_catalogue.dart';
 import 'package:powerbill_repository/src/transforms/powerbill/powerbill_transformer.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
 
@@ -66,8 +67,7 @@ sealed class PowerbillRepository {
 
   /// How many intervals the cache holds for [localDate].
   ///
-  /// Use this rather than assuming 24 — the wholesale series publishes 96 and
-  /// the Spanish DST days have 23 and 25.
+  /// Never assume 24: wholesale publishes 96 and DST days have 23 and 25.
   Future<int> countForDate(String localDate);
 
   /// Every cached day, oldest first, as `yyyy-MM-dd` strings.
@@ -94,7 +94,7 @@ sealed class PowerbillRepository {
     String localDate,
   );
 
-  /// The price series the backend offers.
+  /// The price series the backend offers, cached for a day.
   Future<(ApiError? error, List<PriceSource>? data)> sources();
 
   /// What the country's electricity was made from on [localDate].

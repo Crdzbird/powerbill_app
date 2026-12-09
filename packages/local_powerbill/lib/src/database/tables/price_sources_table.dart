@@ -35,6 +35,16 @@ class PriceSources extends Table {
   /// cross-check against `ree_pvpc`, so it is stored but not selectable.
   BoolColumn get isSelectable => boolean().withDefault(const Constant(true))();
 
+  /// [kind] translated for display, in [labelLanguage].
+  TextColumn get kindLabel => text().withDefault(const Constant(''))();
+
+  /// The `X-Language` tag the catalogue was fetched in.
+  TextColumn get labelLanguage => text().withDefault(const Constant(''))();
+
+  /// When the catalogue holding this row was fetched, or 0 for a stub that
+  /// only exists so a price can name its series.
+  IntColumn get fetchedAtMillis => integer().withDefault(const Constant(0))();
+
   @override
   Set<Column<Object>> get primaryKey => {code};
 }

@@ -78,6 +78,42 @@ class $PriceSourcesTable extends PriceSources
     ),
     defaultValue: const Constant(true),
   );
+  static const VerificationMeta _kindLabelMeta = const VerificationMeta(
+    'kindLabel',
+  );
+  @override
+  late final GeneratedColumn<String> kindLabel = GeneratedColumn<String>(
+    'kind_label',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _labelLanguageMeta = const VerificationMeta(
+    'labelLanguage',
+  );
+  @override
+  late final GeneratedColumn<String> labelLanguage = GeneratedColumn<String>(
+    'label_language',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _fetchedAtMillisMeta = const VerificationMeta(
+    'fetchedAtMillis',
+  );
+  @override
+  late final GeneratedColumn<int> fetchedAtMillis = GeneratedColumn<int>(
+    'fetched_at_millis',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     code,
@@ -86,6 +122,9 @@ class $PriceSourcesTable extends PriceSources
     unit,
     isDefault,
     isSelectable,
+    kindLabel,
+    labelLanguage,
+    fetchedAtMillis,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -140,6 +179,30 @@ class $PriceSourcesTable extends PriceSources
         ),
       );
     }
+    if (data.containsKey('kind_label')) {
+      context.handle(
+        _kindLabelMeta,
+        kindLabel.isAcceptableOrUnknown(data['kind_label']!, _kindLabelMeta),
+      );
+    }
+    if (data.containsKey('label_language')) {
+      context.handle(
+        _labelLanguageMeta,
+        labelLanguage.isAcceptableOrUnknown(
+          data['label_language']!,
+          _labelLanguageMeta,
+        ),
+      );
+    }
+    if (data.containsKey('fetched_at_millis')) {
+      context.handle(
+        _fetchedAtMillisMeta,
+        fetchedAtMillis.isAcceptableOrUnknown(
+          data['fetched_at_millis']!,
+          _fetchedAtMillisMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -172,6 +235,18 @@ class $PriceSourcesTable extends PriceSources
       isSelectable: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}is_selectable'],
+      )!,
+      kindLabel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind_label'],
+      )!,
+      labelLanguage: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}label_language'],
+      )!,
+      fetchedAtMillis: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}fetched_at_millis'],
       )!,
     );
   }
@@ -208,6 +283,16 @@ class PriceSourceEntity extends DataClass
   /// `tarifaluzhora_pvpc` is the legacy scraped feed, kept only as a
   /// cross-check against `ree_pvpc`, so it is stored but not selectable.
   final bool isSelectable;
+
+  /// [kind] translated for display, in [labelLanguage].
+  final String kindLabel;
+
+  /// The `X-Language` tag the catalogue was fetched in.
+  final String labelLanguage;
+
+  /// When the catalogue holding this row was fetched, or 0 for a stub that
+  /// only exists so a price can name its series.
+  final int fetchedAtMillis;
   const PriceSourceEntity({
     required this.code,
     required this.name,
@@ -215,6 +300,9 @@ class PriceSourceEntity extends DataClass
     required this.unit,
     required this.isDefault,
     required this.isSelectable,
+    required this.kindLabel,
+    required this.labelLanguage,
+    required this.fetchedAtMillis,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -225,6 +313,9 @@ class PriceSourceEntity extends DataClass
     map['unit'] = Variable<String>(unit);
     map['is_default'] = Variable<bool>(isDefault);
     map['is_selectable'] = Variable<bool>(isSelectable);
+    map['kind_label'] = Variable<String>(kindLabel);
+    map['label_language'] = Variable<String>(labelLanguage);
+    map['fetched_at_millis'] = Variable<int>(fetchedAtMillis);
     return map;
   }
 
@@ -236,6 +327,9 @@ class PriceSourceEntity extends DataClass
       unit: Value(unit),
       isDefault: Value(isDefault),
       isSelectable: Value(isSelectable),
+      kindLabel: Value(kindLabel),
+      labelLanguage: Value(labelLanguage),
+      fetchedAtMillis: Value(fetchedAtMillis),
     );
   }
 
@@ -251,6 +345,9 @@ class PriceSourceEntity extends DataClass
       unit: serializer.fromJson<String>(json['unit']),
       isDefault: serializer.fromJson<bool>(json['isDefault']),
       isSelectable: serializer.fromJson<bool>(json['isSelectable']),
+      kindLabel: serializer.fromJson<String>(json['kindLabel']),
+      labelLanguage: serializer.fromJson<String>(json['labelLanguage']),
+      fetchedAtMillis: serializer.fromJson<int>(json['fetchedAtMillis']),
     );
   }
   @override
@@ -263,6 +360,9 @@ class PriceSourceEntity extends DataClass
       'unit': serializer.toJson<String>(unit),
       'isDefault': serializer.toJson<bool>(isDefault),
       'isSelectable': serializer.toJson<bool>(isSelectable),
+      'kindLabel': serializer.toJson<String>(kindLabel),
+      'labelLanguage': serializer.toJson<String>(labelLanguage),
+      'fetchedAtMillis': serializer.toJson<int>(fetchedAtMillis),
     };
   }
 
@@ -273,6 +373,9 @@ class PriceSourceEntity extends DataClass
     String? unit,
     bool? isDefault,
     bool? isSelectable,
+    String? kindLabel,
+    String? labelLanguage,
+    int? fetchedAtMillis,
   }) => PriceSourceEntity(
     code: code ?? this.code,
     name: name ?? this.name,
@@ -280,6 +383,9 @@ class PriceSourceEntity extends DataClass
     unit: unit ?? this.unit,
     isDefault: isDefault ?? this.isDefault,
     isSelectable: isSelectable ?? this.isSelectable,
+    kindLabel: kindLabel ?? this.kindLabel,
+    labelLanguage: labelLanguage ?? this.labelLanguage,
+    fetchedAtMillis: fetchedAtMillis ?? this.fetchedAtMillis,
   );
   PriceSourceEntity copyWithCompanion(PriceSourcesCompanion data) {
     return PriceSourceEntity(
@@ -291,6 +397,13 @@ class PriceSourceEntity extends DataClass
       isSelectable: data.isSelectable.present
           ? data.isSelectable.value
           : this.isSelectable,
+      kindLabel: data.kindLabel.present ? data.kindLabel.value : this.kindLabel,
+      labelLanguage: data.labelLanguage.present
+          ? data.labelLanguage.value
+          : this.labelLanguage,
+      fetchedAtMillis: data.fetchedAtMillis.present
+          ? data.fetchedAtMillis.value
+          : this.fetchedAtMillis,
     );
   }
 
@@ -302,14 +415,26 @@ class PriceSourceEntity extends DataClass
           ..write('kind: $kind, ')
           ..write('unit: $unit, ')
           ..write('isDefault: $isDefault, ')
-          ..write('isSelectable: $isSelectable')
+          ..write('isSelectable: $isSelectable, ')
+          ..write('kindLabel: $kindLabel, ')
+          ..write('labelLanguage: $labelLanguage, ')
+          ..write('fetchedAtMillis: $fetchedAtMillis')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(code, name, kind, unit, isDefault, isSelectable);
+  int get hashCode => Object.hash(
+    code,
+    name,
+    kind,
+    unit,
+    isDefault,
+    isSelectable,
+    kindLabel,
+    labelLanguage,
+    fetchedAtMillis,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -319,7 +444,10 @@ class PriceSourceEntity extends DataClass
           other.kind == this.kind &&
           other.unit == this.unit &&
           other.isDefault == this.isDefault &&
-          other.isSelectable == this.isSelectable);
+          other.isSelectable == this.isSelectable &&
+          other.kindLabel == this.kindLabel &&
+          other.labelLanguage == this.labelLanguage &&
+          other.fetchedAtMillis == this.fetchedAtMillis);
 }
 
 class PriceSourcesCompanion extends UpdateCompanion<PriceSourceEntity> {
@@ -329,6 +457,9 @@ class PriceSourcesCompanion extends UpdateCompanion<PriceSourceEntity> {
   final Value<String> unit;
   final Value<bool> isDefault;
   final Value<bool> isSelectable;
+  final Value<String> kindLabel;
+  final Value<String> labelLanguage;
+  final Value<int> fetchedAtMillis;
   final Value<int> rowid;
   const PriceSourcesCompanion({
     this.code = const Value.absent(),
@@ -337,6 +468,9 @@ class PriceSourcesCompanion extends UpdateCompanion<PriceSourceEntity> {
     this.unit = const Value.absent(),
     this.isDefault = const Value.absent(),
     this.isSelectable = const Value.absent(),
+    this.kindLabel = const Value.absent(),
+    this.labelLanguage = const Value.absent(),
+    this.fetchedAtMillis = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   PriceSourcesCompanion.insert({
@@ -346,6 +480,9 @@ class PriceSourcesCompanion extends UpdateCompanion<PriceSourceEntity> {
     this.unit = const Value.absent(),
     this.isDefault = const Value.absent(),
     this.isSelectable = const Value.absent(),
+    this.kindLabel = const Value.absent(),
+    this.labelLanguage = const Value.absent(),
+    this.fetchedAtMillis = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : code = Value(code);
   static Insertable<PriceSourceEntity> custom({
@@ -355,6 +492,9 @@ class PriceSourcesCompanion extends UpdateCompanion<PriceSourceEntity> {
     Expression<String>? unit,
     Expression<bool>? isDefault,
     Expression<bool>? isSelectable,
+    Expression<String>? kindLabel,
+    Expression<String>? labelLanguage,
+    Expression<int>? fetchedAtMillis,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -364,6 +504,9 @@ class PriceSourcesCompanion extends UpdateCompanion<PriceSourceEntity> {
       if (unit != null) 'unit': unit,
       if (isDefault != null) 'is_default': isDefault,
       if (isSelectable != null) 'is_selectable': isSelectable,
+      if (kindLabel != null) 'kind_label': kindLabel,
+      if (labelLanguage != null) 'label_language': labelLanguage,
+      if (fetchedAtMillis != null) 'fetched_at_millis': fetchedAtMillis,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -375,6 +518,9 @@ class PriceSourcesCompanion extends UpdateCompanion<PriceSourceEntity> {
     Value<String>? unit,
     Value<bool>? isDefault,
     Value<bool>? isSelectable,
+    Value<String>? kindLabel,
+    Value<String>? labelLanguage,
+    Value<int>? fetchedAtMillis,
     Value<int>? rowid,
   }) {
     return PriceSourcesCompanion(
@@ -384,6 +530,9 @@ class PriceSourcesCompanion extends UpdateCompanion<PriceSourceEntity> {
       unit: unit ?? this.unit,
       isDefault: isDefault ?? this.isDefault,
       isSelectable: isSelectable ?? this.isSelectable,
+      kindLabel: kindLabel ?? this.kindLabel,
+      labelLanguage: labelLanguage ?? this.labelLanguage,
+      fetchedAtMillis: fetchedAtMillis ?? this.fetchedAtMillis,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -409,6 +558,15 @@ class PriceSourcesCompanion extends UpdateCompanion<PriceSourceEntity> {
     if (isSelectable.present) {
       map['is_selectable'] = Variable<bool>(isSelectable.value);
     }
+    if (kindLabel.present) {
+      map['kind_label'] = Variable<String>(kindLabel.value);
+    }
+    if (labelLanguage.present) {
+      map['label_language'] = Variable<String>(labelLanguage.value);
+    }
+    if (fetchedAtMillis.present) {
+      map['fetched_at_millis'] = Variable<int>(fetchedAtMillis.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -424,6 +582,9 @@ class PriceSourcesCompanion extends UpdateCompanion<PriceSourceEntity> {
           ..write('unit: $unit, ')
           ..write('isDefault: $isDefault, ')
           ..write('isSelectable: $isSelectable, ')
+          ..write('kindLabel: $kindLabel, ')
+          ..write('labelLanguage: $labelLanguage, ')
+          ..write('fetchedAtMillis: $fetchedAtMillis, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1921,6 +2082,9 @@ typedef $$PriceSourcesTableCreateCompanionBuilder =
       Value<String> unit,
       Value<bool> isDefault,
       Value<bool> isSelectable,
+      Value<String> kindLabel,
+      Value<String> labelLanguage,
+      Value<int> fetchedAtMillis,
       Value<int> rowid,
     });
 typedef $$PriceSourcesTableUpdateCompanionBuilder =
@@ -1931,6 +2095,9 @@ typedef $$PriceSourcesTableUpdateCompanionBuilder =
       Value<String> unit,
       Value<bool> isDefault,
       Value<bool> isSelectable,
+      Value<String> kindLabel,
+      Value<String> labelLanguage,
+      Value<int> fetchedAtMillis,
       Value<int> rowid,
     });
 
@@ -2019,6 +2186,21 @@ class $$PriceSourcesTableFilterComposer
 
   ColumnFilters<bool> get isSelectable => $composableBuilder(
     column: $table.isSelectable,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kindLabel => $composableBuilder(
+    column: $table.kindLabel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get labelLanguage => $composableBuilder(
+    column: $table.labelLanguage,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get fetchedAtMillis => $composableBuilder(
+    column: $table.fetchedAtMillis,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2111,6 +2293,21 @@ class $$PriceSourcesTableOrderingComposer
     column: $table.isSelectable,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get kindLabel => $composableBuilder(
+    column: $table.kindLabel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get labelLanguage => $composableBuilder(
+    column: $table.labelLanguage,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get fetchedAtMillis => $composableBuilder(
+    column: $table.fetchedAtMillis,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$PriceSourcesTableAnnotationComposer
@@ -2139,6 +2336,19 @@ class $$PriceSourcesTableAnnotationComposer
 
   GeneratedColumn<bool> get isSelectable => $composableBuilder(
     column: $table.isSelectable,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get kindLabel =>
+      $composableBuilder(column: $table.kindLabel, builder: (column) => column);
+
+  GeneratedColumn<String> get labelLanguage => $composableBuilder(
+    column: $table.labelLanguage,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get fetchedAtMillis => $composableBuilder(
+    column: $table.fetchedAtMillis,
     builder: (column) => column,
   );
 
@@ -2232,6 +2442,9 @@ class $$PriceSourcesTableTableManager
                 Value<String> unit = const Value.absent(),
                 Value<bool> isDefault = const Value.absent(),
                 Value<bool> isSelectable = const Value.absent(),
+                Value<String> kindLabel = const Value.absent(),
+                Value<String> labelLanguage = const Value.absent(),
+                Value<int> fetchedAtMillis = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PriceSourcesCompanion(
                 code: code,
@@ -2240,6 +2453,9 @@ class $$PriceSourcesTableTableManager
                 unit: unit,
                 isDefault: isDefault,
                 isSelectable: isSelectable,
+                kindLabel: kindLabel,
+                labelLanguage: labelLanguage,
+                fetchedAtMillis: fetchedAtMillis,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -2250,6 +2466,9 @@ class $$PriceSourcesTableTableManager
                 Value<String> unit = const Value.absent(),
                 Value<bool> isDefault = const Value.absent(),
                 Value<bool> isSelectable = const Value.absent(),
+                Value<String> kindLabel = const Value.absent(),
+                Value<String> labelLanguage = const Value.absent(),
+                Value<int> fetchedAtMillis = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PriceSourcesCompanion.insert(
                 code: code,
@@ -2258,6 +2477,9 @@ class $$PriceSourcesTableTableManager
                 unit: unit,
                 isDefault: isDefault,
                 isSelectable: isSelectable,
+                kindLabel: kindLabel,
+                labelLanguage: labelLanguage,
+                fetchedAtMillis: fetchedAtMillis,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

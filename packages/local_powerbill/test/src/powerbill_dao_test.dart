@@ -162,6 +162,9 @@ void main() {
             unit: 'EUR/kWh',
             isDefault: true,
             isSelectable: true,
+            kindLabel: '',
+            labelLanguage: '',
+            fetchedAtMillis: 0,
           ),
         ]);
 
@@ -203,6 +206,9 @@ void main() {
           unit: 'EUR/kWh',
           isDefault: true,
           isSelectable: true,
+          kindLabel: '',
+          labelLanguage: '',
+          fetchedAtMillis: 0,
         ),
         const PriceSourceEntity(
           code: 'tarifaluzhora_pvpc',
@@ -211,6 +217,9 @@ void main() {
           unit: 'EUR/kWh',
           isDefault: false,
           isSelectable: false,
+          kindLabel: '',
+          labelLanguage: '',
+          fetchedAtMillis: 0,
         ),
       ]);
     });
@@ -504,6 +513,9 @@ void main() {
           unit: 'EUR/kWh',
           isDefault: true,
           isSelectable: true,
+          kindLabel: '',
+          labelLanguage: '',
+          fetchedAtMillis: 0,
         ),
         const PriceSourceEntity(
           code: 'omie_spot',
@@ -512,6 +524,9 @@ void main() {
           unit: 'EUR/kWh',
           isDefault: false,
           isSelectable: true,
+          kindLabel: '',
+          labelLanguage: '',
+          fetchedAtMillis: 0,
         ),
       ]);
       await dao.upsertStats(

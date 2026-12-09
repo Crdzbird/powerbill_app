@@ -45,7 +45,7 @@ class PowerbillDatabase extends _$PowerbillDatabase {
   PowerbillDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -72,6 +72,11 @@ class PowerbillDatabase extends _$PowerbillDatabase {
       if (from < 5) {
         await customStatement('DROP TABLE IF EXISTS subscription_topics');
         await customStatement('DROP TABLE IF EXISTS subscriptions');
+      }
+      if (from < 6) {
+        await m.addColumn(priceSources, priceSources.kindLabel);
+        await m.addColumn(priceSources, priceSources.labelLanguage);
+        await m.addColumn(priceSources, priceSources.fetchedAtMillis);
       }
     },
     beforeOpen: (details) async {

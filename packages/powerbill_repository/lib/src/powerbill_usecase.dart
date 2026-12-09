@@ -29,6 +29,12 @@ class PowerbillUsecase extends PowerbillRepository {
   /// The series to read and fetch, or null for the server's default.
   String? get _code => _selection.code;
 
+  /// The series catalogue, cached for a day.
+  late final SourceCatalogue _catalogue = SourceCatalogue(
+    api: _powerbillApiClient,
+    dao: _powerbillDao,
+  );
+
   /// Concurrent lookups of the tariff day, keyed by series and instant.
   final InFlight<(String?, DateTime?), String> _tariffDays = InFlight();
 
@@ -217,10 +223,7 @@ class PowerbillUsecase extends PowerbillRepository {
   }
 
   @override
-  Future<(ApiError?, List<PriceSource>?)> sources() async {
-    final result = await _powerbillApiClient.fetchSources();
-    return (result.$1, result.$2?.data);
-  }
+  Future<(ApiError?, List<PriceSource>?)> sources() => _catalogue.read();
 
   @override
   Future<(ApiError?, bool?)> refresh() => _powerbillApiClient.refresh();

@@ -37,3 +37,14 @@ dev_dependencies:
   build_runner: ^2.5.4
   mocktail: ^1.0.4
   very_good_analysis: ^11.0.0
+
+# The iOS app uses the SQLite that ships with iOS rather than bundling its own
+# copy. iOS 16, the oldest the app supports, has SQLite 3.39, newer than
+# anything the database's queries need. Every other platform keeps the
+# package's bundled build.
+hooks:
+  user_defines:
+    sqlite3:
+      source:
+        ios: system
+        default: sqlite3

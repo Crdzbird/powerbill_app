@@ -4,8 +4,16 @@ import SwiftUI
 struct WatchPriceView: View {
     let day: WatchDay?
 
+    /// Redrawn every minute, so a screen left open moves on to the next slot
+    /// and drops the price once the day is over.
     var body: some View {
-        let now = Date()
+        TimelineView(.everyMinute) { context in
+            content(at: context.date)
+        }
+    }
+
+    @ViewBuilder
+    private func content(at now: Date) -> some View {
         let current = day?.slot(at: now)
 
         VStack(alignment: .leading, spacing: 6) {

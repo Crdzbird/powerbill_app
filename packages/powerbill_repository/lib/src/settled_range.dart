@@ -39,52 +39,62 @@ part of 'powerbill_repository.dart';
 /// day. The server was never asked. Older installs hid it, because by then
 /// they had banked the month for other reasons.
 ///
+/// A whole fetch within the last few minutes settles any span too; see
+/// `RecentFetches`.
+///
 /// Dates are `yyyy-MM-dd`, which sorts lexicographically, so these are string
 /// comparisons rather than parsed ones.
 bool isSettledRange({
   required String toLocalDate,
   required String currentTariffDay,
-  required List<PowerbillEntity> cached,
+  required bool hasCached,
 }) {
-  if (cached.isEmpty) return false;
+  if (!hasCached) return false;
   return toLocalDate.compareTo(currentTariffDay) < 0;
 }
 
 extension on PowerbillUsecase {
-  /// The cached rows for a span, when they are all there is to have.
+  /// Whether a span has to be asked for, decided without reading its rows.
   ///
-  /// Null means "ask the server". The tariff day is resolved only when the
-  /// dates are close enough for it to matter, because resolving it can itself
-  /// reach the network: a device whose cache holds March and nothing else has
-  /// no interval covering now, and `currentTariffDay` then asks the API which
-  /// day it is. Paying a request to find out that March is old would defeat
-  /// the point of the whole file.
-  Future<List<PowerbillEntity>?> _settledRows(String from, String to) async {
-    // Filtered by the selected series, as both of `fetchRange`'s other reads
-    // are. Unfiltered, a cache holding the wholesale day could settle a span
-    // the user is browsing in PVPC, and the rows handed back would be a mix of
-    // the two.
-    final cached = await _powerbillDao.getPowerbillsByDateRange(
+  /// Filtered by the series being read, so a cache holding the wholesale day
+  /// cannot settle a span the user is browsing in PVPC. The tariff day is
+  /// resolved only when the dates are close enough for it to matter, because
+  /// resolving it can itself reach the network. Two days of slack around the
+  /// device's own date covers any timezone offset.
+  Future<bool> _mustAsk(String from, String to, String? source) async {
+    if (_recentFetches.isFresh(source)) return false;
+    final cached = await _powerbillDao.hasPowerbillsBetween(
       from,
       to,
-      sourceCode: _code,
+      sourceCode: source,
     );
-    if (cached.isEmpty) return null;
+    if (!cached) return true;
 
-    // Two days of slack around the device's own date, which is enough for any
-    // timezone offset and for a tariff day that runs to a different boundary
-    // than the calendar one. Anything older than that is closed on any clock.
     final settledBefore = clock.now().toUtc().subtract(
       const Duration(days: 2),
     );
-    if (to.compareTo(settledBefore.asLocalDate) < 0) return cached;
+    if (to.compareTo(settledBefore.asLocalDate) < 0) return false;
 
-    return isSettledRange(
-          toLocalDate: to,
-          currentTariffDay: await currentTariffDay(),
-          cached: cached,
-        )
-        ? cached
-        : null;
+    return !isSettledRange(
+      toLocalDate: to,
+      currentTariffDay: await currentTariffDay(),
+      hasCached: cached,
+    );
+  }
+
+  /// Fetches everything the server holds for [source] and banks it.
+  ///
+  /// Without dates, deliberately: the server matches `start` and `end`
+  /// exactly rather than as a span. Returns the error, or null on success.
+  Future<ApiError?> _fetchWhole(String? source) async {
+    final (error, envelope) = await _powerbillApiClient.fetchPowerbills(
+      source: source,
+    );
+    if (error != null) return error;
+
+    final rows = _transformer.toEntityList(envelope?.data ?? const []);
+    if (rows.isNotEmpty) await _powerbillDao.insertPowerbills(rows);
+    _recentFetches.markFetched(source);
+    return null;
   }
 }

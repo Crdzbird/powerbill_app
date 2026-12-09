@@ -35,6 +35,9 @@ class PowerbillUsecase extends PowerbillRepository {
     dao: _powerbillDao,
   );
 
+  /// When each series was last fetched whole.
+  final RecentFetches _recentFetches = RecentFetches();
+
   /// Concurrent lookups of the tariff day, keyed by series and instant.
   final InFlight<(String?, DateTime?), String> _tariffDays = InFlight();
 
@@ -99,63 +102,38 @@ class PowerbillUsecase extends PowerbillRepository {
     return (null, entities);
   }
 
+  /// Nothing to ask when the span is closed, or when the series was fetched
+  /// whole a few minutes ago; see `isSettledRange` and `RecentFetches`.
+  ///
+  /// Otherwise asked for without bounds and answered from the database, which
+  /// keeps what the server has since dropped. A failed refresh is not a failed
+  /// read: whatever was banked still stands, and only an empty cache makes
+  /// the error the user's problem.
   @override
-  /// Nothing to ask when the span is already closed; see `isSettledRange`.
-  ///
-  /// Asked for without bounds and answered from the database. This used to
-  /// send `start` and `end` around the month; measured against the live API
-  /// those select an hourly instant rather than a span, so 2020 to 2030
-  /// returned zero rows and History rendered "no prices published" over a
-  /// server that had them. Unbounded, the same endpoint returns everything it
-  /// holds, and the cache keeps what the server has since dropped.
-  ///
-  /// A failed refresh is not a failed read: whatever was banked still stands,
-  /// and only an empty cache makes the error the user's problem.
   Future<(ApiError?, List<PowerbillEntity>?)> fetchRange({
     required String fromLocalDate,
     required String toLocalDate,
     String? source,
   }) async {
-    final from = fromLocalDate.asCalendarDate;
-    final to = toLocalDate.asCalendarDate;
-    if (from == null || to == null) {
+    final bounds = [fromLocalDate, toLocalDate].map((d) => d.asCalendarDate);
+    if (bounds.contains(null)) {
       return (
         const ApiError.malformed('Range bounds must be yyyy-MM-dd.'),
         null,
       );
     }
 
-    if (await _settledRows(fromLocalDate, toLocalDate) case final rows?) {
-      return (null, rows);
-    }
-
-    final result = await _powerbillApiClient.fetchPowerbills(
-      source: source ?? _code,
+    final code = source ?? _code;
+    final error = await _mustAsk(fromLocalDate, toLocalDate, code)
+        ? await _fetchWhole(code)
+        : null;
+    final cached = await _powerbillDao.getPowerbillsByDateRange(
+      fromLocalDate,
+      toLocalDate,
+      sourceCode: code,
     );
-
-    if (result.$1 case final error?) {
-      final cached = await _powerbillDao.getPowerbillsByDateRange(
-        fromLocalDate,
-        toLocalDate,
-        sourceCode: _code,
-      );
-      if (cached.isNotEmpty) return (null, cached);
-      return (error, null);
-    }
-
-    final entities = _transformer.toEntityList(
-      result.$2?.data ?? const <Powerbill>[],
-    );
-    if (entities.isNotEmpty) await _powerbillDao.insertPowerbills(entities);
-
-    return (
-      null,
-      await _powerbillDao.getPowerbillsByDateRange(
-        fromLocalDate,
-        toLocalDate,
-        sourceCode: _code,
-      ),
-    );
+    if (error != null && cached.isEmpty) return (error, null);
+    return (null, cached);
   }
 
   @override

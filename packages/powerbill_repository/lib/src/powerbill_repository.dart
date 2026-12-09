@@ -1,6 +1,7 @@
 import 'package:clock/clock.dart';
 import 'package:local_powerbill/local_powerbill.dart';
 import 'package:powerbill_repository/src/in_flight.dart';
+import 'package:powerbill_repository/src/recent_fetches.dart';
 import 'package:powerbill_repository/src/source_catalogue.dart';
 import 'package:powerbill_repository/src/transforms/powerbill/powerbill_transformer.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
@@ -46,13 +47,10 @@ sealed class PowerbillRepository {
 
   /// Fetches every interval between two tariff days, inclusive.
   ///
-  /// One request for a whole month, which also warms the cache so tapping into
-  /// any day afterwards is instant and works offline.
-  ///
-  /// The API's range parameters are absolute instants, and the client has no
-  /// way to know the publication zone's offset — so the request deliberately
-  /// over-fetches by a day at each end and the results are then filtered on
-  /// the `local_date` the API itself returned. No offset is ever guessed.
+  /// At most one request, which also warms the cache so tapping into any day
+  /// afterwards is instant and works offline. The request carries no dates
+  /// and the rows are picked by the `local_date` the API itself returned, so
+  /// no offset is ever guessed.
   Future<(ApiError? error, List<PowerbillEntity>? data)> fetchRange({
     required String fromLocalDate,
     required String toLocalDate,

@@ -85,16 +85,14 @@ android {
         }
     }
 
-    // Extract native libraries onto the filesystem at install time
-    // (extractNativeLibs=true). The drift/sqlite3 native asset ships a
-    // 16 KB-page-aligned libsqlite3.so, but loading it directly from the APK
-    // (the AGP default since API 23) requires the APK itself to be 16 KB
-    // zip-aligned, which fails to dlopen on some devices, crashing the app at
-    // database open before the splash clears.
-    // Extracting the .so sidesteps the APK-alignment requirement entirely.
+    // Native libraries stay inside the APK, stored uncompressed and 16 KB
+    // aligned, and load from there rather than being extracted at install,
+    // which kept a second, decompressed copy of every library on the device.
+    // Loading in place on a 16 KB page device needs both the zip entries and
+    // every library's LOAD segments 16 KB aligned; tool/size.sh checks both.
     packaging {
         jniLibs {
-            useLegacyPackaging = true
+            useLegacyPackaging = false
         }
     }
 

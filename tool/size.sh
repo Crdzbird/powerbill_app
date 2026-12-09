@@ -32,7 +32,26 @@ flutter build apk --release --flavor production -t lib/main_production.dart \
   "${DEFINES[@]}"
 (cd android && ./gradlew --console=plain -q :wear:assembleProductionRelease)
 
-python3 - build/app/outputs/flutter-apk/app-arm64-v8a-production-release.apk \
+# Native libraries load straight from the APK (useLegacyPackaging = false),
+# which on a 16 KB page device needs the zip entries and every library's LOAD
+# segments aligned to 16 KB. A library that is not fails here, not on a phone.
+PHONE_APK=build/app/outputs/flutter-apk/app-arm64-v8a-production-release.apk
+SDK="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
+ZIPALIGN="$(ls -d "$SDK"/build-tools/*/ | sort -V | tail -1)zipalign"
+READELF="$(ls -d "$SDK"/ndk/*/ | sort -V | tail -1)toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-readelf"
+"$ZIPALIGN" -c -P 16 4 "$PHONE_APK"
+LIBS="$(mktemp -d)"
+unzip -q -o "$PHONE_APK" 'lib/*' -d "$LIBS"
+for so in "$LIBS"/lib/*/*.so; do
+  if "$READELF" -lW "$so" | awk '/LOAD/ {print $NF}' | grep -qvE '^0x(4000|8000|10000)$'; then
+    echo "$(basename "$so") is not 16 KB aligned" >&2
+    exit 1
+  fi
+done
+rm -rf "$LIBS"
+echo "native libraries: 16 KB aligned in the zip and in every LOAD segment"
+
+python3 - "$PHONE_APK" \
   build/wear/outputs/apk/production/release/wear-production-release.apk <<'EOF'
 import collections, os, sys, zipfile
 

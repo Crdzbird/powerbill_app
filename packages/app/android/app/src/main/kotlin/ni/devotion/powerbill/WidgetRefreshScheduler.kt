@@ -24,8 +24,15 @@ import android.net.Uri
  * up, which Play grants only to alarms and timers — a price display is
  * neither, and asking would be refused. `setWindow` with a short window keeps
  * the drift to a minute or two in practice, and Doze may stretch it on an
- * idle device. The manifest keeps `updatePeriodMillis` as the backstop for
- * exactly that case.
+ * idle device, which is when nobody is looking at the widget anyway.
+ *
+ * ## Why no `updatePeriodMillis`
+ *
+ * The framework's period is a wake-up alarm, so as a backstop it woke the
+ * device every thirty minutes to redraw what this alarm had already drawn.
+ * The cases it covered are covered without it: the framework sends the
+ * provider an update after a reboot and after the app is updated, which is
+ * when an alarm is lost, and every update reschedules this one.
  */
 object WidgetRefreshScheduler {
 
@@ -34,22 +41,47 @@ object WidgetRefreshScheduler {
 
     /**
      * Schedules the next redraw for [endsAt], the moment the current slot
-     * stops applying.
-     *
-     * A null [endsAt] means nothing is showing — no data, or a day that has
-     * rolled over. It retries shortly rather than never, because the widget
-     * cannot fetch and has to wait for the app to publish a new day, and a
-     * widget that gave up would stay blank until something else happened to
-     * open the app.
+     * stops applying, and forgets any attempts made while the widget was
+     * empty: a day is showing, so the next empty spell starts afresh.
      */
-    fun scheduleNext(context: Context, endsAt: Long?) {
-        val alarms = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-        val now = System.currentTimeMillis()
-        val target = when {
-            endsAt == null -> now + RETRY_WHEN_EMPTY
-            endsAt <= now -> now + RETRY_WHEN_EMPTY
-            else -> endsAt
+    fun scheduleNext(context: Context, endsAt: Long) {
+        resetBackoff(context)
+        wakeAt(context, maxOf(endsAt, System.currentTimeMillis()))
+    }
+
+    /**
+     * Nothing covers now: no data, or the day and its tomorrow have both run
+     * out. Asks Dart for a day when [RefreshBackoff] allows an attempt, and
+     * wakes again for the next attempt or the next Madrid day. The widget
+     * cannot fetch for itself and must not give up for good, but it must not
+     * start an engine every few minutes while there is nothing to be had.
+     */
+    fun retry(context: Context) {
+        val preferences = preferences(context)
+        val stored = preferences.getString(BACKOFF_DAY, null)?.let { day ->
+            RefreshBackoff.State(
+                day,
+                preferences.getInt(BACKOFF_ATTEMPTS, 0),
+                preferences.getLong(BACKOFF_NEXT_AT, 0L),
+            )
         }
+        val plan = RefreshBackoff.plan(stored, System.currentTimeMillis())
+        preferences.edit()
+            .putString(BACKOFF_DAY, plan.state.day)
+            .putInt(BACKOFF_ATTEMPTS, plan.state.attempts)
+            .putLong(BACKOFF_NEXT_AT, plan.state.nextAt)
+            .apply()
+        if (plan.fetch) requestFetch(context)
+        wakeAt(context, plan.wakeAt)
+    }
+
+    /** Clears the attempt count, so an empty widget may ask again at once. */
+    fun resetBackoff(context: Context) {
+        preferences(context).edit().clear().apply()
+    }
+
+    private fun wakeAt(context: Context, target: Long) {
+        val alarms = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         alarms.setWindow(
             AlarmManager.RTC,
             target,
@@ -57,6 +89,9 @@ object WidgetRefreshScheduler {
             pendingIntent(context),
         )
     }
+
+    private fun preferences(context: Context) =
+        context.getSharedPreferences(BACKOFF_PREFERENCES, Context.MODE_PRIVATE)
 
     /**
      * Asks Dart to fetch the day, in a background isolate, with no app
@@ -69,11 +104,12 @@ object WidgetRefreshScheduler {
      * entrypoint — so the existing API client, database and publisher are
      * reused rather than reimplemented in Kotlin.
      *
-     * Only sent when the published day has actually run out. Waking an
-     * isolate on every redraw would be a battery complaint, and the widget
-     * already has everything it needs for the other twenty-three hours.
+     * Only sent when the published day and its tomorrow have actually run
+     * out, and then as often as [retry] allows. Waking an isolate on every
+     * redraw would be a battery complaint, and the widget already has
+     * everything it needs for the other twenty-three hours.
      */
-    fun requestFetch(context: Context) {
+    private fun requestFetch(context: Context) {
         // The package is read at runtime, not hardcoded: the development and
         // staging flavours carry `.dev` and `.stg` suffixes, and a fixed
         // component name would quietly resolve to nothing on both.
@@ -88,10 +124,11 @@ object WidgetRefreshScheduler {
         }
     }
 
-    /** Stops the scheduled redraw. */
+    /** Stops the scheduled redraw and forgets the attempt count. */
     fun cancel(context: Context) {
         val alarms = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         alarms.cancel(pendingIntent(context))
+        resetBackoff(context)
     }
 
     private fun pendingIntent(context: Context): PendingIntent {
@@ -110,7 +147,10 @@ object WidgetRefreshScheduler {
         )
     }
 
-    private const val RETRY_WHEN_EMPTY = 15 * 60_000L
+    private const val BACKOFF_PREFERENCES = "powerbill_widget_refresh"
+    private const val BACKOFF_DAY = "day"
+    private const val BACKOFF_ATTEMPTS = "attempts"
+    private const val BACKOFF_NEXT_AT = "next_at"
 
     /** Must match `widgetRefreshHost` on the Dart side. */
     private const val REFRESH_HOST = "refresh-tariff-day"

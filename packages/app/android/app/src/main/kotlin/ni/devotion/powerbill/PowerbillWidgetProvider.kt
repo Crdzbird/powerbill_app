@@ -49,11 +49,7 @@ class PowerbillWidgetProvider : HomeWidgetProvider() {
         if (current != null) {
             WidgetRefreshScheduler.scheduleNext(context, current.endsAt)
         } else {
-            // Nothing covers now: the day rolled over, or none was ever
-            // published. Ask Dart for a new one, and keep the retry alarm in
-            // case it cannot be had yet.
-            WidgetRefreshScheduler.requestFetch(context)
-            WidgetRefreshScheduler.scheduleNext(context, null)
+            WidgetRefreshScheduler.retry(context)
         }
     }
 

@@ -29,7 +29,7 @@ struct IsCheapNowIntent: AppIntent {
         & ProvidesDialog
     {
         guard
-            let day = PowerbillContainer.showing(),
+            let day = PowerbillContainer.today(),
             let slot = day.slot(at: Date())
         else {
             // No, rather than an error. This runs on a timer, and an

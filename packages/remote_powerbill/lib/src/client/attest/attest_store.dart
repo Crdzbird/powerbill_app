@@ -12,8 +12,13 @@ class AttestStore {
   AttestStore({DateTime Function()? clock}) : _clock = clock ?? DateTime.now;
 
   final DateTime Function() _clock;
+  final List<void Function()> _clearListeners = [];
   AttestToken? _token;
   DateTime? _expiresAt;
+
+  /// Calls [listener] after every [clear], e.g. to attest again.
+  void addClearListener(void Function() listener) =>
+      _clearListeners.add(listener);
 
   /// Keeps [token] and works out when it stops being usable.
   void save(AttestToken token) {
@@ -41,9 +46,13 @@ class AttestStore {
   /// The tier of the held token, for routes that demand a minimum.
   String? get tier => token == null ? null : _token?.tier;
 
-  /// Drops whatever is held, e.g. after the server rejects it.
+  /// Drops whatever is held, e.g. after the server rejects it, and tells
+  /// every listener.
   void clear() {
     _token = null;
     _expiresAt = null;
+    for (final listener in List.of(_clearListeners)) {
+      listener();
+    }
   }
 }

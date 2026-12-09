@@ -1,6 +1,7 @@
 /// remote_powerbill library.
 library;
 
+export 'src/client/attest/attest_recovery.dart';
 export 'src/client/attest/attest_service.dart';
 export 'src/client/attest/attest_store.dart';
 export 'src/client/attest/device_attestor.dart';

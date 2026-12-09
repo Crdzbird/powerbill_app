@@ -24,17 +24,18 @@ enum PowerbillContainer {
         TariffDay.load(appGroupId: appGroupId, key: payloadKey)
     }
 
-    /// The day the widget should draw: tomorrow when it was asked for and
-    /// there is one, today otherwise.
+    /// Tomorrow, when it was asked for and none of it has started yet.
     ///
-    /// Falls back on its own. A request for tomorrow survives in the container
-    /// past midnight, when yesterday's tomorrow has become today and the
-    /// payload no longer carries a second day; without this the widget would
-    /// go blank until somebody pressed the button again.
-    static func showing() -> TariffDay? {
-        guard let stored = today() else { return nil }
-        guard wantsTomorrow, let tomorrow = stored.showingTomorrow() else {
-            return stored
+    /// A request for tomorrow outlives the day it was made on: past midnight
+    /// yesterday's tomorrow has become today, and drawing it as tomorrow would
+    /// offer the wrong button and hold the timeline for a whole day. A
+    /// request with no upcoming day behind it is cleared here, so the widget
+    /// falls back to today on its own.
+    static func tomorrowToShow(at now: Date) -> TariffDay? {
+        guard wantsTomorrow else { return nil }
+        guard let tomorrow = today()?.upcomingTomorrow(at: now) else {
+            setWantsTomorrow(false)
+            return nil
         }
         return tomorrow
     }
@@ -91,8 +92,26 @@ struct TariffDay: Codable {
         case tomorrowDay = "tomorrow_day"
     }
 
-    /// Whether there is a second day to offer.
-    var hasTomorrow: Bool { !(tomorrow ?? []).isEmpty }
+    /// Tomorrow as a day of its own while none of it has started, or nil.
+    func upcomingTomorrow(at now: Date) -> TariffDay? {
+        guard
+            let next = showingTomorrow(),
+            let startsAt = next.startsAt,
+            startsAt > now
+        else { return nil }
+        return next
+    }
+
+    /// Tomorrow as today, once it covers `now`, or nil.
+    ///
+    /// For the hours after midnight when nothing has republished: the day
+    /// stored as tomorrow is the one that applies now.
+    func rolledOver(at now: Date) -> TariffDay? {
+        guard let next = showingTomorrow(), next.slot(at: now) != nil else {
+            return nil
+        }
+        return next
+    }
 
     /// This day again, with tomorrow's slots in front, or nil when there is no
     /// tomorrow to show.
@@ -162,6 +181,9 @@ struct TariffDay: Codable {
             .filter { $0.endsAt > date }
             .min { (Double($0.a) ?? .infinity) < (Double($1.a) ?? .infinity) }
     }
+
+    /// When this day starts applying: the moment the first slot starts.
+    var startsAt: Date? { slots.map(\.startsAt).min() }
 
     /// When this day stops applying — the moment the last slot ends.
     var endsAt: Date? { slots.last?.endsAt }

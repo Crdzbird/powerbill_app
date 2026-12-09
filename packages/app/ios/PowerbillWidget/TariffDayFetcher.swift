@@ -116,6 +116,8 @@ enum TariffDayFetcher {
         }
         slots.sort { $0.s < $1.s }
 
+        let keepsTomorrow = startsAfter(previous.tomorrow, end: slots.last?.e)
+
         return TariffDay(
             day: rows.first?.local_date ?? previous.day,
             unit: previous.unit,
@@ -126,10 +128,19 @@ enum TariffDayFetcher {
             cheapest: previous.cheapest,
             api: previous.api,
             dec: previous.dec,
-            // A fetched day replaces today only. Whatever tomorrow the app
-            // last published is left alone rather than guessed at.
-            tomorrow: previous.tomorrow,
-            tomorrowDay: previous.tomorrowDay
+            tomorrow: keepsTomorrow ? previous.tomorrow : nil,
+            tomorrowDay: keepsTomorrow ? previous.tomorrowDay : nil
         )
+    }
+
+    /// Whether `tomorrow` starts at or after `end`.
+    ///
+    /// A fetched day replaces today only, and the tomorrow the app last
+    /// published is carried over rather than guessed at, but only while it is
+    /// still the day after. Once midnight has passed it is the fetched day
+    /// itself, and keeping it would offer to flip to a day already showing.
+    private static func startsAfter(_ tomorrow: [TariffDay.Slot]?, end: Int?) -> Bool {
+        guard let start = tomorrow?.map(\.s).min(), let end else { return false }
+        return start >= end
     }
 }

@@ -32,7 +32,7 @@ struct ToggleDayIntent: AppIntent {
         let stored = PowerbillContainer.today()
         let wanted = !PowerbillContainer.wantsTomorrow
         PowerbillContainer.setWantsTomorrow(
-            wanted && (stored?.hasTomorrow ?? false)
+            wanted && stored?.upcomingTomorrow(at: Date()) != nil
         )
 
         WidgetCenter.shared.reloadTimelines(ofKind: "PowerbillWidget")

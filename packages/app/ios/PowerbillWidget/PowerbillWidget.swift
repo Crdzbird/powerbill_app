@@ -66,6 +66,16 @@ struct PriceProvider: TimelineProvider {
     func getTimeline(in context: Context, completion: @escaping (Timeline<PriceEntry>) -> Void) {
         Task {
             let now = Date()
+            if let tomorrow = PowerbillContainer.tomorrowToShow(at: now) {
+                completion(
+                    Timeline(
+                        entries: [tomorrowEntry(at: now, in: tomorrow)],
+                        policy: .after(tomorrow.startsAt ?? now.addingTimeInterval(3600))
+                    )
+                )
+                return
+            }
+
             let day = await currentDay(at: now)
 
             completion(
@@ -102,19 +112,16 @@ struct PriceProvider: TimelineProvider {
     /// only place iOS reliably gives an extension time to work. Android can
     /// wake Dart in a background isolate and reuse the real client; iOS
     /// cannot, so it does the one GET it needs and nothing more.
+    ///
+    /// Past midnight with nothing republished, yesterday's tomorrow already
+    /// covers now. It is used as it is, which needs no network and keeps the
+    /// prices on screen when the phone is offline.
     private func currentDay(at now: Date) async -> TariffDay? {
-        // Tomorrow when it was asked for, and only while there is one. It is
-        // never fetched or refreshed: a day that has not started cannot run
-        // out, and the app publishes it again whenever it changes.
-        if PowerbillContainer.wantsTomorrow,
-           let tomorrow = PowerbillContainer.today()?.showingTomorrow() {
-            return tomorrow
-        }
-
         let stored = PowerbillContainer.today()
 
         // Still covering now: nothing to do, and no budget to spend.
         if let stored, stored.slot(at: now) != nil { return stored }
+        if let rolled = stored?.rolledOver(at: now) { return rolled }
 
         // Nothing stored at all means the app has never published, so there is
         // no backend address, no unit and no translated words to render with.
@@ -130,40 +137,63 @@ struct PriceProvider: TimelineProvider {
         return fetched
     }
 
+    /// One entry per remaining slot of today.
     private func entries(from now: Date, in day: TariffDay?) -> [PriceEntry] {
         guard let day else { return [.empty(at: now, saying: "")] }
 
-        let showing = PowerbillContainer.wantsTomorrow
-        let hasTomorrow = PowerbillContainer.today()?.hasTomorrow ?? false
-
-        // Tomorrow is drawn whole. Every hour of it is still ahead, and
-        // dropping the ones before this moment would leave it half a day.
-        let upcoming = showing
-            ? Array(day.slots.indices)
-            : day.slots.indices.filter { day.slots[$0].endsAt > now }
+        let hasTomorrow = day.upcomingTomorrow(at: now) != nil
+        let upcoming = day.slots.indices.filter { day.slots[$0].endsAt > now }
         guard !upcoming.isEmpty else {
             return [.empty(at: now, saying: day.empty)]
         }
 
         return upcoming.map { index in
-            let slot = day.slots[index]
-            return PriceEntry(
-                // The first entry renders now; the rest at their own start.
-                date: max(slot.startsAt, now),
-                label: slot.l,
-                amount: day.amount(of: slot),
-                unit: day.unit,
-                band: slot.b,
-                bandLabel: day.labels[slot.b] ?? "",
-                slots: day.slots,
-                currentIndex: index,
-                emptyLabel: day.empty,
-                isEmpty: false,
-                hasTomorrow: hasTomorrow,
-                showingTomorrow: showing,
-                dayLabel: day.day
+            // The first entry renders now; the rest at their own start.
+            entry(
+                at: max(day.slots[index].startsAt, now), slot: index, of: day,
+                hasTomorrow: hasTomorrow, showingTomorrow: false
             )
         }
+    }
+
+    /// Tomorrow, drawn whole in one entry that holds until it starts.
+    ///
+    /// Every hour of it is still ahead, and dropping the ones before this
+    /// moment would leave it half a day. The timeline ends when tomorrow
+    /// begins, which is when the request for it stops making sense.
+    private func tomorrowEntry(at now: Date, in tomorrow: TariffDay) -> PriceEntry {
+        guard let first = tomorrow.slots.indices.first else {
+            return .empty(at: now, saying: tomorrow.empty)
+        }
+        return entry(
+            at: now, slot: first, of: tomorrow,
+            hasTomorrow: true, showingTomorrow: true
+        )
+    }
+
+    private func entry(
+        at date: Date,
+        slot index: Int,
+        of day: TariffDay,
+        hasTomorrow: Bool,
+        showingTomorrow: Bool
+    ) -> PriceEntry {
+        let slot = day.slots[index]
+        return PriceEntry(
+            date: date,
+            label: slot.l,
+            amount: day.amount(of: slot),
+            unit: day.unit,
+            band: slot.b,
+            bandLabel: day.labels[slot.b] ?? "",
+            slots: day.slots,
+            currentIndex: index,
+            emptyLabel: day.empty,
+            isEmpty: false,
+            hasTomorrow: hasTomorrow,
+            showingTomorrow: showingTomorrow,
+            dayLabel: day.day
+        )
     }
 }
 

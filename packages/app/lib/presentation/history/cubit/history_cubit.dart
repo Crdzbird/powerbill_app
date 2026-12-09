@@ -1,4 +1,5 @@
 import 'package:app/presentation/app/closed_guard.dart';
+import 'package:app/presentation/history/cubit/month_summaries.dart';
 import 'package:bloc/bloc.dart';
 import 'package:decimal/decimal.dart';
 import 'package:equatable/equatable.dart';
@@ -10,11 +11,14 @@ part 'history_state.dart';
 /// Browsable price history, a month at a time.
 final class HistoryCubit extends Cubit<HistoryState>
     with ClosedGuard<HistoryState> {
-  HistoryCubit(PowerbillRepository powerbillRepository)
-    : _powerbillRepository = powerbillRepository,
-      super(const HistoryLoading());
+  HistoryCubit(
+    PowerbillRepository powerbillRepository, {
+    this._summaries = const MonthSummaries(),
+  }) : _powerbillRepository = powerbillRepository,
+       super(const HistoryLoading());
 
   final PowerbillRepository _powerbillRepository;
+  final MonthSummaries _summaries;
 
   /// Loads the month containing the current tariff day.
   @awaitNotRequired
@@ -50,12 +54,13 @@ final class HistoryCubit extends Cubit<HistoryState>
       return;
     }
 
+    final summaries = await _summaries.of(result.$2 ?? const []);
     emit(
       HistoryLoaded(
         year: year,
         month: month,
         today: tariffDay,
-        summaries: (result.$2 ?? const <PowerbillEntity>[]).dailySummaries(),
+        summaries: summaries,
       ),
     );
   }

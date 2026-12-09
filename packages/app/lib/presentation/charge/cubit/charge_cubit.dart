@@ -1,4 +1,5 @@
 import 'package:app/models/extensions/future_intervals_extension.dart';
+import 'package:app/presentation/app/closed_guard.dart';
 import 'package:bloc/bloc.dart';
 import 'package:decimal/decimal.dart';
 import 'package:equatable/equatable.dart';
@@ -13,7 +14,8 @@ part 'charge_state.dart';
 /// clock picker. Every one of them carries a wall clock the publisher already
 /// rendered in its own zone, so picking one means no timezone arithmetic
 /// anywhere and no way to ask for a moment the day does not contain.
-final class ChargeCubit extends Cubit<ChargeState> {
+final class ChargeCubit extends Cubit<ChargeState>
+    with ClosedGuard<ChargeState> {
   ChargeCubit(this._repository) : super(const ChargeLoading());
 
   /// What a common home charger draws, and roughly a small car's battery.

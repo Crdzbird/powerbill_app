@@ -1,4 +1,5 @@
 import 'package:app/background/live_activity.dart';
+import 'package:app/presentation/app/closed_guard.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
@@ -28,7 +29,8 @@ final class CountdownStatus extends Equatable {
 /// Held here rather than in the button, because the button is inside a card
 /// that is rebuilt every time the appliance changes, and a countdown already
 /// running is not something a rebuild should forget about.
-final class CountdownCubit extends Cubit<CountdownStatus> {
+final class CountdownCubit extends Cubit<CountdownStatus>
+    with ClosedGuard<CountdownStatus> {
   CountdownCubit(this._activity) : super(const CountdownStatus());
 
   final LiveActivity _activity;

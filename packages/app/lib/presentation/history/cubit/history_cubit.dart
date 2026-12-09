@@ -1,3 +1,4 @@
+import 'package:app/presentation/app/closed_guard.dart';
 import 'package:bloc/bloc.dart';
 import 'package:decimal/decimal.dart';
 import 'package:equatable/equatable.dart';
@@ -7,7 +8,8 @@ import 'package:powerbill_repository/powerbill_repository.dart';
 part 'history_state.dart';
 
 /// Browsable price history, a month at a time.
-final class HistoryCubit extends Cubit<HistoryState> {
+final class HistoryCubit extends Cubit<HistoryState>
+    with ClosedGuard<HistoryState> {
   HistoryCubit(PowerbillRepository powerbillRepository)
     : _powerbillRepository = powerbillRepository,
       super(const HistoryLoading());

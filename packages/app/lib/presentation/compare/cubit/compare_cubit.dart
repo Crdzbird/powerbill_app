@@ -1,3 +1,4 @@
+import 'package:app/presentation/app/closed_guard.dart';
 import 'package:bloc/bloc.dart';
 import 'package:decimal/decimal.dart';
 import 'package:equatable/equatable.dart';
@@ -8,7 +9,8 @@ part 'compare_state.dart';
 part 'source_comparison.dart';
 
 /// Puts every price series side by side for one day.
-final class CompareCubit extends Cubit<CompareState> {
+final class CompareCubit extends Cubit<CompareState>
+    with ClosedGuard<CompareState> {
   CompareCubit(PowerbillRepository powerbillRepository)
     : _powerbillRepository = powerbillRepository,
       super(const CompareLoading());

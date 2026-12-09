@@ -1,3 +1,4 @@
+import 'package:app/presentation/app/closed_guard.dart';
 import 'package:app/presentation/compare/models/contract_store.dart';
 import 'package:app/presentation/compare/models/energy_contract.dart';
 import 'package:app/presentation/compare/models/tariff_verdict.dart';
@@ -22,7 +23,8 @@ final class TariffVerdictState extends Equatable {
 }
 
 /// Whether somebody is on the right tariff, worked out from days already here.
-final class TariffVerdictCubit extends Cubit<TariffVerdictState> {
+final class TariffVerdictCubit extends Cubit<TariffVerdictState>
+    with ClosedGuard<TariffVerdictState> {
   TariffVerdictCubit(this._repository, this._preferences)
     : super(TariffVerdictState(contract: _preferences.energyContract));
 

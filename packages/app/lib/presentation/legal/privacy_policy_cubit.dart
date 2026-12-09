@@ -1,3 +1,4 @@
+import 'package:app/presentation/app/closed_guard.dart';
 import 'package:bloc/bloc.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
@@ -40,7 +41,8 @@ typedef PrivacyPolicyFetch =
     });
 
 /// Loads the privacy policy for a locale.
-final class PrivacyPolicyCubit extends Cubit<PrivacyPolicyState> {
+final class PrivacyPolicyCubit extends Cubit<PrivacyPolicyState>
+    with ClosedGuard<PrivacyPolicyState> {
   /// Creates the cubit over [_fetch].
   PrivacyPolicyCubit(this._fetch) : super(const PrivacyPolicyLoading());
 

@@ -37,7 +37,7 @@ enum TariffDayFetcher {
         else { return nil }
 
         components.queryItems = [
-            URLQueryItem(name: "date", value: currentDate()),
+            URLQueryItem(name: "date", value: TariffCalendar.dayString()),
         ]
         guard let url = components.url else { return nil }
 
@@ -56,18 +56,6 @@ enum TariffDayFetcher {
         else { return nil }
 
         return assemble(envelope.data, like: day)
-    }
-
-    /// Today in the device's zone, `yyyy-MM-dd`.
-    ///
-    /// A hint, not the answer. The backend decides which tariff day this is
-    /// and stamps every row with its own `local_date`; that is what gets
-    /// stored, so a device an hour off the publication zone still shows the
-    /// publisher's day.
-    private static func currentDate() -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd"
-        return formatter.string(from: Date())
     }
 
     /// Turns API rows into a day, banded the same way Dart bands them.

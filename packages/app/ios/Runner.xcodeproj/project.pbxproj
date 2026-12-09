@@ -12,6 +12,8 @@
 		055BABCA33BAA3857ECF9D2B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5F582381F1B6BFB389BE9CF9 /* Assets.xcassets */; };
 		0595EB5DB05D94A3E6512747 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 47451871944C54E0E4F041E5 /* Foundation.framework */; };
 		05BE45F4B5C05CFA0DB9ACB8 /* RequestSigner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51676338CB352134CA125FB2 /* RequestSigner.swift */; };
+		51F98DD197723AD9E9DE317B /* TariffCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BBF859C9A057FCEA7879C69 /* TariffCalendar.swift */; };
+		05C2155F626D69C0DA212542 /* TariffCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BBF859C9A057FCEA7879C69 /* TariffCalendar.swift */; };
 		0C13916632FDDEBD8B8FD1FF /* TariffDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D307F238D1CFFD5DAA11DF3 /* TariffDay.swift */; };
 		0C6C0B1D8796CCF4A51FA701 /* PriceBand.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7F5DEF65952513983FA3F33 /* PriceBand.swift */; };
 		0D95D94D4B69EEB3C28FC2AC /* WatchDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCCCA1168E392C5FC25079AB /* WatchDatabase.swift */; };
@@ -228,6 +230,7 @@
 		4AC580A6C25B4E55C753C861 /* PriceInterval.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceInterval.swift; sourceTree = "<group>"; };
 		503DDE66907B627F477B23CE /* WatchBands.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchBands.swift; sourceTree = "<group>"; };
 		51676338CB352134CA125FB2 /* RequestSigner.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RequestSigner.swift; sourceTree = "<group>"; };
+		6BBF859C9A057FCEA7879C69 /* TariffCalendar.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TariffCalendar.swift; sourceTree = "<group>"; };
 		53FD113800B1F6120034808F /* ToggleDayIntent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ToggleDayIntent.swift; sourceTree = "<group>"; };
 		558680A1D1ED4082412ABD21 /* ClipDayList.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClipDayList.swift; sourceTree = "<group>"; };
 		57DEAE723626CBF364F0E061 /* PowerbillWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillWidget.swift; sourceTree = "<group>"; };
@@ -474,6 +477,7 @@
 			isa = PBXGroup;
 			children = (
 				51676338CB352134CA125FB2 /* RequestSigner.swift */,
+				6BBF859C9A057FCEA7879C69 /* TariffCalendar.swift */,
 			);
 			name = PowerbillShared;
 			path = PowerbillShared;
@@ -1168,6 +1172,7 @@
 				C6576DAE2955FA67F7B2CBBD /* CheapestWindowActivity.swift in Sources */,
 				9BC98571FF9D1E35AF3C4901 /* CheapestWindowAttributes.swift in Sources */,
 				05BE45F4B5C05CFA0DB9ACB8 /* RequestSigner.swift in Sources */,
+				51F98DD197723AD9E9DE317B /* TariffCalendar.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1205,6 +1210,7 @@
 				12156B287900B7A2835F333C /* ClipFetcher.swift in Sources */,
 				C7972699257C36C9C557464F /* DayBanding.swift in Sources */,
 				F02A1A62D834A9106517900E /* RequestSigner.swift in Sources */,
+				05C2155F626D69C0DA212542 /* TariffCalendar.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

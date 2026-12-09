@@ -39,7 +39,7 @@ enum ClipFetcher {
             var components = URLComponents(string: base + "/api/powerbills")
         else { throw Failure.notConfigured }
 
-        components.queryItems = [URLQueryItem(name: "date", value: madridDate())]
+        components.queryItems = [URLQueryItem(name: "date", value: TariffCalendar.dayString())]
         guard let url = components.url else { throw Failure.notConfigured }
 
         var request = URLRequest(url: url)
@@ -54,16 +54,6 @@ enum ClipFetcher {
             let day = assemble(envelope.data)
         else { throw Failure.unavailable }
         return day
-    }
-
-    /// Today where the tariff is published. The backend still decides which
-    /// tariff day this is; the date is only the question it is asked.
-    private static func madridDate() -> String {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.timeZone = TimeZone(identifier: "Europe/Madrid")
-        formatter.dateFormat = "yyyy-MM-dd"
-        return formatter.string(from: Date())
     }
 
     private static func assemble(_ rows: [Row]) -> ClipDay? {

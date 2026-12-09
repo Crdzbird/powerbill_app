@@ -160,9 +160,17 @@ For every guarded route:
    signatures can be altered into a second valid form, so the replay key is
    `r` with `s` normalised to the low half of the curve order.
 
-Failures answer 401 with `device_signature_required`, `device_key_unknown`,
-`device_key_expired` or `device_signature_invalid`, and the report-mode log
-names the same cause.
+Failures answer 401 with one of four codes, and the report-mode log names the
+same cause:
+
+- `device_signature_required`: a header is missing.
+- `device_key_unknown`: no such key, or it was revoked.
+- `device_key_expired`: the registration ended.
+- `device_signature_invalid`: a malformed or out-of-skew timestamp, a bad
+  encoding, a signature that does not verify, or a replay.
+
+A database failure while loading a key answers 503 under `enforce` and is not
+cached.
 
 The guard runs in the modes the server already uses: `off`, `report` (log
 and let through) and `enforce`. It is configured by `DEVICE_SIGNATURE_MODE`.
@@ -185,8 +193,14 @@ CREATE TABLE electricity_tariff_db.DEVICE_KEY (
 );
 ```
 
-`ATTEST_SUBJECT` is the App Attest key id or the Play Integrity subject, so
-every key one attested install has registered can be revoked together.
+`KEY_ID` is stored as `environment:keyid`, as the App Attest table already
+does, so a key registered against staging is not trusted by production when
+both share a database. The wire format carries the bare key id.
+
+`ATTEST_SUBJECT` is the App Attest key id on iOS and the device key id itself
+on Android, where Play Integrity offers nothing per install. Revoking a
+subject revokes one install's keys, and a revoked key cannot be registered
+again.
 
 ## What each threat runs into
 

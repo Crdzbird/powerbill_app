@@ -84,6 +84,13 @@ struct TariffDay: Codable {
     let tomorrow: [Slot]?
     let tomorrowDay: String?
 
+    /// The keys the Dart codec writes. Every one is spelled as it is on the
+    /// Dart side, which is why `tomorrowDay` is the only one renamed.
+    private enum CodingKeys: String, CodingKey {
+        case day, unit, slots, at, labels, empty, cheapest, api, dec, tomorrow
+        case tomorrowDay = "tomorrow_day"
+    }
+
     /// Whether there is a second day to offer.
     var hasTomorrow: Bool { !(tomorrow ?? []).isEmpty }
 

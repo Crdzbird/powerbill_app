@@ -44,6 +44,8 @@ class DashboardScreen extends StatelessWidget {
       // the view rather than in it, so a rebuild of the dashboard is not a
       // reason to go back to the OS.
       child: BlocListener<PriceSeriesCubit, PriceSeriesState>(
+        listenWhen: (previous, current) =>
+            previous.selected != current.selected,
         // Choosing the other series has to fetch it, and `refresh` is what
         // makes it happen: the plain call is a no-op while the same tariff day
         // is on screen, and the day has not changed. Only the prices have.

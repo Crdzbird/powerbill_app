@@ -14,10 +14,16 @@ import io.flutter.plugin.common.MethodChannel
  * delivers it when the watch comes back in range.
  *
  * The watch app reads the same path and key in its `DayPath`.
+ *
+ * Marked urgent only when the day changes, see [WatchUrgency]. The day last
+ * accepted is kept in the app's own preferences, so the rule holds across
+ * process restarts and background isolates.
  */
 object WatchBridge {
     private const val PATH = "/powerbill/day"
     private const val PAYLOAD = "payload"
+    private const val PREFERENCES = "powerbill_watch_bridge"
+    private const val LAST_DAY = "last_sent_day"
 
     /** The channel the Dart `WatchLink` speaks on. */
     fun channelName(): String = "ni.devotion.powerbill/watch"
@@ -31,12 +37,18 @@ object WatchBridge {
     fun handle(context: Context, method: String, payload: String?, result: MethodChannel.Result) {
         if (method != "publish") return result.notImplemented()
         if (payload.isNullOrEmpty()) return result.success(false)
+        val preferences = context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
+        val day = WatchUrgency.dayOf(payload)
+        val urgent = WatchUrgency.isUrgent(day, preferences.getString(LAST_DAY, null))
         val request = PutDataMapRequest.create(PATH)
             .apply { dataMap.putString(PAYLOAD, payload) }
             .asPutDataRequest()
-            .setUrgent()
+            .apply { if (urgent) setUrgent() }
         Wearable.getDataClient(context).putDataItem(request)
-            .addOnSuccessListener { result.success(true) }
+            .addOnSuccessListener {
+                preferences.edit().putString(LAST_DAY, day).apply()
+                result.success(true)
+            }
             .addOnFailureListener { result.success(false) }
     }
 }

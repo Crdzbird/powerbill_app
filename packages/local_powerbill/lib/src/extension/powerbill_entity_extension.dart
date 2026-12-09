@@ -1,14 +1,14 @@
 import 'package:decimal/decimal.dart';
 import 'package:local_powerbill/src/database/powerbill_database.dart';
+import 'package:local_powerbill/src/extension/parsed_price.dart';
 
 /// Behaviour for the generated [PowerbillEntity] row class.
 ///
-/// Drift generates the data class from the table definition, so the domain
-/// logic that used to live on a hand-written entity lives here instead. It is
-/// all derived — nothing here reads the device's timezone.
+/// Drift generates the data class, so the domain logic lives here instead.
+/// It is all derived: nothing here reads the device's timezone.
 extension PowerbillEntityX on PowerbillEntity {
-  /// The price as an exact decimal, parsed on demand from the API's string.
-  Decimal get value => Decimal.tryParse(amount) ?? Decimal.zero;
+  /// The price as an exact decimal, parsed once from the API's string.
+  Decimal get value => parsedPrice(this);
 
   /// Whether this price is below zero, which the wholesale series often is.
   bool get isNegative => value < Decimal.zero;

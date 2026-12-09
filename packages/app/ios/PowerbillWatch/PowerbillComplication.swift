@@ -78,32 +78,38 @@ struct ComplicationProvider: TimelineProvider {
         let built = entries(from: now)
         // An hour when there is nothing: the phone has not sent a day yet, and
         // the face has to ask again rather than stay empty forever.
-        let reloadAt = built.last?.date.addingTimeInterval(3600)
-            ?? now.addingTimeInterval(3600)
+        let reloadAt = dayEnd(of: built, after: now) ?? now.addingTimeInterval(3600)
         completion(Timeline(entries: built, policy: .after(reloadAt)))
+    }
+
+    /// When the day in `built` runs out: the date of its closing empty
+    /// entry, or nil when it holds nothing still ahead of `now`.
+    private func dayEnd(of built: [ComplicationEntry], after now: Date) -> Date? {
+        guard let last = built.last, last.isEmpty, last.date > now else {
+            return nil
+        }
+        return last.date
+    }
+
+    /// Nothing to show, from `date` on.
+    private func emptyEntry(at date: Date) -> ComplicationEntry {
+        ComplicationEntry(
+            date: date, amount: "", unit: "", band: "",
+            label: "", isEmpty: true
+        )
     }
 
     private func entries(from now: Date) -> [ComplicationEntry] {
         guard let day = WatchDay.stored() else {
-            return [
-                ComplicationEntry(
-                    date: now, amount: "", unit: "", band: "",
-                    label: "", isEmpty: true
-                ),
-            ]
+            return [emptyEntry(at: now)]
         }
 
         let upcoming = day.slots.filter { $0.endsAt > now }
         guard !upcoming.isEmpty else {
-            return [
-                ComplicationEntry(
-                    date: now, amount: "", unit: "", band: "",
-                    label: "", isEmpty: true
-                ),
-            ]
+            return [emptyEntry(at: now)]
         }
 
-        return upcoming.map { slot in
+        let prices = upcoming.map { slot in
             ComplicationEntry(
                 date: max(slot.startsAt, now),
                 amount: day.amount(of: slot),
@@ -113,5 +119,7 @@ struct ComplicationProvider: TimelineProvider {
                 isEmpty: false
             )
         }
+        guard let end = upcoming.map(\.endsAt).max() else { return prices }
+        return prices + [emptyEntry(at: end)]
     }
 }

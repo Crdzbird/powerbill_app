@@ -147,13 +147,24 @@ struct PriceProvider: TimelineProvider {
             return [.empty(at: now, saying: day.empty)]
         }
 
-        return upcoming.map { index in
+        let prices = upcoming.map { index in
             // The first entry renders now; the rest at their own start.
             entry(
                 at: max(day.slots[index].startsAt, now), slot: index, of: day,
                 hasTomorrow: hasTomorrow, showingTomorrow: false
             )
         }
+        return prices + closing(day, after: now)
+    }
+
+    /// The empty entry that takes over when the last slot ends.
+    ///
+    /// The timeline reloads at that moment too, but a reload is only ever
+    /// a request: until it runs, this keeps the last price of the day from
+    /// standing in for one that no longer applies.
+    private func closing(_ day: TariffDay, after now: Date) -> [PriceEntry] {
+        guard let endsAt = day.endsAt, endsAt > now else { return [] }
+        return [.empty(at: endsAt, saying: day.empty)]
     }
 
     /// Tomorrow, drawn whole in one entry that holds until it starts.

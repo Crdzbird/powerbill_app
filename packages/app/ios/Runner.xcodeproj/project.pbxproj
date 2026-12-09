@@ -12,7 +12,6 @@
 		055BABCA33BAA3857ECF9D2B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5F582381F1B6BFB389BE9CF9 /* Assets.xcassets */; };
 		0595EB5DB05D94A3E6512747 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 47451871944C54E0E4F041E5 /* Foundation.framework */; };
 		05BE45F4B5C05CFA0DB9ACB8 /* RequestSigner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51676338CB352134CA125FB2 /* RequestSigner.swift */; };
-		51F98DD197723AD9E9DE317B /* TariffCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BBF859C9A057FCEA7879C69 /* TariffCalendar.swift */; };
 		05C2155F626D69C0DA212542 /* TariffCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BBF859C9A057FCEA7879C69 /* TariffCalendar.swift */; };
 		0C13916632FDDEBD8B8FD1FF /* TariffDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D307F238D1CFFD5DAA11DF3 /* TariffDay.swift */; };
 		0C6C0B1D8796CCF4A51FA701 /* PriceBand.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7F5DEF65952513983FA3F33 /* PriceBand.swift */; };
@@ -21,6 +20,7 @@
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
 		1C8B6949A329ABBEF9BF57AE /* PowerbillClipApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ED0112890FC20084B83350D /* PowerbillClipApp.swift */; };
 		1D1635E4320B9EDDBF8D8DB1 /* PowerbillWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57DEAE723626CBF364F0E061 /* PowerbillWidget.swift */; };
+		1E0C7335D7FBD7A22F04F94D /* DeviceKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4298801CDEBCDFEBDB51B10 /* DeviceKey.swift */; };
 		1EF30BF430FD3E27673BBDF5 /* ClipPriceCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDDFAAB4C2825EE57E52EC00 /* ClipPriceCard.swift */; };
 		202AA4F849F4D46F874E03F3 /* PowerbillComplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = 736A7AC1CF674735246C2396 /* PowerbillComplication.swift */; };
 		2816C184AED35396F2ABBB07 /* WatchDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 593FACF68264FE02CEA9EC4B /* WatchDay.swift */; };
@@ -29,6 +29,7 @@
 		2A76D11AEB151232332D3ECA /* LiveActivityBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9C012ACF34E198E8A6D4BA5 /* LiveActivityBridge.swift */; };
 		2A94D78DAEDF90B458C77F66 /* WatchPriceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24D722D59EEFF04EE6E07B82 /* WatchPriceView.swift */; };
 		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
+		36BA612B2193AC290390127A /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E1F430BA189EC3AB62A4EAB /* Keychain.swift */; };
 		36CB1D0466E23B32EA62F484 /* DayBanding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C4B7E1DC38F412DAAF8A448 /* DayBanding.swift */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
 		3C8F5A8ECAF12BFB3F55D0AA /* AlertCategories.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26B0BE53F3B0F0A4514F4D08 /* AlertCategories.swift */; };
@@ -36,12 +37,14 @@
 		455B58F2D0591827E90163D4 /* PowerbillStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25686E4A9128B87C3E03D41D /* PowerbillStore.swift */; };
 		4C3FF89CA2B8FE68CCE46781 /* PowerbillWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28B248EFA82AF83EA63E918 /* PowerbillWatchApp.swift */; };
 		4E8077C2C554FEA38D4507D0 /* ClipModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 400EDB2F037FF198B3E4D595 /* ClipModel.swift */; };
+		51F98DD197723AD9E9DE317B /* TariffCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BBF859C9A057FCEA7879C69 /* TariffCalendar.swift */; };
 		560D69ECDA5BD74D1A45E353 /* PowerbillComplication.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 39CB2283CAA88BC7DACAE537 /* PowerbillComplication.appex */; };
 		566016A5676D0422EC033868 /* PhoneSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD07B7DC2EDF3DEFAC20FD8A /* PhoneSync.swift */; };
 		56B47330BDEA6BDCE5798A62 /* SyncEnvelope.swift in Sources */ = {isa = PBXBuildFile; fileRef = 104D782AD3A2A7FD9FA68214 /* SyncEnvelope.swift */; };
 		5BC09BD59461CF308E656BFB /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22F80B17427551740A481D91 /* NotificationService.swift */; };
 		5C3723A04954E95410E18140 /* PowerbillClip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = 7286F3A54D6B5BDD12C21E75 /* PowerbillClip.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		5C4A5802FD9CCCD91621FF2E /* ComplicationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60401106C7B3EB6B8EF4D500 /* ComplicationView.swift */; };
+		5D75E704F7C8A512B3E6F2EF /* AppAttestProver.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC7AF3169EDB8A59BB4BEBD6 /* AppAttestProver.swift */; };
 		5E5BF320153D4832FDD2EB7A /* PowerbillStore+Rows.swift in Sources */ = {isa = PBXBuildFile; fileRef = C736F89C0A520DAB571CED9A /* PowerbillStore+Rows.swift */; };
 		5FAA0F4960E4425848741165 /* PowerbillWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 4848C62249BCF5AA4EC32A4C /* PowerbillWatch.app */; };
 		631E5C34461A490AA4720B30 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 43C18959D19F41A8AFDA91EE /* PrivacyInfo.xcprivacy */; };
@@ -51,6 +54,7 @@
 		7371B12190B03273B4D09BCF /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 47451871944C54E0E4F041E5 /* Foundation.framework */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
+		79E700F09CC3A948838429EE /* AppAttestProver.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC7AF3169EDB8A59BB4BEBD6 /* AppAttestProver.swift */; };
 		7E4F611847D2D14ECB22A3A9 /* WatchDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 593FACF68264FE02CEA9EC4B /* WatchDay.swift */; };
 		847EF02092CF2F053C7689C8 /* TariffDayFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 294BBEB94B9B467C0AF79F1E /* TariffDayFetcher.swift */; };
 		8BC401FD5E3B324C09053E6A /* PowerbillWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FFD7FD2D841415BC9B9ECDF7 /* PowerbillWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -62,6 +66,7 @@
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		9BC98571FF9D1E35AF3C4901 /* CheapestWindowAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99C2670BE91017E08AFD21C4 /* CheapestWindowAttributes.swift */; };
 		A0BBEBE12837AD6C852BE650 /* CheapestWindowAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99C2670BE91017E08AFD21C4 /* CheapestWindowAttributes.swift */; };
+		A1C141F442A47301D9E05780 /* ClipRegistration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69A3C2A51E576EB8C79F2506 /* ClipRegistration.swift */; };
 		A3578742C276B02CE506A03E /* QuietHours.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7048C5E83BC36B9658360850 /* QuietHours.swift */; };
 		A75814D33676A5582B76CEA9 /* WatchBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2F3945BEB6EE84AB568E876 /* WatchBridge.swift */; };
 		B6CDE22B4793D97FF2EEA19D /* WatchBands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59C9444B1406C936A4A1CF32 /* WatchBands.swift */; };
@@ -77,12 +82,15 @@
 		D3DAC9934DC610EB19F16AA2 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 45BDB1BE8E0F766C72844335 /* Localizable.xcstrings */; };
 		D6EEF4E9ED28413F69A38FBB /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2DB51EF08EB38F56D3A5D60 /* Foundation.framework */; };
 		DE49F890590493EF601AE854 /* IsCheapNowIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4868413CFD4AA29D5E7979C5 /* IsCheapNowIntent.swift */; };
+		DF1291F3FC42A09216C5BD18 /* DeviceKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4298801CDEBCDFEBDB51B10 /* DeviceKey.swift */; };
 		E4BF7B2FF3A5582419E420B4 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 47451871944C54E0E4F041E5 /* Foundation.framework */; };
 		E53EBD65A67A35FC2D7539D6 /* AppAttestBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3148B4BC7A55B4DE248F288 /* AppAttestBridge.swift */; };
 		E99C5711644D08A8A2F77A9E /* WatchSchema.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7B81F393BD14878DBA590A3 /* WatchSchema.swift */; };
 		ED858ACDED0AFAC14C7F040A /* PriceEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 259927137AC672976CB9E9F7 /* PriceEntryView.swift */; };
 		F02A1A62D834A9106517900E /* RequestSigner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51676338CB352134CA125FB2 /* RequestSigner.swift */; };
 		F0C5040B9DC765AD303AB480 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C48A5316F96622306D1CC3EB /* PrivacyInfo.xcprivacy */; };
+		FCFDAABAB82960F9971F0C2B /* DeviceKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4298801CDEBCDFEBDB51B10 /* DeviceKey.swift */; };
+		FDC9BE8E647F1BBEDD3AFE3A /* DeviceKeyBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47E5CBAB248CBD5F8F9771DD /* DeviceKeyBridge.swift */; };
 		FF6BAD9DB3E94054DF35D2A5 /* PowerbillRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE52A986D8A49A05CF9483D9 /* PowerbillRepository.swift */; };
 /* End PBXBuildFile section */
 
@@ -224,13 +232,13 @@
 		45BFF1A0EE8A7247F68E46C6 /* GoogleService-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "Runner/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		46C256D90D91216E345C28F9 /* gl */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = gl; path = gl.lproj/Localizable.strings; sourceTree = "<group>"; };
 		47451871944C54E0E4F041E5 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		47E5CBAB248CBD5F8F9771DD /* DeviceKeyBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeviceKeyBridge.swift; sourceTree = "<group>"; };
 		4848C62249BCF5AA4EC32A4C /* PowerbillWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PowerbillWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4863A440CD72C03D2A4114CF /* CheapestWindowActivity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CheapestWindowActivity.swift; sourceTree = "<group>"; };
 		4868413CFD4AA29D5E7979C5 /* IsCheapNowIntent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = IsCheapNowIntent.swift; sourceTree = "<group>"; };
 		4AC580A6C25B4E55C753C861 /* PriceInterval.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceInterval.swift; sourceTree = "<group>"; };
 		503DDE66907B627F477B23CE /* WatchBands.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchBands.swift; sourceTree = "<group>"; };
 		51676338CB352134CA125FB2 /* RequestSigner.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RequestSigner.swift; sourceTree = "<group>"; };
-		6BBF859C9A057FCEA7879C69 /* TariffCalendar.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TariffCalendar.swift; sourceTree = "<group>"; };
 		53FD113800B1F6120034808F /* ToggleDayIntent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ToggleDayIntent.swift; sourceTree = "<group>"; };
 		558680A1D1ED4082412ABD21 /* ClipDayList.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClipDayList.swift; sourceTree = "<group>"; };
 		57DEAE723626CBF364F0E061 /* PowerbillWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillWidget.swift; sourceTree = "<group>"; };
@@ -246,6 +254,8 @@
 		60401106C7B3EB6B8EF4D500 /* ComplicationView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ComplicationView.swift; sourceTree = "<group>"; };
 		60C1518C21F55E9079B4E63F /* PriceInterval.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceInterval.swift; sourceTree = "<group>"; };
 		690DA453F59ECE90132FBC62 /* PowerbillComplication.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PowerbillComplication.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		69A3C2A51E576EB8C79F2506 /* ClipRegistration.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClipRegistration.swift; sourceTree = "<group>"; };
+		6BBF859C9A057FCEA7879C69 /* TariffCalendar.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TariffCalendar.swift; sourceTree = "<group>"; };
 		6C22936197B4A511C1635D1C /* PowerbillWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PowerbillWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6C4B7E1DC38F412DAAF8A448 /* DayBanding.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DayBanding.swift; sourceTree = "<group>"; };
 		6ED0112890FC20084B83350D /* PowerbillClipApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillClipApp.swift; sourceTree = "<group>"; };
@@ -295,6 +305,7 @@
 		B2F3945BEB6EE84AB568E876 /* WatchBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchBridge.swift; sourceTree = "<group>"; };
 		B3148B4BC7A55B4DE248F288 /* AppAttestBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppAttestBridge.swift; sourceTree = "<group>"; };
 		BB789881BC10492C1CCA41EE /* PowerbillWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PowerbillWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BC7AF3169EDB8A59BB4BEBD6 /* AppAttestProver.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppAttestProver.swift; sourceTree = "<group>"; };
 		BCCCA1168E392C5FC25079AB /* WatchDatabase.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchDatabase.swift; sourceTree = "<group>"; };
 		BD64DAF19F968DAC9F636B1D /* nl */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = nl; path = nl.lproj/Localizable.strings; sourceTree = "<group>"; };
 		BE52A986D8A49A05CF9483D9 /* PowerbillRepository.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillRepository.swift; sourceTree = "<group>"; };
@@ -320,6 +331,7 @@
 		F1F312E173A8DE69F06802A7 /* ro */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ro; path = ro.lproj/Localizable.strings; sourceTree = "<group>"; };
 		F28B248EFA82AF83EA63E918 /* PowerbillWatchApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerbillWatchApp.swift; sourceTree = "<group>"; };
 		F2D31D9912B1F83A97E4B421 /* Version.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
+		F4298801CDEBCDFEBDB51B10 /* DeviceKey.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeviceKey.swift; sourceTree = "<group>"; };
 		F46A16614C8DB25F0DB74EAC /* zh-Hans */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		F4E81D17FEB954AC50BAE290 /* ClipFetcher.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClipFetcher.swift; sourceTree = "<group>"; };
 		F7F5DEF65952513983FA3F33 /* PriceBand.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceBand.swift; sourceTree = "<group>"; };
@@ -395,7 +407,6 @@
 			isa = PBXGroup;
 			children = (
 				B3148B4BC7A55B4DE248F288 /* AppAttestBridge.swift */,
-				9E1F430BA189EC3AB62A4EAB /* Keychain.swift */,
 			);
 			path = Attest;
 			sourceTree = "<group>";
@@ -468,6 +479,7 @@
 				5C4075AB6DB4359543EE18B4 /* Assets.xcassets */,
 				2BC8A95E30CD3E40C2B37240 /* Clip-Info.plist */,
 				EA4B74D93D3881AC69A881DF /* PowerbillClip.entitlements */,
+				69A3C2A51E576EB8C79F2506 /* ClipRegistration.swift */,
 			);
 			name = PowerbillClip;
 			path = PowerbillClip;
@@ -478,6 +490,9 @@
 			children = (
 				51676338CB352134CA125FB2 /* RequestSigner.swift */,
 				6BBF859C9A057FCEA7879C69 /* TariffCalendar.swift */,
+				9E1F430BA189EC3AB62A4EAB /* Keychain.swift */,
+				F4298801CDEBCDFEBDB51B10 /* DeviceKey.swift */,
+				BC7AF3169EDB8A59BB4BEBD6 /* AppAttestProver.swift */,
 			);
 			name = PowerbillShared;
 			path = PowerbillShared;
@@ -671,8 +686,18 @@
 				092F785130F95D4567887437 /* Watch */,
 				AD80D1EC6C2B29C7047B135E /* Alerts */,
 				C6AEEE19E5ECA177979768B9 /* Localizable.strings */,
+				9B46B570A4F0C416497CE712 /* DeviceKey */,
 			);
 			path = Runner;
+			sourceTree = "<group>";
+		};
+		9B46B570A4F0C416497CE712 /* DeviceKey */ = {
+			isa = PBXGroup;
+			children = (
+				47E5CBAB248CBD5F8F9771DD /* DeviceKeyBridge.swift */,
+			);
+			name = DeviceKey;
+			path = DeviceKey;
 			sourceTree = "<group>";
 		};
 		A84E82CA0CD2ABD577A8956C /* Sync */ = {
@@ -756,8 +781,6 @@
 				AF9A6D50E921EA8A043A71AE /* Frameworks */,
 				40304DD34AA112D3DEAE6812 /* Resources */,
 				E90339D196537AF906233894 /* Write service host */,
-				0350A9B9125B6FD164729917 /* Embed CipherBird */,
-				19D4C748F6E5B4DD15CDD558 /* Write signing key */,
 			);
 			buildRules = (
 			);
@@ -860,7 +883,6 @@
 				159D7C0655EFF5954D202219 /* Sources */,
 				CD736684A1DA7D00F9EFE234 /* Frameworks */,
 				4FC534D58FB84CCB95511B1D /* Resources */,
-				BE309BDDFEEBBB02DA4143BB /* Write signing key */,
 			);
 			buildRules = (
 			);
@@ -999,44 +1021,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		0350A9B9125B6FD164729917 /* Embed CipherBird */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = "Embed CipherBird";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${SRCROOT}/../../../tool/xcode/embed_cipherbird.sh\"\n";
-		};
-		19D4C748F6E5B4DD15CDD558 /* Write signing key */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = "Write signing key";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${SRCROOT}/../../../tool/xcode/write_signing_key.sh\"\n";
-		};
 		32B219E99F4AD39F798906B8 /* Upload Crashlytics dSYM */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -1091,25 +1075,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" build";
-		};
-		BE309BDDFEEBBB02DA4143BB /* Write signing key */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = "Write signing key";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${SRCROOT}/../../../tool/xcode/write_signing_key.sh\"\n";
 		};
 		E90339D196537AF906233894 /* Write service host */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -1173,6 +1138,7 @@
 				9BC98571FF9D1E35AF3C4901 /* CheapestWindowAttributes.swift in Sources */,
 				05BE45F4B5C05CFA0DB9ACB8 /* RequestSigner.swift in Sources */,
 				51F98DD197723AD9E9DE317B /* TariffCalendar.swift in Sources */,
+				DF1291F3FC42A09216C5BD18 /* DeviceKey.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1211,6 +1177,10 @@
 				C7972699257C36C9C557464F /* DayBanding.swift in Sources */,
 				F02A1A62D834A9106517900E /* RequestSigner.swift in Sources */,
 				05C2155F626D69C0DA212542 /* TariffCalendar.swift in Sources */,
+				1E0C7335D7FBD7A22F04F94D /* DeviceKey.swift in Sources */,
+				79E700F09CC3A948838429EE /* AppAttestProver.swift in Sources */,
+				36BA612B2193AC290390127A /* Keychain.swift in Sources */,
+				A1C141F442A47301D9E05780 /* ClipRegistration.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1226,6 +1196,9 @@
 				A75814D33676A5582B76CEA9 /* WatchBridge.swift in Sources */,
 				A0BBEBE12837AD6C852BE650 /* CheapestWindowAttributes.swift in Sources */,
 				3C8F5A8ECAF12BFB3F55D0AA /* AlertCategories.swift in Sources */,
+				FCFDAABAB82960F9971F0C2B /* DeviceKey.swift in Sources */,
+				5D75E704F7C8A512B3E6F2EF /* AppAttestProver.swift in Sources */,
+				FDC9BE8E647F1BBEDD3AFE3A /* DeviceKeyBridge.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1363,7 +1336,7 @@
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -1489,7 +1462,7 @@
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -1755,7 +1728,7 @@
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -2803,7 +2776,7 @@
 				CODE_SIGN_ENTITLEMENTS = PowerbillClip/PowerbillClip.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "PowerbillClip/Clip-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
@@ -2951,7 +2924,7 @@
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -3068,7 +3041,7 @@
 				CODE_SIGN_ENTITLEMENTS = PowerbillClip/PowerbillClip.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "PowerbillClip/Clip-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
@@ -3162,7 +3135,7 @@
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -3206,7 +3179,7 @@
 				CODE_SIGN_ENTITLEMENTS = PowerbillClip/PowerbillClip.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "PowerbillClip/Clip-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
@@ -3240,7 +3213,7 @@
 				CODE_SIGN_ENTITLEMENTS = PowerbillClip/PowerbillClip.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "PowerbillClip/Clip-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
@@ -3275,7 +3248,7 @@
 				CODE_SIGN_ENTITLEMENTS = PowerbillClip/PowerbillClip.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "PowerbillClip/Clip-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
@@ -3341,7 +3314,7 @@
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -3392,7 +3365,7 @@
 				CODE_SIGN_ENTITLEMENTS = PowerbillClip/PowerbillClip.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "PowerbillClip/Clip-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
@@ -3426,7 +3399,7 @@
 				CODE_SIGN_ENTITLEMENTS = PowerbillClip/PowerbillClip.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "PowerbillClip/Clip-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
@@ -3492,7 +3465,7 @@
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -3559,7 +3532,7 @@
 				CODE_SIGN_ENTITLEMENTS = PowerbillClip/PowerbillClip.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "PowerbillClip/Clip-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;
@@ -3680,7 +3653,7 @@
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -3762,7 +3735,7 @@
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -3885,7 +3858,7 @@
 				CODE_SIGN_ENTITLEMENTS = PowerbillClip/PowerbillClip.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = SJ4Z8QFZ44;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "PowerbillClip/Clip-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = PowerBill;

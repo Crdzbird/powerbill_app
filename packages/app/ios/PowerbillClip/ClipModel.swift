@@ -18,6 +18,7 @@ final class ClipModel: ObservableObject {
     func load() async {
         let hadDay = isReady
         if !hadDay { state = .loading }
+        await ClipRegistration.ensure()
         do {
             state = .ready(try await ClipFetcher.today())
         } catch {

@@ -68,16 +68,32 @@ struct PriceProvider: TimelineProvider {
             let now = Date()
             let day = await currentDay(at: now)
 
-            // An hour when there is nothing: either the fetch failed or the
-            // app has never run, and the widget has to ask again eventually
-            // rather than stay blank until something opens the app.
-            let reloadAt = day?.endsAt.map { max($0, now.addingTimeInterval(60)) }
-                ?? now.addingTimeInterval(3600)
-
             completion(
-                Timeline(entries: entries(from: now, in: day), policy: .after(reloadAt))
+                Timeline(
+                    entries: entries(from: now, in: day),
+                    policy: .after(reloadDate(after: now, for: day))
+                )
             )
         }
+    }
+
+    /// How long to wait before trying again once the stored day is over and
+    /// fetching a new one failed.
+    static let retryAfterEndedDay: TimeInterval = 15 * 60
+
+    /// When the timeline should be rebuilt.
+    ///
+    /// At the end of a day that is still running. Once the day is over the
+    /// fetch has already failed, so the next try waits a quarter of an hour
+    /// rather than spending the extension's budget every minute. An hour
+    /// when there is nothing at all: the app has never run, and the widget
+    /// has to ask again eventually rather than stay blank until it does.
+    private func reloadDate(after now: Date, for day: TariffDay?) -> Date {
+        guard let day else { return now.addingTimeInterval(3600) }
+        guard let endsAt = day.endsAt, endsAt > now else {
+            return now.addingTimeInterval(Self.retryAfterEndedDay)
+        }
+        return endsAt
     }
 
     /// The stored day, or a freshly fetched one once the stored day runs out.

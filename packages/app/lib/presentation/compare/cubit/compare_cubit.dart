@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:app/presentation/app/closed_guard.dart';
 import 'package:bloc/bloc.dart';
 import 'package:decimal/decimal.dart';
@@ -20,17 +22,21 @@ final class CompareCubit extends Cubit<CompareState>
   /// Loads the catalogue and each series' aggregates for [localDate].
   ///
   /// Defaults to the publication zone's current tariff day, not the device's.
+  /// The catalogue and the comparison are asked for together, not in turn.
+  ///
+  /// The comparison is the point of the screen, so a failure there is fatal
+  /// to it. A missing catalogue is not: the stats rows still name their
+  /// source, so the screen degrades to codes rather than pretty names.
   @awaitNotRequired
   Future<void> load({String? localDate}) async {
     emit(const CompareLoading());
     final day = localDate ?? await _powerbillRepository.currentTariffDay();
 
-    final sources = await _powerbillRepository.sources();
-    final stats = await _powerbillRepository.compareSources(day);
+    final (sources, stats) = await (
+      _powerbillRepository.sources(),
+      _powerbillRepository.compareSources(day),
+    ).wait;
 
-    // The comparison is the point of the screen, so a failure there is fatal
-    // to it. A missing catalogue is not: the stats rows still name their
-    // source, so the screen degrades to codes rather than pretty names.
     final error = stats.$1;
     if (error != null) {
       emit(CompareError(error));

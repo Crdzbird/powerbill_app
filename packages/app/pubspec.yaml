@@ -100,12 +100,6 @@ flutter:
           weight: 500
         - asset: assets/fonts/polar/ftp_polar_regular.ttf
           weight: 400
-        - asset: assets/fonts/polar/ftp_polar_thin.ttf
-          weight: 300
-        - asset: assets/fonts/polar/ftp_polar_light.ttf
-          weight: 200
-        - asset: assets/fonts/polar/ftp_polar_thin.ttf
-          weight: 100
     - family: Kansas
       fonts:
         - asset: assets/fonts/kansas/kansasnew_black.ttf
@@ -120,12 +114,6 @@ flutter:
           weight: 500
         - asset: assets/fonts/kansas/kansasnew_regular.ttf
           weight: 400
-        - asset: assets/fonts/kansas/kansasnew_thin.ttf
-          weight: 300
-        - asset: assets/fonts/kansas/kansasnew_light.ttf
-          weight: 200
-        - asset: assets/fonts/kansas/kansasnew_thin.ttf
-          weight: 100
     - family: Selawik
       fonts:
         - asset: assets/fonts/selawik/selawik_bold.ttf

@@ -1,3 +1,4 @@
+import 'package:decimal/decimal.dart';
 import 'package:local_powerbill/src/database/powerbill_database.dart';
 import 'package:local_powerbill/src/extension/powerbill_list_entity_extension.dart';
 import 'package:local_powerbill/src/planner/price_window.dart';
@@ -39,13 +40,16 @@ extension PowerbillWindowPlanner on List<PowerbillEntity> {
       }
     }
 
-    candidates.sort((a, b) => a.averagePrice.compareTo(b.averagePrice));
+    final ranked = [
+      for (final candidate in candidates)
+        (window: candidate, average: candidate.averagePrice),
+    ]..sort((a, b) => a.average.compareTo(b.average));
 
     final chosen = <PriceWindow>[];
-    for (final candidate in candidates) {
+    for (final candidate in ranked) {
       if (chosen.length == take) break;
-      if (chosen.any(candidate.overlaps)) continue;
-      chosen.add(candidate);
+      if (chosen.any(candidate.window.overlaps)) continue;
+      chosen.add(candidate.window);
     }
     return chosen;
   }
@@ -64,6 +68,7 @@ extension PowerbillWindowPlanner on List<PowerbillEntity> {
 
     final sorted = sortByStart();
     PriceWindow? worst;
+    Decimal? worstAverage;
     for (var start = 0; start < sorted.length; start++) {
       var covered = Duration.zero;
       for (var end = start; end < sorted.length; end++) {
@@ -73,8 +78,10 @@ extension PowerbillWindowPlanner on List<PowerbillEntity> {
         covered += sorted[end].endsAt.difference(sorted[end].startsAt);
         if (covered >= minimum) {
           final window = PriceWindow(sorted.sublist(start, end + 1));
-          if (worst == null || window.averagePrice > worst.averagePrice) {
+          final average = window.averagePrice;
+          if (worstAverage == null || average > worstAverage) {
             worst = window;
+            worstAverage = average;
           }
           break;
         }

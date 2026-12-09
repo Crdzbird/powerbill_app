@@ -29,17 +29,17 @@ extension ChargePlanner on List<PowerbillEntity> {
             if (!interval.endsAt.isAfter(until) &&
                 interval.endsAt.isAfter(from) &&
                 !interval.startsAt.isBefore(from))
-              interval,
+              (interval: interval, price: interval.value),
         ]..sort((a, b) {
-          final byPrice = a.value.compareTo(b.value);
-          // Ties broken by time, so the same day always plans the same way and
-          // an earlier hour is preferred when the price is identical.
-          return byPrice != 0 ? byPrice : a.startsAt.compareTo(b.startsAt);
+          final byPrice = a.price.compareTo(b.price);
+          return byPrice != 0
+              ? byPrice
+              : a.interval.startsAt.compareTo(b.interval.startsAt);
         });
 
     final chosen = <ChargeSlot>[];
     var delivered = Decimal.zero;
-    for (final interval in candidates) {
+    for (final (:interval, price: _) in candidates) {
       if (delivered >= target) break;
       final whole = interval.endsAt.difference(interval.startsAt).inMinutes;
       final needed = _minutesFor(target - delivered, power);

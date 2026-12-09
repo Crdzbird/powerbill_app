@@ -1,5 +1,6 @@
 import 'package:app/background/evening_prefetch.dart';
 import 'package:app/models/extensions/future_intervals_extension.dart';
+import 'package:app/models/extensions/powerbill_cache_extension.dart';
 import 'package:app/models/extensions/taxed_window.dart';
 import 'package:app/presentation/app/closed_guard.dart';
 import 'package:app/presentation/best_hours/models/appliance.dart';
@@ -37,7 +38,8 @@ final class BestHoursCubit extends Cubit<BestHoursState>
     emit(const BestHoursLoading());
 
     final today = await _powerbillRepository.currentTariffDay(now: now);
-    final cached = await _powerbillRepository.recordsExist(today);
+    final stored = await _powerbillRepository.getPowerbillByDate(today);
+    final cached = stored.coversMoment(now ?? DateTime.now());
 
     if (!cached) {
       final result = await _powerbillRepository.fetchByDate(today);

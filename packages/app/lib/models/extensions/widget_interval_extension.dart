@@ -85,7 +85,7 @@ Future<void> publishDayWithTomorrow(
   required AppLocalizations? l10n,
   required PowerbillRepository repository,
 }) async {
-  if (publisher == null || l10n == null) return;
+  if (publisher == null || l10n == null || powerbills.isEmpty) return;
   await publisher.publishDay(
     day,
     powerbills,

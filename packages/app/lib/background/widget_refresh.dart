@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:app/background/isolate_preferences.dart';
 import 'package:app/background/watch_link.dart';
 import 'package:app/crash/crash_reporting.dart';
+import 'package:app/models/extensions/powerbill_cache_extension.dart';
 import 'package:app/models/extensions/widget_interval_extension.dart';
 import 'package:birdy_logger/birdy_logger.dart';
 import 'package:local_home_widget/local_home_widget.dart';
@@ -61,7 +62,7 @@ Future<void> refreshWidgetInBackground(Uri? uri) async {
     if (error != null) return;
 
     final stored = fetched ?? await repository.getPowerbillByDate(day);
-    if (stored.isEmpty) return;
+    if (!stored.coversMoment(DateTime.now())) return;
 
     await HomeWidgetPublisher(
       iOSAppGroupId: powerbillAppGroupId,

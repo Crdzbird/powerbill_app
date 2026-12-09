@@ -8,10 +8,10 @@ environment:
 resolution: workspace
 
 dependencies:
-  cipherbird: ^1.6.0
   crypto: ^3.0.7
   dart_envs: ^0.1.0
   decimal: ^3.2.1
+  device_key: ^0.1.0
   dio: ^5.8.0+1
   equatable: ^3.0.0
   extensive_extensions: ^0.1.0

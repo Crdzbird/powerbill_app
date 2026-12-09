@@ -21,7 +21,7 @@ final class _ScriptedAdapter implements HttpClientAdapter {
     Stream<Uint8List>? requestStream,
     Future<void>? cancelFuture,
   ) async {
-    tokens.add(options.headers['X-App-Timestamp'] as String?);
+    tokens.add(options.headers['X-Device-Timestamp'] as String?);
     final step = steps.removeAt(0);
     if (step is DioExceptionType) {
       throw DioException(requestOptions: options, type: step);
@@ -114,10 +114,10 @@ final class _TimestampSigner implements AppSigner {
   const _TimestampSigner();
 
   @override
-  Map<String, String> headersFor({
+  Future<Map<String, String>> headersFor({
     required String method,
     required String requestUri,
     required Uint8List body,
     required int timestamp,
-  }) => {'X-App-Timestamp': '$timestamp'};
+  }) async => {'X-Device-Timestamp': '$timestamp'};
 }

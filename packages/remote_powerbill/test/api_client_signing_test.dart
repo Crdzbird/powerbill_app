@@ -12,17 +12,17 @@ final class _RecordingSigner implements AppSigner {
   final bodies = <Uint8List>[];
 
   @override
-  Map<String, String> headersFor({
+  Future<Map<String, String>> headersFor({
     required String method,
     required String requestUri,
     required Uint8List body,
     required int timestamp,
-  }) {
+  }) async {
     calls.add((method: method, uri: requestUri, timestamp: timestamp));
     bodies.add(body);
     return {
-      'X-App-Token': 'token-$timestamp',
-      'X-App-Timestamp': '$timestamp',
+      'X-Device-Signature': 'signature-$timestamp',
+      'X-Device-Timestamp': '$timestamp',
     };
   }
 }
@@ -93,9 +93,7 @@ void main() {
     );
   });
 
-  test('the attest token rides along once there is one', () async {
-    // The interceptor that attaches it was never installed anywhere, so this
-    // pins that it is — a header nobody adds is a header that never ships.
+  test('the attest token stays home', () async {
     final store = AttestStore()
       ..save(const AttestToken(token: 'tok', expiresIn: Duration(minutes: 5)));
     final client = PowerbillApiClient(
@@ -108,17 +106,8 @@ void main() {
 
     await client.fetchPowerbillsByLocalDate('2026-08-04');
 
-    expect(adapter.lastHeaders?['X-Attest-Token'], 'tok');
-  });
-
-  test('and is absent when there is not', () async {
-    final client = PowerbillApiClient(dio: dio, signer: _RecordingSigner());
-    final adapter = _CapturingAdapter();
-    dio.httpClientAdapter = adapter;
-
-    await client.fetchPowerbillsByLocalDate('2026-08-04');
-
     expect(adapter.lastHeaders?.containsKey('X-Attest-Token'), isFalse);
+    expect(adapter.lastHeaders?['X-Device-Signature'], startsWith('sig'));
   });
 }
 

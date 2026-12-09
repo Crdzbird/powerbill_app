@@ -4,6 +4,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
 
+import 'support/fake_device_keys.dart';
+
 final class _Attestor implements DeviceAttestor {
   const _Attestor();
 
@@ -19,6 +21,7 @@ final class _Server {
 
   late final AttestService service = AttestService(
     attestor: const _Attestor(),
+    keys: FakeDeviceKeys(),
     requestChallenge: () async {
       challenges++;
       return (
@@ -36,12 +39,19 @@ final class _Server {
           keyId,
           assertion,
           integrityToken,
+          deviceKey,
+          keyAttestation,
         }) async {
           if (!grants) return (const ApiError.malformed('refused'), null);
           return (
             null,
             const ApiEnvelope(
-              data: AttestToken(token: 't', expiresIn: Duration(minutes: 10)),
+              data: AttestToken(
+                token: 't',
+                expiresIn: Duration(minutes: 10),
+                deviceKeyId: 'id',
+                deviceKeyExpiresIn: Duration(days: 30),
+              ),
               meta: ResponseMeta(),
             ),
           );

@@ -44,7 +44,6 @@ cd "$ROOT/packages/app"
 # list rather than against a copy of it that will one day disagree.
 # shellcheck source=tool/defines.sh
 source "$ROOT/tool/defines.sh"
-signing_defines release
 version_args "$VERSION"
 
 # Each platform's symbols go to Crashlytics straight after its build. The

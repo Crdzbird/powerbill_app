@@ -17,15 +17,16 @@ import 'package:remote_powerbill/remote_powerbill.dart';
 /// radio. They now wait for the first frame and the fetches it starts; see
 /// [attestWhenSettled].
 ///
-/// The token lands in [client]'s own store, which its interceptor reads, so
-/// requests made before this finishes simply go without one. When the server
-/// later turns a request down for want of a valid token, [AttestRecovery]
-/// attests again rather than leaving the install unattested until relaunch.
+/// The registered key lands in [client]'s own key store, so requests made
+/// before this finishes simply go unsigned. When the server later turns a
+/// request down, [AttestRecovery] registers again rather than leaving the
+/// install unsigned until relaunch.
 void startAttestation(PowerbillApiClient client) {
   final service = AttestService(
     requestChallenge: client.attestChallenge,
     verify: client.attestVerify,
     attestor: const PlatformAttestor(),
+    keys: client.deviceKeys,
     store: client.attestStore,
   );
   AttestRecovery(service: service).listen();

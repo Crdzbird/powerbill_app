@@ -7,19 +7,16 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
     Dio? dio,
     IsolateRunner? isolate,
     AppSigner? signer,
+    DeviceKeys? deviceKeys,
     DateTime Function()? clock,
     AttestStore? attestStore,
     String? Function()? language,
     RequestPolicy? policy,
   }) : _isolate = isolate ?? const ComputeIsolateRunner(),
        attestStore = attestStore ?? AttestStore(),
+       deviceKeys = deviceKeys ?? const NoDeviceKeys(),
        _signer =
-           signer ??
-           AppSignerPolicy.choose(
-             key: DartEnvs().appSigningKey,
-             keyId: DartEnvs().appSigningKeyId,
-             isRelease: kReleaseMode,
-           ),
+           signer ?? DeviceKeySigner(keys: deviceKeys ?? const NoDeviceKeys()),
        _clock = clock ?? DateTime.now,
        _policy = policy ?? const RequestPolicy(),
        _dio =
@@ -49,6 +46,10 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   /// Proves to the API that the request came from a build of this app.
   final AppSigner _signer;
 
+  /// The hardware-held key requests are signed with. Shared with
+  /// `AttestService`, which registers it.
+  final DeviceKeys deviceKeys;
+
   /// Where the attestation token lives. Shared with `AttestService`, which
   /// fills it; this client only reads it.
   final AttestStore attestStore;
@@ -73,11 +74,11 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   /// [url] is already `path?query` in wire order, which is what the server
   /// rebuilds. A GET has no body, and empty still hashes — the server hashes
   /// empty too, so the field is the digest of no bytes rather than absent.
-  Options _signed(
+  Future<Options> _signed(
     String url, {
     String method = 'GET',
-  }) => Options(
-    headers: _signer.headersFor(
+  }) async => Options(
+    headers: await _signer.headersFor(
       method: method,
       requestUri: url,
       body: Uint8List(0),
@@ -92,15 +93,15 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   /// different key order or spacing, the digest would describe a body the
   /// server never received and every POST would fail as a forgery. Encoding
   /// once and sending that string removes the question.
-  ({Options options, String body}) _signedPost(
+  Future<({Options options, String body})> _signedPost(
     String url,
     Map<String, dynamic> payload,
-  ) {
+  ) async {
     final body = jsonEncode(payload);
     return (
       options: Options(
         contentType: Headers.jsonContentType,
-        headers: _signer.headersFor(
+        headers: await _signer.headersFor(
           method: 'POST',
           requestUri: url,
           body: Uint8List.fromList(utf8.encode(body)),
@@ -160,7 +161,7 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   Future<(ApiError?, ApiEnvelope<AttestChallenge>?)> attestChallenge() {
     return _policy.run(() async {
       final url = EndpointsEnum.attestChallenge.path;
-      final signed = _signedPost(url, const {});
+      final signed = await _signedPost(url, const {});
       final result = await _dio.post<Object>(
         url,
         data: signed.body,
@@ -177,10 +178,12 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
     String? keyId,
     String? assertion,
     String? integrityToken,
+    Uint8List? deviceKey,
+    List<Uint8List>? keyAttestation,
   }) {
     return _policy.run(() async {
       final url = EndpointsEnum.attestVerify.path;
-      final signed = _signedPost(url, {
+      final signed = await _signedPost(url, {
         'platform': platform,
         'challenge_id': challengeId,
         // Only the proving platform's fields go on the wire; the other
@@ -188,6 +191,9 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
         'key_id': ?keyId,
         'assertion': ?assertion,
         'integrity_token': ?integrityToken,
+        if (deviceKey != null) 'device_key': base64Encode(deviceKey),
+        if (keyAttestation != null && keyAttestation.isNotEmpty)
+          'key_attestation': keyAttestation.map(base64Encode).toList(),
       });
       final result = await _dio.post<Object>(
         url,
@@ -319,7 +325,7 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
     return _policy.run(() async {
       // POST, not GET — this changed with the backend rewrite.
       final url = EndpointsEnum.refresh.path;
-      final signed = _signedPost(url, const {});
+      final signed = await _signedPost(url, const {});
       await _dio.post<Object>(url, data: signed.body, options: signed.options);
       return (null, true);
     });
@@ -350,7 +356,7 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
     ApiEnvelope<List<T>>? Function(Object? body) decode,
   ) {
     return _policy.run(retry: true, () async {
-      final result = await _dio.get<Object>(url, options: _signed(url));
+      final result = await _dio.get<Object>(url, options: await _signed(url));
       final envelope = await _isolate.run(
         decode,
         result.data,
@@ -375,7 +381,7 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
     T Function(Map<String, dynamic>) itemBuilder,
   ) {
     return _policy.run(retry: true, () async {
-      final result = await _dio.get<Object>(url, options: _signed(url));
+      final result = await _dio.get<Object>(url, options: await _signed(url));
       return _unwrapObject(result.data, itemBuilder);
     });
   }

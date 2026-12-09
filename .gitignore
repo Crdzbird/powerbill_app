@@ -117,8 +117,8 @@ app.*.map.json
 .env
 !.env.example
 
-# The development signing key, read by tool/run.sh and the launch
-# configurations. A secret, if a lesser one than the production key in .env.
+# The development key of the retired shared-key request signing. Nothing reads
+# it any more, but a copy may still sit in a checkout and it stays a secret.
 .signing.dev.json
 
 # Xcode per-user window state, wherever the project lives. The rule above

@@ -25,7 +25,6 @@ esac
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # shellcheck source=tool/defines.sh
 source "$ROOT/tool/defines.sh"
-signing_defines debug
 
 cd "$ROOT/packages/app"
 args=(run --flavor "$FLAVOR" -t "lib/main_$FLAVOR.dart" "${DEFINES[@]}")

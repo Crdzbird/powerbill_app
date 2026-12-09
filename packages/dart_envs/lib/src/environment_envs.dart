@@ -59,14 +59,4 @@ mixin EnvironmentEnvs {
     productionUrl: _productionBaseUrl,
     stagingUrl: _stagingBaseUrl,
   );
-
-  /// The app's cb1.public signing key: a CipherBird hybrid secret key,
-  /// base64. Empty when the build was not given one, and then the client
-  /// sends no token. Never committed.
-  String get appSigningKey => const String.fromEnvironment('appSigningKey');
-
-  /// Which key [appSigningKey] is, as the API names it: `prod` for the
-  /// store builds, anything else for development.
-  String get appSigningKeyId =>
-      const String.fromEnvironment('appSigningKeyId');
 }

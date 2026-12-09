@@ -5,6 +5,7 @@ import 'package:app/background/widget_day_lookup.dart';
 import 'package:app/crash/crash_reporting.dart';
 import 'package:app/models/extensions/widget_interval_extension.dart';
 import 'package:birdy_logger/birdy_logger.dart';
+import 'package:device_key/device_key.dart';
 import 'package:local_home_widget/local_home_widget.dart';
 import 'package:powerbill_l10n/powerbill_l10n.dart';
 import 'package:powerbill_repository/powerbill_repository.dart';
@@ -48,7 +49,9 @@ Future<void> refreshWidgetInBackground(Uri? uri) async {
   final database = PowerbillDatabase();
   try {
     final repository = PowerbillUsecase(
-      powerbillApiClient: PowerbillApiClient(),
+      powerbillApiClient: PowerbillApiClient(
+        deviceKeys: PlatformDeviceKeys.shared,
+      ),
       powerbillDao: database.powerbillDao,
       // The widget shows the same series the app does. Without this a
       // household in Ceuta would read one price in the app and another on the

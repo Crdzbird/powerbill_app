@@ -55,7 +55,7 @@ final class AttestRecovery {
   Future<void> _retry() async {
     for (final pause in _backoff) {
       await _wait(pause);
-      await _service.ensure();
+      await _service.renew();
       if (_service.store.token != null) return;
     }
   }

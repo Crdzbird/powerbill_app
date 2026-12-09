@@ -1,9 +1,11 @@
 import 'dart:typed_data';
 
+import 'package:device_key/device_key.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
 
-/// Records what it was asked to prove.
+import 'support/fake_device_keys.dart';
+
 final class _FakeAttestor implements DeviceAttestor {
   _FakeAttestor(this._proof);
 
@@ -19,27 +21,32 @@ final class _FakeAttestor implements DeviceAttestor {
 
 void main() {
   final bytes = Uint8List.fromList([9, 8, 7]);
+  final now = DateTime.utc(2026, 12, 9);
+  const ios = DeviceProof(platform: 'ios', keyId: 'k', assertion: 'a');
+  const registered = AttestToken(
+    token: 't',
+    expiresIn: Duration(minutes: 15),
+    deviceKeyId: 'id',
+    deviceKeyExpiresIn: Duration(days: 30),
+  );
+  late List<Map<String, Object?>> verified;
 
   ApiEnvelope<T> wrap<T>(T data) =>
       ApiEnvelope<T>(data: data, meta: const ResponseMeta());
 
+  setUp(() => verified = []);
+
   AttestService service({
-    (ApiError?, ApiEnvelope<AttestChallenge>?)? challenge,
-    (ApiError?, ApiEnvelope<AttestToken>?)? token,
+    required DeviceKeys keys,
     DeviceAttestor? attestor,
-    List<String>? verifiedWith,
-    AttestStore? store,
+    (ApiError?, ApiEnvelope<AttestChallenge>?)? challenge,
+    AttestToken token = registered,
   }) => AttestService(
-    store: store,
-    attestor: attestor ?? _FakeAttestor(null),
+    keys: keys,
+    clock: () => now,
+    attestor: attestor ?? _FakeAttestor(ios),
     requestChallenge: () async =>
-        challenge ??
-        (
-          null,
-          wrap(
-            AttestChallenge(id: 'c1', challenge: bytes),
-          ),
-        ),
+        challenge ?? (null, wrap(AttestChallenge(id: 'c1', challenge: bytes))),
     verify:
         ({
           required platform,
@@ -47,108 +54,119 @@ void main() {
           keyId,
           assertion,
           integrityToken,
+          deviceKey,
+          keyAttestation,
         }) async {
-          verifiedWith?.add(challengeId);
-          return token ??
-              (
-                null,
-                wrap(
-                  const AttestToken(
-                    token: 't',
-                    expiresIn: Duration(minutes: 10),
-                  ),
-                ),
-              );
+          verified.add({
+            'challenge': challengeId,
+            'device_key': deviceKey,
+            'chain': keyAttestation,
+          });
+          return (null, wrap(token));
         },
   );
 
-  test('a successful attestation yields a token to send', () async {
-    final subject = service(
-      attestor: _FakeAttestor(
-        const DeviceProof(platform: 'ios', keyId: 'k', assertion: 'a'),
+  test('a registration commits the key the server accepted', () async {
+    final keys = FakeDeviceKeys();
+
+    await service(keys: keys).ensure();
+
+    final current = await keys.current();
+    expect(current?.publicKey, FakeDeviceKeys.spki);
+    expect(current?.expiresAt, now.add(const Duration(days: 30)));
+    expect(verified.single['device_key'], FakeDeviceKeys.spki);
+    expect(verified.single['chain'], FakeDeviceKeys.chain);
+  });
+
+  test('the proof covers the challenge and the key together', () async {
+    final attestor = _FakeAttestor(ios);
+
+    await service(keys: FakeDeviceKeys(), attestor: attestor).ensure();
+
+    expect(
+      attestor.challenges.single,
+      DeviceKeyBinding.bound(bytes, FakeDeviceKeys.spki),
+    );
+  });
+
+  test('the key is made against the raw challenge', () async {
+    final keys = FakeDeviceKeys();
+
+    await service(keys: keys).ensure();
+
+    expect(keys.created.single, bytes);
+  });
+
+  test('a server that registers no key leaves nothing committed', () async {
+    final keys = FakeDeviceKeys();
+    const plain = AttestToken(token: 't', expiresIn: Duration(minutes: 15));
+
+    await service(keys: keys, token: plain).ensure();
+
+    expect(await keys.current(), isNull);
+  });
+
+  test('no proof, no hardware or no challenge register nothing', () async {
+    final unproved = FakeDeviceKeys();
+    await service(keys: unproved, attestor: _FakeAttestor(null)).ensure();
+    final hardwareless = FakeDeviceKeys(available: false);
+    await service(keys: hardwareless).ensure();
+    final unconfigured = FakeDeviceKeys();
+    await service(
+      keys: unconfigured,
+      challenge: (const ApiError.malformed('not configured'), null),
+    ).ensure();
+
+    expect(await unproved.current(), isNull);
+    expect(await hardwareless.current(), isNull);
+    expect(await unconfigured.current(), isNull);
+    expect(verified, isEmpty);
+  });
+
+  test('a key registered well into the future is left alone', () async {
+    final keys = FakeDeviceKeys(
+      current: DeviceKey(
+        publicKey: FakeDeviceKeys.spki,
+        expiresAt: now.add(const Duration(days: 8)),
       ),
     );
 
-    await subject.ensure();
+    await service(keys: keys).ensure();
 
-    expect(subject.store.token, 't');
+    expect(verified, isEmpty);
   });
 
-  test('the proof is bound to the challenge bytes, not the id', () async {
-    // The server's own note: the id is a lookup key, the value is the thing
-    // being proved. Signing the id would prove nothing.
-    final attestor = _FakeAttestor(
-      const DeviceProof(platform: 'ios', keyId: 'k', assertion: 'a'),
-    );
-
-    await service(attestor: attestor).ensure();
-
-    expect(attestor.challenges.single, bytes);
-  });
-
-  test(
-    'an unconfigured server leaves the app unattested, not broken',
-    () async {
-      // 503 until attestation is switched on. Expected, not an error.
-      final subject = service(
-        challenge: (
-          const ApiError.malformed('attestation is not configured'),
-          null,
-        ),
-        attestor: _FakeAttestor(
-          const DeviceProof(platform: 'ios', keyId: 'k', assertion: 'a'),
-        ),
-      );
-
-      await subject.ensure();
-
-      expect(subject.store.token, isNull);
-    },
-  );
-
-  test('a device that cannot prove itself is not an error', () async {
-    // Simulator, old OS, sideloaded build. Prices are public data.
-    final subject = service(attestor: _FakeAttestor(null));
-
-    await subject.ensure();
-
-    expect(subject.store.token, isNull);
-  });
-
-  test('concurrent callers burn one challenge, not several', () async {
-    // Each assertion is a real round trip to Apple, and a challenge is
-    // one-shot.
-    final verified = <String>[];
-    final subject = service(
-      verifiedWith: verified,
-      attestor: _FakeAttestor(
-        const DeviceProof(platform: 'ios', keyId: 'k', assertion: 'a'),
+  test('a key close to its end is registered again', () async {
+    final keys = FakeDeviceKeys(
+      current: DeviceKey(
+        publicKey: FakeDeviceKeys.spki,
+        expiresAt: now.add(const Duration(days: 6)),
       ),
     );
 
-    await Future.wait([subject.ensure(), subject.ensure(), subject.ensure()]);
+    await service(keys: keys).ensure();
 
     expect(verified, hasLength(1));
   });
 
-  group('the store', () {
-    test('stops offering a token before it expires', () {
-      // A token that passes the check and expires mid-flight comes back as a
-      // rejection, which is what attaching it was meant to avoid.
-      var now = DateTime(2026, 8, 4, 12);
-      final store = AttestStore(clock: () => now)
-        ..save(const AttestToken(token: 't', expiresIn: Duration(seconds: 40)));
+  test('renew registers even a key that looks fine', () async {
+    final keys = FakeDeviceKeys(
+      current: DeviceKey(
+        publicKey: FakeDeviceKeys.spki,
+        expiresAt: now.add(const Duration(days: 20)),
+      ),
+    );
 
-      expect(store.token, 't');
-      now = now.add(const Duration(seconds: 20));
-      expect(store.token, isNull, reason: 'inside the safety margin');
-    });
+    await service(keys: keys).renew();
 
-    test('refuses a token that is already useless', () {
-      final store = AttestStore()
-        ..save(const AttestToken(token: '', expiresIn: Duration(minutes: 5)));
+    expect(verified, hasLength(1));
+  });
 
-      expect(store.token, isNull);
-    });
+  test('concurrent callers burn one challenge, not several', () async {
+    final subject = service(keys: FakeDeviceKeys());
+
+    await Future.wait([subject.ensure(), subject.ensure(), subject.renew()]);
+
+    expect(verified, hasLength(1));
   });
 }

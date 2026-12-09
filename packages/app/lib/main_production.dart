@@ -13,6 +13,7 @@ import 'package:app/presentation/settings/cubit/language/language_cubit.dart';
 import 'package:app/presentation/settings/cubit/theme/theme_cubit.dart';
 import 'package:app/start_attestation.dart';
 import 'package:daltonism/daltonism.dart';
+import 'package:device_key/device_key.dart';
 import 'package:flutter/widgets.dart';
 import 'package:local_firebase/local_firebase.dart';
 import 'package:local_font/local_font.dart';
@@ -40,7 +41,9 @@ Future<void> main() async {
     app: result[1] as FirebaseApp,
   );
   final devicePermissionDatasource = DevicePermission();
-  final powerbillApiClient = PowerbillApiClient();
+  final powerbillApiClient = PowerbillApiClient(
+    deviceKeys: PlatformDeviceKeys.shared,
+  );
   startAttestation(powerbillApiClient);
   final localPackageInfo = LocalPackageInfo();
   final preferencesDatasource = Preferences(

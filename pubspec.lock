@@ -145,14 +145,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.0.4"
-  cipherbird:
-    dependency: transitive
-    description:
-      name: cipherbird
-      sha256: "6bf20337b02b789b8f1cbfa999519378935dd1a9ccd5f6c0f5a3ce1b1bcfcb11"
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.6.0"
   cli_util:
     dependency: transitive
     description:

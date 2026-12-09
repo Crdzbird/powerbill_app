@@ -4,17 +4,13 @@ icons_launcher:
       enable: true
       image_path: "assets_source/icons/powerbill.png"
       notification_image: "assets_source/icons/powerbill_notification.png"
-      # adaptive_background_color: '#ffffff'
-      adaptive_background_image: "assets_source/icons/powerbill.png"
+      adaptive_background_color: "#00205F"
       adaptive_foreground_image: "assets_source/icons/powerbill.png"
       adaptive_round_image: "assets_source/icons/rounded_powerbill.png"
       adaptive_monochrome_image: "assets_source/icons/powerbill.png"
     ios:
       enable: true
       image_path: "assets_source/icons/powerbill.png"
-      # For iOS 18+ (support dark and tinted)
-      dark_path: "assets_source/icons/powerbill.png"
-      tinted_path: "assets_source/icons/powerbill.png"
     web:
       enable: true
       image_path: "assets_source/icons/powerbill.png"

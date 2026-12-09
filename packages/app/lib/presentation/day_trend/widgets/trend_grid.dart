@@ -1,6 +1,7 @@
 import 'package:app/models/day_shape.dart';
 import 'package:app/presentation/day_trend/widgets/trend_header.dart';
 import 'package:app/presentation/day_trend/widgets/trend_row.dart';
+import 'package:app/presentation/day_trend/widgets/trend_rows_skeleton.dart';
 import 'package:local_powerbill/local_powerbill.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:powerbill_ui/powerbill_ui.dart';
@@ -63,12 +64,7 @@ final class TrendGrid extends StatelessWidget {
         slivers: _shimmer
             ? [
                 _header,
-                SliverList.separated(
-                  itemCount: 5,
-                  separatorBuilder: (_, _) =>
-                      PlatformDivider(indent: context.width * .05),
-                  itemBuilder: (_, _) => const TrendRow.shimmer(),
-                ),
+                const TrendRowsSkeleton(),
                 _bottomInset(context),
               ]
             : [

@@ -6,7 +6,8 @@ import 'package:powerbill_ui/powerbill_ui.dart';
 ///
 /// A sliver, like `MonthGrid`, with the same seven columns, the same four
 /// points of spacing, the same 0.85 cell proportion and the same twelve point
-/// inset, so the cells arrive exactly where the placeholders were.
+/// inset, so the cells arrive exactly where the placeholders were. One sweep
+/// over the whole grid rather than one per cell, which was 36 animations.
 final class MonthGridSkeleton extends StatelessWidget {
   const MonthGridSkeleton({super.key});
 
@@ -17,37 +18,38 @@ final class MonthGridSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SliverMainAxisGroup(
-      slivers: [
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
-            child: Row(
+    return SliverToBoxAdapter(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+        child: Column(
+          spacing: 4,
+          children: [
+            Row(
               spacing: 4,
               children: [
                 for (var day = 0; day < _columns; day++)
                   const Expanded(child: SkeletonBlock(height: 16)),
               ],
-            ).shimmer(context),
-          ),
-        ),
-        SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          sliver: SliverGrid.builder(
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            ),
+            GridView.count(
               crossAxisCount: _columns,
               mainAxisSpacing: 4,
               crossAxisSpacing: 4,
               childAspectRatio: 0.85,
+              shrinkWrap: true,
+              padding: EdgeInsets.zero,
+              physics: const NeverScrollableScrollPhysics(),
+              children: [
+                for (var cell = 0; cell < _columns * _rows; cell++)
+                  const SkeletonBlock(
+                    height: double.infinity,
+                    radius: PowerbillRadius.md,
+                  ),
+              ],
             ),
-            itemCount: _columns * _rows,
-            itemBuilder: (cellContext, index) => const SkeletonBlock(
-              height: double.infinity,
-              radius: PowerbillRadius.md,
-            ).shimmer(cellContext),
-          ),
+          ],
         ),
-      ],
+      ).shimmer(context),
     );
   }
 }

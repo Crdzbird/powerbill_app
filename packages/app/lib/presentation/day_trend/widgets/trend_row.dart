@@ -1,4 +1,3 @@
-import 'package:app/models/extensions/widget_extension.dart';
 import 'package:app/presentation/dashboard/widgets/time_period.dart';
 import 'package:app/presentation/day_trend/widgets/trend_figure.dart';
 import 'package:app/presentation/day_trend/widgets/trend_price_bar.dart';
@@ -21,8 +20,8 @@ final class TrendRow extends StatelessWidget {
     super.key,
   });
 
-  /// The same row with its content greyed out, so the list does not jump
-  /// when the real prices arrive.
+  /// The same row with placeholder content, so the list does not jump when
+  /// the real prices arrive. The list around it supplies the sweep.
   const TrendRow.shimmer({super.key})
     : powerbill = null,
       band = PriceBand.average,
@@ -59,7 +58,7 @@ final class TrendRow extends StatelessWidget {
             ),
           ],
         ),
-      ).shimmer(context);
+      );
     }
 
     final colour = PricePositioning.of(context)(band);

@@ -5,15 +5,15 @@ import com.google.android.play.core.integrity.IntegrityTokenRequest
 import io.flutter.plugin.common.MethodChannel
 import android.content.Context
 import android.util.Base64
-import java.security.MessageDigest
 
 /**
  * Play Integrity, behind the same method channel shape as iOS.
  *
  * Simpler than App Attest: one call, one token, no key to register or keep.
- * The nonce binds the token to this attestation attempt, and the server checks
- * it — which is why it is derived from the challenge bytes and not from the
- * challenge id, a value that proves nothing about who is asking.
+ * The nonce is the challenge bytes themselves, base64url and unpadded, which
+ * is what the server decodes and compares. The app hands over the device-key
+ * binding as the challenge, so the token vouches for that key. Never the
+ * challenge id, which is only how the server finds the challenge again.
  */
 object PlayIntegrityBridge {
     private const val CHANNEL = "ni.devotion.powerbill/attest"
@@ -44,9 +44,8 @@ object PlayIntegrityBridge {
             return
         }
 
-        // URL-safe, unpadded, as Play Integrity requires of a nonce.
         val nonce = Base64.encodeToString(
-            MessageDigest.getInstance("SHA-256").digest(challenge),
+            challenge,
             Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING,
         )
 

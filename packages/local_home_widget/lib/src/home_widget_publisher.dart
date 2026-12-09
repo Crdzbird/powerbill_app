@@ -1,6 +1,7 @@
 import 'package:home_widget/home_widget.dart';
 import 'package:local_home_widget/src/widget_payload.dart';
 import 'package:local_home_widget/src/widget_payload_codec.dart';
+import 'package:local_home_widget/src/widget_payload_content.dart';
 
 /// The App Group the app and the iOS widget extension share.
 ///
@@ -64,26 +65,34 @@ final class HomeWidgetPublisher implements WidgetPublisher {
   /// nothing about a second sink is worth taking a screen down for.
   final Future<void> Function(String payload)? onPublished;
 
+  /// Does nothing when what is stored already says the same, apart from the
+  /// publish time: no redraw, no chart bitmap and no watch sync. Compared
+  /// with the stored string rather than a field, so it holds across isolates.
   @override
   Future<void> publish(WidgetPayload payload) async {
-    final encoded = payload.encode();
     await HomeWidget.setAppGroupId(iOSAppGroupId);
+    if (payload.sameContentAs(await _stored())) return;
+    final encoded = payload.encode();
     await HomeWidget.saveWidgetData<String>(payloadKey, encoded);
     await HomeWidget.updateWidget(
       qualifiedAndroidName: androidProvider,
       iOSName: iOSWidgetName,
     );
-    // The same string, to anything else that cannot read the App Group. A
-    // watch is a separate installation on separate hardware, so it has to be
-    // sent rather than shared.
     await onPublished?.call(encoded);
   }
 
   @override
   Future<WidgetPayload?> published() async {
     await HomeWidget.setAppGroupId(iOSAppGroupId);
-    return parseWidgetPayload(
-      await HomeWidget.getWidgetData<String>(payloadKey),
-    );
+    return parseWidgetPayload(await _stored());
+  }
+
+  /// The stored string, or null when there is none or it cannot be read.
+  Future<String?> _stored() async {
+    try {
+      return await HomeWidget.getWidgetData<String>(payloadKey);
+    } on Object {
+      return null;
+    }
   }
 }

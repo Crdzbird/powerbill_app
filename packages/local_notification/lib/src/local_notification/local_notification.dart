@@ -74,7 +74,7 @@ final class LocalNotification extends LocalNotificationDatasource {
     repeatInterval: repeatInterval,
     notificationDetails: notificationDetails ?? const NotificationDetails(),
     payload: payload,
-    androidScheduleMode: AndroidScheduleMode.exact,
+    androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
   );
 
   @override
@@ -94,10 +94,9 @@ final class LocalNotification extends LocalNotificationDatasource {
       scheduledDate: tz.TZDateTime.from(when, tz.local),
       notificationDetails: notificationDetails ?? const NotificationDetails(),
       payload: payload,
-      // Inexact would let Android slide this by minutes to save battery, and a
-      // notification that the cheapest hour has started is worth nothing once
-      // the hour is under way.
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      androidScheduleMode: await AlarmTiming.of(
+        _flutterLocalNotificationsPlugin,
+      ),
     );
   }
 

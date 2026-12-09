@@ -4,6 +4,10 @@
     <!-- Android 13 and later show nothing without it. The app asks for it at
          runtime when alerts are turned on; declaring it is what lets it ask. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Lets a price alert fire on the minute. Android 12 and 13 grant it;
+         Android 14 leaves it to the user, and without it alerts are booked
+         inexact rather than not at all. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
     <application
         android:label="PowerBill"
         android:name="${applicationName}"
@@ -11,6 +15,12 @@
         android:enableOnBackInvokedCallback="true"
         android:usesCleartextTraffic="false"
 		android:roundIcon="@mipmap/ic_launcher_round">
+        <!-- Shows a booked price alert when its alarm fires. The plugin
+             ships the class but no manifest entry, so without this every
+             scheduled alert was dropped. -->
+        <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"
+            android:exported="false" />
         <receiver android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver"
             android:exported="true">
             <intent-filter>

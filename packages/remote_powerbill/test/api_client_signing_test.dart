@@ -1,159 +1,80 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
+import 'package:device_key/device_key.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
 
-/// Records what it was asked to sign, so the client's wiring can be checked
-/// without a key or a network.
-final class _RecordingSigner implements AppSigner {
-  final calls = <({String method, String uri, int timestamp})>[];
-  final bodies = <Uint8List>[];
-
-  @override
-  Future<Map<String, String>> headersFor({
-    required String method,
-    required String requestUri,
-    required Uint8List body,
-    required int timestamp,
-  }) async {
-    calls.add((method: method, uri: requestUri, timestamp: timestamp));
-    bodies.add(body);
-    return {
-      'X-Device-Signature': 'signature-$timestamp',
-      'X-Device-Timestamp': '$timestamp',
-    };
-  }
-}
+import 'support/recording_signer.dart';
+import 'support/scripted_adapter.dart';
 
 void main() {
-  late Dio dio;
+  final frozen = DateTime.utc(2026, 12, 10, 12);
+  late RecordingSigner signer;
+  late ScriptedAdapter adapter;
+
+  Dio dio({String base = 'https://example.test'}) =>
+      Dio(BaseOptions(baseUrl: base))..httpClientAdapter = adapter;
+
+  PowerbillApiClient client({String base = 'https://example.test'}) =>
+      PowerbillApiClient(
+        dio: dio(base: base),
+        signer: signer,
+        clock: () => frozen,
+      );
 
   setUp(() {
-    dio = Dio(BaseOptions(baseUrl: 'https://example.test'));
+    signer = RecordingSigner();
+    adapter = ScriptedAdapter([ok]);
   });
 
-  test('signs the path and query actually sent', () async {
-    final signer = _RecordingSigner();
-    final client = PowerbillApiClient(dio: dio, signer: signer);
-    dio.httpClientAdapter = _StubAdapter();
+  test('signs the path and query exactly as sent', () async {
+    await client().fetchPowerbillsByLocalDate('2026-08-03');
 
-    await client.fetchPowerbillsByLocalDate('2026-08-03');
-
-    expect(signer.calls, isNotEmpty);
     expect(signer.calls.single.method, 'GET');
-    expect(
-      signer.calls.single.uri,
-      contains('/api/powerbills'),
-      reason: 'the signature must cover the URI the server receives',
-    );
-    expect(signer.calls.single.uri, contains('2026-08-03'));
+    expect(signer.calls.single.uri, '/api/powerbills?date=2026-08-03');
+    expect(adapter.headers.single[DeviceKeySigner.signatureHeader], isNotNull);
   });
 
-  test('two calls in the same second get different timestamps', () async {
-    // Identical requests inside one wall-clock second would sign the same
-    // canonical string, and the server cannot tell that from a replay.
-    final signer = _RecordingSigner();
-    final frozen = DateTime.fromMillisecondsSinceEpoch(1754250000000);
-    final client = PowerbillApiClient(
-      dio: dio,
-      signer: signer,
-      clock: () => frozen,
-    );
-    dio.httpClientAdapter = _StubAdapter();
+  test('leaves the routes the server does not guard unsigned', () async {
+    final api = client();
+    await api.fetchTermsOfService(language: 'es');
+    await api.attestChallenge();
+    await api.refresh();
 
-    await client.fetchPowerbillsByLocalDate('2026-08-03');
-    await client.fetchPowerbillsByLocalDate('2026-08-03');
-
-    expect(signer.calls.length, 2);
-    expect(
-      signer.calls[1].timestamp,
-      greaterThan(signer.calls[0].timestamp),
-      reason: 'a retry inside one second would be rejected as a replay',
-    );
+    expect(signer.calls, isEmpty);
+    for (final sent in adapter.headers) {
+      expect(sent.containsKey(DeviceKeySigner.signatureHeader), isFalse);
+    }
   });
 
-  test('a POST signs the exact bytes it sends', () async {
-    // The signature covers the body on the wire. If Dio re-encoded the map
-    // with different key order or spacing, the digest would describe a body
-    // the server never received and every POST would fail as a forgery.
-    final signer = _RecordingSigner();
-    final client = PowerbillApiClient(dio: dio, signer: signer);
-    final adapter = _CapturingAdapter();
-    dio.httpClientAdapter = adapter;
+  test('two requests in one second get rising timestamps', () async {
+    final api = client();
+    await api.fetchSources();
+    await api.fetchSources();
 
-    await client.refresh();
-
-    expect(signer.calls.single.method, 'POST');
-    expect(
-      signer.bodies.single,
-      utf8.encode(adapter.lastBody!),
-      reason: 'signed bytes and sent bytes must be the same bytes',
-    );
+    expect(signer.calls[1].timestamp, greaterThan(signer.calls[0].timestamp));
   });
 
-  test('the attest token stays home', () async {
-    final store = AttestStore()
-      ..save(const AttestToken(token: 'tok', expiresIn: Duration(minutes: 5)));
-    final client = PowerbillApiClient(
-      dio: dio,
-      signer: _RecordingSigner(),
-      attestStore: store,
-    );
-    final adapter = _CapturingAdapter();
-    dio.httpClientAdapter = adapter;
+  test('a base URL with a path still signs the guarded routes', () async {
+    await client(base: 'https://example.test/v1').fetchSources();
 
-    await client.fetchPowerbillsByLocalDate('2026-08-04');
-
-    expect(adapter.lastHeaders?.containsKey('X-Attest-Token'), isFalse);
-    expect(adapter.lastHeaders?['X-Device-Signature'], startsWith('sig'));
+    expect(signer.calls.single.uri, '/v1/api/sources');
   });
-}
 
-/// Answers every request with an empty envelope; the assertions are about what
-/// was signed on the way out, not what came back.
-final class _StubAdapter implements HttpClientAdapter {
-  @override
-  void close({bool force = false}) {}
+  test('a signed POST signs the exact bytes it sends', () async {
+    final signing = dio()
+      ..interceptors.add(
+        SigningInterceptor(
+          signer: signer,
+          keys: const NoDeviceKeys(),
+          renewal: DeviceKeyRenewal(),
+        ),
+      );
 
-  @override
-  Future<ResponseBody> fetch(
-    RequestOptions options,
-    Stream<Uint8List>? requestStream,
-    Future<void>? cancelFuture,
-  ) async => ResponseBody.fromString(
-    '{"data": [], "meta": {}}',
-    200,
-    headers: {
-      Headers.contentTypeHeader: [Headers.jsonContentType],
-    },
-  );
-}
+    await signing.post<Object>('/api/sources', data: {'b': 2, 'a': 1});
 
-/// Keeps the body Dio actually transmitted, so it can be compared with what
-/// was signed.
-final class _CapturingAdapter implements HttpClientAdapter {
-  String? lastBody;
-  Map<String, dynamic>? lastHeaders;
-
-  @override
-  void close({bool force = false}) {}
-
-  @override
-  Future<ResponseBody> fetch(
-    RequestOptions options,
-    Stream<Uint8List>? requestStream,
-    Future<void>? cancelFuture,
-  ) async {
-    lastBody = options.data as String?;
-    lastHeaders = options.headers;
-    return ResponseBody.fromString(
-      '{"data": {"device_token": "abc", "topics": []}, "meta": {}}',
-      200,
-      headers: {
-        Headers.contentTypeHeader: [Headers.jsonContentType],
-      },
-    );
-  }
+    final sent = adapter.bodies.single! as String;
+    expect(signer.bodies.single, utf8.encode(sent));
+  });
 }

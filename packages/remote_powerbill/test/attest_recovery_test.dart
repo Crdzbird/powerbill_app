@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:remote_powerbill/remote_powerbill.dart';
 
 import 'support/fake_device_keys.dart';
+import 'support/scripted_adapter.dart';
 
 final class _Attestor implements DeviceAttestor {
   const _Attestor();
@@ -107,30 +108,26 @@ void main() {
     expect(server.challenges, 1);
   });
 
-  test('a 401 through the interceptor starts it', () async {
+  test('a refused signature the client cannot fix starts it', () async {
     server.grants = true;
-    final dio = Dio()
-      ..interceptors.add(DioInterceptor(store: server.service.store))
-      ..httpClientAdapter = _Unauthorised();
+    final dio = Dio(BaseOptions(baseUrl: 'https://example.test'));
+    dio
+      ..httpClientAdapter = ScriptedAdapter([rejected('device_key_unknown')])
+      ..interceptors.add(
+        SignatureRetryInterceptor(
+          dio: dio,
+          keys: FakeDeviceKeys(),
+          renewal: DeviceKeyRenewal(),
+          store: server.service.store,
+        ),
+      );
 
     await expectLater(
-      dio.get<void>('https://example.test/api/powerbills'),
+      dio.get<void>('/api/powerbills'),
       throwsA(isA<DioException>()),
     );
     await settle();
 
     expect(server.service.store.token, 't');
   });
-}
-
-final class _Unauthorised implements HttpClientAdapter {
-  @override
-  Future<ResponseBody> fetch(
-    RequestOptions options,
-    Stream<Uint8List>? requestStream,
-    Future<void>? cancelFuture,
-  ) async => ResponseBody.fromString('', 401);
-
-  @override
-  void close({bool force = false}) {}
 }

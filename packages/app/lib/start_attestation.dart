@@ -18,9 +18,11 @@ import 'package:remote_powerbill/remote_powerbill.dart';
 /// [attestWhenSettled].
 ///
 /// The registered key lands in [client]'s own key store, so requests made
-/// before this finishes simply go unsigned. When the server later turns a
-/// request down, [AttestRecovery] registers again rather than leaving the
-/// install unsigned until relaunch.
+/// before this finishes simply go unsigned. When the server turns a signed
+/// request down, the client's interceptors renew the key through
+/// [PowerbillApiClient.renewal] and send the request once more; if that is
+/// not enough, [AttestRecovery] keeps registering in the background rather
+/// than leaving the install unsigned until relaunch.
 void startAttestation(PowerbillApiClient client) {
   final service = AttestService(
     requestChallenge: client.attestChallenge,
@@ -29,6 +31,7 @@ void startAttestation(PowerbillApiClient client) {
     keys: client.deviceKeys,
     store: client.attestStore,
   );
+  client.renewal.register = service.renew;
   AttestRecovery(service: service).listen();
   unawaited(
     attestWhenSettled(

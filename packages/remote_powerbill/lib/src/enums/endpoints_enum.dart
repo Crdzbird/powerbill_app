@@ -1,60 +1,55 @@
 /// Every path the PowerBill API exposes.
 ///
-/// `{key}` segments are filled in by `String.buildUrl(pathParams: …)`.
+/// `{key}` segments are filled in by `String.buildUrl(pathParams: ...)`.
+/// [signed] marks the routes the server admits only with a device signature;
+/// the signing interceptor signs those and leaves the rest alone.
 enum EndpointsEnum {
   /// Priced intervals. Query: `source`, `date`, `start`, `end`, `currency`,
   /// `resolution`.
-  fetchPowerbills('/api/powerbills'),
+  fetchPowerbills('/api/powerbills', signed: true),
 
   /// A single interval by id. `404` when the id is unknown.
-  powerbillById('/api/powerbills/{id}'),
+  powerbillById('/api/powerbills/{id}', signed: true),
 
-  /// The available price series.
-  /// The privacy policy, as structured sections.
-  ///
-  /// Served by the API rather than bundled so it can be corrected without
-  /// shipping a release — a policy that is wrong in the store is worse than
-  /// one that takes a moment to load.
+  /// The privacy policy, as structured sections. Served by the API so it can
+  /// be corrected without shipping a release.
   legalPrivacy('/api/legal/privacy'),
 
   /// The terms of service, same shape as the privacy policy.
   legalTerms('/api/legal/terms'),
 
-  /// Starts an attestation. Returns a challenge to bind a platform proof to.
+  /// Starts a device-key registration. Returns a challenge to bind the
+  /// platform proof and the key to.
   attestChallenge('/api/attest/challenge'),
 
-  /// Exchanges a platform proof for a short-lived attestation token.
+  /// Registers the device key with a platform proof.
   attestVerify('/api/attest/verify'),
 
-  sources('/api/sources'),
+  /// The available price series.
+  sources('/api/sources', signed: true),
 
   /// A single series by code. `404` when the code is unknown.
-  sourceByCode('/api/sources/{code}'),
+  sourceByCode('/api/sources/{code}', signed: true),
 
-  /// Triggers ingestion. **`POST`** — this was a `GET` on the old backend.
+  /// Triggers ingestion. A `POST`, guarded on the server by a machine token.
   refresh('/api/refresh'),
 
-  /// The price covering this instant. One call for the home screen, instead
-  /// of fetching a whole day and searching it.
-  ///
-  /// `404` when no interval covers now, which means nothing has been ingested
-  /// yet rather than that something broke.
-  currentPrice('/api/prices/current'),
+  /// The price covering this instant. `404` when nothing has been ingested
+  /// for now yet.
+  currentPrice('/api/prices/current', signed: true),
 
   /// Today's cheapest slot.
-  cheapestPrice('/api/prices/cheapest'),
+  cheapestPrice('/api/prices/cheapest', signed: true),
 
   /// `count`, `min`, `max` and time-weighted `average` for a day.
-  priceStats('/api/prices/stats'),
+  priceStats('/api/prices/stats', signed: true),
 
   /// Every source side by side, for a "PVPC vs wholesale" view.
-  priceCompare('/api/prices/compare'),
+  priceCompare('/api/prices/compare', signed: true),
 
-  /// What the country's electricity was made from. Query: `date`.
-  ///
-  /// A whole day. The publisher has no hourly series for this, so nothing
-  /// here can name a greenest hour.
-  generation('/api/generation'),
+  /// What the country's electricity was made from, for a whole day. Query:
+  /// `date`.
+  generation('/api/generation', signed: true),
 
   /// `200` healthy, `503` degraded.
   health('/health'),
@@ -62,8 +57,11 @@ enum EndpointsEnum {
   /// The hosted GDPR notice.
   gdpr('/public/gdpr/gdpr.html');
 
-  const EndpointsEnum(this.path);
+  const EndpointsEnum(this.path, {this.signed = false});
 
   /// The path, relative to the configured base URL.
   final String path;
+
+  /// Whether the server demands a device signature on this route.
+  final bool signed;
 }

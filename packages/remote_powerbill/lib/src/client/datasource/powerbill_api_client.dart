@@ -10,14 +10,13 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
     DeviceKeys? deviceKeys,
     DateTime Function()? clock,
     AttestStore? attestStore,
+    DeviceKeyRenewal? renewal,
     String? Function()? language,
     RequestPolicy? policy,
   }) : _isolate = isolate ?? const ComputeIsolateRunner(),
        attestStore = attestStore ?? AttestStore(),
        deviceKeys = deviceKeys ?? const NoDeviceKeys(),
-       _signer =
-           signer ?? DeviceKeySigner(keys: deviceKeys ?? const NoDeviceKeys()),
-       _clock = clock ?? DateTime.now,
+       renewal = renewal ?? DeviceKeyRenewal(clock: clock),
        _policy = policy ?? const RequestPolicy(),
        _dio =
            dio ??
@@ -27,13 +26,28 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
                    ),
                  )
              ..addLoggerInterceptor() {
-    // Installed here, not left to callers: one nobody adds never runs.
     _dio.interceptors
-      ..add(DioInterceptor(store: this.attestStore))
-      ..add(LanguageInterceptor(tag: language));
+      ..add(LanguageInterceptor(tag: language))
+      ..add(
+        SigningInterceptor(
+          signer: signer ?? DeviceKeySigner(keys: this.deviceKeys),
+          keys: this.deviceKeys,
+          renewal: this.renewal,
+          clock: clock,
+        ),
+      )
+      ..add(
+        SignatureRetryInterceptor(
+          dio: _dio,
+          keys: this.deviceKeys,
+          renewal: this.renewal,
+          store: this.attestStore,
+        ),
+      );
   }
 
-  /// The [Dio] instance used to make HTTP requests.
+  /// The [Dio] instance used to make HTTP requests. Its interceptors sign the
+  /// guarded endpoints and renew the key when the server turns one down.
   final Dio _dio;
 
   /// Timeouts, retries, and what an undecodable response turns into.
@@ -43,74 +57,26 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   /// See [ComputeIsolateRunner] for the measurements behind its threshold.
   final IsolateRunner _isolate;
 
-  /// Proves to the API that the request came from a build of this app.
-  final AppSigner _signer;
-
   /// The hardware-held key requests are signed with. Shared with
   /// `AttestService`, which registers it.
   final DeviceKeys deviceKeys;
 
   /// Where the attestation token lives. Shared with `AttestService`, which
-  /// fills it; this client only reads it.
+  /// fills it, and cleared when the server keeps refusing the key.
   final AttestStore attestStore;
 
-  final DateTime Function() _clock;
-  int _lastSignatureTimestamp = 0;
+  /// Registers the key again when the server turns it down. The app binds it
+  /// to its `AttestService`.
+  final DeviceKeyRenewal renewal;
 
-  /// A strictly increasing unix-second for signatures.
-  ///
-  /// Two identical requests inside one wall-clock second would sign the same
-  /// canonical string and produce the same signature, which the server cannot
-  /// tell from a replay — so it rejects the second one. Bumping past the last
-  /// value keeps a rapid retry distinguishable.
-  int _nextSignatureTimestamp() {
-    final now = _clock().millisecondsSinceEpoch ~/ 1000;
-    final bumped = _lastSignatureTimestamp + 1;
-    return _lastSignatureTimestamp = now > bumped ? now : bumped;
-  }
-
-  /// Signature headers for a bodiless request of [method] to [url].
-  ///
-  /// [url] is already `path?query` in wire order, which is what the server
-  /// rebuilds. A GET has no body, and empty still hashes — the server hashes
-  /// empty too, so the field is the digest of no bytes rather than absent.
-  Future<Options> _signed(
-    String url, {
-    String method = 'GET',
-  }) async => Options(
-    headers: await _signer.headersFor(
-      method: method,
-      requestUri: url,
-      body: Uint8List(0),
-      timestamp: _nextSignatureTimestamp(),
-    ),
-  );
-
-  /// Signature headers for a POST, plus the exact bytes they cover.
-  ///
-  /// The body is encoded here rather than handed to Dio as a map, because the
-  /// signature is over the bytes on the wire: if Dio re-encoded the map with
-  /// different key order or spacing, the digest would describe a body the
-  /// server never received and every POST would fail as a forgery. Encoding
-  /// once and sending that string removes the question.
-  Future<({Options options, String body})> _signedPost(
-    String url,
-    Map<String, dynamic> payload,
-  ) async {
-    final body = jsonEncode(payload);
-    return (
-      options: Options(
-        contentType: Headers.jsonContentType,
-        headers: await _signer.headersFor(
-          method: 'POST',
-          requestUri: url,
-          body: Uint8List.fromList(utf8.encode(body)),
-          timestamp: _nextSignatureTimestamp(),
-        ),
-      ),
-      body: body,
-    );
-  }
+  /// Posts [payload] as JSON. On a guarded endpoint the signing interceptor
+  /// encodes it once and signs those bytes.
+  Future<Response<Object>> _post(String url, Map<String, Object?> payload) =>
+      _dio.post<Object>(
+        url,
+        data: payload,
+        options: Options(contentType: Headers.jsonContentType),
+      );
 
   @override
   Future<(ApiError?, ApiEnvelope<List<Powerbill>>?)> fetchPowerbills({
@@ -160,13 +126,7 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   @override
   Future<(ApiError?, ApiEnvelope<AttestChallenge>?)> attestChallenge() {
     return _policy.run(() async {
-      final url = EndpointsEnum.attestChallenge.path;
-      final signed = await _signedPost(url, const {});
-      final result = await _dio.post<Object>(
-        url,
-        data: signed.body,
-        options: signed.options,
-      );
+      final result = await _post(EndpointsEnum.attestChallenge.path, {});
       return _unwrapObject(result.data, AttestChallenge.fromMap);
     });
   }
@@ -182,12 +142,9 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
     List<Uint8List>? keyAttestation,
   }) {
     return _policy.run(() async {
-      final url = EndpointsEnum.attestVerify.path;
-      final signed = await _signedPost(url, {
+      final result = await _post(EndpointsEnum.attestVerify.path, {
         'platform': platform,
         'challenge_id': challengeId,
-        // Only the proving platform's fields go on the wire; the other
-        // platform's stay absent rather than null.
         'key_id': ?keyId,
         'assertion': ?assertion,
         'integrity_token': ?integrityToken,
@@ -195,11 +152,6 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
         if (keyAttestation != null && keyAttestation.isNotEmpty)
           'key_attestation': keyAttestation.map(base64Encode).toList(),
       });
-      final result = await _dio.post<Object>(
-        url,
-        data: signed.body,
-        options: signed.options,
-      );
       return _unwrapObject(result.data, AttestToken.fromMap);
     });
   }
@@ -288,15 +240,13 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
     );
   }
 
+  /// Modelled as an array of the per-source aggregate `/api/prices/stats`
+  /// returns. docs/swagger.json is the authority on the exact `data` shape;
+  /// confirm against it before relying on this call.
   @override
   Future<(ApiError?, ApiEnvelope<List<PriceStats>>?)> fetchPriceComparison({
     DateTime? date,
   }) {
-    // VERIFY: /api/prices/compare is documented as "every source side by
-    // side" but docs/swagger.json is the authority on its exact `data` shape.
-    // Modelled here as an array of the same per-source aggregate object that
-    // /api/prices/stats returns. Confirm against the OpenAPI document before
-    // relying on this call.
     return _getList(
       EndpointsEnum.priceCompare.path.buildUrl(
         queryParams: _query({'date': _day(date)}),
@@ -323,14 +273,13 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
   @override
   Future<(ApiError?, bool?)> refresh() {
     return _policy.run(() async {
-      // POST, not GET — this changed with the backend rewrite.
-      final url = EndpointsEnum.refresh.path;
-      final signed = await _signedPost(url, const {});
-      await _dio.post<Object>(url, data: signed.body, options: signed.options);
+      await _post(EndpointsEnum.refresh.path, {});
       return (null, true);
     });
   }
 
+  /// A 503 is the service saying it is up but degraded, so it reads as
+  /// `false` rather than as a failure.
   @override
   Future<(ApiError?, bool?)> health() async {
     try {
@@ -338,8 +287,6 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
       return (null, true);
     } on DioException catch (e) {
       final error = ApiError.fromDioException(e);
-      // 503 is a documented, meaningful answer here: the service is up and
-      // telling us it is degraded. Report that as `false`, not as a failure.
       if (error.statusCode == 503) return (null, false);
       return (error, null);
     } on Object catch (error) {
@@ -356,7 +303,7 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
     ApiEnvelope<List<T>>? Function(Object? body) decode,
   ) {
     return _policy.run(retry: true, () async {
-      final result = await _dio.get<Object>(url, options: await _signed(url));
+      final result = await _dio.get<Object>(url);
       final envelope = await _isolate.run(
         decode,
         result.data,
@@ -381,7 +328,7 @@ class PowerbillApiClient extends PowerbillApiClientDatasource {
     T Function(Map<String, dynamic>) itemBuilder,
   ) {
     return _policy.run(retry: true, () async {
-      final result = await _dio.get<Object>(url, options: await _signed(url));
+      final result = await _dio.get<Object>(url);
       return _unwrapObject(result.data, itemBuilder);
     });
   }
